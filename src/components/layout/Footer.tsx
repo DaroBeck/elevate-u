@@ -1,0 +1,76 @@
+import Link from "next/link";
+import { levelNav, secondaryMenu } from "@/lib/navigation";
+
+const companyLinks = secondaryMenu.filter((item) =>
+  ["/about", "/contact", "/faq", "/support", "/suggestions", "/news"].includes(
+    item.href,
+  ),
+);
+
+export function Footer() {
+  return (
+    <footer className="border-t border-white/10 bg-primary px-4 py-12 text-sm">
+      <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-4">
+        <div>
+          <p className="text-lg font-bold text-foreground">ElevateU</p>
+          <p className="mt-2 max-w-xs text-secondary">
+            Exam prep, courses and tuition for students working towards
+            GCSE, IGCSE, O Level, AS, A Level and IB.
+          </p>
+        </div>
+
+        <div>
+          <p className="font-semibold text-foreground">Levels</p>
+          <ul className="mt-3 flex flex-col gap-2">
+            {levelNav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-secondary hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-semibold text-foreground">Company</p>
+          <ul className="mt-3 flex flex-col gap-2">
+            {companyLinks.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-secondary hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-semibold text-foreground">Legal</p>
+          <ul className="mt-3 flex flex-col gap-2">
+            <li>
+              <Link href="/legal" className="text-secondary hover:text-foreground">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/legal" className="text-secondary hover:text-foreground">
+                Terms of Service
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-10 max-w-6xl border-t border-white/10 pt-6 text-xs text-secondary">
+        &copy; {new Date().getFullYear()} ElevateU. All rights reserved.
+      </div>
+    </footer>
+  );
+}
