@@ -2,10 +2,17 @@
 
 import Link from "next/link";
 import { levelNav, otherDropdown, secondaryMenu } from "@/lib/navigation";
+import { AuthControls } from "./AuthControls";
 import { LockedLink } from "./LockedLink";
 import { SearchBar } from "./SearchBar";
 
-export function MobileMenu({ onClose }: { onClose: () => void }) {
+export function MobileMenu({
+  authEnabled,
+  onClose,
+}: {
+  authEnabled: boolean;
+  onClose: () => void;
+}) {
   return (
     <div
       id="mobile-menu"
@@ -14,20 +21,11 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
       <SearchBar className="mb-4 w-full" />
 
       <div className="flex gap-3 mb-5">
-        <Link
-          href="/sign-up"
-          onClick={onClose}
-          className="flex-1 rounded-full border border-white/30 px-4 py-2 text-center text-sm font-semibold text-foreground hover:bg-white/10 transition-colors"
-        >
-          Sign Up
-        </Link>
-        <Link
-          href="/sign-in"
-          onClick={onClose}
-          className="flex-1 rounded-full bg-accent px-4 py-2 text-center text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
-        >
-          Sign In
-        </Link>
+        <AuthControls
+          authEnabled={authEnabled}
+          variant="mobile"
+          onNavigate={onClose}
+        />
       </div>
 
       <nav aria-label="Exam levels" className="mb-5">

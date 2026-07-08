@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/header/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ClerkProviderGate } from "@/components/providers/ClerkProviderGate";
+import { isClerkConfigured } from "@/lib/clerk";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -31,9 +33,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-primary text-foreground">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <ClerkProviderGate>
+          <Header authEnabled={isClerkConfigured} />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ClerkProviderGate>
       </body>
     </html>
   );

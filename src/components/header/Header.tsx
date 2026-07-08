@@ -1,9 +1,9 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { levelNav, otherDropdown } from "@/lib/navigation";
+import { AuthControls } from "./AuthControls";
 import { DesktopSecondaryMenu } from "./DesktopSecondaryMenu";
 import { LevelSubjectsMenu } from "./LevelSubjectsMenu";
 import { LockedLink } from "./LockedLink";
@@ -12,7 +12,7 @@ import { MobileMenu } from "./MobileMenu";
 import { NavDropdown } from "./NavDropdown";
 import { SearchBar } from "./SearchBar";
 
-export function Header() {
+export function Header({ authEnabled }: { authEnabled: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const hamburgerWrapRef = useRef<HTMLDivElement>(null);
 
@@ -57,18 +57,7 @@ export function Header() {
         </div>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3 pr-2 sm:pr-4">
-          <Link
-            href="/sign-up"
-            className="hidden sm:inline-flex rounded-full border border-white/30 px-4 py-1.5 text-sm font-semibold text-foreground hover:bg-white/10 transition-colors"
-          >
-            Sign Up
-          </Link>
-          <Link
-            href="/sign-in"
-            className="hidden sm:inline-flex rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
-          >
-            Sign In
-          </Link>
+          <AuthControls authEnabled={authEnabled} variant="desktop" />
 
           <div ref={hamburgerWrapRef} className="relative">
             <button
@@ -92,7 +81,9 @@ export function Header() {
         </div>
       </div>
 
-      {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} />}
+      {menuOpen && (
+        <MobileMenu authEnabled={authEnabled} onClose={() => setMenuOpen(false)} />
+      )}
     </header>
   );
 }
