@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SubscriptionTier {
+  FREE
+  PREMIUM
+  TUTOR
+}
+
+enum Level {
+  GCSE
+  IGCSE
+  O_LEVEL
+  AS_LEVEL
+  A_LEVEL
+  IB
+  AP
+  LEVEL_2
+  LEVEL_3
+}
+
+enum ContentType {
+  NOTES
+  PAST_PAPER
+  MARK_SCHEME
+  VIDEO
+}
+
+enum TuitionFormat {
+  ONE_ON_ONE
+  GROUP
+}
+
+model User {
+  id                String             @id @default(cuid())
+  clerkId           String             @unique
+  email             String             @unique
+  name              String?
+  subscriptionTier  SubscriptionTier   @default(FREE)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  courseEnrollments CourseEnrollment[]
+  tuitionBookings   TuitionBooking[]
+  reviews           Review[]
+}
+
+model ExamBoard {
+  id        String            @id @default(cuid())
+  code      String            @unique
+  name      String
+  offerings SubjectOffering[]
+}
+
+model Subject {
+  id              String            @id @default(cuid())
+  slug            String            @unique
+  name            String
+  offerings       SubjectOffering[]
+  tuitionSessions TuitionSession[]
+}
+
+// A subject as offered at a specific level, by a specific exam board.
+// e.g. Biology + GCSE + AQA
+model SubjectOffering {
+  id          String    @id @default(cuid())
+  level       Level
+  subject     Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  subjectId   String
+  examBoard   ExamBoard @relation(fields: [examBoardId], references: [id], onDelete: Cascade)
+  examBoardId String
+  topics      Topic[]
+  courses     Course[]
+
+  @@unique([level, subjectId, examBoardId])
+}
+
+model Topic {
+  id                String          @id @default(cuid())
+  name              String
+  order             Int             @default(0)
+  subjectOffering   SubjectOffering @relation(fields: [subjectOfferingId], references: [id], onDelete: Cascade)
+  subjectOfferingId String
+  parentTopic       Topic?          @relation("TopicToSubtopic", fields: [parentTopicId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  parentTopicId     String?
+  subtopics         Topic[]         @relation("TopicToSubtopic")
+  content           Content[]
+}
+
+model Content {
+  id        String      @id @default(cuid())
+  title     String
+  type      ContentType
+  url       String?
+  body      String?
+  isPremium Boolean     @default(false)
+  topic     Topic       @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  topicId   String
+  createdAt DateTime    @default(now())
+}
+
+model Course {
+  id                String             @id @default(cuid())
+  title             String
+  description       String
+  isPremium         Boolean            @default(false)
+  subjectOffering   SubjectOffering?   @relation(fields: [subjectOfferingId], references: [id])
+  subjectOfferingId String?
+  lessons           Lesson[]
+  enrollments       CourseEnrollment[]
+  reviews           Review[]
+  createdAt         DateTime           @default(now())
+}
+
+model Lesson {
+  id       String  @id @default(cuid())
+  title    String
+  order    Int     @default(0)
+  videoUrl String?
+  content  String?
+  course   Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  courseId String
+}
+
+model CourseEnrollment {
+  id         String   @id @default(cuid())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  course     Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  courseId   String
+  progress   Int      @default(0)
+  enrolledAt DateTime @default(now())
+
+  @@unique([userId, courseId])
+}
+
+model Tutor {
+  id       String           @id @default(cuid())
+  name     String
+  bio      String?
+  sessions TuitionSession[]
+}
+
+model TuitionSession {
+  id              String           @id @default(cuid())
+  tutor           Tutor            @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  tutorId         String
+  format          TuitionFormat
+  subject         Subject?         @relation(fields: [subjectId], references: [id])
+  subjectId       String?
+  startTime       DateTime
+  durationMinutes Int
+  capacity        Int              @default(1)
+  bookings        TuitionBooking[]
+}
+
+model TuitionBooking {
+  id        String         @id @default(cuid())
+  session   TuitionSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  createdAt DateTime       @default(now())
+
+  @@unique([sessionId, userId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int
+  comment   String?
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  course    Course?  @relation(fields: [courseId], references: [id])
+  courseId  String?
+  createdAt DateTime @default(now())
+}
