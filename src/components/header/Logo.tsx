@@ -1,0 +1,24 @@
+import Image from "next/image";
+import Link from "next/link";
+
+export function Logo() {
+  return (
+    <Link
+      href="/"
+      className="flex items-center gap-2 shrink-0 ml-4 sm:ml-6 lg:ml-0"
+      aria-label="ElevateU home"
+    >
+      <Image
+        src="/branding/logo.png"
+        alt="ElevateU logo"
+        width={40}
+        height={34}
+        priority
+        className="h-8 w-auto sm:h-9"
+      />
+      <span className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
+        ElevateU
+      </span>
+    </Link>
+  );
+}
