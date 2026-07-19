@@ -31,7 +31,7 @@ export function Hero() {
           Get Started Free
         </Link>
         <Link
-          href="/gcse"
+          href="#find-exam-level"
           className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-white/10 sm:w-auto"
         >
           Explore Subjects

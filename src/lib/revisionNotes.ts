@@ -1,0 +1,102 @@
+// Revision notes are organised as Topics → Subtopics, each subtopic holding
+// rich HTML content. Shown in a two-pane reader (topic tree on the left, notes
+// on the right) and authored by staff at /staff/revision-notes.
+
+export type RnSubtopic = {
+  id: string;
+  title: string;
+  // The typed (on-page) notes as rich HTML.
+  html: string;
+  // The downloadable PDF version (R2 / external link).
+  pdfUrl?: string;
+};
+export type RnTopic = { id: string; title: string; subtopics: RnSubtopic[] };
+export type RevisionNotes = {
+  examCode?: string;
+  topics: RnTopic[];
+};
+
+let idCounter = 0;
+function nextId(prefix: string) {
+  idCounter += 1;
+  return `${prefix}${Date.now().toString(36)}${idCounter}`;
+}
+
+export function makeSubtopic(): RnSubtopic {
+  return { id: nextId("s"), title: "New subtopic", html: "" };
+}
+
+export function makeTopic(): RnTopic {
+  return { id: nextId("t"), title: "New topic", subtopics: [makeSubtopic()] };
+}
+
+// Safely coerce stored JSON into RnTopic[] (drops anything malformed).
+export function parseRevisionTopics(value: unknown): RnTopic[] {
+  if (!Array.isArray(value)) return [];
+  const topics: RnTopic[] = [];
+  for (const raw of value) {
+    if (!raw || typeof raw !== "object") continue;
+    const t = raw as Record<string, unknown>;
+    const subs: RnSubtopic[] = [];
+    if (Array.isArray(t.subtopics)) {
+      for (const rawSub of t.subtopics) {
+        if (!rawSub || typeof rawSub !== "object") continue;
+        const s = rawSub as Record<string, unknown>;
+        subs.push({
+          id: typeof s.id === "string" ? s.id : nextId("s"),
+          title: String(s.title ?? ""),
+          html: String(s.html ?? ""),
+          ...(typeof s.pdfUrl === "string" && s.pdfUrl
+            ? { pdfUrl: s.pdfUrl }
+            : {}),
+        });
+      }
+    }
+    topics.push({
+      id: typeof t.id === "string" ? t.id : nextId("t"),
+      title: String(t.title ?? ""),
+      subtopics: subs,
+    });
+  }
+  return topics;
+}
+
+export type OutlineNode = { title: string; subtopics: { title: string }[] };
+
+// Merge a scheme-of-work outline into revision notes: add any missing topics /
+// subtopics (matched by title) while keeping existing notes (html) intact.
+export function mergeRevisionOutline(
+  topics: RnTopic[],
+  outline: OutlineNode[],
+): RnTopic[] {
+  const next = topics.map((t) => ({ ...t, subtopics: [...t.subtopics] }));
+  for (const src of outline) {
+    let topic = next.find((t) => t.title.trim() === src.title.trim());
+    if (!topic) {
+      topic = { id: nextId("t"), title: src.title, subtopics: [] };
+      next.push(topic);
+    }
+    for (const srcSub of src.subtopics) {
+      const exists = topic.subtopics.some(
+        (s) => s.title.trim() === srcSub.title.trim(),
+      );
+      if (!exists) {
+        topic.subtopics.push({ id: nextId("s"), title: srcSub.title, html: "" });
+      }
+    }
+  }
+  return next;
+}
+
+// Flattened subtopics with a global index (index 0 is the free one).
+export function flattenSubtopics(notes: RevisionNotes) {
+  const flat: { topic: RnTopic; sub: RnSubtopic; globalIndex: number }[] = [];
+  let i = 0;
+  for (const topic of notes.topics) {
+    for (const sub of topic.subtopics) {
+      flat.push({ topic, sub, globalIndex: i });
+      i += 1;
+    }
+  }
+  return flat;
+}

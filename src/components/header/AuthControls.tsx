@@ -1,7 +1,13 @@
 "use client";
 
 import { UserButton, useAuth } from "@clerk/nextjs";
+import { CreditCard, Palette, Sparkles } from "lucide-react";
 import Link from "next/link";
+import {
+  AppearanceProfilePage,
+  BillingProfilePage,
+  MembershipProfilePage,
+} from "@/components/settings/ProfilePages";
 
 export function AuthControls({
   authEnabled,
@@ -14,13 +20,13 @@ export function AuthControls({
 }) {
   const signUpClass =
     variant === "desktop"
-      ? "hidden sm:inline-flex rounded-full border border-white/30 px-4 py-1.5 text-sm font-semibold text-foreground hover:bg-white/10 transition-colors"
-      : "flex-1 rounded-full border border-white/30 px-4 py-2 text-center text-sm font-semibold text-foreground hover:bg-white/10 transition-colors";
+      ? "hidden sm:inline-flex whitespace-nowrap rounded-full border border-white/30 px-4 py-1.5 text-sm font-semibold text-foreground hover:bg-white/10 transition-colors"
+      : "flex-1 whitespace-nowrap rounded-full border border-white/30 px-4 py-2 text-center text-sm font-semibold text-foreground hover:bg-white/10 transition-colors";
 
   const signInClass =
     variant === "desktop"
-      ? "hidden sm:inline-flex rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
-      : "flex-1 rounded-full bg-accent px-4 py-2 text-center text-sm font-semibold text-white hover:bg-accent/90 transition-colors";
+      ? "hidden sm:inline-flex whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
+      : "flex-1 whitespace-nowrap rounded-full bg-accent px-4 py-2 text-center text-sm font-semibold text-white hover:bg-accent/90 transition-colors";
 
   const authLinks = (
     <>
@@ -44,5 +50,32 @@ function ClerkAuthControls({ authLinks }: { authLinks: React.ReactNode }) {
   if (!isLoaded) return null;
   if (!isSignedIn) return <>{authLinks}</>;
 
-  return <UserButton />;
+  // App settings live as custom pages inside Clerk's "Manage account" modal,
+  // alongside the built-in Account & Security pages — one profile entry, no
+  // separate /settings route.
+  return (
+    <UserButton>
+      <UserButton.UserProfilePage
+        label="Appearance"
+        labelIcon={<Palette className="size-4" />}
+        url="appearance"
+      >
+        <AppearanceProfilePage />
+      </UserButton.UserProfilePage>
+      <UserButton.UserProfilePage
+        label="Membership"
+        labelIcon={<Sparkles className="size-4" />}
+        url="membership"
+      >
+        <MembershipProfilePage />
+      </UserButton.UserProfilePage>
+      <UserButton.UserProfilePage
+        label="Payments"
+        labelIcon={<CreditCard className="size-4" />}
+        url="payments"
+      >
+        <BillingProfilePage />
+      </UserButton.UserProfilePage>
+    </UserButton>
+  );
 }

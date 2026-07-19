@@ -180,3 +180,229 @@ model Review {
   courseId  String?
   createdAt DateTime @default(now())
 }
+
+// Submitted via the public suggestions form. Not tied to a User — the form
+// doesn't require sign-in, so name/email are just what the visitor typed in.
+model Suggestion {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+// A past paper uploaded by staff. `level/subjectSlug/boardCode` mirror the
+// URL segments so a subject page can query its papers directly. File URLs
+// point at the R2 bucket (or wherever staff uploaded them). Contributor
+// uploads start as drafts (isPublished = false) until an editor/admin
+// publishes them.
+model PastPaper {
+  id             String   @id @default(cuid())
+  level          String
+  subjectSlug    String
+  boardCode      String
+  year           Int
+  session        String
+  group          String
+  title          String
+  code           String?
+  maxMarks       Int?
+  questionPaper  String?
+  markScheme     String?
+  examinerReport String?
+  // Extra resources (formulae sheet, insert, etc.) as [{ label, url }].
+  extras         Json?
+  // Raw-mark grade boundaries as [{ grade, min }].
+  gradeBoundaries Json?
+  variant        String?
+  // Modified / accessibility version of the paper.
+  modified       Boolean  @default(false)
+  legacy         Boolean  @default(false)
+  isPublished    Boolean  @default(false)
+  createdBy      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([level, subjectSlug, boardCode])
+}
+
+// Grade boundary documents for a subject/board — just an uploaded file or a
+// pasted link, no per-paper metadata. Managed from /staff/grade-boundaries and
+// shown on each subject's public Grade Boundaries page.
+model GradeBoundaryDoc {
+  id          String   @id @default(cuid())
+  level       String
+  subjectSlug String
+  boardCode   String
+  url         String
+  createdBy   String?
+  createdAt   DateTime @default(now())
+
+  @@index([level, subjectSlug, boardCode])
+}
+
+// Subject Mastery scheme of work — Topics → Subtopics → Pages of questions.
+// Authored at /staff/subject-mastery.
+model MasterySet {
+  id          String   @id @default(cuid())
+  level       String
+  subjectSlug String
+  boardCode   String
+  // [{ id, title, subtopics: [{ id, title, pages: [{ id, title, type, questions }] }] }]
+  topics      Json?
+  updatedBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([level, subjectSlug, boardCode])
+}
+
+// One row per (user, question) — records the first correct answer and the XP
+// it earned. Leaderboards aggregate xp from here (by subject / time window).
+model MasteryAnswer {
+  id          String   @id @default(cuid())
+  userId      String
+  questionId  String
+  level       String
+  subjectSlug String
+  boardCode   String
+  correct     Boolean  @default(false)
+  xp          Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, questionId])
+  @@index([userId])
+  @@index([subjectSlug])
+  @@index([createdAt])
+}
+
+// Manual XP grants/deductions made by staff (positive or negative amounts).
+// Counted alongside MasteryAnswer XP in leaderboards.
+model XpAdjustment {
+  id          String   @id @default(cuid())
+  userId      String
+  amount      Int
+  reason      String?
+  // null = counts only in the global leaderboard; a slug scopes it to a subject.
+  subjectSlug String?
+  createdBy   String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+  @@index([subjectSlug])
+  @@index([createdAt])
+}
+
+// Topical Questions for a subject/board — Topics → Subtopics, each with
+// question sets (paper, mark scheme, model answers, video). Authored at
+// /staff/topical-questions; the outline can be synced from revision notes.
+model TopicalQuestionSet {
+  id          String   @id @default(cuid())
+  level       String
+  subjectSlug String
+  boardCode   String
+  // [{ id, title, subtopics: [{ id, title, sets: [{ id, name, ... }] }] }]
+  topics      Json?
+  updatedBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([level, subjectSlug, boardCode])
+}
+
+// Course for a subject/board — Topics → Lessons, each with a video + resources.
+// Authored at /staff/course, shown in the two-pane course reader.
+model CourseSet {
+  id          String   @id @default(cuid())
+  level       String
+  subjectSlug String
+  boardCode   String
+  // [{ id, title, lessons: [{ id, title, videoUrl, description, resources }] }]
+  topics      Json?
+  updatedBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([level, subjectSlug, boardCode])
+}
+
+// Revision notes for a subject/board — Topics → Subtopics of rich HTML.
+// Authored at /staff/revision-notes, shown in the two-pane reader.
+model RevisionNoteSet {
+  id          String   @id @default(cuid())
+  level       String
+  subjectSlug String
+  boardCode   String
+  examCode    String?
+  // [{ id, title, subtopics: [{ id, title, html }] }]
+  topics      Json?
+  updatedBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([level, subjectSlug, boardCode])
+}
+
+// Rich "Content Overview" embed shown (toggled) on a subject/board page and
+// authored by staff — HTML with text, images, embeds, etc. One per
+// level/subject/board.
+model ContentOverview {
+  id          String   @id @default(cuid())
+  level       String
+  subjectSlug String
+  boardCode   String
+  // Structured content blocks: [{ id, type, ... }] (heading/text/image/embed).
+  blocks      Json?
+  // Legacy raw-HTML content (superseded by blocks; kept for back-compat).
+  html        String?
+  updatedBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([level, subjectSlug, boardCode])
+}
+
+// Live support chat. One thread per user; messages flow both ways between the
+// student and staff. Kept minimal — polling reads recent messages by id.
+model ChatThread {
+  id            String        @id @default(cuid())
+  userId        String        @unique
+  userEmail     String?
+  userName      String?
+  status        String        @default("open") // "open" | "closed"
+  lastMessageAt DateTime      @default(now())
+  createdAt     DateTime      @default(now())
+  messages      ChatMessage[]
+
+  @@index([status, lastMessageAt])
+}
+
+model ChatMessage {
+  id         String     @id @default(cuid())
+  threadId   String
+  thread     ChatThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  sender     String     // "user" | "staff"
+  authorId   String?
+  authorName String?
+  body       String
+  createdAt  DateTime   @default(now())
+
+  @@index([threadId, createdAt])
+}
+
+// The canonical topic/subtopic outline (scheme of work) for a subject/board.
+// Edited on /staff/scheme; the other content types sync their structure from
+// it. [{ id, title, subtopics: [{ id, title }] }]
+model SchemeSet {
+  id          String   @id @default(cuid())
+  level       String
+  subjectSlug String
+  boardCode   String
+  topics      Json?
+  updatedBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([level, subjectSlug, boardCode])
+}

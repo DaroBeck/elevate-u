@@ -1,20 +1,46 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  examBoardsByLevel,
-  gcseSubjects,
+  examBoardsFor,
   levelLabels,
-  slugify,
+  resolveSubjectForLevel,
   type Level,
 } from "@/lib/subjects";
+import { contentTypes } from "@/lib/subjectContent";
+import { getSpecificationDocs } from "@/lib/specifications";
+import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
+import { getContentOverviewBlocks } from "@/lib/contentOverviewStore";
+import {
+  ContentStructure,
+  type SpecChip,
+} from "@/components/subjects/ContentStructure";
 
 function isLevel(value: string): value is Level {
   return value in levelLabels;
 }
 
-function findSubjectBySlug(slug: string) {
-  return gcseSubjects.find((subject) => slugify(subject) === slug);
+// Avoid repeating the exam board name when it's already baked into the
+// level label (e.g. O Level's only board is "Cambridge"). AP has a single
+// board (College Board) that we never surface, and its subject names already
+// start with "AP", so just use the subject name there.
+function buildHeading(
+  level: Level,
+  examBoard: { code: string; name: string },
+  levelLabel: string,
+  subjectName: string,
+) {
+  if (level === "ap") return subjectName;
+  // IB: the "board" is the SL/HL/Core option — show it in parentheses.
+  if (level === "ib") {
+    return examBoard.code === "core"
+      ? `IB ${subjectName}`
+      : `IB ${subjectName} (${examBoard.name})`;
+  }
+  return levelLabel.includes(examBoard.name)
+    ? `${levelLabel} ${subjectName}`
+    : `${examBoard.name} ${levelLabel} ${subjectName}`;
 }
 
 export async function generateMetadata({
@@ -22,11 +48,14 @@ export async function generateMetadata({
 }: {
   params: Promise<{ level: string; subject: string; board: string }>;
 }): Promise<Metadata> {
-  const { level, subject } = await params;
+  const { level, subject, board } = await params;
   if (!isLevel(level)) return {};
-  const subjectName = findSubjectBySlug(subject);
+  const subjectName = resolveSubjectForLevel(level, subject);
   if (!subjectName) return {};
-  return { title: `${subjectName} | ${levelLabels[level]} | ElevateU` };
+  const examBoard = examBoardsFor(level, subjectName).find((b) => b.code === board);
+  if (!examBoard) return {};
+  const heading = buildHeading(level, examBoard, levelLabels[level], subjectName);
+  return { title: `${heading} | ElevateU` };
 }
 
 export default async function SubjectBoardPage({
@@ -37,34 +66,174 @@ export default async function SubjectBoardPage({
   const { level, subject, board } = await params;
   if (!isLevel(level)) notFound();
 
-  const subjectName = findSubjectBySlug(subject);
+  const subjectName = resolveSubjectForLevel(level, subject);
   if (!subjectName) notFound();
 
-  const examBoard = examBoardsByLevel[level].find((b) => b.code === board);
+  const examBoard = examBoardsFor(level, subjectName).find((b) => b.code === board);
   if (!examBoard) notFound();
 
+  const levelLabel = levelLabels[level];
+  const heading = buildHeading(level, examBoard, levelLabel, subjectName);
+
+  // Build the specification chips.
+  //
+  // For AS Level we show — where the board publishes a genuinely separate AS
+  // spec (Edexcel, OCR, Eduqas) — the standalone AS spec first, then the full
+  // A-Level spec so learners can also see the Year 1 content within the whole
+  // course. Boards that publish a single combined "AS and A Level" document
+  // (AQA, WJEC, Cambridge) just show that one, labelled as the full course.
+  //
+  // A page can also carry more than one specification per level (e.g.
+  // Cambridge IGCSE's parallel A*-G and 9-1 versions, or Edexcel IGCSE's
+  // linear/modular options) — each of those keeps its own label.
+  const specChips: { label: string; href: string | undefined }[] = [];
+
+  if (level === "as-level") {
+    const asDocs = getSpecificationDocs("as-level", subject, board);
+    const aDocs = getSpecificationDocs("a-level", subject, board);
+    const aUrls = new Set(aDocs.map((doc) => doc.url));
+    const standaloneAs = asDocs.filter((doc) => !aUrls.has(doc.url));
+
+    for (const doc of standaloneAs) {
+      specChips.push({
+        label:
+          standaloneAs.length > 1
+            ? `AS Specification — ${doc.label}`
+            : "AS Specification (standalone qualification)",
+        href: doc.url,
+      });
+    }
+    for (const doc of aDocs) {
+      specChips.push({
+        label:
+          aDocs.length > 1
+            ? `A-Level Specification — ${doc.label}`
+            : "A-Level Specification (full 2-year course)",
+        href: doc.url,
+      });
+    }
+    // AS-only subject (no A-Level spec exists): show the AS spec on its own.
+    if (specChips.length === 0) {
+      for (const doc of asDocs) {
+        specChips.push({ label: "AS Specification", href: doc.url });
+      }
+    }
+  } else {
+    // AP calls its spec the "Course and Exam Description"; everywhere else
+    // it's a "Specification".
+    const label =
+      level === "a-level"
+        ? "A-Level Specification (full 2-year course)"
+        : level === "ap"
+          ? "Exam Description"
+          : "Specification";
+    for (const doc of getSpecificationDocs(level, subject, board, label)) {
+      specChips.push({ label: doc.label, href: doc.url });
+    }
+  }
+
+  if (specChips.length === 0) {
+    specChips.push({
+      label:
+        level === "as-level"
+          ? "AS Specification"
+          : level === "a-level"
+            ? "A-Level Specification"
+            : level === "ap"
+              ? "Exam Description"
+              : "Specification",
+      href: undefined,
+    });
+  }
+
+  // A single uploaded grade boundaries file links straight to it; if there are
+  // several (or none yet) the button goes to the internal page that lists them.
+  const gradeBoundaryDocs = await getGradeBoundaryDocs(level, subject, board);
+  const gradeBoundariesHref =
+    gradeBoundaryDocs.length === 1
+      ? gradeBoundaryDocs[0].url
+      : `/${level}/${subject}/${board}/grade-boundaries`;
+
+  const chips: SpecChip[] = [
+    ...specChips.map((chip) => ({ ...chip, kind: "link" as const })),
+    { label: "Content Overview", kind: "content" as const },
+    { label: "Grade Boundaries", href: gradeBoundariesHref, kind: "link" as const },
+  ];
+
+  const contentBlocks = await getContentOverviewBlocks(level, subject, board);
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
       <nav aria-label="Breadcrumb" className="mb-4 text-sm text-secondary">
         <Link href={`/${level}`} className="hover:text-foreground">
-          {levelLabels[level]}
+          {levelLabel}
         </Link>
         <span className="mx-2">/</span>
         <span className="text-foreground">{subjectName}</span>
       </nav>
 
       <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-        {subjectName} &mdash; {examBoard.name}
+        {heading}
       </h1>
-      <p className="mt-2 text-sm text-secondary sm:text-base">
-        {levelLabels[level]} {subjectName} content for {examBoard.name}.
-      </p>
 
-      <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
-        <p className="text-sm text-secondary">
-          Notes, past papers and courses for this subject are coming soon.
-        </p>
-      </div>
+      <section className="mt-10" aria-labelledby="content-structure-heading">
+        <h2
+          id="content-structure-heading"
+          className="text-lg font-bold text-foreground"
+        >
+          Course Content Structure and Overview
+        </h2>
+        <ContentStructure
+          chips={chips}
+          blocks={contentBlocks}
+          manage={{ level, subject, board }}
+        />
+      </section>
+
+      <section className="mt-8" aria-label="Subject content">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {contentTypes.map(({ slug, label, icon: Icon, description }) => (
+            <Link
+              key={slug}
+              href={`/${level}/${subject}/${board}/${slug}`}
+              className="group flex flex-col rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors hover:border-accent/60 hover:bg-white/10"
+            >
+              <div className="flex items-center justify-between">
+                <Icon className="size-7 text-accent" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 text-secondary transition-transform group-hover:translate-x-1 group-hover:text-accent"
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="mt-4 font-bold text-foreground">{label}</p>
+              <p className="mt-1 text-sm text-secondary">{description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-12" aria-labelledby="articles-heading">
+        <h2 id="articles-heading" className="text-lg font-bold text-foreground">
+          Articles and Sources
+        </h2>
+        <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
+          <p className="text-sm text-secondary">
+            No articles yet for {subjectName} — check back soon.
+          </p>
+        </div>
+      </section>
+
+      <section className="mt-12" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="text-lg font-bold text-foreground">
+          Frequently Asked Questions
+        </h2>
+        <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
+          <p className="text-sm text-secondary">
+            No frequently asked questions yet for {subjectName} — check back
+            soon.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

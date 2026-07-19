@@ -3,25 +3,27 @@
 import { ChevronDown, Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { gcseSubjects, slugify, type ExamBoard } from "@/lib/subjects";
+import { examBoardsFor, slugify, subjectDisplayLabel, type Level } from "@/lib/subjects";
 
 export function SubjectBoardSelector({
+  level,
   levelHref,
-  examBoards,
+  subjects,
 }: {
+  level: Level;
   levelHref: string;
-  examBoards: ExamBoard[];
+  subjects: string[];
 }) {
   const [query, setQuery] = useState("");
   const [openSubjects, setOpenSubjects] = useState<Set<string>>(new Set());
 
   const filteredSubjects = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return gcseSubjects;
-    return gcseSubjects.filter((subject) =>
-      subject.toLowerCase().includes(q),
+    if (!q) return subjects;
+    return subjects.filter((subject) =>
+      subjectDisplayLabel(level, subject).toLowerCase().includes(q),
     );
-  }, [query]);
+  }, [query, subjects, level]);
 
   function toggleSubject(subject: string) {
     setOpenSubjects((prev) => {
@@ -66,7 +68,7 @@ export function SubjectBoardSelector({
                   aria-expanded={isOpen}
                   className="flex w-full min-h-11 items-center justify-between px-4 py-3 text-left text-sm font-medium text-foreground hover:bg-white/5 transition-colors"
                 >
-                  {subject}
+                  {subjectDisplayLabel(level, subject)}
                   <ChevronDown
                     className={`size-4 text-secondary transition-transform ${isOpen ? "rotate-180" : ""}`}
                     aria-hidden="true"
@@ -74,7 +76,7 @@ export function SubjectBoardSelector({
                 </button>
                 {isOpen && (
                   <div className="flex flex-wrap gap-2 bg-white/5 px-4 py-3">
-                    {examBoards.map((board) => (
+                    {examBoardsFor(level, subject).map((board) => (
                       <Link
                         key={board.code}
                         href={`${levelHref}/${subjectSlug}/${board.code}`}

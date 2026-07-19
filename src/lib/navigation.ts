@@ -5,9 +5,10 @@ export type NavItem = {
 };
 
 // Top-level exam levels shown inline in the desktop header.
-// Each of these opens a mega-dropdown of subjects (see subjects.ts).
+// Each of these opens a subject -> exam board flyout (see subjects.ts).
+// HUB is intentionally excluded — it lives in secondaryMenu (hamburger)
+// instead, since it isn't an exam level with subjects of its own.
 export const levelNav: NavItem[] = [
-  { label: "HUB", href: "/hub" },
   { label: "GCSE", href: "/gcse" },
   { label: "IGCSE", href: "/igcse" },
   { label: "O LEVEL", href: "/o-level" },

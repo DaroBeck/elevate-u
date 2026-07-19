@@ -1,3 +1,5 @@
+import { Briefcase, Camera, MessageCircle, Music2 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { levelNav, secondaryMenu } from "@/lib/navigation";
 
@@ -6,6 +8,16 @@ const companyLinks = secondaryMenu.filter((item) =>
     item.href,
   ),
 );
+
+// Placeholder icons — lucide-react no longer ships brand/logo glyphs, so
+// these stand in for Instagram/TikTok/LinkedIn/Reddit until real brand
+// icons or account links are ready.
+const socialLinks: { label: string; href: string; icon: LucideIcon }[] = [
+  { label: "Instagram", href: "https://instagram.com", icon: Camera },
+  { label: "TikTok", href: "https://tiktok.com", icon: Music2 },
+  { label: "LinkedIn", href: "https://linkedin.com", icon: Briefcase },
+  { label: "Reddit", href: "https://reddit.com", icon: MessageCircle },
+];
 
 export function Footer() {
   return (
@@ -65,11 +77,34 @@ export function Footer() {
               </Link>
             </li>
           </ul>
+
+          <p className="mt-6 font-semibold text-foreground">Follow us</p>
+          <ul className="mt-3 flex gap-2">
+            {socialLinks.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex size-9 items-center justify-center rounded-full border border-white/15 text-secondary transition-colors hover:border-accent hover:text-accent"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <div className="mx-auto mt-10 max-w-6xl border-t border-white/10 pt-6 text-xs text-secondary">
-        &copy; {new Date().getFullYear()} ElevateU. All rights reserved.
+      <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center gap-3 border-t border-white/10 pt-6 text-xs text-secondary sm:flex-row sm:justify-between">
+        <p>&copy; {new Date().getFullYear()} ElevateU. All rights reserved.</p>
+        <Link
+          href="/contact"
+          className="font-semibold text-accent hover:text-accent/80"
+        >
+          Missing Something? Let us know →
+        </Link>
       </div>
     </footer>
   );

@@ -1,0 +1,449 @@
+"use client";
+
+import { ArrowDown, ArrowUp, Plus, RefreshCw, Trash2, Upload, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
+import {
+  makeCourseSubtopic,
+  makeCourseTopic,
+  makeLesson,
+  toEmbedUrl,
+  type CourseLesson,
+  type CourseResource,
+  type CourseTopic,
+  type CourseSubtopic,
+} from "@/lib/course";
+import { reconcileToScheme, type SchemeNode } from "@/lib/schemeSync";
+import { saveCourse, uploadCourseResource, type ActionResult } from "../actions";
+
+const field =
+  "w-full rounded-lg border border-white/15 bg-primary px-3 py-2 text-sm text-foreground placeholder:text-secondary/70 focus:border-accent focus:outline-none";
+
+function moveInArray<T>(arr: T[], i: number, dir: -1 | 1): T[] {
+  const j = i + dir;
+  if (j < 0 || j >= arr.length) return arr;
+  const next = [...arr];
+  [next[i], next[j]] = [next[j], next[i]];
+  return next;
+}
+
+export function CourseEditor({
+  level,
+  subjectSlug,
+  boardCode,
+  initialTopics,
+  schemeNodes,
+}: {
+  level: string;
+  subjectSlug: string;
+  boardCode: string;
+  initialTopics: CourseTopic[];
+  schemeNodes: SchemeNode[];
+}) {
+  const router = useRouter();
+  const [topics, setTopics] = useState<CourseTopic[]>(initialTopics);
+  const [selectedId, setSelectedId] = useState<string | null>(
+    initialTopics[0]?.subtopics[0]?.lessons[0]?.id ?? null,
+  );
+  const [syncMsg, setSyncMsg] = useState("");
+
+  const [state, formAction, pending] = useActionState(
+    async (_prev: ActionResult | null, formData: FormData) =>
+      saveCourse(formData),
+    null,
+  );
+  useEffect(() => {
+    if (state?.ok) router.refresh();
+  }, [state, router]);
+
+  const selected =
+    topics
+      .flatMap((t) => t.subtopics)
+      .flatMap((s) => s.lessons)
+      .find((l) => l.id === selectedId) ?? null;
+
+  // Update a topic in place.
+  function setTopic(topicId: string, fn: (t: CourseTopic) => CourseTopic) {
+    setTopics((ts) => ts.map((t) => (t.id === topicId ? fn(t) : t)));
+  }
+  function patchLesson(lessonId: string, changes: Partial<CourseLesson>) {
+    setTopics((ts) =>
+      ts.map((t) => ({
+        ...t,
+        subtopics: t.subtopics.map((s) => ({
+          ...s,
+          lessons: s.lessons.map((l) =>
+            l.id === lessonId ? { ...l, ...changes } : l,
+          ),
+        })),
+      })),
+    );
+  }
+  function syncFromScheme() {
+    if (schemeNodes.length === 0) {
+      setSyncMsg("No scheme-of-work topics found for this subject yet.");
+      return;
+    }
+    setTopics((ts) => reconcileToScheme(ts, schemeNodes, (id, title): CourseSubtopic => ({ id, title, lessons: [] }), (id, title, subtopics) => ({ id, title, subtopics })));
+    setSyncMsg("Synced topics & subtopics from the scheme of work.");
+  }
+
+  return (
+    <form action={formAction} className="mt-4">
+      <input type="hidden" name="level" value={level} />
+      <input type="hidden" name="subjectSlug" value={subjectSlug} />
+      <input type="hidden" name="boardCode" value={boardCode} />
+      <input type="hidden" name="topics" value={JSON.stringify(topics)} />
+
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={syncFromScheme}
+          className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/20 transition-colors"
+        >
+          <RefreshCw className="size-4" aria-hidden="true" />
+          Sync from scheme of work
+        </button>
+        {syncMsg && <span className="text-xs text-secondary">{syncMsg}</span>}
+      </div>
+
+      <div className="mt-4 grid gap-5 lg:grid-cols-[320px_1fr]">
+        {/* Outline: topics → subtopics → lessons */}
+        <div className="lg:sticky lg:top-6 lg:self-start">
+          <p className="mb-2 text-sm font-semibold text-foreground">
+            Topics · subtopics · lessons
+          </p>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-2">
+            {topics.length === 0 && (
+              <p className="px-2 py-4 text-center text-xs text-secondary">
+                No topics yet — sync from the scheme of work or add your own.
+              </p>
+            )}
+            {topics.map((topic, ti) => (
+              <div key={topic.id} className="mb-2 last:mb-0">
+                <div className="flex items-center gap-1">
+                  <input
+                    value={topic.title}
+                    onChange={(e) =>
+                      setTopic(topic.id, (t) => ({ ...t, title: e.target.value }))
+                    }
+                    placeholder="Topic title"
+                    className="w-full rounded-lg bg-transparent px-2 py-1.5 text-sm font-semibold text-foreground placeholder:text-secondary/60 focus:bg-primary focus:outline-none"
+                  />
+                  <MiniBtn label="Move topic up" disabled={ti === 0} onClick={() => setTopics((ts) => moveInArray(ts, ti, -1))}>
+                    <ArrowUp className="size-3.5" aria-hidden="true" />
+                  </MiniBtn>
+                  <MiniBtn label="Move topic down" disabled={ti === topics.length - 1} onClick={() => setTopics((ts) => moveInArray(ts, ti, 1))}>
+                    <ArrowDown className="size-3.5" aria-hidden="true" />
+                  </MiniBtn>
+                  <MiniBtn label="Delete topic" danger onClick={() => setTopics((ts) => ts.filter((t) => t.id !== topic.id))}>
+                    <Trash2 className="size-3.5" aria-hidden="true" />
+                  </MiniBtn>
+                </div>
+
+                <div className="mt-1 space-y-2 border-l border-white/10 pl-2">
+                  {topic.subtopics.map((sub, si) => (
+                    <div key={sub.id}>
+                      <div className="flex items-center gap-1">
+                        <input
+                          value={sub.title}
+                          onChange={(e) =>
+                            setTopic(topic.id, (t) => ({
+                              ...t,
+                              subtopics: t.subtopics.map((s) =>
+                                s.id === sub.id ? { ...s, title: e.target.value } : s,
+                              ),
+                            }))
+                          }
+                          placeholder="Subtopic title"
+                          className="w-full rounded-lg bg-transparent px-2 py-1 text-xs font-semibold uppercase tracking-wide text-secondary placeholder:text-secondary/50 focus:bg-primary focus:text-foreground focus:outline-none"
+                        />
+                        <MiniBtn label="Move subtopic up" disabled={si === 0} onClick={() => setTopic(topic.id, (t) => ({ ...t, subtopics: moveInArray(t.subtopics, si, -1) }))}>
+                          <ArrowUp className="size-3.5" aria-hidden="true" />
+                        </MiniBtn>
+                        <MiniBtn label="Move subtopic down" disabled={si === topic.subtopics.length - 1} onClick={() => setTopic(topic.id, (t) => ({ ...t, subtopics: moveInArray(t.subtopics, si, 1) }))}>
+                          <ArrowDown className="size-3.5" aria-hidden="true" />
+                        </MiniBtn>
+                        <MiniBtn label="Delete subtopic" danger onClick={() => setTopic(topic.id, (t) => ({ ...t, subtopics: t.subtopics.filter((s) => s.id !== sub.id) }))}>
+                          <Trash2 className="size-3.5" aria-hidden="true" />
+                        </MiniBtn>
+                      </div>
+
+                      <ul className="mt-0.5 space-y-0.5 border-l border-white/10 pl-2">
+                        {sub.lessons.map((lesson, li) => (
+                          <li key={lesson.id} className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedId(lesson.id)}
+                              className={`flex-1 truncate rounded-lg px-2 py-1.5 text-left text-sm transition-colors ${
+                                selectedId === lesson.id
+                                  ? "bg-accent/15 font-medium text-accent"
+                                  : "text-secondary hover:bg-white/5 hover:text-foreground"
+                              }`}
+                            >
+                              {lesson.title || "Untitled"}
+                            </button>
+                            <MiniBtn label="Move lesson up" disabled={li === 0} onClick={() => setTopic(topic.id, (t) => ({ ...t, subtopics: t.subtopics.map((s) => (s.id === sub.id ? { ...s, lessons: moveInArray(s.lessons, li, -1) } : s)) }))}>
+                              <ArrowUp className="size-3.5" aria-hidden="true" />
+                            </MiniBtn>
+                            <MiniBtn label="Move lesson down" disabled={li === sub.lessons.length - 1} onClick={() => setTopic(topic.id, (t) => ({ ...t, subtopics: t.subtopics.map((s) => (s.id === sub.id ? { ...s, lessons: moveInArray(s.lessons, li, 1) } : s)) }))}>
+                              <ArrowDown className="size-3.5" aria-hidden="true" />
+                            </MiniBtn>
+                            <MiniBtn label="Delete lesson" danger onClick={() => {
+                              setTopic(topic.id, (t) => ({ ...t, subtopics: t.subtopics.map((s) => (s.id === sub.id ? { ...s, lessons: s.lessons.filter((l) => l.id !== lesson.id) } : s)) }));
+                              if (selectedId === lesson.id) setSelectedId(null);
+                            }}>
+                              <Trash2 className="size-3.5" aria-hidden="true" />
+                            </MiniBtn>
+                          </li>
+                        ))}
+                        <li>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const lesson = makeLesson();
+                              setTopic(topic.id, (t) => ({ ...t, subtopics: t.subtopics.map((s) => (s.id === sub.id ? { ...s, lessons: [...s.lessons, lesson] } : s)) }));
+                              setSelectedId(lesson.id);
+                            }}
+                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-secondary hover:text-accent transition-colors"
+                          >
+                            <Plus className="size-3.5" aria-hidden="true" /> Add lesson
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => setTopic(topic.id, (t) => ({ ...t, subtopics: [...t.subtopics, makeCourseSubtopic()] }))}
+                    className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-secondary hover:text-accent transition-colors"
+                  >
+                    <Plus className="size-3.5" aria-hidden="true" /> Add subtopic
+                  </button>
+                </div>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => setTopics((ts) => [...ts, makeCourseTopic()])}
+              className="mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/15 px-3 py-2 text-sm font-semibold text-secondary hover:border-accent hover:text-accent transition-colors"
+            >
+              <Plus className="size-4" aria-hidden="true" /> Add topic
+            </button>
+          </div>
+        </div>
+
+        {/* Lesson content */}
+        <div>
+          {selected ? (
+            <LessonEditor
+              lesson={selected}
+              level={level}
+              subjectSlug={subjectSlug}
+              boardCode={boardCode}
+              onPatch={(changes) => patchLesson(selected.id, changes)}
+            />
+          ) : (
+            <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-16 text-center text-sm text-secondary">
+              Select a lesson on the left to add its video and resources.
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          disabled={pending}
+          className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-primary hover:bg-accent/90 disabled:opacity-60 transition-colors"
+        >
+          {pending ? "Saving…" : "Save course"}
+        </button>
+        {state && !state.ok && (
+          <span className="text-sm text-gold" role="status">{state.message}</span>
+        )}
+        {state?.ok && (
+          <span className="text-sm text-accent" role="status">{state.message}</span>
+        )}
+      </div>
+    </form>
+  );
+}
+
+function LessonEditor({
+  lesson,
+  level,
+  subjectSlug,
+  boardCode,
+  onPatch,
+}: {
+  lesson: CourseLesson;
+  level: string;
+  subjectSlug: string;
+  boardCode: string;
+  onPatch: (changes: Partial<CourseLesson>) => void;
+}) {
+  const embed = toEmbedUrl(lesson.videoUrl);
+  const resources = lesson.resources;
+
+  function setResource(i: number, changes: Partial<CourseResource>) {
+    onPatch({
+      resources: resources.map((r, idx) => (idx === i ? { ...r, ...changes } : r)),
+    });
+  }
+
+  return (
+    <div className="space-y-5">
+      <label className="block text-sm">
+        <span className="mb-1 block text-secondary">Lesson title</span>
+        <input
+          value={lesson.title}
+          onChange={(e) => onPatch({ title: e.target.value })}
+          placeholder="e.g. 1.1.1 Introduction"
+          className={field}
+        />
+      </label>
+
+      <div>
+        <p className="mb-2 text-sm font-semibold text-foreground">
+          Video{" "}
+          <span className="font-normal text-secondary">
+            (YouTube, Vimeo, Drive… — embedded, non-downloadable)
+          </span>
+        </p>
+        <input
+          value={lesson.videoUrl ?? ""}
+          onChange={(e) => onPatch({ videoUrl: e.target.value || undefined })}
+          placeholder="Paste a video link"
+          className={field}
+        />
+        {embed ? (
+          <div className="mt-3 aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+            <iframe src={embed} title={lesson.title} className="h-full w-full" allowFullScreen />
+          </div>
+        ) : lesson.videoUrl ? (
+          <p className="mt-2 text-xs text-gold">Couldn&apos;t recognise that video link.</p>
+        ) : null}
+      </div>
+
+      <label className="block text-sm">
+        <span className="mb-1 block text-secondary">Short description (optional)</span>
+        <textarea
+          value={lesson.description ?? ""}
+          onChange={(e) => onPatch({ description: e.target.value || undefined })}
+          rows={3}
+          placeholder="A sentence or two about this lesson…"
+          className={`${field} leading-relaxed`}
+        />
+      </label>
+
+      <div>
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-semibold text-foreground">Resources</p>
+          <button
+            type="button"
+            onClick={() => onPatch({ resources: [...resources, { label: "", url: "" }] })}
+            className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors"
+          >
+            <Plus className="size-3.5" aria-hidden="true" /> Add resource
+          </button>
+        </div>
+        {resources.length === 0 ? (
+          <p className="mt-1 text-xs text-secondary">
+            Optional — worksheets, slides, links shown under the video.
+          </p>
+        ) : (
+          <div className="mt-3 space-y-2">
+            {resources.map((res, i) => (
+              <ResourceRow
+                key={i}
+                res={res}
+                level={level}
+                subjectSlug={subjectSlug}
+                boardCode={boardCode}
+                onChange={(changes) => setResource(i, changes)}
+                onRemove={() => onPatch({ resources: resources.filter((_, idx) => idx !== i) })}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ResourceRow({
+  res,
+  level,
+  subjectSlug,
+  boardCode,
+  onChange,
+  onRemove,
+}: {
+  res: CourseResource;
+  level: string;
+  subjectSlug: string;
+  boardCode: string;
+  onChange: (changes: Partial<CourseResource>) => void;
+  onRemove: () => void;
+}) {
+  const [uploading, setUploading] = useState(false);
+
+  async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setUploading(true);
+    const fd = new FormData();
+    fd.set("file", file);
+    fd.set("level", level);
+    fd.set("subjectSlug", subjectSlug);
+    fd.set("boardCode", boardCode);
+    const result = await uploadCourseResource(fd);
+    setUploading(false);
+    if (result.ok && result.url) onChange({ url: result.url, label: res.label || file.name });
+  }
+
+  return (
+    <div className="grid items-center gap-2 sm:grid-cols-[1fr_1fr_auto_auto]">
+      <input value={res.label} onChange={(e) => onChange({ label: e.target.value })} placeholder="Label (e.g. Worksheet)" className={field} />
+      <input value={res.url} onChange={(e) => onChange({ url: e.target.value })} placeholder="Link, or upload →" className={field} />
+      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors">
+        <Upload className="size-3.5" aria-hidden="true" />
+        {uploading ? "…" : "Upload"}
+        <input type="file" onChange={onPick} disabled={uploading} className="hidden" />
+      </label>
+      <button type="button" onClick={onRemove} aria-label="Remove resource" className="rounded-full p-1.5 text-secondary hover:bg-red-400/10 hover:text-red-400 transition-colors">
+        <X className="size-4" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+function MiniBtn({
+  label,
+  onClick,
+  disabled,
+  danger,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+  danger?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      className={`shrink-0 rounded p-1 text-secondary transition-colors disabled:opacity-30 ${
+        danger ? "hover:bg-red-400/10 hover:text-red-400" : "hover:bg-white/10 hover:text-foreground"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}

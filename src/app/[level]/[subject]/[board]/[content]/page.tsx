@@ -1,0 +1,249 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  examBoardsFor,
+  levelLabels,
+  resolveSubjectForLevel,
+  type Level,
+} from "@/lib/subjects";
+import { ArrowUpRight, Download } from "lucide-react";
+import { isClerkConfigured } from "@/lib/clerk";
+import { findContentType } from "@/lib/subjectContent";
+import { getDisplayPastPapers } from "@/lib/pastPapersStore";
+import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
+import { ManageGradeBoundariesLink } from "@/components/pastpapers/ManageGradeBoundariesLink";
+import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
+import { PastPapersView } from "@/components/pastpapers/PastPapersView";
+import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
+import { getDisplayCourse } from "@/lib/courseStore";
+import { getDisplayTopicalQuestions } from "@/lib/topicalQuestionsStore";
+import {
+  getDisplayMastery,
+  getUserCorrectQuestionIds,
+  getUserXp,
+} from "@/lib/masteryStore";
+import { toPublicMastery } from "@/lib/mastery";
+import { getMembershipTier } from "@/lib/membership.server";
+import { currentUser } from "@clerk/nextjs/server";
+import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
+import { CourseView } from "@/components/course/CourseView";
+import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
+import { MasteryView } from "@/components/mastery/MasteryView";
+
+function isLevel(value: string): value is Level {
+  return value in levelLabels;
+}
+
+type PageParams = { level: string; subject: string; board: string; content: string };
+
+function resolveParams({ level, subject, board, content }: PageParams) {
+  if (!isLevel(level)) return null;
+  const subjectName = resolveSubjectForLevel(level, subject);
+  if (!subjectName) return null;
+  const examBoard = examBoardsFor(level, subjectName).find((b) => b.code === board);
+  if (!examBoard) return null;
+  const contentType = findContentType(content);
+  if (!contentType) return null;
+  return { level, subjectName, examBoard, contentType };
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<PageParams>;
+}): Promise<Metadata> {
+  const resolved = resolveParams(await params);
+  if (!resolved) return {};
+  const { subjectName, examBoard, contentType } = resolved;
+  return {
+    title: `${contentType.label} | ${examBoard.name} ${subjectName} | ElevateU`,
+  };
+}
+
+export default async function SubjectContentPage({
+  params,
+}: {
+  params: Promise<PageParams>;
+}) {
+  const { level, subject, board } = await params;
+  const resolved = resolveParams(await params);
+  if (!resolved) notFound();
+
+  const { subjectName, examBoard, contentType } = resolved;
+  const levelLabel = levelLabels[resolved.level];
+  const isPastPapers = contentType.slug === "past-papers";
+  const isGradeBoundaries = contentType.slug === "grade-boundaries";
+  const isRevisionNotes = contentType.slug === "revision-notes";
+  const isCourse = contentType.slug === "full-course";
+  const isTopicalQuestions = contentType.slug === "topical-questions";
+  const isSubjectMastery = contentType.slug === "subject-mastery";
+  const gradeBoundaryDocs = isGradeBoundaries
+    ? await getGradeBoundaryDocs(level, subject, board)
+    : [];
+  const revisionNotes = isRevisionNotes
+    ? await getDisplayRevisionNotes(level, subject, board)
+    : null;
+  const course = isCourse ? await getDisplayCourse(level, subject, board) : null;
+  const topicalQuestions = isTopicalQuestions
+    ? await getDisplayTopicalQuestions(level, subject, board)
+    : null;
+
+  const mastery = isSubjectMastery
+    ? await getDisplayMastery(level, subject, board)
+    : null;
+  const masteryUser =
+    isSubjectMastery && isClerkConfigured ? await currentUser() : null;
+  const masteryCorrectIds = isSubjectMastery
+    ? await getUserCorrectQuestionIds(masteryUser?.id ?? null, level, subject, board)
+    : [];
+  const masteryXp = isSubjectMastery
+    ? await getUserXp(masteryUser?.id ?? null)
+    : { total: 0, weekly: 0 };
+  const membershipTier =
+    isRevisionNotes || isSubjectMastery ? await getMembershipTier() : "free";
+  // Strip answers + tier-locked questions before anything reaches the browser.
+  const masteryPublic =
+    isSubjectMastery && mastery
+      ? toPublicMastery(mastery, membershipTier)
+      : null;
+
+  // AS and A Level share papers, so cross-link the two when the board offers
+  // both — the AS page points at the A-Level papers and vice versa.
+  let relatedLink: { href: string; label: string } | undefined;
+  if (isPastPapers) {
+    if (
+      level === "as-level" &&
+      examBoardsFor("a-level", subjectName).some((b) => b.code === board)
+    ) {
+      relatedLink = {
+        href: `/a-level/${subject}/${board}/past-papers`,
+        label: "View A-Level papers",
+      };
+    } else if (
+      level === "a-level" &&
+      examBoardsFor("as-level", subjectName).some((b) => b.code === board)
+    ) {
+      relatedLink = {
+        href: `/as-level/${subject}/${board}/past-papers`,
+        label: "View AS papers",
+      };
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
+      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-secondary">
+        <Link href={`/${level}`} className="hover:text-foreground">
+          {levelLabel}
+        </Link>
+        <span className="mx-2">/</span>
+        <Link
+          href={`/${level}/${subject}/${board}`}
+          className="hover:text-foreground"
+        >
+          {level === "ap" ? subjectName : `${subjectName} — ${examBoard.name}`}
+        </Link>
+        <span className="mx-2">/</span>
+        <span className="text-foreground">{contentType.label}</span>
+      </nav>
+
+      <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        {contentType.label}
+      </h1>
+      <p className="mt-2 text-sm text-secondary sm:text-base">
+        {level === "ap"
+          ? `${subjectName} — ${contentType.description}`
+          : `${examBoard.name} ${levelLabel} ${subjectName} — ${contentType.description}`}
+      </p>
+
+      {isSubjectMastery && masteryPublic ? (
+        <MasteryView
+          mastery={masteryPublic.mastery}
+          tier={membershipTier}
+          lockedCount={masteryPublic.lockedCount}
+          nextTier={masteryPublic.nextTier}
+          target={{ level, subjectSlug: subject, boardCode: board }}
+          initialCorrectIds={masteryCorrectIds}
+          initialXp={masteryXp.total}
+          signedIn={Boolean(masteryUser)}
+        />
+      ) : isTopicalQuestions && topicalQuestions ? (
+        <TopicalQuestionsView
+          data={topicalQuestions}
+          subjectName={subjectName}
+          boardName={level === "ap" ? "" : examBoard.name}
+        />
+      ) : isCourse && course ? (
+        <CourseView
+          course={course}
+          subjectName={subjectName}
+          boardName={level === "ap" ? "" : examBoard.name}
+        />
+      ) : isRevisionNotes && revisionNotes ? (
+        <RevisionNotesView
+          notes={revisionNotes}
+          tier={membershipTier}
+          subjectName={subjectName}
+          boardName={level === "ap" ? "" : examBoard.name}
+        />
+      ) : isPastPapers ? (
+        <>
+          {isClerkConfigured && (
+            <ManagePapersLink level={level} subject={subject} board={board} />
+          )}
+          <PastPapersView
+            data={await getDisplayPastPapers(level, subject, board)}
+            storageKey={`${level}/${subject}/${board}`}
+            relatedLink={relatedLink}
+          />
+        </>
+      ) : isGradeBoundaries ? (
+        <>
+          {isClerkConfigured && (
+            <div>
+              <ManageGradeBoundariesLink
+                level={level}
+                subject={subject}
+                board={board}
+              />
+            </div>
+          )}
+          {gradeBoundaryDocs.length > 0 ? (
+            <div className="mt-6 flex flex-col gap-2">
+              {gradeBoundaryDocs.map((doc, i) => (
+                <a
+                  key={doc.id}
+                  href={doc.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  <span className="flex items-center gap-2">
+                    <Download className="size-4" aria-hidden="true" />
+                    {gradeBoundaryDocs.length > 1
+                      ? `Grade Boundaries (${i + 1})`
+                      : "Grade Boundaries"}
+                  </span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
+              <p className="text-sm text-secondary">
+                Grade boundaries for {subjectName} are coming soon.
+              </p>
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
+          <p className="text-sm text-secondary">
+            {contentType.label} for {subjectName} are coming soon.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}

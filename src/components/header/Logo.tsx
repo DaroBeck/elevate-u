@@ -11,12 +11,12 @@ export function Logo() {
       <Image
         src="/branding/logo.png"
         alt="ElevateU logo"
-        width={40}
-        height={34}
+        width={64}
+        height={54}
         priority
-        className="h-8 w-auto sm:h-9"
+        className="h-14 w-auto sm:h-16"
       />
-      <span className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
+      <span className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
         ElevateU
       </span>
     </Link>

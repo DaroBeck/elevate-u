@@ -9,14 +9,27 @@ export function LockedLink({
   item: NavItem;
   className?: string;
 }) {
+  // Locked items are "coming soon" — they show the padlock but don't navigate
+  // anywhere (there's no page behind them yet), so render a non-interactive
+  // row instead of a link.
+  if (item.locked) {
+    return (
+      <div
+        aria-disabled="true"
+        title="Coming soon"
+        className={`flex cursor-not-allowed items-center gap-2 rounded-md px-2 py-1.5 text-sm text-secondary/60 ${className}`}
+      >
+        <Lock className="size-3.5 text-gold shrink-0" aria-hidden="true" />
+        <span>{item.label}</span>
+      </div>
+    );
+  }
+
   return (
     <Link
       href={item.href}
       className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors ${className}`}
     >
-      {item.locked && (
-        <Lock className="size-3.5 text-gold shrink-0" aria-hidden="true" />
-      )}
       <span>{item.label}</span>
     </Link>
   );

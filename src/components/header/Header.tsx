@@ -2,15 +2,16 @@
 
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { levelNav, otherDropdown } from "@/lib/navigation";
+import { levelNav } from "@/lib/navigation";
 import { AuthControls } from "./AuthControls";
 import { DesktopSecondaryMenu } from "./DesktopSecondaryMenu";
 import { LevelSubjectsMenu } from "./LevelSubjectsMenu";
-import { LockedLink } from "./LockedLink";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavDropdown } from "./NavDropdown";
+import { OtherDropdownContent } from "./OtherDropdownContent";
 import { SearchBar } from "./SearchBar";
+import { StaffViewButton } from "./StaffViewButton";
 
 export function Header({ authEnabled }: { authEnabled: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,12 +32,12 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
 
   return (
     <header className="sticky top-0 z-50 bg-primary border-b border-white/10">
-      <div className="flex h-16 items-center gap-2 px-2 sm:px-4">
+      <div className="flex h-28 items-center gap-2 pl-6 sm:pl-12 pr-2 sm:pr-4">
         <Logo />
 
         <nav
           aria-label="Exam levels"
-          className="hidden lg:flex items-center gap-0.5 ml-6"
+          className="hidden lg:flex items-center gap-0.5 ml-10"
         >
           {levelNav.map((item) => (
             <NavDropdown key={item.href} label={item.label}>
@@ -44,19 +45,16 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
             </NavDropdown>
           ))}
           <NavDropdown label="OTHER">
-            <div className="flex w-56 flex-col">
-              {otherDropdown.map((item) => (
-                <LockedLink key={item.href} item={item} />
-              ))}
-            </div>
+            <OtherDropdownContent />
           </NavDropdown>
         </nav>
 
-        <div className="hidden lg:block ml-4 w-64 xl:w-80">
+        <div className="hidden lg:block ml-4 w-44 xl:w-56">
           <SearchBar />
         </div>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3 pr-2 sm:pr-4">
+          {authEnabled && <StaffViewButton />}
           <AuthControls authEnabled={authEnabled} variant="desktop" />
 
           <div ref={hamburgerWrapRef} className="relative">

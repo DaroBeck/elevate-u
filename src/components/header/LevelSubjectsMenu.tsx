@@ -1,5 +1,75 @@
+"use client";
+
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { gcseSubjects, slugify } from "@/lib/subjects";
+import { useRef, useState } from "react";
+import {
+  apCategories,
+  examBoardsFor,
+  ibGroups,
+  ibLevelsFor,
+  levelHasOtherSubjectsEntry,
+  slugify,
+  subjectDisplayLabel,
+  subjectsForLevel,
+  type Level,
+} from "@/lib/subjects";
+import { useNavDropdownClose } from "./NavDropdown";
+
+type MenuLink = { label: string; href: string };
+// An entry in the flyout: either a direct link (label + links=[]/directHref)
+// or a subject with a small set of sub-links (e.g. IB's SL/HL).
+type MenuEntry = { label: string; directHref?: string; links: MenuLink[] };
+type MenuGroup = { key: string; label: string; entries: MenuEntry[] };
+
+// The menu is two-pane: a list of groups and a side flyout of the active
+// group's entries.
+//   • Most levels: group = subject, entries = its exam boards (direct links).
+//   • AP: group = category, entries = AP subjects (direct links).
+//   • IB: group = IB group, entries = subjects, each with SL/HL sub-links
+//     (or a direct link for DP Core components).
+function buildGroups(level: Level, levelHref: string): MenuGroup[] {
+  if (level === "ap") {
+    return apCategories.map((category) => ({
+      key: category.name,
+      label: category.name,
+      entries: category.subjects.map((subject) => ({
+        label: subject,
+        directHref: `/ap/${slugify(subject)}/collegeboard`,
+        links: [],
+      })),
+    }));
+  }
+  if (level === "ib") {
+    return ibGroups.map((group) => ({
+      key: group.name,
+      label: group.name,
+      entries: group.subjects.map((subject) => {
+        const boards = ibLevelsFor(subject.name);
+        const slug = slugify(subject.name);
+        if (boards.length === 1 && boards[0].code === "core") {
+          return { label: subject.name, directHref: `/ib/${slug}/core`, links: [] };
+        }
+        return {
+          label: subject.name,
+          links: boards.map((board) => ({
+            label: board.name,
+            href: `/ib/${slug}/${board.code}`,
+          })),
+        };
+      }),
+    }));
+  }
+  return subjectsForLevel(level).map((subject) => ({
+    key: subject,
+    label: subjectDisplayLabel(level, subject),
+    entries: examBoardsFor(level, subject).map((board) => ({
+      label: board.name,
+      directHref: `${levelHref}/${slugify(subject)}/${board.code}`,
+      links: [],
+    })),
+  }));
+}
 
 export function LevelSubjectsMenu({
   levelHref,
@@ -8,23 +78,118 @@ export function LevelSubjectsMenu({
   levelHref: string;
   levelLabel: string;
 }) {
+  const level = levelHref.slice(1) as Level;
+  const groups = buildGroups(level, levelHref);
+  const showOtherSubjects = levelHasOtherSubjectsEntry(level);
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+  // Vertical offset (px) of the active row, so the flyout can sit next to it
+  // rather than always at the top of the menu.
+  const [flyoutTop, setFlyoutTop] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const closeMenu = useNavDropdownClose();
+
+  const activeGroup = groups.find((group) => group.key === activeKey);
+  // IB entries carry SL/HL sub-links, which need a wider, taller flyout.
+  const isNested = level === "ib";
+
+  function toggleGroup(key: string, button: HTMLButtonElement) {
+    if (activeKey === key) {
+      setActiveKey(null);
+      return;
+    }
+    const container = containerRef.current;
+    if (container) {
+      setFlyoutTop(
+        button.getBoundingClientRect().top - container.getBoundingClientRect().top,
+      );
+    }
+    setActiveKey(key);
+  }
+
   return (
-    <div className="grid max-h-96 w-[36rem] grid-cols-3 gap-x-2 gap-y-0.5 overflow-y-auto">
-      {gcseSubjects.map((subject) => (
+    <div ref={containerRef} className="relative flex">
+      <div className="scroll-thin flex max-h-[28rem] w-72 flex-col overflow-y-scroll pr-1">
         <Link
-          key={subject}
-          href={`${levelHref}/${slugify(subject)}`}
-          className="rounded-md px-2 py-1.5 text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors"
+          href={levelHref}
+          onClick={closeMenu}
+          className="mb-1 rounded-md border-b border-white/10 px-2 pb-2 text-sm font-semibold text-accent hover:text-accent/80"
         >
-          {subject}
+          View all {levelLabel} subjects →
         </Link>
-      ))}
-      <Link
-        href={levelHref}
-        className="col-span-3 mt-1 rounded-md border-t border-white/10 px-2 pt-2 text-sm font-semibold text-accent hover:text-accent/80"
-      >
-        View all {levelLabel} subjects →
-      </Link>
+        {groups.map((group) => {
+          const isActive = activeKey === group.key;
+          return (
+            <button
+              key={group.key}
+              type="button"
+              onClick={(e) => toggleGroup(group.key, e.currentTarget)}
+              aria-expanded={isActive}
+              aria-haspopup="true"
+              className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-md px-2 py-1.5 text-left text-sm transition-colors ${
+                isActive
+                  ? "bg-white/10 text-foreground"
+                  : "text-secondary hover:bg-white/5 hover:text-foreground"
+              }`}
+            >
+              {group.label}
+              <ChevronRight
+                className={`size-3.5 shrink-0 ${isActive ? "text-accent" : "text-secondary"}`}
+                aria-hidden="true"
+              />
+            </button>
+          );
+        })}
+        {showOtherSubjects && (
+          <Link
+            href={levelHref}
+            onClick={closeMenu}
+            className="whitespace-nowrap rounded-md px-2 py-1.5 text-left text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors"
+          >
+            Other Subjects (Past Papers only)
+          </Link>
+        )}
+      </div>
+
+      {activeGroup && (
+        <div
+          style={{ top: flyoutTop }}
+          className={`scroll-thin absolute left-full ml-2 max-h-[28rem] overflow-y-auto rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40 ${
+            isNested ? "w-72" : "w-64"
+          }`}
+        >
+          <p className="mb-1 px-2 py-1 text-xs font-semibold uppercase leading-snug tracking-wider text-secondary">
+            {activeGroup.label}
+          </p>
+          {activeGroup.entries.map((entry) =>
+            entry.directHref ? (
+              <Link
+                key={entry.label}
+                href={entry.directHref}
+                onClick={closeMenu}
+                className="block rounded-md px-2 py-1.5 text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors"
+              >
+                {entry.label}
+              </Link>
+            ) : (
+              <div key={entry.label} className="px-2 py-1.5">
+                <p className="text-sm text-foreground">{entry.label}</p>
+                <div className="mt-1 flex flex-wrap gap-1.5">
+                  {entry.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={closeMenu}
+                      className="rounded-md border border-white/15 px-2 py-0.5 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ),
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -8,6 +8,29 @@
   --color-secondary: #cccccc;
   --color-accent: #4a9eff;
   --color-gold: #ffd700;
+
+  /* Theme-aware surfaces — overlay tints that flip in light mode. Use via
+     bg-[var(--surface)] / border-[var(--surface-border)] on components that
+     need to read well in both themes (e.g. the Settings page). */
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+  --surface-border: rgba(255, 255, 255, 0.1);
+  --surface-border-strong: rgba(255, 255, 255, 0.2);
+}
+
+/* Light theme — opt-in via the Appearance toggle (data-theme on <html>). */
+:root[data-theme="light"] {
+  --background: #f4f5fb;
+  --foreground: #0f1230;
+  --color-primary: #f4f5fb;
+  --color-primary-light: #ffffff;
+  --color-secondary: #51557a;
+  --color-accent: #2f6fd6;
+
+  --surface: rgba(15, 18, 48, 0.04);
+  --surface-strong: rgba(15, 18, 48, 0.07);
+  --surface-border: rgba(15, 18, 48, 0.12);
+  --surface-border-strong: rgba(15, 18, 48, 0.22);
 }
 
 @theme inline {
@@ -22,8 +45,58 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Clerk <UserButton /> avatar-menu popover. Its card is always our dark navy,
+   so force readable light-on-dark text regardless of the app's light/dark
+   theme. Targets Clerk's stable cl- classes with !important so it wins over
+   Clerk's own injected styles (which override the appearance.elements classes
+   for this popover). */
+.cl-userButtonPopoverCard {
+  background-color: #0b0b1a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.cl-userButtonPopoverMain,
+.cl-userButtonPopoverFooter {
+  background-color: transparent !important;
+}
+.cl-userButtonPopoverActionButton,
+.cl-userButtonPopoverActionButtonText,
+.cl-userPreviewMainIdentifier,
+.cl-userButtonPopoverActionButton * {
+  color: #f5f5f7 !important;
+}
+.cl-userButtonPopoverActionButtonIcon,
+.cl-userPreviewSecondaryIdentifier {
+  color: #aab0c4 !important;
+}
+.cl-userButtonPopoverActionButton:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background-color: var(--color-accent);
+  border-radius: 9999px;
 }

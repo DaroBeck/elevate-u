@@ -1,7 +1,12 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+
+// Lets items rendered inside a dropdown close it after a selection (e.g. once
+// a subject's exam board is picked).
+const NavDropdownCloseContext = createContext<() => void>(() => {});
+export const useNavDropdownClose = () => useContext(NavDropdownCloseContext);
 
 export function NavDropdown({
   label,
@@ -47,7 +52,9 @@ export function NavDropdown({
       </button>
       {open && (
         <div className="absolute left-0 top-full z-40 mt-1 min-w-56 rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40">
-          {children}
+          <NavDropdownCloseContext.Provider value={() => setOpen(false)}>
+            {children}
+          </NavDropdownCloseContext.Provider>
         </div>
       )}
     </div>

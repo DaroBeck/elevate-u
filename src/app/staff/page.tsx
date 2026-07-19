@@ -1,0 +1,101 @@
+import { Check, X } from "lucide-react";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { isDatabaseConfigured } from "@/lib/prisma";
+import { isStorageConfigured } from "@/lib/storage";
+import {
+  ROLE_DESCRIPTIONS,
+  ROLE_LABELS,
+  can,
+  type Capability,
+} from "@/lib/roles";
+import { getStaffRole } from "@/lib/roles.server";
+
+export const metadata: Metadata = { title: "Staff Overview | ElevateU" };
+
+const CAP_LABELS: { cap: Capability; label: string }[] = [
+  { cap: "create", label: "Add / submit papers and content" },
+  { cap: "edit", label: "Edit existing papers and content" },
+  { cap: "publish", label: "Publish content live" },
+  { cap: "delete", label: "Delete papers and content" },
+  { cap: "manageStaff", label: "Manage staff roles" },
+];
+
+export default async function StaffOverviewPage() {
+  const role = await getStaffRole();
+  // The layout already blocks non-staff, so `role` is non-null here.
+
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-foreground">Overview</h1>
+      <p className="mt-1 text-sm text-secondary">
+        You&apos;re signed in as{" "}
+        <span className="font-semibold text-foreground">
+          {role ? ROLE_LABELS[role] : "Staff"}
+        </span>
+        . {role ? ROLE_DESCRIPTIONS[role] : ""}
+      </p>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <section className="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h2 className="font-bold text-foreground">What you can do</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {CAP_LABELS.map(({ cap, label }) => {
+              const allowed = can(role, cap);
+              return (
+                <li key={cap} className="flex items-center gap-2">
+                  {allowed ? (
+                    <Check className="size-4 text-accent" aria-hidden="true" />
+                  ) : (
+                    <X className="size-4 text-secondary/50" aria-hidden="true" />
+                  )}
+                  <span className={allowed ? "text-foreground" : "text-secondary/60"}>
+                    {label}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h2 className="font-bold text-foreground">Quick links</h2>
+          <div className="mt-3 flex flex-col gap-2">
+            <Link
+              href="/staff/past-papers"
+              className="rounded-lg border border-white/10 px-4 py-3 text-sm font-medium text-foreground hover:border-accent/60 hover:bg-white/5 transition-colors"
+            >
+              Manage past papers →
+            </Link>
+            <Link
+              href="/dashboard/staff/suggestions"
+              className="rounded-lg border border-white/10 px-4 py-3 text-sm font-medium text-foreground hover:border-accent/60 hover:bg-white/5 transition-colors"
+            >
+              Suggestions log →
+            </Link>
+          </div>
+
+          <h2 className="mt-5 font-bold text-foreground">Environment</h2>
+          <ul className="mt-2 space-y-1.5 text-sm">
+            <StatusRow label="Database" ok={isDatabaseConfigured} />
+            <StatusRow label="File storage (R2)" ok={isStorageConfigured} />
+          </ul>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function StatusRow({ label, ok }: { label: string; ok: boolean }) {
+  return (
+    <li className="flex items-center gap-2">
+      <span
+        className={`size-2 rounded-full ${ok ? "bg-accent" : "bg-gold"}`}
+        aria-hidden="true"
+      />
+      <span className="text-secondary">
+        {label}: {ok ? "connected" : "not configured"}
+      </span>
+    </li>
+  );
+}
