@@ -131,6 +131,9 @@ export function combineALevelArchives(full: SubjectPastPapers | undefined, as: S
   };
 }
 
+// Ofqual lists these former AQA AS specifications as withdrawn in August 2021.
+const withdrawnAqaAS = new Set(["accounting", "art-and-design", "design-and-technology", "drama-and-theatre", "english-language-and-literature", "law", "media-studies", "music", "physical-education"]);
+ 
 export function getExactPastPapers(
   level: string,
   subjectSlug: string,
@@ -138,6 +141,12 @@ export function getExactPastPapers(
 ): SubjectPastPapers | undefined {
   const key = `${level}/${subjectSlug}/${boardCode}`;
   const archive = mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]));
+  if (archive && level === "as-level" && boardCode === "aqa" && withdrawnAqaAS.has(subjectSlug)) {
+    archive.archiveNote = "AQA withdrew this AS qualification in 2021. No public question-paper PDFs were verified for it. The separate A Level archive is linked below.";
+  }
+  if (archive && level === "gcse" && boardCode === "aqa" && ["french", "german", "spanish"].includes(subjectSlug)) {
+    archive.archiveNote = "AQA removed public legacy question papers on 1 December 2026. The current specimen resources remain available.";
+  }
   return tagPaperQualification(archive, level) ?? (level === "ib" ? getIbAssessmentGuide(subjectSlug, boardCode) : undefined);
 }
 

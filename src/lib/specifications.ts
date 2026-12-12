@@ -1,3 +1,4 @@
+import auditedSpecRepairs from "./paperArchives/spec-link-repairs.json";
 import sixthFormSpecifications from "./paperArchives/asa-specifications.json";
 import publicSpecificationAdditions from "./paperArchives/public-specifications.json";
 // Links out to exam boards' own official specification / content overview
@@ -1977,7 +1978,8 @@ export function getSpecificationDocs(
   fallbackLabel = "Specification",
 ): SpecDoc[] {
   const route = key(level, subjectSlug, boardCode);
-  const additions = (publicSpecificationAdditions as Readonly<Record<string, SpecDoc[]>>)[route]
+  const additions = (auditedSpecRepairs as Readonly<Record<string, SpecDoc[]>>)[route]
+    ?? (publicSpecificationAdditions as Readonly<Record<string, SpecDoc[]>>)[route]
     ?? (sixthFormSpecifications as Readonly<Record<string, SpecDoc[]>>)[route];
   if (additions?.length) return additions;
   const entry = specificationLinks[route];

@@ -1,0 +1,326 @@
+{
+  "gcse/design-and-technology/wjec": [
+    {
+      "label": "WJEC specification (teaching from 2026)",
+      "url": "https://www.cbac.co.uk/media/ih3n24ej/wjec-gcse-design-and-technology-specification.pdf"
+    }
+  ],
+  "gcse/drama/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Drama/2016/Specification%20and%20sample%20assessments/gcse2016-l12-drama.pdf"
+    }
+  ],
+  "gcse/french/aqa": [
+    {
+      "label": "Specification",
+      "url": "https://cdn.sanity.io/files/p28bar15/green/2ecb565e388d72deda93e71cd52d2a58e75d8727.pdf"
+    },
+    {
+      "label": "8658 legacy specification",
+      "url": "https://www.aqa.org.uk/subjects/french/gcse/french-8658/specification"
+    }
+  ],
+  "gcse/geography/edexcel-a": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/specification-and-sample-assessments/gcse-2016-l12-geography-a-spec.pdf"
+    }
+  ],
+  "gcse/german/aqa": [
+    {
+      "label": "Specification",
+      "url": "https://cdn.sanity.io/files/p28bar15/green/3dfd1f6a05293b67b950b4b2a6dcd35262c7d25d.pdf"
+    },
+    {
+      "label": "8668 legacy specification",
+      "url": "https://www.aqa.org.uk/subjects/german/gcse/german-8668/specification"
+    }
+  ],
+  "gcse/gujarati/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Gujarati/2018/specification-and-sample-assessment-material/specification-gcse2017-l12-gujarati-iss4.pdf"
+    }
+  ],
+  "gcse/history/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/specification-and-sample-assessments/gcse-9-1-history-specification.pdf"
+    }
+  ],
+  "gcse/music/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2016/specification/pearson-edexcel-gcse-9-to-1-in-music-specification-issue4.pdf"
+    }
+  ],
+  "gcse/persian/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Persian/2017/Specification%20and%20Sample%20Assessment%20Material/specification-gcse2017-l12-persian-iss4.pdf"
+    }
+  ],
+  "gcse/physical-education/edexcel": [
+    {
+      "label": "Pearson Edexcel GCSE PE 1PE0 specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2016/Specification%20and%20sample%20assessments/gcse-pe-specification-issue-6.pdf"
+    }
+  ],
+  "gcse/religious-studies/edexcel-a": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Religious%20Studies/2016/Specification%20and%20sample%20assessments/specification-gcse-l1-l2-religious-studies-a-june-2016-draft-4.pdf"
+    }
+  ],
+  "gcse/religious-studies/edexcel-b": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Religious%20Studies/2016/Specification%20and%20sample%20assessments/specification-gcse-l1-l2-religious-studies-b-june-2016-draft-4.pdf"
+    }
+  ],
+  "gcse/spanish/aqa": [
+    {
+      "label": "Specification",
+      "url": "https://cdn.sanity.io/files/p28bar15/green/6214ce31f0fb10cda99ccad8904bee9335ccff07.pdf"
+    },
+    {
+      "label": "8698 legacy specification",
+      "url": "https://www.aqa.org.uk/subjects/spanish/gcse/spanish-8698/specification"
+    }
+  ],
+  "gcse/turkish/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Turkish/2018/Specification-and-sample-assessments/specification-gcse2017-l12-turkish-iss4.pdf"
+    }
+  ],
+  "igcse/accounting/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2017/Specification-and-sample-assessments/ig-accountancy-spec.pdf"
+    },
+    {
+      "label": "Modular Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2023/specification-and-sample-assessments/international-gcse-in-accounting-modular-specification.pdf"
+    }
+  ],
+  "igcse/arabic-first-language/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Arabic%20as%20a%20first%20language/2017/specification-and-sample-assessments/International-GCSE-Arabic-Spec.pdf"
+    }
+  ],
+  "igcse/art-and-design/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Art%20and%20Design/2017/specification-and-sample-assessments/art-design-spec-updated.pdf"
+    }
+  ],
+  "igcse/bangla/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Bangla/2017/Specification%20and%20Sample%20Assessment%20Material/international-gcse-bangla-specification.pdf"
+    }
+  ],
+  "igcse/bangladesh-studies/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Bangladesh%20Studies/2017/specification-and-sample-assessments/international-gcse-Bangladesh_Studies_Specification.pdf"
+    }
+  ],
+  "igcse/business/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Business%20Studies/2017/specification-and-sample-assessments/9781446942765-international-gcse-business-specification.pdf"
+    }
+  ],
+  "igcse/chemistry/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Chemistry/2017/specification-and-sample-assessments/international-gcse-chemistry-2017-specification.pdf"
+    },
+    {
+      "label": "Modular Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Chemistry/2024/specification-and-sample-assessments/international-gcse-chemistry-modular-specification.pdf"
+    }
+  ],
+  "igcse/commerce/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Commerce/2017/specification-and-sample-assessments/international-gcse-Spec-Commerce.pdf"
+    },
+    {
+      "label": "Modular Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Commerce/2023/specification-and-sample-assessments/international-gcse-in-commerce-modular-specification.pdf"
+    }
+  ],
+  "igcse/economics/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Economics/2017/Specification%20and%20SAMS/international-gcse-spec-9781446942789.pdf"
+    },
+    {
+      "label": "Modular Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Economics/2023/specification-and-sample-assessments/international-gcse-in-economics-modular-specification.pdf"
+    }
+  ],
+  "igcse/english-as-2nd-language/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20(as%202nd%20language)/2023/specification-and-sample-assessments/int-gcse-english-esl.pdf"
+    }
+  ],
+  "igcse/english-first-language/edexcel": [
+    {
+      "label": "Linear Specification (English Language A)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Language%20A/2016/Specification%20and%20sample%20assessments/9781446954379-int-gcse-englang-a-iss6-02-02-2023.pdf"
+    },
+    {
+      "label": "Modular Specification (English Language A)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Language%20A/2023/specification-and-sample-assessments/international-gcse-in-english-language-a-modular-specification.pdf"
+    }
+  ],
+  "igcse/english-literature-in-english/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Literature/2016/Specification%20and%20sample%20assessments/international-gcse-english-literature-specification.pdf"
+    },
+    {
+      "label": "Modular Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Literature/2023/specification-and-sample-assessments/international-gcse-in-english-literature-modular-specification.pdf"
+    }
+  ],
+  "igcse/french/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/French/2017/specification-and-sample-assessments/international-gcse-french-specification.pdf"
+    }
+  ],
+  "igcse/further-pure-mathematics/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Further%20Pure%20Mathematics/2016/Specification%20and%20sample%20assessments/international-gcse-in-further-pure-mathematics-spec.pdf"
+    }
+  ],
+  "igcse/geography/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Geography/2017/specification-and-sample-assessments/9781446958360-int-gcse-geog-issue-3.pdf"
+    },
+    {
+      "label": "Modular Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Geography/2023/specification-and-sample-assessments/international-gcse-in-geography-modular-specification.pdf"
+    }
+  ],
+  "igcse/german/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/German/2017/specification-and-sample-assessments/International-GCSE-German-Specification.pdf"
+    }
+  ],
+  "igcse/global-perspectives/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Global%20Citizenship/2017/Specification%20and%20sample%20assessments/international-gcse-global-citizenship-spec.pdf"
+    }
+  ],
+  "igcse/greek-as-a-first-language/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/greek-as-a-first-language/2017/specification-and-sample-assessments/international-gcse-greek-Spec.pdf"
+    }
+  ],
+  "igcse/history/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/History/2017/specification-and-sample-assessments/int-gcse-history-specification.pdf"
+    },
+    {
+      "label": "Modular Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/History/2023/specification-and-sample-assessments/international-gcse-in-history-modular-specification.pdf"
+    }
+  ],
+  "igcse/human-biology/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Human%20Biology/2017/specification-and-sample-assessment/international-gcse-human-biology-2017-spec.pdf"
+    }
+  ],
+  "igcse/information-and-communication-technology/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Information%20and%20Communication%20Technology/2017/Specification%20and%20sample%20assessments/international-gcse-in-ict-spec.pdf"
+    }
+  ],
+  "igcse/islamic-studies/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/islamic-studies/2017/specification-and-sample-assessments/international-gcse-islamic-studies-specification.pdf"
+    }
+  ],
+  "igcse/pakistan-studies/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Pakistan%20Studies/2017/specification-and-sample-assessments/international-gcse-pakistan-studies-specification.pdf"
+    }
+  ],
+  "igcse/physics/edexcel": [
+    {
+      "label": "Linear Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Physics/2017/specification-and-sample-assessments/international-gcse-physics-2017-specification.pdf"
+    },
+    {
+      "label": "Modular Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Physics/2024/specification-and-sample-assessments/international-gcse-physics-modular-specification.pdf"
+    }
+  ],
+  "igcse/religious-studies/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Religious%20Studies/2017/Specification%20and%20sample%20assessments/international-gcse-in-religious-studies.pdf"
+    }
+  ],
+  "igcse/sinhala/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Sinhala/2017/specification-and-sample-assessments/international-gcse-specification-sinhala.pdf"
+    }
+  ],
+  "igcse/spanish-first-language/cambridge": [
+    {
+      "label": "0502 syllabus (2025–27)",
+      "url": "https://www.cambridgeinternational.org/Images/664614-2025-2027-syllabus.pdf"
+    },
+    {
+      "label": "0502 syllabus in Spanish (2025–27)",
+      "url": "https://www.cambridgeinternational.org/Images/664615-2025-2027-syllabus-spanish-version-.pdf"
+    },
+    {
+      "label": "0502 syllabus (2028–29)",
+      "url": "https://www.cambridgeinternational.org/Images/744798-2028-2029-syllabus.pdf"
+    },
+    {
+      "label": "0502 syllabus in Spanish (2028–29)",
+      "url": "https://www.cambridgeinternational.org/Images/744799-2028-2029-syllabus-spanish-version-.pdf"
+    }
+  ],
+  "igcse/spanish-foreign-language/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Spanish/2017/specification-and-sample-assessments/international-gcse-spanish-specification.pdf"
+    }
+  ],
+  "igcse/swahili/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Swahili/2017/specification-and-sample-assessments/international-gcse-swahili-specification.pdf"
+    }
+  ],
+  "igcse/tamil/edexcel": [
+    {
+      "label": "Specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Tamil/2017/specification-and-sample-assessments/international-gcse-in-tamil-specification.pdf"
+    }
+  ]
+}
