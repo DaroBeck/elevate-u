@@ -1,7 +1,7 @@
 "use client";
 
 import { useUser } from "@clerk/nextjs";
-import { ArrowUpRight, ChevronDown, FileText, Settings2 } from "lucide-react";
+import { ArrowUpRight, ChevronDown, FileText, LockKeyhole, Settings2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import type { Block } from "@/lib/contentOverview";
@@ -23,14 +23,30 @@ export function ContentStructure({
 }: {
   chips: SpecChip[];
   blocks: Block[];
-  manage: { level: string; subject: string; board: string };
+  manage?: { level: string; subject: string; board: string };
 }) {
   const [open, setOpen] = useState(false);
+  const hasOverview = blocks.length > 0;
 
   return (
     <div>
       <div className="mt-4 flex flex-wrap gap-2">
         {chips.map((chip) => {
+          const available = chip.kind === "content" ? hasOverview : Boolean(chip.href);
+          if (!available) {
+            return (
+              <button
+                key={chip.label}
+                type="button"
+                disabled
+                className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-4 py-2 text-sm text-secondary"
+              >
+                <LockKeyhole className="size-3.5 text-secondary/65" aria-hidden="true" />
+                {chip.label}
+                <span className="text-xs">(coming soon)</span>
+              </button>
+            );
+          }
           if (chip.kind === "content") {
             return (
               <button
@@ -49,7 +65,7 @@ export function ContentStructure({
               </button>
             );
           }
-          return chip.href ? (
+          return (
             <a
               key={chip.label}
               href={chip.href}
@@ -61,29 +77,19 @@ export function ContentStructure({
               {chip.label}
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
-          ) : (
-            <span
-              key={chip.label}
-              className="flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-secondary"
-            >
-              <FileText className="size-4" aria-hidden="true" />
-              {chip.label}
-              <span className="text-xs text-secondary/70">(coming soon)</span>
-            </span>
           );
         })}
       </div>
 
-      {open && (
-        <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-6">
+      {!hasOverview && manage && (
+        <div className="mt-4">
           <StaffEditLink {...manage} />
-          {blocks.length > 0 ? (
-            <ContentBlocks blocks={blocks} />
-          ) : (
-            <p className="text-sm text-secondary">
-              A content overview is coming soon for this subject.
-            </p>
-          )}
+        </div>
+      )}
+      {open && hasOverview && (
+        <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-6">
+          {manage && <StaffEditLink {...manage} />}
+          <ContentBlocks blocks={blocks} />
         </div>
       )}
     </div>

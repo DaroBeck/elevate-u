@@ -27,6 +27,18 @@ import { slugify } from "@/lib/subjects";
 
 export type ActionResult = { ok: boolean; message: string };
 
+// Staff mutations affect both the resource page and its availability card.
+function revalidateSubjectResource(
+  level: string,
+  subjectSlug: string,
+  boardCode: string,
+  resource: string,
+) {
+  const subjectPath = `/${level}/${subjectSlug}/${boardCode}`;
+  revalidatePath(subjectPath);
+  revalidatePath(`${subjectPath}/${resource}`);
+}
+
 // A document is either an uploaded file (goes to R2) or a pasted URL
 // (e.g. a Google Drive share link). Files take precedence when both are given.
 async function uploadOr(
@@ -203,7 +215,7 @@ export async function createPastPaper(
     return { ok: false, message: describeSaveError(error) };
   }
 
-  revalidatePath(`/${level}/${subjectSlug}/${boardCode}/past-papers`);
+  revalidateSubjectResource(level, subjectSlug, boardCode, "past-papers");
   revalidatePath("/staff/past-papers");
   return {
     ok: true,
@@ -271,6 +283,10 @@ export async function updatePastPaper(
   const boundaries = parseBoundaries(formData);
 
   try {
+    const previous = await prisma.pastPaper.findUnique({
+      where: { id },
+      select: { level: true, subjectSlug: true, boardCode: true },
+    });
     await prisma.pastPaper.update({
       where: { id },
       data: {
@@ -295,6 +311,11 @@ export async function updatePastPaper(
         gradeBoundaries: boundaries,
       },
     });
+    if (previous && (
+      previous.level !== level || previous.subjectSlug !== subjectSlug || previous.boardCode !== boardCode
+    )) {
+      revalidateSubjectResource(previous.level, previous.subjectSlug, previous.boardCode, "past-papers");
+    }
   } catch (error) {
     console.error("updatePastPaper failed:", error);
     return {
@@ -305,7 +326,7 @@ export async function updatePastPaper(
     };
   }
 
-  revalidatePath(`/${level}/${subjectSlug}/${boardCode}/past-papers`);
+  revalidateSubjectResource(level, subjectSlug, boardCode, "past-papers");
   revalidatePath("/staff/past-papers");
   return { ok: true, message: "Paper updated." };
 }
@@ -319,7 +340,8 @@ export async function deletePastPaper(id: string): Promise<ActionResult> {
     return { ok: false, message: "Database not configured." };
   }
   try {
-    await prisma.pastPaper.delete({ where: { id } });
+    const paper = await prisma.pastPaper.delete({ where: { id }, select: { level: true, subjectSlug: true, boardCode: true } });
+    revalidateSubjectResource(paper.level, paper.subjectSlug, paper.boardCode, "past-papers");
   } catch {
     return { ok: false, message: "Delete failed." };
   }
@@ -339,7 +361,8 @@ export async function setPaperPublished(
     return { ok: false, message: "Database not configured." };
   }
   try {
-    await prisma.pastPaper.update({ where: { id }, data: { isPublished } });
+    const paper = await prisma.pastPaper.update({ where: { id }, data: { isPublished }, select: { level: true, subjectSlug: true, boardCode: true } });
+    revalidateSubjectResource(paper.level, paper.subjectSlug, paper.boardCode, "past-papers");
   } catch {
     return { ok: false, message: "Update failed." };
   }
@@ -401,7 +424,7 @@ export async function createGradeBoundary(
     return { ok: false, message: describeSaveError(error) };
   }
 
-  revalidatePath(`/${level}/${subjectSlug}/${boardCode}/grade-boundaries`);
+  revalidateSubjectResource(level, subjectSlug, boardCode, "grade-boundaries");
   revalidatePath("/staff/grade-boundaries");
   return { ok: true, message: "Grade boundaries added." };
 }
@@ -543,7 +566,7 @@ export async function saveMastery(formData: FormData): Promise<ActionResult> {
     return { ok: false, message: describeSaveError(error) };
   }
 
-  revalidatePath(`/${level}/${subjectSlug}/${boardCode}/subject-mastery`);
+  revalidateSubjectResource(level, subjectSlug, boardCode, "subject-mastery");
   revalidatePath("/staff/subject-mastery");
   return { ok: true, message: "Subject Mastery saved." };
 }
@@ -768,7 +791,7 @@ export async function saveTopicalQuestions(
     return { ok: false, message: describeSaveError(error) };
   }
 
-  revalidatePath(`/${level}/${subjectSlug}/${boardCode}/topical-questions`);
+  revalidateSubjectResource(level, subjectSlug, boardCode, "topical-questions");
   revalidatePath("/staff/topical-questions");
   return { ok: true, message: "Topical questions saved." };
 }
@@ -852,7 +875,7 @@ export async function saveCourse(formData: FormData): Promise<ActionResult> {
     return { ok: false, message: describeSaveError(error) };
   }
 
-  revalidatePath(`/${level}/${subjectSlug}/${boardCode}/full-course`);
+  revalidateSubjectResource(level, subjectSlug, boardCode, "full-course");
   revalidatePath("/staff/course");
   return { ok: true, message: "Course saved." };
 }
@@ -968,7 +991,7 @@ export async function saveRevisionNotes(
     return { ok: false, message: describeSaveError(error) };
   }
 
-  revalidatePath(`/${level}/${subjectSlug}/${boardCode}/revision-notes`);
+  revalidateSubjectResource(level, subjectSlug, boardCode, "revision-notes");
   revalidatePath("/staff/revision-notes");
   return { ok: true, message: "Revision notes saved." };
 }
@@ -982,13 +1005,11 @@ export async function deleteGradeBoundary(id: string): Promise<ActionResult> {
     return { ok: false, message: "Database not configured." };
   }
   try {
-    const doc = await prisma.gradeBoundaryDoc.findUnique({ where: { id } });
-    await prisma.gradeBoundaryDoc.delete({ where: { id } });
-    if (doc) {
-      revalidatePath(
-        `/${doc.level}/${doc.subjectSlug}/${doc.boardCode}/grade-boundaries`,
-      );
-    }
+    const doc = await prisma.gradeBoundaryDoc.delete({
+      where: { id },
+      select: { level: true, subjectSlug: true, boardCode: true },
+    });
+    revalidateSubjectResource(doc.level, doc.subjectSlug, doc.boardCode, "grade-boundaries");
   } catch {
     return { ok: false, message: "Delete failed." };
   }
@@ -1091,7 +1112,7 @@ export async function createPastPapersBulk(input: {
     return { ok: false, message: describeSaveError(error) };
   }
 
-  revalidatePath(`/${level}/${subjectSlug}/${boardCode}/past-papers`);
+  revalidateSubjectResource(level, subjectSlug, boardCode, "past-papers");
   revalidatePath("/staff/past-papers");
   return {
     ok: true,
