@@ -1,4 +1,7 @@
 import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
+import { ocrFsmq } from "./paperArchives/ocrFsmq";
+import { aqaFurtherMaths } from "./paperArchives/aqaFurtherMaths";
+import { wjecAdditionalMaths } from "./paperArchives/wjecAdditionalMaths";
 
 // Per-subject past-paper records can link to official public source files or
 // to files the site has permission to host. The static archive is a fallback
@@ -92,6 +95,9 @@ export function pastPaperKey(paper: PastPaper): string {
 // map is kept as an optional fallback/seed source.
 const pastPapers: Record<string, SubjectPastPapers> = {
   "gcse/biology/aqa": aqaGcseBiology,
+  "level-3/additional-maths/ocr": ocrFsmq,
+  "level-2/further-maths/aqa": aqaFurtherMaths,
+  "level-2/additional-maths/wjec": wjecAdditionalMaths,
 };
 
 export function getPastPapers(

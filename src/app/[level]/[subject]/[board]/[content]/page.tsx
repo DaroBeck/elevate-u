@@ -10,6 +10,7 @@ import {
 import { ArrowUpRight, Download } from "lucide-react";
 import { isClerkConfigured } from "@/lib/clerk";
 import { findContentType } from "@/lib/subjectContent";
+import { getPastPapers } from "@/lib/pastPapers";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
 import { ManageGradeBoundariesLink } from "@/components/pastpapers/ManageGradeBoundariesLink";
@@ -73,7 +74,7 @@ export default async function SubjectContentPage({
   const { subjectName, examBoard, contentType } = resolved;
   const levelLabel = levelLabels[resolved.level];
   const isPastPapers = contentType.slug === "past-papers";
-  const isBiologyPilot = isPastPapers && level === "gcse" && subject === "biology" && board === "aqa";
+  const hasVerifiedArchive = isPastPapers && Boolean(getPastPapers(level, subject, board));
   const isGradeBoundaries = contentType.slug === "grade-boundaries";
   const isRevisionNotes = contentType.slug === "revision-notes";
   const isCourse = contentType.slug === "full-course";
@@ -153,7 +154,7 @@ export default async function SubjectContentPage({
         {contentType.label}
       </h1>
       <p className="mt-2 text-sm text-secondary sm:text-base">
-        {isBiologyPilot
+        {hasVerifiedArchive
           ? `${examBoard.name} ${levelLabel} ${subjectName}`
           : level === "ap"
             ? `${subjectName} — ${contentType.description}`
@@ -199,7 +200,7 @@ export default async function SubjectContentPage({
             data={await getDisplayPastPapers(level, subject, board)}
             storageKey={`${level}/${subject}/${board}`}
             relatedLink={relatedLink}
-            pilot={isBiologyPilot}
+            pilot={hasVerifiedArchive}
           />
         </>
       ) : isGradeBoundaries ? (

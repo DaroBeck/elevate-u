@@ -3,7 +3,7 @@
 import { ArrowUpRight, Check, ChevronDown, Clock3, Download, FileText, Link2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
-import { defaultFilters, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection } from "@/lib/paperPractice";
+import { defaultFilters, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFilters } from "@/lib/paperPractice";
 import { TimedPaperSession } from "./TimedPaperSession";
 import {
   gradeForScore,

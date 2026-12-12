@@ -6,9 +6,8 @@ import { getPastPapers, pastPaperKey } from "../src/lib/pastPapers";
 const biology = getPastPapers("gcse", "biology", "aqa")!;
 const all = { group: "", year: "", variant: "", order: "newest" as const };
 
-test("the pilot is limited to standalone AQA GCSE Biology", () => {
+test("the Biology archive remains specific to standalone AQA GCSE Biology", () => {
   assert.ok(biology?.papers.length);
-  assert.equal(getPastPapers("gcse", "chemistry", "aqa"), undefined);
   assert.equal(getPastPapers("gcse", "biology", "edexcel"), undefined);
   assert.equal(getPastPapers("a-level", "biology", "aqa"), undefined);
   const keyed = new Set(biology.papers.map(pastPaperKey));
@@ -57,4 +56,20 @@ test("completion needs a saved score and zero marks counts", () => {
   assert.equal(hasRecordedScore(""), false);
   assert.equal(hasRecordedScore("NaN"), false);
   assert.equal(hasRecordedScore(undefined), false);
+});
+
+test("Level 2 and 3 archives preserve actual specs, with no artificial tiers", () => {
+  const archives = [
+    getPastPapers("level-3", "additional-maths", "ocr"),
+    getPastPapers("level-2", "further-maths", "aqa"),
+    getPastPapers("level-2", "additional-maths", "wjec"),
+  ];
+  for (const archive of archives) {
+    assert.ok(archive && archive.papers.length > 0);
+    assert.ok(archive.papers.every((paper) => !paper.variant && paper.questionPaper?.startsWith("https://")));
+    assert.equal(new Set(archive.papers.map(pastPaperKey)).size, archive.papers.length);
+  }
+  assert.ok(archives[0]?.papers.some((paper) => paper.legacy && paper.year === 2018));
+  assert.ok(archives[1]?.papers.every((paper) => paper.code?.startsWith("8365/")));
+  assert.equal(archives[2]?.papers.filter((paper) => !paper.legacy).length, 6);
 });
