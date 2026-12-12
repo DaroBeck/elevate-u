@@ -1,3 +1,9 @@
+import cambridgeIgcse from "./paperArchives/addons/cambridge-igcse.json";
+import cambridgeOLevel from "./paperArchives/addons/cambridge-o-level.json";
+import edexcelIgcse1 from "./paperArchives/addons/edexcel-igcse-1.json";
+import edexcelIgcse2 from "./paperArchives/addons/edexcel-igcse-2.json";
+import edexcelIgcse3 from "./paperArchives/addons/edexcel-igcse-3.json";
+import oxfordAqaIgcse from "./paperArchives/addons/oxfordaqa-igcse.json";
 import ocrGcseAdditions from "./paperArchives/addons/ocr-gcse.json";
 import edexcelGcseAdditions from "./paperArchives/addons/edexcel-gcse.json";
 import wjecGcseAdditions from "./paperArchives/addons/wjec-gcse.json";
@@ -31,7 +37,7 @@ const pastPapers: Record<string, SubjectPastPapers> = {
 // A smaller enrichment manifest can add newly verified material without having to
 // replace a board's existing archive. Existing score keys remain stable.
 type Catalog = Readonly<Record<string, SubjectPastPapers>>;
-const supplements: Catalog[] = [aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog];
+const supplements: Catalog[] = [aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog];
 
 export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefined>): SubjectPastPapers | undefined {
   const active = archives.filter((archive): archive is SubjectPastPapers => Boolean(archive));

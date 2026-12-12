@@ -39,6 +39,7 @@ export const examBoardsByLevel: Record<Level, ExamBoard[]> = {
   igcse: [
     { code: "cambridge", name: "Cambridge" },
     { code: "edexcel", name: "Edexcel" },
+    { code: "oxfordaqa", name: "OxfordAQA" },
   ],
   "o-level": [{ code: "cambridge", name: "Cambridge" }],
   "as-level": [
@@ -160,6 +161,9 @@ const excludedBoardsForSubject: Partial<Record<string, string[]>> = {
   // IGCSE — not on Cambridge International's official IGCSE subject list
   // (these are Edexcel International GCSE subjects, or withdrawn at CIE).
   "igcse/further-pure-mathematics": ["cambridge"],
+  "igcse/english-language-b": ["cambridge"],
+  "igcse/digital-and-information-technology": ["cambridge"],
+  "igcse/science-single-award": ["cambridge"],
   "igcse/bangla": ["cambridge"],
   "igcse/bangladesh-studies": ["cambridge"],
   "igcse/greek-as-a-first-language": ["cambridge"],
@@ -692,6 +696,9 @@ const EDEXCEL_IGCSE_SUBJECTS = [
   "spanish-foreign-language",
   "swahili",
   "tamil",
+  "chinese-mandarin-foreign-language",
+  "english-language-b",
+  "science-single-award",
 ];
 
 // Edexcel International Advanced Level (IAL) — a distinct qualification from
@@ -738,6 +745,36 @@ const curatedBoardSubjects: Partial<Record<string, Set<string>>> = {
   "cambridge/as-level": new Set(CAMBRIDGE_AS_SUBJECTS),
   "cambridge/a-level": new Set(CAMBRIDGE_A_SUBJECTS),
   "edexcel/igcse": new Set(EDEXCEL_IGCSE_SUBJECTS),
+  "oxfordaqa/igcse": new Set([
+    "accounting",
+    "additional-mathematics",
+    "arabic-first-language",
+    "bangla",
+    "biology",
+    "business",
+    "chemistry",
+    "chinese-first-language",
+    "combined-double-science",
+    "computer-science",
+    "design-and-technology",
+    "digital-and-information-technology",
+    "economics",
+    "english-as-2nd-language",
+    "english-first-language",
+    "english-literature-in-english",
+    "french",
+    "geography",
+    "history",
+    "islamiyat",
+    "mathematics",
+    "media-studies",
+    "pakistan-studies",
+    "physics",
+    "psychology",
+    "sociology",
+    "spanish-foreign-language",
+    "urdu-as-a-second-language",
+  ]),
   "edexcel-ial/as-level": new Set(EDEXCEL_IAL_SUBJECTS),
   "edexcel-ial/a-level": new Set(EDEXCEL_IAL_SUBJECTS),
   "eduqas/gcse": new Set([
@@ -1027,6 +1064,13 @@ const igcseExtraSubjects: string[] = [
   "Swahili",
   "Tamil",
   "Travel & Tourism",
+  "English Language B",
+  "Science Single Award",
+  "Media Studies",
+  "Psychology",
+  "Digital and Information Technology",
+  "English as an Additional Language",
+  "Physical Science",
 ];
 
 export const igcseAllSubjects: string[] = [

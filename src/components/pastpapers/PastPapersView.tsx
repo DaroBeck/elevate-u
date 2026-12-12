@@ -220,7 +220,16 @@ export function PastPapersView({
             </ArchiveSelect>
             <ArchiveSelect label="Year / material" value={filters.year} onChange={(year) => setFilters({ ...filters, year })}>
               <option value="">All years and materials</option>
-              {availableYears.map((year) => <option key={year} value={year}>{archiveYearLabel(year)}</option>)}
+              {availableYears.some((year) => /^\d{4}$/.test(year)) && (
+                <optgroup label="Exam years">
+                  {availableYears.filter((year) => /^\d{4}$/.test(year)).map((year) => <option key={year} value={year}>{year}</option>)}
+                </optgroup>
+              )}
+              {availableYears.some((year) => !/^\d{4}$/.test(year)) && (
+                <optgroup label="Other materials">
+                  {availableYears.filter((year) => !/^\d{4}$/.test(year)).map((year) => <option key={year} value={year}>{archiveYearLabel(year)}</option>)}
+                </optgroup>
+              )}
             </ArchiveSelect>
             <ArchiveSelect label="Sort" value={filters.order} onChange={(order) => setFilters({ ...filters, order: order === "oldest" ? "oldest" : "newest" })}>
               <option value="newest">Newest first</option>
