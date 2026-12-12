@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowUpRight, Check, Clock3, Download, FileText, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Clock3, Download, FileText, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { filterArchive, type ArchiveFilters } from "@/lib/paperPractice";
 import { TimedPaperSession } from "./TimedPaperSession";
 import {
@@ -15,7 +15,7 @@ import {
 type GroupBy = "year" | "group";
 type Scores = Record<string, string>;
 const defaultFilters: ArchiveFilters = { group: "", year: "", variant: "", order: "newest" };
-const selectStyle = "w-full rounded-lg border border-white/15 bg-primary px-3 py-2 text-sm text-foreground outline-none focus:border-accent";
+const quietToggleGroup = "inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-[var(--surface)] p-1 text-sm";
 
 
 export function PastPapersView({
@@ -133,73 +133,85 @@ export function PastPapersView({
   };
 
   if (pilot) {
-    const source = legacy ? data.legacySource : data.source;
+    const hasFilters = filters.group || filters.year || filters.variant || filters.order !== "newest";
+    const setSpecification = (isLegacy: boolean) => {
+      setLegacy(isLegacy);
+      setShowModified(false);
+      setFilters(defaultFilters);
+    };
     return (
       <div className="mt-6">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div aria-label="Specification" role="group" className="inline-flex flex-wrap rounded-full border border-white/15 p-0.5 text-sm">
-              <ToggleButton active={!legacy} onClick={() => { setLegacy(false); setShowModified(false); setFilters(defaultFilters); }}>Current specification</ToggleButton>
-              <ToggleButton active={legacy} onClick={() => { setLegacy(true); setShowModified(false); setFilters(defaultFilters); }}>Related legacy papers</ToggleButton>
+        <div className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-5 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span className="text-xs font-medium text-secondary">Specification</span>
+              <div aria-label="Specification" role="group" className={quietToggleGroup}>
+                <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>Current</ToggleButton>
+                <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>Legacy</ToggleButton>
+              </div>
             </div>
-            {source && <a href={source.url} className="inline-flex items-center gap-1 text-sm text-accent hover:underline" target="_blank" rel="noopener noreferrer">{source.label}<ArrowUpRight className="size-4" aria-hidden="true" /></a>}
+            {data.source && (
+              <a href={data.source.url} className="inline-flex items-center gap-1.5 rounded-md text-sm text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                target="_blank" rel="noopener noreferrer">
+                {data.source.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            )}
           </div>
-          <p className="mt-3 text-sm text-secondary">
-            {legacy ? "Older specifications can be useful for extra practice, but the content and format may differ from the current course." :
-              (data.archiveNote ?? "Filter the archive or choose a paper for timed practice.")}
-          </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="space-y-1 text-sm font-medium text-secondary">
-              <span>Paper / unit</span>
-              <select aria-label="Paper / unit" className={selectStyle} value={filters.group} onChange={(event) => setFilters({ ...filters, group: event.target.value })}>
-                <option value="">All papers</option>
-                {availableGroups.map((group) => <option key={group}>{group}</option>)}
-              </select>
-            </label>
-            <label className="space-y-1 text-sm font-medium text-secondary">
-              <span>Year</span>
-              <select aria-label="Year" className={selectStyle} value={filters.year} onChange={(event) => setFilters({ ...filters, year: event.target.value })}>
-                <option value="">All years</option>
-                {availableYears.map((year) => <option key={year} value={year}>{year}</option>)}
-              </select>
-            </label>
+          {legacy && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-secondary">
+              <p>Older papers may differ in content and format.</p>
+              {data.legacySource && (
+                <a href={data.legacySource.url} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline"
+                  target="_blank" rel="noopener noreferrer">
+                  {data.legacySource.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
+          <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 sm:gap-4">
+            <ArchiveSelect label="Paper / unit" value={filters.group} onChange={(group) => setFilters({ ...filters, group })}>
+              <option value="">All papers</option>
+              {availableGroups.map((group) => <option key={group}>{group}</option>)}
+            </ArchiveSelect>
+            <ArchiveSelect label="Year" value={filters.year} onChange={(year) => setFilters({ ...filters, year })}>
+              <option value="">All years</option>
+              {availableYears.map((year) => <option key={year} value={year}>{year}</option>)}
+            </ArchiveSelect>
             {availableTiers.length > 0 && (
-              <label className="space-y-1 text-sm font-medium text-secondary">
-                <span>Tier</span>
-                <select aria-label="Tier" className={selectStyle} value={filters.variant} onChange={(event) => setFilters({ ...filters, variant: event.target.value })}>
-                  <option value="">All tiers</option>
-                  {availableTiers.map((tier) => <option key={tier}>{tier}</option>)}
-                </select>
-              </label>
+              <ArchiveSelect label="Tier" value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
+                <option value="">All tiers</option>
+                {availableTiers.map((tier) => <option key={tier}>{tier}</option>)}
+              </ArchiveSelect>
             )}
-            <label className="space-y-1 text-sm font-medium text-secondary">
-              <span>Sort</span>
-              <select aria-label="Sort" className={selectStyle} value={filters.order} onChange={(event) => setFilters({ ...filters, order: event.target.value === "oldest" ? "oldest" : "newest" })}>
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-              </select>
-            </label>
+            <ArchiveSelect label="Sort" value={filters.order} onChange={(order) => setFilters({ ...filters, order: order === "oldest" ? "oldest" : "newest" })}>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </ArchiveSelect>
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <div role="group" aria-label="Group papers" className="inline-flex rounded-full border border-white/15 p-0.5 text-sm">
-              <ToggleButton active={groupBy === "year"} onClick={() => setGroupBy("year")}>By Year</ToggleButton>
-              <ToggleButton active={groupBy === "group"} onClick={() => setGroupBy("group")}>By Paper / Unit</ToggleButton>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--surface-border)] pt-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <div role="group" aria-label="Group papers" className={quietToggleGroup}>
+                <ToggleButton quiet active={groupBy === "year"} onClick={() => setGroupBy("year")}>By Year</ToggleButton>
+                <ToggleButton quiet active={groupBy === "group"} onClick={() => setGroupBy("group")}>By Paper / Unit</ToggleButton>
+              </div>
+              {hasModified && (
+                <label className="flex items-center gap-2 text-sm text-secondary">
+                  <input type="checkbox" checked={showModified} onChange={(event) => { setShowModified(event.target.checked); setFilters(defaultFilters); }} />
+                  Modified papers
+                </label>
+              )}
             </div>
-            {hasModified && (
-              <label className="flex items-center gap-2 text-sm text-secondary">
-                <input type="checkbox" checked={showModified} onChange={(event) => { setShowModified(event.target.checked); setFilters(defaultFilters); }} />
-                Modified papers
-              </label>
-            )}
-            <p className="text-sm text-secondary" role="status">{archiveResult.length} {archiveResult.length === 1 ? "paper" : "papers"}</p>
-            <button type="button" className="text-sm font-semibold text-accent hover:underline" onClick={() => setFilters(defaultFilters)}>Reset filters</button>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-sm tabular-nums text-secondary" role="status">{archiveResult.length} {archiveResult.length === 1 ? "paper" : "papers"}</p>
+              {hasFilters && <button type="button" className="text-sm font-medium text-accent underline-offset-4 hover:underline" onClick={() => setFilters(defaultFilters)}>Reset filters</button>}
+            </div>
           </div>
         </div>
 
         {archiveResult.length > 0 ? (
           <PaperGroups papers={archiveResult} order={filters.order} {...groupProps} />
         ) : (
-          <p className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-6 text-center text-sm text-secondary">
+          <p className="mt-6 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-6 text-center text-sm text-secondary">
             {legacy && !pilotScope.length ? "No verified standalone legacy papers are linked here yet." : "No papers match these filters."}
           </p>
         )}
@@ -281,24 +293,45 @@ export function PastPapersView({
   );
 }
 
+function ArchiveSelect({
+  label, value, onChange, children,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: React.ReactNode;
+}) {
+  const id = useId();
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-secondary">{label}</label>
+      <div className="relative">
+        <select id={id} value={value} onChange={(event) => onChange(event.target.value)}
+          className="min-h-10 w-full appearance-none rounded-xl border border-[var(--surface-border-strong)] bg-primary-light px-3.5 pr-10 text-sm text-foreground outline-none transition-colors hover:border-accent/45 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20">
+          {children}
+        </select>
+        <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-secondary" />
+      </div>
+    </div>
+  );
+}
+
 function ToggleButton({
   active,
   onClick,
   children,
+  quiet = false,
 }: {
   active: boolean;
   onClick: () => void;
   children: React.ReactNode;
+  quiet?: boolean;
 }) {
+  const style = quiet
+    ? `rounded-md px-3 py-1.5 font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/40 ${active ? "bg-accent/12 text-accent" : "text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground"}`
+    : `rounded-full px-3.5 py-1.5 font-medium transition-colors ${active ? "bg-accent text-primary" : "text-secondary hover:text-foreground"}`;
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`rounded-full px-3.5 py-1.5 font-medium transition-colors ${
-        active ? "bg-accent text-primary" : "text-secondary hover:text-foreground"
-      }`}
-    >
+    <button type="button" onClick={onClick} aria-pressed={active} className={style}>
       {children}
     </button>
   );
@@ -364,6 +397,7 @@ function PaperGroups({
                   <PaperCard
                     key={key}
                     paper={paper}
+                    quiet={Boolean(onSit)}
                     showYear={groupBy === "group"}
                     value={scores[key] ?? ""}
                     dirty={(scores[key] ?? "") !== (saved[key] ?? "")}
@@ -395,6 +429,7 @@ function PaperCard({
   onSave,
   onRemove,
   onSit,
+  quiet = false,
 }: {
   paper: PastPaper;
   showYear: boolean;
@@ -405,6 +440,7 @@ function PaperCard({
   onSave: () => void;
   onRemove: () => void;
   onSit?: () => void;
+  quiet?: boolean;
 }) {
   const num = value.trim() === "" ? NaN : Number(value);
   const pct =
@@ -416,7 +452,7 @@ function PaperCard({
     : null;
 
   return (
-    <div className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-4">
+    <div className={`flex flex-col rounded-2xl border p-4 ${quiet ? "border-[var(--surface-border)] bg-[var(--surface)]" : "border-white/10 bg-white/5"}`}>
       <p className="font-semibold text-foreground">{paper.title}</p>
       <p className="mt-0.5 text-sm text-secondary">
         {onSit ? [paper.session, paper.variant].filter(Boolean).join(" · ") : showYear ? paper.session : paper.group}
@@ -429,7 +465,7 @@ function PaperCard({
       )}
 
       <div className="mt-3 flex items-center gap-2">
-        <label className="flex flex-1 items-center justify-between gap-2 rounded-lg border border-dashed border-white/15 px-3 py-2 text-sm">
+        <label className={`flex flex-1 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm ${quiet ? "border-[var(--surface-border)]" : "border-dashed border-white/15"}`}>
           <span className="text-secondary">Your score</span>
           <span className="flex items-center gap-1">
             <input
@@ -493,21 +529,21 @@ function PaperCard({
 
       <div className="mt-3 flex flex-col gap-1.5">
         {onSit && (
-          <button type="button" onClick={onSit} className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/45 bg-accent/10 px-3 py-2 text-sm font-semibold text-accent hover:bg-accent/20">
+          <button type="button" onClick={onSit} className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/25 bg-accent/8 px-3 py-2 text-sm font-semibold text-accent hover:bg-accent/15">
             <Clock3 className="size-4" aria-hidden="true" /> Sit paper
           </button>
         )}
-        <PaperButton href={paper.questionPaper} primary>
+        <PaperButton href={paper.questionPaper} primary quiet={quiet}>
           Question Paper
         </PaperButton>
-        <PaperButton href={paper.markScheme}>Mark Scheme</PaperButton>
+        <PaperButton href={paper.markScheme} quiet={quiet}>Mark Scheme</PaperButton>
         {paper.examinerReport && (
-          <PaperButton href={paper.examinerReport}>
+          <PaperButton href={paper.examinerReport} quiet={quiet}>
             Examiner&apos;s Report
           </PaperButton>
         )}
         {paper.extras?.map((extra) => (
-          <PaperButton key={extra.label + extra.url} href={extra.url}>
+          <PaperButton key={extra.label + extra.url} href={extra.url} quiet={quiet}>
             {extra.label}
           </PaperButton>
         ))}
@@ -519,10 +555,12 @@ function PaperCard({
 function PaperButton({
   href,
   primary = false,
+  quiet = false,
   children,
 }: {
   href?: string;
   primary?: boolean;
+  quiet?: boolean;
   children: React.ReactNode;
 }) {
   if (!href) {
@@ -539,9 +577,11 @@ function PaperButton({
       target="_blank"
       rel="noopener noreferrer"
       className={`flex items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors ${
-        primary
-          ? "bg-accent/15 text-accent hover:bg-accent/25"
-          : "text-secondary hover:bg-white/5 hover:text-foreground"
+        quiet
+          ? (primary ? "bg-[var(--surface-strong)] text-foreground hover:bg-accent/10" : "text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground")
+          : primary
+            ? "bg-accent/15 text-accent hover:bg-accent/25"
+            : "text-secondary hover:bg-white/5 hover:text-foreground"
       }`}
     >
       <Download className="size-4" aria-hidden="true" />

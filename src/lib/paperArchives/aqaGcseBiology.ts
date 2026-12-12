@@ -12,7 +12,6 @@ export const aqaGcseBiology: SubjectPastPapers = {
     label: "AQA guide to changes from Biology 4401",
     url: "https://filestore.aqa.org.uk/resources/biology/AQA-GCSE-BIOLOGY-SUMMARY-CHANGES.PDF",
   },
-  archiveNote: "Standalone Biology (8461). Only public, verified AQA papers and documents are linked; availability varies by exam series.",
   papers: [
     {
       "year": 2025,

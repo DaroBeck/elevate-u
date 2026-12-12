@@ -70,7 +70,6 @@ export type SubjectPastPapers = {
   // Optional source and qualification notes for a verified archive.
   source?: { label: string; url: string };
   legacySource?: { label: string; url: string };
-  archiveNote?: string;
 };
 
 // A stable per-paper key (used for score/completion tracking in the browser).
