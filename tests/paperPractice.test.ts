@@ -10,7 +10,7 @@ const all = { group: "", year: "", variant: "", order: "newest" as const };
 
 test("the Biology archive remains specific to standalone AQA GCSE Biology", () => {
   assert.ok(biology?.papers.length);
-  assert.equal(getPastPapers("a-level", "biology", "aqa"), undefined);
+  assert.ok(getPastPapers("a-level", "biology", "aqa")?.papers.every(p => !p.code?.startsWith("8461/")));
   const keyed = new Set(biology.papers.map(pastPaperKey));
   assert.equal(keyed.size, biology.papers.length);
   for (const year of ["2022", "2023", "2024", "2025"]) {
@@ -133,4 +133,17 @@ test("A Level can display AS alongside its papers; AS cannot leak full-level pap
   assert.deepEqual(joined.papers.map(x => x.qualificationLevel), ["as-level", "a-level"]);
   assert.equal(filterArchive(joined.papers, { ...all, qualification: "a-level" }).length, 1);
   assert.equal(readArchiveSelection(new URLSearchParams("qualification=as-level"), joined.papers).filters.qualification, "as-level");
+});
+
+test("representative published AS and A Level archives retain exact stages", () => {
+  const as = getPastPapers("as-level", "biology", "ocr-a")!;
+  const a = getPastPapers("a-level", "biology", "ocr-a")!;
+  assert.ok(as.papers.some(p => p.code === "H020/01"));
+  assert.ok(as.papers.every(p => p.qualificationLevel === "as-level" && !p.code?.startsWith("H420/")));
+  assert.ok(a.papers.some(p => p.code === "H420/01" && p.durationMinutes === 135));
+  assert.ok(a.papers.some(p => p.code === "H020/01" && p.qualificationLevel === "as-level"));
+  assert.ok(a.papers.some(p => p.code === "F214" && p.legacy));
+  const noStandalone = getPastPapers("as-level", "law", "edexcel-ial");
+  assert.ok(noStandalone?.archiveNote?.includes("not a standalone"));
+  assert.equal(noStandalone?.papers.length, 0);
 });

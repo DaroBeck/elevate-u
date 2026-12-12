@@ -1,32 +1,32 @@
 {
   "ib/language-a-literature/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/language-a-literature/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/language-a-language-and-literature/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-language-and-literature/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.language.and.literature-eng.pdf"
     }
   ],
   "ib/language-a-language-and-literature/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-language-and-literature/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.language.and.literature-eng.pdf"
     }
   ],
   "ib/literature-and-performance/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/literature-and-performance/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/lit-performance-subject-brief-en.pdf"
     }
   ],
   "ib/school-supported-self-taught-ssst-literature/sl": [
@@ -37,230 +37,278 @@
   ],
   "ib/language-b/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/language-b/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/lang-b-2018-en.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_lang_b_en.pdf"
     }
   ],
   "ib/language-b/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/language-b/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/lang-b-2018-en.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_lang_b_en.pdf"
     }
   ],
   "ib/language-ab-initio/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/language-ab-initio/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/lang-ab-initio-2018-en.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_ab_initio_en.pdf"
     }
   ],
   "ib/classical-languages/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/classical-languages/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/classical-language-sl-hl-en.pdf"
     }
   ],
   "ib/classical-languages/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/classical-languages/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/classical-language-sl-hl-en.pdf"
     }
   ],
   "ib/business-management/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/business-and-management/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/business-management-sl-subject-brief-en.pdf"
     }
   ],
   "ib/business-management/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/business-and-management/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/business-management-hl-subject-brief-en.pdf"
     }
   ],
   "ib/digital-society/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/digital-society/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/digital-society-subject-brief-en.pdf"
     }
   ],
   "ib/digital-society/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/digital-society/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/digital-society-subject-brief-en.pdf"
     }
   ],
   "ib/economics/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/economics/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sl-economics-en.pdf"
     }
   ],
   "ib/economics/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/economics/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/hl-economics-en.pdf"
     }
   ],
   "ib/geography/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/geography/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/geography-sl-hl-2017-en.pdf"
     }
   ],
   "ib/geography/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/geography/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/geography-sl-hl-2017-en.pdf"
     }
   ],
   "ib/global-politics/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/global-politics/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/global-politics-sl-hl-subject-brief-en.pdf"
     }
   ],
   "ib/global-politics/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/global-politics/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/global-politics-sl-hl-subject-brief-en.pdf"
     }
   ],
   "ib/history/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/history/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/history-sl-2020-eng.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2028)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp-history-sb-en.pdf"
     }
   ],
   "ib/history/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/history/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/history-hl-2020-eng.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2028)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp-history-sb-en.pdf"
     }
   ],
   "ib/philosophy/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/philosophy/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-philosophy-brief-sl-hl-en.pdf"
     }
   ],
   "ib/philosophy/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/philosophy/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-philosophy-brief-sl-hl-en.pdf"
     }
   ],
   "ib/psychology/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/psychology/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/psychology-2019.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2027)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp_psychology_subjectbrief_en.pdf"
     }
   ],
   "ib/psychology/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/psychology/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/psychology-2019.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2027)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp_psychology_subjectbrief_en.pdf"
     }
   ],
   "ib/social-and-cultural-anthropology/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/social-and-cultural-anthropology/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/social-and-cultural-anthropology-sl-hl-2017-en.pdf"
     }
   ],
   "ib/social-and-cultural-anthropology/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/social-and-cultural-anthropology/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/social-and-cultural-anthropology-sl-hl-2017-en.pdf"
     }
   ],
   "ib/world-religions/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/world-religions/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/3_worldreligionssl.pdf"
+    },
+    {
+      "label": "Replacement: Religion and Societies (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_rel_soc_en.pdf"
     }
   ],
   "ib/biology/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/biology/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_biology_subject-brief_jan_2022_e.pdf"
     }
   ],
   "ib/biology/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/biology/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_biology_subject-brief_jan_2022_e.pdf"
     }
   ],
   "ib/chemistry/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/chemistry/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_chemistry_subject-brief_jan_2022_e.pdf"
     }
   ],
   "ib/chemistry/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/chemistry/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_chemistry_subject-brief_jan_2022_e.pdf"
     }
   ],
   "ib/physics/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/physics/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_physics_subject-brief_jan_2022_e.pdf"
     }
   ],
   "ib/physics/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/physics/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_physics_subject-brief_jan_2022_e.pdf"
     }
   ],
   "ib/computer-science/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/computer-science/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/computer-science---standard-level.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2027)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp_comp_sci_subjectbrief_en.pdf"
     }
   ],
   "ib/computer-science/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/computer-science/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/computer-science---higher-level.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2027)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp_comp_sci_subjectbrief_en.pdf"
     }
   ],
   "ib/design-technology/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/design-technology/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/design-technology---sl.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2027)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp_destech_subjectbrief_en.pdf"
     }
   ],
   "ib/design-technology/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/design-technology/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/design-technology--hl.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2027)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp_destech_subjectbrief_en.pdf"
     }
   ],
   "ib/sports-exercise-and-health-science/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/sports-exercise-and-health-science/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/sports-exercise-health-science-september-session-en.pdf"
     }
   ],
   "ib/sports-exercise-and-health-science/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/sports-exercise-and-health-science/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/sports-exercise-health-science-september-session-en.pdf"
     }
   ],
   "ib/environmental-systems-and-societies/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/environmental-systems-and-societies/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/environmental-systems-and-societies-subject-brief-en.pdf"
     }
   ],
   "ib/environmental-systems-and-societies/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/environmental-systems-and-societies/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/environmental-systems-and-societies-subject-brief-en.pdf"
     }
   ],
   "ib/mathematics-analysis-and-approaches/sl": [
@@ -305,80 +353,100 @@
   ],
   "ib/dance/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/dance/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/6_dancesl.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_dance_en.pdf"
     }
   ],
   "ib/dance/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/dance/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/6_dancehl.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_dance_en.pdf"
     }
   ],
   "ib/film/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/film/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/film-sl-hl-2017-en.pdf"
     }
   ],
   "ib/film/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/film/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/film-sl-hl-2017-en.pdf"
     }
   ],
   "ib/music/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/music/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp-subject-brief-music-2020-en.pdf"
     }
   ],
   "ib/music/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/music/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp-subject-brief-music-2020-en.pdf"
     }
   ],
   "ib/theatre/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/theatre/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/theatre-subject-brief-sl-hl-en.pdf"
     }
   ],
   "ib/theatre/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/theatre/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/theatre-subject-brief-sl-hl-en.pdf"
     }
   ],
   "ib/visual-arts/sl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/visual-arts/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/visual-arts---sl.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2027)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp_vis-arts_subjectbrief_en.pdf"
     }
   ],
   "ib/visual-arts/hl": [
     {
-      "label": "Official IB subject brief and syllabus overview",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/visual-arts/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/visual-arts---hl.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2027)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp_vis-arts_subjectbrief_en.pdf"
     }
   ],
   "ib/creativity-activity-service/core": [
     {
-      "label": "Official IB core curriculum guidance",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/cas-2016-english-1st-final-web.pdf"
     }
   ],
   "ib/extended-essay/core": [
     {
-      "label": "Official IB core curriculum guidance",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/extended-essay/"
+      "label": "IB Extended Essay brief (2018 assessment edition)",
+      "url": "https://www.ibo.org/contentassets/40de1280e31f4cd582b96d9ffd7e31f2/extended-essay-brief-2016-en.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2027)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/ee_subjectbrief_en.pdf"
     }
   ],
   "ib/theory-of-knowledge/core": [
     {
-      "label": "Official IB core curriculum guidance",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/theory-of-knowledge/"
+      "label": "IB subject brief (PDF)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/tok-sb-english.pdf"
     }
   ],
   "ib/information-technology-in-a-global-society-itgs/sl": [
@@ -402,145 +470,145 @@
   "ib/amharic-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/amharic-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/armenian-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/armenian-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/bemba-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/bemba-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/burmese-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/burmese-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/filipino-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/filipino-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/khmer-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/khmer-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/mongolian-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/mongolian-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/nepali-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/nepali-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/sinhala-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/sinhala-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/swahili-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/swahili-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/tigrinya-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/tigrinya-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/urdu-a-literature/sl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/urdu-a-literature/hl": [
     {
       "label": "IB Language A: Literature subject brief",
-      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf"
     }
   ],
   "ib/food-science-and-technology/sl": [

@@ -1,3 +1,16 @@
+import asa0 from "./paperArchives/addons/asa-aqa-1.json";
+import asa1 from "./paperArchives/addons/asa-aqa-2.json";
+import asa2 from "./paperArchives/addons/asa-aqa-3.json";
+import asa3 from "./paperArchives/addons/asa-ocr-1.json";
+import asa4 from "./paperArchives/addons/asa-ocr-2.json";
+import asa5 from "./paperArchives/addons/asa-ocr-3.json";
+import asa6 from "./paperArchives/addons/asa-cambridge-1.json";
+import asa7 from "./paperArchives/addons/asa-wjec-1.json";
+import asa8 from "./paperArchives/addons/asa-eduqas-1.json";
+import asa9 from "./paperArchives/addons/asa-edexcel-1.json";
+import asa10 from "./paperArchives/addons/asa-edexcel-2.json";
+import asa11 from "./paperArchives/addons/asa-edexcel-ial-1.json";
+import asa12 from "./paperArchives/addons/asa-edexcel-ial-2.json";
 import { examBoardsFor, resolveSubjectForLevel } from "./subjects";
 import driveAuditAdditions from "./paperArchives/addons/official-gap-fixes.json";
 import apPublic from "./paperArchives/addons/ap-public.json";
@@ -42,7 +55,7 @@ const pastPapers: Record<string, SubjectPastPapers> = {
 // A smaller enrichment manifest can add newly verified material without having to
 // replace a board's existing archive. Existing score keys remain stable.
 type Catalog = Readonly<Record<string, SubjectPastPapers>>;
-const supplements: Catalog[] = [aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog, ibSamples as Catalog, apPublic as Catalog, driveAuditAdditions as Catalog];
+const supplements: Catalog[] = [asa0 as Catalog, asa1 as Catalog, asa2 as Catalog, asa3 as Catalog, asa4 as Catalog, asa5 as Catalog, asa6 as Catalog, asa7 as Catalog, asa8 as Catalog, asa9 as Catalog, asa10 as Catalog, asa11 as Catalog, asa12 as Catalog, aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog, ibSamples as Catalog, apPublic as Catalog, driveAuditAdditions as Catalog];
 
 export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefined>): SubjectPastPapers | undefined {
   const active = archives.filter((archive): archive is SubjectPastPapers => Boolean(archive));

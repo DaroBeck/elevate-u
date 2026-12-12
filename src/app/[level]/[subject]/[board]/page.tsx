@@ -116,7 +116,7 @@ export default async function SubjectBoardPage({
         label:
           aDocs.length > 1
             ? `A-Level Specification — ${doc.label}`
-            : asDocs.some((asDoc) => asDoc.url === doc.url)
+            : asDocs.some((asDoc) => asDoc.url === doc.url && !doc.label.includes("no standalone") && !asDoc.label.includes("no standalone"))
               ? "AS and A Level specification"
               : "A-Level Specification (full 2-year course)",
         href: doc.url,

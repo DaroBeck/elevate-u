@@ -18,7 +18,7 @@ def build(infile, outfile):
     pieces=[]
     count=0
     for route, item in sorted(raw.items()):
-        if not re.fullmatch(r"(gcse|igcse|o-level|level-2|level-3|ib|ap)/[a-z0-9-]+/[a-z0-9-]+",route):continue
+        if not re.fullmatch(r"(gcse|igcse|o-level|level-2|level-3|as-level|a-level|ib|ap)/[a-z0-9-]+/[a-z0-9-]+",route):continue
         found=set()
         identities=set()
         keep=[]
