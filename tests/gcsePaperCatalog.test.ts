@@ -40,7 +40,7 @@ test("IB bookmarks distinguish official guides from available public specimens",
   for (const subject of allSubjectsForLevel("ib")) {
     for (const board of examBoardsFor("ib", subject)) {
       const archive = getPastPapers("ib", slugify(subject), board.code);
-      assert.ok(archive && archive.source?.url.startsWith("https://www.ibo.org/"), `${subject}/${board.code}`);
+      assert.ok(archive && archive.source && /^(www\.)?ibo\.org$/.test(new URL(archive.source.url).hostname), `${subject}/${board.code}`);
       assert.ok(archive.archiveNote || archive.papers.length, subject);
       for (const p of archive.papers) assert.equal(p.kind, "specimen");
     }

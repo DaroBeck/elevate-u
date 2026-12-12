@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 OFFICIAL = ("ibo.org","collegeboard.org","aqa.org.uk","ocr.org.uk","pearson.com","wjec.co.uk","eduqas.co.uk","cbac.co.uk",
-            "cambridgeinternational.org","oxfordaqa.com","oxfordaqa.org.uk","healthandcarelearning.wales")
+            "cambridgeinternational.org","oxfordaqa.com","oxfordaqa.org.uk","healthandcarelearning.wales","ccea.org.uk")
 def allowed(url):
     if not isinstance(url,str):return False
     u=urlsplit(url)
@@ -46,7 +46,9 @@ def build(infile, outfile):
             info["duplicateQuestionPaperUrls"]=duplicates
         if item.get("archiveNote"):
             info["archiveNote"]=item["archiveNote"]
-        if not keep and not (info.get("source") and info.get("archiveNote")):continue
+        links=[r for r in item.get("collections",[]) if allowed(r.get("url"))]
+        if links:info["collections"]=links
+        if not keep and not links and not (info.get("source") and info.get("archiveNote")):continue
         header=json.dumps(info,ensure_ascii=False,separators=(",",":"))
         rows=",\n".join(json.dumps(p,ensure_ascii=False,separators=(",",":")) for p in keep)
         pieces.append(json.dumps(route)+":"+header[:-1]+("," if info else "")+'"papers":[\n'+rows+"\n]}")

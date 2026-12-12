@@ -154,6 +154,18 @@ export function PastPapersView({
   const availableTiers = [...new Set(selectionScope.flatMap((p) => p.variant ? [p.variant] : []))].sort(compareTiers);
   const tierLabel = availableTiers.every((option) => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(option)) ? "Tier" : "Variant";
 
+  const officialCollections = data?.collections?.length ? (
+    <ul aria-label="Official assessment collections" className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+      {data.collections.map(link => (
+        <li key={link.url}>
+          <a href={link.url} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-accent hover:underline">
+            {link.label}<ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : null;
   const isAp = storageKey.startsWith("ap/");
   if (!data || data.papers.length === 0) {
     return (
@@ -167,6 +179,7 @@ export function PastPapersView({
             {data.source.label}<ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         )}
+        {officialCollections}
       </div>
     );
   }
@@ -219,6 +232,7 @@ export function PastPapersView({
             </div>
           )}
           {data.archiveNote && <p className="mt-3 text-sm text-secondary">{data.archiveNote}</p>}
+          {officialCollections}
           {(combinedLevel || relatedLink) && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
               {combinedLevel && (

@@ -1,3 +1,16 @@
+import newCourses0 from "./paperArchives/addons/new-courses-aqa-1.json";
+import newCourses1 from "./paperArchives/addons/new-courses-cambridge-1.json";
+import newCourses2 from "./paperArchives/addons/new-courses-cambridge-variants-1.json";
+import newCourses3 from "./paperArchives/addons/new-courses-ccea-1.json";
+import newCourses4 from "./paperArchives/addons/new-courses-coursework-1.json";
+import newCourses5 from "./paperArchives/addons/new-courses-ib-1.json";
+import newCourses6 from "./paperArchives/addons/new-courses-made-for-wales-1.json";
+import newCourses7 from "./paperArchives/addons/new-courses-ocr-cyber-1.json";
+import newCourses8 from "./paperArchives/addons/new-courses-ocr-1.json";
+import newCourses9 from "./paperArchives/addons/new-courses-oxfordaqa-1.json";
+import newCourses10 from "./paperArchives/addons/new-courses-pearson-1.json";
+import newCourses11 from "./paperArchives/addons/new-courses-wjec-qualifiers-1.json";
+import newCourses12 from "./paperArchives/addons/new-courses-wjec-tech-1.json";
 import { addedQualifications } from "./qualificationAdditions";
 import { slugify } from "./subjects";
 import asa0 from "./paperArchives/addons/asa-aqa-1.json";
@@ -57,7 +70,7 @@ const pastPapers: Record<string, SubjectPastPapers> = {
 // A smaller enrichment manifest can add newly verified material without having to
 // replace a board's existing archive. Existing score keys remain stable.
 type Catalog = Readonly<Record<string, SubjectPastPapers>>;
-const supplements: Catalog[] = [asa0 as Catalog, asa1 as Catalog, asa2 as Catalog, asa3 as Catalog, asa4 as Catalog, asa5 as Catalog, asa6 as Catalog, asa7 as Catalog, asa8 as Catalog, asa9 as Catalog, asa10 as Catalog, asa11 as Catalog, asa12 as Catalog, aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog, ibSamples as Catalog, apPublic as Catalog, driveAuditAdditions as Catalog];
+const supplements: Catalog[] = [newCourses0 as Catalog, newCourses1 as Catalog, newCourses2 as Catalog, newCourses3 as Catalog, newCourses4 as Catalog, newCourses5 as Catalog, newCourses6 as Catalog, newCourses7 as Catalog, newCourses8 as Catalog, newCourses9 as Catalog, newCourses10 as Catalog, newCourses11 as Catalog, newCourses12 as Catalog, asa0 as Catalog, asa1 as Catalog, asa2 as Catalog, asa3 as Catalog, asa4 as Catalog, asa5 as Catalog, asa6 as Catalog, asa7 as Catalog, asa8 as Catalog, asa9 as Catalog, asa10 as Catalog, asa11 as Catalog, asa12 as Catalog, aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog, ibSamples as Catalog, apPublic as Catalog, driveAuditAdditions as Catalog];
 
 export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefined>): SubjectPastPapers | undefined {
   const active = archives.filter((archive): archive is SubjectPastPapers => Boolean(archive));
@@ -71,6 +84,9 @@ export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefi
     combined.source ??= archive.source;
     combined.legacySource ??= archive.legacySource;
     combined.archiveNote ??= archive.archiveNote;
+    if (archive.collections?.length) {
+      combined.collections = [...new Map([...(combined.collections ?? []), ...archive.collections].map(link => [link.url, link])).values()];
+    }
     if (archive.variants?.length) {
       combined.variants = [...new Set([...(combined.variants ?? []), ...archive.variants])];
     }

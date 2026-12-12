@@ -81,6 +81,8 @@ export type SubjectPastPapers = {
   source?: { label: string; url: string };
   legacySource?: { label: string; url: string };
   archiveNote?: string;
+  // Publisher-issued bundles and combined specimen booklets, not individual exam records.
+  collections?: PaperResource[];
   // Explicitly checked byte-identical aliases kept out of the learner view.
   duplicateQuestionPaperUrls?: string[];
 };

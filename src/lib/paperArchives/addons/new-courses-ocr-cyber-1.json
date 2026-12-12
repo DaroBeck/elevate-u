@@ -1,0 +1,11 @@
+{
+"level-3/cyber-security-and-networks/ocr":{"source":{"label":"OCR official assessment resources","url":"https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/cyber-security-level-3-H037-H137/assessment/"},"papers":[
+{"code":"F193","group":"Unit F193","kind":"specimen","questionPaper":"https://www.ocr.org.uk/Images/733889-fundamentals-of-cyber-security.pdf","session":"Specimen","title":"Fundamentals of cyber security","year":0},
+{"code":"F195","group":"Unit F195","kind":"specimen","questionPaper":"https://www.ocr.org.uk/Images/733901-preventing-cyberattacks.pdf","session":"Specimen","title":"Preventing cyberattacks","year":0},
+{"code":"F194","group":"Unit F194","kind":"specimen","questionPaper":"https://www.ocr.org.uk/Images/733900-fundamentals-of-networks.pdf","session":"Specimen","title":"Fundamentals of networks","year":0},
+{"code":"F196","group":"Unit F196","kind":"specimen","questionPaper":"https://www.ocr.org.uk/Images/733902-digital-forensic-investigation.pdf","session":"Specimen","title":"Digital forensic investigation","year":0},
+{"code":"F197","group":"Unit F197","kind":"specimen","questionPaper":"https://www.ocr.org.uk/Images/733903-penetration-testing-and-incident-response.pdf","session":"Specimen","title":"Penetration testing and incident response","year":0},
+{"code":"F198","group":"Unit F198","kind":"specimen","questionPaper":"https://www.ocr.org.uk/Images/733904-implementing-secure-local-area-networks-lans-.pdf","session":"Specimen","title":"Implementing secure Local Area Networks (LANs)","year":0},
+{"code":"F199","group":"Unit F199","kind":"specimen","questionPaper":"https://www.ocr.org.uk/Images/733905-designing-and-communicating-secure-global-computing-systems.pdf","session":"Specimen","title":"Designing and communicating secure global computing systems","year":0}
+]}
+}
