@@ -23,7 +23,7 @@ School-only releases, private Drive files, and gaps in official catalogues have 
 | Board | GCSE routes | Public archive entries |
 | --- | ---: | ---: |
 | AQA | 36 | 1154 |
-| Pearson Edexcel | 33 | 915 |
+| Pearson Edexcel | 33 | 1439 |
 | Eduqas | 21 | 542 |
 | OCR | 32 | 1008 |
 | WJEC | 32 | 1076 |
