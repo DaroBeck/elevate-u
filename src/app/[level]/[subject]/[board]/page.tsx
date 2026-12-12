@@ -1,5 +1,4 @@
 import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
-import { qualificationNotice } from "@/lib/qualificationNotices";
 import { ArrowRight, LockKeyhole } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -207,11 +206,6 @@ export default async function SubjectBoardPage({
         </h1>
         <ExamBoardSwitcher level={level} subject={subject} board={board} />
       </div>
-      {qualificationNotice(level, subject, board) && (
-        <p className="mt-4 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
-          {qualificationNotice(level, subject, board)}
-        </p>
-      )}
 
       <section className="mt-10" aria-labelledby="content-structure-heading">
         <h2
