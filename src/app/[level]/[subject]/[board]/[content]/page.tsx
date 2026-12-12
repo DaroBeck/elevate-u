@@ -73,6 +73,7 @@ export default async function SubjectContentPage({
   const { subjectName, examBoard, contentType } = resolved;
   const levelLabel = levelLabels[resolved.level];
   const isPastPapers = contentType.slug === "past-papers";
+  const isBiologyPilot = isPastPapers && level === "gcse" && subject === "biology" && board === "aqa";
   const isGradeBoundaries = contentType.slug === "grade-boundaries";
   const isRevisionNotes = contentType.slug === "revision-notes";
   const isCourse = contentType.slug === "full-course";
@@ -152,9 +153,11 @@ export default async function SubjectContentPage({
         {contentType.label}
       </h1>
       <p className="mt-2 text-sm text-secondary sm:text-base">
-        {level === "ap"
-          ? `${subjectName} — ${contentType.description}`
-          : `${examBoard.name} ${levelLabel} ${subjectName} — ${contentType.description}`}
+        {isBiologyPilot
+          ? `${examBoard.name} ${levelLabel} ${subjectName}`
+          : level === "ap"
+            ? `${subjectName} — ${contentType.description}`
+            : `${examBoard.name} ${levelLabel} ${subjectName} — ${contentType.description}`}
       </p>
 
       {isSubjectMastery && masteryPublic ? (
@@ -196,7 +199,7 @@ export default async function SubjectContentPage({
             data={await getDisplayPastPapers(level, subject, board)}
             storageKey={`${level}/${subject}/${board}`}
             relatedLink={relatedLink}
-            pilot={level === "gcse" && subject === "biology" && board === "aqa"}
+            pilot={isBiologyPilot}
           />
         </>
       ) : isGradeBoundaries ? (

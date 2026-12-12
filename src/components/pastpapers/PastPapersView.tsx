@@ -455,7 +455,7 @@ function PaperCard({
     <div className={`flex flex-col rounded-2xl border p-4 ${quiet ? "border-[var(--surface-border)] bg-[var(--surface)]" : "border-white/10 bg-white/5"}`}>
       <p className="font-semibold text-foreground">{paper.title}</p>
       <p className="mt-0.5 text-sm text-secondary">
-        {onSit ? [paper.session, paper.variant].filter(Boolean).join(" · ") : showYear ? paper.session : paper.group}
+        {quiet || showYear ? paper.session : paper.group}
       </p>
       {paper.code && (
         <p className="mt-1 flex items-center gap-1.5 text-xs text-secondary">
@@ -465,9 +465,9 @@ function PaperCard({
       )}
 
       <div className="mt-3 flex items-center gap-2">
-        <label className={`flex flex-1 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm ${quiet ? "border-[var(--surface-border)]" : "border-dashed border-white/15"}`}>
-          <span className="text-secondary">Your score</span>
-          <span className="flex items-center gap-1">
+        <label className={`flex flex-1 items-center justify-between gap-2 rounded-lg border py-2 text-sm ${quiet ? "border-[var(--surface-border)] px-2.5" : "border-dashed border-white/15 px-3"}`}>
+          <span className={quiet ? "whitespace-nowrap text-secondary" : "text-secondary"}>Your score</span>
+          <span className={quiet ? "flex shrink-0 items-center gap-1" : "flex items-center gap-1"}>
             <input
               type="number"
               inputMode="numeric"
@@ -477,9 +477,9 @@ function PaperCard({
               onChange={(e) => onChange(e.target.value)}
               placeholder="—"
               aria-label={`Your score for ${paper.title}`}
-              className="w-12 bg-transparent text-right text-foreground placeholder:text-secondary focus:outline-none"
+              className={`${quiet ? "w-8 tabular-nums" : "w-12"} bg-transparent text-right text-foreground placeholder:text-secondary focus:outline-none`}
             />
-            <span className="text-secondary">/ {paper.maxMarks ?? "—"}</span>
+            <span className={quiet ? "whitespace-nowrap text-secondary" : "text-secondary"}>/ {paper.maxMarks ?? "—"}</span>
           </span>
         </label>
         <button
