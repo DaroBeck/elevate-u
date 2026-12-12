@@ -30,6 +30,8 @@ export const otherDropdown: NavItem[] = [
 
 // Contents of the hamburger (utility) menu, present at every breakpoint.
 export const secondaryMenu: NavItem[] = [
+  { label: "My Subjects", href: "/my-subjects" },
+  { label: "Mistake Bank", href: "/mistake-bank" },
   { label: "Hub", href: "/hub" },
   { label: "Articles", href: "/articles" },
   { label: "About Us", href: "/about" },

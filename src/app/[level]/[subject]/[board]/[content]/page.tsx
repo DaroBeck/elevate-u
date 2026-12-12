@@ -1,3 +1,4 @@
+import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
 import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -75,6 +76,7 @@ export default async function SubjectContentPage({
 
   const { subjectName, examBoard, contentType } = resolved;
   const levelLabel = levelLabels[resolved.level];
+  const studySubject = { path: "/" + [level, subject, board].join("/"), name: subjectName, level: levelLabel, board: examBoard.name };
   const isPastPapers = contentType.slug === "past-papers";
   const seededArchive = isPastPapers ? getPastPapers(level, subject, board) : undefined;
   const hasVerifiedArchive = Boolean(seededArchive);
@@ -168,6 +170,7 @@ export default async function SubjectContentPage({
             : `${examBoard.name} ${levelLabel} ${subjectName} — ${contentType.description}`}
         </p>
         <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
+        <SubjectStudyActions subject={studySubject} label={displayLabel} />
       </div>
 
       {isSubjectMastery && masteryPublic ? (
@@ -184,12 +187,14 @@ export default async function SubjectContentPage({
       ) : isTopicalQuestions && topicalQuestions ? (
         <TopicalQuestionsView
           data={topicalQuestions}
+          studySubject={studySubject}
           subjectName={subjectName}
           boardName={level === "ap" ? "" : examBoard.name}
         />
       ) : isCourse && course ? (
         <CourseView
           course={course}
+          studySubject={studySubject}
           subjectName={subjectName}
           boardName={level === "ap" ? "" : examBoard.name}
         />
@@ -197,6 +202,7 @@ export default async function SubjectContentPage({
         <RevisionNotesView
           notes={revisionNotes}
           tier={membershipTier}
+          studySubject={studySubject}
           subjectName={subjectName}
           boardName={level === "ap" ? "" : examBoard.name}
         />
@@ -210,6 +216,7 @@ export default async function SubjectContentPage({
             storageKey={`${level}/${subject}/${board}`}
             relatedLink={relatedLink}
             pilot={hasVerifiedArchive}
+            studySubject={studySubject}
           />
         </>
       ) : isGradeBoundaries ? (

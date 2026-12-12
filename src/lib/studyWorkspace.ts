@@ -1,0 +1,85 @@
+export type StudySubject = { path: string; name: string; level: string; board: string };
+export type StudyVisit = { subject: StudySubject; href: string; label: string; at: number };
+export type Mistake = {
+  id: string; title: string; subject: string; question: string; notes: string;
+  href?: string; paperUrl?: string; createdAt: number; dueAt: number; reviewedAt?: number;
+};
+export type StudyWorkspace = { subjects: StudySubject[]; recent: StudyVisit[]; mistakes: Mistake[] };
+export const EMPTY_STUDY: StudyWorkspace = { subjects: [], recent: [], mistakes: [] };
+export const DAY = 86_400_000;
+
+const levelPath = "(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)";
+const subjectCore = "/" + levelPath + "/[a-z0-9-]+/[a-z0-9-]+";
+const subjectPattern = new RegExp("^" + subjectCore + "$");
+const resourcePattern = new RegExp("^(" + subjectCore + ")(?:/[a-z0-9-]+)?$");
+const allowedParams = new Set(["spec", "tier", "paper", "session", "year", "variant", "qualification", "sort", "by", "group", "modified", "attempt", "item"]);
+const field = (input: unknown, length: number) => typeof input === "string" ? input.trim().slice(0, length) : "";
+function positiveDate(input: unknown): input is number {
+  return typeof input === "number" && Number.isFinite(input) && input >= 0;
+}
+
+export function studyLink(value: unknown, subjectPath?: string): string | undefined {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.length > 3000 || value.includes("\\")) return;
+  try {
+    const url = new URL(value, "https://study.local");
+    const match = resourcePattern.exec(url.pathname);
+    if (url.origin !== "https://study.local" || !match || (subjectPath && match[1] !== subjectPath)) return;
+    const query = new URLSearchParams();
+    for (const [key, val] of url.searchParams) {
+      if (allowedParams.has(key) && val.length <= (key === "attempt" ? 1300 : 180)) query.set(key, val);
+    }
+    return url.pathname + (query.size ? "?" + query.toString() : "");
+  } catch { return undefined; }
+}
+
+export function officialPaperLink(value: unknown): string | undefined {
+  if (typeof value !== "string" || value.length > 1600) return;
+  try {
+    const u = new URL(value);
+    const official = ["aqa.org.uk", "ocr.org.uk", "pearson.com", "cambridgeinternational.org",
+      "wjec.co.uk", "eduqas.co.uk", "cbac.co.uk", "ccea.org.uk", "oxfordaqa.com", "ibo.org",
+      "collegeboard.org", "healthandcarelearning.wales"];
+    const host = official.some(domain => u.hostname === domain || u.hostname.endsWith("." + domain));
+    if (u.protocol === "https:" && host && !u.username && !u.password && !u.search) return u.href;
+  } catch { /* malformed URL */ }
+}
+
+function cleanSubject(value: unknown): StudySubject | undefined {
+  if (!value || typeof value !== "object") return;
+  const row = value as Record<string, unknown>;
+  const path = field(row.path, 210), name = field(row.name, 110);
+  if (!subjectPattern.test(path) || !name) return;
+  return { path, name, level: field(row.level, 40), board: field(row.board, 70) };
+}
+
+export function parseStudy(raw: string | null): StudyWorkspace {
+  if (!raw || raw.length > 700_000) return EMPTY_STUDY;
+  try {
+    const value = JSON.parse(raw);
+    const subjects = (Array.isArray(value?.subjects) ? value.subjects.slice(0, 48) : [])
+      .map(cleanSubject).filter((x: StudySubject | undefined): x is StudySubject => Boolean(x));
+    const recent: StudyVisit[] = [];
+    for (const v of Array.isArray(value?.recent) ? value.recent.slice(0, 32) : []) {
+      const subject = cleanSubject(v?.subject);
+      const href = subject && studyLink(v?.href, subject.path);
+      if (subject && href && positiveDate(v?.at)) recent.push({ subject, href, label: field(v.label, 128) || subject.name, at: v.at });
+    }
+    const mistakes: Mistake[] = [];
+    for (const x of Array.isArray(value?.mistakes) ? value.mistakes.slice(0, 250) : []) {
+      const id = field(x?.id, 80), title = field(x?.title, 150);
+      if (!id || !title || !positiveDate(x?.createdAt) || !positiveDate(x?.dueAt)) continue;
+      mistakes.push({ id, title, subject: field(x.subject, 120), question: field(x.question, 40), notes: field(x.notes, 800),
+        href: studyLink(x.href), paperUrl: officialPaperLink(x.paperUrl), createdAt: x.createdAt, dueAt: x.dueAt,
+        reviewedAt: positiveDate(x.reviewedAt) ? x.reviewedAt : undefined });
+    }
+    return { subjects, recent, mistakes };
+  } catch { return EMPTY_STUDY; }
+}
+
+export function studyResumeHref(subject: StudySubject, visit?: StudyVisit): string {
+  return studyLink(visit?.href, subject.path) ?? subject.path;
+}
+export function mistakeIsDue(item: Mistake, now: number): boolean { return item.dueAt <= now; }
+export function nextReview(item: Mistake, now: number, days: number, reviewed: boolean): Mistake {
+  return { ...item, dueAt: now + days * DAY, reviewedAt: reviewed ? now : item.reviewedAt };
+}

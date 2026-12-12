@@ -1,5 +1,8 @@
 "use client";
 
+import { useStudyItem } from "@/components/study/useStudyItem";
+import type { StudySubject } from "@/lib/studyWorkspace";
+
 import { ChevronDown, Download, PlayCircle } from "lucide-react";
 import { useMemo, useState } from "react";
 import { flattenCourseLessons, toEmbedUrl, type Course } from "@/lib/course";
@@ -8,13 +11,16 @@ export function CourseView({
   course,
   subjectName,
   boardName,
+  studySubject,
 }: {
   course: Course;
   subjectName: string;
   boardName: string;
+  studySubject?: StudySubject;
 }) {
   const flat = useMemo(() => flattenCourseLessons(course), [course]);
-  const [selected, setSelected] = useState(0);
+  const studyItems = useMemo(() => flat.map(x => ({ id: x.lesson.id, title: x.lesson.title })), [flat]);
+  const [selected, setSelected] = useStudyItem(studyItems, studySubject);
   const [openTopics, setOpenTopics] = useState<Set<string>>(
     () => new Set(course.topics.map((t) => t.id)),
   );

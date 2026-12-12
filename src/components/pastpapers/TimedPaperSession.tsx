@@ -25,11 +25,12 @@ function loadAttempt(key: string): Attempt {
 const linkClass = "inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-sm font-medium text-accent hover:border-accent";
 
 export function TimedPaperSession({
-  paper, storageKey, onClose,
+  paper, storageKey, onClose, onRemember,
 }: {
   paper: PastPaper;
   storageKey: string;
   onClose: () => void;
+  onRemember?: (started: boolean) => void;
 }) {
   const key = `elevateu:paper-attempt:${storageKey}:${pastPaperKey(paper)}`;
   const titleId = useId();
@@ -72,6 +73,7 @@ export function TimedPaperSession({
     try {
       if (next === empty) localStorage.removeItem(key);
       else localStorage.setItem(key, JSON.stringify(next));
+      onRemember?.(next.endsAt !== null);
     } catch {
       setStorageFailed(true);
     }

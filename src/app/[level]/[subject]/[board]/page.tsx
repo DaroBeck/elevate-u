@@ -1,3 +1,4 @@
+import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
 import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
 import { ArrowRight, LockKeyhole } from "lucide-react";
 import type { Metadata } from "next";
@@ -82,6 +83,7 @@ export default async function SubjectBoardPage({
   if (!examBoard) notFound();
 
   const levelLabel = levelLabels[level];
+  const studySubject = { path: "/" + [level, subject, board].join("/"), name: subjectName, level: levelLabel, board: examBoard.name };
   const heading = buildHeading(level, examBoard, levelLabel, subjectName);
 
   // Build the specification chips.
@@ -205,6 +207,7 @@ export default async function SubjectBoardPage({
           {heading}
         </h1>
         <ExamBoardSwitcher level={level} subject={subject} board={board} />
+        <SubjectStudyActions subject={studySubject} label="Subject overview" />
       </div>
 
       <section className="mt-10" aria-labelledby="content-structure-heading">

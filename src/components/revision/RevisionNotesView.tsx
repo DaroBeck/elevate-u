@@ -1,5 +1,8 @@
 "use client";
 
+import { useStudyItem } from "@/components/study/useStudyItem";
+import type { StudySubject } from "@/lib/studyWorkspace";
+
 import { ChevronDown, Download, Lock } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -19,14 +22,17 @@ export function RevisionNotesView({
   tier,
   subjectName,
   boardName,
+  studySubject,
 }: {
   notes: RevisionNotes;
   tier: MembershipTier;
   subjectName: string;
   boardName: string;
+  studySubject?: StudySubject;
 }) {
   const flat = useMemo(() => flattenSubtopics(notes), [notes]);
-  const [selected, setSelected] = useState(0);
+  const studyItems = useMemo(() => flat.map(x => ({ id: x.topic.id + "/" + x.sub.id, title: x.sub.title, available: canViewSubtopic(x.globalIndex, tier) })), [flat, tier]);
+  const [selected, setSelected] = useStudyItem(studyItems, studySubject);
   const [openTopics, setOpenTopics] = useState<Set<string>>(
     () => new Set(notes.topics.map((t) => t.id)),
   );

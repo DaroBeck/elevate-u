@@ -1,0 +1,82 @@
+"use client";
+import { useSyncExternalStore } from "react";
+import { EMPTY_STUDY, nextReview, officialPaperLink, parseStudy, studyLink, type Mistake, type StudySubject, type StudyWorkspace } from "@/lib/studyWorkspace";
+
+const storageKey = "elevateu:study-workspace:v1";
+const eventName = "elevateu:study-changed";
+let lastRaw: string | null = null;
+let lastState = EMPTY_STUDY;
+
+function read(): StudyWorkspace {
+  try {
+    const raw = window.localStorage.getItem(storageKey);
+    if (lastRaw !== raw) {
+      lastRaw = raw;
+      lastState = parseStudy(raw);
+    }
+  } catch { /* Unavailable storage: return the last readable state. */ }
+  return lastState;
+}
+
+function subscribe(callback: () => void) {
+  const listener = (event: StorageEvent) => { if (event.key === storageKey || event.key === null) callback(); };
+  window.addEventListener("storage", listener);
+  window.addEventListener(eventName, callback);
+  return () => {
+    window.removeEventListener("storage", listener);
+    window.removeEventListener(eventName, callback);
+  };
+}
+export function useStudy() { return useSyncExternalStore(subscribe, read, () => EMPTY_STUDY); }
+
+function change(update: (current: StudyWorkspace) => StudyWorkspace): boolean {
+  const next = update(read());
+  try {
+    const raw = JSON.stringify(next);
+    window.localStorage.setItem(storageKey, raw);
+    lastRaw = raw;
+    lastState = next;
+    window.dispatchEvent(new Event(eventName));
+    return true;
+  } catch { return false; }
+}
+
+export function toggleStudySubject(subject: StudySubject) {
+  return change(s => s.subjects.some(x => x.path === subject.path)
+    ? { ...s, subjects: s.subjects.filter(x => x.path !== subject.path) }
+    : { ...s, subjects: [subject, ...s.subjects].slice(0, 48) });
+}
+
+export function recordStudyVisit(subject: StudySubject, url: string, label: string, replaceAttempt = false) {
+  const href = studyLink(url, subject.path);
+  if (!href) return false;
+  return change(s => {
+    const previous = s.recent.find(v => v.subject.path === subject.path);
+    const sameResource = previous?.href.split("?")[0] === href.split("?")[0];
+    const keep = previous && (href === subject.path ||
+      (!replaceAttempt && sameResource && ((previous.href.includes("attempt=") && !href.includes("attempt=")) || (previous.href.includes("item=") && !href.includes("item=")))));
+    const visit = keep ? { ...previous, at: Date.now() } : { subject, href, label, at: Date.now() };
+    return { ...s, recent: [visit, ...s.recent.filter(v => v.subject.path !== subject.path)].slice(0, 32) };
+  });
+}
+
+export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "question" | "notes" | "href" | "paperUrl">) {
+  const title = input.title.trim().slice(0, 150);
+  if (!title) return false;
+  const now = Date.now();
+  const item: Mistake = {
+    ...input, title, notes: input.notes.trim().slice(0, 800), subject: input.subject.trim().slice(0, 120),
+    question: input.question.trim().slice(0, 40), href: studyLink(input.href), paperUrl: officialPaperLink(input.paperUrl),
+    id: crypto.randomUUID(), createdAt: now, dueAt: now,
+  };
+  return change(s => s.mistakes.length < 250 ? { ...s, mistakes: [item, ...s.mistakes] } : s) && read().mistakes.some(x => x.id === item.id);
+}
+
+export function reviewStudyMistake(id: string, reviewed: boolean) {
+  return change(s => ({
+    ...s, mistakes: s.mistakes.map(m => m.id === id ? nextReview(m, Date.now(), reviewed ? 3 : 1, reviewed) : m),
+  }));
+}
+export function removeStudyMistake(id: string) {
+  return change(s => ({ ...s, mistakes: s.mistakes.filter(m => m.id !== id) }));
+}

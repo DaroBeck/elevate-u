@@ -5,6 +5,10 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFilters } from "@/lib/paperPractice";
 import { TimedPaperSession } from "./TimedPaperSession";
+import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
+import type { MistakeSource } from "@/components/study/MistakeBank";
+import { recordStudyVisit } from "@/components/study/studyStorage";
+import type { StudySubject } from "@/lib/studyWorkspace";
 import {
   gradeForScore,
   pastPaperKey,
@@ -14,6 +18,11 @@ import {
 
 type GroupBy = "year" | "group";
 type Scores = Record<string, string>;
+function writtenPaper(paper: PastPaper): boolean {
+  return Boolean(paper.questionPaper && paper.assessmentType !== "coursework" &&
+    !/\.(?:zip|docx?)(?:$|[?#])/i.test(paper.questionPaper) &&
+    !/externally set|non.exam assessment|coursework/i.test(paper.title));
+}
 const quietToggleGroup = "inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-[var(--surface)] p-1 text-sm";
 
 
@@ -22,11 +31,13 @@ export function PastPapersView({
   storageKey,
   relatedLink,
   pilot = false,
+  studySubject,
 }: {
   data: SubjectPastPapers | null;
   storageKey: string;
   relatedLink?: { href: string; label: string };
   pilot?: boolean;
+  studySubject?: StudySubject;
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("year");
   const [variant, setVariant] = useState<string | null>(
@@ -41,6 +52,7 @@ export function PastPapersView({
   const [manualLink, setManualLink] = useState("");
   const [hideCompleted, setHideCompleted] = useState(false);
   const [activePaper, setActivePaper] = useState<PastPaper | null>(null);
+  const [mistakePaper, setMistakePaper] = useState<MistakeSource | null>(null);
   // `scores` = current (possibly-unsaved) values; `saved` = what's persisted.
   const [scores, setScores] = useState<Scores>({});
   const [saved, setSaved] = useState<Scores>({});
@@ -61,6 +73,30 @@ export function PastPapersView({
   }, [lsKey]);
 
   const archivePapers = data?.papers;
+  useEffect(() => {
+    if (!pilot || !archivePapers) return;
+    const key = new URLSearchParams(window.location.search).get("attempt");
+    if (!key || key.length > 1300) return;
+    const paper = archivePapers.find(p => writtenPaper(p) && pastPaperKey(p) === key);
+    if (!paper) return;
+    try {
+      const attempt = JSON.parse(window.localStorage.getItem("elevateu:paper-attempt:" + storageKey + ":" + key) ?? "null");
+      // Only resume a timer actually started in this browser; never start a new one.
+      if (attempt && Number.isFinite(attempt.endsAt)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- restore a saved practice session after reading browser storage
+        setActivePaper(paper);
+      }
+    } catch { /* No usable saved attempt. */ }
+  }, [archivePapers, pilot, storageKey]);
+
+  function rememberAttempt(paper: PastPaper, started: boolean) {
+    if (!studySubject) return;
+    const url = new URL(window.location.href);
+    if (started) url.searchParams.set("attempt", pastPaperKey(paper));
+    else url.searchParams.delete("attempt");
+    recordStudyVisit(studySubject, url.pathname + url.search, started ? paper.title : "Past Papers", true);
+  }
+
   useEffect(() => {
     if (!pilot || !archivePapers) return;
     function loadFilters() {
@@ -85,6 +121,7 @@ export function PastPapersView({
 
   async function copyFilterLink() {
     const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, filters }, defaultLegacy);
+    next.searchParams.delete("attempt");
     try {
       await navigator.clipboard.writeText(next.href);
       setManualLink("");
@@ -192,8 +229,20 @@ export function PastPapersView({
     onSave: saveScore,
     onRemove: removeScore,
     onSit: pilot ? setActivePaper : undefined,
+    onMistake: studySubject ? (paper: PastPaper) => {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("attempt");
+      setMistakePaper({
+        title: paper.title + " · " + paper.session,
+        subject: [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" "),
+        href: url.pathname + url.search,
+        paperUrl: paper.questionPaper,
+      });
+    } : undefined,
     showQualifications: combinedLevel,
   };
+
+  const mistakeDialog = mistakePaper ? <PaperMistakeDialog source={mistakePaper} close={() => setMistakePaper(null)} /> : null;
 
   if (pilot) {
     const hasFilters = filters.group || filters.year || filters.variant || filters.order !== "newest" || filters.qualification || hideCompleted;
@@ -319,7 +368,8 @@ export function PastPapersView({
             {!pilotScope.length ? (legacy ? "No verified legacy papers are linked here yet." : "No verified current papers are linked here yet.") : hideCompleted && matchedPapers.length ? "You’ve saved a score for every paper in this view." : "No papers match these filters."}
           </p>
         )}
-        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} onClose={() => setActivePaper(null)} />}
+        {mistakeDialog}
+        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} onRemember={(started) => rememberAttempt(activePaper, started)} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }
@@ -381,6 +431,7 @@ export function PastPapersView({
         <PaperGroups papers={currentPapers} {...groupProps} />
       )}
 
+      {mistakeDialog}
       {legacyPapers.length > 0 && (
         <div className="mt-12">
           <h2 className="text-lg font-bold text-foreground">
@@ -447,6 +498,7 @@ type GroupProps = {
   order?: ArchiveFilters["order"];
   showQualifications?: boolean;
   onSit?: (paper: PastPaper) => void;
+  onMistake?: (paper: PastPaper) => void;
   scores: Scores;
   saved: Scores;
   onScore: (paper: PastPaper, value: string) => void;
@@ -460,6 +512,7 @@ function PaperGroups({
   order = "newest",
   showQualifications,
   onSit,
+  onMistake,
   scores,
   saved,
   onScore,
@@ -511,9 +564,8 @@ function PaperGroups({
                     onChange={(v) => onScore(paper, v)}
                     onSave={() => onSave(paper)}
                     onRemove={() => onRemove(paper)}
-                    onSit={onSit && paper.questionPaper && paper.assessmentType !== "coursework" && !/\.(?:zip|docx?)(?:$|[?#])/i.test(paper.questionPaper) && !/externally set|non.exam assessment|coursework/i.test(paper.title)
-                      ? () => onSit(paper)
-                      : undefined}
+                    onSit={onSit && writtenPaper(paper) ? () => onSit(paper) : undefined}
+                    onMistake={onMistake && writtenPaper(paper) ? () => onMistake(paper) : undefined}
                   />
                 );
               })}
@@ -536,6 +588,7 @@ function PaperCard({
   onSave,
   onRemove,
   onSit,
+  onMistake,
   quiet = false,
 }: {
   paper: PastPaper;
@@ -548,6 +601,7 @@ function PaperCard({
   onSave: () => void;
   onRemove: () => void;
   onSit?: () => void;
+  onMistake?: () => void;
   quiet?: boolean;
 }) {
   const num = value.trim() === "" ? NaN : Number(value);
@@ -641,6 +695,7 @@ function PaperCard({
             <Clock3 className="size-4" aria-hidden="true" /> {paper.assessmentType === "free-response" ? "Practise section" : "Sit paper"}
           </button>
         )}
+        {onMistake && <button type="button" onClick={onMistake} className="min-h-10 rounded-full px-3 text-sm font-medium text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground">Add to Mistake Bank</button>}
         <PaperButton href={paper.questionPaper} primary quiet={quiet}>
           {paper.questionPaperLabel ?? (/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Exam materials (ZIP)" : /\.docx?(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Question paper (Word)" : paper.assessmentType === "free-response" ? "Free-response questions" : paper.assessmentType === "coursework" || /externally set|non.exam assessment|coursework/i.test(paper.title) ? "Official assessment task" : "Question Paper")}
         </PaperButton>

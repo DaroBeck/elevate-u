@@ -1,5 +1,8 @@
 "use client";
 
+import { useStudyItem } from "@/components/study/useStudyItem";
+import type { StudySubject } from "@/lib/studyWorkspace";
+
 import {
   CheckCircle2,
   ChevronDown,
@@ -18,13 +21,16 @@ export function TopicalQuestionsView({
   data,
   subjectName,
   boardName,
+  studySubject,
 }: {
   data: TopicalQuestions;
   subjectName: string;
   boardName: string;
+  studySubject?: StudySubject;
 }) {
   const flat = useMemo(() => flattenTqSubtopics(data), [data]);
-  const [selected, setSelected] = useState(0);
+  const studyItems = useMemo(() => flat.map(x => ({ id: x.topic.id + "/" + x.sub.id, title: x.sub.title })), [flat]);
+  const [selected, setSelected] = useStudyItem(studyItems, studySubject);
   const [openTopics, setOpenTopics] = useState<Set<string>>(
     () => new Set(data.topics.map((t) => t.id)),
   );
