@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowUpRight, Check, ChevronDown, Clock3, Download, FileText, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Clock3, Download, FileText, Link2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
-import { filterArchive, type ArchiveFilters } from "@/lib/paperPractice";
+import { defaultFilters, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection } from "@/lib/paperPractice";
 import { TimedPaperSession } from "./TimedPaperSession";
 import {
   gradeForScore,
@@ -14,7 +14,6 @@ import {
 
 type GroupBy = "year" | "group";
 type Scores = Record<string, string>;
-const defaultFilters: ArchiveFilters = { group: "", year: "", variant: "", order: "newest" };
 const quietToggleGroup = "inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-[var(--surface)] p-1 text-sm";
 
 
@@ -36,6 +35,10 @@ export function PastPapersView({
   const [showModified, setShowModified] = useState(false);
   const [legacy, setLegacy] = useState(false);
   const [filters, setFilters] = useState(defaultFilters);
+  const [locationReady, setLocationReady] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState("");
+  const [manualLink, setManualLink] = useState("");
+  const [hideCompleted, setHideCompleted] = useState(false);
   const [activePaper, setActivePaper] = useState<(PastPaper & { durationMinutes: number }) | null>(null);
   // `scores` = current (possibly-unsaved) values; `saved` = what's persisted.
   const [scores, setScores] = useState<Scores>({});
@@ -56,23 +59,56 @@ export function PastPapersView({
     }
   }, [lsKey]);
 
+  const archivePapers = data?.papers;
+  useEffect(() => {
+    if (!pilot || !archivePapers) return;
+    function loadFilters() {
+      if (!archivePapers) return;
+      const selection = readArchiveSelection(new URLSearchParams(window.location.search), archivePapers);
+      setFilters(selection.filters);
+      setGroupBy(selection.groupBy);
+      setLegacy(selection.legacy);
+      setShowModified(selection.modified);
+      setLocationReady(true);
+    }
+    loadFilters();
+    window.addEventListener("popstate", loadFilters);
+    return () => window.removeEventListener("popstate", loadFilters);
+  }, [archivePapers, pilot]);
+
+  useEffect(() => {
+    if (!pilot || !locationReady) return;
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, filters });
+    if (next.href !== window.location.href) window.history.replaceState(null, "", next);
+  }, [filters, groupBy, legacy, locationReady, pilot, showModified]);
+
+  async function copyFilterLink() {
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, filters });
+    try {
+      await navigator.clipboard.writeText(next.href);
+      setManualLink("");
+      setShareFeedback("Link copied");
+    } catch {
+      setManualLink(next.href);
+      setShareFeedback("Copy the link below");
+    }
+  }
+
   function setScore(paper: PastPaper, value: string) {
     setScores((prev) => ({ ...prev, [pastPaperKey(paper)]: value }));
   }
 
   function saveScore(paper: PastPaper) {
-    setScores((current) => {
-      const key = pastPaperKey(paper);
-      const next = { ...current };
-      if ((next[key] ?? "") === "") delete next[key];
-      try {
-        localStorage.setItem(lsKey, JSON.stringify(next));
-      } catch {
-        // ignore write failures
-      }
-      setSaved(next);
-      return next;
-    });
+    const key = pastPaperKey(paper);
+    const next = { ...saved };
+    if (hasRecordedScore(scores[key])) next[key] = scores[key];
+    else delete next[key];
+    try {
+      localStorage.setItem(lsKey, JSON.stringify(next));
+    } catch {
+      // ignore write failures
+    }
+    setSaved(next);
   }
 
   // Clear a recorded score entirely (both the input and the saved value).
@@ -107,7 +143,8 @@ export function PastPapersView({
   const currentPapers = scoped.filter((p) => !p.legacy);
   const legacyPapers = scoped.filter((p) => p.legacy);
   const pilotScope = legacy ? legacyPapers : currentPapers;
-  const archiveResult = pilot ? filterArchive(pilotScope, filters) : [];
+  const matchedPapers = pilot ? filterArchive(pilotScope, filters) : [];
+  const archiveResult = hideCompleted ? matchedPapers.filter((p) => !hasRecordedScore(saved[pastPaperKey(p)])) : matchedPapers;
   const availableYears = [...new Set(pilotScope.map((p) => p.year))].sort((a, b) => b - a);
   const availableGroups = [...new Set(pilotScope.map((p) => p.group))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const availableTiers = [...new Set(pilotScope.flatMap((p) => p.variant ? [p.variant] : []))].sort();
@@ -133,7 +170,7 @@ export function PastPapersView({
   };
 
   if (pilot) {
-    const hasFilters = filters.group || filters.year || filters.variant || filters.order !== "newest";
+    const hasFilters = filters.group || filters.year || filters.variant || filters.order !== "newest" || hideCompleted;
     const setSpecification = (isLegacy: boolean) => {
       setLegacy(isLegacy);
       setShowModified(false);
@@ -168,7 +205,7 @@ export function PastPapersView({
               )}
             </div>
           )}
-          <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 sm:gap-4">
+          <div className={`mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-4 ${availableTiers.length ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
             {availableTiers.length > 0 && (
               <ArchiveSelect label="Tier" value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
                 <option value="">All tiers</option>
@@ -194,6 +231,10 @@ export function PastPapersView({
                 <ToggleButton quiet active={groupBy === "year"} onClick={() => setGroupBy("year")}>By Year</ToggleButton>
                 <ToggleButton quiet active={groupBy === "group"} onClick={() => setGroupBy("group")}>By Paper / Unit</ToggleButton>
               </div>
+              <label className="flex items-center gap-2 text-sm text-secondary" title="A paper counts as completed once you save a score.">
+                <input type="checkbox" className="size-4 accent-accent" checked={hideCompleted} onChange={(event) => setHideCompleted(event.target.checked)} />
+                Hide completed papers
+              </label>
               {hasModified && (
                 <label className="flex items-center gap-2 text-sm text-secondary">
                   <input type="checkbox" checked={showModified} onChange={(event) => { setShowModified(event.target.checked); setFilters(defaultFilters); }} />
@@ -203,16 +244,24 @@ export function PastPapersView({
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <p className="text-sm tabular-nums text-secondary" role="status">{archiveResult.length} {archiveResult.length === 1 ? "paper" : "papers"}</p>
-              {hasFilters && <button type="button" className="text-sm font-medium text-accent underline-offset-4 hover:underline" onClick={() => setFilters(defaultFilters)}>Reset filters</button>}
+              {hasFilters && <button type="button" className="text-sm font-medium text-accent underline-offset-4 hover:underline" onClick={() => { setFilters(defaultFilters); setHideCompleted(false); }}>Reset filters</button>}
+              <button type="button" onClick={copyFilterLink} className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-accent underline-offset-4 hover:underline" onBlur={() => { if (!manualLink) setShareFeedback(""); }}>
+                <Link2 className="size-4" aria-hidden="true" /> Copy filter link
+              </button>
+              <span className="text-xs text-secondary" role="status">{shareFeedback}</span>
             </div>
           </div>
+          {manualLink && (
+            <input className="mt-3 w-full rounded-md border border-[var(--surface-border)] bg-primary-light p-2 text-sm"
+              aria-label="Filter link" value={manualLink} readOnly onFocus={(event) => event.target.select()} />
+          )}
         </div>
 
         {archiveResult.length > 0 ? (
           <PaperGroups papers={archiveResult} order={filters.order} {...groupProps} />
         ) : (
           <p className="mt-6 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-6 text-center text-sm text-secondary">
-            {legacy && !pilotScope.length ? "No verified standalone legacy papers are linked here yet." : "No papers match these filters."}
+            {legacy && !pilotScope.length ? "No verified legacy papers are linked here yet." : hideCompleted && matchedPapers.length ? "You’ve saved a score for every paper in this view." : "No papers match these filters."}
           </p>
         )}
         {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} onClose={() => setActivePaper(null)} />}

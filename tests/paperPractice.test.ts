@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { filterArchive, formatClock, secondsRemaining } from "../src/lib/paperPractice";
+import { filterArchive, formatClock, hasRecordedScore, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
 import { getPastPapers, pastPaperKey } from "../src/lib/pastPapers";
 
 const biology = getPastPapers("gcse", "biology", "aqa")!;
@@ -36,4 +36,25 @@ test("the timer is deadline-based and stops counting at zero", () => {
   assert.equal(secondsRemaining(60500, 60000), 1);
   assert.equal(secondsRemaining(60000, 75000), 0);
   assert.equal(formatClock(0), "00:00:00");
+});
+
+test("shared links restore public filters without sharing completion data", () => {
+  const source = new URL("https://example.test/past-papers?keep=1#papers");
+  const selection = {
+    legacy: false, modified: false, groupBy: "group" as const,
+    filters: { group: "Paper 2", year: "2024", variant: "Higher", order: "oldest" as const },
+  };
+  const shared = writeArchiveSelection(source, selection);
+  assert.deepEqual(readArchiveSelection(shared.searchParams, biology.papers), selection);
+  assert.equal(shared.searchParams.get("keep"), "1");
+  assert.equal(shared.hash, "#papers");
+  assert.equal(shared.searchParams.has("hideCompleted"), false);
+  assert.deepEqual(readArchiveSelection(new URLSearchParams("tier=unknown&paper=bogus&year=0000&sort=bad"), biology.papers).filters, all);
+});
+
+test("completion needs a saved score and zero marks counts", () => {
+  assert.equal(hasRecordedScore("0"), true);
+  assert.equal(hasRecordedScore(""), false);
+  assert.equal(hasRecordedScore("NaN"), false);
+  assert.equal(hasRecordedScore(undefined), false);
 });
