@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, LockKeyhole } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +8,14 @@ import {
   resolveSubjectForLevel,
   type Level,
 } from "@/lib/subjects";
+import { isClerkConfigured } from "@/lib/clerk";
+import { getDisplayPastPapers } from "@/lib/pastPapersStore";
+import { getDisplayMastery } from "@/lib/masteryStore";
+import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
+import { getDisplayTopicalQuestions } from "@/lib/topicalQuestionsStore";
+import { getDisplayCourse } from "@/lib/courseStore";
+import { getAvailableResources, hasContentBlock } from "@/lib/resourceAvailability";
+import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
 import { contentTypes } from "@/lib/subjectContent";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
@@ -146,21 +154,36 @@ export default async function SubjectBoardPage({
     });
   }
 
-  // A single uploaded grade boundaries file links straight to it; if there are
-  // several (or none yet) the button goes to the internal page that lists them.
-  const gradeBoundaryDocs = await getGradeBoundaryDocs(level, subject, board);
+  const [gradeBoundaryDocs, overview, pastPapers, mastery, revisionNotes, topicalQuestions, course] =
+    await Promise.all([
+      getGradeBoundaryDocs(level, subject, board),
+      getContentOverviewBlocks(level, subject, board),
+      getDisplayPastPapers(level, subject, board),
+      getDisplayMastery(level, subject, board),
+      getDisplayRevisionNotes(level, subject, board),
+      getDisplayTopicalQuestions(level, subject, board),
+      getDisplayCourse(level, subject, board),
+    ]);
+  const contentBlocks = overview.filter(hasContentBlock);
+  const resources = getAvailableResources({
+    pastPapers, mastery, revisionNotes, topicalQuestions, course,
+  });
+
+  // Link straight to a sole document; use the listing for multiple documents.
+  const boundaryDocs = gradeBoundaryDocs.filter((doc) => doc.url.trim());
   const gradeBoundariesHref =
-    gradeBoundaryDocs.length === 1
-      ? gradeBoundaryDocs[0].url
-      : `/${level}/${subject}/${board}/grade-boundaries`;
+    boundaryDocs.length === 1
+      ? boundaryDocs[0].url
+      : boundaryDocs.length > 1
+        ? `/${level}/${subject}/${board}/grade-boundaries`
+        : undefined;
 
   const chips: SpecChip[] = [
     ...specChips.map((chip) => ({ ...chip, kind: "link" as const })),
-    { label: "Content Overview", kind: "content" as const },
-    { label: "Grade Boundaries", href: gradeBoundariesHref, kind: "link" as const },
+    { label: "Content Overview", kind: "content" },
+    { label: "Grade Boundaries", href: gradeBoundariesHref, kind: "link" },
   ];
-
-  const contentBlocks = await getContentOverviewBlocks(level, subject, board);
+  const cardStyle = "flex flex-col rounded-2xl border p-5";
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
@@ -186,30 +209,51 @@ export default async function SubjectBoardPage({
         <ContentStructure
           chips={chips}
           blocks={contentBlocks}
-          manage={{ level, subject, board }}
+          manage={isClerkConfigured ? { level, subject, board } : undefined}
         />
       </section>
 
       <section className="mt-8" aria-label="Subject content">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {contentTypes.map(({ slug, label, icon: Icon, description }) => (
-            <Link
-              key={slug}
-              href={`/${level}/${subject}/${board}/${slug}`}
-              className="group flex flex-col rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors hover:border-accent/60 hover:bg-white/10"
-            >
-              <div className="flex items-center justify-between">
-                <Icon className="size-7 text-accent" aria-hidden="true" />
-                <ArrowRight
-                  className="size-4 text-secondary transition-transform group-hover:translate-x-1 group-hover:text-accent"
-                  aria-hidden="true"
-                />
-              </div>
-              <p className="mt-4 font-bold text-foreground">{label}</p>
-              <p className="mt-1 text-sm text-secondary">{description}</p>
-            </Link>
-          ))}
+          {contentTypes.map(({ slug, label, icon: Icon, description }) => {
+            if (!resources[slug]) {
+              return (
+                <div key={slug} className={`${cardStyle} border-white/10 bg-white/[0.02]`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <Icon className="size-7 text-secondary/65" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2 py-1 text-xs text-secondary">
+                      <LockKeyhole className="size-3" aria-hidden="true" />
+                      Coming soon
+                    </span>
+                  </div>
+                  <p className="mt-4 font-bold text-secondary">{label}</p>
+                  <p className="mt-1 text-sm text-secondary">{description}</p>
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={slug}
+                href={`/${level}/${subject}/${board}/${slug}`}
+                className={`${cardStyle} group border-white/10 bg-white/5 transition-colors hover:border-accent/60 hover:bg-white/10`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon className="size-7 text-accent" aria-hidden="true" />
+                  <ArrowRight
+                    className="size-4 text-secondary transition-transform group-hover:translate-x-1 group-hover:text-accent"
+                    aria-hidden="true"
+                  />
+                </div>
+                <p className="mt-4 font-bold text-foreground">{label}</p>
+                <p className="mt-1 text-sm text-secondary">{description}</p>
+              </Link>
+            );
+          })}
         </div>
+        {isClerkConfigured && (
+          <ManagePapersLink level={level} subject={subject} board={board} />
+        )}
       </section>
 
       <section className="mt-12" aria-labelledby="articles-heading">
