@@ -7,6 +7,19 @@ export type ArchiveFilters = {
   order: "newest" | "oldest";
 };
 
+const sessionMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const tierNames = ["Foundation", "Intermediate", "Higher"];
+
+function sessionMonth(session: string): number {
+  const first = session.split(" ")[0];
+  return sessionMonths.indexOf(first);
+}
+
+export function compareTiers(a: string, b: string): number {
+  const index = (tier: string) => tierNames.includes(tier) ? tierNames.indexOf(tier) : tierNames.length;
+  return index(a) - index(b) || a.localeCompare(b);
+}
+
 export function filterArchive(papers: PastPaper[], filters: ArchiveFilters): PastPaper[] {
   const direction = filters.order === "oldest" ? 1 : -1;
   return papers.filter((paper) =>
@@ -15,8 +28,9 @@ export function filterArchive(papers: PastPaper[], filters: ArchiveFilters): Pas
     (!filters.variant || paper.variant === filters.variant),
   ).sort((a, b) =>
     direction * (a.year - b.year) ||
+    direction * (sessionMonth(a.session) - sessionMonth(b.session)) ||
     a.group.localeCompare(b.group, undefined, { numeric: true }) ||
-    (a.variant ?? "").localeCompare(b.variant ?? "") ||
+    compareTiers(a.variant ?? "", b.variant ?? "") ||
     a.session.localeCompare(b.session),
   );
 }
@@ -40,8 +54,13 @@ export type ArchiveSelection = {
   filters: ArchiveFilters;
 };
 
+export function defaultLegacyArchive(papers: PastPaper[]): boolean {
+  return papers.some((paper) => paper.legacy) && !papers.some((paper) => !paper.legacy);
+}
+
 export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[]): ArchiveSelection {
-  const legacy = params.get("spec") === "legacy";
+  const spec = params.get("spec");
+  const legacy = spec === "legacy" || (spec !== "current" && defaultLegacyArchive(papers));
   const modified = params.get("modified") === "1" && papers.some((p) => p.modified);
   const scope = papers.filter((p) => Boolean(p.legacy) === legacy && Boolean(p.modified) === modified);
   const group = params.get("paper") ?? "";
@@ -60,10 +79,10 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
   };
 }
 
-export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, filters }: ArchiveSelection): URL {
+export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, filters }: ArchiveSelection, defaultLegacy = false): URL {
   const next = new URL(url);
   const changes: Record<string, string> = {
-    spec: legacy ? "legacy" : "",
+    spec: legacy ? "legacy" : defaultLegacy ? "current" : "",
     modified: modified ? "1" : "",
     view: groupBy === "group" ? "paper" : "",
     tier: filters.variant,

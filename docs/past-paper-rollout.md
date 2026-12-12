@@ -11,3 +11,19 @@ The shared archive view is enabled only on seeded subject/board routes. Its filt
 | /level-2/additional-maths/wjec/past-papers | 20 | WJEC legacy 9550/01 papers from 2012–19 and 2022–25, plus legacy specimen; current 5322Q0 has six specimen units published for the 2026 specification. The first actual current exams are in 2027. |
 
 The Drive was used as an inventory, not a public file host. Keep unpublished or restricted exam materials private. Do not copy PDFs into this repository or use watermarked mirrors. Add a document only if its board, qualification, session, and component can be matched; omit an attachment rather than guess. Question papers, schemes, reports, and inserts go in separate fields.
+
+## GCSE
+
+The board manifests are stored in `src/lib/paperArchives/gcse/` and are indexed only for qualifications already on ElevateU. They are kept separate from the shared score and timer helpers so importing those helpers client-side does not import the complete catalogue.
+
+The archive differentiates public current papers, withdrawn/legacy papers, specimens, and externally set assignments. It matches mark schemes and supporting resources only where the official catalogue identifies the component and series or the documents themselves confirm the match. The timed practice view uses a verified board duration where one is recorded; otherwise a student can set a practice timer. ZIP bundles and externally set assignments do not open the timer.
+
+School-only releases, private Drive files, and gaps in official catalogues have not been replaced with mirror links. For example, AQA removed its legacy GCSE French 8658, German 8668 and Spanish 8698 assessment materials from its main site in December 2026. The new-spec pages use published specimen papers when no public live papers are listed.
+
+| Board | GCSE routes | Public archive entries |
+| --- | ---: | ---: |
+| AQA | 36 | 1154 |
+| Pearson Edexcel | 33 | 915 |
+| Eduqas | 21 | 542 |
+| OCR | 32 | 1008 |
+| WJEC | 32 | 1076 |

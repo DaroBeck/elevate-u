@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { filterArchive, formatClock, hasRecordedScore, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
-import { getPastPapers, pastPaperKey } from "../src/lib/pastPapers";
+import { compareTiers, filterArchive, formatClock, hasRecordedScore, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
+import { pastPaperKey } from "../src/lib/pastPapers";
+import { getPastPapers } from "../src/lib/paperCatalog";
 
 const biology = getPastPapers("gcse", "biology", "aqa")!;
 const all = { group: "", year: "", variant: "", order: "newest" as const };
 
 test("the Biology archive remains specific to standalone AQA GCSE Biology", () => {
   assert.ok(biology?.papers.length);
-  assert.equal(getPastPapers("gcse", "biology", "edexcel"), undefined);
   assert.equal(getPastPapers("a-level", "biology", "aqa"), undefined);
   const keyed = new Set(biology.papers.map(pastPaperKey));
   assert.equal(keyed.size, biology.papers.length);
@@ -72,4 +72,18 @@ test("Level 2 and 3 archives preserve actual specs, with no artificial tiers", (
   assert.ok(archives[0]?.papers.some((paper) => paper.legacy && paper.year === 2018));
   assert.ok(archives[1]?.papers.every((paper) => paper.code?.startsWith("8365/")));
   assert.equal(archives[2]?.papers.filter((paper) => !paper.legacy).length, 6);
+});
+
+test("newest sorting uses month within the same year and tier naming follows board order", () => {
+  const sample = { ...biology.papers[0], year: 2025, session: "June 2025" };
+  const november = { ...sample, session: "November 2025" };
+  assert.equal(filterArchive([sample, november], all)[0], november);
+  assert.equal(filterArchive([sample, november], { ...all, order: "oldest" })[0], sample);
+  assert.deepEqual(["Higher", "Foundation", "Intermediate"].sort(compareTiers), ["Foundation", "Intermediate", "Higher"]);
+});
+
+test("an archive with only legacy papers opens on the populated specification", () => {
+  const rows = [{ ...biology.papers[0], legacy: true }];
+  assert.equal(readArchiveSelection(new URLSearchParams(), rows).legacy, true);
+  assert.equal(readArchiveSelection(new URLSearchParams("spec=current"), rows).legacy, false);
 });

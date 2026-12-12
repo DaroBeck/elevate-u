@@ -1,8 +1,3 @@
-import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
-import { ocrFsmq } from "./paperArchives/ocrFsmq";
-import { aqaFurtherMaths } from "./paperArchives/aqaFurtherMaths";
-import { wjecAdditionalMaths } from "./paperArchives/wjecAdditionalMaths";
-
 // Per-subject past-paper records can link to official public source files or
 // to files the site has permission to host. The static archive is a fallback
 // for deployments without published staff-managed records.
@@ -33,6 +28,8 @@ export function gradeForScore(
 }
 
 export type PastPaper = {
+  // Set only to distinguish different official files with identical catalogue labels.
+  id?: string;
   year: number;
   // Exam session, e.g. "November 2024", "June 2023".
   session: string;
@@ -88,22 +85,6 @@ export function pastPaperKey(paper: PastPaper): string {
     paper.code ?? "",
     paper.variant ?? "",
     paper.modified ? "modified" : "",
+    ...(paper.id ? [paper.id] : []),
   ].join("|");
-}
-
-// Papers are managed in the database via the staff back-office; this static
-// map is kept as an optional fallback/seed source.
-const pastPapers: Record<string, SubjectPastPapers> = {
-  "gcse/biology/aqa": aqaGcseBiology,
-  "level-3/additional-maths/ocr": ocrFsmq,
-  "level-2/further-maths/aqa": aqaFurtherMaths,
-  "level-2/additional-maths/wjec": wjecAdditionalMaths,
-};
-
-export function getPastPapers(
-  level: string,
-  subjectSlug: string,
-  boardCode: string,
-): SubjectPastPapers | undefined {
-  return pastPapers[`${level}/${subjectSlug}/${boardCode}`];
 }

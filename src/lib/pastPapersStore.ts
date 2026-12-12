@@ -1,6 +1,6 @@
+import { getPastPapers } from "@/lib/paperCatalog";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 import {
-  getPastPapers,
   type GradeBoundary,
   type PaperResource,
   type PastPaper,
@@ -9,7 +9,7 @@ import {
 
 // What the public past-papers page shows. Once a database is connected, this
 // returns the published papers staff have uploaded; until then it falls back
-// to the static seed in pastPapers.ts. (Server-only — it touches Prisma.)
+// to the static seed in paperCatalog.ts. (Server-only — it touches Prisma.)
 export async function getDisplayPastPapers(
   level: string,
   subjectSlug: string,

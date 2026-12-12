@@ -10,7 +10,7 @@ import {
 import { ArrowUpRight, Download } from "lucide-react";
 import { isClerkConfigured } from "@/lib/clerk";
 import { findContentType } from "@/lib/subjectContent";
-import { getPastPapers } from "@/lib/pastPapers";
+import { getPastPapers } from "@/lib/paperCatalog";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
 import { ManageGradeBoundariesLink } from "@/components/pastpapers/ManageGradeBoundariesLink";

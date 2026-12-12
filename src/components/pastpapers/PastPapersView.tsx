@@ -3,7 +3,7 @@
 import { ArrowUpRight, Check, ChevronDown, Clock3, Download, FileText, Link2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
-import { defaultFilters, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFilters } from "@/lib/paperPractice";
+import { compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFilters } from "@/lib/paperPractice";
 import { TimedPaperSession } from "./TimedPaperSession";
 import {
   gradeForScore,
@@ -33,13 +33,14 @@ export function PastPapersView({
     data?.variants?.[0] ?? null,
   );
   const [showModified, setShowModified] = useState(false);
-  const [legacy, setLegacy] = useState(false);
+  const defaultLegacy = pilot && defaultLegacyArchive(data?.papers ?? []);
+  const [legacy, setLegacy] = useState(defaultLegacy);
   const [filters, setFilters] = useState(defaultFilters);
   const [locationReady, setLocationReady] = useState(false);
   const [shareFeedback, setShareFeedback] = useState("");
   const [manualLink, setManualLink] = useState("");
   const [hideCompleted, setHideCompleted] = useState(false);
-  const [activePaper, setActivePaper] = useState<(PastPaper & { durationMinutes: number }) | null>(null);
+  const [activePaper, setActivePaper] = useState<PastPaper | null>(null);
   // `scores` = current (possibly-unsaved) values; `saved` = what's persisted.
   const [scores, setScores] = useState<Scores>({});
   const [saved, setSaved] = useState<Scores>({});
@@ -78,12 +79,12 @@ export function PastPapersView({
 
   useEffect(() => {
     if (!pilot || !locationReady) return;
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, filters });
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, filters }, defaultLegacy);
     if (next.href !== window.location.href) window.history.replaceState(null, "", next);
-  }, [filters, groupBy, legacy, locationReady, pilot, showModified]);
+  }, [defaultLegacy, filters, groupBy, legacy, locationReady, pilot, showModified]);
 
   async function copyFilterLink() {
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, filters });
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, filters }, defaultLegacy);
     try {
       await navigator.clipboard.writeText(next.href);
       setManualLink("");
@@ -147,7 +148,7 @@ export function PastPapersView({
   const archiveResult = hideCompleted ? matchedPapers.filter((p) => !hasRecordedScore(saved[pastPaperKey(p)])) : matchedPapers;
   const availableYears = [...new Set(pilotScope.map((p) => p.year))].sort((a, b) => b - a);
   const availableGroups = [...new Set(pilotScope.map((p) => p.group))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-  const availableTiers = [...new Set(pilotScope.flatMap((p) => p.variant ? [p.variant] : []))].sort();
+  const availableTiers = [...new Set(pilotScope.flatMap((p) => p.variant ? [p.variant] : []))].sort(compareTiers);
 
   if (!data || data.papers.length === 0) {
     return (
@@ -261,7 +262,7 @@ export function PastPapersView({
           <PaperGroups papers={archiveResult} order={filters.order} {...groupProps} />
         ) : (
           <p className="mt-6 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-6 text-center text-sm text-secondary">
-            {legacy && !pilotScope.length ? "No verified legacy papers are linked here yet." : hideCompleted && matchedPapers.length ? "You’ve saved a score for every paper in this view." : "No papers match these filters."}
+            {!pilotScope.length ? (legacy ? "No verified legacy papers are linked here yet." : "No verified current papers are linked here yet.") : hideCompleted && matchedPapers.length ? "You’ve saved a score for every paper in this view." : "No papers match these filters."}
           </p>
         )}
         {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} onClose={() => setActivePaper(null)} />}
@@ -390,7 +391,7 @@ type GroupProps = {
   papers: PastPaper[];
   groupBy: GroupBy;
   order?: ArchiveFilters["order"];
-  onSit?: (paper: PastPaper & { durationMinutes: number }) => void;
+  onSit?: (paper: PastPaper) => void;
   scores: Scores;
   saved: Scores;
   onScore: (paper: PastPaper, value: string) => void;
@@ -428,7 +429,7 @@ function PaperGroups({
     <div className="mt-6 space-y-8">
       {groups.map(([heading, groupPapers]) => {
         const completed = groupPapers.filter(
-          (p) => (saved[pastPaperKey(p)] ?? "") !== "",
+          (p) => hasRecordedScore(saved[pastPaperKey(p)]),
         ).length;
         return (
           <section key={heading}>
@@ -441,7 +442,6 @@ function PaperGroups({
             <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {groupPapers.map((paper) => {
                 const key = pastPaperKey(paper);
-                const duration = paper.durationMinutes;
                 return (
                   <PaperCard
                     key={key}
@@ -454,8 +454,8 @@ function PaperGroups({
                     onChange={(v) => onScore(paper, v)}
                     onSave={() => onSave(paper)}
                     onRemove={() => onRemove(paper)}
-                    onSit={onSit && duration && paper.questionPaper
-                      ? () => onSit({ ...paper, durationMinutes: duration })
+                    onSit={onSit && paper.questionPaper && !/\.zip(?:$|[?#])/i.test(paper.questionPaper) && !/externally set|non.exam assessment|coursework/i.test(paper.title)
+                      ? () => onSit(paper)
                       : undefined}
                   />
                 );
@@ -509,7 +509,7 @@ function PaperCard({
       {paper.code && (
         <p className="mt-1 flex items-center gap-1.5 text-xs text-secondary">
           <FileText className="size-3.5" aria-hidden="true" />
-          {paper.code}{onSit ? ` · ${paper.durationMinutes} min` : ""}
+          {paper.code}{onSit && paper.durationMinutes ? ` · ${paper.durationMinutes} min` : ""}
         </p>
       )}
 
@@ -583,7 +583,7 @@ function PaperCard({
           </button>
         )}
         <PaperButton href={paper.questionPaper} primary quiet={quiet}>
-          Question Paper
+          {/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Exam materials (ZIP)" : /externally set|non.exam assessment|coursework/i.test(paper.title) ? "Official assessment task" : "Question Paper"}
         </PaperButton>
         <PaperButton href={paper.markScheme} quiet={quiet}>Mark Scheme</PaperButton>
         {paper.examinerReport && (

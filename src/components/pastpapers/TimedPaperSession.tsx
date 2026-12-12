@@ -27,7 +27,7 @@ const linkClass = "inline-flex items-center gap-1.5 rounded-lg border border-whi
 export function TimedPaperSession({
   paper, storageKey, onClose,
 }: {
-  paper: PastPaper & { durationMinutes: number };
+  paper: PastPaper;
   storageKey: string;
   onClose: () => void;
 }) {
@@ -39,8 +39,10 @@ export function TimedPaperSession({
   const [now, setNow] = useState(Date.now);
   const [storageFailed, setStorageFailed] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
-
-  const duration = paper.durationMinutes * 60;
+  const [customMinutes, setCustomMinutes] = useState("");
+  const chosen = Number(customMinutes);
+  const minutes = paper.durationMinutes ?? (Number.isInteger(chosen) && chosen >= 1 && chosen <= 600 ? chosen : 0);
+  const duration = minutes * 60;
   const remaining = attempt.endsAt === null ? duration :
     secondsRemaining(attempt.endsAt, attempt.finishedAt ?? now);
   const expired = attempt.endsAt !== null && remaining === 0 && attempt.finishedAt === null;
@@ -76,6 +78,7 @@ export function TimedPaperSession({
   }
 
   function start() {
+    if (!duration) return;
     const started = Date.now();
     setNow(started);
     saveAttempt({ ...attempt, endsAt: started + duration * 1000 });
@@ -102,7 +105,7 @@ export function TimedPaperSession({
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">Timed practice</p>
             <h2 id={titleId} className="mt-1 text-xl font-bold">{paper.title}</h2>
-            <p className="mt-1 text-sm text-secondary">{paper.session} · {paper.durationMinutes} minutes{paper.maxMarks ? ` · ${paper.maxMarks} marks` : ""}</p>
+            <p className="mt-1 text-sm text-secondary">{paper.session}{paper.durationMinutes ? ` · ${paper.durationMinutes} minutes` : " · Custom timer"}{paper.maxMarks ? ` · ${paper.maxMarks} marks` : ""}</p>
           </div>
           <button type="button" aria-label="Close timed practice" className="rounded-lg p-2 text-secondary hover:text-foreground" onClick={() => dialog.current?.close()}>
             <X className="size-5" aria-hidden="true" />
@@ -121,7 +124,17 @@ export function TimedPaperSession({
             </p>
           </div>
           {attempt.endsAt === null ? (
-            <button type="button" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-primary" onClick={start}>Start timer</button>
+            <div className="flex flex-wrap items-end gap-2">
+              {!paper.durationMinutes && (
+                <label className="grid gap-1 text-xs text-secondary">
+                  Timer length (minutes)
+                  <input type="number" min={1} max={600} step={1} inputMode="numeric" value={customMinutes}
+                    onChange={(event) => setCustomMinutes(event.target.value)}
+                    className="h-9 w-32 rounded-md border border-white/20 bg-primary px-2 text-sm text-foreground" />
+                </label>
+              )}
+              <button type="button" disabled={!duration} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-primary disabled:opacity-50" onClick={start}>Start timer</button>
+            </div>
           ) : running ? (
             <button type="button" className="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:border-accent" onClick={() => saveAttempt({ ...attempt, finishedAt: Date.now() })}>Finish attempt</button>
           ) : (
