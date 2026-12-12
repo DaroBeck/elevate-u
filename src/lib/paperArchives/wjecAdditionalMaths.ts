@@ -20,6 +20,7 @@ const legacy: Sitting[] = [
   [2014, "s14-9550-01.pdf", "s14-9550-01-ms.pdf"],
   [2013, "s13-9550-01.pdf", "s13-9550-01-ms.pdf"],
   [2012, "s12-9550-01.pdf", undefined, "June", 150],
+  [2011, "s11-9550-01.pdf"],
 ];
 
 const reports: Record<string, string> = {
@@ -33,6 +34,7 @@ const reports: Record<string, string> = {
   "June 2016": "rgtf0sqk/level-2-certificate-in-additional-mathematics-examiners-report-summer-2016.pdf",
   "June 2014": "gznftxcj/level-2-certificate-in-additional-mathematics-examiners-report-summer-2014.pdf",
   "June 2013": "fyhdwgjr/level-2-certificate-additional-maths-examiner-s-report-summer-2013.pdf",
+  "June 2011": "zonkoa2h/level-2-certificate-in-additional-mathematics-examiners-report-summer-2011.pdf",
   "June 2012": "uzibh135/level-2-cert-in-additional-maths-examiners-report-summer-2012.pdf",
 };
 

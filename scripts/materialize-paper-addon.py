@@ -1,5 +1,6 @@
 """Normalise an official supplemental archive without changing existing manifests."""
 import json
+from hashlib import sha256
 import re
 import sys
 from pathlib import Path
@@ -19,6 +20,7 @@ def build(infile, outfile):
     for route, item in sorted(raw.items()):
         if not re.fullmatch(r"(gcse|igcse|o-level|level-2|level-3)/[a-z0-9-]+/[a-z0-9-]+",route):continue
         found=set()
+        identities=set()
         keep=[]
         for p in item["papers"]:
             for k in ("questionPaper","markScheme","examinerReport"):
@@ -32,6 +34,11 @@ def build(infile, outfile):
                 p.pop("kind",None)
             if not p.get("year") and not p.get("kind"):
                 continue
+            key=tuple(p.get(k) for k in ("year","session","group","title","code","variant","modified","modificationLabel","id"))
+            if key in identities:
+                p["id"]=sha256(link.encode()).hexdigest()[:12]
+                key=key[:-1]+(p["id"],)
+            identities.add(key)
             keep.append(p)
         if not keep:continue
         info={k:item[k] for k in ("source","legacySource") if item.get(k) and allowed(item[k]["url"])}

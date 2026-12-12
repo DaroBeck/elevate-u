@@ -1,10 +1,14 @@
+import ocrGcseAdditions from "./paperArchives/addons/ocr-gcse.json";
+import edexcelGcseAdditions from "./paperArchives/addons/edexcel-gcse.json";
+import wjecGcseAdditions from "./paperArchives/addons/wjec-gcse.json";
+import eduqasGcseAdditions from "./paperArchives/addons/eduqas-gcse.json";
 import aqaAccessibility from "./paperArchives/addons/aqa-accessibility.json";
 import aqaGcseCatalog from "./paperArchives/gcse/aqa.json";
 import ocrGcseCatalog from "./paperArchives/gcse/ocr.json";
 import edexcelGcseCatalog from "./paperArchives/gcse/edexcel.json";
 import wjecGcseCatalog from "./paperArchives/gcse/wjec.json";
 import eduqasGcseCatalog from "./paperArchives/gcse/eduqas.json";
-import type { SubjectPastPapers } from "./pastPapers";
+import { pastPaperKey, type SubjectPastPapers } from "./pastPapers";
 import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
 import { ocrFsmq } from "./paperArchives/ocrFsmq";
 import { aqaFurtherMaths } from "./paperArchives/aqaFurtherMaths";
@@ -27,14 +31,15 @@ const pastPapers: Record<string, SubjectPastPapers> = {
 // A smaller enrichment manifest can add newly verified material without having to
 // replace a board's existing archive. Existing score keys remain stable.
 type Catalog = Readonly<Record<string, SubjectPastPapers>>;
-const supplements: Catalog[] = [aqaAccessibility as Catalog];
+const supplements: Catalog[] = [aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog];
 
 export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefined>): SubjectPastPapers | undefined {
   const active = archives.filter((archive): archive is SubjectPastPapers => Boolean(archive));
   if (active.length === 0) return undefined;
   if (active.length === 1) return active[0];
   const combined: SubjectPastPapers = { papers: [] };
-  const seen = new Set<string>();
+  const seen = new Map<string, number>();
+  const keys = new Set<string>();
   for (const archive of active) {
     combined.source ??= archive.source;
     combined.legacySource ??= archive.legacySource;
@@ -43,9 +48,20 @@ export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefi
     }
     for (const paper of archive.papers) {
       const link = paper.questionPaper ?? paper.markScheme ?? paper.examinerReport;
-      if (link && seen.has(link)) continue;
-      if (link) seen.add(link);
-      combined.papers.push(paper);
+      const duplicate = link ? seen.get(link) : undefined;
+      if (duplicate !== undefined) {
+        const existing = combined.papers[duplicate];
+        if (paper.modified && !existing.modified) {
+          combined.papers[duplicate] = { ...existing, ...paper };
+          keys.add(pastPaperKey(combined.papers[duplicate]));
+        }
+        continue;
+      }
+      if (link) seen.set(link, combined.papers.length);
+      const stable = pastPaperKey(paper);
+      const entry = keys.has(stable) && link ? { ...paper, id: link } : paper;
+      keys.add(pastPaperKey(entry));
+      combined.papers.push(entry);
     }
   }
   return combined;

@@ -149,7 +149,7 @@ export function PastPapersView({
   const availableYears = [...new Set(pilotScope.map(archiveYearKey))].sort((a, b) => compareArchiveYears(a, b, "newest"));
   const availableGroups = [...new Set(pilotScope.map((p) => p.group))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const availableTiers = [...new Set(pilotScope.flatMap((p) => p.variant ? [p.variant] : []))].sort(compareTiers);
-  const tierLabel = availableTiers.every((option) => ["Foundation", "Intermediate", "Higher"].includes(option)) ? "Tier" : "Variant";
+  const tierLabel = availableTiers.every((option) => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(option)) ? "Tier" : "Variant";
 
   if (!data || data.papers.length === 0) {
     return (
@@ -455,7 +455,7 @@ function PaperGroups({
                     onChange={(v) => onScore(paper, v)}
                     onSave={() => onSave(paper)}
                     onRemove={() => onRemove(paper)}
-                    onSit={onSit && paper.questionPaper && !/\.zip(?:$|[?#])/i.test(paper.questionPaper) && !/externally set|non.exam assessment|coursework/i.test(paper.title)
+                    onSit={onSit && paper.questionPaper && !/\.(?:zip|docx?)(?:$|[?#])/i.test(paper.questionPaper) && !/externally set|non.exam assessment|coursework/i.test(paper.title)
                       ? () => onSit(paper)
                       : undefined}
                   />
@@ -584,7 +584,7 @@ function PaperCard({
           </button>
         )}
         <PaperButton href={paper.questionPaper} primary quiet={quiet}>
-          {/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Exam materials (ZIP)" : /externally set|non.exam assessment|coursework/i.test(paper.title) ? "Official assessment task" : "Question Paper"}
+          {/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Exam materials (ZIP)" : /\.docx?(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Question paper (Word)" : /externally set|non.exam assessment|coursework/i.test(paper.title) ? "Official assessment task" : "Question Paper"}
         </PaperButton>
         <PaperButton href={paper.markScheme} quiet={quiet}>Mark Scheme</PaperButton>
         {paper.examinerReport && (

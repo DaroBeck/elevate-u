@@ -8,7 +8,7 @@ export type ArchiveFilters = {
 };
 
 const sessionMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const tierNames = ["Foundation", "Intermediate", "Higher"];
+const tierNames = ["Foundation", "Intermediate", "Higher", "Core", "Extended"];
 
 function sessionMonth(session: string): number {
   const first = session.split(" ")[0];
