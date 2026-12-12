@@ -1,4 +1,4 @@
-import { getPastPapers } from "@/lib/paperCatalog";
+import { combineALevelArchives, getExactPastPapers, supportsAsArchive, tagPaperQualification } from "@/lib/paperCatalog";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 import {
   type GradeBoundary,
@@ -10,7 +10,7 @@ import {
 // What the public past-papers page shows. Once a database is connected, this
 // returns the published papers staff have uploaded; until then it falls back
 // to the static seed in paperCatalog.ts. (Server-only — it touches Prisma.)
-export async function getDisplayPastPapers(
+async function getDisplayExactPastPapers(
   level: string,
   subjectSlug: string,
   boardCode: string,
@@ -45,11 +45,22 @@ export async function getDisplayPastPapers(
         const variants = [
           ...new Set(papers.map((p) => p.variant).filter(Boolean)),
         ] as string[];
-        return { variants: variants.length > 1 ? variants : undefined, papers };
+        return tagPaperQualification({ variants: variants.length > 1 ? variants : undefined, papers }, level) ?? null;
       }
     } catch {
       // fall through to the static seed if the query fails
     }
   }
-  return getPastPapers(level, subjectSlug, boardCode) ?? null;
+  return getExactPastPapers(level, subjectSlug, boardCode) ?? null;
+}
+
+export async function getDisplayPastPapers(level: string, subjectSlug: string, boardCode: string): Promise<SubjectPastPapers | null> {
+  if (level !== "a-level" || !supportsAsArchive(subjectSlug, boardCode)) {
+    return getDisplayExactPastPapers(level, subjectSlug, boardCode);
+  }
+  const [full, as] = await Promise.all([
+    getDisplayExactPastPapers("a-level", subjectSlug, boardCode),
+    getDisplayExactPastPapers("as-level", subjectSlug, boardCode),
+  ]);
+  return combineALevelArchives(full ?? undefined, as ?? undefined) ?? null;
 }

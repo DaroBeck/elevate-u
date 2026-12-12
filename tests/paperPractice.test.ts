@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { archiveYearKey, archiveYearLabel, compareTiers, filterArchive, formatClock, hasRecordedScore, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
+import { archiveSittingKey, compareArchiveSittings, archiveYearKey, archiveYearLabel, compareTiers, filterArchive, formatClock, hasRecordedScore, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
 import { pastPaperKey } from "../src/lib/pastPapers";
-import { getPastPapers } from "../src/lib/paperCatalog";
+import { combineALevelArchives, getPastPapers, tagPaperQualification } from "../src/lib/paperCatalog";
 
 const biologyArchive = getPastPapers("gcse", "biology", "aqa")!;
 const biology = { ...biologyArchive, papers: biologyArchive.papers.filter((paper) => !paper.modified) };
@@ -42,7 +42,7 @@ test("shared links restore public filters without sharing completion data", () =
   const source = new URL("https://example.test/past-papers?keep=1#papers");
   const selection = {
     legacy: false, modified: false, groupBy: "group" as const,
-    filters: { group: "Paper 2", year: "2024", variant: "Higher", order: "oldest" as const },
+    filters: { group: "Paper 2", year: "June 2024", variant: "Higher", order: "oldest" as const },
   };
   const shared = writeArchiveSelection(source, selection);
   assert.deepEqual(readArchiveSelection(shared.searchParams, biology.papers), selection);
@@ -105,4 +105,32 @@ test("a modified link is only active on the specification containing that versio
   const modified = { ...exam, modified: true, legacy: true };
   assert.equal(readArchiveSelection(new URLSearchParams("spec=legacy&modified=1"), [exam, modified]).modified, true);
   assert.equal(readArchiveSelection(new URLSearchParams("modified=1"), [exam, modified]).modified, false);
+});
+
+test("exam sittings within the same calendar year filter and sort separately", () => {
+  const summer = { ...biology.papers[0], year: 2025, session: "May/June 2025", kind: "past" as const };
+  const winter = { ...summer, session: "Nov 2025" };
+  const january = { ...summer, session: "January 2025" };
+  assert.equal(archiveSittingKey(summer), "June 2025");
+  assert.equal(archiveSittingKey(winter), "November 2025");
+  assert.deepEqual(filterArchive([winter, summer, january], { ...all, year: "June 2025" }), [summer]);
+  assert.deepEqual(filterArchive([winter, summer, january], { ...all, order: "oldest" }), [january, summer, winter]);
+  assert.equal(compareArchiveSittings("November 2025", "June 2025", "newest") < 0, true);
+  const shared = writeArchiveSelection(new URL("https://example.test/"), {
+    legacy: false, modified: false, groupBy: "year", filters: { ...all, year: "November 2025" },
+  });
+  assert.equal(shared.searchParams.get("session"), "November 2025");
+  assert.equal(readArchiveSelection(shared.searchParams, [winter, summer]).filters.year, "November 2025");
+  assert.equal(readArchiveSelection(new URLSearchParams("year=2025"), [summer, winter]).filters.year, "November 2025");
+});
+
+test("A Level can display AS alongside its papers; AS cannot leak full-level papers", () => {
+  const base = biology.papers[0];
+  const a = tagPaperQualification({ papers: [{ ...base, questionPaper: "https://example.test/a" }] }, "a-level");
+  const as = tagPaperQualification({ papers: [{ ...base, questionPaper: "https://example.test/as" }, { ...base, qualificationLevel: "a-level" }] }, "as-level");
+  assert.equal(as?.papers.length, 1);
+  const joined = combineALevelArchives(a, as)!;
+  assert.deepEqual(joined.papers.map(x => x.qualificationLevel), ["as-level", "a-level"]);
+  assert.equal(filterArchive(joined.papers, { ...all, qualification: "a-level" }).length, 1);
+  assert.equal(readArchiveSelection(new URLSearchParams("qualification=as-level"), joined.papers).filters.qualification, "as-level");
 });

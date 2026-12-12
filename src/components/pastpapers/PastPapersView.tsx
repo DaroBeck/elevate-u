@@ -3,7 +3,7 @@
 import { ArrowUpRight, Check, ChevronDown, Clock3, Download, FileText, Link2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
-import { archiveYearKey, archiveYearLabel, compareArchiveYears, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFilters } from "@/lib/paperPractice";
+import { archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFilters } from "@/lib/paperPractice";
 import { TimedPaperSession } from "./TimedPaperSession";
 import {
   gradeForScore,
@@ -146,9 +146,12 @@ export function PastPapersView({
   const pilotScope = legacy ? legacyPapers : currentPapers;
   const matchedPapers = pilot ? filterArchive(pilotScope, filters) : [];
   const archiveResult = hideCompleted ? matchedPapers.filter((p) => !hasRecordedScore(saved[pastPaperKey(p)])) : matchedPapers;
-  const availableYears = [...new Set(pilotScope.map(archiveYearKey))].sort((a, b) => compareArchiveYears(a, b, "newest"));
-  const availableGroups = [...new Set(pilotScope.map((p) => p.group))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-  const availableTiers = [...new Set(pilotScope.flatMap((p) => p.variant ? [p.variant] : []))].sort(compareTiers);
+  const combinedLevel = storageKey.startsWith("a-level/") && allPapers.some((paper) => paper.qualificationLevel === "as-level");
+  const availableQualifications = [...new Set(pilotScope.flatMap((p) => p.qualificationLevel ? [p.qualificationLevel] : []))];
+  const selectionScope = filters.qualification ? pilotScope.filter((p) => p.qualificationLevel === filters.qualification) : pilotScope;
+  const availableYears = [...new Set(selectionScope.map(archiveSittingKey))].sort((a, b) => compareArchiveSittings(a, b, "newest"));
+  const availableGroups = [...new Set(selectionScope.map((p) => p.group))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const availableTiers = [...new Set(selectionScope.flatMap((p) => p.variant ? [p.variant] : []))].sort(compareTiers);
   const tierLabel = availableTiers.every((option) => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(option)) ? "Tier" : "Variant";
 
   const isAp = storageKey.startsWith("ap/");
@@ -176,10 +179,11 @@ export function PastPapersView({
     onSave: saveScore,
     onRemove: removeScore,
     onSit: pilot ? setActivePaper : undefined,
+    showQualifications: combinedLevel,
   };
 
   if (pilot) {
-    const hasFilters = filters.group || filters.year || filters.variant || filters.order !== "newest" || hideCompleted;
+    const hasFilters = filters.group || filters.year || filters.variant || filters.order !== "newest" || filters.qualification || hideCompleted;
     const setSpecification = (isLegacy: boolean) => {
       setLegacy(isLegacy);
       setShowModified(false);
@@ -215,6 +219,24 @@ export function PastPapersView({
             </div>
           )}
           {data.archiveNote && <p className="mt-3 text-sm text-secondary">{data.archiveNote}</p>}
+          {(combinedLevel || relatedLink) && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              {combinedLevel && (
+                <div role="group" aria-label="Qualification" className={quietToggleGroup}>
+                  <ToggleButton quiet active={!filters.qualification} onClick={() => setFilters({ ...defaultFilters, order: filters.order })}>
+                    All qualifications
+                  </ToggleButton>
+                  {(["a-level", "as-level"] as const).filter((option) => availableQualifications.includes(option)).map((option) => (
+                    <ToggleButton key={option} quiet active={filters.qualification === option}
+                      onClick={() => setFilters({ ...defaultFilters, order: filters.order, qualification: option })}>
+                      {option === "as-level" ? "AS Level" : "A Level"}
+                    </ToggleButton>
+                  ))}
+                </div>
+              )}
+              {relatedLink && <Link href={relatedLink.href} className="text-sm font-medium text-accent hover:underline">{relatedLink.label}</Link>}
+            </div>
+          )}
           <div className={`mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-4 ${availableTiers.length ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
             {availableTiers.length > 0 && (
               <ArchiveSelect label={tierLabel} value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
@@ -226,16 +248,16 @@ export function PastPapersView({
               <option value="">{isAp ? "All sections and tasks" : "All papers"}</option>
               {availableGroups.map((group) => <option key={group}>{group}</option>)}
             </ArchiveSelect>
-            <ArchiveSelect label="Year / material" value={filters.year} onChange={(year) => setFilters({ ...filters, year })}>
-              <option value="">All years and materials</option>
-              {availableYears.some((year) => /^\d{4}$/.test(year)) && (
-                <optgroup label="Exam years">
-                  {availableYears.filter((year) => /^\d{4}$/.test(year)).map((year) => <option key={year} value={year}>{year}</option>)}
+            <ArchiveSelect label="Exam sitting / material" value={filters.year} onChange={(year) => setFilters({ ...filters, year })}>
+              <option value="">All sittings and materials</option>
+              {availableYears.some(isExamSitting) && (
+                <optgroup label="Exam sittings">
+                  {availableYears.filter(isExamSitting).map((year) => <option key={year} value={year}>{year}</option>)}
                 </optgroup>
               )}
-              {availableYears.some((year) => !/^\d{4}$/.test(year)) && (
+              {availableYears.some((year) => !isExamSitting(year)) && (
                 <optgroup label="Other materials">
-                  {availableYears.filter((year) => !/^\d{4}$/.test(year)).map((year) => <option key={year} value={year}>{archiveYearLabel(year)}</option>)}
+                  {availableYears.filter((year) => !isExamSitting(year)).map((year) => <option key={year} value={year}>{archiveYearLabel(year)}</option>)}
                 </optgroup>
               )}
             </ArchiveSelect>
@@ -247,7 +269,7 @@ export function PastPapersView({
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--surface-border)] pt-4">
             <div className="flex flex-wrap items-center gap-3">
               <div role="group" aria-label="Group papers" className={quietToggleGroup}>
-                <ToggleButton quiet active={groupBy === "year"} onClick={() => setGroupBy("year")}>By Year</ToggleButton>
+                <ToggleButton quiet active={groupBy === "year"} onClick={() => setGroupBy("year")}>By Sitting</ToggleButton>
                 <ToggleButton quiet active={groupBy === "group"} onClick={() => setGroupBy("group")}>By Paper / Unit</ToggleButton>
               </div>
               <label className="flex items-center gap-2 text-sm text-secondary" title="A paper counts as completed once you save a score.">
@@ -293,7 +315,7 @@ export function PastPapersView({
       <div className="flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-full border border-white/15 p-0.5 text-sm">
           <ToggleButton active={groupBy === "year"} onClick={() => setGroupBy("year")}>
-            By Year
+            By Sitting
           </ToggleButton>
           <ToggleButton active={groupBy === "group"} onClick={() => setGroupBy("group")}>
             By Paper / Unit
@@ -409,6 +431,7 @@ type GroupProps = {
   papers: PastPaper[];
   groupBy: GroupBy;
   order?: ArchiveFilters["order"];
+  showQualifications?: boolean;
   onSit?: (paper: PastPaper) => void;
   scores: Scores;
   saved: Scores;
@@ -421,6 +444,7 @@ function PaperGroups({
   papers,
   groupBy,
   order = "newest",
+  showQualifications,
   onSit,
   scores,
   saved,
@@ -431,13 +455,13 @@ function PaperGroups({
   const groups = useMemo(() => {
     const map = new Map<string, PastPaper[]>();
     for (const paper of papers) {
-      const key = groupBy === "year" ? archiveYearKey(paper) : paper.group;
+      const key = groupBy === "year" ? archiveSittingKey(paper) : paper.group;
       (map.get(key) ?? map.set(key, []).get(key)!).push(paper);
     }
     const entries = [...map.entries()];
     entries.sort((a, b) =>
       groupBy === "year"
-        ? compareArchiveYears(a[0], b[0], order)
+        ? compareArchiveSittings(a[0], b[0], order)
         : a[0].localeCompare(b[0], undefined, { numeric: true }),
     );
     return entries;
@@ -466,6 +490,7 @@ function PaperGroups({
                     paper={paper}
                     quiet={Boolean(onSit)}
                     showYear={groupBy === "group"}
+                    showQualification={showQualifications}
                     value={scores[key] ?? ""}
                     dirty={(scores[key] ?? "") !== (saved[key] ?? "")}
                     hasSaved={(saved[key] ?? "") !== ""}
@@ -489,6 +514,7 @@ function PaperGroups({
 function PaperCard({
   paper,
   showYear,
+  showQualification,
   value,
   dirty,
   hasSaved,
@@ -500,6 +526,7 @@ function PaperCard({
 }: {
   paper: PastPaper;
   showYear: boolean;
+  showQualification?: boolean;
   value: string;
   dirty: boolean;
   hasSaved: boolean;
@@ -522,7 +549,7 @@ function PaperCard({
     <div className={`flex flex-col rounded-2xl border p-4 ${quiet ? "border-[var(--surface-border)] bg-[var(--surface)]" : "border-white/10 bg-white/5"}`}>
       <p className="font-semibold text-foreground">{paper.title}</p>
       <p className="mt-0.5 text-sm text-secondary">
-        {quiet || showYear ? paper.session : paper.group}{paper.modified ? ` · ${paper.modificationLabel ?? "Modified format"}` : ""}
+        {showQualification && paper.qualificationLevel ? `${paper.qualificationLevel === "as-level" ? "AS Level" : "A Level"} · ` : ""}{quiet || showYear ? paper.session : paper.group}{paper.modified ? ` · ${paper.modificationLabel ?? "Modified format"}` : ""}
       </p>
       {paper.code && (
         <p className="mt-1 flex items-center gap-1.5 text-xs text-secondary">

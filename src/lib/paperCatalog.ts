@@ -1,3 +1,4 @@
+import { examBoardsFor, resolveSubjectForLevel } from "./subjects";
 import driveAuditAdditions from "./paperArchives/addons/official-gap-fixes.json";
 import apPublic from "./paperArchives/addons/ap-public.json";
 import ibSamples from "./paperArchives/addons/ib-public.json";
@@ -84,11 +85,52 @@ export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefi
   return combined;
 }
 
-export function getPastPapers(
+export function supportsAsArchive(subjectSlug: string, boardCode: string): boolean {
+  const subject = resolveSubjectForLevel("as-level", subjectSlug);
+  return Boolean(subject && examBoardsFor("as-level", subject).some((board) => board.code === boardCode));
+}
+
+export function tagPaperQualification(archive: SubjectPastPapers | undefined, level: string): SubjectPastPapers | undefined {
+  if (!archive || (level !== "as-level" && level !== "a-level")) return archive;
+  return {
+    ...archive,
+    papers: archive.papers
+      .filter((paper) => level !== "as-level" || paper.qualificationLevel !== "a-level")
+      .map((paper) => ({ ...paper, qualificationLevel: paper.qualificationLevel ?? level })),
+  };
+}
+
+export function combineALevelArchives(full: SubjectPastPapers | undefined, as: SubjectPastPapers | undefined): SubjectPastPapers | undefined {
+  if (!as?.papers.length) return full;
+  // A shared component is shown once, under AS, rather than advertised as an
+  // extra A-level-only paper. The A-level qualification source remains primary.
+  const result = mergePaperArchives(as, full);
+  if (!result) return result;
+  return {
+    ...result,
+    source: full?.source ?? as.source,
+    legacySource: full?.legacySource ?? as.legacySource,
+    archiveNote: full?.archiveNote && full.papers.length
+      ? full.archiveNote
+      : full?.papers.length
+        ? "This page includes both AS and A Level materials where the board publishes them."
+        : "Public AS papers are linked below. No separate A Level papers are linked here yet.",
+  };
+}
+
+export function getExactPastPapers(
   level: string,
   subjectSlug: string,
   boardCode: string,
 ): SubjectPastPapers | undefined {
   const key = `${level}/${subjectSlug}/${boardCode}`;
-  return mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key])) ?? (level === "ib" ? getIbAssessmentGuide(subjectSlug, boardCode) : undefined);
+  const archive = mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]));
+  return tagPaperQualification(archive, level) ?? (level === "ib" ? getIbAssessmentGuide(subjectSlug, boardCode) : undefined);
+}
+
+export function getPastPapers(level: string, subjectSlug: string, boardCode: string): SubjectPastPapers | undefined {
+  const exact = getExactPastPapers(level, subjectSlug, boardCode);
+  return level === "a-level" && supportsAsArchive(subjectSlug, boardCode)
+    ? combineALevelArchives(exact, getExactPastPapers("as-level", subjectSlug, boardCode))
+    : exact;
 }

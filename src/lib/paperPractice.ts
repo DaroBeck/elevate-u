@@ -4,15 +4,30 @@ export type ArchiveFilters = {
   group: string;
   year: string;
   variant: string;
+  qualification?: "as-level" | "a-level";
   order: "newest" | "oldest";
 };
 
 const sessionMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const tierNames = ["Foundation", "Intermediate", "Higher", "Core", "Extended"];
 
+const monthAliases: Record<string, number> = Object.fromEntries(
+  sessionMonths.flatMap((month, index) => [[month.toLowerCase(), index], [month.slice(0, 3).toLowerCase(), index]]),
+);
+monthAliases.sept = 8;
+
 function sessionMonth(session: string): number {
-  const first = session.split(" ")[0];
-  return sessionMonths.indexOf(first);
+  const beforeYear = session.split(/\b(?:19|20)\d{2}\b/)[0];
+  const tokens = beforeYear.toLowerCase().match(/[a-z]+/g) ?? [];
+  // The published series is conventionally named for the last month:
+  // May/June → June, October/November → November.
+  const months = tokens.flatMap((token) => Object.hasOwn(monthAliases, token) ? [monthAliases[token]] : []);
+  if (months.length) return months[months.length - 1];
+  if (tokens.includes("winter")) return 0;
+  if (tokens.includes("spring")) return 2;
+  if (tokens.includes("summer")) return 5;
+  if (tokens.includes("autumn") || tokens.includes("fall")) return 10;
+  return -1;
 }
 
 export function compareTiers(a: string, b: string): number {
@@ -43,14 +58,44 @@ export function compareArchiveYears(a: string, b: string, order: ArchiveFilters[
   return resourceKinds.indexOf(a as typeof resourceKinds[number]) - resourceKinds.indexOf(b as typeof resourceKinds[number]);
 }
 
+export function archiveSittingKey(paper: PastPaper): string {
+  const kind = archiveYearKey(paper);
+  if (!/^\d{4}$/.test(kind)) return kind;
+  const label = paper.session.replace(/\s+/g, " ").trim();
+  if (/^AP Exam Administration$/i.test(label)) return `${paper.year} AP administration`;
+  if (/^(winter|spring|summer|autumn|fall)\b/i.test(label)) {
+    const season = label.match(/^[a-z]+/i)![0].toLowerCase();
+    return `${season === "fall" ? "Autumn" : season[0].toUpperCase() + season.slice(1)} ${paper.year}`;
+  }
+  const month = sessionMonth(label);
+  if (month >= 0) return `${sessionMonths[month]} ${paper.year}`;
+  if (!label || /^\d{4}$/.test(label)) return `${paper.year} (sitting not specified)`;
+  return /\b(?:19|20)\d{2}\b/.test(label) ? label : `${label} ${paper.year}`;
+}
+
+export function isExamSitting(value: string): boolean {
+  return !Object.hasOwn(archiveLabels, value);
+}
+
+export function compareArchiveSittings(a: string, b: string, order: ArchiveFilters["order"]): number {
+  const aYear = Number(a.match(/\b(?:19|20)\d{2}\b/)?.[0]);
+  const bYear = Number(b.match(/\b(?:19|20)\d{2}\b/)?.[0]);
+  if (Number.isFinite(aYear) && Number.isFinite(bYear)) {
+    return (order === "oldest" ? 1 : -1) * (aYear - bYear || sessionMonth(a) - sessionMonth(b)) || a.localeCompare(b);
+  }
+  if (Number.isFinite(aYear) !== Number.isFinite(bYear)) return Number.isFinite(aYear) ? -1 : 1;
+  return compareArchiveYears(a, b, order) || a.localeCompare(b);
+}
+
 export function filterArchive(papers: PastPaper[], filters: ArchiveFilters): PastPaper[] {
   const direction = filters.order === "oldest" ? 1 : -1;
   return papers.filter((paper) =>
     (!filters.group || paper.group === filters.group) &&
-    (!filters.year || archiveYearKey(paper) === filters.year) &&
+    (!filters.year || archiveSittingKey(paper) === filters.year || /^\d{4}$/.test(filters.year) && archiveYearKey(paper) === filters.year) &&
+    (!filters.qualification || paper.qualificationLevel === filters.qualification) &&
     (!filters.variant || paper.variant === filters.variant),
   ).sort((a, b) =>
-    compareArchiveYears(archiveYearKey(a), archiveYearKey(b), filters.order) ||
+    compareArchiveSittings(archiveSittingKey(a), archiveSittingKey(b), filters.order) ||
     direction * (a.year - b.year) ||
     direction * (sessionMonth(a.session) - sessionMonth(b.session)) ||
     a.group.localeCompare(b.group, undefined, { numeric: true }) ||
@@ -88,16 +133,26 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
   const modified = params.get("modified") === "1" && papers.some((p) => p.modified && Boolean(p.legacy) === legacy);
   const scope = papers.filter((p) => Boolean(p.legacy) === legacy && Boolean(p.modified) === modified);
   const group = params.get("paper") ?? "";
-  const year = params.get("year") ?? "";
+  const requestedSitting = params.get("session") ?? params.get("year") ?? "";
+  const qualification = params.get("qualification");
+  const selectedLevel = (qualification === "as-level" || qualification === "a-level") &&
+    scope.some((p) => p.qualificationLevel === qualification) ? qualification : undefined;
+  const available = selectedLevel ? scope.filter((p) => p.qualificationLevel === selectedLevel) : scope;
+  const sittings = [...new Set(available.map(archiveSittingKey))];
+  const year = sittings.includes(requestedSitting) ? requestedSitting :
+    /^\d{4}$/.test(requestedSitting)
+      ? sittings.filter((key) => key.includes(requestedSitting)).sort((a, b) => compareArchiveSittings(a, b, "newest"))[0] ?? ""
+      : "";
   const variant = params.get("tier") ?? "";
   return {
     legacy,
     modified,
     groupBy: params.get("view") === "paper" ? "group" : "year",
     filters: {
-      group: scope.some((p) => p.group === group) ? group : "",
-      year: scope.some((p) => archiveYearKey(p) === year) ? year : "",
-      variant: scope.some((p) => p.variant === variant) ? variant : "",
+      group: available.some((p) => p.group === group) ? group : "",
+      year,
+      variant: available.some((p) => p.variant === variant) ? variant : "",
+      ...(selectedLevel ? { qualification: selectedLevel } : {}),
       order: params.get("sort") === "oldest" ? "oldest" : "newest",
     },
   };
@@ -111,7 +166,9 @@ export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, fil
     view: groupBy === "group" ? "paper" : "",
     tier: filters.variant,
     paper: filters.group,
-    year: filters.year,
+    year: "",
+    session: filters.year,
+    qualification: filters.qualification ?? "",
     sort: filters.order === "oldest" ? "oldest" : "",
   };
   for (const [key, value] of Object.entries(changes)) {

@@ -116,7 +116,9 @@ export default async function SubjectBoardPage({
         label:
           aDocs.length > 1
             ? `A-Level Specification — ${doc.label}`
-            : "A-Level Specification (full 2-year course)",
+            : asDocs.some((asDoc) => asDoc.url === doc.url)
+              ? "AS and A Level specification"
+              : "A-Level Specification (full 2-year course)",
         href: doc.url,
       });
     }
@@ -133,8 +135,10 @@ export default async function SubjectBoardPage({
       level === "a-level"
         ? "A-Level Specification (full 2-year course)"
         : level === "ap"
-          ? "Exam Description"
-          : "Specification";
+          ? "Course and Exam Description"
+          : level === "ib" || level === "o-level" || (level === "igcse" && board === "cambridge")
+            ? "Syllabus"
+            : "Specification";
     for (const doc of getSpecificationDocs(level, subject, board, label)) {
       specChips.push({ label: doc.label, href: doc.url });
     }

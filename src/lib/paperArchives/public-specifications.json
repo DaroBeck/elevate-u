@@ -1,0 +1,812 @@
+{
+  "ib/language-a-literature/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/language-a-literature/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/language-a-language-and-literature/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-language-and-literature/"
+    }
+  ],
+  "ib/language-a-language-and-literature/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-language-and-literature/"
+    }
+  ],
+  "ib/literature-and-performance/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/literature-and-performance/"
+    }
+  ],
+  "ib/school-supported-self-taught-ssst-literature/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/language-b/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/language-b/"
+    }
+  ],
+  "ib/language-b/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/language-b/"
+    }
+  ],
+  "ib/language-ab-initio/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/language-ab-initio/"
+    }
+  ],
+  "ib/classical-languages/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/classical-languages/"
+    }
+  ],
+  "ib/classical-languages/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/classical-languages/"
+    }
+  ],
+  "ib/business-management/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/business-and-management/"
+    }
+  ],
+  "ib/business-management/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/business-and-management/"
+    }
+  ],
+  "ib/digital-society/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/digital-society/"
+    }
+  ],
+  "ib/digital-society/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/digital-society/"
+    }
+  ],
+  "ib/economics/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/economics/"
+    }
+  ],
+  "ib/economics/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/economics/"
+    }
+  ],
+  "ib/geography/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/geography/"
+    }
+  ],
+  "ib/geography/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/geography/"
+    }
+  ],
+  "ib/global-politics/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/global-politics/"
+    }
+  ],
+  "ib/global-politics/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/global-politics/"
+    }
+  ],
+  "ib/history/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/history/"
+    }
+  ],
+  "ib/history/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/history/"
+    }
+  ],
+  "ib/philosophy/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/philosophy/"
+    }
+  ],
+  "ib/philosophy/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/philosophy/"
+    }
+  ],
+  "ib/psychology/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/psychology/"
+    }
+  ],
+  "ib/psychology/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/psychology/"
+    }
+  ],
+  "ib/social-and-cultural-anthropology/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/social-and-cultural-anthropology/"
+    }
+  ],
+  "ib/social-and-cultural-anthropology/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/social-and-cultural-anthropology/"
+    }
+  ],
+  "ib/world-religions/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/world-religions/"
+    }
+  ],
+  "ib/biology/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/biology/"
+    }
+  ],
+  "ib/biology/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/biology/"
+    }
+  ],
+  "ib/chemistry/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/chemistry/"
+    }
+  ],
+  "ib/chemistry/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/chemistry/"
+    }
+  ],
+  "ib/physics/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/physics/"
+    }
+  ],
+  "ib/physics/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/physics/"
+    }
+  ],
+  "ib/computer-science/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/computer-science/"
+    }
+  ],
+  "ib/computer-science/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/computer-science/"
+    }
+  ],
+  "ib/design-technology/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/design-technology/"
+    }
+  ],
+  "ib/design-technology/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/design-technology/"
+    }
+  ],
+  "ib/sports-exercise-and-health-science/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/sports-exercise-and-health-science/"
+    }
+  ],
+  "ib/sports-exercise-and-health-science/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/sports-exercise-and-health-science/"
+    }
+  ],
+  "ib/environmental-systems-and-societies/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/environmental-systems-and-societies/"
+    }
+  ],
+  "ib/environmental-systems-and-societies/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/environmental-systems-and-societies/"
+    }
+  ],
+  "ib/mathematics-analysis-and-approaches/sl": [
+    {
+      "label": "IB subject brief (current, final assessment 2028)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/subject-brief-dp-math-analysis-and-approaches-en.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf"
+    }
+  ],
+  "ib/mathematics-analysis-and-approaches/hl": [
+    {
+      "label": "IB subject brief (current, final assessment 2028)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/subject-brief-dp-math-analysis-and-approaches-en.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf"
+    }
+  ],
+  "ib/mathematics-applications-and-interpretation/sl": [
+    {
+      "label": "IB subject brief (current, final assessment 2028)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/subject-brief-dp-math-applications-and-interpretations-en.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_application_en.pdf"
+    }
+  ],
+  "ib/mathematics-applications-and-interpretation/hl": [
+    {
+      "label": "IB subject brief (current, final assessment 2028)",
+      "url": "https://www.ibo.org/contentassets/5895a05412144fe890312bad52b17044/subject-brief-dp-math-applications-and-interpretations-en.pdf"
+    },
+    {
+      "label": "IB subject brief (first assessment 2029)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_application_en.pdf"
+    }
+  ],
+  "ib/dance/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/dance/"
+    }
+  ],
+  "ib/dance/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/dance/"
+    }
+  ],
+  "ib/film/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/film/"
+    }
+  ],
+  "ib/film/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/film/"
+    }
+  ],
+  "ib/music/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/music/"
+    }
+  ],
+  "ib/music/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/music/"
+    }
+  ],
+  "ib/theatre/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/theatre/"
+    }
+  ],
+  "ib/theatre/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/theatre/"
+    }
+  ],
+  "ib/visual-arts/sl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/visual-arts/"
+    }
+  ],
+  "ib/visual-arts/hl": [
+    {
+      "label": "Official IB subject brief and syllabus overview",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/the-arts/visual-arts/"
+    }
+  ],
+  "ib/creativity-activity-service/core": [
+    {
+      "label": "Official IB core curriculum guidance",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/"
+    }
+  ],
+  "ib/extended-essay/core": [
+    {
+      "label": "Official IB core curriculum guidance",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/extended-essay/"
+    }
+  ],
+  "ib/theory-of-knowledge/core": [
+    {
+      "label": "Official IB core curriculum guidance",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/theory-of-knowledge/"
+    }
+  ],
+  "ib/information-technology-in-a-global-society-itgs/sl": [
+    {
+      "label": "IB course list and ITGS subject archive (withdrawn)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/all-dp-subjects-list-en.pdf"
+    }
+  ],
+  "ib/information-technology-in-a-global-society-itgs/hl": [
+    {
+      "label": "IB course list and ITGS subject archive (withdrawn)",
+      "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/all-dp-subjects-list-en.pdf"
+    }
+  ],
+  "ib/marine-science/sl": [
+    {
+      "label": "IB Marine Science syllabus guide (SL, last assessment 2025)",
+      "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/marine-science-guide-sbs-last-assessment-2025.pdf"
+    }
+  ],
+  "ib/amharic-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/amharic-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/armenian-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/armenian-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/bemba-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/bemba-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/burmese-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/burmese-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/filipino-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/filipino-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/khmer-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/khmer-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/mongolian-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/mongolian-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/nepali-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/nepali-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/sinhala-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/sinhala-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/swahili-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/swahili-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/tigrinya-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/tigrinya-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/urdu-a-literature/sl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/urdu-a-literature/hl": [
+    {
+      "label": "IB Language A: Literature subject brief",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-literature/"
+    }
+  ],
+  "ib/food-science-and-technology/sl": [
+    {
+      "label": "IB programme curriculum and limited-availability subject guidance",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/"
+    }
+  ],
+  "ib/food-science-and-technology/hl": [
+    {
+      "label": "IB programme curriculum and limited-availability subject guidance",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/"
+    }
+  ],
+  "igcse/accounting/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-accounting-9215/"
+    }
+  ],
+  "igcse/additional-mathematics/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-additional-mathematics-xxxx/"
+    }
+  ],
+  "igcse/arabic-first-language/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-arabic-first-language-9267/"
+    }
+  ],
+  "igcse/bangla/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-bangla-9268/"
+    }
+  ],
+  "igcse/biology/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-biology-9201/"
+    }
+  ],
+  "igcse/business/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-business-9225/"
+    }
+  ],
+  "igcse/chemistry/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-chemistry-9202/"
+    }
+  ],
+  "igcse/chinese-first-language/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-chinese-first-language-9263/"
+    }
+  ],
+  "igcse/combined-double-science/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-combined-science-9204/"
+    }
+  ],
+  "igcse/computer-science/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-computer-science/"
+    }
+  ],
+  "igcse/design-and-technology/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-design-and-technology-product-design-9252/"
+    }
+  ],
+  "igcse/digital-and-information-technology/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-digital-and-information-technology-9213/"
+    }
+  ],
+  "igcse/economics/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-economics-9214/"
+    }
+  ],
+  "igcse/english-as-2nd-language/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/"
+    }
+  ],
+  "igcse/english-first-language/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-english-language-9270/"
+    }
+  ],
+  "igcse/english-literature-in-english/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-english-literature-9275/"
+    }
+  ],
+  "igcse/french/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-french-9265/"
+    }
+  ],
+  "igcse/geography/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-geography-9230/"
+    }
+  ],
+  "igcse/history/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-history-9245/"
+    }
+  ],
+  "igcse/islamiyat/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-islamiat-9237/"
+    }
+  ],
+  "igcse/mathematics/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-mathematics-9260/"
+    }
+  ],
+  "igcse/media-studies/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-media-studies-9257/"
+    }
+  ],
+  "igcse/pakistan-studies/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-pakistan-studies-9236/"
+    }
+  ],
+  "igcse/physics/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-physics-9203/"
+    }
+  ],
+  "igcse/psychology/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-psychology-9218/"
+    }
+  ],
+  "igcse/sociology/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/new-international-gcse-sociology-9292/"
+    }
+  ],
+  "igcse/spanish-foreign-language/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-spanish-9269/"
+    }
+  ],
+  "igcse/urdu-as-a-second-language/oxfordaqa": [
+    {
+      "label": "OxfordAQA qualification and specification",
+      "url": "https://www.oxfordaqa.com/qualification/international-gcse-urdu-9264/"
+    }
+  ],
+  "igcse/dutch-first-language/cambridge": [
+    {
+      "label": "Cambridge syllabus 0503 (2017–19, archived)",
+      "url": "https://www.cambridgeinternational.org/images/203213-2017-2019-syllabus.pdf"
+    }
+  ],
+  "igcse/physical-science/cambridge": [
+    {
+      "label": "Cambridge syllabus 0652 (2025–26)",
+      "url": "https://www.cambridgeinternational.org/Images/664641-2025-2026-syllabus.pdf"
+    }
+  ],
+  "igcse/psychology/cambridge": [
+    {
+      "label": "Cambridge syllabus 0266 (2027–29)",
+      "url": "https://www.cambridgeinternational.org/Images/718092-2027-2029-syllabus.pdf"
+    }
+  ],
+  "igcse/setswana-first-language/cambridge": [
+    {
+      "label": "Cambridge syllabus 0698 (2025–27)",
+      "url": "https://www.cambridgeinternational.org/Images/663220-2025-2027-syllabus.pdf"
+    },
+    {
+      "label": "Cambridge syllabus 0698 (2028–30)",
+      "url": "https://www.cambridgeinternational.org/Images/744832-2028-2030-syllabus.pdf"
+    }
+  ],
+  "igcse/english-as-an-additional-language/cambridge": [
+    {
+      "label": "Cambridge syllabus 0472 (2026–28)",
+      "url": "https://www.cambridgeinternational.org/Images/697158-2026-2028-syllabus.pdf"
+    },
+    {
+      "label": "Cambridge syllabus 0472 (2029–30)",
+      "url": "https://www.cambridgeinternational.org/Images/764286-2029-2030-syllabus.pdf"
+    },
+    {
+      "label": "Cambridge syllabus 0772 (9–1, 2026–28)",
+      "url": "https://www.cambridgeinternational.org/Images/697231-2026-2028-syllabus.pdf"
+    },
+    {
+      "label": "Cambridge syllabus 0772 (9–1, 2029–30)",
+      "url": "https://www.cambridgeinternational.org/Images/764349-2029-2030-syllabus.pdf"
+    }
+  ],
+  "igcse/chinese-mandarin-foreign-language/edexcel": [
+    {
+      "label": "Pearson Edexcel Chinese 4CN1 specification",
+      "url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-chinese-2017.html"
+    }
+  ],
+  "igcse/english-language-b/edexcel": [
+    {
+      "label": "Pearson Edexcel English Language B 4EB1 specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Language%20B/2016/Specification%20and%20sample%20assessments/international-gcse-english-lang-b-specification.pdf"
+    }
+  ],
+  "igcse/science-single-award/edexcel": [
+    {
+      "label": "Pearson Edexcel Science Single Award 4SS0 specification",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Science%20%28Single%20Award%29/2017/specification-and-sample-assessments/9781446934302-int-gcse-science-sa-spec-web.pdf"
+    }
+  ],
+  "ap/ap-business-with-personal-finance/collegeboard": [
+    {
+      "label": "AP Course and Exam Description (effective fall 2026)",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-business-personal-finance-course-and-exam-description.pdf"
+    }
+  ],
+  "ap/ap-networking/collegeboard": [
+    {
+      "label": "AP Networking Course Framework",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-networking-course-framework.pdf"
+    }
+  ],
+  "level-2/additional-maths/wjec": [
+    {
+      "label": "WJEC Additional Mathematics 5322Q0 specification (from 2026)",
+      "url": "https://www.wjec.co.uk/media/tttbbons/wjec-level-2-additional-mathematics-specification-e.pdf"
+    },
+    {
+      "label": "WJEC Additional Mathematics 9550 legacy specification",
+      "url": "https://www.wjec.co.uk/media/imwdehs4/wjec-level-2-certificate-in-additional-mathematics-specification-2010-040121-e.pdf"
+    }
+  ]
+}

@@ -47,6 +47,7 @@ export type PastPaper = {
   // Confirmed exam duration. Omit when unknown.
   durationMinutes?: number;
   // A released section or performance task is not a full written exam.
+  qualificationLevel?: "as-level" | "a-level";
   assessmentType?: "free-response" | "coursework";
   questionPaperLabel?: string;
   markSchemeLabel?: string;

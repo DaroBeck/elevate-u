@@ -1,3 +1,4 @@
+import publicSpecificationAdditions from "./paperArchives/public-specifications.json";
 // Links out to exam boards' own official specification / content overview
 // PDFs — we never download or rehost these ourselves (copyright), we just
 // link straight to the board's hosted copy. Keyed by "level/subject-slug/board-code".
@@ -1974,7 +1975,10 @@ export function getSpecificationDocs(
   boardCode: string,
   fallbackLabel = "Specification",
 ): SpecDoc[] {
-  const entry = specificationLinks[key(level, subjectSlug, boardCode)];
+  const route = key(level, subjectSlug, boardCode);
+  const additions = (publicSpecificationAdditions as Readonly<Record<string, SpecDoc[]>>)[route];
+  if (additions?.length) return additions;
+  const entry = specificationLinks[route];
   if (!entry) return [];
   if (typeof entry === "string") return [{ label: fallbackLabel, url: entry }];
   return entry;
