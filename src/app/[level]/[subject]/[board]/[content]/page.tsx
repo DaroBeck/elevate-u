@@ -196,6 +196,7 @@ export default async function SubjectContentPage({
             data={await getDisplayPastPapers(level, subject, board)}
             storageKey={`${level}/${subject}/${board}`}
             relatedLink={relatedLink}
+            pilot={level === "gcse" && subject === "biology" && board === "aqa"}
           />
         </>
       ) : isGradeBoundaries ? (

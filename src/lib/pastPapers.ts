@@ -1,16 +1,8 @@
-// Past papers are NOT linked to the exam boards (they move/remove their links
-// too often). Instead each paper points at your own hosted copy — e.g. a
-// Google Drive share link. To add papers for a subject, add an entry to
-// `pastPapers` below keyed by `${level}/${subjectSlug}/${boardCode}` and fill
-// in one PastPaper per paper. Only the fields you provide render, so a paper
-// with just a `questionPaper` link still works; `markScheme` / `examinerReport`
-// show their buttons only when present.
-//
-// Google Drive: paste either the normal share link
-//   https://drive.google.com/file/d/FILE_ID/view
-// or a direct-download link
-//   https://drive.google.com/uc?export=download&id=FILE_ID
-// (Make sure the file's sharing is set to "Anyone with the link".)
+import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
+
+// Per-subject past-paper records can link to official public source files or
+// to files the site has permission to host. The static archive is a fallback
+// for deployments without published staff-managed records.
 
 // An extra resource that goes with a paper — a formulae sheet, insert, data
 // booklet, source pack, etc. Just a label and a link/file.
@@ -50,6 +42,8 @@ export type PastPaper = {
   code?: string;
   // Total marks (shown next to the score box), e.g. 35.
   maxMarks?: number;
+  // Confirmed exam duration. Omit when unknown.
+  durationMinutes?: number;
   questionPaper?: string;
   markScheme?: string;
   examinerReport?: string;
@@ -73,6 +67,10 @@ export type SubjectPastPapers = {
   // e.g. ["Linear", "Modular"] (Edexcel) or ["9–1", "A*–G"] (Cambridge).
   variants?: string[];
   papers: PastPaper[];
+  // Optional source and qualification notes for a verified archive.
+  source?: { label: string; url: string };
+  legacySource?: { label: string; url: string };
+  archiveNote?: string;
 };
 
 // A stable per-paper key (used for score/completion tracking in the browser).
@@ -92,8 +90,10 @@ export function pastPaperKey(paper: PastPaper): string {
 }
 
 // Papers are managed in the database via the staff back-office; this static
-// map is kept as an optional fallback/seed source and is empty by default.
-const pastPapers: Record<string, SubjectPastPapers> = {};
+// map is kept as an optional fallback/seed source.
+const pastPapers: Record<string, SubjectPastPapers> = {
+  "gcse/biology/aqa": aqaGcseBiology,
+};
 
 export function getPastPapers(
   level: string,

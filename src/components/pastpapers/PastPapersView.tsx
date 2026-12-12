@@ -1,8 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Check, Download, FileText, X } from "lucide-react";
+import { ArrowUpRight, Check, Clock3, Download, FileText, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { filterArchive, type ArchiveFilters } from "@/lib/paperPractice";
+import { TimedPaperSession } from "./TimedPaperSession";
 import {
   gradeForScore,
   pastPaperKey,
@@ -12,21 +14,29 @@ import {
 
 type GroupBy = "year" | "group";
 type Scores = Record<string, string>;
+const defaultFilters: ArchiveFilters = { group: "", year: "", variant: "", order: "newest" };
+const selectStyle = "w-full rounded-lg border border-white/15 bg-primary px-3 py-2 text-sm text-foreground outline-none focus:border-accent";
+
 
 export function PastPapersView({
   data,
   storageKey,
   relatedLink,
+  pilot = false,
 }: {
   data: SubjectPastPapers | null;
   storageKey: string;
   relatedLink?: { href: string; label: string };
+  pilot?: boolean;
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("year");
   const [variant, setVariant] = useState<string | null>(
     data?.variants?.[0] ?? null,
   );
   const [showModified, setShowModified] = useState(false);
+  const [legacy, setLegacy] = useState(false);
+  const [filters, setFilters] = useState(defaultFilters);
+  const [activePaper, setActivePaper] = useState<(PastPaper & { durationMinutes: number }) | null>(null);
   // `scores` = current (possibly-unsaved) values; `saved` = what's persisted.
   const [scores, setScores] = useState<Scores>({});
   const [saved, setSaved] = useState<Scores>({});
@@ -87,15 +97,20 @@ export function PastPapersView({
 
   const allPapers = useMemo(() => {
     if (!data) return [];
-    return variant
+    return variant && !pilot
       ? data.papers.filter((p) => !p.variant || p.variant === variant)
       : data.papers;
-  }, [data, variant]);
+  }, [data, pilot, variant]);
 
   const hasModified = allPapers.some((p) => p.modified);
   const scoped = allPapers.filter((p) => Boolean(p.modified) === showModified);
   const currentPapers = scoped.filter((p) => !p.legacy);
   const legacyPapers = scoped.filter((p) => p.legacy);
+  const pilotScope = legacy ? legacyPapers : currentPapers;
+  const archiveResult = pilot ? filterArchive(pilotScope, filters) : [];
+  const availableYears = [...new Set(pilotScope.map((p) => p.year))].sort((a, b) => b - a);
+  const availableGroups = [...new Set(pilotScope.map((p) => p.group))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const availableTiers = [...new Set(pilotScope.flatMap((p) => p.variant ? [p.variant] : []))].sort();
 
   if (!data || data.papers.length === 0) {
     return (
@@ -114,7 +129,84 @@ export function PastPapersView({
     onScore: setScore,
     onSave: saveScore,
     onRemove: removeScore,
+    onSit: pilot ? setActivePaper : undefined,
   };
+
+  if (pilot) {
+    const source = legacy ? data.legacySource : data.source;
+    return (
+      <div className="mt-6">
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div aria-label="Specification" role="group" className="inline-flex flex-wrap rounded-full border border-white/15 p-0.5 text-sm">
+              <ToggleButton active={!legacy} onClick={() => { setLegacy(false); setShowModified(false); setFilters(defaultFilters); }}>Current specification</ToggleButton>
+              <ToggleButton active={legacy} onClick={() => { setLegacy(true); setShowModified(false); setFilters(defaultFilters); }}>Related legacy papers</ToggleButton>
+            </div>
+            {source && <a href={source.url} className="inline-flex items-center gap-1 text-sm text-accent hover:underline" target="_blank" rel="noopener noreferrer">{source.label}<ArrowUpRight className="size-4" aria-hidden="true" /></a>}
+          </div>
+          <p className="mt-3 text-sm text-secondary">
+            {legacy ? "Older specifications can be useful for extra practice, but the content and format may differ from the current course." :
+              (data.archiveNote ?? "Filter the archive or choose a paper for timed practice.")}
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <label className="space-y-1 text-sm font-medium text-secondary">
+              <span>Paper / unit</span>
+              <select aria-label="Paper / unit" className={selectStyle} value={filters.group} onChange={(event) => setFilters({ ...filters, group: event.target.value })}>
+                <option value="">All papers</option>
+                {availableGroups.map((group) => <option key={group}>{group}</option>)}
+              </select>
+            </label>
+            <label className="space-y-1 text-sm font-medium text-secondary">
+              <span>Year</span>
+              <select aria-label="Year" className={selectStyle} value={filters.year} onChange={(event) => setFilters({ ...filters, year: event.target.value })}>
+                <option value="">All years</option>
+                {availableYears.map((year) => <option key={year} value={year}>{year}</option>)}
+              </select>
+            </label>
+            {availableTiers.length > 0 && (
+              <label className="space-y-1 text-sm font-medium text-secondary">
+                <span>Tier</span>
+                <select aria-label="Tier" className={selectStyle} value={filters.variant} onChange={(event) => setFilters({ ...filters, variant: event.target.value })}>
+                  <option value="">All tiers</option>
+                  {availableTiers.map((tier) => <option key={tier}>{tier}</option>)}
+                </select>
+              </label>
+            )}
+            <label className="space-y-1 text-sm font-medium text-secondary">
+              <span>Sort</span>
+              <select aria-label="Sort" className={selectStyle} value={filters.order} onChange={(event) => setFilters({ ...filters, order: event.target.value === "oldest" ? "oldest" : "newest" })}>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </label>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <div role="group" aria-label="Group papers" className="inline-flex rounded-full border border-white/15 p-0.5 text-sm">
+              <ToggleButton active={groupBy === "year"} onClick={() => setGroupBy("year")}>By Year</ToggleButton>
+              <ToggleButton active={groupBy === "group"} onClick={() => setGroupBy("group")}>By Paper / Unit</ToggleButton>
+            </div>
+            {hasModified && (
+              <label className="flex items-center gap-2 text-sm text-secondary">
+                <input type="checkbox" checked={showModified} onChange={(event) => { setShowModified(event.target.checked); setFilters(defaultFilters); }} />
+                Modified papers
+              </label>
+            )}
+            <p className="text-sm text-secondary" role="status">{archiveResult.length} {archiveResult.length === 1 ? "paper" : "papers"}</p>
+            <button type="button" className="text-sm font-semibold text-accent hover:underline" onClick={() => setFilters(defaultFilters)}>Reset filters</button>
+          </div>
+        </div>
+
+        {archiveResult.length > 0 ? (
+          <PaperGroups papers={archiveResult} order={filters.order} {...groupProps} />
+        ) : (
+          <p className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-6 text-center text-sm text-secondary">
+            {legacy && !pilotScope.length ? "No verified standalone legacy papers are linked here yet." : "No papers match these filters."}
+          </p>
+        )}
+        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} onClose={() => setActivePaper(null)} />}
+      </div>
+    );
+  }
 
   return (
     <div className="mt-6">
@@ -215,6 +307,8 @@ function ToggleButton({
 type GroupProps = {
   papers: PastPaper[];
   groupBy: GroupBy;
+  order?: ArchiveFilters["order"];
+  onSit?: (paper: PastPaper & { durationMinutes: number }) => void;
   scores: Scores;
   saved: Scores;
   onScore: (paper: PastPaper, value: string) => void;
@@ -225,6 +319,8 @@ type GroupProps = {
 function PaperGroups({
   papers,
   groupBy,
+  order = "newest",
+  onSit,
   scores,
   saved,
   onScore,
@@ -239,10 +335,12 @@ function PaperGroups({
     }
     const entries = [...map.entries()];
     entries.sort((a, b) =>
-      groupBy === "year" ? Number(b[0]) - Number(a[0]) : a[0].localeCompare(b[0]),
+      groupBy === "year"
+        ? (order === "oldest" ? 1 : -1) * (Number(a[0]) - Number(b[0]))
+        : a[0].localeCompare(b[0], undefined, { numeric: true }),
     );
     return entries;
-  }, [papers, groupBy]);
+  }, [papers, groupBy, order]);
 
   return (
     <div className="mt-6 space-y-8">
@@ -261,6 +359,7 @@ function PaperGroups({
             <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {groupPapers.map((paper) => {
                 const key = pastPaperKey(paper);
+                const duration = paper.durationMinutes;
                 return (
                   <PaperCard
                     key={key}
@@ -272,6 +371,9 @@ function PaperGroups({
                     onChange={(v) => onScore(paper, v)}
                     onSave={() => onSave(paper)}
                     onRemove={() => onRemove(paper)}
+                    onSit={onSit && duration && paper.questionPaper
+                      ? () => onSit({ ...paper, durationMinutes: duration })
+                      : undefined}
                   />
                 );
               })}
@@ -292,6 +394,7 @@ function PaperCard({
   onChange,
   onSave,
   onRemove,
+  onSit,
 }: {
   paper: PastPaper;
   showYear: boolean;
@@ -301,6 +404,7 @@ function PaperCard({
   onChange: (value: string) => void;
   onSave: () => void;
   onRemove: () => void;
+  onSit?: () => void;
 }) {
   const num = value.trim() === "" ? NaN : Number(value);
   const pct =
@@ -315,12 +419,12 @@ function PaperCard({
     <div className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-4">
       <p className="font-semibold text-foreground">{paper.title}</p>
       <p className="mt-0.5 text-sm text-secondary">
-        {showYear ? paper.session : paper.group}
+        {onSit ? [paper.session, paper.variant].filter(Boolean).join(" · ") : showYear ? paper.session : paper.group}
       </p>
       {paper.code && (
         <p className="mt-1 flex items-center gap-1.5 text-xs text-secondary">
           <FileText className="size-3.5" aria-hidden="true" />
-          {paper.code}
+          {paper.code}{onSit ? ` · ${paper.durationMinutes} min` : ""}
         </p>
       )}
 
@@ -388,6 +492,11 @@ function PaperCard({
       )}
 
       <div className="mt-3 flex flex-col gap-1.5">
+        {onSit && (
+          <button type="button" onClick={onSit} className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/45 bg-accent/10 px-3 py-2 text-sm font-semibold text-accent hover:bg-accent/20">
+            <Clock3 className="size-4" aria-hidden="true" /> Sit paper
+          </button>
+        )}
         <PaperButton href={paper.questionPaper} primary>
           Question Paper
         </PaperButton>
