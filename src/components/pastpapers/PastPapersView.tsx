@@ -169,6 +169,12 @@ export function PastPapersView({
             </div>
           )}
           <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 sm:gap-4">
+            {availableTiers.length > 0 && (
+              <ArchiveSelect label="Tier" value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
+                <option value="">All tiers</option>
+                {availableTiers.map((tier) => <option key={tier}>{tier}</option>)}
+              </ArchiveSelect>
+            )}
             <ArchiveSelect label="Paper / unit" value={filters.group} onChange={(group) => setFilters({ ...filters, group })}>
               <option value="">All papers</option>
               {availableGroups.map((group) => <option key={group}>{group}</option>)}
@@ -177,12 +183,6 @@ export function PastPapersView({
               <option value="">All years</option>
               {availableYears.map((year) => <option key={year} value={year}>{year}</option>)}
             </ArchiveSelect>
-            {availableTiers.length > 0 && (
-              <ArchiveSelect label="Tier" value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
-                <option value="">All tiers</option>
-                {availableTiers.map((tier) => <option key={tier}>{tier}</option>)}
-              </ArchiveSelect>
-            )}
             <ArchiveSelect label="Sort" value={filters.order} onChange={(order) => setFilters({ ...filters, order: order === "oldest" ? "oldest" : "newest" })}>
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
