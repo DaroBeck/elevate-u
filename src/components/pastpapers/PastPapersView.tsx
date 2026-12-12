@@ -3,7 +3,7 @@
 import { ArrowUpRight, Check, ChevronDown, Clock3, Download, FileText, Link2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
-import { compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFilters } from "@/lib/paperPractice";
+import { archiveYearKey, archiveYearLabel, compareArchiveYears, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFilters } from "@/lib/paperPractice";
 import { TimedPaperSession } from "./TimedPaperSession";
 import {
   gradeForScore,
@@ -139,16 +139,17 @@ export function PastPapersView({
       : data.papers;
   }, [data, pilot, variant]);
 
-  const hasModified = allPapers.some((p) => p.modified);
+  const hasModified = allPapers.some((p) => p.modified && (!pilot || Boolean(p.legacy) === legacy));
   const scoped = allPapers.filter((p) => Boolean(p.modified) === showModified);
   const currentPapers = scoped.filter((p) => !p.legacy);
   const legacyPapers = scoped.filter((p) => p.legacy);
   const pilotScope = legacy ? legacyPapers : currentPapers;
   const matchedPapers = pilot ? filterArchive(pilotScope, filters) : [];
   const archiveResult = hideCompleted ? matchedPapers.filter((p) => !hasRecordedScore(saved[pastPaperKey(p)])) : matchedPapers;
-  const availableYears = [...new Set(pilotScope.map((p) => p.year))].sort((a, b) => b - a);
+  const availableYears = [...new Set(pilotScope.map(archiveYearKey))].sort((a, b) => compareArchiveYears(a, b, "newest"));
   const availableGroups = [...new Set(pilotScope.map((p) => p.group))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const availableTiers = [...new Set(pilotScope.flatMap((p) => p.variant ? [p.variant] : []))].sort(compareTiers);
+  const tierLabel = availableTiers.every((option) => ["Foundation", "Intermediate", "Higher"].includes(option)) ? "Tier" : "Variant";
 
   if (!data || data.papers.length === 0) {
     return (
@@ -208,8 +209,8 @@ export function PastPapersView({
           )}
           <div className={`mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-4 ${availableTiers.length ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
             {availableTiers.length > 0 && (
-              <ArchiveSelect label="Tier" value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
-                <option value="">All tiers</option>
+              <ArchiveSelect label={tierLabel} value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
+                <option value="">{tierLabel === "Tier" ? "All tiers" : "All variants"}</option>
                 {availableTiers.map((tier) => <option key={tier}>{tier}</option>)}
               </ArchiveSelect>
             )}
@@ -217,9 +218,9 @@ export function PastPapersView({
               <option value="">All papers</option>
               {availableGroups.map((group) => <option key={group}>{group}</option>)}
             </ArchiveSelect>
-            <ArchiveSelect label="Year" value={filters.year} onChange={(year) => setFilters({ ...filters, year })}>
-              <option value="">All years</option>
-              {availableYears.map((year) => <option key={year} value={year}>{year}</option>)}
+            <ArchiveSelect label="Year / material" value={filters.year} onChange={(year) => setFilters({ ...filters, year })}>
+              <option value="">All years and materials</option>
+              {availableYears.map((year) => <option key={year} value={year}>{archiveYearLabel(year)}</option>)}
             </ArchiveSelect>
             <ArchiveSelect label="Sort" value={filters.order} onChange={(order) => setFilters({ ...filters, order: order === "oldest" ? "oldest" : "newest" })}>
               <option value="newest">Newest first</option>
@@ -239,7 +240,7 @@ export function PastPapersView({
               {hasModified && (
                 <label className="flex items-center gap-2 text-sm text-secondary">
                   <input type="checkbox" checked={showModified} onChange={(event) => { setShowModified(event.target.checked); setFilters(defaultFilters); }} />
-                  Modified papers
+                  Modified papers only
                 </label>
               )}
             </div>
@@ -413,13 +414,13 @@ function PaperGroups({
   const groups = useMemo(() => {
     const map = new Map<string, PastPaper[]>();
     for (const paper of papers) {
-      const key = groupBy === "year" ? String(paper.year) : paper.group;
+      const key = groupBy === "year" ? archiveYearKey(paper) : paper.group;
       (map.get(key) ?? map.set(key, []).get(key)!).push(paper);
     }
     const entries = [...map.entries()];
     entries.sort((a, b) =>
       groupBy === "year"
-        ? (order === "oldest" ? 1 : -1) * (Number(a[0]) - Number(b[0]))
+        ? compareArchiveYears(a[0], b[0], order)
         : a[0].localeCompare(b[0], undefined, { numeric: true }),
     );
     return entries;
@@ -434,7 +435,7 @@ function PaperGroups({
         return (
           <section key={heading}>
             <div className="flex items-baseline gap-3">
-              <h3 className="text-xl font-bold text-foreground">{heading}</h3>
+              <h3 className="text-xl font-bold text-foreground">{groupBy === "year" ? archiveYearLabel(heading) : heading}</h3>
               <span className="text-sm text-secondary">
                 {completed}/{groupPapers.length} completed
               </span>
@@ -504,7 +505,7 @@ function PaperCard({
     <div className={`flex flex-col rounded-2xl border p-4 ${quiet ? "border-[var(--surface-border)] bg-[var(--surface)]" : "border-white/10 bg-white/5"}`}>
       <p className="font-semibold text-foreground">{paper.title}</p>
       <p className="mt-0.5 text-sm text-secondary">
-        {quiet || showYear ? paper.session : paper.group}
+        {quiet || showYear ? paper.session : paper.group}{paper.modified ? ` · ${paper.modificationLabel ?? "Modified format"}` : ""}
       </p>
       {paper.code && (
         <p className="mt-1 flex items-center gap-1.5 text-xs text-secondary">

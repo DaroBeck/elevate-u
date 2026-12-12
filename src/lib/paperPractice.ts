@@ -20,13 +20,37 @@ export function compareTiers(a: string, b: string): number {
   return index(a) - index(b) || a.localeCompare(b);
 }
 
+const resourceKinds = ["specimen", "sample", "practice"] as const;
+const archiveLabels = { specimen: "Specimen", sample: "Sample papers", practice: "Practice papers" } as const;
+
+export function archiveYearKey(paper: PastPaper): string {
+  if (paper.kind) return paper.kind === "past" ? String(paper.year) : paper.kind;
+  if (/\bpractice papers?\b|^practice\b/i.test(paper.session)) return "practice";
+  if (/\bspecimen\b|\bsample assessment materials\b|^sample set\b/i.test(paper.session)) return "specimen";
+  if (/^sample\b/i.test(paper.session)) return "sample";
+  return String(paper.year);
+}
+
+export function archiveYearLabel(key: string): string {
+  return Object.hasOwn(archiveLabels, key) ? archiveLabels[key as keyof typeof archiveLabels] : key;
+}
+
+export function compareArchiveYears(a: string, b: string, order: ArchiveFilters["order"]): number {
+  const aYear = /^\d{4}$/.test(a);
+  const bYear = /^\d{4}$/.test(b);
+  if (aYear && bYear) return (order === "oldest" ? 1 : -1) * (Number(a) - Number(b));
+  if (aYear !== bYear) return aYear ? -1 : 1;
+  return resourceKinds.indexOf(a as typeof resourceKinds[number]) - resourceKinds.indexOf(b as typeof resourceKinds[number]);
+}
+
 export function filterArchive(papers: PastPaper[], filters: ArchiveFilters): PastPaper[] {
   const direction = filters.order === "oldest" ? 1 : -1;
   return papers.filter((paper) =>
     (!filters.group || paper.group === filters.group) &&
-    (!filters.year || String(paper.year) === filters.year) &&
+    (!filters.year || archiveYearKey(paper) === filters.year) &&
     (!filters.variant || paper.variant === filters.variant),
   ).sort((a, b) =>
+    compareArchiveYears(archiveYearKey(a), archiveYearKey(b), filters.order) ||
     direction * (a.year - b.year) ||
     direction * (sessionMonth(a.session) - sessionMonth(b.session)) ||
     a.group.localeCompare(b.group, undefined, { numeric: true }) ||
@@ -61,7 +85,7 @@ export function defaultLegacyArchive(papers: PastPaper[]): boolean {
 export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[]): ArchiveSelection {
   const spec = params.get("spec");
   const legacy = spec === "legacy" || (spec !== "current" && defaultLegacyArchive(papers));
-  const modified = params.get("modified") === "1" && papers.some((p) => p.modified);
+  const modified = params.get("modified") === "1" && papers.some((p) => p.modified && Boolean(p.legacy) === legacy);
   const scope = papers.filter((p) => Boolean(p.legacy) === legacy && Boolean(p.modified) === modified);
   const group = params.get("paper") ?? "";
   const year = params.get("year") ?? "";
@@ -72,7 +96,7 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
     groupBy: params.get("view") === "paper" ? "group" : "year",
     filters: {
       group: scope.some((p) => p.group === group) ? group : "",
-      year: scope.some((p) => String(p.year) === year) ? year : "",
+      year: scope.some((p) => archiveYearKey(p) === year) ? year : "",
       variant: scope.some((p) => p.variant === variant) ? variant : "",
       order: params.get("sort") === "oldest" ? "oldest" : "newest",
     },

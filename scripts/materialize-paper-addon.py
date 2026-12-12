@@ -1,0 +1,46 @@
+"""Normalise an official supplemental archive without changing existing manifests."""
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+OFFICIAL = ("aqa.org.uk","ocr.org.uk","pearson.com","wjec.co.uk","eduqas.co.uk","cbac.co.uk",
+            "cambridgeinternational.org","oxfordaqa.com","oxfordaqa.org.uk","healthandcarelearning.wales")
+def allowed(url):
+    if not isinstance(url,str):return False
+    u=urlsplit(url)
+    return u.scheme=="https" and not re.search(r"/(?:secure|school-support-hub|teach-cambridge)/",u.path,re.I) and any(u.hostname==h or (u.hostname or "").endswith("."+h) for h in OFFICIAL)
+
+def build(infile, outfile):
+    raw=json.loads(Path(infile).read_text())
+    pieces=[]
+    count=0
+    for route, item in sorted(raw.items()):
+        if not re.fullmatch(r"(gcse|igcse|o-level|level-2|level-3)/[a-z0-9-]+/[a-z0-9-]+",route):continue
+        found=set()
+        keep=[]
+        for p in item["papers"]:
+            for k in ("questionPaper","markScheme","examinerReport"):
+                if k in p and not allowed(p[k]):del p[k]
+            if "extras" in p:
+                p["extras"]=[r for r in p["extras"] if allowed(r["url"])]
+            link=p.get("questionPaper") or p.get("markScheme") or p.get("examinerReport")
+            if not link or link in found:continue
+            found.add(link)
+            if p.get("kind") not in ("past","specimen","sample","practice"):
+                p.pop("kind",None)
+            if not p.get("year") and not p.get("kind"):
+                continue
+            keep.append(p)
+        if not keep:continue
+        info={k:item[k] for k in ("source","legacySource") if item.get(k) and allowed(item[k]["url"])}
+        header=json.dumps(info,ensure_ascii=False,separators=(",",":"))
+        rows=",\n".join(json.dumps(p,ensure_ascii=False,separators=(",",":")) for p in keep)
+        pieces.append(json.dumps(route)+":"+header[:-1]+("," if info else "")+'"papers":[\n'+rows+"\n]}")
+        count+=len(keep)
+    dest=Path(outfile)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    dest.write_text("{\n"+",\n".join(pieces)+"\n}\n")
+    print(len(pieces),"routes;",count,"records")
+if __name__=="__main__":build(*sys.argv[1:3])

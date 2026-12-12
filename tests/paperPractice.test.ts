@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compareTiers, filterArchive, formatClock, hasRecordedScore, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
+import { archiveYearKey, archiveYearLabel, compareTiers, filterArchive, formatClock, hasRecordedScore, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
 import { pastPaperKey } from "../src/lib/pastPapers";
 import { getPastPapers } from "../src/lib/paperCatalog";
 
-const biology = getPastPapers("gcse", "biology", "aqa")!;
+const biologyArchive = getPastPapers("gcse", "biology", "aqa")!;
+const biology = { ...biologyArchive, papers: biologyArchive.papers.filter((paper) => !paper.modified) };
 const all = { group: "", year: "", variant: "", order: "newest" as const };
 
 test("the Biology archive remains specific to standalone AQA GCSE Biology", () => {
@@ -25,7 +26,7 @@ test("archive can combine filters and sort by year in either direction", () => {
   const matched = filterArchive(biology.papers, { ...all, group: "Paper 2", year: "2024", variant: "Higher" });
   assert.deepEqual(matched.map((paper) => paper.code), ["8461/2H"]);
   assert.equal(filterArchive(biology.papers, all)[0].year, 2025);
-  assert.equal(filterArchive(biology.papers, { ...all, order: "oldest" })[0].year, 2016);
+  assert.equal(filterArchive(biology.papers, { ...all, order: "oldest" })[0].year, 2018);
   assert.equal(filterArchive(biology.papers, { ...all, year: "2017" }).length, 0);
 });
 
@@ -66,7 +67,7 @@ test("Level 2 and 3 archives preserve actual specs, with no artificial tiers", (
   ];
   for (const archive of archives) {
     assert.ok(archive && archive.papers.length > 0);
-    assert.ok(archive.papers.every((paper) => !paper.variant && paper.questionPaper?.startsWith("https://")));
+    assert.ok(archive.papers.every((paper) => !paper.variant && (paper.questionPaper ?? paper.markScheme)?.startsWith("https://")));
     assert.equal(new Set(archive.papers.map(pastPaperKey)).size, archive.papers.length);
   }
   assert.ok(archives[0]?.papers.some((paper) => paper.legacy && paper.year === 2018));
@@ -86,4 +87,22 @@ test("an archive with only legacy papers opens on the populated specification", 
   const rows = [{ ...biology.papers[0], legacy: true }];
   assert.equal(readArchiveSelection(new URLSearchParams(), rows).legacy, true);
   assert.equal(readArchiveSelection(new URLSearchParams("spec=current"), rows).legacy, false);
+});
+
+test("special materials have their own filter and section, not a fake sitting year", () => {
+  const exam = { ...biology.papers[0], session: "June 2025", year: 2025 };
+  const specimen = { ...exam, session: "Specimen (2026 specification)", year: 2026 };
+  const practice = { ...exam, kind: "practice" as const, session: "Practice paper set 2", year: 0 };
+  assert.equal(archiveYearKey(specimen), "specimen");
+  assert.equal(archiveYearLabel("specimen"), "Specimen");
+  assert.deepEqual(filterArchive([exam, specimen, practice], { ...all, year: "specimen" }), [specimen]);
+  assert.deepEqual(filterArchive([exam, specimen, practice], { ...all, year: "2026" }), []);
+  assert.equal(readArchiveSelection(new URLSearchParams("year=practice"), [exam, specimen, practice]).filters.year, "practice");
+});
+
+test("a modified link is only active on the specification containing that version", () => {
+  const exam = biology.papers[0];
+  const modified = { ...exam, modified: true, legacy: true };
+  assert.equal(readArchiveSelection(new URLSearchParams("spec=legacy&modified=1"), [exam, modified]).modified, true);
+  assert.equal(readArchiveSelection(new URLSearchParams("modified=1"), [exam, modified]).modified, false);
 });

@@ -1,3 +1,4 @@
+import aqaAccessibility from "./paperArchives/addons/aqa-accessibility.json";
 import aqaGcseCatalog from "./paperArchives/gcse/aqa.json";
 import ocrGcseCatalog from "./paperArchives/gcse/ocr.json";
 import edexcelGcseCatalog from "./paperArchives/gcse/edexcel.json";
@@ -23,10 +24,38 @@ const pastPapers: Record<string, SubjectPastPapers> = {
   "level-2/additional-maths/wjec": wjecAdditionalMaths,
 };
 
+// A smaller enrichment manifest can add newly verified material without having to
+// replace a board's existing archive. Existing score keys remain stable.
+type Catalog = Readonly<Record<string, SubjectPastPapers>>;
+const supplements: Catalog[] = [aqaAccessibility as Catalog];
+
+export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefined>): SubjectPastPapers | undefined {
+  const active = archives.filter((archive): archive is SubjectPastPapers => Boolean(archive));
+  if (active.length === 0) return undefined;
+  if (active.length === 1) return active[0];
+  const combined: SubjectPastPapers = { papers: [] };
+  const seen = new Set<string>();
+  for (const archive of active) {
+    combined.source ??= archive.source;
+    combined.legacySource ??= archive.legacySource;
+    if (archive.variants?.length) {
+      combined.variants = [...new Set([...(combined.variants ?? []), ...archive.variants])];
+    }
+    for (const paper of archive.papers) {
+      const link = paper.questionPaper ?? paper.markScheme ?? paper.examinerReport;
+      if (link && seen.has(link)) continue;
+      if (link) seen.add(link);
+      combined.papers.push(paper);
+    }
+  }
+  return combined;
+}
+
 export function getPastPapers(
   level: string,
   subjectSlug: string,
   boardCode: string,
 ): SubjectPastPapers | undefined {
-  return pastPapers[`${level}/${subjectSlug}/${boardCode}`];
+  const key = `${level}/${subjectSlug}/${boardCode}`;
+  return mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]));
 }

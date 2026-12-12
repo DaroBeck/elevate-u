@@ -50,7 +50,7 @@ export const wjecAdditionalMaths: SubjectPastPapers = {
   legacySource: { label: "WJEC legacy assessment resources", url: legacyHub },
   papers: [
     ...units.map(([name, file], i): PastPaper => ({
-      year: 2026, session: "Specimen (2026 specification)", group: `Unit ${i + 1}`,
+      year: 2026, kind: "specimen", session: "Specimen (2026 specification)", group: `Unit ${i + 1}`,
       title: `Unit ${i + 1}: ${name} · Specimen`,
       questionPaper: mediaRoot + file, markScheme: mediaRoot + file, durationMinutes: 50, maxMarks: 40,
     })),
@@ -61,7 +61,7 @@ export const wjecAdditionalMaths: SubjectPastPapers = {
       examinerReport: reports[`${month} ${year}`] ? mediaRoot + reports[`${month} ${year}`] : undefined,
     })),
     {
-      year: 2011, session: "Specimen (first award 2011)", title: "Additional Mathematics · Specimen",
+      year: 2011, kind: "specimen", session: "Specimen (first award 2011)", title: "Additional Mathematics · Specimen",
       group: "Paper 1", code: "9550/01", legacy: true, durationMinutes: 150, maxMarks: 100,
       questionPaper: mediaRoot + "flpdp0mb/9511.pdf", markScheme: mediaRoot + "flpdp0mb/9511.pdf",
     },

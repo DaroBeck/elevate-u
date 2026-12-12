@@ -9,7 +9,7 @@ const current: Series[] = [
   [2025, "753118-question-paper", "753120-mark-scheme", "753121-examiners-report", ["Formulae sheet", "753122-formulae-sheet-"]],
   [2024, "727373-question-paper", "727375-mark-scheme", "727376-examiners-report", ["Formulae sheet", "727377-formulae-sheet-"]],
   [2023, "704596-question-paper", "704598-mark-scheme", "704599-examiners-report", ["Formulae sheet", "673220-formulae-sheet"]],
-  [2022, "677805-question-paper", "677807-mark-scheme", "677808-examiners-report", ["Paper with formulae insert", "685829-question-paper-formulae-sheet-insert"]],
+  [2022, "677805-question-paper", "677807-mark-scheme", "677808-examiners-report"],
   [2019, "619293-question-paper", "619295-mark-scheme", "620177-examiners-report"],
 ];
 
@@ -38,14 +38,39 @@ function papers(series: Series[], legacy = false): PastPaper[] {
   }));
 }
 
+// OCR publishes the accessibility formats together as official ZIPs.
+const modifiedFiles: [number, string][] = [
+  [2025, "766669"], [2024, "727374"], [2023, "704597"], [2022, "677806"],
+  [2019, "619294"], [2018, "537603"], [2017, "612802"], [2016, "613899"],
+];
+const modifiedPapers: PastPaper[] = modifiedFiles.map(([year, id]) => ({
+  year, session: `June ${year}`, title: "Additional Mathematics · accessibility pack",
+  group: "Paper 1", code: "6993/01", legacy: year < 2019, modified: true,
+  modificationLabel: "OCR modified formats (ZIP)",
+  questionPaper: `https://www.ocr.org.uk/Images/${id}-modified-papers.zip`,
+}));
+
 export const ocrFsmq: SubjectPastPapers = {
   source: { label: "OCR assessment resources", url: hub },
   legacySource: { label: "OCR legacy specification", url: "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/fsmq-amendment-240118/" },
   papers: [
     ...papers(current),
     ...papers(legacy, true),
+    ...modifiedPapers,
     {
-      year: 2020, session: "Specimen (2020)", title: "Additional Mathematics · Specimen",
+      year: 2002, kind: "specimen", session: "Specimen (2002 specification)",
+      title: "Additional Mathematics · legacy specimen", group: "Paper 1", code: "6993/01",
+      legacy: true, durationMinutes: 120, maxMarks: 100,
+      questionPaper: pdf("67819-specimen-paper-unit-6993-01-additional-mathematics-advanced-level"),
+      markScheme: pdf("67819-specimen-paper-unit-6993-01-additional-mathematics-advanced-level") + "#page=9",
+    },
+    {
+      year: 2012, session: "June 2012", title: "Additional Mathematics · mark scheme only",
+      group: "Paper 1", code: "6993/01", legacy: true,
+      markScheme: pdf("135673-mark-scheme-unit-6963-additional-mathematics-june"),
+    },
+    {
+      year: 2020, kind: "specimen", session: "Specimen (2020)", title: "Additional Mathematics · Specimen",
       group: "Paper 1", code: "6993/01", durationMinutes: 120, maxMarks: 100,
       questionPaper: pdf("457920-specimen-paper"),
       markScheme: pdf("457920-specimen-paper"),

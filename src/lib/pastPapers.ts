@@ -30,6 +30,8 @@ export function gradeForScore(
 export type PastPaper = {
   // Set only to distinguish different official files with identical catalogue labels.
   id?: string;
+  // Specimens and practice papers may carry a publication year, not an exam sitting.
+  kind?: "past" | "specimen" | "sample" | "practice";
   year: number;
   // Exam session, e.g. "November 2024", "June 2023".
   session: string;
@@ -57,6 +59,7 @@ export type PastPaper = {
   // Modified / accessibility versions (enlarged, braille, etc.) — filtered
   // separately from the standard papers.
   modified?: boolean;
+  modificationLabel?: string;
   // Papers on a withdrawn/legacy specification are shown in their own section
   // lower down the page.
   legacy?: boolean;
@@ -85,6 +88,7 @@ export function pastPaperKey(paper: PastPaper): string {
     paper.code ?? "",
     paper.variant ?? "",
     paper.modified ? "modified" : "",
+    ...(paper.modificationLabel ? [paper.modificationLabel] : []),
     ...(paper.id ? [paper.id] : []),
   ].join("|");
 }
