@@ -1,3 +1,5 @@
+import { addedQualifications } from "./qualificationAdditions";
+import { slugify } from "./subjects";
 import auditedSpecRepairs from "./paperArchives/spec-link-repairs.json";
 import sixthFormSpecifications from "./paperArchives/asa-specifications.json";
 import publicSpecificationAdditions from "./paperArchives/public-specifications.json";
@@ -1033,8 +1035,8 @@ const specificationLinks: DocMap = {
   ],
   "igcse/accounting/cambridge": [
     {
-      label: "Specification — 0452 (A*–G)",
-      url: "https://www.cambridgeinternational.org/Images/718141-2027-2029-syllabus.pdf",
+      label: "Cambridge Accounting 0452 (A*–G) — syllabuses and updates",
+      url: "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-accounting-0452/",
     },
     {
       label: "Specification — 0985 (9–1)",
@@ -1678,7 +1680,7 @@ const specificationLinks: DocMap = {
   "gcse/computer-science/wjec":
     "https://www.wjec.co.uk/media/13im5was/wjec-gcse-computer-science-specification-e.pdf",
   "gcse/dance/wjec":
-    "https://www.wjec.co.uk/media/kthlbju4/wjec-gcse-dance-specification-e.pdf",
+    "https://www.wjec.co.uk/media/kthlbju4/wjec-gcse-dance-specification.pdf",
   "gcse/design-and-technology/wjec":
     "https://www.wjec.co.uk/media/ih3n24ej/wjec-gcse-design-and-technology-specification-0226.pdf",
   "gcse/digital-technology/wjec":
@@ -1978,7 +1980,9 @@ export function getSpecificationDocs(
   fallbackLabel = "Specification",
 ): SpecDoc[] {
   const route = key(level, subjectSlug, boardCode);
-  const additions = (auditedSpecRepairs as Readonly<Record<string, SpecDoc[]>>)[route]
+  const additions = addedQualifications.find(row =>
+    row.level === level && slugify(row.subject) === subjectSlug && row.board.code === boardCode)?.docs
+    ?? (auditedSpecRepairs as Readonly<Record<string, SpecDoc[]>>)[route]
     ?? (publicSpecificationAdditions as Readonly<Record<string, SpecDoc[]>>)[route]
     ?? (sixthFormSpecifications as Readonly<Record<string, SpecDoc[]>>)[route];
   if (additions?.length) return additions;

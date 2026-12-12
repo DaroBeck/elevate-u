@@ -1,0 +1,4186 @@
+[
+  {
+    "level": "as-level",
+    "subject": "Afrikaans",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8679",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-afrikaans-language-as-level-only-8679/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-afrikaans-language-as-level-only-8679/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Chinese",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8238",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-chinese-language-8238/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-chinese-language-8238/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Drama",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 9482",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-drama-9482/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-drama-9482/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Drama",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 9482",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-drama-9482/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-drama-9482/"
+  },
+  {
+    "level": "as-level",
+    "subject": "International History",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 9982",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-9982/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-9982/"
+  },
+  {
+    "level": "a-level",
+    "subject": "International History",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 9982",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-9982/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-9982/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Portuguese",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8684",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-portuguese-language-as-level-only-8684/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-portuguese-language-as-level-only-8684/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Spanish",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8022",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-spanish-language-8022/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-spanish-language-8022/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Sport and Physical Education",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8386",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-sport-and-physical-education-8386/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-sport-and-physical-education-8386/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Tamil",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8689",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-tamil-language-as-level-only-8689/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-tamil-language-as-level-only-8689/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Urdu",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8686",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-urdu-language-as-level-only-8686/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-urdu-language-as-level-only-8686/"
+  },
+  {
+    "level": "as-level",
+    "subject": "US Government and Politics",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8293",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-government-politics-8293/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-government-politics-8293/"
+  },
+  {
+    "level": "as-level",
+    "subject": "US History Since 1877",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8102",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-8102/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-8102/"
+  },
+  {
+    "level": "as-level",
+    "subject": "US History to 1877",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 8101",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-8101/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-8101/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Spanish",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 9844",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-spanish-language-and-literature-9844/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-spanish-language-and-literature-9844/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Tamil",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge syllabus 9689",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-tamil-9689/"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-tamil-9689/"
+  },
+  {
+    "level": "o-level",
+    "subject": "Sanskrit",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "docs": [
+      {
+        "label": "Cambridge Sanskrit 3216 syllabus and qualification information",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-sanskrit-3216/"
+      },
+      {
+        "label": "Cambridge Sanskrit 3216 syllabus (2027)",
+        "url": "https://www.cambridgeinternational.org/Images/763681-2027-syllabus.pdf"
+      },
+      {
+        "label": "Cambridge Sanskrit 3216 syllabus (2028)",
+        "url": "https://www.cambridgeinternational.org/Images/763697-2028-syllabus.pdf"
+      },
+      {
+        "label": "Cambridge Sanskrit 3216 syllabus (2029)",
+        "url": "https://www.cambridgeinternational.org/Images/764153-2029-syllabus.pdf"
+      }
+    ],
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-o-level-sanskrit-3216/",
+    "syllabusCode": "3216"
+  },
+  {
+    "level": "as-level",
+    "subject": "Accounting",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9615",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-accounting-9615/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-accounting-9615/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Accounting",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9615",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-accounting-9615/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-accounting-9615/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Biology",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9610",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Biology",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9610",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-biology-9610/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Business",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9725 (new specification)",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-business-9725/"
+      },
+      {
+        "label": "OxfordAQA 9625 outgoing specification",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-business-9625/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-business-9725/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Business",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9725 (new specification)",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-business-9725/"
+      },
+      {
+        "label": "OxfordAQA 9625 outgoing specification",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-business-9625/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-business-9725/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Chemistry",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9620",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chemistry-9620/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chemistry-9620/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Chemistry",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9620",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chemistry-9620/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chemistry-9620/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Chinese",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA Chinese – First Language (9680)",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chinese-first-language-9680/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chinese-first-language-9680/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Chinese",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA Chinese – First Language (9680)",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chinese-first-language-9680/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-chinese-first-language-9680/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Computer Science",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9645",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-computer-science-9645/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-computer-science-9645/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Computer Science",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9645",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-computer-science-9645/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-computer-science-9645/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Economics",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9640",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-economics-9640/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-economics-9640/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Economics",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9640",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-economics-9640/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-economics-9640/"
+  },
+  {
+    "level": "as-level",
+    "subject": "English Language",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9670",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-english-language-9670/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-english-language-9670/"
+  },
+  {
+    "level": "a-level",
+    "subject": "English Language",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9670",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-english-language-9670/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-english-language-9670/"
+  },
+  {
+    "level": "as-level",
+    "subject": "English Literature",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9675",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-english-literature-9675/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-english-literature-9675/"
+  },
+  {
+    "level": "a-level",
+    "subject": "English Literature",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9675",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-english-literature-9675/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-english-literature-9675/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Further Mathematics",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9765 (new specification)",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-further-mathematics-9765/"
+      },
+      {
+        "label": "OxfordAQA 9665 outgoing specification",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-further-mathematics-9665/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-further-mathematics-9765/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Further Mathematics",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9765 (new specification)",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-further-mathematics-9765/"
+      },
+      {
+        "label": "OxfordAQA 9665 outgoing specification",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-further-mathematics-9665/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-further-mathematics-9765/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Geography",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9635",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-geography-9635/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-geography-9635/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Geography",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9635",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-geography-9635/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-geography-9635/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Mathematics",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9760 (new specification)",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9760/"
+      },
+      {
+        "label": "OxfordAQA 9660 outgoing specification",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9760/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Mathematics",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9760 (new specification)",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9760/"
+      },
+      {
+        "label": "OxfordAQA 9660 outgoing specification",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9660/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-mathematics-9760/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Physics",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9630",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Physics",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9630",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-physics-9630/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Psychology",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9685",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-psychology-9685/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-psychology-9685/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Psychology",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9685",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-psychology-9685/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-psychology-9685/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Sociology",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9690",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-sociology-9690/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-sociology-9690/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Sociology",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA AS and A Level 9690",
+        "url": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-sociology-9690/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-as-and-a-level-sociology-9690/"
+  },
+  {
+    "level": "igcse",
+    "subject": "Global Skills Projects",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA Global Skills Projects (9697)",
+        "url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-globalskillsprojects-specification.pdf"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-gcse-global-skills-projects-9697/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Dance",
+    "board": {
+      "code": "aqa",
+      "name": "AQA"
+    },
+    "docs": [
+      {
+        "label": "AQA 7237 specification",
+        "url": "https://www.aqa.org.uk/subjects/dance/a-level/dance-7237/specification"
+      }
+    ],
+    "source": "https://www.aqa.org.uk/subjects/dance/a-level/dance-7237/specification"
+  },
+  {
+    "level": "a-level",
+    "subject": "Hebrew (Modern)",
+    "board": {
+      "code": "aqa",
+      "name": "AQA"
+    },
+    "docs": [
+      {
+        "label": "AQA 7672 specification",
+        "url": "https://www.aqa.org.uk/subjects/hebrew-modern/a-level/hebrew-modern-7672/specification"
+      }
+    ],
+    "source": "https://www.aqa.org.uk/subjects/hebrew-modern/a-level/hebrew-modern-7672/specification"
+  },
+  {
+    "level": "a-level",
+    "subject": "Panjabi",
+    "board": {
+      "code": "aqa",
+      "name": "AQA"
+    },
+    "docs": [
+      {
+        "label": "AQA 7682 specification",
+        "url": "https://www.aqa.org.uk/subjects/panjabi/a-level/panjabi-7682/specification"
+      }
+    ],
+    "source": "https://www.aqa.org.uk/subjects/panjabi/a-level/panjabi-7682/specification"
+  },
+  {
+    "level": "a-level",
+    "subject": "Polish",
+    "board": {
+      "code": "aqa",
+      "name": "AQA"
+    },
+    "docs": [
+      {
+        "label": "AQA 7687 specification",
+        "url": "https://www.aqa.org.uk/subjects/polish/a-level/polish-7687/specification"
+      }
+    ],
+    "source": "https://www.aqa.org.uk/subjects/polish/a-level/polish-7687/specification"
+  },
+  {
+    "level": "gcse",
+    "subject": "Hebrew (Biblical)",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 1BH0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/biblical-hebrew-2017.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/biblical-hebrew-2017.html"
+  },
+  {
+    "level": "gcse",
+    "subject": "Chinese",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 1CN0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/chinese-2017.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/chinese-2017.html"
+  },
+  {
+    "level": "gcse",
+    "subject": "Italian",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 1IN0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/italian-2017.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/italian-2017.html"
+  },
+  {
+    "level": "gcse",
+    "subject": "Portuguese",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 1PG0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/portuguese-2017.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/portuguese-2017.html"
+  },
+  {
+    "level": "gcse",
+    "subject": "Urdu",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 1UR0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/urdu-2017.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/urdu-2017.html"
+  },
+  {
+    "level": "a-level",
+    "subject": "Arabic",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 9AA0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/arabic-2018.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/arabic-2018.html"
+  },
+  {
+    "level": "a-level",
+    "subject": "Greek",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 9GK0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/greek-2018.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/greek-2018.html"
+  },
+  {
+    "level": "a-level",
+    "subject": "Gujarati",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 9GU0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/gujarati-2018.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/gujarati-2018.html"
+  },
+  {
+    "level": "a-level",
+    "subject": "Persian",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 9PN0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/persian-2018.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/persian-2018.html"
+  },
+  {
+    "level": "a-level",
+    "subject": "Urdu",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel 9UR0 specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/urdu-2018.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/urdu-2018.html"
+  },
+  {
+    "level": "a-level",
+    "subject": "Religious Studies",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "A Level Religious Studies (9RS0)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Religious%20Studies/2016/Specification%20and%20sample%20assessments/specification-gce-a-level-in-religious-studies-issue-4b.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Religious%20Studies/2016/Specification%20and%20sample%20assessments/specification-gce-a-level-in-religious-studies-issue-4b.pdf"
+  },
+  {
+    "level": "as-level",
+    "subject": "Religious Studies",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "AS Religious Studies (8RS0)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Religious%20Studies/2016/Specification%20and%20sample%20assessments/Specification_GCE_AS_Level_in_Religious_Studies.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Religious%20Studies/2016/Specification%20and%20sample%20assessments/Specification_GCE_AS_Level_in_Religious_Studies.pdf"
+  },
+  {
+    "level": "as-level",
+    "subject": "Greek",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "docs": [
+      {
+        "label": "Pearson International AS/A Level Greek specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/greek/2016/specification-and-sample-assessments/ial-greek-specification-issue-4.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/greek/2016/specification-and-sample-assessments/ial-greek-specification-issue-4.pdf"
+  },
+  {
+    "level": "as-level",
+    "subject": "Computer Science",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "docs": [
+      {
+        "label": "Pearson International AS/A Level Computer Science specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf"
+  },
+  {
+    "level": "a-level",
+    "subject": "Computer Science",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "docs": [
+      {
+        "label": "Pearson International AS/A Level Computer Science specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf"
+  },
+  {
+    "level": "gcse",
+    "subject": "Core Cymraeg",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Made-for-Wales specification",
+        "url": "https://www.wjec.co.uk/qualifications/mfw-gcse-core-cymraeg/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/mfw-gcse-core-cymraeg/"
+  },
+  {
+    "level": "gcse",
+    "subject": "Cymraeg Language and Literature",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Made-for-Wales specification",
+        "url": "https://www.wjec.co.uk/qualifications/mfw-gcse-iaith-a-llenyddiaeth-gymraeg/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/mfw-gcse-iaith-a-llenyddiaeth-gymraeg/"
+  },
+  {
+    "level": "gcse",
+    "subject": "English Language and Literature",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Made-for-Wales specification",
+        "url": "https://www.wjec.co.uk/qualifications/mfw-gcse-english-language-and-literature-double-and-single-award/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/mfw-gcse-english-language-and-literature-double-and-single-award/"
+  },
+  {
+    "level": "gcse",
+    "subject": "Mathematics and Numeracy Double Award",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Made-for-Wales specification",
+        "url": "https://www.wjec.co.uk/qualifications/mfw-gcse-mathematics-and-numeracy-double-award/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/mfw-gcse-mathematics-and-numeracy-double-award/"
+  },
+  {
+    "level": "gcse",
+    "subject": "Digital Media and Film",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Made-for-Wales specification",
+        "url": "https://www.wjec.co.uk/qualifications/gcse-digital-media-and-film-teaching-from-2026/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/gcse-digital-media-and-film-teaching-from-2026/"
+  },
+  {
+    "level": "gcse",
+    "subject": "Integrated Science Single Award",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Made-for-Wales specification",
+        "url": "https://www.wjec.co.uk/qualifications/gcse-integrated-science-single-award-teaching-from-2026/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/gcse-integrated-science-single-award-teaching-from-2026/"
+  },
+  {
+    "level": "gcse",
+    "subject": "The Sciences Double Award",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Made-for-Wales specification",
+        "url": "https://www.wjec.co.uk/qualifications/gcse-the-sciences-double-award-teaching-from-2026/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/gcse-the-sciences-double-award-teaching-from-2026/"
+  },
+  {
+    "level": "gcse",
+    "subject": "Physical Education and Health",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Made-for-Wales specification",
+        "url": "https://www.wjec.co.uk/qualifications/gcse-physical-education-and-health-teaching-from-2026/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/gcse-physical-education-and-health-teaching-from-2026/"
+  },
+  {
+    "level": "gcse",
+    "subject": "Social Studies",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Made-for-Wales specification",
+        "url": "https://www.wjec.co.uk/qualifications/gcse-social-studies-teaching-from-2026/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/gcse-social-studies-teaching-from-2026/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Additional Core Cymraeg",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "Additional Core Cymraeg (5042QA)",
+        "url": "https://www.wjec.co.uk/media/2j3ntdg2/cbac-lefel-2-cymraeg-craidd-ychwanegol-e-071226.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/mfw-level-2-additional-core-cymraeg/"
+  },
+  {
+    "level": "ib",
+    "subject": "Literary Arts",
+    "board": {
+      "code": "sl",
+      "name": "SL"
+    },
+    "docs": [
+      {
+        "label": "IB official school-based syllabus information (limited availability)",
+        "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+      }
+    ],
+    "source": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+  },
+  {
+    "level": "ib",
+    "subject": "Art History",
+    "board": {
+      "code": "sl",
+      "name": "SL"
+    },
+    "docs": [
+      {
+        "label": "IB official school-based syllabus information (limited availability)",
+        "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+      }
+    ],
+    "source": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+  },
+  {
+    "level": "ib",
+    "subject": "Brazilian Social Studies",
+    "board": {
+      "code": "sl",
+      "name": "SL"
+    },
+    "docs": [
+      {
+        "label": "IB official school-based syllabus information (limited availability)",
+        "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+      }
+    ],
+    "source": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+  },
+  {
+    "level": "ib",
+    "subject": "Turkey in the 20th Century",
+    "board": {
+      "code": "sl",
+      "name": "SL"
+    },
+    "docs": [
+      {
+        "label": "IB official school-based syllabus information (limited availability)",
+        "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+      }
+    ],
+    "source": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+  },
+  {
+    "level": "ib",
+    "subject": "Astronomy",
+    "board": {
+      "code": "sl",
+      "name": "SL"
+    },
+    "docs": [
+      {
+        "label": "IB official school-based syllabus information (limited availability)",
+        "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+      }
+    ],
+    "source": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+  },
+  {
+    "level": "ib",
+    "subject": "Language and Culture",
+    "board": {
+      "code": "sl",
+      "name": "SL"
+    },
+    "docs": [
+      {
+        "label": "IB Language and Culture pilot subject brief (SL)",
+        "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/language-and-culture_e.pdf"
+      }
+    ],
+    "source": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+  },
+  {
+    "level": "ib",
+    "subject": "Religion and Society",
+    "board": {
+      "code": "sl",
+      "name": "SL"
+    },
+    "docs": [
+      {
+        "label": "IB Religion and Society subject brief (first assessment 2029)",
+        "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_rel_soc_en.pdf"
+      }
+    ],
+    "source": "https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/"
+  },
+  {
+    "level": "level-3",
+    "subject": "Criminology",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "Applied Certificate in Criminology (4543QC)",
+        "url": "https://www.wjec.co.uk/media/idud4xvm/wjec-applied-certificate-in-criminology-spec.pdf"
+      },
+      {
+        "label": "Applied Diploma in Criminology (4543QD)",
+        "url": "https://www.wjec.co.uk/media/mwbpppfn/wjec-applied-diploma-in-criminology-spec.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/idud4xvm/wjec-applied-certificate-in-criminology-spec.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Extended Project",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Level 3 Extended Project (950003)",
+        "url": "https://www.wjec.co.uk/media/iuphacwi/wjec-level-3-extended-project-spec-e-26-04-23.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/iuphacwi/wjec-level-3-extended-project-spec-e-26-04-23.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Advanced Skills Baccalaureate Wales",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "Advanced Skills Baccalaureate Wales (9503Q0)",
+        "url": "https://www.wjec.co.uk/media/zjzlvqg2/wjec-level-3-advanced-skills-baccalaureate.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/zjzlvqg2/wjec-level-3-advanced-skills-baccalaureate.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Medical Science",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "AAQ Certificate in Medical Science",
+        "url": "https://www.wjec.co.uk/media/adebxkrl/level-3-aaq-in-medical-science-certificate.pdf"
+      },
+      {
+        "label": "AAQ Extended Certificate (4403QX)",
+        "url": "https://www.wjec.co.uk/media/lfmb1cgv/level-3-aaq-in-medical-science-extended-certification.pdf"
+      },
+      {
+        "label": "Legacy Applied Certificate (4463QC)",
+        "url": "https://www.wjec.co.uk/media/pocixxug/wjec-applied-certificate-in-medical-science-spec-from-2016-e-05-10-22.pdf"
+      },
+      {
+        "label": "Legacy Applied Diploma (4463QD)",
+        "url": "https://www.wjec.co.uk/media/kbwp3f2u/wjec-applied-diploma-in-medical-science-spec-from-2016-e-05-10-22.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/adebxkrl/level-3-aaq-in-medical-science-certificate.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Food Science and Nutrition",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "AAQ Certificate (4523QC), from 2026",
+        "url": "https://www.wjec.co.uk/media/rjyddppv/wjec-aaq-food-science-and-nutrition-specification-e.pdf"
+      },
+      {
+        "label": "AAQ Extended Certificate (4523QX), from 2026",
+        "url": "https://www.wjec.co.uk/media/q4vj4eah/wjec-aaq-food-science-and-nutrition-specification-extended-cert.pdf"
+      },
+      {
+        "label": "Outgoing Certificate (4563QC)",
+        "url": "https://www.wjec.co.uk/media/gf2pi3mi/level-3-certificate-in-food-science-and-nutrition.pdf"
+      },
+      {
+        "label": "Outgoing Diploma (4563QD)",
+        "url": "https://www.wjec.co.uk/media/onufur2v/wjec-applied-dip-in-food-science-nutrition-spec-from-2015-e-13-07-21-2.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/rjyddppv/wjec-aaq-food-science-and-nutrition-specification-e.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Tourism",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "Applied Tourism Certificate (4803QC)",
+        "url": "https://www.wjec.co.uk/media/yizfaauw/wjec-l3-applied-tourism-certificate-specifica-v3.pdf"
+      },
+      {
+        "label": "Applied Tourism Extended Certificate (4803QX)",
+        "url": "https://www.wjec.co.uk/media/debf3eyd/wjec-l3-applied-tourism-ext-certificate-specation-v6.pdf"
+      },
+      {
+        "label": "Travel and Tourism Certificate (from 2027)",
+        "url": "https://www.wjec.co.uk/media/wqzbog05/wjec-level-3-applied-certificate-in-travel-and-tourism-specification.pdf"
+      },
+      {
+        "label": "Travel and Tourism Extended Certificate (4853QX, from 2027)",
+        "url": "https://www.wjec.co.uk/media/44bbdjie/wjec-level-3-applied-extended-certificate-31226.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/yizfaauw/wjec-l3-applied-tourism-certificate-specifica-v3.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Sport",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "Applied Sport specification",
+        "url": "https://www.wjec.co.uk/media/kdhdprs4/wjec-l3-applied-sport-ext-certificate-specification.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/kdhdprs4/wjec-l3-applied-sport-ext-certificate-specification.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Business",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "Applied Business Certificate (4783QC)",
+        "url": "https://www.wjec.co.uk/media/aqqdr2h4/wjec-l3-applied-business-certificate-spec-v3.pdf"
+      },
+      {
+        "label": "Applied Business Extended Certificate (4783QX)",
+        "url": "https://www.wjec.co.uk/media/cm5fz42e/wjec-l3-applied-business-ext-certificate-spec-v4.pdf"
+      },
+      {
+        "label": "Legacy Applied Certificate (4513QC)",
+        "url": "https://www.wjec.co.uk/media/nwagbfye/wjec-applied-cert-business-spec-nov-2020-e.pdf"
+      },
+      {
+        "label": "Legacy Applied Diploma (4513QD)",
+        "url": "https://www.wjec.co.uk/media/wfgklw5w/wjec-applied-dip-business-spec-nov-2020-e-v5-21-04-23.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/aqqdr2h4/wjec-l3-applied-business-certificate-spec-v3.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Art and Design",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "Foundation Diploma in Art and Design (P653QD)",
+        "url": "https://www.wjec.co.uk/media/p3mj3wmj/wjec-foundation-diploma-in-art-spec-from-2017-e.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/p3mj3wmj/wjec-foundation-diploma-in-art-spec-from-2017-e.pdf"
+  },
+  {
+    "level": "level-2",
+    "subject": "Skills Challenge Certificate",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "National/Foundation Skills Challenge Certificate",
+        "url": "https://www.wjec.co.uk/media/3mfbl5pf/national-foundation-skills-challenge-certificate.pdf"
+      },
+      {
+        "label": "Outgoing National/Foundation Welsh Baccalaureate framework",
+        "url": "https://www.wjec.co.uk/media/5i2iy3lw/national-foundation-welsh-bacc-spec-e-17-09-2021.pdf"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/media/3mfbl5pf/national-foundation-skills-challenge-certificate.pdf"
+  },
+  {
+    "level": "level-2",
+    "subject": "Extended Mathematics",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel Level 2 Extended Mathematics Certificate (7M20)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/level-2-extended-maths-certificate/specification-and-sample-assessments/level-2-extended-mathematics-certificate-specification.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/level-2-extended-maths-certificate/specification-and-sample-assessments/level-2-extended-mathematics-certificate-specification.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Core Maths",
+    "board": {
+      "code": "aqa",
+      "name": "AQA"
+    },
+    "docs": [
+      {
+        "label": "AQA Mathematical Studies (1350)",
+        "url": "https://www.aqa.org.uk/subjects/mathematics/level-three/mathematics-1350/specification"
+      }
+    ],
+    "source": "https://www.aqa.org.uk/subjects/mathematics/level-three/mathematics-1350/specification"
+  },
+  {
+    "level": "level-3",
+    "subject": "Core Maths",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR MEI Core Maths A (H868)",
+        "url": "https://www.ocr.org.uk/Images/173575-specification-accredited-core-maths-a-mei-h868.pdf"
+      },
+      {
+        "label": "OCR MEI Core Maths B (H869)",
+        "url": "https://www.ocr.org.uk/Images/173574-specification-accredited-core-maths-b-mei-h869.pdf"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/Images/173575-specification-accredited-core-maths-a-mei-h868.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Core Maths",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Mathematics in Context (7MC0)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/mathematics-in-context/2014/specification-and-sample-assessments/specification-l3-certificate-in-mathematics-in-context.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/mathematics-in-context/2014/specification-and-sample-assessments/specification-l3-certificate-in-mathematics-in-context.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Extended Project",
+    "board": {
+      "code": "aqa",
+      "name": "AQA"
+    },
+    "docs": [
+      {
+        "label": "AQA Extended Project Qualification (7993)",
+        "url": "https://www.aqa.org.uk/subjects/projects/level-three/projects-7993/specification/specification-at-a-glance"
+      }
+    ],
+    "source": "https://www.aqa.org.uk/subjects/projects/level-three/projects-7993/specification/specification-at-a-glance"
+  },
+  {
+    "level": "level-3",
+    "subject": "Extended Project",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Extended Project Qualification (H857)",
+        "url": "https://www.ocr.org.uk/Images/414382-specification.pdf"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/Images/414382-specification.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Extended Project",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Level 3 Extended Project Qualification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/Project-Qualification/Level-3/2010/Specification/project-specification-level-3.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/Project-Qualification/Level-3/2010/Specification/project-specification-level-3.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Extended Project",
+    "board": {
+      "code": "oxfordaqa",
+      "name": "OxfordAQA"
+    },
+    "docs": [
+      {
+        "label": "OxfordAQA International Extended Project Qualification (9695)",
+        "url": "https://www.oxfordaqa.com/qualification/international-extended-project-qualification-epq-9695/"
+      }
+    ],
+    "source": "https://www.oxfordaqa.com/qualification/international-extended-project-qualification-epq-9695/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Music Technology",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel AS Music Technology (8MT0) specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/music-technology-2017.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/music-technology-2017.html"
+  },
+  {
+    "level": "as-level",
+    "subject": "Politics",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Edexcel AS Politics (8PL0) specification",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/politics-2017.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/politics-2017.html"
+  },
+  {
+    "level": "a-level",
+    "subject": "Greek",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "docs": [
+      {
+        "label": "Pearson International AS/A Level Greek specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/greek/2016/specification-and-sample-assessments/ial-greek-specification-issue-4.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/greek/2016/specification-and-sample-assessments/ial-greek-specification-issue-4.pdf"
+  },
+  {
+    "level": "gcse",
+    "subject": "English Language",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Edexcel GCSE English Language (1EN0)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Language/2015/specification-and-sample-assesment/gcse-2015-englang-spec.pdf"
+      },
+      {
+        "label": "Edexcel GCSE English Language 2.0 (1EN2)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Language/2021/specification-and-sample-assessment/9781446966709-gcse-2021-l12-eng-lang-2-0.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Language/2015/specification-and-sample-assesment/gcse-2015-englang-spec.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Medical Science",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC National AAQ in Medical Science",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/medical-science-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/medical-science-aaq.html"
+  },
+  {
+    "level": "level-3",
+    "subject": "Construction and the Built Environment",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC National AAQ in Construction and the Built Environment",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/construction-and-the-built-environment-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/construction-and-the-built-environment-aaq.html"
+  },
+  {
+    "level": "level-3",
+    "subject": "Information Technology",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC National AAQ in Information Technology",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/information-technology-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/information-technology-aaq.html"
+  },
+  {
+    "level": "level-3",
+    "subject": "Engineering",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC National AAQ in Engineering",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/engineering-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/engineering-aaq.html"
+  },
+  {
+    "level": "level-3",
+    "subject": "Computing",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC National AAQ in Computing",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/computing-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/computing-aaq.html"
+  },
+  {
+    "level": "level-3",
+    "subject": "Health and Social Care",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC National AAQ in Health and Social Care",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/health-and-social-care-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/health-and-social-care-aaq.html"
+  },
+  {
+    "level": "level-3",
+    "subject": "Applied Science",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC National AAQ in Applied Science",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-aaq.html"
+  },
+  {
+    "level": "level-3",
+    "subject": "Early Childhood Development",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC National AAQ in Early Childhood Development",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/early-childhood-development-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/early-childhood-development-aaq.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Engineering Design",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in Engineering Design",
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-nationals/engineering-design-level-1-2-j822/"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/qualifications/cambridge-nationals/engineering-design-level-1-2-j822/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Engineering Manufacture",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in Engineering Manufacture",
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-nationals/engineering-manufacture-level-1-2-j823/"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/qualifications/cambridge-nationals/engineering-manufacture-level-1-2-j823/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Engineering Programmable Systems",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in Engineering Programmable Systems",
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-nationals/engineering-programmable-systems-level-1-2-j824/"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/qualifications/cambridge-nationals/engineering-programmable-systems-level-1-2-j824/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Creative iMedia",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in Creative iMedia",
+        "url": "https://ocr.org.uk/Images/610942-specification-cambridge-nationals-creative-imedia-j834.pdf"
+      }
+    ],
+    "source": "https://ocr.org.uk/Images/610942-specification-cambridge-nationals-creative-imedia-j834.pdf"
+  },
+  {
+    "level": "level-2",
+    "subject": "Enterprise and Marketing",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in Enterprise and Marketing",
+        "url": "https://ocr.org.uk/Images/610949-specification-cambridge-nationals-enterprise-and-marketing-j837.pdf"
+      }
+    ],
+    "source": "https://ocr.org.uk/Images/610949-specification-cambridge-nationals-enterprise-and-marketing-j837.pdf"
+  },
+  {
+    "level": "level-2",
+    "subject": "Sport Science",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in Sport Science",
+        "url": "https://ocr.org.uk/Images/610952-specification-cambridge-nationals-sport-science-j828.pdf"
+      }
+    ],
+    "source": "https://ocr.org.uk/Images/610952-specification-cambridge-nationals-sport-science-j828.pdf"
+  },
+  {
+    "level": "level-2",
+    "subject": "Sport Studies",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in Sport Studies",
+        "url": "https://ocr.org.uk/Images/610953-specification-cambridge-nationals-sport-studies-j829.pdf"
+      }
+    ],
+    "source": "https://ocr.org.uk/Images/610953-specification-cambridge-nationals-sport-studies-j829.pdf"
+  },
+  {
+    "level": "level-2",
+    "subject": "Child Development",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in Child Development",
+        "url": "https://ocr.org.uk/Images/610941-specification-cambridge-nationals-child-development-j809.pdf"
+      }
+    ],
+    "source": "https://ocr.org.uk/Images/610941-specification-cambridge-nationals-child-development-j809.pdf"
+  },
+  {
+    "level": "level-2",
+    "subject": "IT",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in IT",
+        "url": "https://ocr.org.uk/Images/610951-specification-cambridge-nationals-it-j836.pdf"
+      }
+    ],
+    "source": "https://ocr.org.uk/Images/610951-specification-cambridge-nationals-it-j836.pdf"
+  },
+  {
+    "level": "level-2",
+    "subject": "Health and Social Care",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge National in Health and Social Care",
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-nationals/health-and-social-care-level-1-2-j835/"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/qualifications/cambridge-nationals/health-and-social-care-level-1-2-j835/"
+  },
+  {
+    "level": "level-3",
+    "subject": "Health and Social Care",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge Advanced National in Health and Social Care",
+        "url": "https://ocr.org.uk/qualifications/cambridge-advanced-nationals/health-and-social-care-level-3-h025-h125/"
+      }
+    ],
+    "source": "https://ocr.org.uk/qualifications/cambridge-advanced-nationals/health-and-social-care-level-3-h025-h125/"
+  },
+  {
+    "level": "level-3",
+    "subject": "Computing: Application Development",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge Advanced National in Computing: Application Development",
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/computing-application-development-level-3-h029-h129/"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/computing-application-development-level-3-h029-h129/"
+  },
+  {
+    "level": "level-3",
+    "subject": "Engineering",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge Advanced National in Engineering",
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/engineering-level-3-h027-h127/"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/engineering-level-3-h027-h127/"
+  },
+  {
+    "level": "level-3",
+    "subject": "Human Biology",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge Advanced National in Human Biology",
+        "url": "https://ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/"
+      }
+    ],
+    "source": "https://ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/"
+  },
+  {
+    "level": "level-3",
+    "subject": "Applied Science",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge Advanced National in Applied Science",
+        "url": "https://ocr.org.uk/qualifications/cambridge-advanced-nationals/applied-science-level-3-h051-h151/"
+      }
+    ],
+    "source": "https://ocr.org.uk/qualifications/cambridge-advanced-nationals/applied-science-level-3-h051-h151/"
+  },
+  {
+    "level": "level-3",
+    "subject": "IT: Data Analytics",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge Advanced National in IT: Data Analytics",
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/it-data-analytics-level-3-h019-h119/"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/it-data-analytics-level-3-h019-h119/"
+  },
+  {
+    "level": "level-3",
+    "subject": "Mental Health: Individuals and Society",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge Advanced National in Mental Health: Individuals and Society",
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/mental-health-level-3-h098-h198/"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/mental-health-level-3-h098-h198/"
+  },
+  {
+    "level": "level-3",
+    "subject": "Cyber Security and Networks",
+    "board": {
+      "code": "ocr",
+      "name": "OCR"
+    },
+    "docs": [
+      {
+        "label": "OCR Cambridge Advanced National in Cyber Security and Networks",
+        "url": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/cyber-security-and-networks-level-3-h037-h137/"
+      }
+    ],
+    "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/cyber-security-and-networks-level-3-h037-h137/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Professional Business Services",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Professional Business Services specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-professional-business-services-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-professional-business-services-2017"
+  },
+  {
+    "level": "a-level",
+    "subject": "Professional Business Services",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Professional Business Services specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-professional-business-services-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-professional-business-services-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Agriculture and Land Use",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Agriculture and Land Use specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-agriculture-and-land-use-2019"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-agriculture-and-land-use-2019"
+  },
+  {
+    "level": "gcse",
+    "subject": "English Language",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA English Language specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-english-language-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-english-language-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Moving Image Arts",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Moving Image Arts specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-moving-image-arts-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-moving-image-arts-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Contemporary Crafts",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Contemporary Crafts specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-contemporary-crafts-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-contemporary-crafts-2017"
+  },
+  {
+    "level": "as-level",
+    "subject": "Mathematics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Mathematics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-mathematics-2018"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-mathematics-2018"
+  },
+  {
+    "level": "a-level",
+    "subject": "Further Mathematics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Further Mathematics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-further-mathematics-2018"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-further-mathematics-2018"
+  },
+  {
+    "level": "as-level",
+    "subject": "Further Mathematics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Further Mathematics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-further-mathematics-2018"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-further-mathematics-2018"
+  },
+  {
+    "level": "gcse",
+    "subject": "Hospitality",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Hospitality specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-hospitality-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-hospitality-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Physics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Physics specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-physics-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-physics-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Statistics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Statistics specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-statistics-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-statistics-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Health and Social Care",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Health and Social Care specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-health-and-social-care-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-health-and-social-care-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Combined Science",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Combined Science specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-science-double-award-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-science-double-award-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Biology",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Biology specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-biology-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-biology-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Construction and the Built Environment",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Construction and the Built Environment specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-construction-and-built-environment-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-construction-and-built-environment-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Learning for Life and Work",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Learning for Life and Work specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-learning-life-and-work-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-learning-life-and-work-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Gaeilge",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Gaeilge specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-gaeilge-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-gaeilge-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Business and Communications Systems",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Business and Communications Systems specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-business-communication-systems-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-business-communication-systems-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Economics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Economics specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-economics-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-economics-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Government and Politics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Government and Politics specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-government-and-politics-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-government-and-politics-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Business",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Business specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-business-studies-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-business-studies-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Chemistry",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Chemistry specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-chemistry-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-chemistry-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Drama",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Drama specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-drama-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-drama-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Music",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Music specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-music-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-music-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Leisure, Travel and Tourism",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Leisure, Travel and Tourism specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-leisure-travel-and-tourism-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-leisure-travel-and-tourism-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Science Single Award",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Science Single Award specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-science-single-award-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-science-single-award-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Religious Studies",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Religious Studies specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-religious-studies-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-religious-studies-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Engineering and Manufacturing",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Engineering and Manufacturing specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-engineering-and-manufacturing-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-engineering-and-manufacturing-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Mathematics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Mathematics specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-mathematics-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-mathematics-2017"
+  },
+  {
+    "level": "a-level",
+    "subject": "Mathematics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Mathematics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-mathematics-2018"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-mathematics-2018"
+  },
+  {
+    "level": "gcse",
+    "subject": "Motor Vehicle and Road User Studies",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Motor Vehicle and Road User Studies specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-motor-vehicle-and-road-user-studies-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-motor-vehicle-and-road-user-studies-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Home Economics: Child Development",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Home Economics: Child Development specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-home-economics-child-development-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-home-economics-child-development-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Physical Education",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Physical Education specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-physical-education-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-physical-education-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Home Economics: Food and Nutrition",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Home Economics: Food and Nutrition specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-home-economics-food-and-nutrition-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-home-economics-food-and-nutrition-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Art and Design",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Art and Design specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-art-and-design-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-art-and-design-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Technology and Design",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Technology and Design specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-technology-and-design-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-technology-and-design-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "History",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA History specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-history-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-history-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "English Literature",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA English Literature specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-english-literature-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-english-literature-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Digital Technology",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Digital Technology specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-digital-technology-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-digital-technology-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Geography",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Geography specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-geography-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-geography-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Further Mathematics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Further Mathematics specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-further-mathematics-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-further-mathematics-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Irish",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Irish specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-irish-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-irish-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "Spanish",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Spanish specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-spanish-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-spanish-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "German",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA German specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-german-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-german-2017"
+  },
+  {
+    "level": "gcse",
+    "subject": "French",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA French specification and resources",
+        "url": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-french-2017"
+      }
+    ],
+    "source": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-french-2017"
+  },
+  {
+    "level": "a-level",
+    "subject": "Life and Health Sciences",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Life and Health Sciences specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Life and Health Sciences",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Life and Health Sciences specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "English Literature",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA English Literature specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-english-literature-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-english-literature-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "English Literature",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA English Literature specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-english-literature-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-english-literature-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "French",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA French specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-french-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-french-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "French",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA French specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-french-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-french-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Spanish",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Spanish specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-spanish-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-spanish-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Spanish",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Spanish specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-spanish-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-spanish-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "German",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA German specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-german-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-german-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "German",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA German specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-german-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-german-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Irish",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Irish specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-irish-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-irish-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Irish",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Irish specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-irish-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-irish-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Technology and Design",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Technology and Design specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-technology-and-design-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-technology-and-design-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Technology and Design",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Technology and Design specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-technology-and-design-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-technology-and-design-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Art and Design",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Art and Design specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-art-and-design-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-art-and-design-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Art and Design",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Art and Design specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-art-and-design-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-art-and-design-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Moving Image Arts",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Moving Image Arts specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-moving-image-arts-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-moving-image-arts-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Moving Image Arts",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Moving Image Arts specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-moving-image-arts-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-moving-image-arts-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Religious Studies",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Religious Studies specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-religious-studies-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-religious-studies-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Geography",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Geography specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-geography-2018"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-geography-2018"
+  },
+  {
+    "level": "a-level",
+    "subject": "Chemistry",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Chemistry specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-chemistry-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-chemistry-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Chemistry",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Chemistry specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-chemistry-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-chemistry-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Geography",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Geography specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-geography-2018"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-geography-2018"
+  },
+  {
+    "level": "a-level",
+    "subject": "Nutrition and Food Science",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Nutrition and Food Science specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-nutrition-and-food-science-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-nutrition-and-food-science-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Nutrition and Food Science",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Nutrition and Food Science specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-nutrition-and-food-science-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-nutrition-and-food-science-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "History",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA History specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-history-2019"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-history-2019"
+  },
+  {
+    "level": "a-level",
+    "subject": "History",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA History specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-history-2019"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-history-2019"
+  },
+  {
+    "level": "a-level",
+    "subject": "Religious Studies",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Religious Studies specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-religious-studies-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-religious-studies-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Digital Technology",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Digital Technology specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-digital-technology-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-digital-technology-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Digital Technology",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Digital Technology specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-digital-technology-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-digital-technology-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Health and Social Care",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Health and Social Care specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-health-and-social-care-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-health-and-social-care-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Environmental Technology",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Environmental Technology specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-environmental-technology-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-environmental-technology-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Environmental Technology",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Environmental Technology specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-environmental-technology-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-environmental-technology-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Software Systems Development",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Software Systems Development specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-software-systems-development-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-software-systems-development-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Software Systems Development",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Software Systems Development specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-software-systems-development-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-software-systems-development-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Performing Arts",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Performing Arts specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-performing-arts-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-performing-arts-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Performing Arts",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Performing Arts specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-performing-arts-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-performing-arts-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Sports Science and the Active Leisure Industry",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Sports Science and the Active Leisure Industry specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-sports-science-and-active-leisure-industry-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-sports-science-and-active-leisure-industry-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Sports Science and the Active Leisure Industry",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Sports Science and the Active Leisure Industry specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-sports-science-and-active-leisure-industry-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-sports-science-and-active-leisure-industry-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Health and Social Care",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Health and Social Care specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-health-and-social-care-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-health-and-social-care-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Business",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Business specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-business-studies-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-business-studies-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Business",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Business specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-business-studies-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-business-studies-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Music",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Music specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-music-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-music-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Music",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Music specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-music-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-music-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Physics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Physics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-physics-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-physics-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Physics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Physics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-physics-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-physics-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Biology",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Biology specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-biology-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-biology-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Biology",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Biology specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-biology-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-biology-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Economics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Economics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-economics-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-economics-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Economics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Economics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-economics-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-economics-2016"
+  },
+  {
+    "level": "as-level",
+    "subject": "Politics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Politics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-government-and-politics-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-government-and-politics-2016"
+  },
+  {
+    "level": "a-level",
+    "subject": "Politics",
+    "board": {
+      "code": "ccea",
+      "name": "CCEA"
+    },
+    "docs": [
+      {
+        "label": "CCEA Politics specification and resources",
+        "url": "https://ccea.org.uk/post-16/gce/subjects/gce-government-and-politics-2016"
+      }
+    ],
+    "source": "https://ccea.org.uk/post-16/gce/subjects/gce-government-and-politics-2016"
+  },
+  {
+    "level": "level-2",
+    "subject": "Animal Care",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Animal Care",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/animal-care-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/animal-care-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Art and Design Practice",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Art and Design Practice",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/art-and-design-practice-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/art-and-design-practice-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Child Development",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Child Development",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/child-development-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/child-development-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Construction and the Built Environment",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Construction and the Built Environment",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/construction-and-the-built-environment-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/construction-and-the-built-environment-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Creative Media Production",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Creative Media Production",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/creative-media-production-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/creative-media-production-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Digital Information Technology",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Digital Information Technology",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/digital-information-technology-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/digital-information-technology-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Enterprise",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Enterprise",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/enterprise-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/enterprise-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Health and Social Care",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Health and Social Care",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/health-and-social-care-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/health-and-social-care-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Music Practice",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Music Practice",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/music-practice-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/music-practice-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Performing Arts",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Performing Arts",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/performing-arts-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/performing-arts-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Sport",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Sport",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/sport-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/sport-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Travel and Tourism",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Level 1/2 Tech Award in Travel and Tourism",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/travel-and-tourism-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/travel-and-tourism-2022.html"
+  },
+  {
+    "level": "level-2",
+    "subject": "Construction and the Built Environment",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Level 1/2 Technical Award in Construction and the Built Environment",
+        "url": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-construction-and-the-built-environment/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-construction-and-the-built-environment/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Sport and Coaching Principles",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Level 1/2 Technical Award in Sport and Coaching Principles",
+        "url": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-sport-and-coaching-principles/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-sport-and-coaching-principles/"
+  },
+  {
+    "level": "level-2",
+    "subject": "ICT",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Level 1/2 Technical Award in ICT",
+        "url": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-ict/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-ict/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Engineering",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Level 1/2 Technical Award in Engineering",
+        "url": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-engineering/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-engineering/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Performing Arts",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Level 1/2 Technical Award in Performing Arts",
+        "url": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-performing-arts/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-performing-arts/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Retail Business",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Level 1/2 Technical Award in Retail Business",
+        "url": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-retail-business/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-retail-business/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Hospitality and Catering",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Level 1/2 Technical Award in Hospitality and Catering",
+        "url": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-hospitality-and-catering/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-hospitality-and-catering/"
+  },
+  {
+    "level": "level-2",
+    "subject": "Higher Project",
+    "board": {
+      "code": "aqa",
+      "name": "AQA"
+    },
+    "docs": [
+      {
+        "label": "AQA Higher Project Qualification (7992)",
+        "url": "https://www.aqa.org.uk/subjects/projects/level-two/projects-7992/specification"
+      }
+    ],
+    "source": "https://www.aqa.org.uk/subjects/projects/level-two/projects-7992/specification"
+  },
+  {
+    "level": "level-2",
+    "subject": "Higher Project",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "docs": [
+      {
+        "label": "Pearson Level 2 Higher Project Qualification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/Project-Qualification/Level-1-and-Level-2/2010/Specification/level-2-higher-project-specification.pdf"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/content/dam/pdf/Project-Qualification/Level-1-and-Level-2/2010/Specification/level-2-higher-project-specification.pdf"
+  },
+  {
+    "level": "level-2",
+    "subject": "Health and Social Care",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Wales Level 2 Health and Social Care: Principles and Contexts",
+        "url": "https://www.healthandcarelearning.wales/media/xk3ilewg/l2-hsc-pc-specification-e-010923.pdf"
+      }
+    ],
+    "source": "https://www.healthandcarelearning.wales/media/xk3ilewg/l2-hsc-pc-specification-e-010923.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Health and Social Care",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Wales Level 3 Health and Social Care: Principles and Contexts",
+        "url": "https://www.healthandcarelearning.wales/media/rvub22om/l3-hsc-pc-ext-dip-spec-e-020425.pdf"
+      }
+    ],
+    "source": "https://www.healthandcarelearning.wales/media/rvub22om/l3-hsc-pc-ext-dip-spec-e-020425.pdf"
+  },
+  {
+    "level": "level-3",
+    "subject": "Childcare",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC Wales Level 3 Childcare: Practice and Theory",
+        "url": "https://www.healthandcarelearning.wales/media/422go2g1/l3-ccpld-practice-and-theory-specification-2026-e-230425.pdf"
+      }
+    ],
+    "source": "https://www.healthandcarelearning.wales/media/422go2g1/l3-ccpld-practice-and-theory-specification-2026-e-230425.pdf"
+  },
+  {
+    "level": "as-level",
+    "subject": "Core Cymraeg",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC approved AS and A Level qualification (teaching from 2027)",
+        "url": "https://www.wjec.co.uk/qualifications/aas-level-core-cymraeg-teaching-from-2027/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/aas-level-core-cymraeg-teaching-from-2027/"
+  },
+  {
+    "level": "as-level",
+    "subject": "Cymraeg Language and Literature",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC approved AS and A Level qualification (teaching from 2027)",
+        "url": "https://www.wjec.co.uk/qualifications/aas-level-cymraeg-language-and-literature-teaching-from-2027/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/aas-level-cymraeg-language-and-literature-teaching-from-2027/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Core Cymraeg",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC approved AS and A Level qualification (teaching from 2027)",
+        "url": "https://www.wjec.co.uk/qualifications/aas-level-core-cymraeg-teaching-from-2027/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/aas-level-core-cymraeg-teaching-from-2027/"
+  },
+  {
+    "level": "a-level",
+    "subject": "Cymraeg Language and Literature",
+    "board": {
+      "code": "wjec",
+      "name": "WJEC"
+    },
+    "docs": [
+      {
+        "label": "WJEC approved AS and A Level qualification (teaching from 2027)",
+        "url": "https://www.wjec.co.uk/qualifications/aas-level-cymraeg-language-and-literature-teaching-from-2027/"
+      }
+    ],
+    "source": "https://www.wjec.co.uk/qualifications/aas-level-cymraeg-language-and-literature-teaching-from-2027/"
+  },
+  {
+    "level": "igcse",
+    "subject": "Arabic - First Language",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-arabic-first-language-0508/past-papers/",
+    "docs": [
+      {
+        "label": "Specification",
+        "url": "https://www.cambridgeinternational.org/Images/719278-2027-2029-syllabus.pdf"
+      },
+      {
+        "label": "Cambridge First Language Arabic 7180 (9–1)",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-arabic-9-1-7180/"
+      }
+    ]
+  },
+  {
+    "level": "igcse",
+    "subject": "Computer Science",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
+    "docs": [
+      {
+        "label": "Specification — 0478 (A*–G)",
+        "url": "https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf"
+      },
+      {
+        "label": "Specification — 0984 (9–1)",
+        "url": "https://www.cambridgeinternational.org/Images/697248-2026-2028-syllabus.pdf"
+      },
+      {
+        "label": "New Cambridge Computer Science 0265 (first assessment 2029)",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0265/"
+      }
+    ]
+  },
+  {
+    "level": "igcse",
+    "subject": "Religious Studies",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-religious-studies-2017.coursematerials.html",
+    "docs": [
+      {
+        "label": "Specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Religious%20Studies/2017/Specification%20and%20sample%20assessments/international-gcse-in-religious-studies.pdf"
+      },
+      {
+        "label": "Pearson International GCSE Religious Studies (modular)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Religious%20Studies/2023/specification-and-sample-assessments/international-gcse-in-religious-studies-modular-specification.pdf"
+      }
+    ]
+  },
+  {
+    "level": "igcse",
+    "subject": "Business",
+    "board": {
+      "code": "edexcel",
+      "name": "Edexcel"
+    },
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/business-2017.coursematerials.html",
+    "docs": [
+      {
+        "label": "Linear Specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Business%20Studies/2017/specification-and-sample-assessments/9781446942765-international-gcse-business-specification.pdf"
+      },
+      {
+        "label": "Upcoming modular Business (teaching from 2027)",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/business-2027.html"
+      }
+    ]
+  },
+  {
+    "level": "igcse",
+    "subject": "Japanese",
+    "board": {
+      "code": "cambridge",
+      "name": "Cambridge"
+    },
+    "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-japanese-0716/past-papers/",
+    "docs": [
+      {
+        "label": "Specification",
+        "url": "https://www.cambridgeinternational.org/Images/722865-2027-2029-syllabus.pdf"
+      },
+      {
+        "label": "Cambridge Japanese 0716 (first assessment 2027)",
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-japanese-0716/"
+      }
+    ]
+  },
+  {
+    "level": "as-level",
+    "subject": "Biology",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.coursematerials.html",
+    "docs": [
+      {
+        "label": "Pearson Edexcel specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Biology/2018/Specification-and-Sample-Assessment/International-A-Level-Biology-Spec.pdf"
+      },
+      {
+        "label": "Pearson IAL Biology (new specification; teaching from 2027)",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2027.html"
+      }
+    ]
+  },
+  {
+    "level": "a-level",
+    "subject": "Biology",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2018.coursematerials.html",
+    "docs": [
+      {
+        "label": "Pearson Edexcel specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Biology/2018/Specification-and-Sample-Assessment/International-A-Level-Biology-Spec.pdf"
+      },
+      {
+        "label": "Pearson IAL Biology (new specification; teaching from 2027)",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/biology-2027.html"
+      }
+    ]
+  },
+  {
+    "level": "as-level",
+    "subject": "Chemistry",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.coursematerials.html",
+    "docs": [
+      {
+        "label": "Pearson Edexcel specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Chemistry/2018/Specification-and-Sample-Assessment/International-A-Level-Chemistry-Spec.pdf"
+      },
+      {
+        "label": "Pearson IAL Chemistry (new specification; teaching from 2027)",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2027.html"
+      }
+    ]
+  },
+  {
+    "level": "a-level",
+    "subject": "Chemistry",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2018.coursematerials.html",
+    "docs": [
+      {
+        "label": "Pearson Edexcel specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Chemistry/2018/Specification-and-Sample-Assessment/International-A-Level-Chemistry-Spec.pdf"
+      },
+      {
+        "label": "Pearson IAL Chemistry (new specification; teaching from 2027)",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/chemistry-2027.html"
+      }
+    ]
+  },
+  {
+    "level": "as-level",
+    "subject": "Physics",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+    "docs": [
+      {
+        "label": "Pearson Edexcel specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf"
+      },
+      {
+        "label": "Pearson IAL Physics (new specification; teaching from 2027)",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2027.html"
+      }
+    ]
+  },
+  {
+    "level": "a-level",
+    "subject": "Physics",
+    "board": {
+      "code": "edexcel-ial",
+      "name": "Edexcel International"
+    },
+    "source": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2018.coursematerials.html",
+    "docs": [
+      {
+        "label": "Pearson Edexcel specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf"
+      },
+      {
+        "label": "Pearson IAL Physics (new specification; teaching from 2027)",
+        "url": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/physics-2027.html"
+      }
+    ]
+  }
+]

@@ -58,7 +58,14 @@ export function OtherDropdownContent() {
       })}
 
       {activeHref && activeItems && (
-        <div className="absolute left-full top-0 ml-2 w-64 rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40">
+        <div className="absolute left-full top-0 ml-2 max-h-[min(65vh,28rem)] w-64 overflow-y-auto rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40">
+          <Link
+            href={activeHref}
+            onClick={closeMenu}
+            className="mb-1 block rounded-md px-2 py-1.5 text-sm font-semibold text-foreground hover:bg-white/5"
+          >
+            Browse all qualifications
+          </Link>
           {activeItems.map((sub) => (
             <Link
               key={sub.label}

@@ -10,7 +10,7 @@ test("all configured GCSE qualifications have a public paper or sample archive",
     for (const board of examBoardsFor("gcse", subject)) {
       const route = `${subject}/${board.code}`;
       const archive = getPastPapers("gcse", slugify(subject), board.code);
-      assert.ok(archive?.papers.length, route);
+      assert.ok(archive && (archive.papers.length || archive.archiveNote && archive.source), route);
       assert.ok(archive.source?.url.startsWith("https://"), route);
       assert.equal(new Set(archive.papers.map(pastPaperKey)).size, archive.papers.length, route);
       for (const p of archive.papers) {
@@ -28,7 +28,7 @@ test("each configured International GCSE and O Level route has an official archi
       for (const board of examBoardsFor(level, subject)) {
         const route = `${level}/${subject}/${board.code}`;
         const archive = getPastPapers(level, slugify(subject), board.code);
-        assert.ok(archive?.papers.length, route);
+        assert.ok(archive && (archive.papers.length || archive.archiveNote && archive.source), route);
         assert.equal(new Set(archive.papers.map(pastPaperKey)).size, archive.papers.length, route);
         assert.ok(archive.papers.every((paper) => Boolean(paper.questionPaper || paper.markScheme || paper.examinerReport)), route);
       }

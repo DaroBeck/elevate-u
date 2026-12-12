@@ -1,3 +1,5 @@
+import { addedQualifications } from "./qualificationAdditions";
+
 export type Level =
   | "gcse"
   | "igcse"
@@ -818,7 +820,8 @@ export function examBoardsFor(level: Level, subjectName: string): ExamBoard[] {
       .filter((entry) => entry.subject === subjectName)
       .map(
         (entry) =>
-          examBoardsByLevel[level].find((b) => b.code === entry.boardCode) ?? {
+          examBoardsByLevel[level].find((b) => b.code === entry.boardCode) ??
+          addedQualifications.find(row => row.level === level && row.board.code === entry.boardCode)?.board ?? {
             code: entry.boardCode,
             name: entry.boardCode.toUpperCase(),
           },
@@ -826,16 +829,22 @@ export function examBoardsFor(level: Level, subjectName: string): ExamBoard[] {
   }
 
   const slug = slugify(subjectName);
+  const extra = addedQualifications.filter(entry => entry.level === level && slugify(entry.subject) === slug);
+  const baseSubjects = level === "gcse" ? gcseSubjects : level === "igcse" ? igcseAllSubjects
+    : level === "as-level" ? asLevelAllSubjects : level === "a-level" ? aLevelAllSubjects : null;
   const key = `${level}/${slug}`;
   const excluded = excludedBoardsForSubject[key] ?? [];
   const variants = boardVariantsForSubject[key];
-  return examBoardsByLevel[level]
-    .filter((board) => {
+  const baseBoards = baseSubjects && !baseSubjects.some(name => slugify(name) === slug)
+    ? []
+    : examBoardsByLevel[level];
+  const boards = baseBoards.filter((board) => {
       if (excluded.includes(board.code)) return false;
       const curated = curatedBoardSubjects[`${board.code}/${level}`];
       return !curated || curated.has(slug);
     })
     .flatMap((board) => variants?.[board.code] ?? [board]);
+  return [...boards, ...extra.filter(option => !boards.some(board => board.code === option.board.code)).map(option => option.board)];
 }
 
 export const OTHER_SUBJECTS_LABEL = "Other Subjects";
@@ -923,8 +932,8 @@ export const asALevelSubjects: string[] = [
   "Further Mathematics",
 ];
 
-export const level2Subjects: string[] = ["Further Maths", "Additional Maths"];
-export const level3Subjects: string[] = ["Additional Maths"];
+export const level2Subjects: string[] = [...new Set(["Further Maths", "Additional Maths", ...addedQualifications.filter(r => r.level === "level-2").map(r => r.subject)])];
+export const level3Subjects: string[] = [...new Set(["Additional Maths", ...addedQualifications.filter(r => r.level === "level-3").map(r => r.subject)])];
 
 // Fixed board-baked entries shown in the Level 2 / Level 3 flyout under the
 // header's OTHER menu — each is a specific subject+board combo, not a full
@@ -938,10 +947,16 @@ export type BoardBakedSubject = {
 export const level2MenuSubjects: BoardBakedSubject[] = [
   { label: "AQA Further Maths", subject: "Further Maths", boardCode: "aqa" },
   { label: "WJEC Additional Maths", subject: "Additional Maths", boardCode: "wjec" },
+  ...addedQualifications.filter(row => row.level === "level-2").map(row => ({
+    label: `${row.board.name} ${row.subject}`, subject: row.subject, boardCode: row.board.code,
+  })),
 ];
 
 export const level3MenuSubjects: BoardBakedSubject[] = [
   { label: "OCR FSMQ Additional Maths", subject: "Additional Maths", boardCode: "ocr" },
+  ...addedQualifications.filter(row => row.level === "level-3").map(row => ({
+    label: `${row.board.name} ${row.subject}`, subject: row.subject, boardCode: row.board.code,
+  })),
 ];
 
 // ---------------------------------------------------------------------------
@@ -1108,6 +1123,10 @@ const oLevelExtraSubjects: OLevelSubject[] = [
 ];
 
 export const oLevelAllSubjects: OLevelSubject[] = [
+  ...addedQualifications.filter(row => row.level === "o-level").map(row => ({
+    name: row.subject, code: row.syllabusCode ?? "",
+  })),
+
   ...oLevelSubjects,
   ...oLevelExtraSubjects,
   { name: OTHER_SUBJECTS_LABEL, code: "" },
@@ -1457,6 +1476,13 @@ export const ibGroups: { name: string; subjects: IbSubject[] }[] = [
   },
 ];
 
+ibGroups.push({
+  name: "School-based, pilot and upcoming IB courses",
+  subjects: addedQualifications.filter(row => row.level === "ib").map(row => ({
+    name: row.subject, levels: [row.board.code as IbLevelCode],
+  })),
+});
+
 export const ibSubjects: string[] = ibGroups.flatMap((group) =>
   group.subjects.map((subject) => subject.name),
 );
@@ -1504,18 +1530,26 @@ export function subjectsForLevel(level: Level): string[] {
 
 // The complete subject list for a level, as used by that level's full
 // overview page (/[level]) and accepted by the subject/board pages.
+function includeAddedSubjects(level: Level, base: string[]): string[] {
+  const names = new Map(base.map(subject => [slugify(subject), subject]));
+  for (const row of addedQualifications) {
+    if (row.level === level && !names.has(slugify(row.subject))) names.set(slugify(row.subject), row.subject);
+  }
+  return [...names.values()].sort(byName);
+}
+
 export function allSubjectsForLevel(level: Level): string[] {
   switch (level) {
     case "gcse":
-      return gcseSubjects;
+      return includeAddedSubjects(level, gcseSubjects);
     case "igcse":
-      return igcseAllSubjects;
+      return includeAddedSubjects(level, igcseAllSubjects);
     case "o-level":
       return oLevelAllSubjects.map((subject) => subject.name);
     case "as-level":
-      return asLevelAllSubjects;
+      return includeAddedSubjects(level, asLevelAllSubjects);
     case "a-level":
-      return aLevelAllSubjects;
+      return includeAddedSubjects(level, aLevelAllSubjects);
     case "level-2":
       return level2Subjects;
     case "level-3":

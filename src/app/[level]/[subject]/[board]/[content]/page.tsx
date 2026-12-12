@@ -1,3 +1,4 @@
+import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -158,13 +159,16 @@ export default async function SubjectContentPage({
       <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         {displayLabel}
       </h1>
-      <p className="mt-2 text-sm text-secondary sm:text-base">
+      <div className="relative mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p className="text-sm text-secondary sm:text-base">
         {hasVerifiedArchive
           ? `${examBoard.name} ${levelLabel} ${subjectName}`
           : level === "ap"
             ? `${subjectName} — ${contentType.description}`
             : `${examBoard.name} ${levelLabel} ${subjectName} — ${contentType.description}`}
-      </p>
+        </p>
+        <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
+      </div>
 
       {isSubjectMastery && masteryPublic ? (
         <MasteryView

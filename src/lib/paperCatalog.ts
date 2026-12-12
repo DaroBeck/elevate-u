@@ -1,3 +1,6 @@
+import { addedQualifications } from "./qualificationAdditions";
+import { slugify } from "./subjects";
+import { qualificationNotice } from "./qualificationNotices";
 import asa0 from "./paperArchives/addons/asa-aqa-1.json";
 import asa1 from "./paperArchives/addons/asa-aqa-2.json";
 import asa2 from "./paperArchives/addons/asa-aqa-3.json";
@@ -141,12 +144,21 @@ export function getExactPastPapers(
 ): SubjectPastPapers | undefined {
   const key = `${level}/${subjectSlug}/${boardCode}`;
   const archive = mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]));
+  const notice = qualificationNotice(level, subjectSlug, boardCode);
+  if (archive && notice) archive.archiveNote = notice;
   if (archive && level === "as-level" && boardCode === "aqa" && withdrawnAqaAS.has(subjectSlug)) {
     archive.archiveNote = "AQA withdrew this AS qualification in 2021. No public question-paper PDFs were verified for it. The separate A Level archive is linked below.";
   }
   if (archive && level === "gcse" && boardCode === "aqa" && ["french", "german", "spanish"].includes(subjectSlug)) {
     archive.archiveNote = "AQA removed public legacy question papers on 1 December 2026. The current specimen resources remain available.";
   }
+  const added = addedQualifications.find(row =>
+    row.level === level && slugify(row.subject) === subjectSlug && row.board.code === boardCode);
+  if (!archive && added) return {
+    papers: [],
+    source: { label: "Official qualification resources", url: added.source },
+    archiveNote: "No public exam papers are linked here yet. See the official qualification resources for released materials or specimen assessments.",
+  };
   return tagPaperQualification(archive, level) ?? (level === "ib" ? getIbAssessmentGuide(subjectSlug, boardCode) : undefined);
 }
 
