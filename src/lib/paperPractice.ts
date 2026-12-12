@@ -18,7 +18,7 @@ monthAliases.sept = 8;
 
 function sessionMonth(session: string): number {
   const beforeYear = session.split(/\b(?:19|20)\d{2}\b/)[0];
-  const tokens = beforeYear.toLowerCase().match(/[a-z]+/g) ?? [];
+  const tokens: string[] = beforeYear.toLowerCase().match(/[a-z]+/g) ?? [];
   // The published series is conventionally named for the last month:
   // May/June → June, October/November → November.
   const months = tokens.flatMap((token) => Object.hasOwn(monthAliases, token) ? [monthAliases[token]] : []);

@@ -40,7 +40,7 @@ test("IB bookmarks distinguish official guides from available public specimens",
   for (const subject of allSubjectsForLevel("ib")) {
     for (const board of examBoardsFor("ib", subject)) {
       const archive = getPastPapers("ib", slugify(subject), board.code);
-      assert.ok(archive?.source?.url.startsWith("https://www.ibo.org/"), `${subject}/${board.code}`);
+      assert.ok(archive && archive.source?.url.startsWith("https://www.ibo.org/"), `${subject}/${board.code}`);
       assert.ok(archive.archiveNote || archive.papers.length, subject);
       for (const p of archive.papers) assert.equal(p.kind, "specimen");
     }
@@ -52,7 +52,7 @@ test("IB bookmarks distinguish official guides from available public specimens",
 test("AP uses public released sections and coursework rather than fake full exams", () => {
   for (const subject of allSubjectsForLevel("ap")) {
     const archive = getPastPapers("ap", slugify(subject), "collegeboard");
-    assert.ok(archive?.source?.url.startsWith("https://apcentral.collegeboard.org/"), subject);
+    assert.ok(archive && archive.source?.url.startsWith("https://apcentral.collegeboard.org/"), subject);
     assert.ok(archive.archiveNote, subject);
     for (const paper of archive.papers) {
       assert.ok(paper.assessmentType === "free-response" || paper.assessmentType === "coursework");
