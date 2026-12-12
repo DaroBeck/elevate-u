@@ -1407,7 +1407,7 @@ export const ibGroups: { name: string; subjects: IbSubject[] }[] = [
       { name: "Computer Science", levels: SLHL },
       { name: "Design Technology", levels: SLHL },
       { name: "Sports, Exercise and Health Science", levels: SLHL },
-      { name: "Environmental Systems and Societies", levels: SL },
+      { name: "Environmental Systems and Societies", levels: SLHL },
     ],
   },
   {
@@ -1439,7 +1439,7 @@ export const ibGroups: { name: string; subjects: IbSubject[] }[] = [
     name: "Other IB Subjects (Limited Availability)",
     subjects: [
       { name: "Information Technology in a Global Society (ITGS)", levels: SLHL },
-      { name: "Marine Science", levels: SLHL },
+      { name: "Marine Science", levels: SL },
       { name: "Amharic A Literature", levels: SLHL },
       { name: "Armenian A Literature", levels: SLHL },
       { name: "Bemba A Literature", levels: SLHL },

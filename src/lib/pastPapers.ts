@@ -46,6 +46,10 @@ export type PastPaper = {
   maxMarks?: number;
   // Confirmed exam duration. Omit when unknown.
   durationMinutes?: number;
+  // A released section or performance task is not a full written exam.
+  assessmentType?: "free-response" | "coursework";
+  questionPaperLabel?: string;
+  markSchemeLabel?: string;
   questionPaper?: string;
   markScheme?: string;
   examinerReport?: string;
@@ -60,6 +64,8 @@ export type PastPaper = {
   // separately from the standard papers.
   modified?: boolean;
   modificationLabel?: string;
+  // The official cover was checked against a conflicting catalogue label.
+  metadataCorrection?: boolean;
   // Papers on a withdrawn/legacy specification are shown in their own section
   // lower down the page.
   legacy?: boolean;
@@ -73,6 +79,9 @@ export type SubjectPastPapers = {
   // Optional source and qualification notes for a verified archive.
   source?: { label: string; url: string };
   legacySource?: { label: string; url: string };
+  archiveNote?: string;
+  // Explicitly checked byte-identical aliases kept out of the learner view.
+  duplicateQuestionPaperUrls?: string[];
 };
 
 // A stable per-paper key (used for score/completion tracking in the browser).

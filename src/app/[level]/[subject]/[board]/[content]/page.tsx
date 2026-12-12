@@ -57,8 +57,9 @@ export async function generateMetadata({
   const resolved = resolveParams(await params);
   if (!resolved) return {};
   const { subjectName, examBoard, contentType } = resolved;
+  const title = resolved.level === "ap" && contentType.slug === "past-papers" ? "Released assessment materials" : contentType.label;
   return {
-    title: `${contentType.label} | ${examBoard.name} ${subjectName} | ElevateU`,
+    title: `${title} | ${examBoard.name} ${subjectName} | ElevateU`,
   };
 }
 
@@ -74,7 +75,11 @@ export default async function SubjectContentPage({
   const { subjectName, examBoard, contentType } = resolved;
   const levelLabel = levelLabels[resolved.level];
   const isPastPapers = contentType.slug === "past-papers";
-  const hasVerifiedArchive = isPastPapers && Boolean(getPastPapers(level, subject, board));
+  const seededArchive = isPastPapers ? getPastPapers(level, subject, board) : undefined;
+  const hasVerifiedArchive = Boolean(seededArchive);
+  const displayLabel = isPastPapers && level === "ap" ? "Released assessment materials"
+    : seededArchive && seededArchive.papers.length === 0 ? "Assessment resources"
+    : contentType.label;
   const isGradeBoundaries = contentType.slug === "grade-boundaries";
   const isRevisionNotes = contentType.slug === "revision-notes";
   const isCourse = contentType.slug === "full-course";
@@ -147,11 +152,11 @@ export default async function SubjectContentPage({
           {level === "ap" ? subjectName : `${subjectName} — ${examBoard.name}`}
         </Link>
         <span className="mx-2">/</span>
-        <span className="text-foreground">{contentType.label}</span>
+        <span className="text-foreground">{displayLabel}</span>
       </nav>
 
       <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-        {contentType.label}
+        {displayLabel}
       </h1>
       <p className="mt-2 text-sm text-secondary sm:text-base">
         {hasVerifiedArchive

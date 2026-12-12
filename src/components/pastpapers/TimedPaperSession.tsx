@@ -150,9 +150,9 @@ export function TimedPaperSession({
         )}
 
         <div className="flex flex-wrap gap-2">
-          {paper.questionPaper && <a className={linkClass} href={paper.questionPaper} target="_blank" rel="noopener noreferrer">Open question paper <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
+          {paper.questionPaper && <a className={linkClass} href={paper.questionPaper} target="_blank" rel="noopener noreferrer">{paper.assessmentType === "free-response" ? "Open free-response questions" : "Open question paper"} <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
           {paper.extras?.map((extra) => <a className={linkClass} key={extra.label + extra.url} href={extra.url} target="_blank" rel="noopener noreferrer">{extra.label} <ArrowUpRight className="size-4" aria-hidden="true" /></a>)}
-          {complete && paper.markScheme && <a className={linkClass} href={paper.markScheme} target="_blank" rel="noopener noreferrer">Mark scheme <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
+          {complete && paper.markScheme && <a className={linkClass} href={paper.markScheme} target="_blank" rel="noopener noreferrer">{paper.markSchemeLabel ?? (paper.assessmentType === "free-response" ? "Scoring guidelines" : "Mark scheme")} <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
           {complete && paper.examinerReport && <a className={linkClass} href={paper.examinerReport} target="_blank" rel="noopener noreferrer">Examiner&apos;s report <ArrowUpRight className="size-4" aria-hidden="true" /></a>}
         </div>
         <p className="text-sm text-secondary">The official PDF opens in another tab. Use it alongside this answer space, or work on paper. Number your answers as you go.</p>

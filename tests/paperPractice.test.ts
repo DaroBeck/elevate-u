@@ -67,7 +67,7 @@ test("Level 2 and 3 archives preserve actual specs, with no artificial tiers", (
   ];
   for (const archive of archives) {
     assert.ok(archive && archive.papers.length > 0);
-    assert.ok(archive.papers.every((paper) => !paper.variant && (paper.questionPaper ?? paper.markScheme)?.startsWith("https://")));
+    assert.ok(archive.papers.every((paper) => !paper.variant && (paper.questionPaper ?? paper.markScheme ?? paper.examinerReport)?.startsWith("https://")));
     assert.equal(new Set(archive.papers.map(pastPaperKey)).size, archive.papers.length);
   }
   assert.ok(archives[0]?.papers.some((paper) => paper.legacy && paper.year === 2018));

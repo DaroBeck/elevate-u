@@ -151,12 +151,19 @@ export function PastPapersView({
   const availableTiers = [...new Set(pilotScope.flatMap((p) => p.variant ? [p.variant] : []))].sort(compareTiers);
   const tierLabel = availableTiers.every((option) => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(option)) ? "Tier" : "Variant";
 
+  const isAp = storageKey.startsWith("ap/");
   if (!data || data.papers.length === 0) {
     return (
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
         <p className="text-sm text-secondary">
-          Past papers are being added for this subject — check back soon.
+          {data?.archiveNote ?? "Past papers are being added for this subject. Check back soon."}
         </p>
+        {data?.source && (
+          <a href={data.source.url} target="_blank" rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-accent hover:underline">
+            {data.source.label}<ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        )}
       </div>
     );
   }
@@ -207,6 +214,7 @@ export function PastPapersView({
               )}
             </div>
           )}
+          {data.archiveNote && <p className="mt-3 text-sm text-secondary">{data.archiveNote}</p>}
           <div className={`mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-4 ${availableTiers.length ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
             {availableTiers.length > 0 && (
               <ArchiveSelect label={tierLabel} value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
@@ -214,8 +222,8 @@ export function PastPapersView({
                 {availableTiers.map((tier) => <option key={tier}>{tier}</option>)}
               </ArchiveSelect>
             )}
-            <ArchiveSelect label="Paper / unit" value={filters.group} onChange={(group) => setFilters({ ...filters, group })}>
-              <option value="">All papers</option>
+            <ArchiveSelect label={isAp ? "Section / task" : "Paper / unit"} value={filters.group} onChange={(group) => setFilters({ ...filters, group })}>
+              <option value="">{isAp ? "All sections and tasks" : "All papers"}</option>
               {availableGroups.map((group) => <option key={group}>{group}</option>)}
             </ArchiveSelect>
             <ArchiveSelect label="Year / material" value={filters.year} onChange={(year) => setFilters({ ...filters, year })}>
@@ -464,7 +472,7 @@ function PaperGroups({
                     onChange={(v) => onScore(paper, v)}
                     onSave={() => onSave(paper)}
                     onRemove={() => onRemove(paper)}
-                    onSit={onSit && paper.questionPaper && !/\.(?:zip|docx?)(?:$|[?#])/i.test(paper.questionPaper) && !/externally set|non.exam assessment|coursework/i.test(paper.title)
+                    onSit={onSit && paper.questionPaper && paper.assessmentType !== "coursework" && !/\.(?:zip|docx?)(?:$|[?#])/i.test(paper.questionPaper) && !/externally set|non.exam assessment|coursework/i.test(paper.title)
                       ? () => onSit(paper)
                       : undefined}
                   />
@@ -589,13 +597,13 @@ function PaperCard({
       <div className="mt-3 flex flex-col gap-1.5">
         {onSit && (
           <button type="button" onClick={onSit} className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/25 bg-accent/8 px-3 py-2 text-sm font-semibold text-accent hover:bg-accent/15">
-            <Clock3 className="size-4" aria-hidden="true" /> Sit paper
+            <Clock3 className="size-4" aria-hidden="true" /> {paper.assessmentType === "free-response" ? "Practise section" : "Sit paper"}
           </button>
         )}
         <PaperButton href={paper.questionPaper} primary quiet={quiet}>
-          {/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Exam materials (ZIP)" : /\.docx?(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Question paper (Word)" : /externally set|non.exam assessment|coursework/i.test(paper.title) ? "Official assessment task" : "Question Paper"}
+          {paper.questionPaperLabel ?? (/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Exam materials (ZIP)" : /\.docx?(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Question paper (Word)" : paper.assessmentType === "free-response" ? "Free-response questions" : paper.assessmentType === "coursework" || /externally set|non.exam assessment|coursework/i.test(paper.title) ? "Official assessment task" : "Question Paper")}
         </PaperButton>
-        <PaperButton href={paper.markScheme} quiet={quiet}>Mark Scheme</PaperButton>
+        <PaperButton href={paper.markScheme} quiet={quiet}>{paper.markSchemeLabel ?? (paper.assessmentType === "free-response" ? "Scoring guidelines" : "Mark Scheme")}</PaperButton>
         {paper.examinerReport && (
           <PaperButton href={paper.examinerReport} quiet={quiet}>
             Examiner&apos;s Report

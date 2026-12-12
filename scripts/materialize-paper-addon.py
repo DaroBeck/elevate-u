@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-OFFICIAL = ("aqa.org.uk","ocr.org.uk","pearson.com","wjec.co.uk","eduqas.co.uk","cbac.co.uk",
+OFFICIAL = ("ibo.org","collegeboard.org","aqa.org.uk","ocr.org.uk","pearson.com","wjec.co.uk","eduqas.co.uk","cbac.co.uk",
             "cambridgeinternational.org","oxfordaqa.com","oxfordaqa.org.uk","healthandcarelearning.wales")
 def allowed(url):
     if not isinstance(url,str):return False
@@ -18,7 +18,7 @@ def build(infile, outfile):
     pieces=[]
     count=0
     for route, item in sorted(raw.items()):
-        if not re.fullmatch(r"(gcse|igcse|o-level|level-2|level-3)/[a-z0-9-]+/[a-z0-9-]+",route):continue
+        if not re.fullmatch(r"(gcse|igcse|o-level|level-2|level-3|ib|ap)/[a-z0-9-]+/[a-z0-9-]+",route):continue
         found=set()
         identities=set()
         keep=[]
@@ -40,8 +40,13 @@ def build(infile, outfile):
                 key=key[:-1]+(p["id"],)
             identities.add(key)
             keep.append(p)
-        if not keep:continue
         info={k:item[k] for k in ("source","legacySource") if item.get(k) and allowed(item[k]["url"])}
+        duplicates = [url for url in item.get("duplicateQuestionPaperUrls",[]) if allowed(url)]
+        if duplicates:
+            info["duplicateQuestionPaperUrls"]=duplicates
+        if item.get("archiveNote"):
+            info["archiveNote"]=item["archiveNote"]
+        if not keep and not (info.get("source") and info.get("archiveNote")):continue
         header=json.dumps(info,ensure_ascii=False,separators=(",",":"))
         rows=",\n".join(json.dumps(p,ensure_ascii=False,separators=(",",":")) for p in keep)
         pieces.append(json.dumps(route)+":"+header[:-1]+("," if info else "")+'"papers":[\n'+rows+"\n]}")

@@ -5,7 +5,7 @@ import { archiveYearKey } from "../src/lib/paperPractice";
 import type { PastPaper } from "../src/lib/pastPapers";
 
 const requested = process.argv.slice(2) as Level[];
-const levels: Level[] = requested.length ? requested : ["level-3", "level-2", "gcse", "igcse", "o-level"];
+const levels: Level[] = requested.length ? requested : ["level-3", "level-2", "gcse", "igcse", "o-level", "ib", "ap"];
 function years(papers: PastPaper[]) {
   return [...new Set(papers.map(archiveYearKey).filter((x) => /^\d{4}$/.test(x)))].sort().join(", ") || "—";
 }
@@ -17,7 +17,7 @@ const lines = [
 ];
 for (const level of levels) {
   const rows: string[] = [];
-  let routes = 0, entries = 0, present = 0;
+  let routes = 0, entries = 0, present = 0, guidance = 0;
   for (const subject of allSubjectsForLevel(level)) {
     if (slugify(subject) === "other-subjects") continue;
     for (const board of examBoardsFor(level,subject)) {
@@ -28,11 +28,11 @@ for (const level of levels) {
       const altered = papers.filter((p)=>p.modified);
       const models = standard.filter((p)=>!/^\d{4}$/.test(archiveYearKey(p)));
       const partial = papers.filter((p)=>!p.questionPaper).length;
-      routes += 1; entries += papers.length; if (papers.length) present += 1;
+      routes += 1; entries += papers.length; if (papers.length) present += 1; else if (a?.source) guidance += 1;
       rows.push(`| ${subject.replaceAll("|","\\|")} · ${board.name} | ${years(standard.filter((p)=>!p.legacy))} | ${years(standard.filter((p)=>p.legacy))} | ${models.length} | ${altered.length} | ${partial} | ${a?.source ? `[Official resources](${a.source.url})` : "No eligible source found"} |`);
     }
   }
-  lines.push(`## ${level} · ${present}/${routes} routes with records · ${entries} entries`,"",
+  lines.push(`## ${level} · ${present}/${routes} routes with records · ${entries} entries${guidance ? ` · ${guidance} guides only` : ""}`,"",
     "| Qualification | Current exam years | Legacy exam years | Specimen/sample/practice | Modified | Standalone supporting records | Source |",
     "| --- | --- | --- | ---: | ---: | ---: | --- |", ...rows, "");
 }

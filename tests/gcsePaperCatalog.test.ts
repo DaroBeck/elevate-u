@@ -35,3 +35,30 @@ test("each configured International GCSE and O Level route has an official archi
     }
   }
 });
+
+test("IB bookmarks distinguish official guides from available public specimens", () => {
+  for (const subject of allSubjectsForLevel("ib")) {
+    for (const board of examBoardsFor("ib", subject)) {
+      const archive = getPastPapers("ib", slugify(subject), board.code);
+      assert.ok(archive?.source?.url.startsWith("https://www.ibo.org/"), `${subject}/${board.code}`);
+      assert.ok(archive.archiveNote || archive.papers.length, subject);
+      for (const p of archive.papers) assert.equal(p.kind, "specimen");
+    }
+  }
+  assert.equal(getPastPapers("ib", "mathematics-analysis-and-approaches", "hl")?.papers.length, 3);
+  assert.equal(getPastPapers("ib", "theory-of-knowledge", "core")?.papers.length, 0);
+});
+
+test("AP uses public released sections and coursework rather than fake full exams", () => {
+  for (const subject of allSubjectsForLevel("ap")) {
+    const archive = getPastPapers("ap", slugify(subject), "collegeboard");
+    assert.ok(archive?.source?.url.startsWith("https://apcentral.collegeboard.org/"), subject);
+    assert.ok(archive.archiveNote, subject);
+    for (const paper of archive.papers) {
+      assert.ok(paper.assessmentType === "free-response" || paper.assessmentType === "coursework");
+      assert.ok(paper.questionPaperLabel && !paper.questionPaper?.includes("drive.google"));
+    }
+  }
+  assert.ok(getPastPapers("ap", "ap-calculus-ab", "collegeboard")?.papers.some(p => p.assessmentType === "free-response"));
+  assert.equal(getPastPapers("ap", "ap-networking", "collegeboard")?.papers.length, 0);
+});

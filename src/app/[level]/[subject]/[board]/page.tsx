@@ -216,7 +216,11 @@ export default async function SubjectBoardPage({
       <section className="mt-8" aria-label="Subject content">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {contentTypes.map(({ slug, label, icon: Icon, description }) => {
-            if (!resources[slug]) {
+            const assessmentOnly = slug === "past-papers" && !resources[slug] &&
+              Boolean(pastPapers?.source?.url && pastPapers?.archiveNote);
+            const labelText = assessmentOnly ? "Assessment resources" : slug === "past-papers" && level === "ap" ? "Released assessment materials" : label;
+            const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline." : description;
+            if (!resources[slug] && !assessmentOnly) {
               return (
                 <div key={slug} className={`${cardStyle} border-white/10 bg-white/[0.02]`}>
                   <div className="flex items-center justify-between gap-2">
@@ -245,8 +249,8 @@ export default async function SubjectBoardPage({
                     aria-hidden="true"
                   />
                 </div>
-                <p className="mt-4 font-bold text-foreground">{label}</p>
-                <p className="mt-1 text-sm text-secondary">{description}</p>
+                <p className="mt-4 font-bold text-foreground">{labelText}</p>
+                <p className="mt-1 text-sm text-secondary">{detail}</p>
               </Link>
             );
           })}
