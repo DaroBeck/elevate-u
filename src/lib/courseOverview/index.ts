@@ -8,6 +8,22 @@ import { getIbLanguageOverview } from "./ibLanguages";
 import { pearsonOverviews } from "./pearson";
 import { aqaLevel2FurtherMathematics, ocrLevel3FsmqAdditionalMathematics, wjecLevel3Criminology } from "./verifiedLevel2And3";
 import ukStem from "./uk-stem.json";
+import { aqaSixthFormOverviews } from "./aqa-sixth-form-overviews";
+import { cambridgeAsA } from "./cambridgeAsA";
+import { ocrGcseOverviews } from "./ocrGcse";
+import { pearsonWave2 } from "./pearsonWave2";
+import { vocationalScienceOverviews } from "./vocationalScience";
+import { vocationalMathsOverviews } from "./vocationalMaths";
+import ibScienceMaths from "./ib-sciences-maths.json";
+import ibHumanities from "./ib-psychology-economics-history.json";
+import apWave21 from "./ap-wave2-1.json";
+import apWave22 from "./ap-wave2-2.json";
+import apWave23 from "./ap-wave2-3.json";
+import { cambridgeIgcseWave2 } from "./cambridgeIgcseWave2";
+import { aqaOtherSixthFormOverviews } from "./aqa-other";
+import { vocationalFoodOverviews } from "./vocationalFood";
+import ibExtra from "./ib-extra.json";
+import oxfordAqaWave2 from "./oxford-aqa-wave2.json";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
@@ -23,6 +39,22 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...cambridgeOverviews,
   ...pearsonOverviews,
   ...ukStem,
+  ...aqaSixthFormOverviews,
+  ...cambridgeAsA,
+  ...ocrGcseOverviews,
+  ...pearsonWave2,
+  ...vocationalMathsOverviews,
+  ...vocationalScienceOverviews,
+  ...ibScienceMaths,
+  ...ibHumanities,
+  ...apWave21,
+  ...apWave22,
+  ...apWave23,
+  ...cambridgeIgcseWave2,
+  ...aqaOtherSixthFormOverviews,
+  ...oxfordAqaWave2,
+  ...vocationalFoodOverviews,
+  ...ibExtra,
 };
 
 export function getCourseOverview(level: string, subject: string, board: string): CourseOverviewVariant[] | undefined {

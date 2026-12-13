@@ -86,7 +86,7 @@ export function CourseOverviewPanel({ variants }: { variants: CourseOverviewVari
             <summary className={summaryClass}><span>{group.label} <span className="ml-1 font-normal text-secondary">({group.choices.length} options)</span></span><ExpandIcon /></summary>
             <p className={"px-3 pb-2 " + secondary}>{group.intro}</p>
             <ul className="grid gap-1.5 px-3 pb-3 sm:grid-cols-2">
-              {group.choices.map(o => <li key={o.code} className={itemClass}>
+              {group.choices.map(o => <li key={o.code + ":" + o.title} className={itemClass}>
                 <span className="font-semibold text-foreground">{o.code}</span> · {o.title}
                 {o.british && <span className="ml-1.5 whitespace-nowrap text-xs font-semibold text-accent">British option</span>}
               </li>)}

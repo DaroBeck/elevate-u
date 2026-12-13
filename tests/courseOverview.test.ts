@@ -23,7 +23,7 @@ test("Course Overview pilots use exact qualification routes and valid paper refe
     }
   }
   assert.equal(getCourseOverview("gcse", "chemistry", "ccea"), undefined);
-  assert.equal(getCourseOverview("igcse", "biology", "oxfordaqa"), undefined);
+  assert.equal(getCourseOverview("gcse", "biology", "ccea"), undefined);
 });
 
 test("Course Overview distinguishes AQA topics, Edexcel linear and modular, and AQA History coursework", () => {
@@ -63,11 +63,28 @@ test("the broad first wave matches only real catalogue routes and valid assessme
       assert.ok(v.assessments.length && (v.topics?.length || v.options?.length), key);
       const ids = new Set(v.assessments.map(a => a.id));
       assert.equal(ids.size, v.assessments.length, key);
-      for (const t of v.topics ?? []) assert.ok(t.assessedIn.length && t.assessedIn.every(id=> ids.has(id)), key+" "+t.title);
+      for (const t of v.topics ?? []) assert.ok((t.assessedIn.length > 0 || /not assessed/i.test(t.note ?? "")) && t.assessedIn.every(id=> ids.has(id)), key+" "+t.title);
     }
   }
   assert.ok(allSubjectsForLevel("ib").map(slugify).filter(slug => getCourseOverview("ib", slug, "sl")).length >= 120);
   assert.equal(getCourseOverview("ib", "welsh-a-literature", "hl"), undefined);
   assert.equal(getCourseOverview("ib", "spanish-ab-initio", "hl"), undefined);
   assert.equal(getCourseOverview("ib", "english-a-language-and-literature", "hl")?.[0].assessments.find(a => a.id==="essay")?.weight, "20%");
+});
+
+test("newly staged board-specific assessments keep major paths distinct", async () => {
+  const { apSubjects, slugify } = await import("../src/lib/subjects");
+  assert.ok(apSubjects.every(name => getCourseOverview("ap", slugify(name), "collegeboard")));
+  const amerBusiness = getCourseOverview("ap", "ap-business-with-personal-finance", "collegeboard")?.[0];
+  assert.ok(amerBusiness?.topics?.some(t => t.number === "5" && !t.assessedIn.length && /not assessed/.test(t.note ?? "")));
+  const ocr = getCourseOverview("gcse", "mathematics", "ocr");
+  assert.deepEqual(ocr?.[1]?.assessments.map(a => a.code), ["J560/04", "J560/05", "J560/06"]);
+  assert.match(ocr?.[1]?.assessments[1].label ?? "", /non-calculator/i);
+  const cam = getCourseOverview("a-level", "mathematics", "cambridge");
+  assert.deepEqual(cam?.map(v => v.assessments.map(a => a.label.split(" · ")[0])), [
+    ["Paper 1", "Paper 3", "Paper 4", "Paper 5"],
+    ["Paper 1", "Paper 3", "Paper 5", "Paper 6"],
+  ]);
+  const physics = getCourseOverview("ib", "physics", "hl")?.[0];
+  assert.equal(physics?.assessments.length, 3);
 });
