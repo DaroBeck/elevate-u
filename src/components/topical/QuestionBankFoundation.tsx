@@ -22,9 +22,9 @@ const fieldLabel = `shrink-0 ${styles.fieldLabel}`;
 function Segments({ label, items, value, change }: {
   label: string; items: Choice[]; value: string; change: (value: string) => void;
 }) {
-  return <div role="group" aria-label={label} className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+  return <div role="group" aria-label={label} className={`flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5 ${label === "Level" ? "w-full sm:w-auto" : ""}`}>
     <span className={fieldLabel}>{label}</span>
-    <div className={`inline-flex max-w-full flex-wrap overflow-hidden rounded-xl border ${line} bg-primary-light`}>
+    <div className={`inline-flex max-w-full flex-wrap overflow-hidden rounded-xl border ${line} bg-primary-light ${label === "Level" ? styles.levelSegments : ""}`}>
       {items.map(item => <button key={item.id} type="button" aria-pressed={item.id === value}
         className={`min-h-10 border-r px-3 py-2 text-sm font-medium last:border-r-0 sm:px-4 hover:bg-[var(--surface)] ${line} ${focus} ${styles.pressed}`}
         onClick={() => change(item.id)}>{item.label}</button>)}

@@ -110,3 +110,19 @@
 .action {
   color: var(--bank-label);
 }
+
+@media (max-width: 639px) {
+  .levelSegments {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .levelSegments > button {
+    padding-inline: 0.35rem;
+    min-height: 2.8rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+}
