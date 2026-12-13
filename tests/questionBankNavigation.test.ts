@@ -4,16 +4,20 @@ import { contentTypes, findContentType } from "../src/lib/subjectContent";
 import { onlyTopicalSource, parseTopicalTopics } from "../src/lib/topicalQuestions";
 import { getAvailableResources } from "../src/lib/resourceAvailability";
 
-test("the subject grid keeps all ten cards in the approved order", () => {
+test("the subject grid shows nine cards in the approved order", () => {
   assert.deepEqual(contentTypes.map(c => c.slug), [
     "past-papers", "question-bank", "topic-practice",
     "revision-notes", "flashcards", "mindmaps",
-    "subject-mastery", "mock-papers", "solved-papers-model-answers",
+    "subject-mastery", "mock-papers",
     "full-course",
   ]);
   assert.equal(contentTypes[1].description, "Past paper questions organised by topic.");
   assert.equal(findContentType("subject-mastery")?.label, "Subject Mastery");
   assert.equal(findContentType("topical-questions")?.slug, "question-bank");
+});
+
+test("the removed solved-papers card still resolves for existing links", () => {
+  assert.equal(findContentType("solved-papers-model-answers")?.label, "Solved Papers & Model Answers");
 });
 
 test("original, verified past-paper and unclassified sets do not mix", () => {

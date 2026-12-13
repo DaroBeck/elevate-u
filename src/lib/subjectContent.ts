@@ -19,7 +19,7 @@ export type ContentType = {
   description: string;
 };
 
-// The 10 standard content blocks shown on every subject/board page, in a
+// The nine standard content blocks shown on every subject/board page, in a
 // fixed order. Each links to /[level]/[subject]/[board]/[content].
 export const contentTypes: ContentType[] = [
   {
@@ -71,12 +71,6 @@ export const contentTypes: ContentType[] = [
     description: "Full-length mocks under real exam conditions.",
   },
   {
-    slug: "solved-papers-model-answers",
-    label: "Solved Papers & Model Answers",
-    icon: PlayCircle,
-    description: "Step-by-step worked solutions and model answers.",
-  },
-  {
     slug: "full-course",
     label: "Full Course",
     icon: GraduationCap,
@@ -85,7 +79,7 @@ export const contentTypes: ContentType[] = [
 ];
 
 // Grade Boundaries is linked from the spec section (a button under "Course
-// Content Structure and Overview"), not shown as one of the 10 content cards —
+// Content Structure and Overview"), not shown in the subject grid —
 // so it lives outside `contentTypes` but still resolves as a valid page.
 export const gradeBoundariesContentType: ContentType = {
   slug: "grade-boundaries",
@@ -94,8 +88,17 @@ export const gradeBoundariesContentType: ContentType = {
   description: "The grade boundaries for each exam series.",
 };
 
+// Keep existing bookmarks and saved resource links working without a grid card.
+const solvedPapersContentType: ContentType = {
+  slug: "solved-papers-model-answers",
+  label: "Solved Papers & Model Answers",
+  icon: PlayCircle,
+  description: "Step-by-step worked solutions and model answers.",
+};
+
 export function findContentType(slug: string): ContentType | undefined {
   if (slug === gradeBoundariesContentType.slug) return gradeBoundariesContentType;
+  if (slug === solvedPapersContentType.slug) return solvedPapersContentType;
   const canonicalSlug = slug === "topical-questions" ? "question-bank" : slug;
   return contentTypes.find((content) => content.slug === canonicalSlug);
 }
