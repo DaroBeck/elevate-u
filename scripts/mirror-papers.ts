@@ -162,14 +162,24 @@ async function storage(): Promise<{ put: Put; publicBase: string }> {
     if (!host) { console.error("Could not turn on the bucket's public r2.dev address:", JSON.stringify(domain.json.errors)); process.exit(1); }
     publicBase = `https://${host}`;
   }
+  // Cloudflare's API allows about 1,200 requests per 5 minutes per user, so
+  // uploads are spaced to stay just under 4 a second across all workers.
+  let nextSlot = 0;
+  const slot = async () => {
+    const at = Math.max(nextSlot, Date.now());
+    nextSlot = at + 270;
+    if (at > Date.now()) await sleep(at - Date.now());
+  };
   const put: Put = async (key, body, type) => {
     for (let attempt = 0; ; attempt++) {
+      await slot();
       const res = await fetch(`${api}${base}/objects/${key.split("/").map(encodeURIComponent).join("/")}`, {
         method: "PUT", headers: { ...auth, "Content-Type": type }, body: Buffer.from(body),
       });
       if (res.ok) return;
-      if (attempt >= 3 || res.status < 500 && res.status !== 429) throw new Error(`R2 upload HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-      await sleep(2000 * 2 ** attempt);
+      const limited = res.status === 429;
+      if (attempt >= (limited ? 12 : 3) || res.status < 500 && !limited) throw new Error(`R2 upload HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      await sleep(limited ? 30_000 : 2000 * 2 ** attempt);
     }
   };
   console.log(`Uploading to R2 bucket ${bucket}, served from ${publicBase}.`);
