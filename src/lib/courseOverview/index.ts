@@ -1,3 +1,4 @@
+import pearsonAsEnglish from "./pearson-as-english.json";
 import pearsonSixthFormNext from "./pearson-sixth-form-next.json";
 import { ocrGcseCoursework } from "./ocrGcseCoursework";
 import { aqaGcseBiology, edexcelInternationalBiology } from "./biology";
@@ -69,6 +70,7 @@ import ialAndOxford1450Final from "./ial-and-oxford-1450-final.json";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
+  ...pearsonAsEnglish,
   ...pearsonSixthFormNext,
   ...ialAndOxford1450Final,
   ...aqaGcsePracticalMore,

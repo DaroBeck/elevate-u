@@ -1,0 +1,38 @@
+{
+  "as-level/english-language/edexcel": [{
+    "id": "edexcel-8en0",
+    "name": "AS Level English Language",
+    "code": "8EN0",
+    "summary": "Two compulsory written papers, each worth half the AS grade.",
+    "assessments": [
+      {"id":"p1","label":"Language: Context and Identity","code":"8EN0/01","minutes":90,"marks":50,"weight":"50%","summary":"Compare linked unseen language data, then analyse how identity is conveyed in unseen contemporary material."},
+      {"id":"p2","label":"Child Language","code":"8EN0/02","minutes":90,"marks":50,"weight":"50%","summary":"Write a creative response to unseen written material and analyse a longer example of spoken language."}
+    ],
+    "topics": [
+      {"title":"Language and context","assessedIn":["p1"],"subtopics":["Mode, field, function and audience","Variation across written, spoken and multimodal texts"]},
+      {"title":"Language and identity","assessedIn":["p1"],"subtopics":["How speakers and writers construct identities","Effects of language choices on the audience"]},
+      {"title":"Child language development","assessedIn":["p2"],"subtopics":["Spoken language acquisition","Learning to write from birth to age eight","Language-development theories","Original writing for different audiences and functions"]}
+    ],
+    "requirements":[{"label":"Assessment","text":"There is no coursework. Both papers are taken in the same May/June series."}],
+    "sources":[{"label":"Pearson Edexcel AS English Language specification","href":"https://qualifications.pearson.com/content/dam/pdf/A%20Level/English%20Language/2015/Specification%20and%20sample%20assessment/as-englishlanguage-spec.pdf"}]
+  }],
+  "as-level/english-language-and-literature/edexcel": [{
+    "id": "edexcel-8el0",
+    "name": "AS Level English Language and Literature",
+    "code": "8EL0",
+    "summary": "Two compulsory written papers. Study the Voices anthology and two literary texts.",
+    "assessments":[
+      {"id":"p1","label":"Voices in Speech and Writing","code":"8EL0/01","minutes":90,"marks":50,"weight":"50%","summary":"Transform an anthology text, then compare an anthology text with an unseen modern extract."},
+      {"id":"p2","label":"Varieties in Language and Literature","code":"8EL0/02","minutes":90,"marks":50,"weight":"50%","summary":"Analyse an extract from the chosen prose anchor text, then write about the second studied text and its theme."}
+    ],
+    "topics":[
+      {"title":"Creation of voice","assessedIn":["p1"],"subtopics":["Text transformation","Audience, purpose, genre and context"]},
+      {"title":"Comparing voices","assessedIn":["p1"],"subtopics":["Non-literary and digital texts","Comparison with unseen writing"]},
+      {"title":"Prose fiction anchor text","assessedIn":["p2"]},
+      {"title":"Exploring text and theme","assessedIn":["p2"]}
+    ],
+    "options":[{"label":"Paper 2 theme","intro":"Choose one theme, an anchor text and one other prescribed text using Pearson’s lists.","choices":[{"code":"1","title":"Society and the Individual"},{"code":"2","title":"Love and Loss"},{"code":"3","title":"Encounters"},{"code":"4","title":"Crossing Boundaries"}]}],
+    "requirements":[{"label":"Exam materials","text":"Pearson supplies the relevant anthology extracts in Paper 1; do not bring the anthology. Paper 2 is open book with clean copies of the prescribed texts."},{"label":"Coursework","text":"There is no coursework."}],
+    "sources":[{"label":"Pearson Edexcel AS English Language and Literature specification","href":"https://qualifications.pearson.com/content/dam/pdf/A%20Level/English%20Language%20and%20Literature/2015/Specification%20and%20sample%20assessments/AS-EnglishLangLit-Spec.PDF"}]
+  }]
+}
