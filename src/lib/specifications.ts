@@ -1,3 +1,4 @@
+import { currentQualificationSpecifications, isRetiredQualification } from "./currentQualifications";
 import archivedAsSpecificationDownloads from "./paperArchives/archived-as-spec-downloads.json";
 import { findIbNamedLanguage, officialIbSubjectList } from "./ibLanguageRoutes";
 import verifiedSpecificationDownloads from "./paperArchives/direct-specification-downloads.json";
@@ -1992,6 +1993,8 @@ export function getSpecificationDocs(
   fallbackLabel = "Specification",
 ): SpecDoc[] {
   const route = key(level, subjectSlug, boardCode);
+  if (isRetiredQualification(level, subjectSlug, boardCode)) return [];
+  const reviewed = currentQualificationSpecifications[route]?.docs ?? [];
   if (level === "ib") {
     const language = findIbNamedLanguage(subjectSlug);
     if (language) {
@@ -2023,7 +2026,8 @@ export function getSpecificationDocs(
         ? { ...doc, label: "Pearson qualification information (this AS course was withdrawn)" } : doc)
       : base;
   const seen = new Set<string>();
-  return [...downloads, ...archivedAs, ...(enrichment?.primary ?? []), ...supportingPage, ...(enrichment?.additional ?? [])].filter(doc => {
+  return [...reviewed, ...downloads, ...archivedAs, ...(enrichment?.primary ?? []), ...supportingPage, ...(enrichment?.additional ?? [])].filter(doc => {
+    if (route === "as-level/business/aqa" && /7131|5c265ac92b9358f142c2b69483df78f811d52739/.test(doc.url)) return false;
     if (seen.has(doc.url)) return false;
     seen.add(doc.url);
     return true;

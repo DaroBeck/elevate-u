@@ -1,0 +1,2955 @@
+{
+  "additions": [
+    {
+      "level": "a-level",
+      "subject": "Design and Textiles",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "9631",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=42",
+      "docs": [
+        {
+          "label": "Official syllabus information — 9631 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=42"
+        }
+      ]
+    },
+    {
+      "level": "a-level",
+      "subject": "Food Studies",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "9336",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4107&section=9",
+      "docs": [
+        {
+          "label": "Official syllabus information — 9336 (Brunei and Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4107&section=9"
+        }
+      ]
+    },
+    {
+      "level": "a-level",
+      "subject": "Health and Social Care, and Childcare",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Official WJEC AS/A-level specification",
+          "url": "https://www.wjec.co.uk/media/p4ogw3nu/wjec-gce-hsccc-specification-e-03042020.pdf"
+        }
+      ],
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "syllabusCode": "1570QS"
+    },
+    {
+      "level": "a-level",
+      "subject": "Hindi",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "9687",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=46",
+      "docs": [
+        {
+          "label": "Official syllabus information — 9687 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=46"
+        }
+      ]
+    },
+    {
+      "level": "a-level",
+      "subject": "Marathi",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "9688",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=47",
+      "docs": [
+        {
+          "label": "Official syllabus information — 9688 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=47"
+        }
+      ]
+    },
+    {
+      "level": "a-level",
+      "subject": "Telugu",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "9690",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=48",
+      "docs": [
+        {
+          "label": "Official syllabus information — 9690 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=48"
+        }
+      ]
+    },
+    {
+      "level": "as-level",
+      "subject": "Health and Social Care, and Childcare",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Official WJEC AS/A-level specification",
+          "url": "https://www.wjec.co.uk/media/p4ogw3nu/wjec-gce-hsccc-specification-e-03042020.pdf"
+        }
+      ],
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "syllabusCode": "2570QS"
+    },
+    {
+      "level": "as-level",
+      "subject": "Hindi Literature",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "8675",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=34",
+      "docs": [
+        {
+          "label": "Official syllabus information — 8675 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=34"
+        }
+      ]
+    },
+    {
+      "level": "as-level",
+      "subject": "Hindi",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "8687",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=37",
+      "docs": [
+        {
+          "label": "Official syllabus information — 8687 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=37"
+        }
+      ]
+    },
+    {
+      "level": "as-level",
+      "subject": "Marathi",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "8688",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38616",
+      "docs": [
+        {
+          "label": "Official syllabus information — 8688 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38616"
+        }
+      ]
+    },
+    {
+      "level": "as-level",
+      "subject": "Telugu",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "8690",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=39",
+      "docs": [
+        {
+          "label": "Official syllabus information — 8690 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=39"
+        }
+      ]
+    },
+    {
+      "level": "gcse",
+      "subject": "Applied Science (Double Award)",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Outgoing WJEC specification — 3445QD",
+          "url": "https://www.wjec.co.uk/media/uy1haob5/wjec-gcse-applied-science-double-spec-from-2016.pdf"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/media/3zfnglvm/028-wjec-gcse-resit-opportunities.pdf"
+    },
+    {
+      "level": "gcse",
+      "subject": "Applied Science (Single Award)",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Outgoing WJEC specification — 3440QS",
+          "url": "https://www.wjec.co.uk/media/a4ebfry4/wjec-gcse-applied-science-single-spec-from-2016.pdf"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/media/3zfnglvm/028-wjec-gcse-resit-opportunities.pdf"
+    },
+    {
+      "level": "gcse",
+      "subject": "Combined Science",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Outgoing WJEC specification — 3430QD",
+          "url": "https://www.wjec.co.uk/media/lknfmp5c/wjec-gcse-science-double-award-spec-from-2016.pdf"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/media/3zfnglvm/028-wjec-gcse-resit-opportunities.pdf"
+    },
+    {
+      "level": "gcse",
+      "subject": "Mathematics Numeracy",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Legacy Mathematics–Numeracy specification — 3310PN",
+          "url": "https://www.wjec.co.uk/media/4wjg3krk/wjec-gcse-maths-numeracy-spec-from-2015-r-e.pdf"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/qualifications/mathematics-gcse-legacy/",
+      "syllabusCode": "3310PN"
+    },
+    {
+      "level": "gcse",
+      "subject": "Welsh Literature",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Outgoing WJEC specification",
+          "url": "https://www.wjec.co.uk/media/nawo2ern/wjec-gcse-welsh-literature-spec-from-2015-e-10-05-2023.pdf"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/media/3zfnglvm/028-wjec-gcse-resit-opportunities.pdf"
+    },
+    {
+      "level": "igcse",
+      "subject": "Arabic (9–1)",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "7180",
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-arabic-9-1-7180/",
+      "docs": [
+        {
+          "label": "Official syllabus — 7180 (2026 to 2028)",
+          "url": "https://www.cambridgeinternational.org/Images/712178-2026-2028-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "level": "level-2",
+      "subject": "Applied Drawing",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/196891/Web-version-Level-2-Certificate-in-Applied-Drawing-specification-v8.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/level-2-certificate-in-applied-drawing"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/level-2-certificate-in-applied-drawing"
+    },
+    {
+      "level": "level-2",
+      "subject": "Art and Design",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/624866/UAL-Level-2-Award-and-Diploma-in-Art-and-Design-2026-v1.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/level-2-award-and-diploma-in-art-and-design"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/level-2-award-and-diploma-in-art-and-design"
+    },
+    {
+      "level": "level-2",
+      "subject": "Business Administration (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 2 centre handbook",
+          "url": "https://www.ocr.org.uk/Images/426933-centre-handbook.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/",
+      "syllabusCode": "05893, 05891, 05892"
+    },
+    {
+      "level": "level-2",
+      "subject": "Business and Enterprise (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7004/X",
+          "url": "https://www.ncfe.org.uk/media/aigfd51i/603-7004-x-qualification-specification-version-1-3.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-business-and-enterprise-127",
+      "syllabusCode": "603/7004/X"
+    },
+    {
+      "level": "level-2",
+      "subject": "Child Development and Care in the Early Years (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7012/9",
+          "url": "https://www.ncfe.org.uk/media/qmqbybjt/603-7012-9-qualification-specification-version-1-3.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-cache-level-12-technical-award-in-child-development-and-care-in-the-early-y-1613",
+      "syllabusCode": "603/7012/9"
+    },
+    {
+      "level": "level-2",
+      "subject": "Creative Design and Production (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7003/8",
+          "url": "https://www.ncfe.org.uk/media/f5hbipwr/603-7003-8-qualification-specification-version-1-3.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-creative-design-and-production-454",
+      "syllabusCode": "603/7003/8"
+    },
+    {
+      "level": "level-2",
+      "subject": "Creative Media Production and Technology",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0031/488542/Level-2-Award_and_Diploma_in_Creative_Media_Production_and_Technology-Reduced-Accessible.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/creative-media/ual-level-2-award-and-diploma-in-creative-media-production-and-technology"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/creative-media/ual-level-2-award-and-diploma-in-creative-media-production-and-technology"
+    },
+    {
+      "level": "level-2",
+      "subject": "Digital Media (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 2 centre handbook",
+          "url": "https://www.ocr.org.uk/Images/466661-centre-handbook.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/digital-media/",
+      "syllabusCode": "05897–05899"
+    },
+    {
+      "level": "level-2",
+      "subject": "Drawing",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/488642/L2_Award_and_Certificate_in_Drawing-Accessible.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/award-and-certificate-in-drawing"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/award-and-certificate-in-drawing"
+    },
+    {
+      "level": "level-2",
+      "subject": "Engineering (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 2 centre handbook",
+          "url": "https://www.ocr.org.uk/Images/324808-centre-handbook.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/engineering/"
+    },
+    {
+      "level": "level-2",
+      "subject": "Engineering (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7006/3",
+          "url": "https://www.ncfe.org.uk/media/zl3p1yj2/603-7006-3-qualification-specification-version-1-4.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-engineering-671",
+      "syllabusCode": "603/7006/3"
+    },
+    {
+      "level": "level-2",
+      "subject": "Event Operations",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.wjec.co.uk/qualifications/event-operations-level-12/"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/qualifications/event-operations-level-12/"
+    },
+    {
+      "level": "level-2",
+      "subject": "Fashion Business and Retail",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0021/624630/UAL-Level-2-Award-and-Diploma-in-Fashion-Business-and-Retail-v2.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/fashion/ual-level-2-award-and-diploma-in-fashion-business-and-retail"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/fashion/ual-level-2-award-and-diploma-in-fashion-business-and-retail"
+    },
+    {
+      "level": "level-2",
+      "subject": "Food and Cookery (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7014/2",
+          "url": "https://www.ncfe.org.uk/media/andbi4rh/603-7014-2-qualification-specification-version-1-3.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-food-and-cookery-973",
+      "syllabusCode": "603/7014/2"
+    },
+    {
+      "level": "level-2",
+      "subject": "Functional Skills English",
+      "board": {
+        "code": "edexcel",
+        "name": "Edexcel"
+      },
+      "docs": [
+        {
+          "label": "Official specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Functional-skills/English/2019/specification-and-sample-assessments/pearson-edexcel-functional-skills-in-english-spec-l1-l2.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-functional-skills/english-2019.html"
+    },
+    {
+      "level": "level-2",
+      "subject": "Functional Skills Mathematics",
+      "board": {
+        "code": "edexcel",
+        "name": "Edexcel"
+      },
+      "docs": [
+        {
+          "label": "Official specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Functional-skills/Mathematics/2019/specification-and-sample-assessments/pearson-edexcel-functional-skills-in-maths-spec-l1-l2.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-functional-skills/maths-2019.html"
+    },
+    {
+      "level": "level-2",
+      "subject": "Global Business Communication (French)",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Official specification",
+          "url": "https://www.wjec.co.uk/media/55nkaaom/wjec-level-1-2-gbc-french-spec-from-2017-e-07-02-23.pdf"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/qualifications/level-12-vocational-award-in-global-business-communication-french/",
+      "syllabusCode": "603/7488/3"
+    },
+    {
+      "level": "level-2",
+      "subject": "Global Business Communication (German)",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.wjec.co.uk/qualifications/level-12-vocational-award-in-global-business-communication-german/"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/qualifications/level-12-vocational-award-in-global-business-communication-german/",
+      "syllabusCode": "603/7487/1"
+    },
+    {
+      "level": "level-2",
+      "subject": "Global Business Communication (Spanish)",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.wjec.co.uk/qualifications/level-12-vocational-award-in-global-business-communication-spanish/"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/qualifications/level-12-vocational-award-in-global-business-communication-spanish/",
+      "syllabusCode": "603/7486/X"
+    },
+    {
+      "level": "level-2",
+      "subject": "Graphic Design (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7011/7",
+          "url": "https://www.ncfe.org.uk/media/054j2j22/603-7011-7-qualification-specification-version-1-6.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-graphic-design-1723",
+      "syllabusCode": "603/7011/7"
+    },
+    {
+      "level": "level-2",
+      "subject": "Health and Fitness (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7007/5",
+          "url": "https://www.ncfe.org.uk/media/tlzjkywu/603-7007-5-qualification-specification-version-1-6.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-health-and-fitness-111",
+      "syllabusCode": "603/7007/5"
+    },
+    {
+      "level": "level-2",
+      "subject": "Health and Social Care (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 2 centre handbook",
+          "url": "https://www.ocr.org.uk/Images/324625-centre-handbook.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/",
+      "syllabusCode": "05890, 05880, 05881"
+    },
+    {
+      "level": "level-2",
+      "subject": "Health and Social Care (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7013/0",
+          "url": "https://www.ncfe.org.uk/media/fwkb3wvx/603-7013-0-qualification-specification-version-1-5.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-cache-level-12-technical-award-in-health-and-social-care-839",
+      "syllabusCode": "603/7013/0"
+    },
+    {
+      "level": "level-2",
+      "subject": "Health and Social Care (Technical Award)",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Official specification",
+          "url": "https://www.wjec.co.uk/media/oizbvmiq/wjec_l1-2-vocaward-health-and-social-care_spec-e-11-09-22-1.pdf"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/ed/qualifications/level-12-vocational-award-in-health-and-social-care/",
+      "syllabusCode": "603/7023/3"
+    },
+    {
+      "level": "level-2",
+      "subject": "Information Technology (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 2 centre handbook",
+          "url": "https://www.ocr.org.uk/Images/324475-centre-handbook.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/"
+    },
+    {
+      "level": "level-2",
+      "subject": "Interactive Media (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7005/1",
+          "url": "https://www.ncfe.org.uk/media/jdlbh5wg/603-7005-1-l1-2-tech-award-interactive-media-qualification-specification-version-1-5.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-interactive-media-264",
+      "syllabusCode": "603/7005/1"
+    },
+    {
+      "level": "level-2",
+      "subject": "Music Performance and Production",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0030/625368/UAL-Level-2-Award-and-Diploma-in-Music-Performance-and-Production-v4.2.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/music/level-2-award-and-diploma-in-music-performance-and-production"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/music/level-2-award-and-diploma-in-music-performance-and-production"
+    },
+    {
+      "level": "level-2",
+      "subject": "Music Technology (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7008/7",
+          "url": "https://www.ncfe.org.uk/media/2vslxzr0/603-7008-7-qualification-specification-version-1-4.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-music-technology-142",
+      "syllabusCode": "603/7008/7"
+    },
+    {
+      "level": "level-2",
+      "subject": "Performing and Production Arts",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/488545/L2_Award_and_Diploma_in_Performing_and_Production_Arts-Reduced-Accessible.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/performing-arts/level-2-award-and-diploma-in-performing-and-production-arts"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/performing-arts/level-2-award-and-diploma-in-performing-and-production-arts"
+    },
+    {
+      "level": "level-2",
+      "subject": "Photography",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0041/488849/L2_Award-and-Certificate_In_Photography-Accessible.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/award-and-certificate-in-photography"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/award-and-certificate-in-photography"
+    },
+    {
+      "level": "level-2",
+      "subject": "Printmaking",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0026/490157/UAL-Level-2-Award-in-Printmaking.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/award-in-printmaking"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/award-in-printmaking"
+    },
+    {
+      "level": "level-2",
+      "subject": "Sport and Physical Activity (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 2 centre handbook",
+          "url": "https://www.ocr.org.uk/Images/332819-centre-handbook.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/sport-and-physical-activity/"
+    },
+    {
+      "level": "level-2",
+      "subject": "Sports Studies (Technical Award)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification — 603/7010/5",
+          "url": "https://www.ncfe.org.uk/media/qdajqmhx/603-7010-5-qualification-specification-version-1-4.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-sports-studies-118",
+      "syllabusCode": "603/7010/5"
+    },
+    {
+      "level": "level-2",
+      "subject": "Tourism (Vocational Award)",
+      "board": {
+        "code": "wjec",
+        "name": "WJEC"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.wjec.co.uk/qualifications/tourism-level-12/"
+        }
+      ],
+      "source": "https://www.wjec.co.uk/qualifications/tourism-level-12/",
+      "syllabusCode": "600/9908/2"
+    },
+    {
+      "level": "level-3",
+      "subject": "Applied General Business",
+      "board": {
+        "code": "aqa",
+        "name": "AQA"
+      },
+      "docs": [
+        {
+          "label": "Official specification — 1830",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/3aec623e3479179932eeab26f866d0bc220b6af7.pdf"
+        }
+      ],
+      "source": "https://www.aqa.org.uk/subjects/business/applied-general/business-1830/specification",
+      "syllabusCode": "1830"
+    },
+    {
+      "level": "level-3",
+      "subject": "Applied General Science",
+      "board": {
+        "code": "aqa",
+        "name": "AQA"
+      },
+      "docs": [
+        {
+          "label": "Official specification — 1775",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/46f90469f23230b676ca4d3fd1f3d855d20c53af.pdf"
+        }
+      ],
+      "source": "https://www.aqa.org.uk/subjects/science/applied-general/science-1775/specification",
+      "syllabusCode": "1775"
+    },
+    {
+      "level": "level-3",
+      "subject": "Applied Science (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 3 centre handbook",
+          "url": "https://www.ocr.org.uk/Images/260246-centre-handbook.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/applied-science/"
+    },
+    {
+      "level": "level-3",
+      "subject": "Art and Design (Applied General)",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/492827/Specification-v2.2-UAL-Level-3-Applied-General-Diploma-and-Extended-Diploma-in-Art-and-Design.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/level-3-applied-general-diploma-and-extended-diploma-in-art-and-design"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/level-3-applied-general-diploma-and-extended-diploma-in-art-and-design"
+    },
+    {
+      "level": "level-3",
+      "subject": "Art and Design (Diploma, legacy cohorts)",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0030/488541/L3_Diploma_and_Extended_Diploma_in_Art_-and-_Design-Reduced-Accessible.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/level-3-diploma-and-extended-diploma-in-art-and-design"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/level-3-diploma-and-extended-diploma-in-art-and-design"
+    },
+    {
+      "level": "level-3",
+      "subject": "Business (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 3 centre handbook - certificates",
+          "url": "https://www.ocr.org.uk/Images/258757-centre-handbook-certificates.pdf"
+        },
+        {
+          "label": "Official Level 3 centre handbook - diplomas",
+          "url": "https://www.ocr.org.uk/Images/258758-centre-handbook-diplomas.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/",
+      "syllabusCode": "05834–05837, 05878"
+    },
+    {
+      "level": "level-3",
+      "subject": "Core Maths B (MEI)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official specification",
+          "url": "https://www.ocr.org.uk/Images/173574-specification-accredited-core-maths-b-mei-h869.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/core-maths/b-mei-level-3-certificate-h869/",
+      "syllabusCode": "H869"
+    },
+    {
+      "level": "level-3",
+      "subject": "Creative Media Production and Technology",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/488543/L3_Diploma_and_Extended_Diploma_in_Creative_Media_Production-_-and-_Technology-Reduced-Accessible.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/creative-media/ual-level-3-diploma-and-extended-diploma-in-creative-media-production-and-technology"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/creative-media/ual-level-3-diploma-and-extended-diploma-in-creative-media-production-and-technology"
+    },
+    {
+      "level": "level-3",
+      "subject": "Creative Practice: Art, Design and Communication",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0024/630834/UAL-Level-3-Diploma-and-Extended-Diploma-in-Creative-Practice-v6.1.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/ual-level-3-diploma-and-extended-diploma-in-creative-practice-art-design-and-communication"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/ual-level-3-diploma-and-extended-diploma-in-creative-practice-art-design-and-communication"
+    },
+    {
+      "level": "level-3",
+      "subject": "Digital Media (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 3 centre handbook - certificates",
+          "url": "https://www.ocr.org.uk/Images/258753-centre-handbook-certificates.pdf"
+        },
+        {
+          "label": "Official Level 3 centre handbook - diplomas",
+          "url": "https://www.ocr.org.uk/Images/258754-centre-handbook-diplomas.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/digital-media/",
+      "syllabusCode": "05843–05846, 05875"
+    },
+    {
+      "level": "level-3",
+      "subject": "Drawing",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0036/489375/UAL-Level-3-Award-and-Certificate-in-Drawing-v3.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/ual-level-3-award-and-certificate-in-drawing"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/ual-level-3-award-and-certificate-in-drawing"
+    },
+    {
+      "level": "level-3",
+      "subject": "Engineering (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 3 centre handbook - certificates",
+          "url": "https://www.ocr.org.uk/Images/178278-centre-handbook-certificates.pdf"
+        },
+        {
+          "label": "Official Level 3 centre handbook - diplomas",
+          "url": "https://www.ocr.org.uk/Images/178279-centre-handbook-diplomas.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/engineering/"
+    },
+    {
+      "level": "level-3",
+      "subject": "Extended Project",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0027/609903/UAL-Level-3-Extended-Project-Qualification-V2-2.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/extended-project-qualification"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/extended-project-qualification"
+    },
+    {
+      "level": "level-3",
+      "subject": "Fashion Business and Retail",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0018/621504/UAL-Level-3-Diploma-and-Extended-Diploma-in-Fashion-Business-and-Retail-2026.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/fashion/ual-level-3-diploma-and-extended-diploma-in-fashion-business-and-retail"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/fashion/ual-level-3-diploma-and-extended-diploma-in-fashion-business-and-retail"
+    },
+    {
+      "level": "level-3",
+      "subject": "Foundation Diploma in Art and Design",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/485854/UAL-Levels-3-Foundation-Diploma-in-Art-and-Design-specification-v4.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/level-3-and-4-foundation-diploma-in-art-and-design/new-page-1"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/level-3-and-4-foundation-diploma-in-art-and-design/new-page-1"
+    },
+    {
+      "level": "level-3",
+      "subject": "Health and Social Care (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 3 centre handbook - certificates",
+          "url": "https://www.ocr.org.uk/Images/344850-centre-handbook-certificates.pdf"
+        },
+        {
+          "label": "Official Level 3 centre handbook - diplomas",
+          "url": "https://www.ocr.org.uk/Images/344851-centre-handbook-diplomas.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/",
+      "syllabusCode": "05830–05833, 05871"
+    },
+    {
+      "level": "level-3",
+      "subject": "Information Technology (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 3 centre handbook - certificates",
+          "url": "https://www.ocr.org.uk/Images/258714-centre-handbook-certificates.pdf"
+        },
+        {
+          "label": "Official Level 3 centre handbook - diplomas",
+          "url": "https://www.ocr.org.uk/Images/258715-centre-handbook-diplomas.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/"
+    },
+    {
+      "level": "level-3",
+      "subject": "Music Performance and Production",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0031/625369/UAL-Level-3-Diploma-and-Extended-Diploma-in-Music-Performance-and-Production-v3.2.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/music/level-3-diploma-and-extended-diploma-in-music-performance-and-production"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/music/level-3-diploma-and-extended-diploma-in-music-performance-and-production"
+    },
+    {
+      "level": "level-3",
+      "subject": "Performing and Production Arts",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0043/488599/L3_Diploma_and_Extended_Diploma_In_Performing_and_Production_Arts-Accessible.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/performing-arts/level-3-diploma-and-extended-diploma-in-performing-and-production-arts"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/performing-arts/level-3-diploma-and-extended-diploma-in-performing-and-production-arts"
+    },
+    {
+      "level": "level-3",
+      "subject": "Performing Arts (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 3 centre handbook - certificates",
+          "url": "https://www.ocr.org.uk/Images/258760-centre-handbook-certificates.pdf"
+        },
+        {
+          "label": "Official Level 3 centre handbook - diplomas",
+          "url": "https://www.ocr.org.uk/Images/258761-centre-handbook-diplomas.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/performing-arts/"
+    },
+    {
+      "level": "level-3",
+      "subject": "Photography",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0029/489404/UAL-Level-3-Award-and-Certificate-in-Photography.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/ual-level-3-award-and-certificate-in-photography"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/ual-level-3-award-and-certificate-in-photography"
+    },
+    {
+      "level": "level-3",
+      "subject": "Printmaking",
+      "board": {
+        "code": "ual",
+        "name": "UAL"
+      },
+      "docs": [
+        {
+          "label": "Official qualification specification",
+          "url": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/490489/UAL-Level-3-Award-in-Printmaking.pdf"
+        },
+        {
+          "label": "UAL course page (download the specification)",
+          "url": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/ual-level-3-award-in-printmaking"
+        }
+      ],
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/short-qualifications/ual-level-3-award-in-printmaking"
+    },
+    {
+      "level": "level-3",
+      "subject": "Sport and Physical Activity (Cambridge Technicals)",
+      "board": {
+        "code": "ocr",
+        "name": "OCR"
+      },
+      "docs": [
+        {
+          "label": "Official Level 3 centre handbook - certificates",
+          "url": "https://www.ocr.org.uk/Images/258721-centre-handbook-certificates.pdf"
+        },
+        {
+          "label": "Official Level 3 centre handbook - diplomas",
+          "url": "https://www.ocr.org.uk/Images/258722-centre-handbook-diplomas.pdf"
+        }
+      ],
+      "source": "https://www.ocr.org.uk/qualifications/cambridge-technicals/sport-and-physical-activity/"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Accounting",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/specification-and-sample-assessment-materials/acc-specification-2026.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/accounting.html",
+      "syllabusCode": "610/0007/9"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Agriculture Land Management and Production",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-in-agriculture-land-management-and-production-level-3-specification-v3,-d-,4-pdf.pdf"
+        },
+        {
+          "label": "Official course and specification page",
+          "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/land-based-services/agriculture/8717-t-level-agriculture-environmental-and-animal-care"
+        }
+      ],
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/land-based-services/agriculture/8717-t-level-agriculture-environmental-and-animal-care",
+      "syllabusCode": "610/2933/6"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Animal Care and Management",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-animal-care-and-management-level-3-specification-v1%2C-d-%2C6-pdf.pdf"
+        }
+      ],
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/land-based-services/agriculture/8717-t-level-agriculture-environmental-and-animal-care#tab=documents",
+      "syllabusCode": "610/4158/0"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Building Services Engineering for Construction (legacy cohort)",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.cityandguilds.com/tlevels/construction-bse"
+        }
+      ],
+      "source": "https://www.cityandguilds.com/tlevels/construction-bse",
+      "syllabusCode": "603/6911/5"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Building Services Engineering for Construction",
+      "board": {
+        "code": "eduqas",
+        "name": "Eduqas"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://www.eduqas.co.uk/media/e0ap4bpa/eduqas-t-level-in-building-services-engineering-for-construction-specification.pdf"
+        }
+      ],
+      "source": "https://www.eduqas.co.uk/qualifications/t-level-building-services-engineering-for-construction/",
+      "syllabusCode": "610/5780/0"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Craft and Design",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/craft-and-design/2024/specification-and-sample-assessment-materials/tlev-craft-des-spec.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/craft-and-design.html",
+      "syllabusCode": "610/4091/5"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Design and Development for Engineering and Manufacturing",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/centre_documents/dd-t-level-technical-qualification-specification-v15-pdf.pdf"
+        },
+        {
+          "label": "Official course and specification page",
+          "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/engineering/mechanical/8714-t-level-technical-qualification-in-design-and-development-for-engineering-and-manufacturing"
+        }
+      ],
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/engineering/mechanical/8714-t-level-technical-qualification-in-design-and-development-for-engineering-and-manufacturing",
+      "syllabusCode": "610/0516/2"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Design, Surveying and Planning for Construction (legacy cohort)",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://qualifications.pearson.com/en/qualifications/t-levels/design-surveying-and-planning.html"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/design-surveying-and-planning.html",
+      "syllabusCode": "603/5830/0"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Design, Surveying and Planning for Construction",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-specification-gen2-v1-2.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/design-surveying-and-planning.html",
+      "syllabusCode": "610/5310/7"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Digital Business Services (legacy cohort)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-digital-business-services-level-3-delivered-b-1270"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-digital-business-services-level-3-delivered-b-1270",
+      "syllabusCode": "603/6902/4"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Digital Data Analytics",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-data-analytics/2025/specification-and-sample-assessment-materials/digital-dda-specification.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/digital-data-analytics.html",
+      "syllabusCode": "610/5800/2"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Digital Production, Design and Development (legacy cohort)",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://qualifications.pearson.com/en/qualifications/t-levels/digital-production-design-and-development.html"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/digital-production-design-and-development.html",
+      "syllabusCode": "603/5832/4"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Digital Software Development",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/specification-and-sample-assessment-materials/digital-dsd-specification.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/digital-software-development.html",
+      "syllabusCode": "610/5801/4"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Digital Support and Security",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-support-and-security/2025/specification-and-sample-assessment-materials/digital-dss-specification.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/digital-support-and-security.html",
+      "syllabusCode": "610/5799/X"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Digital Support Services (legacy cohort)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-digital-support-services-level-3-delivered-by-1711"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-digital-support-services-level-3-delivered-by-1711",
+      "syllabusCode": "603/6901/2"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Education and Early Years (legacy cohort)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-education-and-early-years-level-3-delivered-b-377"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-education-and-early-years-level-3-delivered-b-377",
+      "syllabusCode": "603/5829/4"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Education and Early Years",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://www.ncfe.org.uk/media/ddyd0f2j/610-5748-4-qualification-specification-v2-0.pdf"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-education-and-early-years-level-3-delivered-b-1821",
+      "syllabusCode": "610/5748/4"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Engineering, Manufacturing, Processing and Control",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8713/centre_documents/mpc-t-level-technical-qualification-specification-v1,-d-,6-pdf.pdf"
+        },
+        {
+          "label": "Official course and specification page",
+          "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/engineering/mechanical/8713-t-level-technical-qualification-in-engineering-manufacturing-processing-and-control"
+        }
+      ],
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/engineering/mechanical/8713-t-level-technical-qualification-in-engineering-manufacturing-processing-and-control",
+      "syllabusCode": "610/0971/4"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Finance",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/fin-specification-2025.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/finance.html",
+      "syllabusCode": "610/0008/X"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Health (legacy cohort)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-health-level-3-delivered-by-ncfe-1644"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-health-level-3-delivered-by-ncfe-1644",
+      "syllabusCode": "603/7066/X"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Health",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/health/2026/specification-and-sample-assessment-materials/t-level-health-spec.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/health.html",
+      "syllabusCode": "610/7438/X"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Healthcare Science (legacy cohort)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-healthcare-science-level-3-delivered-by-ncfe-313"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-healthcare-science-level-3-delivered-by-ncfe-313",
+      "syllabusCode": "603/7083/X"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Legal Services",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/legal-services/2023/specification-and-sample-assessment-materials/leg-specification-2025.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/legal-services.html",
+      "syllabusCode": "610/2226/3"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Maintenance, Installation and Repair for Engineering and Manufacturing",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8712/centre_documents/mir-t-level-technical-qualification-specification-v1-5-pdf.pdf"
+        },
+        {
+          "label": "Official course and specification page",
+          "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/engineering/mechanical/8712-t-level-technical-qualification-in-maintenance-installation-and-repair-for-engineering-and-manufacturing"
+        }
+      ],
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/engineering/mechanical/8712-t-level-technical-qualification-in-maintenance-installation-and-repair-for-engineering-and-manufacturing",
+      "syllabusCode": "610/0692/0"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Management and Administration",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/centre_documents/t-level-technical-qualification-in-management-and-administration-specification-v1-5-pdf.pdf"
+        },
+        {
+          "label": "Official course and specification page",
+          "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/business-skills/business-admin-and-public-services/8715-t-level-technical-qualification-in-management-and-administration"
+        }
+      ],
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/business-skills/business-admin-and-public-services/8715-t-level-technical-qualification-in-management-and-administration",
+      "syllabusCode": "610/0111/5"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Marketing",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/marketing/specification-and-sample-assessments/t-level-marketing-specification.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/marketing.html",
+      "syllabusCode": "610/5125/1"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Media, Broadcast and Production",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/media-broadcast-and-production/2024/specification-and-sample-assessment-materials/tlev-tech-media-2025.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/media-broadcast-and-production.html",
+      "syllabusCode": "610/4092/7"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Onsite Construction (legacy cohort)",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/construction/construction/8711-t-level-technical-qualification-in-onsite-construction"
+        }
+      ],
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/construction/construction/8711-t-level-technical-qualification-in-onsite-construction",
+      "syllabusCode": "603/6917/6"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Science (legacy cohort)",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "docs": [
+        {
+          "label": "Official qualification and specification hub",
+          "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-science-level-3-delivered-by-ncfe-883"
+        }
+      ],
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-science-level-3-delivered-by-ncfe-883",
+      "syllabusCode": "603/6989/9"
+    },
+    {
+      "level": "level-3",
+      "subject": "T Level: Science",
+      "board": {
+        "code": "edexcel",
+        "name": "Pearson"
+      },
+      "docs": [
+        {
+          "label": "Official technical qualification specification",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/science/2026/specification-and-sample-assessment-materials/t-level-science-spec.pdf"
+        }
+      ],
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/science.html",
+      "syllabusCode": "610/7439/1"
+    },
+    {
+      "level": "o-level",
+      "subject": "Design and Communication",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "7048",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=28",
+      "docs": [
+        {
+          "label": "Official syllabus information — 7048 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=28"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "Design and Technology",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "6043",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=27",
+      "docs": [
+        {
+          "label": "Official syllabus information — 6043 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=27"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "English as a Second Language",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "1158",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=3",
+      "docs": [
+        {
+          "label": "Official syllabus information — 1158 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=3"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "Enterprise",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "4054",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=20",
+      "docs": [
+        {
+          "label": "Official syllabus information — 4054 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=20"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "French Literature",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "2020",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=4",
+      "docs": [
+        {
+          "label": "Official syllabus information — 2020 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=4"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "French",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "3014",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=8",
+      "docs": [
+        {
+          "label": "Official syllabus information — 3014 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=8"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "Hindi",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "3201",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=11",
+      "docs": [
+        {
+          "label": "Official syllabus information — 3201 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=11"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "Literature in Hindi",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "2026",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=5",
+      "docs": [
+        {
+          "label": "Official syllabus information — 2026 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=5"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "Marathi",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "3218",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=16",
+      "docs": [
+        {
+          "label": "Official syllabus information — 3218 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=16"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "Modern Standard Chinese",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "3252",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=17",
+      "docs": [
+        {
+          "label": "Official syllabus information — 3252 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=17"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "Physical Education",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "5016",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=21",
+      "docs": [
+        {
+          "label": "Official syllabus information — 5016 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=21"
+        }
+      ]
+    },
+    {
+      "level": "o-level",
+      "subject": "Telugu",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "3214",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=14",
+      "docs": [
+        {
+          "label": "Official syllabus information — 3214 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=14"
+        }
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "route": "a-level/core-cymraeg/wjec",
+      "source": "https://www.wjec.co.uk/articles/wjecs-as-and-a-level-in-cymraeg-language-and-literature-and-in-core-cymraeg-approved-by-qualifications-wales/",
+      "reason": "Upcoming: first teaching September 2027; not yet in active catalogue."
+    },
+    {
+      "route": "a-level/cymraeg-language-and-literature/wjec",
+      "source": "https://www.wjec.co.uk/articles/wjecs-as-and-a-level-in-cymraeg-language-and-literature-and-in-core-cymraeg-approved-by-qualifications-wales/",
+      "reason": "Upcoming: first teaching September 2027; not yet in active catalogue."
+    },
+    {
+      "route": "as-level/accounting/aqa",
+      "source": "https://register-api.ofqual.gov.uk/api/Qualifications/60309210",
+      "reason": "Former AQA AS qualification; not offered and no current cohort."
+    },
+    {
+      "route": "as-level/art-and-design/aqa",
+      "source": "https://register-api.ofqual.gov.uk/api/Qualifications/60147064",
+      "reason": "Former AQA AS qualification; not offered and no current cohort."
+    },
+    {
+      "route": "as-level/art-and-design/edexcel",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/as-changes-notice.html",
+      "reason": "Pearson withdrew this AS qualification; last assessment opportunity in 2020."
+    },
+    {
+      "route": "as-level/core-cymraeg/wjec",
+      "source": "https://www.wjec.co.uk/articles/wjecs-as-and-a-level-in-cymraeg-language-and-literature-and-in-core-cymraeg-approved-by-qualifications-wales/",
+      "reason": "Upcoming: first teaching September 2027; not yet in active catalogue."
+    },
+    {
+      "route": "as-level/cymraeg-language-and-literature/wjec",
+      "source": "https://www.wjec.co.uk/articles/wjecs-as-and-a-level-in-cymraeg-language-and-literature-and-in-core-cymraeg-approved-by-qualifications-wales/",
+      "reason": "Upcoming: first teaching September 2027; not yet in active catalogue."
+    },
+    {
+      "route": "as-level/design-and-technology/aqa",
+      "source": "https://register-api.ofqual.gov.uk/api/Qualifications/60311083",
+      "reason": "Former AQA AS qualification; not offered and no current cohort."
+    },
+    {
+      "route": "as-level/design-and-technology/edexcel",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/as-changes-notice.html",
+      "reason": "Pearson withdrew this AS qualification; last assessment opportunity in 2020."
+    },
+    {
+      "route": "as-level/drama-and-theatre/aqa",
+      "source": "https://register-api.ofqual.gov.uk/api/Qualifications/60185855",
+      "reason": "Former AQA AS qualification; not offered and no current cohort."
+    },
+    {
+      "route": "as-level/drama-and-theatre/edexcel",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/as-changes-notice.html",
+      "reason": "Pearson withdrew this AS qualification; last assessment opportunity in 2020."
+    },
+    {
+      "route": "as-level/economics/edexcel-b",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/as-changes-notice.html",
+      "reason": "Pearson withdrew AS Economics B; the full A Level still exists."
+    },
+    {
+      "route": "as-level/english-language-and-literature/aqa",
+      "source": "https://register-api.ofqual.gov.uk/api/Qualifications/60146424",
+      "reason": "Former AQA AS qualification; not offered and no current cohort."
+    },
+    {
+      "route": "as-level/french/edexcel",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/as-changes-notice.html",
+      "reason": "Pearson withdrew this AS qualification; last assessment opportunity in 2020."
+    },
+    {
+      "route": "as-level/german/edexcel",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/as-changes-notice.html",
+      "reason": "Pearson withdrew this AS qualification; last assessment opportunity in 2020."
+    },
+    {
+      "route": "as-level/law/aqa",
+      "source": "https://register-api.ofqual.gov.uk/api/Qualifications/6031008X",
+      "reason": "Former AQA AS qualification; not offered and no current cohort."
+    },
+    {
+      "route": "as-level/law/edexcel-ial",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/law-2015.html",
+      "reason": "Law YLA1 is a full International A Level, not an International AS."
+    },
+    {
+      "route": "as-level/media-studies/aqa",
+      "source": "https://register-api.ofqual.gov.uk/api/Qualifications/60322469",
+      "reason": "Former AQA AS qualification; not offered and no current cohort."
+    },
+    {
+      "route": "as-level/music/aqa",
+      "source": "https://register-api.ofqual.gov.uk/api/Qualifications/60183056",
+      "reason": "Former AQA AS qualification; not offered and no current cohort."
+    },
+    {
+      "route": "as-level/music/edexcel",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/as-changes-notice.html",
+      "reason": "Pearson withdrew this AS qualification; last assessment opportunity in 2020."
+    },
+    {
+      "route": "as-level/physical-education/aqa",
+      "source": "https://register-api.ofqual.gov.uk/api/Qualifications/60186318",
+      "reason": "Former AQA AS qualification; not offered and no current cohort."
+    },
+    {
+      "route": "as-level/physical-education/edexcel",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/as-changes-notice.html",
+      "reason": "Pearson withdrew this AS qualification; last assessment opportunity in 2020."
+    },
+    {
+      "route": "as-level/spanish/edexcel",
+      "source": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/as-changes-notice.html",
+      "reason": "Pearson withdrew this AS qualification; last assessment opportunity in 2020."
+    },
+    {
+      "route": "ib/religion-and-society/sl",
+      "source": "https://www.ibo.org/university-admission/latest-curriculum-updates/dp-religion-and-society-update/",
+      "reason": "Upcoming: first teaching August 2027; not yet in active catalogue."
+    },
+    {
+      "route": "igcse/business-studies/cambridge",
+      "source": "https://www.cambridgeinternational.org/Images/663781-syllabus-changes-international-.pdf",
+      "reason": "Cambridge 0450 / 0986 ended after the November 2026 sitting."
+    },
+    {
+      "route": "igcse/dutch-first-language/cambridge",
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/subjects/",
+      "reason": "Cambridge 0503 ended after the June 2019 sitting."
+    },
+    {
+      "route": "igcse/dutch-foreign-language/cambridge",
+      "source": "https://mes.govmu.org/mes/2020/syllabus_changes_y20.pdf#page=13",
+      "reason": "Cambridge 0515 ended after the June 2021 sitting."
+    },
+    {
+      "route": "igcse/india-studies/cambridge",
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/subjects/",
+      "reason": "Cambridge 0447 ended after the June 2019 sitting."
+    },
+    {
+      "route": "igcse/physical-science/cambridge",
+      "source": "https://www.cambridgeinternational.org/Images/663781-syllabus-changes-international-.pdf",
+      "reason": "Cambridge 0652 ended after the November 2026 sitting."
+    },
+    {
+      "route": "igcse/portuguese-foreign-language/cambridge",
+      "source": "https://mes.govmu.org/mes/2020/syllabus_changes_y20.pdf#page=13",
+      "reason": "Cambridge 0540 ended after the June 2021 sitting."
+    },
+    {
+      "route": "o-level/business-studies/cambridge",
+      "source": "https://www.cambridgeinternational.org/Images/663781-syllabus-changes-international-.pdf",
+      "reason": "Cambridge 7115 ended after the November 2026 sitting."
+    }
+  ],
+  "specifications": {
+    "a-level/accounting/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/4d3d81453c58c69d8a821b30e08e5f87aa76fad9.pdf"
+        }
+      ]
+    },
+    "a-level/biology/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/975bc7a717dc208919a154cb346c82e4e3618871.pdf"
+        }
+      ]
+    },
+    "a-level/business/aqa": {
+      "source": "https://www.aqa.org.uk/subjects/business/as-level/business-7137/specification",
+      "docs": [
+        {
+          "label": "Current AQA Business — 7138, teaching from September 2026",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/48dab3a84bc6cce76b4483b77516ab3a3edf3c77.pdf"
+        }
+      ]
+    },
+    "a-level/business/ocr": {
+      "source": "https://www.ocr.org.uk/qualifications/as-and-a-level/",
+      "docs": [
+        {
+          "label": "H436 — first teaching September 2026",
+          "url": "https://www.ocr.org.uk/Images/716172-specification-accredited-a-level-gce-business-h436.pdf"
+        },
+        {
+          "label": "H431 — final assessment summer 2027",
+          "url": "https://www.ocr.org.uk/Images/170837-specification-accredited-a-level-gce-business-h431.pdf"
+        }
+      ]
+    },
+    "a-level/business/oxfordaqa": {
+      "source": "https://www.oxfordaqa.com/qualification/international-as-a-level-business/",
+      "docs": [
+        {
+          "label": "Revised International Business — 9725 (first AS exams June 2027)",
+          "url": "https://www.oxfordaqa.com/wp-content/uploads/2026/09/oxfordaqa-a-level-business-specification-revised.pdf"
+        }
+      ]
+    },
+    "a-level/chemistry/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/973606f23930d71231deed8180ee15c17d464b92.pdf"
+        }
+      ]
+    },
+    "a-level/english-literature/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "English Literature A — 7711 / 7712",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/24ff41cf3bd007017d65d90658b4a314af38cb9b.pdf"
+        },
+        {
+          "label": "English Literature B — 7716 / 7717",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/cde8a6da12737374d5c875d798d897cd0e078842.pdf"
+        }
+      ]
+    },
+    "a-level/french/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/3878aa8e0add736eacb76a8f1530b3af7cff44a4.pdf"
+        }
+      ]
+    },
+    "a-level/law/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/3ae0fa391f950da3efb2d0e9d6acec735d71b3a6.pdf"
+        }
+      ]
+    },
+    "a-level/life-and-health-sciences/ccea": {
+      "source": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016",
+      "docs": [
+        {
+          "label": "CCEA Life and Health Sciences — Single and Double Award",
+          "url": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Life%20and%20Health%20Sciences%20%282016%29/GCE%20Life%20and%20Health%20Sciences%20%282016%29-specification-Standard_0.pdf"
+        },
+        {
+          "label": "CCEA course page (View Specification PDF)",
+          "url": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+        }
+      ]
+    },
+    "a-level/philosophy/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/78b40a468c0ddd93b38323c8465f3449f7e1a0a4.pdf"
+        }
+      ]
+    },
+    "a-level/physical-education/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/ac0993cafe5952fb8a486440e0ee643fd66c4b7d.pdf"
+        }
+      ]
+    },
+    "a-level/physics/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/85944e7114a6a88e8a769b108949133ce30d3cba.pdf"
+        }
+      ]
+    },
+    "a-level/politics/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/16213add5da9bf2e76a6c9c02037976c7420fd82.pdf"
+        }
+      ]
+    },
+    "a-level/psychology/ocr": {
+      "source": "https://www.ocr.org.uk/qualifications/as-and-a-level/",
+      "docs": [
+        {
+          "label": "H567 — final assessment summer 2028",
+          "url": "https://www.ocr.org.uk/Images/171732-specification-accredited-a-level-gce-psychology-h567.pdf"
+        },
+        {
+          "label": "H569 — upcoming: first teaching September 2027",
+          "url": "https://www.ocr.org.uk/Images/711951-specification-a-level-gce-psychology-h569.pdf"
+        }
+      ]
+    },
+    "a-level/sociology/ocr": {
+      "source": "https://www.ocr.org.uk/qualifications/as-and-a-level/",
+      "docs": [
+        {
+          "label": "H580 — final assessment summer 2028",
+          "url": "https://www.ocr.org.uk/Images/170212-specification-accredited-a-level-gce-sociology.pdf"
+        },
+        {
+          "label": "H583 — upcoming: first teaching September 2027",
+          "url": "https://www.ocr.org.uk/Images/758593-specification-a-level-gce-sociology-h583.pdf"
+        }
+      ]
+    },
+    "a-level/urdu/cambridge": {
+      "source": "https://www.cambridgeinternational.org/Images/663781-syllabus-changes-international-.pdf",
+      "docs": [
+        {
+          "label": "Cambridge Urdu — 9866 (2027 to 2029)",
+          "url": "https://www.cambridgeinternational.org/Images/719330-2027-2029-syllabus.pdf"
+        },
+        {
+          "label": "Archived Urdu Pakistan only — 9686 (final November 2026)",
+          "url": "https://www.cambridgeinternational.org/Images/664551-2025-2026-syllabus.pdf"
+        }
+      ]
+    },
+    "as-level/biology/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/975bc7a717dc208919a154cb346c82e4e3618871.pdf"
+        }
+      ]
+    },
+    "as-level/business/aqa": {
+      "source": "https://www.aqa.org.uk/subjects/business/as-level/business-7137/specification",
+      "docs": [
+        {
+          "label": "Current AQA Business — 7137, teaching from September 2026",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/48dab3a84bc6cce76b4483b77516ab3a3edf3c77.pdf"
+        }
+      ]
+    },
+    "as-level/business/oxfordaqa": {
+      "source": "https://www.oxfordaqa.com/qualification/international-as-a-level-business/",
+      "docs": [
+        {
+          "label": "Revised International Business — 9725 (first AS exams June 2027)",
+          "url": "https://www.oxfordaqa.com/wp-content/uploads/2026/09/oxfordaqa-a-level-business-specification-revised.pdf"
+        }
+      ]
+    },
+    "as-level/chemistry/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/973606f23930d71231deed8180ee15c17d464b92.pdf"
+        }
+      ]
+    },
+    "as-level/english-literature/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "English Literature A — 7711 / 7712",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/24ff41cf3bd007017d65d90658b4a314af38cb9b.pdf"
+        },
+        {
+          "label": "English Literature B — 7716 / 7717",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/cde8a6da12737374d5c875d798d897cd0e078842.pdf"
+        }
+      ]
+    },
+    "as-level/french/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/61ca49218462166b14ab184d1bc38d4c3faf13d3.pdf"
+        }
+      ]
+    },
+    "as-level/life-and-health-sciences/ccea": {
+      "source": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016",
+      "docs": [
+        {
+          "label": "CCEA Life and Health Sciences — Single and Double Award",
+          "url": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Life%20and%20Health%20Sciences%20%282016%29/GCE%20Life%20and%20Health%20Sciences%20%282016%29-specification-Standard_0.pdf"
+        },
+        {
+          "label": "CCEA course page (View Specification PDF)",
+          "url": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+        }
+      ]
+    },
+    "as-level/physics/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/85944e7114a6a88e8a769b108949133ce30d3cba.pdf"
+        }
+      ]
+    },
+    "as-level/religious-studies/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=as-and-a-levels",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/4885999d516c135ef928acf74b6a5a73b4242a74.pdf"
+        }
+      ]
+    },
+    "as-level/urdu/cambridge": {
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=36",
+      "docs": [
+        {
+          "label": "Current regional syllabus information — 8686, Mauritius",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=36"
+        },
+        {
+          "label": "Archived general syllabus — 8686 (2025–2026)",
+          "url": "https://www.cambridgeinternational.org/Images/664531-2025-2026-syllabus.pdf"
+        }
+      ]
+    },
+    "gcse/bengali/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/834b519a47ec60ac3f6073f55304def837b931bd.pdf"
+        }
+      ]
+    },
+    "gcse/chemistry/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/4b1d5e819ad08a3b6d2ee6d8ed3514487c2255b4.pdf"
+        }
+      ]
+    },
+    "gcse/classical-greek/ocr": {
+      "source": "https://www.ocr.org.uk/qualifications/gcse/classical-greek-j292-from-2016/",
+      "docs": [
+        {
+          "label": "J292 — teaching from 2026, first assessment 2028",
+          "url": "https://www.ocr.org.uk/Images/220700-specification-accredited-gcse-classical-greek-j292.pdf"
+        },
+        {
+          "label": "J292 outgoing syllabus — final assessment summer 2027",
+          "url": "https://www.ocr.org.uk/Images/758985-old-classical-greek-specification-final-assessment-summer-2027.pdf"
+        }
+      ]
+    },
+    "gcse/combined-science/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Combined Science: Trilogy — 8464",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/a18ef3788335dcf75e16c61df6a5149710ec04e8.pdf"
+        },
+        {
+          "label": "Combined Science: Synergy — 8465",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/22f757f3e21d8bebb3fc074d8b8445b848b1516e.pdf"
+        }
+      ]
+    },
+    "gcse/computer-science/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/15f5a15d9ab5ac838e929ca0d4eb5c8b15382b99.pdf"
+        }
+      ]
+    },
+    "gcse/engineering/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/cfadfd77ebf8e86de2db7a72ae48a97f7a123b84.pdf"
+        }
+      ]
+    },
+    "gcse/french/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/5f30011c5678f09ec900e9ad0cd2db2a826d5f88.pdf"
+        }
+      ]
+    },
+    "gcse/hebrew-modern/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/c71a5efa7e19e58d6343fba10c6c1db0eaea38e6.pdf"
+        }
+      ]
+    },
+    "gcse/mathematics/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/85a92f2f959e9e0d0350e6cfea08c94d9bf1d369.pdf"
+        }
+      ]
+    },
+    "gcse/music/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/66b7e36139df9ef9cd8581504eccfa3ce8516848.pdf"
+        }
+      ]
+    },
+    "gcse/physical-education/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "docs": [
+        {
+          "label": "Official full-course specification",
+          "url": "https://www.eduqas.co.uk/media/ukinjoyx/eduqas-gcse-physical-education-spec-from-2016-e-02-10-20.pdf"
+        },
+        {
+          "label": "GCSE Physical Education short course — C555QT",
+          "url": "https://www.eduqas.co.uk/media/515d3asq/eduqas-gcse-pe-short-spec-from-2017-e-02-10-2020.pdf"
+        }
+      ]
+    },
+    "gcse/religious-studies/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Religious Studies A — 8062",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/ab272d86486eb6b391a2c33de9072a5031e0f584.pdf"
+        },
+        {
+          "label": "Religious Studies B — 8063",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/f0f194923c99a953c37bc8d8af692a81c323dd0b.pdf"
+        },
+        {
+          "label": "Religious Studies Short Course — 8061",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/b6c45a33591d263b2931b5134ee1a52dd4c71379.pdf"
+        }
+      ]
+    },
+    "gcse/religious-studies/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "docs": [
+        {
+          "label": "Official full-course specification",
+          "url": "https://www.eduqas.co.uk/media/w42hvhgp/eduqas-gcse-rs-spec-full-from-2016-e-1109.pdf"
+        },
+        {
+          "label": "GCSE Religious Studies short course — C125P1–P5",
+          "url": "https://www.eduqas.co.uk/media/xqlaj4yq/eduqas-gcse-rs-spec-short-from-2016-e-1609.pdf"
+        }
+      ]
+    },
+    "gcse/religious-studies/ocr": {
+      "source": "https://www.ocr.org.uk/qualifications/gcse/religious-studies-j625-j125-from-2016/",
+      "docs": [
+        {
+          "label": "GCSE Religious Studies (full course) — J625",
+          "url": "https://www.ocr.org.uk/Images/240547-specification-accredited-gcse-religious-studies-j625.pdf"
+        },
+        {
+          "label": "GCSE Religious Studies (short course) — J125",
+          "url": "https://www.ocr.org.uk/Images/240624-specification-accredited-gcse-religious-studies-short-course-j125.pdf"
+        }
+      ]
+    },
+    "gcse/urdu/aqa": {
+      "source": "https://www.aqa.org.uk/qualifications?level=gcse",
+      "docs": [
+        {
+          "label": "Current AQA specification",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/bb5d99753401d0e1c08dd1749da041ed16dd556f.pdf"
+        }
+      ]
+    },
+    "ib/history/hl": {
+      "source": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/history/",
+      "docs": [
+        {
+          "label": "IB History guide — current assessments through 2027",
+          "url": "https://xmltwo.ibo.org/publications/EAD/2026_EN/GR3/GR3-Hist_EN.pdf"
+        },
+        {
+          "label": "IB History guide — first assessment 2028",
+          "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/history-guide-en-2028.pdf"
+        }
+      ]
+    },
+    "ib/history/sl": {
+      "source": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/history/",
+      "docs": [
+        {
+          "label": "IB History guide — current assessments through 2027",
+          "url": "https://xmltwo.ibo.org/publications/EAD/2026_EN/GR3/GR3-Hist_EN.pdf"
+        },
+        {
+          "label": "IB History guide — first assessment 2028",
+          "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/history-guide-en-2028.pdf"
+        }
+      ]
+    },
+    "igcse/arabic-first-language/cambridge": {
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/subjects/",
+      "docs": [
+        {
+          "label": "Arabic First Language (A*–G) — 0508",
+          "url": "https://www.cambridgeinternational.org/Images/719278-2027-2029-syllabus.pdf"
+        }
+      ]
+    },
+    "igcse/computer-science/oxfordaqa": {
+      "source": "https://www.oxfordaqa.com/subjects/",
+      "docs": [
+        {
+          "label": "Current syllabus — 9210",
+          "url": "https://www.oxfordaqa.com/wp-content/uploads/2026/06/oxfordaqa-gcse-computer-science-specification.pdf"
+        },
+        {
+          "label": "Upcoming syllabus — 9212, teaching from September 2027",
+          "url": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-gcse-computer-science-9212-specification.pdf"
+        }
+      ]
+    },
+    "igcse/english-literature-in-english/oxfordaqa": {
+      "source": "https://www.oxfordaqa.com/subjects/english/",
+      "docs": [
+        {
+          "label": "Revised English Literature — 9275 (teaching from September 2026)",
+          "url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-englishliterature-specification_9275.pdf"
+        },
+        {
+          "label": "Outgoing English Literature — 9275 (last exams November 2027)",
+          "url": "https://www.oxfordaqa.com/wp-content/uploads/2026/10/oxfordaqa-international-gcse-english-literature-specification-2018.pdf"
+        }
+      ]
+    },
+    "igcse/mathematics/oxfordaqa": {
+      "source": "https://www.oxfordaqa.com/subjects/",
+      "docs": [
+        {
+          "label": "Current syllabus — 9260",
+          "url": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-mathematics-specification.pdf"
+        },
+        {
+          "label": "Upcoming syllabus — 9233, teaching from September 2027",
+          "url": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-gcse-mathematics-specification.pdf"
+        }
+      ]
+    },
+    "level-3/criminology/wjec": {
+      "source": "https://www.wjec.co.uk/qualifications/criminology-level-3/",
+      "docs": [
+        {
+          "label": "Official Applied Certificate specification",
+          "url": "https://www.wjec.co.uk/media/idud4xvm/wjec-applied-certificate-in-criminology-spec.pdf"
+        },
+        {
+          "label": "Official Applied Diploma specification",
+          "url": "https://www.wjec.co.uk/media/mwbpppfn/wjec-applied-diploma-in-criminology-spec.pdf"
+        }
+      ]
+    },
+    "o-level/arabic/cambridge": {
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=9",
+      "docs": [
+        {
+          "label": "Current regional syllabus information — 3180 (Mauritius)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=9"
+        },
+        {
+          "label": "Current regional syllabus information — 3180 (Brunei)",
+          "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4107&section=5"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "a-level/business/oxfordaqa": {
+      "text": "The outgoing 9625 A Level has its final ordinary assessment in June 2027. The 9725 A Level is first assessed in June 2028.",
+      "source": "https://www.oxfordaqa.com/subjects/"
+    },
+    "a-level/design-and-textiles/cambridge": {
+      "text": "This Cambridge syllabus (9631) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=42"
+    },
+    "a-level/electronics/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "a-level/film-studies/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "a-level/food-studies/cambridge": {
+      "text": "This Cambridge syllabus (9336) is available to eligible centres in Brunei and Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4107&section=9"
+    },
+    "a-level/geology/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "a-level/hindi/cambridge": {
+      "text": "This Cambridge syllabus (9687) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=46"
+    },
+    "a-level/marathi/cambridge": {
+      "text": "This Cambridge syllabus (9688) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=47"
+    },
+    "a-level/telugu/cambridge": {
+      "text": "This Cambridge syllabus (9690) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=48"
+    },
+    "as-level/business/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/business/oxfordaqa": {
+      "text": "The outgoing 9625 AS is resit-only in January 2027. The current 9725 AS is first assessed in June 2027.",
+      "source": "https://www.oxfordaqa.com/subjects/"
+    },
+    "as-level/computer-science/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/economics/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/electronics/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "as-level/english-language-and-literature/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/english-language/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/english-literature/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/film-studies/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "as-level/french/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/geography/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/geology/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "as-level/german/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/hindi-literature/cambridge": {
+      "text": "This Cambridge syllabus (8675) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=34"
+    },
+    "as-level/hindi/cambridge": {
+      "text": "This Cambridge syllabus (8687) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=37"
+    },
+    "as-level/marathi/cambridge": {
+      "text": "This Cambridge syllabus (8688) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38616"
+    },
+    "as-level/physical-education/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/spanish/eduqas": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "Outgoing qualification. Final AS assessment in summer 2027, with no resit opportunity."
+    },
+    "as-level/telugu/cambridge": {
+      "text": "This Cambridge syllabus (8690) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=39"
+    },
+    "as-level/urdu/cambridge": {
+      "text": "From 2027, this AS Urdu syllabus is offered in the Mauritius November series. Cambridge publishes the regional syllabus on its official support page.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=36"
+    },
+    "gcse/applied-science-double-award/wjec": {
+      "source": "https://www.wjec.co.uk/media/3zfnglvm/028-wjec-gcse-resit-opportunities.pdf",
+      "text": "Outgoing course: final ordinary assessments in 2027. Check the exam board update for eligibility for any later resit."
+    },
+    "gcse/applied-science-single-award/wjec": {
+      "source": "https://www.wjec.co.uk/media/3zfnglvm/028-wjec-gcse-resit-opportunities.pdf",
+      "text": "Outgoing course: final ordinary assessments in 2027. Check the exam board update for eligibility for any later resit."
+    },
+    "gcse/combined-science/wjec": {
+      "source": "https://www.wjec.co.uk/media/3zfnglvm/028-wjec-gcse-resit-opportunities.pdf",
+      "text": "Outgoing course: final ordinary assessments in 2027. Check the exam board update for eligibility for any later resit."
+    },
+    "gcse/electronics/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "gcse/film-studies/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "gcse/geology/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "gcse/latin/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "gcse/mathematics-numeracy/wjec": {
+      "source": "https://www.wjec.co.uk/qualifications/mathematics-gcse-legacy/",
+      "text": "Legacy course, resit only. January and June 2027 resits are subject to demand."
+    },
+    "gcse/mathematics/wjec": {
+      "source": "https://www.wjec.co.uk/qualifications/mathematics-gcse-legacy/",
+      "text": "Legacy course, resit only. The proposed last Mathematics resit is in June 2027, subject to demand. The new Mathematics and Numeracy Double Award is listed separately."
+    },
+    "gcse/sociology/wjec": {
+      "source": "https://www.eduqas.co.uk/media/egglngwn/entry-procedures-and-coding-information-novemember-v4-21226.pdf",
+      "text": "This is the Eduqas qualification designated for use in Wales, not a separate WJEC specification."
+    },
+    "gcse/welsh-literature/wjec": {
+      "source": "https://www.wjec.co.uk/media/3zfnglvm/028-wjec-gcse-resit-opportunities.pdf",
+      "text": "Outgoing course. January 2027 is a conditional resit opportunity; check eligibility with your centre."
+    },
+    "igcse/arabic-9-1/cambridge": {
+      "text": "This is Cambridge Arabic (9–1) 7180, separate from First Language Arabic 0508.",
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-arabic-9-1-7180/"
+    },
+    "igcse/arabic-first-language/cambridge": {
+      "text": "Cambridge’s current First Language route is graded A*–G (0508). The separate Arabic (9–1) qualification is 7180. The previous 9–1 First Language syllabus (7184) ended in November 2026.",
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-arabic-first-language-0508/"
+    },
+    "level-2/event-operations/wjec": {
+      "text": "Resit only. The final resit opportunity is January 2027.",
+      "source": "https://www.wjec.co.uk/media/lmwjwv01/september-newsletter-l1-2-event-operations.pdf"
+    },
+    "level-2/global-business-communication-french/wjec": {
+      "text": "Outgoing course. Final assessment in summer 2027.",
+      "source": "https://www.wjec.co.uk/media/pnfptqpi/newsletter_september26_wjec_mfl_gcse_gce_final.pdf#page=5"
+    },
+    "level-2/global-business-communication-german/wjec": {
+      "text": "Outgoing course. Final assessment in summer 2027.",
+      "source": "https://www.wjec.co.uk/media/pnfptqpi/newsletter_september26_wjec_mfl_gcse_gce_final.pdf#page=5"
+    },
+    "level-2/global-business-communication-spanish/wjec": {
+      "text": "Outgoing course. Final assessment in summer 2027.",
+      "source": "https://www.wjec.co.uk/media/pnfptqpi/newsletter_september26_wjec_mfl_gcse_gce_final.pdf#page=5"
+    },
+    "level-2/tourism-vocational-award/wjec": {
+      "text": "Outgoing course. The last new start date was September 2026, with final awards in 2028.",
+      "source": "https://www.wjec.co.uk/media/wqwcqxv0/l1-2-tourism-cpd-q_a.pdf#page=3"
+    },
+    "level-3/applied-general-business/aqa": {
+      "text": "Resit only. The final assessment opportunity for existing learners is June 2027.",
+      "source": "https://www.aqa.org.uk/news/update-on-the-end-date-for-applied-general-business"
+    },
+    "level-3/applied-general-science/aqa": {
+      "text": "Resit only. The final assessment opportunity for existing learners is June 2027.",
+      "source": "https://www.aqa.org.uk/news/update-on-end-date-for-applied-general-science"
+    },
+    "level-3/art-and-design-diploma-legacy-cohorts/ual": {
+      "text": "Outgoing UAL qualification for existing cohorts only. This is separate from Applied General Art and Design.",
+      "source": "https://www.arts.ac.uk/partnerships/ual-awarding-body/qualifications/art-and-design/level-3-diploma-and-extended-diploma-in-art-and-design"
+    },
+    "level-3/t-level-building-services-engineering-for-construction-legacy-cohort/city-and-guilds": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://www.cityandguilds.com/tlevels/construction-bse"
+    },
+    "level-3/t-level-design-surveying-and-planning-for-construction-legacy-cohort/edexcel": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/design-surveying-and-planning.html"
+    },
+    "level-3/t-level-digital-business-services-legacy-cohort/ncfe": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-digital-business-services-level-3-delivered-b-1270"
+    },
+    "level-3/t-level-digital-production-design-and-development-legacy-cohort/edexcel": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/digital-production-design-and-development.html"
+    },
+    "level-3/t-level-digital-support-services-legacy-cohort/ncfe": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-digital-support-services-level-3-delivered-by-1711"
+    },
+    "level-3/t-level-education-and-early-years-legacy-cohort/ncfe": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-education-and-early-years-level-3-delivered-b-377"
+    },
+    "level-3/t-level-finance/edexcel": {
+      "text": "Existing cohorts only. The last new enrolments were in September 2026. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://qualifications.pearson.com/en/qualifications/t-levels/finance.html"
+    },
+    "level-3/t-level-health-legacy-cohort/ncfe": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-health-level-3-delivered-by-ncfe-1644"
+    },
+    "level-3/t-level-healthcare-science-legacy-cohort/ncfe": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-healthcare-science-level-3-delivered-by-ncfe-313"
+    },
+    "level-3/t-level-onsite-construction-legacy-cohort/city-and-guilds": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/construction/construction/8711-t-level-technical-qualification-in-onsite-construction"
+    },
+    "level-3/t-level-science-legacy-cohort/ncfe": {
+      "text": "This technical qualification is for existing cohorts only and is closed to new learners. The linked specification covers the technical qualification, not the industry placement.",
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-science-level-3-delivered-by-ncfe-883"
+    },
+    "o-level/arabic/cambridge": {
+      "text": "The general Cambridge 3180 syllabus ended in November 2026. Regional sittings continue for eligible centres in Mauritius and Brunei.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=9"
+    },
+    "o-level/design-and-communication/cambridge": {
+      "text": "Mauritius-only syllabus. The last Cambridge assessment for this syllabus is November 2027.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=28"
+    },
+    "o-level/design-and-technology/cambridge": {
+      "text": "This Cambridge syllabus (6043) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=27"
+    },
+    "o-level/english-as-a-second-language/cambridge": {
+      "text": "This Cambridge syllabus (1158) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=3"
+    },
+    "o-level/enterprise/cambridge": {
+      "text": "This Cambridge syllabus (4054) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=20"
+    },
+    "o-level/french-literature/cambridge": {
+      "text": "This Cambridge syllabus (2020) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=4"
+    },
+    "o-level/french/cambridge": {
+      "text": "This Cambridge syllabus (3014) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=8"
+    },
+    "o-level/hindi/cambridge": {
+      "text": "This Cambridge syllabus (3201) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=11"
+    },
+    "o-level/literature-in-hindi/cambridge": {
+      "text": "This Cambridge syllabus (2026) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=5"
+    },
+    "o-level/marathi/cambridge": {
+      "text": "This Cambridge syllabus (3218) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=16"
+    },
+    "o-level/modern-standard-chinese/cambridge": {
+      "text": "This Cambridge syllabus (3252) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=17"
+    },
+    "o-level/physical-education/cambridge": {
+      "text": "This Cambridge syllabus (5016) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=21"
+    },
+    "o-level/telugu/cambridge": {
+      "text": "This Cambridge syllabus (3214) is available to eligible centres in Mauritius.",
+      "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=14"
+    }
+  }
+}

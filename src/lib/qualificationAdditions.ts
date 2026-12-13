@@ -1,3 +1,4 @@
+import { currentQualificationAdditions } from "./currentQualifications";
 import data from "./paperArchives/qualification-catalog-additions.json";
 
 type AddedQualification = {
@@ -9,4 +10,4 @@ type AddedQualification = {
   syllabusCode?: string;
 };
 
-export const addedQualifications: ReadonlyArray<AddedQualification> = data;
+export const addedQualifications: ReadonlyArray<AddedQualification> = [...currentQualificationAdditions, ...data];

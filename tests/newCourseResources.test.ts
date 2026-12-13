@@ -41,8 +41,8 @@ test("catalogue audit adds verified legacy originals and keeps active syllabuses
   const camSpec = getSpecificationDocs("a-level", "biology", "cambridge");
   assert.match(camSpec[0].url, /664560-2025-2027/);
   assert.ok(camSpec.some(d=>d.url.includes("744622-2028")));
-  assert.ok(getSpecificationDocs("as-level","accounting","aqa")[0].label.includes("Archived AQA AS"));
-  assert.ok(getSpecificationDocs("as-level","law","aqa").some(d=>d.label.includes("not the AS specification")));
+  assert.equal(getSpecificationDocs("as-level","accounting","aqa").length, 0);
+  assert.equal(getSpecificationDocs("as-level","law","aqa").length, 0);
   const ccea = getExactPastPapers("gcse","biology","ccea")!;
   assert.equal(ccea.papers.filter(p=>p.legacy&&p.code?.startsWith("GBY")).length,9);
 });
@@ -58,8 +58,8 @@ test("specific course downloads take priority over landing pages without losing 
     assert.match(getSpecificationDocs(stage,"religious-studies","ccea")[0].url,/\/Specifications\/GCE\//);
     assert.match(getSpecificationDocs(stage,"chinese","oxfordaqa")[0].url,/oxfordaqa-international-alevel-chinese-specification\.pdf$/);
     const business=getSpecificationDocs(stage,"business","aqa");
-    assert.ok(business[0].label.includes("7131/7132"));
-    assert.ok(business[1].label.includes("7137/7138"));
+    assert.match(business[0].label, stage === "as-level" ? /7137/ : /7138/);
+    if (stage === "as-level") assert.ok(!business.some(d=>d.label.includes("7131")));
   }
   assert.match(getSpecificationDocs("igcse","chinese-mandarin-foreign-language","edexcel")[0].url,/9781446944516-ig-chinese\.pdf$/);
   const maths = getSpecificationDocs("igcse", "mathematics", "oxfordaqa");
@@ -68,7 +68,7 @@ test("specific course downloads take priority over landing pages without losing 
   assert.ok(comp[0].label.includes("9210") && comp[1].label.includes("9212"));
   assert.match(getSpecificationDocs("igcse","additional-mathematics","oxfordaqa")[0].url,/additional-mathematics-specification\.pdf$/);
   assert.ok(!getSpecificationDocs("igcse","additional-mathematics","oxfordaqa").some(d=>d.url.endsWith("-xxxx/")));
-  assert.match(getSpecificationDocs("as-level","french","edexcel")[0].label,/AS course was withdrawn/);
+  assert.equal(getSpecificationDocs("as-level","french","edexcel").length, 0);
 });
 
 test("verified Pearson IAL variants stay separate, in the right stage, and outbound-only", () => {
@@ -104,11 +104,46 @@ test("IB lists only verified levels while linking each named language to its sha
   assert.equal(getExactPastPapers("ib","english-a-literature","hl")?.papers.length,0);
 });
 
-test("Edexcel AS Art and Design links the standalone 8-series specification", () => {
-  const as=getSpecificationDocs("as-level","art-and-design","edexcel");
-  const full=getSpecificationDocs("a-level","art-and-design","edexcel");
-  assert.match(as[0].url,/8FA0\.pdf$/);
-  assert.match(full[0].url,/gce-a-level-art-and-design-specification-issue-4\.pdf$/);
-  assert.notEqual(as[0].url,full[0].url);
-  assert.match(getSpecificationDocs("as-level","english-language-and-literature","aqa")[0].url,/7706-7707/);
+test("withdrawn Edexcel AS Art and Design leaves the A Level course and source archive intact", async () => {
+  const historical = await import("../src/lib/paperArchives/archived-as-spec-downloads.json");
+  assert.match(historical.default["as-level/art-and-design/edexcel"][0].url, /8FA0\.pdf$/);
+  assert.deepEqual(getSpecificationDocs("as-level", "art-and-design", "edexcel"), []);
+  assert.match(getSpecificationDocs("a-level", "art-and-design", "edexcel")[0].url, /gce-a-level-art-and-design-specification-issue-4\.pdf$/);
+});
+
+test("reviewed catalogue lists active routes, retains regional cohorts and excludes BTECs", async () => {
+  const { allSubjectsForLevel, examBoardsFor, levelLabels, resolveSubjectForLevel, slugify, OTHER_SUBJECTS_LABEL } = await import("../src/lib/subjects");
+  const { currentQualificationAdditions, retiredQualifications } = await import("../src/lib/currentQualifications");
+  const routes = new Set<string>();
+  for (const level of Object.keys(levelLabels) as (keyof typeof levelLabels)[]) {
+    for (const name of allSubjectsForLevel(level)) {
+      if (name === OTHER_SUBJECTS_LABEL) continue;
+      const slug = slugify(name);
+      assert.doesNotMatch(name, /BTEC/i);
+      assert.equal(resolveSubjectForLevel(level, slug), name);
+      const options = examBoardsFor(level, name);
+      assert.ok(options.length, `${level}/${slug}`);
+      for (const { code } of options) {
+        const route = `${level}/${slug}/${code}`;
+        assert.ok(!routes.has(route), route);
+        routes.add(route);
+        assert.ok(getSpecificationDocs(level, slug, code).some(doc => URL.canParse(doc.url)), route);
+      }
+    }
+  }
+  for (const row of retiredQualifications) {
+    assert.ok(!routes.has(row.route), row.route);
+    assert.ok(URL.canParse(row.source));
+  }
+  for (const row of currentQualificationAdditions) {
+    assert.ok(routes.has(`${row.level}/${slugify(row.subject)}/${row.board.code}`), row.subject);
+  }
+  assert.ok(routes.has("o-level/arabic/cambridge"));
+  assert.ok(routes.has("a-level/food-studies/cambridge"));
+  assert.ok(routes.has("as-level/health-and-social-care-and-childcare/wjec"));
+  assert.ok(routes.has("igcse/arabic-9-1/cambridge"));
+  assert.ok(!routes.has("igcse/physical-science/cambridge"));
+  assert.ok(!routes.has("ib/religion-and-society/sl"));
+  assert.match(getSpecificationDocs("a-level","urdu","cambridge")[0].label,/9866/);
+  assert.match(getSpecificationDocs("gcse","religious-studies","ocr")[1].label,/J125/);
 });

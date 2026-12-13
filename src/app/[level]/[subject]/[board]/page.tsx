@@ -1,3 +1,4 @@
+import { getQualificationNote } from "@/lib/currentQualifications";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
 import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
 import { ArrowRight, LockKeyhole } from "lucide-react";
@@ -184,6 +185,7 @@ export default async function SubjectBoardPage({
     { label: "Grade Boundaries", href: gradeBoundariesHref, kind: "link" },
   ];
   const cardStyle = "flex flex-col rounded-2xl border p-5";
+  const qualificationNote = getQualificationNote(level, subject, board);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
@@ -202,6 +204,13 @@ export default async function SubjectBoardPage({
         <ExamBoardSwitcher level={level} subject={subject} board={board} />
         <SubjectStudyActions subject={studySubject} label="Subject overview" />
       </div>
+
+      {qualificationNote && (
+        <p className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
+          {qualificationNote.text}{" "}
+          <a href={qualificationNote.source} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">Exam board update</a>
+        </p>
+      )}
 
       <section className="mt-10" aria-labelledby="content-structure-heading">
         <h2
