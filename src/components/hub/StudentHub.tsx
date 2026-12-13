@@ -85,7 +85,7 @@ function Garden({ studiedDays, compact = false }: { studiedDays: number; compact
 }
 function SubjectLinks({ view, subjects, onAdd }: { view: "practice" | "papers" | "cards"; subjects: StudySubject[]; onAdd: () => void }) {
   const options = {
-    practice: ["Practice", "Choose a subject to open its topical questions. New question sets will appear as they’re published.", "topical-questions", "Browse topic questions"],
+    practice: ["Topic Practice", "Choose a subject to try original exam-style questions. For questions from past papers, look for Question Bank on the subject page.", "topic-practice", "Open Topic Practice"],
     papers: ["Past papers", "Open the full paper archive for one of your subjects, with its filters, mark schemes and timer.", "past-papers", "Open past papers"],
     cards: ["Flashcards", "Jump to flashcards for one of your subjects. Decks appear on the subject page as they’re published.", "flashcards", "Open flashcards"],
   } as const;

@@ -1,4 +1,4 @@
-export const cellBiologyPilotPath = "/gcse/biology/aqa/topical-questions";
+export const cellBiologyPilotPath = "/gcse/biology/aqa/topic-practice";
 
 export const cellBiologyTopics = {
   structure: "Cell structure and microscopy",

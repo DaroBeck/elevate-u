@@ -127,7 +127,8 @@ export async function saveSchemeAndSync(input: {
       "revision-notes",
       "course",
       "subject-mastery",
-      "topical-questions",
+      "question-bank",
+      "topic-practice",
       "scheme",
     ]) {
       revalidatePath(`/staff/${p}`);

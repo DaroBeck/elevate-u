@@ -22,11 +22,15 @@ export function TopicalQuestionsView({
   subjectName,
   boardName,
   studySubject,
+  label,
+  emptyMessage,
 }: {
   data: TopicalQuestions;
   subjectName: string;
   boardName: string;
   studySubject?: StudySubject;
+  label: string;
+  emptyMessage: string;
 }) {
   const flat = useMemo(() => flattenTqSubtopics(data), [data]);
   const studyItems = useMemo(() => flat.map(x => ({ id: x.topic.id + "/" + x.sub.id, title: x.sub.title })), [flat]);
@@ -50,7 +54,7 @@ export function TopicalQuestionsView({
     return (
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
         <p className="text-sm text-secondary">
-          Topical questions are being added for this subject — check back soon.
+          {emptyMessage}
         </p>
       </div>
     );
@@ -112,7 +116,7 @@ export function TopicalQuestionsView({
           {current.sub.title}
         </h2>
         <p className="mt-1 text-sm text-secondary">
-          {boardName} {subjectName} — Topical Questions
+          {boardName} {subjectName} · {label}
         </p>
 
         {(() => {

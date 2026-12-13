@@ -29,10 +29,10 @@ export const contentTypes: ContentType[] = [
     description: "The complete past-paper archive with mark schemes.",
   },
   {
-    slug: "subject-mastery",
-    label: "Subject Mastery",
-    icon: BookOpen,
-    description: "A guided walkthrough of the full syllabus.",
+    slug: "question-bank",
+    label: "Question Bank",
+    icon: HelpCircle,
+    description: "Past paper questions organised by topic.",
   },
   {
     slug: "revision-notes",
@@ -53,10 +53,10 @@ export const contentTypes: ContentType[] = [
     description: "Visual maps linking topics and key concepts together.",
   },
   {
-    slug: "topical-questions",
-    label: "Topical Questions",
-    icon: HelpCircle,
-    description: "Practice questions organised by topic.",
+    slug: "topic-practice",
+    label: "Topic Practice",
+    icon: BookOpen,
+    description: "Original exam-style questions to test your knowledge by topic.",
   },
   {
     slug: "mock-papers",
@@ -88,7 +88,17 @@ export const gradeBoundariesContentType: ContentType = {
   description: "The grade boundaries for each exam series.",
 };
 
+// Keep existing bookmarks to the mastery experience working, without a grid card.
+const legacyMasteryContentType: ContentType = {
+  slug: "subject-mastery",
+  label: "Subject Mastery",
+  icon: BookOpen,
+  description: "A guided walkthrough of the full syllabus.",
+};
+
 export function findContentType(slug: string): ContentType | undefined {
   if (slug === gradeBoundariesContentType.slug) return gradeBoundariesContentType;
-  return contentTypes.find((content) => content.slug === slug);
+  if (slug === legacyMasteryContentType.slug) return legacyMasteryContentType;
+  const canonicalSlug = slug === "topical-questions" ? "question-bank" : slug;
+  return contentTypes.find((content) => content.slug === canonicalSlug);
 }

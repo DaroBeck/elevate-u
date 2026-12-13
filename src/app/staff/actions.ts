@@ -791,7 +791,8 @@ export async function saveTopicalQuestions(
     return { ok: false, message: describeSaveError(error) };
   }
 
-  revalidateSubjectResource(level, subjectSlug, boardCode, "topical-questions");
+  revalidateSubjectResource(level, subjectSlug, boardCode, "question-bank");
+  revalidateSubjectResource(level, subjectSlug, boardCode, "topic-practice");
   revalidatePath("/staff/topical-questions");
   return { ok: true, message: "Topical questions saved." };
 }

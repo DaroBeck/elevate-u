@@ -11,6 +11,8 @@ export type TqSet = {
   videoUrl?: string;
   // Old/legacy specification — shown under a separate heading on the page.
   legacy?: boolean;
+  // Unknown older sets stay in staff storage until their origin is confirmed.
+  sourceKind?: "past-paper" | "original";
 };
 export type TqSubtopic = { id: string; title: string; sets: TqSet[] };
 export type TqTopic = { id: string; title: string; subtopics: TqSubtopic[] };
@@ -65,6 +67,7 @@ export function parseTopicalTopics(value: unknown): TqTopic[] {
               }
             }
             if (q.legacy === true) set.legacy = true;
+            if (q.sourceKind === "past-paper" || q.sourceKind === "original") set.sourceKind = q.sourceKind;
             sets.push(set);
           }
         }
@@ -127,4 +130,16 @@ export function mergeOutline(
     }
   }
   return next;
+}
+
+export function onlyTopicalSource(data: TopicalQuestions, sourceKind: NonNullable<TqSet["sourceKind"]>): TopicalQuestions {
+  return {
+    topics: data.topics.map(topic => ({
+      ...topic,
+      subtopics: topic.subtopics.map(sub => ({
+        ...sub,
+        sets: sub.sets.filter(set => set.sourceKind === sourceKind && Boolean(set.questionPaper?.trim())),
+      })).filter(sub => sub.sets.length > 0),
+    })).filter(topic => topic.subtopics.length > 0),
+  };
 }

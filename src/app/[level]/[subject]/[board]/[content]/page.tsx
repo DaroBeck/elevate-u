@@ -3,7 +3,7 @@ import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
 import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   examBoardsFor,
   levelLabels,
@@ -25,6 +25,7 @@ import { PastPapersView } from "@/components/pastpapers/PastPapersView";
 import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
 import { getDisplayCourse } from "@/lib/courseStore";
 import { getDisplayTopicalQuestions } from "@/lib/topicalQuestionsStore";
+import { onlyTopicalSource } from "@/lib/topicalQuestions";
 import {
   getDisplayMastery,
   getUserCorrectQuestionIds,
@@ -78,7 +79,7 @@ export default async function SubjectContentPage({
   params: Promise<PageParams>;
   searchParams: Promise<{ item?: string | string[] }>;
 }) {
-  const { level, subject, board } = await params;
+  const { level, subject, board, content } = await params;
   const resolved = resolveParams(await params);
   if (!resolved) notFound();
 
@@ -94,7 +95,15 @@ export default async function SubjectContentPage({
   const isGradeBoundaries = contentType.slug === "grade-boundaries";
   const isRevisionNotes = contentType.slug === "revision-notes";
   const isCourse = contentType.slug === "full-course";
-  const isTopicalQuestions = contentType.slug === "topical-questions";
+  const isQuestionBank = contentType.slug === "question-bank";
+  const isTopicPractice = contentType.slug === "topic-practice";
+  if (content === "topical-questions") {
+    const query = await searchParams;
+    const isPilotBookmark = `/${level}/${subject}/${board}/topic-practice` === cellBiologyPilotPath &&
+      typeof query.item === "string" && /^q(?:[1-9]|1[0-2])$/.test(query.item);
+    if (isPilotBookmark) redirect(cellBiologyPilotPath + "?item=" + query.item);
+    redirect(`/${level}/${subject}/${board}/question-bank`);
+  }
   const hasCellBiologyPilot = "/" + [level, subject, board, contentType.slug].join("/") === cellBiologyPilotPath;
   const questionItem = hasCellBiologyPilot ? (await searchParams).item : undefined;
   const isSubjectMastery = contentType.slug === "subject-mastery";
@@ -107,8 +116,8 @@ export default async function SubjectContentPage({
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
   const course = isCourse ? await getDisplayCourse(level, subject, board) : null;
-  const topicalQuestions = isTopicalQuestions
-    ? await getDisplayTopicalQuestions(level, subject, board)
+  const topicalQuestions = isQuestionBank || isTopicPractice
+    ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), isQuestionBank ? "past-paper" : "original")
     : null;
 
   const mastery = isSubjectMastery
@@ -197,7 +206,7 @@ export default async function SubjectContentPage({
           initialXp={masteryXp.total}
           signedIn={Boolean(masteryUser)}
         />
-      ) : isTopicalQuestions && topicalQuestions ? (
+      ) : topicalQuestions ? (
         <>
           {hasCellBiologyPilot && <CellBiologyPilot item={typeof questionItem === "string" ? questionItem : undefined} />}
           {(!hasCellBiologyPilot || topicalQuestions.topics.some(topic => topic.subtopics.length > 0)) && (
@@ -206,6 +215,10 @@ export default async function SubjectContentPage({
               studySubject={studySubject}
               subjectName={subjectName}
               boardName={level === "ap" ? "" : examBoard.name}
+              label={contentType.label}
+              emptyMessage={isQuestionBank
+                ? "Past paper questions will be organised by topic once the paper archive is ready."
+                : "Original exam-style practice questions are coming soon for this course."}
             />
           )}
         </>

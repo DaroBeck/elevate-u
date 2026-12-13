@@ -3,7 +3,7 @@ import type { Course } from "@/lib/course";
 import type { Mastery } from "@/lib/mastery";
 import type { SubjectPastPapers } from "@/lib/pastPapers";
 import type { RevisionNotes } from "@/lib/revisionNotes";
-import type { TopicalQuestions } from "@/lib/topicalQuestions";
+import { onlyTopicalSource, type TopicalQuestions } from "@/lib/topicalQuestions";
 
 export function hasRichContent(html: string): boolean {
   return /<img\b[^>]*\bsrc\s*=\s*(?:"[^"]+"|'[^']+'|[^\s"'=<>\x60]+)[^>]*>/i.test(html) ||
@@ -49,10 +49,8 @@ export function getAvailableResources({
     "revision-notes": revisionNotes.topics.some((topic) => topic.subtopics.some((subtopic) =>
       Boolean(subtopic.pdfUrl?.trim()) || hasRichContent(subtopic.html),
     )),
-    "topical-questions": topicalQuestions.topics.some((topic) => topic.subtopics.some((subtopic) =>
-      subtopic.sets.some((set) => [set.questionPaper, set.markScheme, set.modelAnswers, set.videoUrl]
-        .some((url) => Boolean(url?.trim()))),
-    )),
+    "question-bank": onlyTopicalSource(topicalQuestions, "past-paper").topics.length > 0,
+    "topic-practice": onlyTopicalSource(topicalQuestions, "original").topics.length > 0,
     "full-course": course.topics.some((topic) => topic.subtopics.some((subtopic) =>
       subtopic.lessons.some((lesson) => Boolean(lesson.videoUrl?.trim() || lesson.description?.trim()) ||
         lesson.resources.some((resource) => Boolean(resource.url.trim()))),
