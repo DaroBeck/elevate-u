@@ -991,3 +991,10 @@ next-env.d.ts
 /scripts/grade-boundaries/assets/*.ttf
 /scripts/grade-boundaries/assets/*.png
 /public/grade-boundaries/cambridge-o-level/design-and-communication-cambridge.pdf
+/public/grade-boundaries/cambridge-a-level/food-studies-cambridge.pdf
+/public/grade-boundaries/cambridge-a-level/marathi-cambridge.pdf
+/public/grade-boundaries/cambridge-a-level/telugu-cambridge.pdf
+/public/grade-boundaries/cambridge-as-level/marathi-cambridge.pdf
+/public/grade-boundaries/cambridge-as-level/telugu-cambridge.pdf
+/public/grade-boundaries/ocr-as-level/art-and-design-ocr.pdf
+/public/grade-boundaries/ocr-as-level/geology-ocr.pdf

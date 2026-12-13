@@ -1,0 +1,346 @@
+[
+  {
+    "route": "a-level/food-studies/cambridge",
+    "series": {
+      "title": "Cambridge International A Level Food Studies",
+      "boardName": "Cambridge International",
+      "code": "9336",
+      "maxMark": 250,
+      "scope": "qualification",
+      "grades": [
+        "A*",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "sittings": [
+        {
+          "sitting": "November 2019",
+          "source": "https://www.cambridgeinternational.org/Images/572114-food-studies-grade-threshold-table-9336-.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            169,
+            152,
+            135,
+            117,
+            99,
+            82
+          ],
+          "maxMark": 250,
+          "scale": "scaled",
+          "option": "Option A · Components 01, 02, 03"
+        },
+        {
+          "sitting": "November 2019",
+          "source": "https://www.cambridgeinternational.org/Images/572114-food-studies-grade-threshold-table-9336-.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            169,
+            152,
+            135,
+            117,
+            99,
+            82
+          ],
+          "maxMark": 250,
+          "scale": "scaled",
+          "option": "Option B · Components 01, 02, 83"
+        },
+        {
+          "sitting": "November 2017",
+          "source": "https://www.cambridgeinternational.org/Images/433789-cambridge-international-a-level-food-studies-9336-.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            160,
+            144,
+            128,
+            111,
+            94,
+            77
+          ],
+          "maxMark": 250,
+          "scale": "scaled",
+          "option": "Option A · Components 01, 02, 03"
+        },
+        {
+          "sitting": "November 2017",
+          "source": "https://www.cambridgeinternational.org/Images/433789-cambridge-international-a-level-food-studies-9336-.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            160,
+            144,
+            128,
+            111,
+            94,
+            77
+          ],
+          "maxMark": 250,
+          "scale": "scaled",
+          "option": "Option B · Components 01, 02, 83"
+        },
+        {
+          "sitting": "November 2016",
+          "source": "https://www.cambridgeinternational.org/images/349651-food-studies-9336-november-2016.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            190,
+            170,
+            150,
+            130,
+            110,
+            91
+          ],
+          "maxMark": 250,
+          "scale": "scaled",
+          "option": "Option A · Components 01, 02, 03"
+        },
+        {
+          "sitting": "November 2016",
+          "source": "https://www.cambridgeinternational.org/images/349651-food-studies-9336-november-2016.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            190,
+            170,
+            150,
+            130,
+            110,
+            91
+          ],
+          "maxMark": 250,
+          "scale": "scaled",
+          "option": "Option B · Components 01, 02, 83"
+        },
+        {
+          "sitting": "November 2015",
+          "source": "https://www.cambridgeinternational.org/images/283895-food-studies-9336-grade-threshold-november-2015.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            180,
+            160,
+            140,
+            120,
+            100,
+            81
+          ],
+          "maxMark": 250,
+          "scale": "scaled",
+          "option": "Option A · Components 01, 02, 03"
+        },
+        {
+          "sitting": "November 2015",
+          "source": "https://www.cambridgeinternational.org/images/283895-food-studies-9336-grade-threshold-november-2015.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            180,
+            160,
+            140,
+            120,
+            100,
+            81
+          ],
+          "maxMark": 250,
+          "scale": "scaled",
+          "option": "Option B · Components 01, 02, 83"
+        }
+      ],
+      "notes": [
+        "Historical archive only. These are official qualification thresholds for the exact code and sittings shown, not a prediction or a table for the latest course.",
+        "Use the maximum weighted mark printed in the table for that sitting. Do not compare raw component marks with the overall threshold."
+      ],
+      "summaryPdf": "/grade-boundaries/cambridge-a-level/food-studies-cambridge.pdf"
+    }
+  },
+  {
+    "route": "a-level/telugu/cambridge",
+    "series": {
+      "title": "Cambridge International A Level Telugu",
+      "boardName": "Cambridge International",
+      "code": "9690",
+      "maxMark": 200,
+      "scope": "qualification",
+      "grades": [
+        "A*",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "sittings": [
+        {
+          "sitting": "November 2018",
+          "source": "https://www.cambridgeinternational.org/Images/521871-english-literature-and-language-9690-grade-threshold-table.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            159,
+            142,
+            125,
+            110,
+            95,
+            80
+          ],
+          "maxMark": 200,
+          "scale": "scaled",
+          "option": "Option A1 · Components 02, 03, 04, 05"
+        },
+        {
+          "sitting": "November 2015",
+          "source": "https://www.cambridgeinternational.org/images/283910-telugu-9690-grade-threshold-november-2015.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            165,
+            148,
+            131,
+            116,
+            101,
+            86
+          ],
+          "maxMark": 205,
+          "scale": "scaled",
+          "option": "Option A1 · Components 02, 03, 04, 05"
+        }
+      ],
+      "notes": [
+        "Historical archive only. These are official qualification thresholds for the exact code and sittings shown, not a prediction or a table for the latest course.",
+        "Use the maximum weighted mark printed in the table for that sitting. Do not compare raw component marks with the overall threshold."
+      ],
+      "summaryPdf": "/grade-boundaries/cambridge-a-level/telugu-cambridge.pdf"
+    }
+  },
+  {
+    "route": "a-level/marathi/cambridge",
+    "series": {
+      "title": "Cambridge International A Level Marathi",
+      "boardName": "Cambridge International",
+      "code": "9688",
+      "maxMark": 205,
+      "scope": "qualification",
+      "grades": [
+        "A*",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "sittings": [
+        {
+          "sitting": "November 2015",
+          "source": "https://www.cambridgeinternational.org/images/283908-marathi-9688-grade-threshold-november-2015.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            162,
+            146,
+            130,
+            115,
+            100,
+            85
+          ],
+          "maxMark": 205,
+          "scale": "scaled",
+          "option": "Option A1 · Components 02, 03, 04, 05"
+        }
+      ],
+      "notes": [
+        "Historical archive only. These are official qualification thresholds for the exact code and sittings shown, not a prediction or a table for the latest course.",
+        "Use the maximum weighted mark printed in the table for that sitting. Do not compare raw component marks with the overall threshold."
+      ],
+      "summaryPdf": "/grade-boundaries/cambridge-a-level/marathi-cambridge.pdf"
+    }
+  },
+  {
+    "route": "as-level/telugu/cambridge",
+    "series": {
+      "title": "Cambridge International AS Level Telugu Language",
+      "boardName": "Cambridge International",
+      "code": "8690",
+      "maxMark": 100,
+      "scope": "qualification",
+      "grades": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "sittings": [
+        {
+          "sitting": "November 2018",
+          "source": "https://www.cambridgeinternational.org/Images/521838-telugu-8690-grade-threshold-table.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            61,
+            52,
+            44,
+            36,
+            28
+          ],
+          "maxMark": 100,
+          "scale": "scaled",
+          "option": "Components 02, 03"
+        },
+        {
+          "sitting": "November 2014",
+          "source": "https://www.cambridgeinternational.org/images/233647-telugu-language-as-level-only-8690-grade-thresholds-november-2014.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            61,
+            52,
+            44,
+            36,
+            28
+          ],
+          "maxMark": 100,
+          "scale": "scaled",
+          "option": "Components 02, 03"
+        }
+      ],
+      "notes": [
+        "Historical archive only. These are official qualification thresholds for the exact code and sittings shown, not a prediction or a table for the latest course.",
+        "Use the maximum weighted mark printed in the table for that sitting. Do not compare raw component marks with the overall threshold."
+      ],
+      "summaryPdf": "/grade-boundaries/cambridge-as-level/telugu-cambridge.pdf"
+    }
+  },
+  {
+    "route": "as-level/marathi/cambridge",
+    "series": {
+      "title": "Cambridge International AS Level Marathi Language",
+      "boardName": "Cambridge International",
+      "code": "8688",
+      "maxMark": 100,
+      "scope": "qualification",
+      "grades": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "sittings": [
+        {
+          "sitting": "November 2016",
+          "source": "https://www.cambridgeinternational.org/images/349635-marathi-language-8688-november-2016.pdf#page=1",
+          "sourceLabel": "Official Cambridge threshold table",
+          "marks": [
+            62,
+            53,
+            44,
+            36,
+            28
+          ],
+          "maxMark": 100,
+          "scale": "scaled",
+          "option": "Components 02, 03"
+        }
+      ],
+      "notes": [
+        "Historical archive only. These are official qualification thresholds for the exact code and sittings shown, not a prediction or a table for the latest course.",
+        "Use the maximum weighted mark printed in the table for that sitting. Do not compare raw component marks with the overall threshold."
+      ],
+      "summaryPdf": "/grade-boundaries/cambridge-as-level/marathi-cambridge.pdf"
+    }
+  }
+]

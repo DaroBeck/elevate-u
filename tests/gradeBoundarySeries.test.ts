@@ -162,3 +162,21 @@ test("CCEA historical GCSE tables preserve different 2022 grading routes", () =>
     ["Alternative grading", "raw", 160, 136],
   ]);
 });
+
+test("OCR single-assessment AS qualifications and Cambridge historical codes stay exact", () => {
+  const geology = getGradeBoundarySeries("as-level", "geology", "ocr")!;
+  const latest = geology.sittings.find(r => r.sitting === "June 2026");
+  assert.ok(latest && "marks" in latest);
+  assert.deepEqual(latest.marks, [75, 65, 55, 46, 37, 0]);
+  assert.match(geology.notes?.[0] ?? "", /100%/);
+  const art = getGradeBoundarySeries("as-level", "art-and-design", "ocr")!;
+  assert.equal(art.sittings.filter(r => r.sitting === "June 2026").length, 6);
+  assert.equal(art.sittings.some(r => "marks" in r && r.sitting === "June 2026" && r.option?.startsWith("H206")), false);
+  const telugu = getGradeBoundarySeries("as-level", "telugu", "cambridge")!;
+  assert.equal(telugu.code, "8690");
+  assert.ok(telugu.sittings.every(r => "marks" in r && r.maxMark === 100));
+  assert.match(telugu.notes?.[0] ?? "", /Historical archive only/);
+  const food = getGradeBoundarySeries("a-level", "food-studies", "cambridge")!;
+  assert.equal(food.sittings.filter(r => r.sitting === "November 2019").length, 2);
+  assert.match(getGradeBoundaryNotice("as-level", "us-government-and-politics", "cambridge")?.message ?? "", /2028/);
+});

@@ -1,0 +1,1037 @@
+[
+  {
+    "route": "as-level/art-and-design/ocr",
+    "series": {
+      "title": "OCR AS Level Art and Design",
+      "boardName": "OCR",
+      "code": "H200–H206",
+      "maxMark": 80,
+      "scope": "qualification",
+      "grades": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "U"
+      ],
+      "sittings": [
+        {
+          "sitting": "June 2026",
+          "marks": [
+            72,
+            63,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/760861-as-and-a-level-grade-boundaries-june-2026.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H200 · Art, Craft and Design"
+        },
+        {
+          "sitting": "June 2026",
+          "marks": [
+            72,
+            63,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/760861-as-and-a-level-grade-boundaries-june-2026.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H201 · Fine Art"
+        },
+        {
+          "sitting": "June 2026",
+          "marks": [
+            72,
+            63,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/760861-as-and-a-level-grade-boundaries-june-2026.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H202 · Graphic Communication"
+        },
+        {
+          "sitting": "June 2026",
+          "marks": [
+            72,
+            63,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/760861-as-and-a-level-grade-boundaries-june-2026.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H203 · Photography"
+        },
+        {
+          "sitting": "June 2026",
+          "marks": [
+            72,
+            63,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/760861-as-and-a-level-grade-boundaries-june-2026.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H204 · Textile Design"
+        },
+        {
+          "sitting": "June 2026",
+          "marks": [
+            72,
+            63,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/760861-as-and-a-level-grade-boundaries-june-2026.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H205 · Three-Dimensional Design"
+        },
+        {
+          "sitting": "June 2025",
+          "marks": [
+            71,
+            62,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/739509-as-and-a-level-grade-boundaries-june-2025.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H200 · Art, Craft and Design"
+        },
+        {
+          "sitting": "June 2025",
+          "marks": [
+            71,
+            62,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/739509-as-and-a-level-grade-boundaries-june-2025.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H201 · Fine Art"
+        },
+        {
+          "sitting": "June 2025",
+          "marks": [
+            71,
+            62,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/739509-as-and-a-level-grade-boundaries-june-2025.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H202 · Graphic Communication"
+        },
+        {
+          "sitting": "June 2025",
+          "marks": [
+            71,
+            62,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/739509-as-and-a-level-grade-boundaries-june-2025.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H203 · Photography"
+        },
+        {
+          "sitting": "June 2025",
+          "marks": [
+            71,
+            62,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/739509-as-and-a-level-grade-boundaries-june-2025.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H204 · Textile Design"
+        },
+        {
+          "sitting": "June 2025",
+          "marks": [
+            71,
+            62,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/739509-as-and-a-level-grade-boundaries-june-2025.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H205 · Three-Dimensional Design"
+        },
+        {
+          "sitting": "June 2025",
+          "marks": [
+            71,
+            62,
+            54,
+            46,
+            38,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/739509-as-and-a-level-grade-boundaries-june-2025.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H206 · Critical and Contextual Studies"
+        },
+        {
+          "sitting": "June 2024",
+          "marks": [
+            71,
+            62,
+            53,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/714687-as-and-a-level-grade-boundaries-june-2024.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H200 · Art, Craft and Design"
+        },
+        {
+          "sitting": "June 2024",
+          "marks": [
+            71,
+            62,
+            53,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/714687-as-and-a-level-grade-boundaries-june-2024.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H201 · Fine Art"
+        },
+        {
+          "sitting": "June 2024",
+          "marks": [
+            71,
+            62,
+            53,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/714687-as-and-a-level-grade-boundaries-june-2024.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H202 · Graphic Communication"
+        },
+        {
+          "sitting": "June 2024",
+          "marks": [
+            71,
+            62,
+            53,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/714687-as-and-a-level-grade-boundaries-june-2024.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H203 · Photography"
+        },
+        {
+          "sitting": "June 2024",
+          "marks": [
+            71,
+            62,
+            53,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/714687-as-and-a-level-grade-boundaries-june-2024.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H204 · Textile Design"
+        },
+        {
+          "sitting": "June 2024",
+          "marks": [
+            71,
+            62,
+            53,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/714687-as-and-a-level-grade-boundaries-june-2024.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H205 · Three-Dimensional Design"
+        },
+        {
+          "sitting": "June 2024",
+          "marks": [
+            71,
+            62,
+            53,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/714687-as-and-a-level-grade-boundaries-june-2024.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H206 · Critical and Contextual Studies"
+        },
+        {
+          "sitting": "June 2023",
+          "marks": [
+            72,
+            63,
+            54,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/690902-as-and-a-level-grade-boundaries-june-2023.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H200 · Art, Craft and Design"
+        },
+        {
+          "sitting": "June 2023",
+          "marks": [
+            72,
+            63,
+            54,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/690902-as-and-a-level-grade-boundaries-june-2023.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H201 · Fine Art"
+        },
+        {
+          "sitting": "June 2023",
+          "marks": [
+            72,
+            63,
+            54,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/690902-as-and-a-level-grade-boundaries-june-2023.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H202 · Graphic Communication"
+        },
+        {
+          "sitting": "June 2023",
+          "marks": [
+            72,
+            63,
+            54,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/690902-as-and-a-level-grade-boundaries-june-2023.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H203 · Photography"
+        },
+        {
+          "sitting": "June 2023",
+          "marks": [
+            72,
+            63,
+            54,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/690902-as-and-a-level-grade-boundaries-june-2023.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H204 · Textile Design"
+        },
+        {
+          "sitting": "June 2023",
+          "marks": [
+            72,
+            63,
+            54,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/690902-as-and-a-level-grade-boundaries-june-2023.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H205 · Three-Dimensional Design"
+        },
+        {
+          "sitting": "June 2023",
+          "marks": [
+            72,
+            63,
+            54,
+            45,
+            37,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/690902-as-and-a-level-grade-boundaries-june-2023.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H206 · Critical and Contextual Studies"
+        },
+        {
+          "sitting": "June 2022",
+          "marks": [
+            69,
+            59,
+            50,
+            41,
+            32,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/658475-as-and-a-level-grade-boundaries-june-2022.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H200 · Art, Craft and Design"
+        },
+        {
+          "sitting": "June 2022",
+          "marks": [
+            69,
+            59,
+            50,
+            41,
+            32,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/658475-as-and-a-level-grade-boundaries-june-2022.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H201 · Fine Art"
+        },
+        {
+          "sitting": "June 2022",
+          "marks": [
+            69,
+            59,
+            50,
+            41,
+            32,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/658475-as-and-a-level-grade-boundaries-june-2022.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H202 · Graphic Communication"
+        },
+        {
+          "sitting": "June 2022",
+          "marks": [
+            69,
+            59,
+            50,
+            41,
+            32,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/658475-as-and-a-level-grade-boundaries-june-2022.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H203 · Photography"
+        },
+        {
+          "sitting": "June 2022",
+          "marks": [
+            69,
+            59,
+            50,
+            41,
+            32,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/658475-as-and-a-level-grade-boundaries-june-2022.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H204 · Textile Design"
+        },
+        {
+          "sitting": "June 2022",
+          "marks": [
+            69,
+            59,
+            50,
+            41,
+            32,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/658475-as-and-a-level-grade-boundaries-june-2022.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H205 · Three-Dimensional Design"
+        },
+        {
+          "sitting": "June 2022",
+          "marks": [
+            69,
+            59,
+            50,
+            41,
+            32,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/658475-as-and-a-level-grade-boundaries-june-2022.pdf#page=7",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H206 · Critical and Contextual Studies"
+        },
+        {
+          "sitting": "June 2019",
+          "marks": [
+            71,
+            62,
+            53,
+            44,
+            36,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/552364-reformed-as-level-grade-boundaries-june-2019.pdf#page=3",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H200 · Art, Craft and Design"
+        },
+        {
+          "sitting": "June 2019",
+          "marks": [
+            71,
+            62,
+            53,
+            44,
+            36,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/552364-reformed-as-level-grade-boundaries-june-2019.pdf#page=3",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H201 · Fine Art"
+        },
+        {
+          "sitting": "June 2019",
+          "marks": [
+            71,
+            62,
+            53,
+            44,
+            36,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/552364-reformed-as-level-grade-boundaries-june-2019.pdf#page=3",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H202 · Graphic Communication"
+        },
+        {
+          "sitting": "June 2019",
+          "marks": [
+            71,
+            62,
+            53,
+            44,
+            36,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/552364-reformed-as-level-grade-boundaries-june-2019.pdf#page=3",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H203 · Photography"
+        },
+        {
+          "sitting": "June 2019",
+          "marks": [
+            71,
+            62,
+            53,
+            44,
+            36,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/552364-reformed-as-level-grade-boundaries-june-2019.pdf#page=3",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H204 · Textile Design"
+        },
+        {
+          "sitting": "June 2019",
+          "marks": [
+            71,
+            62,
+            53,
+            44,
+            36,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/552364-reformed-as-level-grade-boundaries-june-2019.pdf#page=3",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H205 · Three-Dimensional Design"
+        },
+        {
+          "sitting": "June 2019",
+          "marks": [
+            71,
+            62,
+            53,
+            44,
+            36,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/552364-reformed-as-level-grade-boundaries-june-2019.pdf#page=3",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H206 · Critical and Contextual Studies"
+        },
+        {
+          "sitting": "June 2018",
+          "marks": [
+            70,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/500690-new-as-level-grade-boundaries-june-2018.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H200 · Art, Craft and Design"
+        },
+        {
+          "sitting": "June 2018",
+          "marks": [
+            70,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/500690-new-as-level-grade-boundaries-june-2018.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H201 · Fine Art"
+        },
+        {
+          "sitting": "June 2018",
+          "marks": [
+            70,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/500690-new-as-level-grade-boundaries-june-2018.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H202 · Graphic Communication"
+        },
+        {
+          "sitting": "June 2018",
+          "marks": [
+            70,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/500690-new-as-level-grade-boundaries-june-2018.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H203 · Photography"
+        },
+        {
+          "sitting": "June 2018",
+          "marks": [
+            70,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/500690-new-as-level-grade-boundaries-june-2018.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H204 · Textile Design"
+        },
+        {
+          "sitting": "June 2018",
+          "marks": [
+            70,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/500690-new-as-level-grade-boundaries-june-2018.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H205 · Three-Dimensional Design"
+        },
+        {
+          "sitting": "June 2018",
+          "marks": [
+            70,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/500690-new-as-level-grade-boundaries-june-2018.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H206 · Critical and Contextual Studies"
+        },
+        {
+          "sitting": "June 2017",
+          "marks": [
+            69,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/408003-new-as-level-grade-boundaries-june-2017.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H200 · Art, Craft and Design"
+        },
+        {
+          "sitting": "June 2017",
+          "marks": [
+            69,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/408003-new-as-level-grade-boundaries-june-2017.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H201 · Fine Art"
+        },
+        {
+          "sitting": "June 2017",
+          "marks": [
+            69,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/408003-new-as-level-grade-boundaries-june-2017.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H202 · Graphic Communication"
+        },
+        {
+          "sitting": "June 2017",
+          "marks": [
+            69,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/408003-new-as-level-grade-boundaries-june-2017.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H203 · Photography"
+        },
+        {
+          "sitting": "June 2017",
+          "marks": [
+            69,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/408003-new-as-level-grade-boundaries-june-2017.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H204 · Textile Design"
+        },
+        {
+          "sitting": "June 2017",
+          "marks": [
+            69,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/408003-new-as-level-grade-boundaries-june-2017.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H205 · Three-Dimensional Design"
+        },
+        {
+          "sitting": "June 2017",
+          "marks": [
+            69,
+            60,
+            51,
+            42,
+            33,
+            0
+          ],
+          "maxMark": 80,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/408003-new-as-level-grade-boundaries-june-2017.pdf#page=1",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01",
+          "option": "H206 · Critical and Contextual Studies"
+        }
+      ],
+      "notes": [
+        "Use the row for the exact endorsed title. Component 01 is the only assessment for each title and is worth 100% of the AS grade.",
+        "The latest specification uses a moderated personal investigation portfolio. For older sittings, use the assessment format documented for that year. OCR lists no June 2026 entry for H206, so there is no row for that title and sitting."
+      ],
+      "summaryPdf": "/grade-boundaries/ocr-as-level/art-and-design-ocr.pdf"
+    }
+  },
+  {
+    "route": "as-level/geology/ocr",
+    "series": {
+      "title": "OCR AS Level Geology",
+      "boardName": "OCR",
+      "code": "H014",
+      "maxMark": 120,
+      "scope": "qualification",
+      "grades": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "U"
+      ],
+      "sittings": [
+        {
+          "sitting": "June 2026",
+          "marks": [
+            75,
+            65,
+            55,
+            46,
+            37,
+            0
+          ],
+          "maxMark": 120,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/760861-as-and-a-level-grade-boundaries-june-2026.pdf#page=8",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01"
+        },
+        {
+          "sitting": "June 2025",
+          "marks": [
+            75,
+            65,
+            55,
+            46,
+            37,
+            0
+          ],
+          "maxMark": 120,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/739509-as-and-a-level-grade-boundaries-june-2025.pdf#page=8",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01"
+        },
+        {
+          "sitting": "June 2024",
+          "marks": [
+            76,
+            66,
+            56,
+            46,
+            37,
+            0
+          ],
+          "maxMark": 120,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/714687-as-and-a-level-grade-boundaries-june-2024.pdf#page=9",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01"
+        },
+        {
+          "sitting": "June 2023",
+          "marks": [
+            57,
+            48,
+            40,
+            32,
+            24,
+            0
+          ],
+          "maxMark": 120,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/690902-as-and-a-level-grade-boundaries-june-2023.pdf#page=9",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01"
+        },
+        {
+          "sitting": "June 2022",
+          "marks": [
+            54,
+            45,
+            36,
+            27,
+            19,
+            0
+          ],
+          "maxMark": 120,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/658475-as-and-a-level-grade-boundaries-june-2022.pdf#page=9",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01"
+        },
+        {
+          "sitting": "June 2019",
+          "marks": [
+            60,
+            51,
+            43,
+            35,
+            27,
+            0
+          ],
+          "maxMark": 120,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/552364-reformed-as-level-grade-boundaries-june-2019.pdf#page=5",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01"
+        },
+        {
+          "sitting": "June 2018",
+          "marks": [
+            60,
+            51,
+            43,
+            35,
+            27,
+            0
+          ],
+          "maxMark": 120,
+          "scale": "raw",
+          "source": "https://www.ocr.org.uk/Images/500690-new-as-level-grade-boundaries-june-2018.pdf#page=3",
+          "sourceLabel": "Cambridge OCR official boundaries for Component 01"
+        }
+      ],
+      "notes": [
+        "OCR’s specification requires only Component 01, the 120-mark paper, worth 100% of the AS grade. The published thresholds cover that complete assessment.",
+        "The final scheduled assessment is summer 2027."
+      ],
+      "summaryPdf": "/grade-boundaries/ocr-as-level/geology-ocr.pdf"
+    }
+  }
+]

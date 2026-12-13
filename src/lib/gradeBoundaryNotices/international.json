@@ -190,5 +190,61 @@
       "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=21",
       "external": true
     }
+  },
+  "as-level/european-history/cambridge": {
+    "message": "The first exam series for Cambridge European History (9981) is June 2027. Thresholds from the older Cambridge History 9489 syllabus do not apply.",
+    "action": {
+      "label": "View Cambridge’s syllabus information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-9981/",
+      "external": true
+    }
+  },
+  "as-level/international-history/cambridge": {
+    "message": "The first exam series for Cambridge International History (9982) is June 2027. Thresholds from the older Cambridge History 9489 syllabus do not apply.",
+    "action": {
+      "label": "View Cambridge’s syllabus information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-9982/",
+      "external": true
+    }
+  },
+  "a-level/european-history/cambridge": {
+    "message": "The first exam series for Cambridge European History (9981) is June 2027. Thresholds from the older Cambridge History 9489 syllabus do not apply.",
+    "action": {
+      "label": "View Cambridge’s syllabus information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-9981/",
+      "external": true
+    }
+  },
+  "a-level/international-history/cambridge": {
+    "message": "The first exam series for Cambridge International History (9982) is June 2027. Thresholds from the older Cambridge History 9489 syllabus do not apply.",
+    "action": {
+      "label": "View Cambridge’s syllabus information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-9982/",
+      "external": true
+    }
+  },
+  "as-level/us-history-to-1877/cambridge": {
+    "message": "The first exams for Cambridge AS US History to 1877 (8101) are in June 2027. No grade thresholds have been published for this syllabus yet.",
+    "action": {
+      "label": "View Cambridge’s syllabus information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-8101/",
+      "external": true
+    }
+  },
+  "as-level/us-history-since-1877/cambridge": {
+    "message": "The first exams for Cambridge AS US History since 1877 (8102) are in June 2027. No grade thresholds have been published for this syllabus yet.",
+    "action": {
+      "label": "View Cambridge’s syllabus information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-history-8102/",
+      "external": true
+    }
+  },
+  "as-level/us-government-and-politics/cambridge": {
+    "message": "The first exams for Cambridge AS US Government and Politics (8293) are in 2028. No grade thresholds have been published for this syllabus yet.",
+    "action": {
+      "label": "View Cambridge’s syllabus information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-government-politics-8293/",
+      "external": true
+    }
   }
 }

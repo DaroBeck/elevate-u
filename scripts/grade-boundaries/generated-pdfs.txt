@@ -112,6 +112,7 @@
 /grade-boundaries/cambridge-a-level/economics-cambridge.pdf
 /grade-boundaries/cambridge-a-level/english-language-cambridge.pdf
 /grade-boundaries/cambridge-a-level/english-literature-cambridge.pdf
+/grade-boundaries/cambridge-a-level/food-studies-cambridge.pdf
 /grade-boundaries/cambridge-a-level/french-cambridge.pdf
 /grade-boundaries/cambridge-a-level/further-mathematics-cambridge.pdf
 /grade-boundaries/cambridge-a-level/geography-cambridge.pdf
@@ -123,6 +124,7 @@
 /grade-boundaries/cambridge-a-level/information-technology-cambridge.pdf
 /grade-boundaries/cambridge-a-level/islamic-studies-cambridge.pdf
 /grade-boundaries/cambridge-a-level/law-cambridge.pdf
+/grade-boundaries/cambridge-a-level/marathi-cambridge.pdf
 /grade-boundaries/cambridge-a-level/marine-science-cambridge.pdf
 /grade-boundaries/cambridge-a-level/mathematics-cambridge.pdf
 /grade-boundaries/cambridge-a-level/media-studies-cambridge.pdf
@@ -133,6 +135,7 @@
 /grade-boundaries/cambridge-a-level/sociology-cambridge.pdf
 /grade-boundaries/cambridge-a-level/spanish-cambridge.pdf
 /grade-boundaries/cambridge-a-level/tamil-cambridge.pdf
+/grade-boundaries/cambridge-a-level/telugu-cambridge.pdf
 /grade-boundaries/cambridge-a-level/thinking-skills-cambridge.pdf
 /grade-boundaries/cambridge-a-level/travel-and-tourism-cambridge.pdf
 /grade-boundaries/cambridge-a-level/urdu-cambridge.pdf
@@ -168,6 +171,7 @@
 /grade-boundaries/cambridge-as-level/information-technology-cambridge.pdf
 /grade-boundaries/cambridge-as-level/islamic-studies-cambridge.pdf
 /grade-boundaries/cambridge-as-level/law-cambridge.pdf
+/grade-boundaries/cambridge-as-level/marathi-cambridge.pdf
 /grade-boundaries/cambridge-as-level/marine-science-cambridge.pdf
 /grade-boundaries/cambridge-as-level/mathematics-cambridge.pdf
 /grade-boundaries/cambridge-as-level/media-studies-cambridge.pdf
@@ -179,6 +183,7 @@
 /grade-boundaries/cambridge-as-level/spanish-cambridge.pdf
 /grade-boundaries/cambridge-as-level/sport-and-physical-education-cambridge.pdf
 /grade-boundaries/cambridge-as-level/tamil-cambridge.pdf
+/grade-boundaries/cambridge-as-level/telugu-cambridge.pdf
 /grade-boundaries/cambridge-as-level/thinking-skills-cambridge.pdf
 /grade-boundaries/cambridge-as-level/travel-and-tourism-cambridge.pdf
 /grade-boundaries/cambridge-as-level/urdu-cambridge.pdf
@@ -260,6 +265,7 @@
 /grade-boundaries/cambridge-o-level/combined-science-cambridge.pdf
 /grade-boundaries/cambridge-o-level/commerce-cambridge.pdf
 /grade-boundaries/cambridge-o-level/computer-science-cambridge.pdf
+/grade-boundaries/cambridge-o-level/design-and-communication-cambridge.pdf
 /grade-boundaries/cambridge-o-level/design-and-technology-cambridge.pdf
 /grade-boundaries/cambridge-o-level/economics-cambridge.pdf
 /grade-boundaries/cambridge-o-level/english-language-cambridge.pdf
@@ -500,6 +506,7 @@
 /grade-boundaries/ocr-a-level/religious-studies-ocr.pdf
 /grade-boundaries/ocr-a-level/sociology-ocr.pdf
 /grade-boundaries/ocr-as-level/ancient-history-ocr.pdf
+/grade-boundaries/ocr-as-level/art-and-design-ocr.pdf
 /grade-boundaries/ocr-as-level/biology-ocr-a.pdf
 /grade-boundaries/ocr-as-level/biology-ocr-b.pdf
 /grade-boundaries/ocr-as-level/business-ocr.pdf
@@ -518,6 +525,7 @@
 /grade-boundaries/ocr-as-level/further-mathematics-ocr-a.pdf
 /grade-boundaries/ocr-as-level/further-mathematics-ocr-b.pdf
 /grade-boundaries/ocr-as-level/geography-ocr.pdf
+/grade-boundaries/ocr-as-level/geology-ocr.pdf
 /grade-boundaries/ocr-as-level/history-ocr.pdf
 /grade-boundaries/ocr-as-level/latin-ocr.pdf
 /grade-boundaries/ocr-as-level/law-ocr.pdf
@@ -941,4 +949,3 @@
 /grade-boundaries/wjec-level-3/medical-science-wjec.pdf
 /grade-boundaries/wjec-level-3/sport-wjec.pdf
 /grade-boundaries/wjec-level-3/tourism-wjec.pdf
-/grade-boundaries/cambridge-o-level/design-and-communication-cambridge.pdf
