@@ -6,7 +6,7 @@ import type { CourseOverviewVariant } from "@/lib/courseOverview/model";
 
 const card = "min-w-0 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]";
 const secondary = "text-sm leading-relaxed text-secondary";
-const chip = "inline-flex whitespace-nowrap rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent";
+const chip = "inline-flex min-w-0 max-w-full whitespace-normal break-words rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent";
 const heading = "text-base font-bold tracking-tight text-foreground";
 const summaryClass = "flex min-h-11 cursor-pointer list-none flex-wrap items-center justify-between gap-2 p-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent [&::-webkit-details-marker]:hidden";
 const itemClass = "break-words rounded-md border border-[var(--surface-border)] bg-primary px-2.5 py-1.5 text-sm text-secondary";
@@ -62,7 +62,7 @@ export function CourseOverviewPanel({ variants }: { variants: CourseOverviewVari
         <ul className="mt-2 space-y-2">
           {v.topics?.map((topic, index) => {
             const name = <span className="break-words">{topic.number ? topic.number + " · " : ""}{topic.title}</span>;
-            const mapping = <span className="flex min-w-0 flex-wrap items-center gap-1.5">{topic.assessedIn.map(id => <span className={chip} key={id}>{assessmentNames.get(id) ?? id}</span>)}</span>;
+            const mapping = <span className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5">{topic.assessedIn.map(id => <span className={chip} key={id}>{assessmentNames.get(id) ?? id}</span>)}</span>;
             return <li key={topic.title} className={card}>
               {topic.subtopics?.length ? <details className="group" open={index === 0 ? true : undefined}>
                 <summary className={summaryClass}>

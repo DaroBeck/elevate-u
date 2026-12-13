@@ -22,8 +22,8 @@ test("Course Overview pilots use exact qualification routes and valid paper refe
       }
     }
   }
-  assert.equal(getCourseOverview("gcse", "chemistry", "ccea"), undefined);
-  assert.equal(getCourseOverview("gcse", "biology", "ccea"), undefined);
+  assert.equal(getCourseOverview("gcse", "chemistry", "not-a-board"), undefined);
+  assert.equal(getCourseOverview("gcse", "not-a-subject", "aqa"), undefined);
 });
 
 test("Course Overview distinguishes AQA topics, Edexcel linear and modular, and AQA History coursework", () => {
@@ -87,4 +87,39 @@ test("newly staged board-specific assessments keep major paths distinct", async 
   ]);
   const physics = getCourseOverview("ib", "physics", "hl")?.[0];
   assert.equal(physics?.assessments.length, 3);
+});
+
+test("new international and domestic variants distinguish awarding body and assessment pathways", () => {
+  assert.ok(getCourseOverview("a-level", "english-literature", "aqa")?.some(x=>x.code.startsWith("7712")));
+  assert.ok(getCourseOverview("a-level", "english-literature", "aqa")?.some(x=>x.code.startsWith("7717")));
+  const esl=getCourseOverview("igcse","english-as-2nd-language","cambridge")!;
+  assert.equal(esl.find(x=>x.code==="0510")?.assessments[2].weight,"Separately endorsed");
+  assert.equal(esl.find(x=>x.code==="0511")?.assessments[2].weight,"25%");
+  assert.equal(esl.find(x=>x.code==="0465")?.assessments.length,2);
+  const j260=getCourseOverview("gcse","combined-science","ocr-b")!;
+  assert.equal(j260[0].assessments[3].weight,"20.8%");
+  assert.equal(getCourseOverview("as-level","biology","edexcel-ial")?.[0].assessments.length,3);
+  assert.equal(getCourseOverview("a-level","biology","edexcel-ial")?.[0].assessments.length,6);
+});
+
+test("Pearson GCSE tier codes and shared-topic maps match the distinct qualifications", () => {
+  const [combinedF, combinedH] = getCourseOverview("gcse", "combined-science", "edexcel")!;
+  assert.deepEqual(combinedF.assessments.map(p => p.code), ["1SC0/1BF", "1SC0/2BF", "1SC0/1CF", "1SC0/2CF", "1SC0/1PF", "1SC0/2PF"]);
+  assert.deepEqual(combinedH.assessments.map(p => p.code), ["1SC0/1BH", "1SC0/2BH", "1SC0/1CH", "1SC0/2CH", "1SC0/1PH", "1SC0/2PH"]);
+  assert.ok(combinedF.assessments.every(p => p.minutes === 70 && p.marks === 60));
+  assert.ok(combinedH.topics?.every(t => !["Separate chemistry 1", "Separate chemistry 2", "Astronomy", "Static electricity"].includes(t.title)));
+  assert.equal(combinedH.topics?.filter(t => t.assessedIn.length === 2).length, 3);
+  const [physics] = getCourseOverview("gcse", "physics", "edexcel")!;
+  assert.ok(physics.topics?.some(t => t.title === "Astronomy" && t.assessedIn[0] === "physics-1"));
+  assert.ok(physics.topics?.some(t => t.title === "Static electricity" && t.assessedIn[0] === "physics-2"));
+  const [germanF, germanH] = getCourseOverview("gcse", "german", "edexcel")!;
+  assert.deepEqual(germanF.assessments.map(p => p.minutes), [undefined, 45, 45, 75]);
+  assert.deepEqual(germanH.assessments.map(p => p.minutes), [undefined, 60, 60, 80]);
+  assert.ok(germanH.topics?.every(t => t.assessedIn.length === 4));
+  const [cs] = getCourseOverview("gcse", "computer-science", "edexcel")!;
+  assert.equal(cs.assessments[1].minutes, 120);
+  assert.match(cs.requirements[0].text, /Python 3/);
+  const [psych] = getCourseOverview("gcse", "psychology", "ocr")!;
+  assert.deepEqual(psych.topics?.find(t => t.title === "Criminal psychology")?.assessedIn, ["p1"]);
+  assert.deepEqual(psych.topics?.find(t => t.title === "Research methods")?.assessedIn, ["p1", "p2"]);
 });
