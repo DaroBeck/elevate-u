@@ -1,0 +1,1272 @@
+{
+  "a-level/biology/ocr-a": [
+    {
+      "id": "h420",
+      "name": "A Level Biology A",
+      "code": "H420",
+      "summary": "Study six modules, building from practical and cellular foundations to homeostasis, genetics and ecosystems.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Biological processes",
+          "code": "H420/01",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Modules 1, 2, 3 and 5."
+        },
+        {
+          "id": "p2",
+          "label": "Biological diversity",
+          "code": "H420/02",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Modules 1, 2, 4 and 6."
+        },
+        {
+          "id": "p3",
+          "label": "Unified biology",
+          "code": "H420/03",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "26%",
+          "summary": "Synoptic assessment from all six modules."
+        },
+        {
+          "id": "endorsement",
+          "label": "Practical endorsement in biology",
+          "code": "H420/04",
+          "weight": "Reported separately",
+          "summary": "Non-exam assessment of practical competence; does not contribute to the written grade."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Development of practical skills in biology",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "endorsement"
+          ],
+          "subtopics": [
+            "Practical skills assessed in a written examination",
+            "Practical skills assessed in the practical endorsement"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Foundations in biology",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Cell structure",
+            "Biological molecules",
+            "Nucleotides and nucleic acids",
+            "Enzymes",
+            "Biological membranes",
+            "Cell division, cell diversity and cellular organisation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Exchange and transport",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Exchange surfaces",
+            "Transport in animals",
+            "Transport in plants"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Biodiversity, evolution and disease",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Communicable diseases, disease prevention and the immune system",
+            "Biodiversity",
+            "Classification and evolution"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Communication, homeostasis and energy",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Communication and homeostasis",
+            "Excretion as an example of homeostatic control",
+            "Neuronal communication",
+            "Hormonal communication",
+            "Plant and animal responses",
+            "Photosynthesis",
+            "Respiration"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Genetics, evolution and ecosystems",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Cellular control",
+            "Patterns of inheritance",
+            "Manipulating genomes",
+            "Cloning and biotechnology",
+            "Ecosystems",
+            "Populations and sustainability"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical Endorsement",
+          "text": "Complete at least 12 practical activities across the prescribed Practical Activity Groups; teacher assessment of competence is reported separately from the main A Level grade."
+        },
+        {
+          "label": "Required components",
+          "text": "Take the three written exams and complete the non-exam practical endorsement component."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official overview of content and assessment",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/biology-a-h020-h420-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Official qualification specification (PDF)",
+          "href": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/mathematics/ocr-b": [
+    {
+      "id": "h640",
+      "name": "A Level Mathematics B (MEI)",
+      "code": "H640",
+      "summary": "Pure mathematics, mechanics and statistics, linked by proof, problem solving and modelling.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Pure mathematics and mechanics",
+          "code": "H640/01",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "36.4%",
+          "summary": "Areas 1 and 2: pure mathematics and mechanics."
+        },
+        {
+          "id": "p2",
+          "label": "Pure mathematics and statistics",
+          "code": "H640/02",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "36.4%",
+          "summary": "Areas 1 and 3, with questions linked to the prescribed large data set."
+        },
+        {
+          "id": "p3",
+          "label": "Pure mathematics and comprehension",
+          "code": "H640/03",
+          "minutes": 120,
+          "marks": 75,
+          "weight": "27.3%",
+          "summary": "Pure mathematics (60 marks) and an unseen pure mathematics comprehension passage (15 marks); mechanics and statistics assumed knowledge."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Pure mathematics",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Proof",
+            "Algebra",
+            "Functions",
+            "Graphs",
+            "Coordinate geometry",
+            "Sequences and series",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Calculus",
+            "Numerical methods",
+            "Vectors"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Mechanics",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Models and quantities",
+            "Kinematics in one dimension",
+            "Kinematics in two dimensions",
+            "Projectiles",
+            "Forces",
+            "Newton's laws of motion",
+            "Rigid bodies"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Statistics",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Statistical sampling",
+            "Data presentation and interpretation",
+            "Probability",
+            "Probability distributions",
+            "Statistical hypothesis testing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Large data set",
+          "text": "Study OCR’s prescribed pre-release data set for the statistics component. Some exam questions reward familiarity with it."
+        },
+        {
+          "label": "Weight rounding",
+          "text": "The two 100-mark papers and 75-mark paper total 275 raw marks. Displayed percentages are OCR’s rounded figures."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official overview of content and assessment",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-b-mei-h630-h640-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Official qualification specification (PDF)",
+          "href": "https://www.ocr.org.uk/Images/308740-specification-accredited-a-level-gce-mathematics-b-mei-h640.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/further-mathematics/ocr-b": [
+    {
+      "id": "h645",
+      "name": "A Level Further Mathematics B (MEI)",
+      "code": "H645",
+      "summary": "Compulsory Core pure with a choice of optional applied and further pure mathematics papers.",
+      "assessments": [
+        {
+          "id": "y420",
+          "label": "Core pure",
+          "code": "Y420",
+          "minutes": 160,
+          "marks": 144,
+          "weight": "50%",
+          "summary": "Compulsory; 144 raw marks scale to 180."
+        },
+        {
+          "id": "y421",
+          "label": "Mechanics major",
+          "code": "Y421",
+          "minutes": 135,
+          "marks": 120,
+          "weight": "33⅓%",
+          "summary": "Major option."
+        },
+        {
+          "id": "y422",
+          "label": "Statistics major",
+          "code": "Y422",
+          "minutes": 135,
+          "marks": 120,
+          "weight": "33⅓%",
+          "summary": "Major option."
+        },
+        {
+          "id": "y431",
+          "label": "Mechanics minor",
+          "code": "Y431",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Minor option."
+        },
+        {
+          "id": "y432",
+          "label": "Statistics minor",
+          "code": "Y432",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Minor option."
+        },
+        {
+          "id": "y433",
+          "label": "Modelling with algorithms",
+          "code": "Y433",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Minor option."
+        },
+        {
+          "id": "y434",
+          "label": "Numerical methods",
+          "code": "Y434",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Minor option."
+        },
+        {
+          "id": "y435",
+          "label": "Extra pure",
+          "code": "Y435",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Minor option."
+        },
+        {
+          "id": "y436",
+          "label": "Further pure with technology",
+          "code": "Y436",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Minor option, using approved technology in the exam."
+        }
+      ],
+      "topics": [
+        {
+          "number": "Y420",
+          "title": "Core pure",
+          "assessedIn": [
+            "y420"
+          ],
+          "subtopics": [
+            "Proof",
+            "Complex numbers",
+            "Matrices and transformations",
+            "Vectors and 3-D space",
+            "Algebra",
+            "Series",
+            "Calculus",
+            "Polar coordinates",
+            "Hyperbolic functions",
+            "Differential equations"
+          ]
+        },
+        {
+          "number": "Y421",
+          "title": "Mechanics major",
+          "assessedIn": [
+            "y421"
+          ],
+          "subtopics": [
+            "Dimensional analysis",
+            "Forces",
+            "Work, energy and power",
+            "Momentum and impulse",
+            "Circular motion",
+            "Hooke’s law",
+            "Centre of mass",
+            "Vectors and variable forces"
+          ]
+        },
+        {
+          "number": "Y422",
+          "title": "Statistics major",
+          "assessedIn": [
+            "y422"
+          ],
+          "subtopics": [
+            "Sampling",
+            "Discrete random variables",
+            "Bivariate data",
+            "Chi-squared tests",
+            "Continuous random variables",
+            "Inference",
+            "Simulation"
+          ]
+        },
+        {
+          "number": "Y431",
+          "title": "Mechanics minor",
+          "assessedIn": [
+            "y431"
+          ],
+          "subtopics": [
+            "Dimensional analysis",
+            "Forces",
+            "Work, energy and power",
+            "Momentum and impulse",
+            "Centre of mass"
+          ]
+        },
+        {
+          "number": "Y432",
+          "title": "Statistics minor",
+          "assessedIn": [
+            "y432"
+          ],
+          "subtopics": [
+            "Sampling",
+            "Discrete random variables",
+            "Bivariate data",
+            "Chi-squared tests"
+          ]
+        },
+        {
+          "number": "Y433",
+          "title": "Modelling with algorithms",
+          "assessedIn": [
+            "y433"
+          ],
+          "subtopics": [
+            "Algorithms",
+            "Networks",
+            "Linear programming"
+          ]
+        },
+        {
+          "number": "Y434",
+          "title": "Numerical methods",
+          "assessedIn": [
+            "y434"
+          ],
+          "subtopics": [
+            "Use of technology",
+            "Errors",
+            "Solution of equations",
+            "Numerical differentiation",
+            "Numerical integration",
+            "Approximation to functions"
+          ]
+        },
+        {
+          "number": "Y435",
+          "title": "Extra pure",
+          "assessedIn": [
+            "y435"
+          ],
+          "subtopics": [
+            "Recurrence relations",
+            "Groups",
+            "Matrices",
+            "Multivariable calculus"
+          ]
+        },
+        {
+          "number": "Y436",
+          "title": "Further pure with technology",
+          "assessedIn": [
+            "y436"
+          ],
+          "subtopics": [
+            "Investigation of curves",
+            "Exploring differential equations",
+            "Number theory"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Three valid routes",
+          "text": "Take Core pure and either Mechanics major plus one minor, Statistics major plus one minor, or three minors with no major."
+        },
+        {
+          "label": "Excluded pairings",
+          "text": "Do not enter Mechanics major and Mechanics minor in the same series, or Statistics major and Statistics minor in the same series."
+        },
+        {
+          "label": "Extra optional papers",
+          "text": "OCR permits more options and uses the valid combination giving the best grade."
+        },
+        {
+          "label": "Further pure with technology",
+          "text": "For Y436 use a calculator or computer with a computer algebra system, spreadsheet, graph plotter and programming language. Write answers in the printed answer booklet."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official overview of content and assessment",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-b-mei-h635-h645-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Official qualification specification (PDF)",
+          "href": "https://www.ocr.org.uk/Images/308768-specification-accredited-a-level-gce-further-mathematics-b-mei-h645.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Major options",
+          "intro": "Use at most one major in a valid combination, with one eligible minor.",
+          "choices": [
+            {
+              "code": "Y421",
+              "title": "Mechanics major"
+            },
+            {
+              "code": "Y422",
+              "title": "Statistics major"
+            }
+          ]
+        },
+        {
+          "label": "Minor options",
+          "intro": "Use one eligible minor with a major, or three minors without a major.",
+          "choices": [
+            {
+              "code": "Y431",
+              "title": "Mechanics minor"
+            },
+            {
+              "code": "Y432",
+              "title": "Statistics minor"
+            },
+            {
+              "code": "Y433",
+              "title": "Modelling with algorithms"
+            },
+            {
+              "code": "Y434",
+              "title": "Numerical methods"
+            },
+            {
+              "code": "Y435",
+              "title": "Extra pure"
+            },
+            {
+              "code": "Y436",
+              "title": "Further pure with technology"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/biology/ocr-a": [
+    {
+      "id": "h020",
+      "name": "AS Biology A",
+      "code": "H020",
+      "summary": "Study four modules, from practical and cellular foundations to exchange, transport, disease and biodiversity.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Breadth in biology",
+          "code": "H020/01",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "All four AS modules, including written practical skills."
+        },
+        {
+          "id": "p2",
+          "label": "Depth in biology",
+          "code": "H020/02",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "All four AS modules, including written practical skills."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Development of practical skills in biology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Planning",
+            "Implementing",
+            "Analysis",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Foundations in biology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Cell structure",
+            "Biological molecules",
+            "Nucleotides and nucleic acids",
+            "Enzymes",
+            "Biological membranes",
+            "Cell division, cell diversity and cellular organisation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Exchange and transport",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Exchange surfaces",
+            "Transport in animals",
+            "Transport in plants"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Biodiversity, evolution and disease",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Communicable diseases, disease prevention and the immune system",
+            "Biodiversity",
+            "Classification and evolution"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical skills",
+          "text": "Practical work develops skills in planning, implementing, analysis and evaluation; assessed in both written papers. No separately reported AS endorsement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official overview of content and assessment",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/biology-a-h020-h420-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Official qualification specification (PDF)",
+          "href": "https://www.ocr.org.uk/Images/171693-specification-accredited-as-level-gce-biology-a-h020.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/mathematics/ocr-b": [
+    {
+      "id": "h630",
+      "name": "AS Mathematics B (MEI)",
+      "code": "H630",
+      "summary": "Pure mathematics, mechanics and statistics, linked by proof, problem solving and modelling.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Pure mathematics and mechanics",
+          "code": "H630/01",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Areas 1 and 2: pure mathematics and mechanics."
+        },
+        {
+          "id": "p2",
+          "label": "Pure mathematics and statistics",
+          "code": "H630/02",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Areas 1 and 3, with questions linked to the prescribed large data set."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Pure mathematics",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Proof",
+            "Algebra",
+            "Functions",
+            "Graphs",
+            "Coordinate geometry",
+            "Sequences and series",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Calculus",
+            "Numerical methods",
+            "Vectors"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Mechanics",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Models and quantities",
+            "Kinematics in one dimension",
+            "Forces",
+            "Newton's laws of motion"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Statistics",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Sampling",
+            "Data presentation and interpretation",
+            "Probability",
+            "Probability distributions",
+            "Statistical hypothesis testing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Large data set",
+          "text": "Study OCR’s prescribed pre-release data set for the statistics component. Some exam questions reward familiarity with it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official overview of content and assessment",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-b-mei-h630-h640-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Official qualification specification (PDF)",
+          "href": "https://www.ocr.org.uk/Images/308738-specification-accredited-as-level-gce-mathematics-b-mei-h630.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/further-mathematics/ocr-b": [
+    {
+      "id": "h635",
+      "name": "AS Further Mathematics B (MEI)",
+      "code": "H635",
+      "summary": "Compulsory Core pure with a choice of optional applied and further pure mathematics papers.",
+      "assessments": [
+        {
+          "id": "y410",
+          "label": "Core pure",
+          "code": "Y410",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Compulsory."
+        },
+        {
+          "id": "y411",
+          "label": "Mechanics a",
+          "code": "Y411",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Optional."
+        },
+        {
+          "id": "y412",
+          "label": "Statistics a",
+          "code": "Y412",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Optional."
+        },
+        {
+          "id": "y413",
+          "label": "Modelling with algorithms",
+          "code": "Y413",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Optional."
+        },
+        {
+          "id": "y414",
+          "label": "Numerical methods",
+          "code": "Y414",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Optional."
+        }
+      ],
+      "topics": [
+        {
+          "number": "Y410",
+          "title": "Core pure",
+          "assessedIn": [
+            "y410"
+          ],
+          "subtopics": [
+            "Proof",
+            "Complex numbers",
+            "Matrices and transformations",
+            "Vectors and 3-D space",
+            "Algebra",
+            "Series"
+          ]
+        },
+        {
+          "number": "Y411",
+          "title": "Mechanics a",
+          "assessedIn": [
+            "y411"
+          ],
+          "subtopics": [
+            "Dimensional analysis",
+            "Forces",
+            "Work, energy and power",
+            "Momentum and impulse",
+            "Centre of mass"
+          ]
+        },
+        {
+          "number": "Y412",
+          "title": "Statistics a",
+          "assessedIn": [
+            "y412"
+          ],
+          "subtopics": [
+            "Sampling",
+            "Discrete random variables",
+            "Bivariate data",
+            "Chi-squared tests"
+          ]
+        },
+        {
+          "number": "Y413",
+          "title": "Modelling with algorithms",
+          "assessedIn": [
+            "y413"
+          ],
+          "subtopics": [
+            "Algorithms",
+            "Networks",
+            "Linear programming"
+          ]
+        },
+        {
+          "number": "Y414",
+          "title": "Numerical methods",
+          "assessedIn": [
+            "y414"
+          ],
+          "subtopics": [
+            "Use of technology",
+            "Errors",
+            "Solution of equations",
+            "Numerical differentiation",
+            "Numerical integration",
+            "Approximation to functions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Required combination",
+          "text": "Take Core pure and any two of the four optional papers. Additional options may be taken; OCR uses the valid combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official overview of content and assessment",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-b-mei-h635-h645-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Official qualification specification (PDF)",
+          "href": "https://www.ocr.org.uk/Images/308764-specification-accredited-as-level-gce-further-mathematics-b-mei-h635.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Optional papers",
+          "intro": "Choose any two. Core pure (Y410) is always required.",
+          "choices": [
+            {
+              "code": "Y411",
+              "title": "Mechanics a"
+            },
+            {
+              "code": "Y412",
+              "title": "Statistics a"
+            },
+            {
+              "code": "Y413",
+              "title": "Modelling with algorithms"
+            },
+            {
+              "code": "Y414",
+              "title": "Numerical methods"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/chemistry/edexcel": [
+    {
+      "id": "9ch0",
+      "name": "A Level Chemistry",
+      "code": "9CH0",
+      "summary": "Nineteen topics covering physical, inorganic, organic and analytical chemistry, with a synoptic paper and a separate practical endorsement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Advanced Inorganic and Physical Chemistry",
+          "code": "9CH0/01",
+          "minutes": 105,
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Paper 1 covers specification topics 1, 2, 3, 4, 5, 8, 10, 11, 12, 13, 14, 15."
+        },
+        {
+          "id": "p2",
+          "label": "Advanced Organic and Physical Chemistry",
+          "code": "9CH0/02",
+          "minutes": 105,
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Paper 2 covers specification topics 2, 3, 5, 6, 7, 9, 16, 17, 18, 19."
+        },
+        {
+          "id": "p3",
+          "label": "General and Practical Principles in Chemistry",
+          "code": "9CH0/03",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Synoptic questions may draw on any topic. Includes practical methods and questions drawing on core practical experience."
+        },
+        {
+          "id": "endorsement",
+          "label": "Science Practical Endorsement",
+          "code": "9CH0/04",
+          "weight": "Reported separately",
+          "summary": "Teacher assessment of practical competency, not part of the written grade."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Atomic Structure and the Periodic Table",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Bonding and Structure",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Redox I",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Inorganic Chemistry and the Periodic Table",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Formulae, Equations and Amounts of Substance",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Organic Chemistry I",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Modern Analytical Techniques I",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Energetics I",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Kinetics I",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Equilibrium I",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Equilibrium II",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Acid-base Equilibria",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "13",
+          "title": "Energetics II",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "14",
+          "title": "Redox II",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "15",
+          "title": "Transition Metals",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "16",
+          "title": "Kinetics II",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "17",
+          "title": "Organic Chemistry II",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "18",
+          "title": "Organic Chemistry III",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "19",
+          "title": "Modern Analytical Techniques II",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core practicals",
+          "text": "The specification lists 16 core practical activities. Evidence covering the prescribed apparatus, techniques and competencies must be gathered through a minimum of 12 practical activities for the separate endorsement. Written papers can also assess practical skills."
+        },
+        {
+          "label": "Mathematical skills",
+          "text": "At least 20% of the written marks across the qualification assess mathematics at Level 2 or above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Pearson Chemistry qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/chemistry-2015.html"
+        },
+        {
+          "label": "Official qualification specification (PDF)",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2015/Specification%20and%20sample%20assessments/a-level-chemistry-2015-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/chemistry/edexcel": [
+    {
+      "id": "8ch0",
+      "name": "AS Chemistry",
+      "code": "8CH0",
+      "summary": "Ten topics across physical, inorganic, organic and analytical chemistry, with practical skills assessed in writing.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Inorganic and Physical Chemistry",
+          "code": "8CH0/01",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Paper 1 covers specification topics 1, 2, 3, 4, 5."
+        },
+        {
+          "id": "p2",
+          "label": "Core Organic and Physical Chemistry",
+          "code": "8CH0/02",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Paper 2 covers specification topics 2, 5, 6, 7, 8, 9, 10."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Atomic Structure and the Periodic Table",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Bonding and Structure",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Redox I",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Inorganic Chemistry and the Periodic Table",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Formulae, Equations and Amounts of Substance",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Organic Chemistry I",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Modern Analytical Techniques I",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Energetics I",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Kinetics I",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Equilibrium I",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core practicals",
+          "text": "Complete the eight core practical activities. Practical skills can be assessed in both written exams; there is no separate AS endorsement."
+        },
+        {
+          "label": "Mathematical skills",
+          "text": "At least 20% of the written marks across the qualification assess mathematics at Level 2 or above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Pearson Chemistry qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/chemistry-2015.html"
+        },
+        {
+          "label": "Official qualification specification (PDF)",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2015/Specification%20and%20sample%20assessments/as-chemistry-2015-specification.pdf"
+        }
+      ]
+    }
+  ]
+}

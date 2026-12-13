@@ -22,8 +22,8 @@ test("Course Overview pilots use exact qualification routes and valid paper refe
       }
     }
   }
-  assert.equal(getCourseOverview("gcse", "chemistry", "aqa"), undefined);
-  assert.equal(getCourseOverview("igcse", "biology", "cambridge"), undefined);
+  assert.equal(getCourseOverview("gcse", "chemistry", "ccea"), undefined);
+  assert.equal(getCourseOverview("igcse", "biology", "oxfordaqa"), undefined);
 });
 
 test("Course Overview distinguishes AQA topics, Edexcel linear and modular, and AQA History coursework", () => {
@@ -47,4 +47,27 @@ test("Course Overview distinguishes AQA topics, Edexcel linear and modular, and 
   assert.deepEqual(history.options?.flatMap(g => g.choices.filter(o => o.british).map(o => o.code)), [
     "1C", "1D", "1F", "1G", "1J", "2A", "2B", "2D", "2E", "2M", "2S",
   ]);
+});
+
+test("the broad first wave matches only real catalogue routes and valid assessment IDs", async () => {
+  const { courseOverviewExplicitRoutes } = await import("../src/lib/courseOverview");
+  const { allSubjectsForLevel, examBoardsFor, resolveSubjectForLevel, slugify } = await import("../src/lib/subjects");
+  for (const key of courseOverviewExplicitRoutes) {
+    const [level, subject, board] = key.split("/") as [import("../src/lib/subjects").Level, string, string];
+    const name = resolveSubjectForLevel(level, subject);
+    assert.ok(name && examBoardsFor(level, name).some(x => x.code === board), key);
+    const variants = getCourseOverview(level, subject, board)!;
+    assert.equal(new Set(variants.map(x => x.id)).size, variants.length, key);
+    for (const v of variants) {
+      assert.ok(v.sources.length && v.sources.every(s => new URL(s.href).protocol === "https:"), key);
+      assert.ok(v.assessments.length && (v.topics?.length || v.options?.length), key);
+      const ids = new Set(v.assessments.map(a => a.id));
+      assert.equal(ids.size, v.assessments.length, key);
+      for (const t of v.topics ?? []) assert.ok(t.assessedIn.length && t.assessedIn.every(id=> ids.has(id)), key+" "+t.title);
+    }
+  }
+  assert.ok(allSubjectsForLevel("ib").map(slugify).filter(slug => getCourseOverview("ib", slug, "sl")).length >= 120);
+  assert.equal(getCourseOverview("ib", "welsh-a-literature", "hl"), undefined);
+  assert.equal(getCourseOverview("ib", "spanish-ab-initio", "hl"), undefined);
+  assert.equal(getCourseOverview("ib", "english-a-language-and-literature", "hl")?.[0].assessments.find(a => a.id==="essay")?.weight, "20%");
 });

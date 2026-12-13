@@ -1,0 +1,32 @@
+import type { CourseOverviewVariant } from "./model";
+
+type AP = { slug:string; route?:string; name:string; summary:string; units:string; mcq:[number,number,string]; frq:[number,number,string]; requirement:string; marks?:number; ced?:string; weights?:[string,string]; notes?:string[] };
+const calcUnits = "Limits and continuity|Fundamentals of differentiation|Composite, implicit and inverse differentiation|Differentiation in context|Analytical applications of differentiation|Integration and accumulation of change|Differential equations|Applications of integration";
+const calculator = "In May 2027: the multiple-choice section has 29 non-calculator questions in 62 minutes and 13 graphing-calculator questions in 38 minutes. The free-response section has two graphing-calculator questions in 30 minutes and four non-calculator questions in 60 minutes.";
+const calc: Omit<AP,"slug"|"name"|"summary"|"units"> = {mcq:[100,42,"Includes a non-calculator part and a graphing-calculator part."],frq:[90,6,"Includes a graphing-calculator part and a non-calculator part."],requirement:calculator,ced:"calculus-ab-and-bc"};
+const raw:AP[] = [
+ {slug:"biology",name:"AP Biology",summary:"One AP exam, with multiple-choice and free-response sections. Practise applying biological concepts and interpreting experimental evidence.",mcq:[90,60,"Includes both individual questions and questions based on shared data or scenarios."],frq:[90,6,"Two longer questions and four shorter questions."],marks:34,units:"Chemistry of life|Cells|Cellular energetics|Cell communication and cell cycle|Heredity|Gene expression and regulation|Natural selection|Ecology",requirement:"The questions are delivered in Bluebook; free responses are handwritten. An approved calculator is allowed."},
+ {slug:"chemistry",name:"AP Chemistry",summary:"One AP exam on chemical structure and change, with both multiple choice and free response.",mcq:[90,60,"Includes individual questions and questions based on shared data or scenarios."],frq:[105,7,"Three longer questions and four shorter questions."],marks:46,units:"Atomic structure and properties|Structure and properties of compounds|Substances and mixtures|Chemical reactions|Kinetics|Thermochemistry|Equilibrium|Acids and bases|Thermodynamics and electrochemistry",requirement:"The questions are delivered in Bluebook; free responses are handwritten. An approved calculator is allowed."},
+ {...calc,slug:"calculus-ab",name:"AP Calculus AB",summary:"One exam covering limits, differentiation, integration and applications. This overview uses the May 2027 exam format.",units:calcUnits},
+ {...calc,slug:"calculus-bc",name:"AP Calculus BC",summary:"One exam, extending AB into further methods, parametric and polar equations, vectors and series. This overview uses the May 2027 exam format.",units:calcUnits+"|Parametric and polar equations; vector-valued functions|Infinite sequences and series",requirement:calculator+" College Board also reports an AB subscore."},
+ {slug:"statistics",name:"AP Statistics",summary:"One exam on collecting and interpreting data, probability and statistical inference. This is the five-unit course introduced in Fall 2026.",mcq:[90,42,"Questions assess interpretation, methods and reasoning."],frq:[90,4,"Four free-response tasks, one of which is a dedicated inference task using a test or interval."],units:"One-variable data and data collection|Probability, random variables and distributions|Inference for proportions|Inference for means|Regression analysis",requirement:"Use the revised framework and 2027 exam format rather than the older nine-unit outline."},
+ {slug:"physics-1",route:"physics-1-algebra-based",name:"AP Physics 1: Algebra-Based",summary:"One AP exam applying algebra to motion, forces, energy and experimental evidence.",mcq:[85,42,"Questions cover concepts, representations and quantitative reasoning."],frq:[95,4,"Mathematical routines, translation between representations, experimental design and analysis, and qualitative/quantitative translation."],units:"Kinematics|Force and translational dynamics|Work, energy and power|Linear momentum|Torque and rotational dynamics|Energy and momentum in rotating systems|Oscillations|Fluids",requirement:"The questions are delivered in Bluebook; free responses are handwritten. An approved calculator is allowed."},
+ {slug:"english-language-and-composition",name:"AP English Language and Composition",summary:"One digital exam on reading nonfiction arguments and writing evidence-based responses.",mcq:[60,45,"Five sets covering reading and writing skills."],frq:[135,3,"Synthesis, rhetorical analysis and argument essays. The time includes a 15-minute reading period."],weights:["45%","55%"],units:Array.from({length:9},(_,i)=>"Unit "+(i+1)).join("|"),notes:["Claims, reasoning and evidence","Organising evidence for an audience","Perspectives and related arguments","Developing arguments, introductions and conclusions","Connecting parts of an argument","Position, perspective and bias","Evaluating complex arguments","How style affects argument","Developing a complex argument"],requirement:"The exam is fully digital. The synthesis essay must use at least three of the six provided sources."},
+];
+export const apOverviews: Record<string,CourseOverviewVariant[]> = Object.fromEntries(raw.map(a=>[
+  `ap/ap-${a.route??a.slug}/collegeboard`, [{
+    id:"ap",name:a.name,code:"AP",summary:a.summary,
+    assessments:[
+      {id:"mcq",label:"Section I · Multiple choice",minutes:a.mcq[0],weight:a.weights?.[0]??"50%",summary:`${a.mcq[1]} questions. ${a.mcq[2]}`},
+      {id:"frq",label:"Section II · Free response",minutes:a.frq[0],marks:a.marks,weight:a.weights?.[1]??"50%",summary:`${a.frq[1]} questions. ${a.frq[2]}`},
+    ],
+    topicNote:"The units contribute to the exam’s overall scope. This does not mean every unit appears in both sections in a given year.",
+    topics:a.units.split("|").map((title,i)=>({number:a.notes?undefined:String(i+1),title,assessedIn:["mcq","frq"],note:a.notes?.[i]})),
+    requirements:[{label:"Exam format and requirements",text:a.requirement}],
+    sources:[
+      {label:"College Board course page",href:`https://apstudents.collegeboard.org/courses/ap-${a.route??a.slug}`},
+      {label:"College Board exam page",href:`https://apcentral.collegeboard.org/courses/ap-${a.slug}/exam`},
+      {label:"Course and exam description",href:`https://apcentral.collegeboard.org/media/pdf/ap-${a.ced??a.slug}-course-and-exam-description.pdf`},
+    ],
+  }],
+]));

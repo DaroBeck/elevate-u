@@ -4,7 +4,7 @@ export type OverviewAssessment = {
   label: string;
   code?: string;
   minutes?: number;
-  marks: number;
+  marks?: number;
   weight: string;
   summary: string;
 };

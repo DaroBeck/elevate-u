@@ -50,7 +50,7 @@ export function CourseOverviewPanel({ variants }: { variants: CourseOverviewVari
             <div className="flex flex-wrap items-start justify-between gap-1.5">
               <h5 className="font-bold text-foreground">{a.label}</h5><span className={chip}>{a.weight}</span>
             </div>
-            <p className="mt-1 text-xs font-medium text-secondary">{[a.code, a.minutes && durationLabel(a.minutes), a.marks + " marks"].filter(Boolean).join(" · ")}</p>
+            <p className="mt-1 text-xs font-medium text-secondary">{[a.code, a.minutes && durationLabel(a.minutes), a.marks ? a.marks + " marks" : undefined].filter(Boolean).join(" · ")}</p>
             <p className={"mt-2 " + secondary}>{a.summary}</p>
           </li>)}
         </ul>
