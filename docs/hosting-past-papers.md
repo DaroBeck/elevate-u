@@ -34,6 +34,16 @@ pages work at every stage.
 
 These same settings also turn on PDF uploads in Staff → Past Papers.
 
+## Or: a single Cloudflare API token
+
+Instead of the five R2 settings, the script can work from one Cloudflare API
+token with **Account → Workers R2 Storage → Edit** permission (Cloudflare →
+My Profile → API Tokens → Create Token → Custom token). Put it in
+`CLOUDFLARE_API_TOKEN`, or, in a Claude cloud session, save it as a network
+secret for `api.cloudflare.com` in the environment's settings. On first run the
+script creates the `elevateu-papers` bucket and turns on its public r2.dev
+address.
+
 ## Copying the papers
 
 ```bash

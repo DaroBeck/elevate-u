@@ -99,6 +99,83 @@ async function download(url: string): Promise<Uint8Array> {
   throw last;
 }
 
+type Put = (key: string, body: Uint8Array, type: string, source: string) => Promise<void>;
+
+// Two ways in: the S3 keys the app itself uses (R2_* in .env), or a single
+// Cloudflare API token (CLOUDFLARE_API_TOKEN, or one injected by a cloud
+// session's network secret for api.cloudflare.com), with which the bucket and
+// its public r2.dev address are created on first run.
+async function storage(): Promise<{ put: Put; publicBase: string }> {
+  const s3Keys = ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET_NAME", "R2_PUBLIC_URL"];
+  if (s3Keys.every((k) => process.env[k]) && !process.argv.includes("--cloudflare-api")) {
+    const bucket = process.env.R2_BUCKET_NAME!;
+    const s3 = new S3Client({
+      region: "auto",
+      endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+      credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID!, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY! },
+    });
+    const put: Put = async (key, body, type, source) => {
+      const exists = await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: key })).then(() => true, () => false);
+      if (exists) return;
+      await s3.send(new PutObjectCommand({
+        Bucket: bucket, Key: key, Body: body, ContentType: type,
+        ContentDisposition: `inline; filename="${key.split("/").pop()}"`,
+        CacheControl: "public, max-age=31536000, immutable",
+        Metadata: { source: source.slice(0, 1800) },
+      }));
+    };
+    return { put, publicBase: process.env.R2_PUBLIC_URL!.replace(/\/+$/, "") };
+  }
+
+  const api = "https://api.cloudflare.com/client/v4";
+  // In a cloud session the proxy swaps this placeholder for the saved secret.
+  const auth = { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN ?? "injected-by-proxy"}` };
+  const call = async (path: string, init: RequestInit = {}) => {
+    const res = await fetch(api + path, { ...init, headers: { ...auth, ...(init.headers ?? {}) } });
+    const json = await res.json().catch(() => ({})) as { success?: boolean; result?: unknown; errors?: unknown };
+    return { status: res.status, ok: res.ok && json.success !== false, json };
+  };
+  let account = process.env.R2_ACCOUNT_ID ?? process.env.CLOUDFLARE_ACCOUNT_ID;
+  if (!account) {
+    const r = await call("/accounts");
+    const list = r.json.result as Array<{ id: string; name: string }> | undefined;
+    if (!r.ok || !list?.length) {
+      console.error("No storage access: set the R2_* keys in .env, or a Cloudflare API token (see docs/hosting-past-papers.md).", r.status, JSON.stringify(r.json.errors ?? ""));
+      process.exit(1);
+    }
+    account = list[0].id;
+  }
+  const bucket = process.env.R2_BUCKET_NAME || "elevateu-papers";
+  const base = `/accounts/${account}/r2/buckets/${bucket}`;
+  if ((await call(base)).status === 404) {
+    const made = await call(`/accounts/${account}/r2/buckets`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: bucket }) });
+    if (!made.ok) { console.error("Could not create the R2 bucket:", JSON.stringify(made.json.errors)); process.exit(1); }
+    console.log(`Created R2 bucket ${bucket}.`);
+  }
+  let publicBase = process.env.R2_PUBLIC_URL?.replace(/\/+$/, "");
+  if (!publicBase) {
+    let domain = await call(`${base}/domains/managed`);
+    if (!(domain.json.result as { enabled?: boolean } | undefined)?.enabled) {
+      domain = await call(`${base}/domains/managed`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ enabled: true }) });
+    }
+    const host = (domain.json.result as { domain?: string } | undefined)?.domain;
+    if (!host) { console.error("Could not turn on the bucket's public r2.dev address:", JSON.stringify(domain.json.errors)); process.exit(1); }
+    publicBase = `https://${host}`;
+  }
+  const put: Put = async (key, body, type) => {
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetch(`${api}${base}/objects/${key.split("/").map(encodeURIComponent).join("/")}`, {
+        method: "PUT", headers: { ...auth, "Content-Type": type }, body: Buffer.from(body),
+      });
+      if (res.ok) return;
+      if (attempt >= 3 || res.status < 500 && res.status !== 429) throw new Error(`R2 upload HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      await sleep(2000 * 2 ** attempt);
+    }
+  };
+  console.log(`Uploading to R2 bucket ${bucket}, served from ${publicBase}.`);
+  return { put, publicBase };
+}
+
 async function main() {
   loadEnv();
   if (process.argv.includes("--plan")) {
@@ -109,20 +186,7 @@ async function main() {
     for (const [host, n] of [...hosts].sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(6)}  ${host}`);
     return;
   }
-  const need = ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET_NAME", "R2_PUBLIC_URL"];
-  const missing = need.filter((k) => !process.env[k]);
-  if (missing.length) {
-    console.error(`Missing in .env: ${missing.join(", ")}`);
-    process.exit(1);
-  }
-  const bucket = process.env.R2_BUCKET_NAME!;
-  const publicBase = process.env.R2_PUBLIC_URL!.replace(/\/+$/, "");
-  const s3 = new S3Client({
-    region: "auto",
-    endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-    credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID!, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY! },
-  });
-
+  const { put, publicBase } = await storage();
   mkdirSync(workDir, { recursive: true });
   const map: Record<string, string> = JSON.parse(readFileSync(mapPath, "utf8"));
   const failures: Record<string, string> = {};
@@ -153,15 +217,7 @@ async function main() {
         const kind = sniff(bytes);
         if (!kind) throw new Error("not a PDF/ZIP (probably a login or error page)");
         const key = keyFor(job, kind.ext);
-        const exists = await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: key })).then(() => true, () => false);
-        if (!exists) {
-          await s3.send(new PutObjectCommand({
-            Bucket: bucket, Key: key, Body: bytes, ContentType: kind.type,
-            ContentDisposition: `inline; filename="${key.split("/").pop()}"`,
-            CacheControl: "public, max-age=31536000, immutable",
-            Metadata: { source: job.url.slice(0, 1800) },
-          }));
-        }
+        await put(key, bytes, kind.type, job.url);
         map[job.url] = key;
         copied++;
       } catch (error) {
