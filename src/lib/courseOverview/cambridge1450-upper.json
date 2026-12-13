@@ -1,0 +1,1536 @@
+{
+  "as-level/business/cambridge": [
+    {
+      "id": "cambridge-9609-as",
+      "name": "Cambridge International AS Level Business",
+      "code": "9609",
+      "summary": "For exams 2026–28. Take Papers 1 and 2, both externally assessed.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Business Concepts 1",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "40%",
+          "summary": "Four short-answer questions, then one essay from two choices."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Business Concepts 2",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "60%",
+          "summary": "Two compulsory data-response questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business and its environment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Enterprise",
+            "Business structure and size",
+            "Business objectives",
+            "Stakeholders"
+          ]
+        },
+        {
+          "title": "Human resource management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Managing people",
+            "Motivation",
+            "Management"
+          ]
+        },
+        {
+          "title": "Marketing",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Nature of marketing",
+            "Market research",
+            "Marketing mix"
+          ]
+        },
+        {
+          "title": "Operations management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Operations and inventory",
+            "Capacity utilisation",
+            "Outsourcing"
+          ]
+        },
+        {
+          "title": "Finance and accounting",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Sources of finance",
+            "Cash-flow forecasting",
+            "Costs and budgets"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both AS papers are compulsory. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9609, 2026–28)",
+          "href": "https://www.cambridgeinternational.org/Images/697371-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/business/cambridge": [
+    {
+      "id": "cambridge-9609-a",
+      "name": "Cambridge International A Level Business",
+      "code": "9609",
+      "summary": "For exams 2026–28. Take four papers. Papers 1–2 may be taken first as AS and carried forward under Cambridge rules.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Business Concepts 1",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Four short-answer questions, then one essay from two choices."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Business Concepts 2",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Two compulsory data-response questions."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Business Decision-Making",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Five questions based on a case study. AS knowledge is assumed."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Business Strategy",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Two essays based on a case study. AS knowledge is assumed."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business and its environment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Enterprise",
+            "Business structure and size",
+            "Business objectives",
+            "Stakeholders"
+          ]
+        },
+        {
+          "title": "Human resource management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Managing people",
+            "Motivation",
+            "Management"
+          ]
+        },
+        {
+          "title": "Marketing",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Nature of marketing",
+            "Market research",
+            "Marketing mix"
+          ]
+        },
+        {
+          "title": "Operations management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Operations and inventory",
+            "Capacity utilisation",
+            "Outsourcing"
+          ]
+        },
+        {
+          "title": "Finance and accounting",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Sources of finance",
+            "Cash-flow forecasting",
+            "Costs and budgets"
+          ]
+        },
+        {
+          "title": "Business and its environment (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "External influences",
+            "Business strategy"
+          ]
+        },
+        {
+          "title": "Human resource management (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Organisational structure",
+            "Communication",
+            "Leadership",
+            "HR strategy"
+          ]
+        },
+        {
+          "title": "Marketing (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Marketing analysis and strategy"
+          ]
+        },
+        {
+          "title": "Operations management (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Location and scale",
+            "Quality management",
+            "Operations strategy"
+          ]
+        },
+        {
+          "title": "Finance and accounting (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Financial statements and accounts",
+            "Investment appraisal",
+            "Finance strategy"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "All four externally assessed papers are compulsory. Your centre checks Cambridge’s carry-forward conditions for staged entries. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9609, 2026–28)",
+          "href": "https://www.cambridgeinternational.org/Images/697371-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/economics/cambridge": [
+    {
+      "id": "cambridge-9708-as",
+      "name": "Cambridge International AS Level Economics",
+      "code": "9708",
+      "summary": "For exams 2026–28. Take Papers 1 and 2, both externally assessed.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · AS Level Multiple Choice",
+          "minutes": 60,
+          "marks": 30,
+          "weight": "33%",
+          "summary": "30 multiple-choice questions on AS material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · AS Level Data Response and Essays",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "67%",
+          "summary": "One data-response question, then one microeconomics and one macroeconomics essay, each chosen from two."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Basic economic ideas and resource allocation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Scarcity and opportunity cost",
+            "Factors of production",
+            "Economic systems",
+            "Production possibility curves"
+          ]
+        },
+        {
+          "title": "The price system and the microeconomy",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Demand and supply",
+            "Elasticity",
+            "Economic surplus"
+          ]
+        },
+        {
+          "title": "Government microeconomic intervention",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Reasons and effects of intervention",
+            "Income and wealth inequality"
+          ]
+        },
+        {
+          "title": "The macroeconomy",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "National income",
+            "Circular flow",
+            "Aggregate demand and supply",
+            "Growth, unemployment and prices"
+          ]
+        },
+        {
+          "title": "Government macroeconomic intervention",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Fiscal, monetary and supply-side policy"
+          ]
+        },
+        {
+          "title": "International economic issues",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Trade and protection",
+            "Current accounts",
+            "Exchange rates"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both AS papers are compulsory. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9708, 2026–28)",
+          "href": "https://www.cambridgeinternational.org/Images/697423-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/economics/cambridge": [
+    {
+      "id": "cambridge-9708-a",
+      "name": "Cambridge International A Level Economics",
+      "code": "9708",
+      "summary": "For exams 2026–28. Take four papers. Papers 1–2 may be taken first as AS and carried forward under Cambridge rules.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · AS Level Multiple Choice",
+          "minutes": 60,
+          "marks": 30,
+          "weight": "17%",
+          "summary": "30 multiple-choice questions on AS material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · AS Level Data Response and Essays",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "33%",
+          "summary": "One data-response question, then one microeconomics and one macroeconomics essay, each chosen from two."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · A Level Multiple Choice",
+          "minutes": 75,
+          "marks": 30,
+          "weight": "17%",
+          "summary": "30 multiple-choice questions on A Level material; AS knowledge is assumed."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · A Level Data Response and Essays",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "33%",
+          "summary": "One data response and two essays: choose one microeconomics and one macroeconomics essay. Unlike AS, the essays have no separate parts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Basic economic ideas and resource allocation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Scarcity and opportunity cost",
+            "Factors of production",
+            "Economic systems",
+            "Production possibility curves"
+          ]
+        },
+        {
+          "title": "The price system and the microeconomy",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Demand and supply",
+            "Elasticity",
+            "Economic surplus"
+          ]
+        },
+        {
+          "title": "Government microeconomic intervention",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Reasons and effects of intervention",
+            "Income and wealth inequality"
+          ]
+        },
+        {
+          "title": "The macroeconomy",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "National income",
+            "Circular flow",
+            "Aggregate demand and supply",
+            "Growth, unemployment and prices"
+          ]
+        },
+        {
+          "title": "Government macroeconomic intervention",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Fiscal, monetary and supply-side policy"
+          ]
+        },
+        {
+          "title": "International economic issues",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Trade and protection",
+            "Current accounts",
+            "Exchange rates"
+          ]
+        },
+        {
+          "title": "The price system and the microeconomy (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Utility and budget lines",
+            "Market failure",
+            "Costs, revenue and profit",
+            "Market structures",
+            "Business growth and objectives"
+          ]
+        },
+        {
+          "title": "Government microeconomic intervention (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Resource allocation and market failure",
+            "Equity and redistribution",
+            "Labour markets"
+          ]
+        },
+        {
+          "title": "The macroeconomy (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Circular flow",
+            "Growth and sustainability",
+            "Employment",
+            "Money and banking"
+          ]
+        },
+        {
+          "title": "Government macroeconomic intervention (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Policy objectives, conflicts and effectiveness"
+          ]
+        },
+        {
+          "title": "International economic issues (A Level)",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Balance of payments and exchange rates",
+            "Development",
+            "Globalisation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "All four externally assessed papers are compulsory. Your centre checks Cambridge’s carry-forward conditions for staged entries. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9708, 2026–28)",
+          "href": "https://www.cambridgeinternational.org/Images/697423-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/psychology/cambridge": [
+    {
+      "id": "cambridge-9990-as",
+      "name": "Cambridge International AS Level Psychology",
+      "code": "9990",
+      "summary": "For exams 2027. Take Papers 1 and 2, both externally assessed.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Approaches, Issues and Debates",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Short answers plus extended responses and essays on the core studies."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Research Methods",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Short and scenario-based answers, plus a multi-part planning question."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biological, cognitive, learning and social approaches",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Twelve core studies across the four approaches",
+            "Issues and debates in psychology"
+          ]
+        },
+        {
+          "title": "Research methods",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Experiments and observations",
+            "Self-reports and case studies",
+            "Correlations and longitudinal studies",
+            "Planning research"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both AS papers are compulsory. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9990, 2027)",
+          "href": "https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/psychology/cambridge": [
+    {
+      "id": "cambridge-9990-a",
+      "name": "Cambridge International A Level Psychology",
+      "code": "9990",
+      "summary": "For exams 2027. Take four papers. Papers 1–2 may be taken first as AS and carried forward under Cambridge rules.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Approaches, Issues and Debates",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short answers plus extended responses and essays on the core studies."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Research Methods",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short and scenario-based answers, plus a multi-part planning question."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Specialist Options: Approaches, Issues and Debates",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Questions on two specialist options; each is worth 30 marks."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Specialist Options: Application and Research Methods",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Two specialist-option sections worth 18 marks each, plus a 24-mark planning question."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biological, cognitive, learning and social approaches",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Twelve core studies across the four approaches",
+            "Issues and debates in psychology"
+          ]
+        },
+        {
+          "title": "Research methods",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Experiments and observations",
+            "Self-reports and case studies",
+            "Correlations and longitudinal studies",
+            "Planning research"
+          ]
+        },
+        {
+          "title": "Clinical Psychology",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Diagnosis, explanation and treatment"
+          ]
+        },
+        {
+          "title": "Consumer Psychology",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Consumer decisions and environments"
+          ]
+        },
+        {
+          "title": "Health Psychology",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Health choices and behaviour",
+            "Stress and pain"
+          ]
+        },
+        {
+          "title": "Organisational Psychology",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ],
+          "subtopics": [
+            "Behaviour and relationships in organisations"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "All four externally assessed papers are compulsory. Your centre checks Cambridge’s carry-forward conditions for staged entries. There is no coursework."
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist options",
+          "intro": "Choose two of these four areas; study the same two for Papers 3 and 4.",
+          "choices": [
+            {
+              "code": "1.1",
+              "title": "Clinical Psychology"
+            },
+            {
+              "code": "1.2",
+              "title": "Consumer Psychology"
+            },
+            {
+              "code": "1.3",
+              "title": "Health Psychology"
+            },
+            {
+              "code": "1.4",
+              "title": "Organisational Psychology"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9990, 2027)",
+          "href": "https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-language/cambridge": [
+    {
+      "id": "cambridge-9093-as",
+      "name": "Cambridge International AS Level English Language",
+      "code": "9093",
+      "summary": "For exams 2027–28. Take Papers 1 and 2, both externally assessed.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading",
+          "minutes": 135,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Two compulsory questions, one in each section."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "One compulsory question and one question chosen from three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and analysing texts",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Form, structure and language",
+            "Audience, purpose and context"
+          ]
+        },
+        {
+          "title": "Writing for specified audiences and purposes",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Shorter and extended writing",
+            "Accuracy, fluency and register"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both AS papers are compulsory. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9093, 2027–28)",
+          "href": "https://www.cambridgeinternational.org/Images/721359-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language/cambridge": [
+    {
+      "id": "cambridge-9093-a",
+      "name": "Cambridge International A Level English Language",
+      "code": "9093",
+      "summary": "For exams 2027–28. Take four papers. Papers 1–2 may be taken first as AS and carried forward under Cambridge rules.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading",
+          "minutes": 135,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Two compulsory questions, one in each section."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "One compulsory question and one question chosen from three."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Language Analysis",
+          "minutes": 135,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Two compulsory questions, one in each section."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Language Topics",
+          "minutes": 135,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Two compulsory questions, each on a separate topic."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and analysing texts",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Form, structure and language",
+            "Audience, purpose and context"
+          ]
+        },
+        {
+          "title": "Writing for specified audiences and purposes",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Shorter and extended writing",
+            "Accuracy, fluency and register"
+          ]
+        },
+        {
+          "title": "Language change and child language acquisition",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Analysing language data",
+            "Explaining linguistic patterns and change"
+          ]
+        },
+        {
+          "title": "English in the world and language and the self",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Global Englishes",
+            "Language and identity"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "All four externally assessed papers are compulsory. Your centre checks Cambridge’s carry-forward conditions for staged entries. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9093, 2027–28)",
+          "href": "https://www.cambridgeinternational.org/Images/721359-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/law/cambridge": [
+    {
+      "id": "cambridge-9084-as",
+      "name": "Cambridge International AS Level Law",
+      "code": "9084",
+      "summary": "For exams 2026–28. Take Papers 1 and 2, both externally assessed.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · English Legal System",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Five compulsory questions, followed by two essays from a choice of three."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Criminal Law",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "One compulsory source-based problem, then one of two questions with a short answer and an essay."
+        }
+      ],
+      "topics": [
+        {
+          "title": "English legal system",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Sources of law",
+            "Machinery of justice",
+            "Legal personnel"
+          ]
+        },
+        {
+          "title": "Criminal law",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Elements of a crime",
+            "Offences against property",
+            "Sentencing in England and Wales"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both AS papers are compulsory. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9084, 2026–28)",
+          "href": "https://www.cambridgeinternational.org/Images/697352-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/law/cambridge": [
+    {
+      "id": "cambridge-9084-a",
+      "name": "Cambridge International A Level Law",
+      "code": "9084",
+      "summary": "For exams 2026–28. Take four papers. Papers 1–2 may be taken first as AS and carried forward under Cambridge rules.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · English Legal System",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Five compulsory questions, followed by two essays from a choice of three."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Criminal Law",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "One compulsory source-based problem, then one of two questions with a short answer and an essay."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Law of Contract",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Choose one of two scenario-based problems and two of three essays."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Law of Tort",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Choose one of two scenario-based problems and two of three essays."
+        }
+      ],
+      "topics": [
+        {
+          "title": "English legal system",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Sources of law",
+            "Machinery of justice",
+            "Legal personnel"
+          ]
+        },
+        {
+          "title": "Criminal law",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Elements of a crime",
+            "Offences against property",
+            "Sentencing in England and Wales"
+          ]
+        },
+        {
+          "title": "Law of contract",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Formation and contents of a contract",
+            "Discharge",
+            "Remedies for breach"
+          ]
+        },
+        {
+          "title": "Law of tort",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Negligence",
+            "Torts affecting land or the person",
+            "Defences and remedies"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "All four externally assessed papers are compulsory. Your centre checks Cambridge’s carry-forward conditions for staged entries. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9084, 2026–28)",
+          "href": "https://www.cambridgeinternational.org/Images/697352-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/sociology/cambridge": [
+    {
+      "id": "cambridge-9699-as",
+      "name": "Cambridge International AS Level Sociology",
+      "code": "9699",
+      "summary": "For exams 2027–28. Take Papers 1 and 2, both externally assessed.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Socialisation, Identity and Methods of Research",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Three compulsory questions and one essay from a choice of two."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · The Family",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Three compulsory questions and one essay from a choice of two."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Socialisation, identity and research",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Social control and identity",
+            "Research design, approaches and issues"
+          ]
+        },
+        {
+          "title": "The family",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Perspectives, diversity and change",
+            "Gender and age in family life"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both AS papers are compulsory. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9699, 2027–28)",
+          "href": "https://www.cambridgeinternational.org/Images/721413-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/sociology/cambridge": [
+    {
+      "id": "cambridge-9699-a",
+      "name": "Cambridge International A Level Sociology",
+      "code": "9699",
+      "summary": "For exams 2027–28. Take four papers. Papers 1–2 may be taken first as AS and carried forward under Cambridge rules.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Socialisation, Identity and Methods of Research",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Three compulsory questions and one essay from a choice of two."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · The Family",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Three compulsory questions and one essay from a choice of two."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Education",
+          "minutes": 75,
+          "marks": 50,
+          "weight": "21%",
+          "summary": "Four compulsory questions, including one essay."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Globalisation, Media and Religion",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "29%",
+          "summary": "Answer two essays worth 35 marks each, one from each of two different sections."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Socialisation, identity and research",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Social control and identity",
+            "Research design, approaches and issues"
+          ]
+        },
+        {
+          "title": "The family",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Perspectives, diversity and change",
+            "Gender and age in family life"
+          ]
+        },
+        {
+          "title": "Education",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Theories and functions of education",
+            "Social mobility",
+            "Class, ethnicity and gender inequalities"
+          ]
+        },
+        {
+          "title": "Globalisation",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Identity, power, migration and inequality"
+          ]
+        },
+        {
+          "title": "Media",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Ownership and control",
+            "Representation",
+            "Media effects"
+          ]
+        },
+        {
+          "title": "Religion",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Religion and social order or change",
+            "Secularisation",
+            "Gender and religion"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "All four externally assessed papers are compulsory. Your centre checks Cambridge’s carry-forward conditions for staged entries. There is no coursework."
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 4 sections",
+          "intro": "Answer one essay in each of two different sections.",
+          "choices": [
+            {
+              "code": "1.1",
+              "title": "Globalisation"
+            },
+            {
+              "code": "1.2",
+              "title": "Media"
+            },
+            {
+              "code": "1.3",
+              "title": "Religion"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9699, 2027–28)",
+          "href": "https://www.cambridgeinternational.org/Images/721413-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/geography/cambridge": [
+    {
+      "id": "cambridge-9696-as",
+      "name": "Cambridge International AS Level Geography",
+      "code": "9696",
+      "summary": "For exams 2027–29. Take Papers 1 and 2, both externally assessed.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Physical Geography",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Structured questions across the three topics, then one of three essays."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Human Geography",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Structured questions across the three topics, then one of three essays."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Hydrology, river processes and hazards",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Atmospheric processes and global climate change",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Earth processes and mass movements",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Population and migration",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Water resources and management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Urban areas and management",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both AS papers are compulsory. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9696, 2027–29)",
+          "href": "https://www.cambridgeinternational.org/Images/718332-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/geography/cambridge": [
+    {
+      "id": "cambridge-9696-a",
+      "name": "Cambridge International A Level Geography",
+      "code": "9696",
+      "summary": "For exams 2027–29. Take four papers. Papers 1–2 may be taken first as AS and carried forward under Cambridge rules.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Physical Geography",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Structured questions across the three topics, then one of three essays."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Human Geography",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Structured questions across the three topics, then one of three essays."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Global Environments",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Choose two topic sections. In each, answer the compulsory structured question and one of two essays."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Global Themes",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Choose two topic sections. In each, answer the compulsory structured question and one of two essays."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Hydrology, river processes and hazards",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Atmospheric processes and global climate change",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Earth processes and mass movements",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Population and migration",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Water resources and management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Urban areas and management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Global Environments (choose two)",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Tropical environments",
+            "Coastal environments",
+            "Hazardous environments",
+            "Arid environments"
+          ]
+        },
+        {
+          "title": "Global Themes (choose two)",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Climate change impacts and governance",
+            "Environmental issues and management",
+            "Trade, aid and tourism",
+            "Disease and geography"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "All four externally assessed papers are compulsory. Your centre checks Cambridge’s carry-forward conditions for staged entries. There is no coursework."
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 3 topic options",
+          "intro": "Choose two environments.",
+          "choices": [
+            {
+              "code": "1.1",
+              "title": "Tropical environments"
+            },
+            {
+              "code": "1.2",
+              "title": "Coastal environments"
+            },
+            {
+              "code": "1.3",
+              "title": "Hazardous environments"
+            },
+            {
+              "code": "1.4",
+              "title": "Arid environments"
+            }
+          ]
+        },
+        {
+          "label": "Paper 4 topic options",
+          "intro": "Choose two global themes.",
+          "choices": [
+            {
+              "code": "2.1",
+              "title": "Climate change impacts and governance"
+            },
+            {
+              "code": "2.2",
+              "title": "Environmental issues and management"
+            },
+            {
+              "code": "2.3",
+              "title": "Trade, aid and tourism"
+            },
+            {
+              "code": "2.4",
+              "title": "Disease and geography"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (9696, 2027–29)",
+          "href": "https://www.cambridgeinternational.org/Images/718332-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ]
+}

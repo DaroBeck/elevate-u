@@ -1,0 +1,1076 @@
+{
+  "a-level/accounting/aqa": [
+    {
+      "id": "aqa-7127",
+      "name": "AQA A Level Accounting",
+      "code": "7127",
+      "summary": "Two equally weighted written papers with distinct topic lists and some shared content.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Paper 1: Financial accounting",
+          "minutes": 180,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Specification sections 1–8 and 14–18."
+        },
+        {
+          "id": "two",
+          "label": "Paper 2: Accounting for analysis and decision-making",
+          "minutes": 180,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Specification sections 1–3, 8–13 and 17–18."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The role of the accountant",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Types of business organisation",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Double entry",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Verification of accounting records",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Accounting concepts",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Sole trader financial statements",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Limited company accounts",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Analysis and evaluation of financial information",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Budgeting",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Marginal costing",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Standard costing and variance analysis",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Absorption and activity-based costing",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "number": "13",
+          "title": "Capital investment appraisal",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "number": "14",
+          "title": "Incomplete records",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "number": "15",
+          "title": "Partnership accounts",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "number": "16",
+          "title": "Accounting for limited companies",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "number": "17",
+          "title": "Interpretation, analysis and communication",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "number": "18",
+          "title": "Ethical considerations",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Exam structure",
+          "text": "Both papers have 30 marks of multiple-choice and short answers, 40 marks of structured questions and 50 marks of extended answers. All sections are compulsory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/accounting/a-level/accounting-7127/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/accounting/a-level/accounting-7127/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "a-level/law/aqa": [
+    {
+      "id": "aqa-7162",
+      "name": "AQA A Level Law",
+      "code": "7162",
+      "summary": "Three equal written papers. Every paper includes the nature of law and the English legal system.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Paper 1: Criminal law",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "33⅓%",
+          "summary": "75 marks on criminal law and 25 on the nature of law and the English legal system."
+        },
+        {
+          "id": "two",
+          "label": "Paper 2: Tort",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "33⅓%",
+          "summary": "75 marks on tort and 25 on the nature of law and the English legal system."
+        },
+        {
+          "id": "three",
+          "label": "Paper 3: Contract or human rights",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "33⅓%",
+          "summary": "75 marks on one optional legal area and 25 on the nature of law and the English legal system."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Nature of law and the English legal system",
+          "assessedIn": [
+            "one",
+            "two",
+            "three"
+          ]
+        },
+        {
+          "title": "Criminal law",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Tort",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Law of contract or human rights",
+          "assessedIn": [
+            "three"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/law/a-level/law-7162/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/law/a-level/law-7162/specification/subject-content"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 3 · Option",
+          "intro": "Your centre teaches one of the two legal areas for Paper 3.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Law of contract"
+            },
+            {
+              "code": "2",
+              "title": "Human rights"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/philosophy/aqa": [
+    {
+      "id": "aqa-7172",
+      "name": "AQA A Level Philosophy",
+      "code": "7172",
+      "summary": "Two equally weighted examinations; each contains five questions on each of its two topics.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Paper 1: Epistemology and moral philosophy",
+          "minutes": 180,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer five questions on epistemology and five on moral philosophy."
+        },
+        {
+          "id": "two",
+          "label": "Paper 2: Metaphysics of God and of mind",
+          "minutes": 180,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer five questions on the metaphysics of God and five on the metaphysics of mind."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Epistemology",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Moral philosophy",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Metaphysics of God",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Metaphysics of mind",
+          "assessedIn": [
+            "two"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/philosophy/a-level/philosophy-7172/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/philosophy/a-level/philosophy-7172/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "a-level/politics/aqa": [
+    {
+      "id": "aqa-7152",
+      "name": "AQA A Level Politics",
+      "code": "7152",
+      "summary": "Three equally weighted written exams cover the UK, the USA and political ideas.",
+      "assessments": [
+        {
+          "id": "uk",
+          "label": "Paper 1: Government and politics of the UK",
+          "minutes": 120,
+          "marks": 77,
+          "weight": "33⅓%",
+          "summary": "UK government and politics, using explanation and essay questions."
+        },
+        {
+          "id": "usa",
+          "label": "Paper 2: Government and politics of the USA and comparative politics",
+          "minutes": 120,
+          "marks": 77,
+          "weight": "33⅓%",
+          "summary": "The US system and comparisons between the US and UK, using explanation and essay questions."
+        },
+        {
+          "id": "ideas",
+          "label": "Paper 3: Political ideas",
+          "minutes": 120,
+          "marks": 77,
+          "weight": "33⅓%",
+          "summary": "Liberalism, conservatism and socialism, plus one additional ideology."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Government of the UK",
+          "assessedIn": [
+            "uk"
+          ]
+        },
+        {
+          "title": "Politics of the UK",
+          "assessedIn": [
+            "uk"
+          ]
+        },
+        {
+          "title": "Government and politics of the USA",
+          "assessedIn": [
+            "usa"
+          ]
+        },
+        {
+          "title": "Comparative politics",
+          "assessedIn": [
+            "usa"
+          ]
+        },
+        {
+          "title": "Liberalism",
+          "assessedIn": [
+            "ideas"
+          ]
+        },
+        {
+          "title": "Conservatism",
+          "assessedIn": [
+            "ideas"
+          ]
+        },
+        {
+          "title": "Socialism",
+          "assessedIn": [
+            "ideas"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/politics/a-level/politics-7152/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/politics/a-level/politics-7152/specification/subject-content"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 3 · Additional ideology",
+          "intro": "Study one option in addition to all three core ideologies.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Nationalism"
+            },
+            {
+              "code": "2",
+              "title": "Feminism"
+            },
+            {
+              "code": "3",
+              "title": "Multiculturalism"
+            },
+            {
+              "code": "4",
+              "title": "Anarchism"
+            },
+            {
+              "code": "5",
+              "title": "Ecologism"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/environmental-science/aqa": [
+    {
+      "id": "aqa-7447",
+      "name": "AQA A Level Environmental Science",
+      "code": "7447",
+      "summary": "Two equal written papers assess environmental processes and research skills. Both can draw on knowledge from the rest of the course.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Paper 1: Physical environment and resources",
+          "minutes": 180,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Physical environment, energy resources, pollution and research methods."
+        },
+        {
+          "id": "two",
+          "label": "Paper 2: Living environment and sustainability",
+          "minutes": 180,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Living environment, biological resources, sustainability and research methods."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Physical environment",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Energy resources",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Pollution",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Living environment",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Biological resources",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Research methods",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Complete at least four days of fieldwork. The written papers assess research methods and practical skills; there is no separately graded NEA."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/environmental-science/a-level/environmental-science-7447/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/environmental-science/a-level/environmental-science-7447/specification/subject-content"
+        },
+        {
+          "label": "AQA working scientifically and fieldwork rules",
+          "href": "https://www.aqa.org.uk/subjects/environmental-science/a-level/environmental-science-7447/specification/appendix-a-working-scientifically"
+        }
+      ]
+    }
+  ],
+  "a-level/physical-education/aqa": [
+    {
+      "id": "aqa-7582",
+      "name": "AQA A Level Physical Education",
+      "code": "7582",
+      "summary": "Two theory papers and a practical performance or coaching assessment with performance analysis.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Paper 1: Factors affecting participation",
+          "minutes": 120,
+          "marks": 105,
+          "weight": "35%",
+          "summary": "Applied anatomy and physiology; skill acquisition; sport and society. Each section is worth 35 marks."
+        },
+        {
+          "id": "two",
+          "label": "Paper 2: Factors affecting optimal performance",
+          "minutes": 120,
+          "marks": 105,
+          "weight": "35%",
+          "summary": "Exercise physiology and biomechanics; sport psychology; sport, society and technology. Each section is worth 35 marks."
+        },
+        {
+          "id": "nea",
+          "label": "Practical performance and analysis",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Act as performer or coach in the full-sided version of one approved activity and complete a written or verbal analysis."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Applied anatomy and physiology",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Skill acquisition",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Sport and society",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Exercise physiology",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Biomechanical movement",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Sport psychology",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Sport, society and technology",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Performance or coaching",
+          "assessedIn": [
+            "nea"
+          ]
+        },
+        {
+          "title": "Performance analysis",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Moderation",
+          "text": "The centre assesses the non-exam component and AQA moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/physical-education/a-level/physical-education-7582/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/physical-education/a-level/physical-education-7582/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "a-level/religious-studies/aqa": [
+    {
+      "id": "aqa-7062",
+      "name": "AQA A Level Religious Studies",
+      "code": "7062",
+      "summary": "Two equal written examinations. The second connects your chosen religion to philosophy and ethics.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Component 1: Philosophy of religion and ethics",
+          "minutes": 180,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Two compulsory two-part questions in philosophy and two in ethics. In each pair the parts carry 10 and 15 marks."
+        },
+        {
+          "id": "two",
+          "label": "Component 2: Study of religion and dialogues",
+          "minutes": 180,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "50 marks on your chosen religion, then two 25-mark dialogues, one with philosophy and one with ethics."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Arguments for God, suffering and religious experience",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Religious language, miracles, self and afterlife",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Ethical theories and life-and-death issues",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Meta-ethics, free will, conscience, Bentham and Kant",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Sources of authority, belief, conduct and identity in your chosen faith",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Gender and sexuality, science, secularisation and pluralism",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Dialogue between religion and philosophy",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Dialogue between religion and ethics",
+          "assessedIn": [
+            "two"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/religious-studies/a-level/religious-studies-7062/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/religious-studies/a-level/religious-studies-7062/specification/subject-content"
+        }
+      ],
+      "options": [
+        {
+          "label": "Component 2 · Study of religion",
+          "intro": "Choose one faith option with your centre.",
+          "choices": [
+            {
+              "code": "2A",
+              "title": "Buddhism"
+            },
+            {
+              "code": "2B",
+              "title": "Christianity"
+            },
+            {
+              "code": "2C",
+              "title": "Hinduism"
+            },
+            {
+              "code": "2D",
+              "title": "Islam"
+            },
+            {
+              "code": "2E",
+              "title": "Judaism"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/religious-studies/aqa": [
+    {
+      "id": "aqa-7061",
+      "name": "AQA AS Religious Studies",
+      "code": "7061",
+      "summary": "Two compulsory papers: philosophy and ethics, and one study of religion. The AS has no dialogue essays.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Component 1: Philosophy of religion and ethics",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "67%",
+          "summary": "Two compulsory 30-mark two-part questions in philosophy and two in ethics."
+        },
+        {
+          "id": "two",
+          "label": "Component 2: Study of religion",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "33%",
+          "summary": "Two compulsory two-part questions on your chosen religion, worth 30 marks each."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Arguments for the existence of God",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Evil and suffering",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Religious experience",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Ethical theories",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Human life and death",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Animal life and death",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Sources of wisdom and authority",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "God, gods or ultimate reality",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Life after death",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Key moral principles",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Religious identity",
+          "assessedIn": [
+            "two"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/religious-studies/as-level/religious-studies-7061/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/religious-studies/as-level/religious-studies-7061/specification/subject-content"
+        }
+      ],
+      "options": [
+        {
+          "label": "Component 2 · Study of religion",
+          "intro": "Choose one faith option with your centre.",
+          "choices": [
+            {
+              "code": "2A",
+              "title": "Buddhism"
+            },
+            {
+              "code": "2B",
+              "title": "Christianity"
+            },
+            {
+              "code": "2C",
+              "title": "Hinduism"
+            },
+            {
+              "code": "2D",
+              "title": "Islam"
+            },
+            {
+              "code": "2E",
+              "title": "Judaism"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/history/aqa": [
+    {
+      "id": "aqa-7041",
+      "name": "AQA AS History",
+      "code": "7041",
+      "summary": "Two written exams, one breadth study and one depth study, with options chosen by your centre.",
+      "assessments": [
+        {
+          "id": "breadth",
+          "label": "Component 1: Breadth study",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Study major developments across about 50 years. Answer one compulsory interpretations question and one of two other questions."
+        },
+        {
+          "id": "depth",
+          "label": "Component 2: Depth study",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Study one major change or development in depth. Answer one compulsory sources question and one of two other questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Breadth and historical interpretations",
+          "assessedIn": [
+            "breadth"
+          ]
+        },
+        {
+          "title": "Depth and primary or contemporary evidence",
+          "assessedIn": [
+            "depth"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Combination rules",
+          "text": "Study more than one country and pair one British option with one non-British option. Take both papers in the same series. There is no AS coursework component."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/history/as-level/history-7041/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/history/as-level/history-7041/specification/subject-content"
+        }
+      ],
+      "options": [
+        {
+          "label": "Breadth study",
+          "intro": "Choose one breadth option.",
+          "choices": [
+            {
+              "code": "1A",
+              "title": "The Age of the Crusades, c.1071–1149",
+              "british": false
+            },
+            {
+              "code": "1C",
+              "title": "The Tudors: England, 1485–1547",
+              "british": true
+            },
+            {
+              "code": "1D",
+              "title": "Stuart Britain and the Crisis of Monarchy, 1603–1649",
+              "british": true
+            },
+            {
+              "code": "1F",
+              "title": "Industrialisation and the People: Britain, c.1783–1832",
+              "british": true
+            },
+            {
+              "code": "1G",
+              "title": "Challenge and Transformation: Britain, c.1851–1914",
+              "british": true
+            },
+            {
+              "code": "1H",
+              "title": "Tsarist and Communist Russia, 1855–1917",
+              "british": false
+            },
+            {
+              "code": "1J",
+              "title": "The British Empire, c.1857–1914",
+              "british": true
+            },
+            {
+              "code": "1K",
+              "title": "The Making of a Superpower: USA, 1865–1920",
+              "british": false
+            },
+            {
+              "code": "1L",
+              "title": "The Quest for Political Stability: Germany, 1871–1929",
+              "british": false
+            }
+          ]
+        },
+        {
+          "label": "Depth study",
+          "intro": "Choose one depth option.",
+          "choices": [
+            {
+              "code": "2A",
+              "title": "Royal Authority and the Angevin Kings, 1154–1189",
+              "british": true
+            },
+            {
+              "code": "2B",
+              "title": "The Wars of the Roses, 1450–1471",
+              "british": true
+            },
+            {
+              "code": "2D",
+              "title": "Religious Conflict and the Church in England, c.1529–c.1547",
+              "british": true
+            },
+            {
+              "code": "2E",
+              "title": "The English Revolution, 1625–1642",
+              "british": true
+            },
+            {
+              "code": "2G",
+              "title": "The Birth of the USA, 1760–1776",
+              "british": false
+            },
+            {
+              "code": "2J",
+              "title": "America: A Nation Divided, c.1845–1861",
+              "british": false
+            },
+            {
+              "code": "2L",
+              "title": "Italy and Fascism, c.1900–1926",
+              "british": false
+            },
+            {
+              "code": "2M",
+              "title": "Wars and Welfare: Britain in Transition, 1906–1929",
+              "british": true
+            },
+            {
+              "code": "2N",
+              "title": "Revolution and Dictatorship: Russia and the Soviet Union, 1917–1929",
+              "british": false
+            },
+            {
+              "code": "2O",
+              "title": "Democracy and Nazism: Germany, 1918–1933",
+              "british": false
+            },
+            {
+              "code": "2P",
+              "title": "The Transformation of China, 1936–1962",
+              "british": false
+            },
+            {
+              "code": "2Q",
+              "title": "The American Dream: Reality and Illusion, 1945–1963",
+              "british": false
+            },
+            {
+              "code": "2R",
+              "title": "The Cold War, c.1945–1963",
+              "british": false
+            },
+            {
+              "code": "2S",
+              "title": "The Making of Modern Britain, 1951–1979",
+              "british": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

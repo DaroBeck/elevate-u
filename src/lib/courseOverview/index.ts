@@ -52,9 +52,35 @@ import { ibRemainingArtsAndDesign } from "./ibRemainingArtsAndDesign";
 import { ibAnthropologyAndWorldReligions } from "./ibAnthropologyAndWorldReligions";
 import { ibSchoolBased } from "./ibSchoolBased";
 import { ukClassicsCitizenship } from "./ukClassicsCitizenship";
+import aqaGcsePracticalMore from "./aqa-gcse-practical-more.json";
+import aqaSixthMore from "./aqa-sixth-more.json";
+import cambridge1450Bonus from "./cambridge1450-bonus.json";
+import cambridge1450Lower from "./cambridge1450-lower.json";
+import cambridge1450Upper from "./cambridge1450-upper.json";
+import ocrScienceSixth1450 from "./ocr-as-a-science.json";
+import oxford1450 from "./oxford1450.json";
+import pearsonInternational1450 from "./pearson1450-ial.json";
+import wjecGcse1450 from "./wjec-gcse-2025-2026-extra.json";
+import cceaEduqas1450 from "./ccea-eduqas-gcse-extra.json";
+import { pearsonDomestic1450 } from "./pearsonDomestic1450";
+import { pearsonGcseMinorLanguages } from "./pearsonGcseMinorLanguages";
+import ialAndOxford1450Final from "./ial-and-oxford-1450-final.json";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
+  ...ialAndOxford1450Final,
+  ...aqaGcsePracticalMore,
+  ...aqaSixthMore,
+  ...cambridge1450Bonus,
+  ...cambridge1450Lower,
+  ...cambridge1450Upper,
+  ...ocrScienceSixth1450,
+  ...oxford1450,
+  ...pearsonInternational1450,
+  ...wjecGcse1450,
+  ...cceaEduqas1450,
+  ...pearsonDomestic1450,
+  ...pearsonGcseMinorLanguages,
   "gcse/biology/aqa": aqaGcseBiology,
   "igcse/biology/edexcel": edexcelInternationalBiology,
   "a-level/history/aqa": aqaALevelHistory,

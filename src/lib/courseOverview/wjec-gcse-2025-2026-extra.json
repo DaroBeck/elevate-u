@@ -1,0 +1,628 @@
+{
+  "gcse/digital-media-and-film/wjec": [
+    {
+      "id": "2026",
+      "name": "WJEC GCSE Digital Media and Film",
+      "code": "C00/5167/0",
+      "summary": "Investigate films, games and online media, then research a Welsh industry example and design creative media products.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Exploring key concepts and issues",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "On-screen questions on set films, a studied video game and unseen media."
+        },
+        {
+          "id": "u2",
+          "label": "Distribution and exhibition strategies of digital media and film industries in Wales",
+          "minutes": 1080,
+          "marks": 72,
+          "weight": "30%",
+          "summary": "WJEC-set brief and two tasks based on a product produced by a company in Wales."
+        },
+        {
+          "id": "u3",
+          "label": "Creating digital media and film content",
+          "marks": 96,
+          "weight": "40%",
+          "summary": "Produce a marketing campaign in response to a WJEC stimulus; there is no prescribed time limit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Media forms and analysis",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Welsh and global films",
+            "Video gaming",
+            "News and social media"
+          ]
+        },
+        {
+          "title": "Industry investigation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Distribution and exhibition",
+            "Promotional materials"
+          ]
+        },
+        {
+          "title": "Creating media products",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Planning",
+            "Practical production"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "First cohort",
+          "text": "First teaching 2026; first award 2028. This is a linear, untiered qualification."
+        }
+      ],
+      "options": [
+        {
+          "label": "Unit 3 campaign brief",
+          "intro": "Choose one of the three briefs from the exam board.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "A new film"
+            },
+            {
+              "code": "2",
+              "title": "A new video game"
+            },
+            {
+              "code": "3",
+              "title": "A new streaming series"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC qualification",
+          "href": "https://www.wjec.co.uk/qualifications/gcse-digital-media-and-film-teaching-from-2026/"
+        },
+        {
+          "label": "WJEC specification",
+          "href": "https://www.wjec.co.uk/media/yg3m0sy1/wjec-gcse-digital-media-and-film-specification-v2.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/physical-education-and-health/wjec": [
+    {
+      "id": "2026",
+      "name": "WJEC GCSE Physical Education and Health",
+      "code": "C00/5167/1",
+      "summary": "Study health, physical activity and sporting performance, then show how to apply that knowledge in an approved practical activity.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Principles of Physical Education and Health",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Digital examination with objective, short and extended responses."
+        },
+        {
+          "id": "u2",
+          "label": "Performance and Personal Training",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Centre-assessed practical work, externally moderated by WJEC."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Principles of PE and health",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Health, wellbeing and participation",
+            "Physiological processes",
+            "Psychological aspects of activity"
+          ]
+        },
+        {
+          "title": "Practical performance and training",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "One sport or physical activity from WJEC’s approved list",
+            "Personal training"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "First cohort",
+          "text": "First teaching 2026; first award 2028. See the specification appendix for approved practical activities."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC qualification",
+          "href": "https://www.wjec.co.uk/qualifications/gcse-physical-education-and-health-teaching-from-2026/"
+        },
+        {
+          "label": "WJEC specification",
+          "href": "https://www.wjec.co.uk/media/zsjjw5ow/wjec-gcse-physical-education-and-health-speci-2.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/social-studies/wjec": [
+    {
+      "id": "2026",
+      "name": "WJEC GCSE Social Studies",
+      "code": "C00/5167/4",
+      "summary": "Explore society, identity, citizenship and social change, then investigate a social issue and plan a response.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Society and Social Issues",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Written examination, including questions set in applied contexts."
+        },
+        {
+          "id": "u2",
+          "label": "Investigating Society and Social Issues",
+          "minutes": 390,
+          "marks": 60,
+          "weight": "20%",
+          "summary": "WJEC sets and marks data-source tasks on a selected social issue."
+        },
+        {
+          "id": "u3",
+          "label": "Social Change in Contemporary Society",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Written examination with objective, short and extended responses."
+        },
+        {
+          "id": "u4",
+          "label": "Planning to Effect Social Change",
+          "minutes": 390,
+          "marks": 60,
+          "weight": "20%",
+          "summary": "WJEC-set non-exam assessment marked by the centre and moderated by WJEC."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Society and citizenship",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Understanding society",
+            "Political participation and rights",
+            "Issues in Wales and the world"
+          ]
+        },
+        {
+          "title": "Research and communication",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Sources",
+            "Social research",
+            "Communicating an issue"
+          ]
+        },
+        {
+          "title": "Change and movements",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Social change",
+            "Social movements"
+          ]
+        },
+        {
+          "title": "Social action",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Action and planning",
+            "Evaluating effectiveness"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "First cohort",
+          "text": "First teaching 2026, first award 2028. Units 1–3 are available from 2027; Unit 4 from 2028. No tiers."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC qualification",
+          "href": "https://www.wjec.co.uk/qualifications/gcse-social-studies-teaching-from-2026/"
+        },
+        {
+          "label": "WJEC specification",
+          "href": "https://www.wjec.co.uk/media/vl4jx4am/wjec-gcse-social-studies-specification-v3.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/core-cymraeg/wjec": [
+    {
+      "id": "2025",
+      "name": "WJEC GCSE Core Cymraeg",
+      "code": "C00/4968/1",
+      "summary": "Develop spoken and written Cymraeg through four equally weighted units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Responding to a Visual Stimulus",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Paired discussion (6–8 minutes) or a group of three (8–10 minutes); listening and speaking."
+        },
+        {
+          "id": "u2",
+          "label": "Responding to Various Sources",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Paired discussion (6–8 minutes) or a group of three (8–10 minutes); speaking and listening."
+        },
+        {
+          "id": "u3",
+          "label": "Preparing for the Future",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Written examination including reading, writing and working between languages."
+        },
+        {
+          "id": "u4",
+          "label": "Literature and Creative",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Written examination including a response to the set text for the series."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Cynefin, identity and culture",
+          "assessedIn": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "subtopics": [
+            "Applied vocabulary and language structures"
+          ]
+        },
+        {
+          "title": "Set literary works",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Short stories and poems"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Advance information",
+          "text": "WJEC names the one Unit 4 literary work assessed in the exam series in the first week of March of the examination year."
+        }
+      ],
+      "options": [
+        {
+          "label": "Unit 4 texts",
+          "intro": "One is examined per series.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Y Rhigos a’r fan hufen iâ — Siôn Tomos Owen"
+            },
+            {
+              "code": "2",
+              "title": "Pâst Dannedd — Mererid Thomas"
+            },
+            {
+              "code": "3",
+              "title": "Llwybrau — Nia Morais"
+            },
+            {
+              "code": "4",
+              "title": "Y Daith — Aneirin Karadog"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC qualification",
+          "href": "https://www.wjec.co.uk/qualifications/mfw-gcse-core-cymraeg/"
+        },
+        {
+          "label": "WJEC specification",
+          "href": "https://www.wjec.co.uk/media/rdhblgp0/cbac-tgau-core-cymraeg-manyleb-e-170926_.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/cymraeg-language-and-literature/wjec": [
+    {
+      "id": "single-award-2025",
+      "name": "WJEC GCSE Cymraeg Language and Literature · Single Award",
+      "code": "C00/5087/0",
+      "summary": "Develop reading, writing, speaking and listening through Welsh-language literature and other sources.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Narrative",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Written examination on the novel selected by the centre."
+        },
+        {
+          "id": "u2",
+          "label": "Identity",
+          "minutes": 315,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Centre-marked group discussion about visual texts."
+        },
+        {
+          "id": "u3",
+          "label": "Attitudes",
+          "minutes": 755,
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Written poetry appreciation and comparison, plus an individual research presentation."
+        },
+        {
+          "id": "u4",
+          "label": "Reading and Writing",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Reading, editing and writing tasks, with distinct papers for Single and Double Award."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Novel study",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Plot, character and creative response"
+          ]
+        },
+        {
+          "title": "Identity and attitudes",
+          "assessedIn": [
+            "u2",
+            "u3"
+          ],
+          "subtopics": [
+            "Visual texts, poetry and individual research"
+          ]
+        },
+        {
+          "title": "Communicating through reading and writing",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Language accuracy and purposeful responses"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Award route",
+          "text": "Take Units 1–4, including the Single Award Unit 4 paper."
+        }
+      ],
+      "options": [
+        {
+          "label": "Unit 1 novel",
+          "intro": "Study one novel from the specification list.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "#Helynt — Rebecca Roberts"
+            },
+            {
+              "code": "2",
+              "title": "Jac — Guto Dafydd"
+            },
+            {
+              "code": "3",
+              "title": "Llechi — Manon Steffan Ros"
+            },
+            {
+              "code": "4",
+              "title": "Llyfr Glas Nebo — Manon Steffan Ros"
+            },
+            {
+              "code": "5",
+              "title": "O Ran — Mererid Hopwood"
+            },
+            {
+              "code": "6",
+              "title": "Tom — Cynan Llwyd"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC qualification",
+          "href": "https://www.wjec.co.uk/qualifications/mfw-gcse-iaith-a-llenyddiaeth-gymraeg/"
+        },
+        {
+          "label": "WJEC specification",
+          "href": "https://www.wjec.co.uk/media/hysc5tin/cbac-tgau-iaith-a-llenyddiaeth-gymraeg-manyleb-for-first-teaching-from-2025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "double-award-2025",
+      "name": "WJEC GCSE Cymraeg Language and Literature · Double Award",
+      "code": "C00/4968/8",
+      "summary": "Develop reading, writing, speaking and listening through Welsh-language literature and other sources.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Narrative",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "15%",
+          "summary": "Written examination on the novel selected by the centre."
+        },
+        {
+          "id": "u2",
+          "label": "Identity",
+          "minutes": 315,
+          "marks": 40,
+          "weight": "10%",
+          "summary": "Centre-marked group discussion about visual texts."
+        },
+        {
+          "id": "u3",
+          "label": "Attitudes",
+          "minutes": 755,
+          "marks": 60,
+          "weight": "10%",
+          "summary": "Written poetry appreciation and comparison, plus an individual research presentation."
+        },
+        {
+          "id": "u4",
+          "label": "Reading and Writing",
+          "minutes": 120,
+          "marks": 90,
+          "weight": "22.5%",
+          "summary": "Reading, editing and writing tasks, with distinct papers for Single and Double Award."
+        },
+        {
+          "id": "u5",
+          "label": "Respond and Create",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Group discussion and a written task, with separate preparation and completion periods."
+        },
+        {
+          "id": "u6",
+          "label": "Communicating Meaning",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "22.5%",
+          "summary": "Written examination based on three short stories."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Novel study",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Plot, character and creative response"
+          ]
+        },
+        {
+          "title": "Identity and attitudes",
+          "assessedIn": [
+            "u2",
+            "u3"
+          ],
+          "subtopics": [
+            "Visual texts, poetry and individual research"
+          ]
+        },
+        {
+          "title": "Communicating through reading and writing",
+          "assessedIn": [
+            "u4",
+            "u5",
+            "u6"
+          ],
+          "subtopics": [
+            "Language accuracy and purposeful responses"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Award route",
+          "text": "Take Units 1–6, including the Double Award Unit 4 paper."
+        }
+      ],
+      "options": [
+        {
+          "label": "Unit 1 novel",
+          "intro": "Study one novel from the specification list.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "#Helynt — Rebecca Roberts"
+            },
+            {
+              "code": "2",
+              "title": "Jac — Guto Dafydd"
+            },
+            {
+              "code": "3",
+              "title": "Llechi — Manon Steffan Ros"
+            },
+            {
+              "code": "4",
+              "title": "Llyfr Glas Nebo — Manon Steffan Ros"
+            },
+            {
+              "code": "5",
+              "title": "O Ran — Mererid Hopwood"
+            },
+            {
+              "code": "6",
+              "title": "Tom — Cynan Llwyd"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC qualification",
+          "href": "https://www.wjec.co.uk/qualifications/mfw-gcse-iaith-a-llenyddiaeth-gymraeg/"
+        },
+        {
+          "label": "WJEC specification",
+          "href": "https://www.wjec.co.uk/media/hysc5tin/cbac-tgau-iaith-a-llenyddiaeth-gymraeg-manyleb-for-first-teaching-from-2025.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "igcse/environmental-management/cambridge": [
+    {
+      "id": "cambridge-0680",
+      "name": "Cambridge IGCSE Environmental Management",
+      "code": "0680",
+      "summary": "For exams 2027–29. Both written papers are compulsory.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Principles of Environmental Management",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Answer all questions: short, structured and extended answers using source material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Environmental Management in Context",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Answer all questions: use source material, process and interpret data, and discuss environmental management and fieldwork."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Natural resources",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Land",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Water",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "The atmosphere and human activities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Ecosystems, biodiversity and fieldwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Natural hazards",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Human population",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Practise geographical and scientific investigation skills throughout the course; both assessments are written and externally marked."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (0680, 2027–29)",
+          "href": "https://www.cambridgeinternational.org/Images/718156-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/environmental-management/cambridge": [
+    {
+      "id": "cambridge-5014",
+      "name": "Cambridge O Level Environmental Management",
+      "code": "5014",
+      "summary": "For exams 2027–29. Both written papers are compulsory.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Principles of Environmental Management",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Answer all questions: short, structured and extended answers using source material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Environmental Management in Context",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Answer all questions: use source material, process and interpret data, and discuss environmental management and fieldwork."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Natural resources",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Land",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Water",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "The atmosphere and human activities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Ecosystems, biodiversity and fieldwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Natural hazards",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Human population",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Practise geographical and scientific investigation skills throughout the course; both assessments are written and externally marked."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (5014, 2027–29)",
+          "href": "https://www.cambridgeinternational.org/Images/718208-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/islamiyat/cambridge": [
+    {
+      "id": "cambridge-0493",
+      "name": "Cambridge IGCSE Islamiyat",
+      "code": "0493",
+      "summary": "For exams 2026–27. Both written papers are compulsory.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · The Qur’an, the Prophet and the first Islamic community",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Questions 1 and 2 are compulsory, followed by two of three other questions. For Question 1, choose two of three Qur’an passages."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Hadith, the Caliphs, beliefs and practices",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Questions 1 and 2 are compulsory, followed by two of three other questions. For Question 1, choose two of four Hadith passages."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Major themes of the Qur’an",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "History and importance of the Qur’an",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Life and importance of the Prophet Muhammad",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "The first Islamic community",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Major teachings in the Hadiths of the Prophet",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "History and importance of the Hadiths",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "The Rightly Guided Caliphs",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Articles of Faith and Pillars of Islam",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written answers",
+          "text": "Answer in English. Use the prescribed Qur’an and Hadith passages from the syllabus appendices."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (0493, 2026–27)",
+          "href": "https://www.cambridgeinternational.org/Images/697174-2026-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/islamiyat/cambridge": [
+    {
+      "id": "cambridge-2058",
+      "name": "Cambridge O Level Islamiyat",
+      "code": "2058",
+      "summary": "For exams 2026–27. Both written papers are compulsory.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · The Qur’an, the Prophet and the first Islamic community",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Questions 1 and 2 are compulsory, followed by two of three other questions. For Question 1, choose two of three Qur’an passages."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Hadith, the Caliphs, beliefs and practices",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Questions 1 and 2 are compulsory, followed by two of three other questions. For Question 1, choose two of four Hadith passages."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Major themes of the Qur’an",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "History and importance of the Qur’an",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Life and importance of the Prophet Muhammad",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "The first Islamic community",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Major teachings in the Hadiths of the Prophet",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "History and importance of the Hadiths",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "The Rightly Guided Caliphs",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Articles of Faith and Pillars of Islam",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written answers",
+          "text": "Answer in English. Use the prescribed Qur’an and Hadith passages from the syllabus appendices."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (2058, 2026–27)",
+          "href": "https://www.cambridgeinternational.org/Images/697279-2026-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/psychology/cambridge": [
+    {
+      "id": "cambridge-0266",
+      "name": "Cambridge IGCSE Psychology",
+      "code": "0266",
+      "summary": "For exams 2027–29. Both written papers are compulsory.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1",
+          "minutes": 90,
+          "marks": 90,
+          "weight": "53%",
+          "summary": "Three 20-mark topic sections plus 30 marks on experimental research methods."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "minutes": 80,
+          "marks": 80,
+          "weight": "47%",
+          "summary": "Three 20-mark topic sections plus 20 marks on non-experimental research methods."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Memory and forgetting",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sleep and dreams",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prosocial behaviour",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Experimental research methods",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Visual perception",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Motivation and needs",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Language development",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Non-experimental research methods",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Named studies",
+          "text": "Study the named evidence used to support theories and explanations. Cambridge provides summaries; learners are not expected to have read the original studies."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (0266, 2027–29)",
+          "href": "https://www.cambridgeinternational.org/Images/718092-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/marine-science/cambridge": [
+    {
+      "id": "cambridge-0697",
+      "name": "Cambridge IGCSE Marine Science",
+      "code": "0697",
+      "summary": "For exams 2027–29. Both written papers are compulsory.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory and Data Handling",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Compulsory short and structured questions testing marine science knowledge and data-handling skills."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Theory and Practical Skills",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Compulsory short and structured questions, including written assessment of experimental skills."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Earth and its oceans",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sea water",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Marine organisms",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Nutrients and energy",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Marine ecology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Human influences on the marine environment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Experimental skills and investigations",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Complete the practical activities identified in the syllabus. Paper 2 assesses practical skills in writing, accounting for 20% of the qualification; there is no separate practical exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (0697, 2027–29)",
+          "href": "https://www.cambridgeinternational.org/Images/721354-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ]
+}

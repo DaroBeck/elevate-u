@@ -1,0 +1,1073 @@
+{
+  "gcse/art-and-design/aqa": [
+    {
+      "id": "aqa-8201",
+      "name": "AQA GCSE Art, Craft and Design",
+      "code": "8201",
+      "summary": "Two coursework components: a portfolio and a supervised externally set assignment. No written exam.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Component 1: Portfolio",
+          "marks": 96,
+          "weight": "60%",
+          "summary": "A sustained project and further work show development from an initial idea to the finished response."
+        },
+        {
+          "id": "assignment",
+          "label": "Component 2: Externally set assignment",
+          "minutes": 600,
+          "marks": 96,
+          "weight": "40%",
+          "summary": "Choose one of seven starting points for your title. Prepare independently before ten supervised hours; the first two hours must be consecutive."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Develop ideas and research sources",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Experiment and refine",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Record observations and insights",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Evidence",
+          "text": "Show all four assessment objectives in both components, including drawing and written annotation. Cite sources that are not your own. Both components are centre-marked and AQA-moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8201/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8201/specification/subject-content"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8202",
+      "name": "AQA GCSE Fine Art",
+      "code": "8202",
+      "summary": "Two coursework components: a portfolio and a supervised externally set assignment. No written exam.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Component 1: Portfolio",
+          "marks": 96,
+          "weight": "60%",
+          "summary": "A sustained project and further work show development from an initial idea to the finished response."
+        },
+        {
+          "id": "assignment",
+          "label": "Component 2: Externally set assignment",
+          "minutes": 600,
+          "marks": 96,
+          "weight": "40%",
+          "summary": "Choose one of seven starting points for your title. Prepare independently before ten supervised hours; the first two hours must be consecutive."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Develop ideas and research sources",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Experiment and refine",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Record observations and insights",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Evidence",
+          "text": "Show all four assessment objectives in both components, including drawing and written annotation. Cite sources that are not your own. Both components are centre-marked and AQA-moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8202/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8202/specification/subject-content"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8203",
+      "name": "AQA GCSE Graphic Communication",
+      "code": "8203",
+      "summary": "Two coursework components: a portfolio and a supervised externally set assignment. No written exam.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Component 1: Portfolio",
+          "marks": 96,
+          "weight": "60%",
+          "summary": "A sustained project and further work show development from an initial idea to the finished response."
+        },
+        {
+          "id": "assignment",
+          "label": "Component 2: Externally set assignment",
+          "minutes": 600,
+          "marks": 96,
+          "weight": "40%",
+          "summary": "Choose one of seven starting points for your title. Prepare independently before ten supervised hours; the first two hours must be consecutive."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Develop ideas and research sources",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Experiment and refine",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Record observations and insights",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Evidence",
+          "text": "Show all four assessment objectives in both components, including drawing and written annotation. Cite sources that are not your own. Both components are centre-marked and AQA-moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8203/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8203/specification/subject-content"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8204",
+      "name": "AQA GCSE Textile Design",
+      "code": "8204",
+      "summary": "Two coursework components: a portfolio and a supervised externally set assignment. No written exam.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Component 1: Portfolio",
+          "marks": 96,
+          "weight": "60%",
+          "summary": "A sustained project and further work show development from an initial idea to the finished response."
+        },
+        {
+          "id": "assignment",
+          "label": "Component 2: Externally set assignment",
+          "minutes": 600,
+          "marks": 96,
+          "weight": "40%",
+          "summary": "Choose one of seven starting points for your title. Prepare independently before ten supervised hours; the first two hours must be consecutive."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Develop ideas and research sources",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Experiment and refine",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Record observations and insights",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Evidence",
+          "text": "Show all four assessment objectives in both components, including drawing and written annotation. Cite sources that are not your own. Both components are centre-marked and AQA-moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8204/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8204/specification/subject-content"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8205",
+      "name": "AQA GCSE Three-dimensional Design",
+      "code": "8205",
+      "summary": "Two coursework components: a portfolio and a supervised externally set assignment. No written exam.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Component 1: Portfolio",
+          "marks": 96,
+          "weight": "60%",
+          "summary": "A sustained project and further work show development from an initial idea to the finished response."
+        },
+        {
+          "id": "assignment",
+          "label": "Component 2: Externally set assignment",
+          "minutes": 600,
+          "marks": 96,
+          "weight": "40%",
+          "summary": "Choose one of seven starting points for your title. Prepare independently before ten supervised hours; the first two hours must be consecutive."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Develop ideas and research sources",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Experiment and refine",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Record observations and insights",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Evidence",
+          "text": "Show all four assessment objectives in both components, including drawing and written annotation. Cite sources that are not your own. Both components are centre-marked and AQA-moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8205/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8205/specification/subject-content"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8206",
+      "name": "AQA GCSE Photography",
+      "code": "8206",
+      "summary": "Two coursework components: a portfolio and a supervised externally set assignment. No written exam.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Component 1: Portfolio",
+          "marks": 96,
+          "weight": "60%",
+          "summary": "A sustained project and further work show development from an initial idea to the finished response."
+        },
+        {
+          "id": "assignment",
+          "label": "Component 2: Externally set assignment",
+          "minutes": 600,
+          "marks": 96,
+          "weight": "40%",
+          "summary": "Choose one of seven starting points for your title. Prepare independently before ten supervised hours; the first two hours must be consecutive."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Develop ideas and research sources",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Experiment and refine",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Record observations and insights",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "portfolio",
+            "assignment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Evidence",
+          "text": "Show all four assessment objectives in both components, including drawing and written annotation. Cite sources that are not your own. Both components are centre-marked and AQA-moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8206/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8206/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "gcse/dance/aqa": [
+    {
+      "id": "aqa-8236",
+      "name": "AQA GCSE Dance",
+      "code": "8236",
+      "summary": "Practical performance and choreography and a written dance appreciation paper.",
+      "assessments": [
+        {
+          "id": "practical",
+          "label": "Component 1: Performance and choreography",
+          "marks": 80,
+          "weight": "60%",
+          "summary": "Performance and choreography are each worth 40 marks and 30% of the GCSE. Teachers mark the work and AQA moderates it."
+        },
+        {
+          "id": "written",
+          "label": "Component 2: Dance appreciation",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Use your own performance and choreography experience and analyse the professional works in the AQA Dance anthology."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Performance",
+          "assessedIn": [
+            "practical",
+            "written"
+          ]
+        },
+        {
+          "title": "Choreography",
+          "assessedIn": [
+            "practical",
+            "written"
+          ]
+        },
+        {
+          "title": "Dance appreciation and professional anthology",
+          "assessedIn": [
+            "written"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Performance",
+          "text": "Perform solo set phrases of about one minute, and perform for three minutes in a duet or trio that lasts at most five minutes."
+        },
+        {
+          "label": "Choreography",
+          "text": "Create a solo lasting 2–2½ minutes or a dance for two to five performers lasting 3–3½ minutes."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/dance/gcse/dance-8236/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/dance/gcse/dance-8236/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "gcse/design-and-technology/aqa": [
+    {
+      "id": "aqa-8552",
+      "name": "AQA GCSE Design and Technology",
+      "code": "8552",
+      "summary": "One written technical exam and one equally weighted design-and-make project.",
+      "assessments": [
+        {
+          "id": "written",
+          "label": "Paper 1: Design and technology principles",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Core principles 20 marks, specialist principles 30 marks, designing and making 50 marks. At least 15% of the exam assesses maths and at least 10% science."
+        },
+        {
+          "id": "nea",
+          "label": "Design-and-make project",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "About 30–35 hours. Investigate a contextual challenge and produce a prototype and an evidence portfolio. Teachers mark it and AQA moderates it."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core technical principles",
+          "assessedIn": [
+            "written",
+            "nea"
+          ]
+        },
+        {
+          "title": "Specialist technical principles",
+          "assessedIn": [
+            "written",
+            "nea"
+          ]
+        },
+        {
+          "title": "Designing and making principles",
+          "assessedIn": [
+            "written",
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework brief",
+          "text": "AQA releases contextual challenges on 1 June in the year before submission. Show how you investigate, design, develop, make, analyse and evaluate; the process does not need to be linear."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/design-and-technology/gcse/design-and-technology-8552/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/design-and-technology/gcse/design-and-technology-8552/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "gcse/drama/aqa": [
+    {
+      "id": "aqa-8261",
+      "name": "AQA GCSE Drama",
+      "code": "8261",
+      "summary": "One written paper and two practical components, with performer or design roles available.",
+      "assessments": [
+        {
+          "id": "written",
+          "label": "Component 1: Understanding drama",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Open book. Theatre knowledge 4 marks, set-play extract 44 marks, and live-theatre analysis 32 marks."
+        },
+        {
+          "id": "devising",
+          "label": "Component 2: Devising drama",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Create and present devised drama. The devising log is 60 marks and performance or design contribution is 20 marks."
+        },
+        {
+          "id": "texts",
+          "label": "Component 3: Texts in practice",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Present two extracts from one play, 20 marks per extract. AQA marks the work."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Drama and theatre knowledge",
+          "assessedIn": [
+            "written"
+          ]
+        },
+        {
+          "title": "One studied set play",
+          "assessedIn": [
+            "written"
+          ]
+        },
+        {
+          "title": "Live theatre analysis",
+          "assessedIn": [
+            "written"
+          ]
+        },
+        {
+          "title": "Devising, documenting and evaluating original work",
+          "assessedIn": [
+            "devising"
+          ]
+        },
+        {
+          "title": "Performing or designing for two extracts",
+          "assessedIn": [
+            "texts"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical choices",
+          "text": "Practical roles include performance and lighting, sound, set, costume or puppet design. The Texts in practice play must contrast with your written exam set play; take all NEA in the certification year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/drama/gcse/drama-8261/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/drama/gcse/drama-8261/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "gcse/engineering/aqa": [
+    {
+      "id": "aqa-8852",
+      "name": "AQA GCSE Engineering",
+      "code": "8852",
+      "summary": "One written exam and a practical engineering project responding to an AQA brief.",
+      "assessments": [
+        {
+          "id": "exam",
+          "label": "Written engineering examination",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "60%",
+          "summary": "All six topic areas. Includes engineering calculations and applying practical knowledge in written contexts."
+        },
+        {
+          "id": "nea",
+          "label": "Practical engineering",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Use engineering drawings or schematics to communicate a solution, manufacture an engineering product, and analyse and evaluate evidence."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Engineering materials",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Manufacturing processes",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Systems",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Testing and investigation",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Impact of modern technologies",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Practical engineering skills",
+          "assessedIn": [
+            "exam",
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Project brief",
+          "text": "Use the AQA brief released on 1 June of the first year of study. Practical engineering skills are assessed primarily in the project, but can also be tested on the written paper."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/engineering/gcse/engineering-8852/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/engineering/gcse/engineering-8852/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "gcse/food-preparation-and-nutrition/aqa": [
+    {
+      "id": "aqa-8585",
+      "name": "AQA GCSE Food Preparation and Nutrition",
+      "code": "8585",
+      "summary": "Half written examination and half coursework, split between food science investigation and practical cooking.",
+      "assessments": [
+        {
+          "id": "exam",
+          "label": "Paper 1: Food preparation and nutrition",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "20 marks of multiple choice and 80 marks across five written question groups."
+        },
+        {
+          "id": "investigation",
+          "label": "Task 1: Food investigation",
+          "marks": 30,
+          "weight": "15%",
+          "summary": "Investigate the properties and uses of ingredients in practical work and submit a 1,500–2,000-word report with photographic evidence."
+        },
+        {
+          "id": "preparation",
+          "label": "Task 2: Food preparation assessment",
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Plan, prepare, cook and present three dishes in one period of up to three hours; provide a portfolio with photographs of the final dishes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Food, nutrition and health",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Food science",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Food safety",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Food choice",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Food provenance",
+          "assessedIn": [
+            "exam"
+          ]
+        },
+        {
+          "title": "Ingredient investigation and evidence",
+          "assessedIn": [
+            "investigation"
+          ]
+        },
+        {
+          "title": "Planning and practical food preparation",
+          "assessedIn": [
+            "preparation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/food-preparation-and-nutrition/gcse/food-preparation-and-nutrition-8585/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/food-preparation-and-nutrition/gcse/food-preparation-and-nutrition-8585/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "gcse/media-studies/aqa": [
+    {
+      "id": "aqa-8572",
+      "name": "AQA GCSE Media Studies",
+      "code": "8572",
+      "summary": "Two equally weighted written papers and a creative production brief.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Media One",
+          "minutes": 90,
+          "marks": 84,
+          "weight": "35%",
+          "summary": "Section A focuses on language and representation; Section B on industries and audiences. Includes an unseen source, Close Study Products and a 20-mark extended response."
+        },
+        {
+          "id": "two",
+          "label": "Media Two",
+          "minutes": 90,
+          "marks": 84,
+          "weight": "35%",
+          "summary": "Section A uses a television Close Study Product screening. Section B covers either newspapers or online and participatory media and video games. Any area of the framework can be tested."
+        },
+        {
+          "id": "nea",
+          "label": "Creating a media product",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Choose one of five annual briefs and produce a statement of intent and a media product for the intended audience."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Media language",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "title": "Media representations",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "title": "Media industries",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "title": "Media audiences",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "title": "Apply the theoretical framework to create a media product",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Study products and brief",
+          "text": "Use the Close Study Product booklet and coursework brief for your own assessment year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/media-studies/gcse/media-studies-8572/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/media-studies/gcse/media-studies-8572/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "gcse/music/aqa": [
+    {
+      "id": "aqa-8271",
+      "name": "AQA GCSE Music",
+      "code": "8271",
+      "summary": "A listening and contextual knowledge exam, solo and ensemble performance, and two compositions.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Component 1: Understanding music",
+          "minutes": 90,
+          "marks": 96,
+          "weight": "40%",
+          "summary": "Unfamiliar music listening 68 marks; study pieces and contextual knowledge 28 marks."
+        },
+        {
+          "id": "performing",
+          "label": "Component 2: Performing music",
+          "marks": 72,
+          "weight": "30%",
+          "summary": "Solo performance and ensemble performance are worth 36 marks each. Teacher-marked and AQA-moderated."
+        },
+        {
+          "id": "composing",
+          "label": "Component 3: Composing music",
+          "marks": 72,
+          "weight": "30%",
+          "summary": "One composition to a set brief and one free composition, 36 marks each. Teacher-marked and AQA-moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening to unfamiliar music",
+          "assessedIn": [
+            "listening"
+          ]
+        },
+        {
+          "title": "Study pieces and musical contexts",
+          "assessedIn": [
+            "listening"
+          ]
+        },
+        {
+          "title": "Solo performance",
+          "assessedIn": [
+            "performing"
+          ]
+        },
+        {
+          "title": "Ensemble performance",
+          "assessedIn": [
+            "performing"
+          ]
+        },
+        {
+          "title": "Composition to an AQA brief",
+          "assessedIn": [
+            "composing"
+          ]
+        },
+        {
+          "title": "Free composition",
+          "assessedIn": [
+            "composing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Minimum duration",
+          "text": "Perform for at least four minutes in total, with at least one minute of ensemble performance. The two compositions total at least three minutes. Performances must take place in the certification year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/music/gcse/music-8271/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/music/gcse/music-8271/specification/subject-content"
+        }
+      ]
+    }
+  ],
+  "gcse/physical-education/aqa": [
+    {
+      "id": "aqa-8582",
+      "name": "AQA GCSE Physical Education",
+      "code": "8582",
+      "summary": "Two written examinations and assessment of practical performance and improvement planning.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Paper 1: The human body and movement",
+          "minutes": 75,
+          "marks": 78,
+          "weight": "30%",
+          "summary": "Applied anatomy and physiology, movement analysis, physical training and use of data."
+        },
+        {
+          "id": "two",
+          "label": "Paper 2: Socio-cultural influences and well-being",
+          "minutes": 75,
+          "marks": 78,
+          "weight": "30%",
+          "summary": "Sports psychology, socio-cultural influences, health and well-being, and use of data."
+        },
+        {
+          "id": "nea",
+          "label": "Practical performance and analysis",
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Three assessed performances at 25 marks each, plus 15 marks for analysis and 10 for evaluation and improvement."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Applied anatomy and physiology",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Movement analysis",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Physical training",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Sports psychology",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Socio-cultural influences",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Health, fitness and well-being",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Use of data",
+          "assessedIn": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "title": "Practical performance",
+          "assessedIn": [
+            "nea"
+          ]
+        },
+        {
+          "title": "Analysis and evaluation of performance",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Activity selection",
+          "text": "Choose one team activity, one individual activity and a third approved activity from either list. Assessment is as a player or performer. Analyse and evaluate performance in one activity."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/physical-education/gcse/physical-education-8582/specification/specification-at-a-glance"
+        },
+        {
+          "label": "AQA subject content",
+          "href": "https://www.aqa.org.uk/subjects/physical-education/gcse/physical-education-8582/specification/subject-content"
+        }
+      ]
+    }
+  ]
+}

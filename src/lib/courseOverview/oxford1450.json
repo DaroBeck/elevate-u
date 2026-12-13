@@ -1,0 +1,1473 @@
+{
+  "igcse/accounting/oxfordaqa": [
+    {
+      "id": "9215",
+      "code": "9215",
+      "name": "International GCSE Accounting",
+      "summary": "OxfordAQA International GCSE Accounting.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Introduction to Book-keeping and Financial Accounting",
+          "minutes": 105,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Recording and checking transactions and developing the accounting model."
+        },
+        {
+          "id": "p2",
+          "label": "Financial Statements",
+          "minutes": 105,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Prepare and interpret accounting statements."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Sources and recording of data",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Verification of accounting records",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Development of the accounting model",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Preparation of financial statements",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Interpretation, analysis and communication of financial information",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-accounting-9215/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/03/oxfordaqa-gcse-accounting-specification-1.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/additional-mathematics/oxfordaqa": [
+    {
+      "id": "9234",
+      "code": "9234",
+      "name": "International GCSE Additional Mathematics",
+      "summary": "OxfordAQA International GCSE Additional Mathematics.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Calculator permitted."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Calculator permitted."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Calculations with decimals",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sets",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Exponentials and logarithms",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Linear expressions",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Graphing linear inequalities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Vector geometry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Matrices",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Variance and standard deviation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Normal distribution",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Equation of a circle",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Graph transformations",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Radians",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Trigonometric identities and equations",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Differentiation and stationary points",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Indefinite and definite integration",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Equations of constant acceleration",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "First teaching 2027 and first exams May/June 2029. Assumed knowledge from OxfordAQA Mathematics can support work on either paper."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-additional-mathematics-9234/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/12/oxfordaqa-international-gcse-additional-mathematics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/arabic-first-language/oxfordaqa": [
+    {
+      "id": "9267",
+      "code": "9267",
+      "name": "International GCSE Arabic – First Language",
+      "summary": "OxfordAQA International GCSE Arabic – First Language.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Reading Comprehension and Grammar",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Read and interpret Arabic texts and apply grammar."
+        },
+        {
+          "id": "p2",
+          "label": "Writing",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Choose two of five writing questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Grammar",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Writing",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "First exams May/June 2028."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-arabic-first-language-9267/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-arabic-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/bangla/oxfordaqa": [
+    {
+      "id": "9268",
+      "code": "9268",
+      "name": "International GCSE Bangla",
+      "summary": "OxfordAQA International GCSE Bangla.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Grammar, Reading Comprehension and Writing",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Four sections: grammar and language usage (20), reading (30), guided writing (25), functional writing (25)."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Personal identity, family and community",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Globalization, society and technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Environmental and social challenges",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Heritage and culture",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Wider world and aspirations",
+          "assessedIn": [
+            "p1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "First exams May/June 2028. All questions and answers are in Bangla."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-bangla-9268/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-bangla-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/chinese-first-language/oxfordaqa": [
+    {
+      "id": "9263",
+      "code": "9263",
+      "name": "International GCSE Chinese – First Language",
+      "summary": "OxfordAQA International GCSE Chinese – First Language.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening and Reading",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "60%",
+          "summary": "Respond to spoken and written texts."
+        },
+        {
+          "id": "p2",
+          "label": "Writing",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Produce written responses for different purposes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Society",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education and work",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Global dimension",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "First teaching September 2026 and first exams May/June 2028."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-chinese-first-language-9263/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-chinese-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/design-and-technology/oxfordaqa": [
+    {
+      "id": "9252",
+      "code": "9252",
+      "name": "International GCSE Design and Technology: Product Design",
+      "summary": "OxfordAQA International GCSE Design and Technology: Product Design.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Technical, Designing and Making Principles",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Written exam on core and specialist principles and designing and making."
+        },
+        {
+          "id": "p2",
+          "label": "Design and Make Task",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Non-exam assessment; approximately 30–35 hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core technical principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Specialist technical principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Designing and making principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Design and make task",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Specialist principles use one or more of papers and boards, timber-based materials, polymers or metal-based materials."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-design-and-technology-product-design-9252/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/06/oxfordaqa-gcse-design-and-technology-product-design-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/digital-and-information-technology/oxfordaqa": [
+    {
+      "id": "9213",
+      "code": "9213",
+      "name": "International GCSE Digital and Information Technology",
+      "summary": "OxfordAQA International GCSE Digital and Information Technology.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Theory",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Written paper on the theory content."
+        },
+        {
+          "id": "p2",
+          "label": "Practical Skills",
+          "marks": 90,
+          "weight": "60%",
+          "summary": "Non-exam assessment on pre-released scenarios under controlled classroom conditions without fixed time limits."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Digital systems and data",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Networks and online services",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Managing, using and evaluating digital information",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Digital communication and content creation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Developing digital solutions",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Digital innovation and its impact",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Practical skills",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "First teaching 2026 and first exams 2028."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-digital-and-information-technology-9213/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/10/oxfordaqa-international-gcse-dit-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/economics/oxfordaqa": [
+    {
+      "id": "9214",
+      "code": "9214",
+      "name": "International GCSE Economics",
+      "summary": "OxfordAQA International GCSE Economics.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "How Markets Work",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Microeconomic concepts and applied market analysis."
+        },
+        {
+          "id": "p2",
+          "label": "How Economies Work",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Macroeconomic and international issues."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Economic foundations",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Resource allocation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "How prices are determined",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Production, costs, revenue and profit",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Competitive and concentrated markets",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Market failure",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Government objectives",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "How government manages the economy",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "International trade and the global economy",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Money and financial markets",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-economics-9214/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-economics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/english-as-2nd-language/oxfordaqa": [
+    {
+      "id": "9280",
+      "code": "9280",
+      "name": "International GCSE English as a Second Language",
+      "summary": "OxfordAQA International GCSE English as a Second Language.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Reading",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Understand and respond to written English."
+        },
+        {
+          "id": "p2",
+          "label": "Writing",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Communicate in written English."
+        },
+        {
+          "id": "p3",
+          "label": "Listening",
+          "minutes": 45,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Understand and respond to spoken English."
+        },
+        {
+          "id": "p4",
+          "label": "Speaking",
+          "minutes": 10,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Spoken assessment; the stated time excludes preparation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Speaking counts towards the qualification grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-english-as-a-second-language-9280/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-english-as-a-second-language-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/french/oxfordaqa": [
+    {
+      "id": "9265",
+      "code": "9265",
+      "name": "International GCSE French",
+      "summary": "OxfordAQA International GCSE French.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening",
+          "minutes": 50,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Understand spoken French."
+        },
+        {
+          "id": "p2",
+          "label": "Speaking",
+          "minutes": 20,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Time includes 10 minutes of preparation."
+        },
+        {
+          "id": "p3",
+          "label": "Reading",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Understand written French."
+        },
+        {
+          "id": "p4",
+          "label": "Writing",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Communicate in written French."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-french-9265/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-french-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/geography/oxfordaqa": [
+    {
+      "id": "9230",
+      "code": "9230",
+      "name": "International GCSE Geography",
+      "summary": "OxfordAQA International GCSE Geography.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Living with the Physical Environment",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "36%",
+          "summary": "Written physical geography paper."
+        },
+        {
+          "id": "p2",
+          "label": "Challenges in the Human Environment",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "36%",
+          "summary": "Written human geography paper."
+        },
+        {
+          "id": "p3",
+          "label": "Geographical and Fieldwork Skills",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "28%",
+          "summary": "Skills, unfamiliar fieldwork contexts, and the student’s own fieldwork inquiry."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Natural hazards",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "The living world",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Physical landscapes",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Urban issues and challenges",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "The changing economic world",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Global issues",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Geographical skills",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Fieldwork skills in unfamiliar contexts",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Individual fieldwork enquiry",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Exams are in May/June only from 2026. Carry out individual fieldwork before Paper 3."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-geography-9230/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-geography-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/islamiyat/oxfordaqa": [
+    {
+      "id": "9237",
+      "code": "9237",
+      "name": "International GCSE Islamiat",
+      "summary": "OxfordAQA International GCSE Islamiat.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Two sections on belief and practice."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Two sections on prophetic teachings and religious authority."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Islam: beliefs and teachings",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Islam: practices",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Life and teachings of the Prophet Muhammad ﷺ",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Sources of authority in Islam",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-islamiat-9237/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/10/oxfordaqa-international-gcse-islamiat-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/media-studies/oxfordaqa": [
+    {
+      "id": "9257",
+      "code": "9257",
+      "name": "International GCSE Media Studies",
+      "summary": "OxfordAQA International GCSE Media Studies.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Media Knowledge and Understanding",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Written paper on media products, contexts and the theoretical framework."
+        },
+        {
+          "id": "p2",
+          "label": "Non-exam assessment",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Produce media work in response to one of six briefs; school assessed and OxfordAQA moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed television product",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Selected Media Products",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Media contexts and extended response",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Media language",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Media representations",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Media industries",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Media audiences",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Media production",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Check the current briefs, which change every three years, and board rules for selected media products."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-media-studies-9257/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-media-studies-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/pakistan-studies/oxfordaqa": [
+    {
+      "id": "9236",
+      "code": "9236",
+      "name": "International GCSE Pakistan Studies",
+      "summary": "OxfordAQA International GCSE Pakistan Studies.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "History and Culture of Pakistan",
+          "minutes": 90,
+          "marks": 77,
+          "weight": "50%",
+          "summary": "Two compulsory sections and one chosen historical option."
+        },
+        {
+          "id": "p2",
+          "label": "Human and Physical Geography of Pakistan",
+          "minutes": 90,
+          "marks": 77,
+          "weight": "50%",
+          "summary": "Two compulsory sections and one chosen geographical option."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pakistan Movement (1857–1947)",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Pakistan from independence to 2022",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Islam in the subcontinent (optional)",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "The Mughal Empire (optional)",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Physical geography of Pakistan",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "People and economy of Pakistan",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Globalisation, transport and communication (optional)",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Creating a sustainable future (optional)",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Answer one option in Section C of each paper."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-pakistan-studies-9236/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-pakistan-studies-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 1 · Section C",
+          "intro": "Choose one historical study.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Islam in the subcontinent (c. 700–c. 1831)"
+            },
+            {
+              "code": "B",
+              "title": "The Mughal Empire (c. 1526–c. 1850s)"
+            }
+          ]
+        },
+        {
+          "label": "Paper 2 · Section C",
+          "intro": "Choose one geographical study.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Globalisation, transport and communication in Pakistan"
+            },
+            {
+              "code": "B",
+              "title": "Creating a sustainable future for Pakistan"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "igcse/psychology/oxfordaqa": [
+    {
+      "id": "9218",
+      "code": "9218",
+      "name": "International GCSE Psychology",
+      "summary": "OxfordAQA International GCSE Psychology.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Cognition and Behaviour",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Cognitive and biological psychology and research methods."
+        },
+        {
+          "id": "p2",
+          "label": "Social Context and Behaviour",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Social and applied psychology and research methods."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Memory",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Perception",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Biopsychology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Research methods",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Communication",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Social influences",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Mental health",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-psychology-9218/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-psychology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/spanish-foreign-language/oxfordaqa": [
+    {
+      "id": "9269",
+      "code": "9269",
+      "name": "International GCSE Spanish",
+      "summary": "OxfordAQA International GCSE Spanish.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening",
+          "minutes": 50,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Understand spoken Spanish."
+        },
+        {
+          "id": "p2",
+          "label": "Speaking",
+          "minutes": 20,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Time includes 10 minutes of preparation."
+        },
+        {
+          "id": "p3",
+          "label": "Reading",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Understand written Spanish."
+        },
+        {
+          "id": "p4",
+          "label": "Writing",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Communicate in written Spanish."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-spanish-9269/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-gcse-spanish-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/urdu-as-a-second-language/oxfordaqa": [
+    {
+      "id": "9264",
+      "code": "9264",
+      "name": "International GCSE Urdu",
+      "summary": "OxfordAQA International GCSE Urdu.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Reading",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Read and interpret written Urdu."
+        },
+        {
+          "id": "p2",
+          "label": "Writing",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Communicate in written Urdu."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA qualification and assessment",
+          "href": "https://www.oxfordaqa.com/qualification/international-gcse-urdu-9264/"
+        },
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-intenational-gcse-urdu-specification.pdf"
+        }
+      ]
+    }
+  ]
+}

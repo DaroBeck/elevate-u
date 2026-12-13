@@ -1,0 +1,875 @@
+{
+  "gcse/sociology/eduqas": [
+    {
+      "id": "current",
+      "name": "Eduqas GCSE Sociology",
+      "code": "C200QS",
+      "summary": "Understanding Social Processes; Understanding Social Structures.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Understanding Social Processes",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Compulsory short, structured and extended answers."
+        },
+        {
+          "id": "u2",
+          "label": "Understanding Social Structures",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Compulsory short, structured and extended answers."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding Social Processes",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Cultural transmission",
+            "Families",
+            "Education",
+            "Research methods"
+          ]
+        },
+        {
+          "title": "Understanding Social Structures",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Stratification",
+            "Crime and deviance",
+            "Applied sociological enquiry"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Both written papers are compulsory. Extended responses can bring together different parts of the specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://www.eduqas.co.uk/qualifications/sociology-gcse/"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://www.eduqas.co.uk/media/jk2duibm/eduqas-gcse-sociology-spec-from-2017-eng.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/drama/eduqas": [
+    {
+      "id": "current",
+      "name": "Eduqas GCSE Drama",
+      "code": "C690QS",
+      "summary": "Devising Theatre; Performing from a Text; Interpreting Theatre.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Devising Theatre",
+          "weight": "40%",
+          "summary": "Create, perform or design, document and evaluate a piece based on a stimulus from Eduqas."
+        },
+        {
+          "id": "u2",
+          "label": "Performing from a Text",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Act or design a performance incorporating sections from two extracts from the same text, assessed by a visiting examiner."
+        },
+        {
+          "id": "u3",
+          "label": "Interpreting Theatre",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Answer on a set text and analyse a live production seen on the course."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Devising Theatre",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Theatre practitioners or genres",
+            "Portfolio",
+            "Evaluation"
+          ]
+        },
+        {
+          "title": "Performing from a Text",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Interpreting Theatre",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Set text",
+            "Live theatre review"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Acting and design are options for the first two components. The set text selection below applies from 2024 onward."
+        }
+      ],
+      "options": [
+        {
+          "label": "Component 3 set text",
+          "intro": "Study one of the seven texts.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Macbeth — William Shakespeare"
+            },
+            {
+              "code": "2",
+              "title": "An Inspector Calls — J. B. Priestley"
+            },
+            {
+              "code": "3",
+              "title": "Find Me — Olwen Wymark"
+            },
+            {
+              "code": "4",
+              "title": "Noughts & Crosses — Malorie Blackman, adapted by Sabrina Mahfouz"
+            },
+            {
+              "code": "5",
+              "title": "Refugee Boy — Benjamin Zephaniah"
+            },
+            {
+              "code": "6",
+              "title": "I Love You Mum – I Promise I Won’t Die — Mark Wheeller"
+            },
+            {
+              "code": "7",
+              "title": "The IT — Vivienne Franzmann"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://www.eduqas.co.uk/qualifications/drama-gcse/"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://www.eduqas.co.uk/media/abtjz5rx/eduqas-gcse-drama-spec-from-2016-e-v4-24-05-2023.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/music/eduqas": [
+    {
+      "id": "current",
+      "name": "Eduqas GCSE Music",
+      "code": "C660QS",
+      "summary": "Performing; Composing; Appraising.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Performing",
+          "marks": 72,
+          "weight": "30%",
+          "summary": "Submit at least two performances totalling 4–6 minutes. At least one performance is an ensemble piece of at least one minute."
+        },
+        {
+          "id": "u2",
+          "label": "Composing",
+          "marks": 72,
+          "weight": "30%",
+          "summary": "Submit two compositions totalling 3–6 minutes: one in response to a board brief and one to a brief you set."
+        },
+        {
+          "id": "u3",
+          "label": "Appraising",
+          "minutes": 75,
+          "weight": "40%",
+          "summary": "Listening examination with eight questions, two per area; two questions use WJEC-set extracts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Performing",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Composing",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Appraising",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Musical Forms and Devices",
+            "Music for Ensemble",
+            "Film Music",
+            "Popular Music"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Link at least one performance to an area of study. Choose one of four composing briefs for the set composition."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://www.eduqas.co.uk/qualifications/music-gcse/"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://www.eduqas.co.uk/media/akxduier/eduqas-gcse-music-spec-from-2016-e-050225.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/food-preparation-and-nutrition/eduqas": [
+    {
+      "id": "current",
+      "name": "Eduqas GCSE Food Preparation and Nutrition",
+      "code": "C560P1 / C560P2",
+      "summary": "Principles of Food Preparation and Nutrition; Food Preparation and Nutrition in Action.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Principles of Food Preparation and Nutrition",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Compulsory stimulus and structured food and nutrition questions."
+        },
+        {
+          "id": "u2",
+          "label": "Food Preparation and Nutrition in Action",
+          "weight": "50%",
+          "summary": "Complete a food investigation (8 hours) and a practical food preparation assessment (12 hours), using annual tasks from Eduqas."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Principles of Food Preparation and Nutrition",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Food commodities",
+            "Nutrition",
+            "Diet and good health",
+            "Food science",
+            "Food provenance",
+            "Cooking and food preparation"
+          ]
+        },
+        {
+          "title": "Food Preparation and Nutrition in Action",
+          "assessedIn": [
+            "u2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Both NEA tasks are mandatory, marked internally and moderated externally. The code distinguishes written and on-screen entry options for Component 1."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://www.eduqas.co.uk/qualifications/food-preparation-and-nutrition-gcse/"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://www.eduqas.co.uk/media/4zjdq104/eduqas-gcse-food-preparation-nutrition-spec-from-2016.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/media-studies/eduqas": [
+    {
+      "id": "current",
+      "name": "Eduqas GCSE Media Studies",
+      "code": "C680QS",
+      "summary": "Exploring the Media; Understanding Media Forms and Products; Creating Media Products.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Exploring the Media",
+          "minutes": 90,
+          "weight": "40%",
+          "summary": "Analyse set print products and an unseen comparison, then answer questions on media industries and audiences."
+        },
+        {
+          "id": "u2",
+          "label": "Understanding Media Forms and Products",
+          "minutes": 90,
+          "weight": "30%",
+          "summary": "Examine television and music across the media framework."
+        },
+        {
+          "id": "u3",
+          "label": "Creating Media Products",
+          "weight": "30%",
+          "summary": "Make an individual production for a target audience in response to an exam-board brief."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Exploring the Media",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Print representation and language",
+            "Film, newspapers, radio and video games"
+          ]
+        },
+        {
+          "title": "Understanding Media Forms and Products",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Television extracts",
+            "Music videos and online media"
+          ]
+        },
+        {
+          "title": "Creating Media Products",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Study the set products for your assessment year. Eduqas issues choices of briefs for the individual production."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://www.eduqas.co.uk/qualifications/media-studies-gcse/"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://www.eduqas.co.uk/media/x3wbjgp1/gcse-media-studies-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/business/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Business",
+      "code": "3210",
+      "summary": "Starting a Business; Developing a Business; Planning a Business.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Starting a Business",
+          "minutes": 90,
+          "weight": "40%",
+          "summary": "Short structured questions and extended writing."
+        },
+        {
+          "id": "u2",
+          "label": "Developing a Business",
+          "minutes": 90,
+          "weight": "40%",
+          "summary": "Short structured questions and extended writing."
+        },
+        {
+          "id": "u3",
+          "label": "Planning a Business",
+          "weight": "20%",
+          "summary": "Controlled assessment in which you plan a business and communicate your findings."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Starting a Business",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Creating a business",
+            "Marketing",
+            "Business operations"
+          ]
+        },
+        {
+          "title": "Developing a Business",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Human resources",
+            "Business growth",
+            "Finance"
+          ]
+        },
+        {
+          "title": "Planning a Business",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Complete all three units. At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-business-studies-2017"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Business%20Studies%20%282017%29/GCSE%20Business%20Studies%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/geography/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Geography",
+      "code": "3910",
+      "summary": "Understanding Our Natural World; Living in Our World; Fieldwork.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Understanding Our Natural World",
+          "minutes": 90,
+          "weight": "40%",
+          "summary": "Written paper with four compulsory multi-part questions using geographical resources."
+        },
+        {
+          "id": "u2",
+          "label": "Living in Our World",
+          "minutes": 90,
+          "weight": "40%",
+          "summary": "Written paper with four compulsory multi-part questions using geographical resources."
+        },
+        {
+          "id": "u3",
+          "label": "Fieldwork",
+          "minutes": 60,
+          "weight": "20%",
+          "summary": "Written paper drawing on your own fieldwork. Bring the completed CCEA fieldwork booklet."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding Our Natural World",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Physical geography and interpreting geographical resources"
+          ]
+        },
+        {
+          "title": "Living in Our World",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Human geography and geographical decision-making"
+          ]
+        },
+        {
+          "title": "Fieldwork",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Primary and secondary data",
+            "Analysis, conclusions and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Fieldwork must use primary and secondary sources. At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-geography-2017"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Geography%20%282017%29/GCSE%20Geography%20%282017%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/statistics/ccea": [
+    {
+      "id": "foundation",
+      "name": "CCEA GCSE Statistics · Foundation unit timings",
+      "code": "2260",
+      "summary": "Unit 1; Unit 2.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Compulsory questions on statistical skills and interpretation."
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Compulsory questions, some of which may use the pre-release case study."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Unit 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Collecting, representing and interpreting data",
+            "Summary statistics and probability"
+          ]
+        },
+        {
+          "title": "Unit 2",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Statistical enquiry and interpretation",
+            "Choosing and evaluating methods"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Take both units. CCEA permits individual units to be entered at different tiers; the timings here are for this tier. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-statistics-2017"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Statistics%20%282017%29/GCSE%20Statistics%20%282017%29-specification-Standard_1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "higher",
+      "name": "CCEA GCSE Statistics · Higher unit timings",
+      "code": "2260",
+      "summary": "Unit 1; Unit 2.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Compulsory questions on statistical skills and interpretation."
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Compulsory questions, some of which may use the pre-release case study."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Unit 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Collecting, representing and interpreting data",
+            "Summary statistics and probability"
+          ]
+        },
+        {
+          "title": "Unit 2",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Statistical enquiry and interpretation",
+            "Choosing and evaluating methods"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Take both units. CCEA permits individual units to be entered at different tiers; the timings here are for this tier. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-statistics-2017"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Statistics%20%282017%29/GCSE%20Statistics%20%282017%29-specification-Standard_1.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/further-mathematics/ccea": [
+    {
+      "id": "u23",
+      "name": "CCEA GCSE Further Mathematics · Mechanics and Statistics",
+      "code": "2330",
+      "summary": "Unit 1: Pure Mathematics; Unit 2: Mechanics; Unit 3: Statistics.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Pure Mathematics",
+          "minutes": 120,
+          "weight": "50%",
+          "summary": "Compulsory written unit."
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Mechanics",
+          "minutes": 60,
+          "weight": "25%",
+          "summary": "Written questions applying mathematical models to mechanical situations."
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Statistics",
+          "minutes": 60,
+          "weight": "25%",
+          "summary": "Written questions applying statistical techniques and interpreting results."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Unit 1: Pure Mathematics",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Pure mathematics and mathematical reasoning"
+          ]
+        },
+        {
+          "title": "Unit 2: Mechanics",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Unit 3: Statistics",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Take compulsory Unit 1 and any two of the three applied units. Electronic calculators are required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-further-mathematics-2017"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Further%20Mathematics%20%282017%29/GCSE%20Further%20Mathematics%20%282017%29-specification-Standard_1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "u24",
+      "name": "CCEA GCSE Further Mathematics · Mechanics and Discrete and Decision Mathematics",
+      "code": "2330",
+      "summary": "Unit 1: Pure Mathematics; Unit 2: Mechanics; Unit 4: Discrete and Decision Mathematics.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Pure Mathematics",
+          "minutes": 120,
+          "weight": "50%",
+          "summary": "Compulsory written unit."
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Mechanics",
+          "minutes": 60,
+          "weight": "25%",
+          "summary": "Written questions applying mathematical models to mechanical situations."
+        },
+        {
+          "id": "u3",
+          "label": "Unit 4: Discrete and Decision Mathematics",
+          "minutes": 60,
+          "weight": "25%",
+          "summary": "Written questions on the discrete and decision mathematics content."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Unit 1: Pure Mathematics",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Pure mathematics and mathematical reasoning"
+          ]
+        },
+        {
+          "title": "Unit 2: Mechanics",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Unit 4: Discrete and Decision Mathematics",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Take compulsory Unit 1 and any two of the three applied units. Electronic calculators are required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-further-mathematics-2017"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Further%20Mathematics%20%282017%29/GCSE%20Further%20Mathematics%20%282017%29-specification-Standard_1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "u34",
+      "name": "CCEA GCSE Further Mathematics · Statistics and Discrete and Decision Mathematics",
+      "code": "2330",
+      "summary": "Unit 1: Pure Mathematics; Unit 3: Statistics; Unit 4: Discrete and Decision Mathematics.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Pure Mathematics",
+          "minutes": 120,
+          "weight": "50%",
+          "summary": "Compulsory written unit."
+        },
+        {
+          "id": "u2",
+          "label": "Unit 3: Statistics",
+          "minutes": 60,
+          "weight": "25%",
+          "summary": "Written questions applying statistical techniques and interpreting results."
+        },
+        {
+          "id": "u3",
+          "label": "Unit 4: Discrete and Decision Mathematics",
+          "minutes": 60,
+          "weight": "25%",
+          "summary": "Written questions on the discrete and decision mathematics content."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Unit 1: Pure Mathematics",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Pure mathematics and mathematical reasoning"
+          ]
+        },
+        {
+          "title": "Unit 3: Statistics",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Unit 4: Discrete and Decision Mathematics",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Take compulsory Unit 1 and any two of the three applied units. Electronic calculators are required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-further-mathematics-2017"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Further%20Mathematics%20%282017%29/GCSE%20Further%20Mathematics%20%282017%29-specification-Standard_1.pdf"
+        }
+      ]
+    }
+  ]
+}

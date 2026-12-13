@@ -1,0 +1,1678 @@
+{
+  "a-level/biology/ocr-b": [
+    {
+      "id": "ocr-h422",
+      "name": "OCR A Level Biology B (Advancing Biology)",
+      "code": "H422",
+      "summary": "Three written exams test the course in different formats, including scientific literacy and practical reasoning, plus a separate practical endorsement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Fundamentals of biology",
+          "code": "H422/01",
+          "minutes": 135,
+          "marks": 110,
+          "weight": "41%",
+          "summary": "Questions can draw on the whole course, including practical understanding."
+        },
+        {
+          "id": "p2",
+          "label": "Scientific literacy in biology",
+          "code": "H422/02",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Scientific literacy and application across the course, including work with the Advance Notice Article."
+        },
+        {
+          "id": "p3",
+          "label": "Practical skills in biology",
+          "code": "H422/03",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "22%",
+          "summary": "Written assessment of practical skills and data, with questions drawing on the course content."
+        },
+        {
+          "id": "p4",
+          "label": "Practical endorsement",
+          "code": "H422/04",
+          "weight": "Reported separately",
+          "summary": "Centre-assessed practical competence, separate from the written-exam grade."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Practical skills",
+          "subtopics": [
+            "Planning and evaluation",
+            "variables and controls",
+            "recording and analysing biological data"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Cells, chemicals for life, transport and gas exchange",
+          "subtopics": [
+            "Microscopy",
+            "water",
+            "proteins and enzymes",
+            "nucleic acids",
+            "heart and circulation",
+            "exchange in mammals and plants",
+            "plant transport"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Cell division, development and disease control",
+          "subtopics": [
+            "Mitosis and differentiation",
+            "meiosis and development",
+            "evolution and classification",
+            "pathogens and immune responses",
+            "infectious disease control",
+            "cancers and respiratory disease"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Energy, reproduction and populations",
+          "subtopics": [
+            "Respiration and exercise metabolism",
+            "fertility and assisted reproduction",
+            "ageing and reproduction",
+            "photosynthesis and food production",
+            "population growth",
+            "plant reproduction"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Genetics, control and homeostasis",
+          "subtopics": [
+            "Inheritance",
+            "population genetics and epigenetics",
+            "genetic technologies",
+            "nerves and vision",
+            "homeostasis",
+            "glucose control and diabetes",
+            "kidney function"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment opportunity",
+          "text": "OCR’s final assessment for H422 is June 2028. OCR does not offer a later resit."
+        },
+        {
+          "label": "Practical endorsement",
+          "text": "The separate practical endorsement is not included in the numerical grade. Complete at least 12 appropriate practical activities and demonstrate the required skills, techniques and apparatus use. Your centre assesses practical competence; written exams also test practical reasoning."
+        },
+        {
+          "label": "Advance Notice Article",
+          "text": "Read the article for your examination series before component H422/02. Questions test how you apply the course to the article; OCR provides the paper materials for the relevant sitting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/biology-b-advancing-biology-h022-h422-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171714-specification-accredited-a-level-biology-b-advancing-biology-h422.pdf"
+        },
+        {
+          "label": "OCR qualification withdrawal notice",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        },
+        {
+          "label": "OCR practical endorsement guidance",
+          "href": "https://www.ocr.org.uk/subjects/science/positive-about-practical/"
+        },
+        {
+          "label": "OCR assessment and advance notice materials",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/biology-b-advancing-biology-h022-h422-from-2015/assessment/"
+        }
+      ]
+    }
+  ],
+  "as-level/biology/ocr-b": [
+    {
+      "id": "ocr-h022",
+      "name": "OCR AS Level Biology B (Advancing Biology)",
+      "code": "H022",
+      "summary": "Two equally weighted written papers on the AS content, including practical reasoning.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Foundations of biology",
+          "code": "H022/01",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, including practical skills."
+        },
+        {
+          "id": "p2",
+          "label": "Biology in depth",
+          "code": "H022/02",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, testing depth and application."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Practical skills",
+          "subtopics": [
+            "Planning and evaluation",
+            "variables and controls",
+            "recording and analysing biological data"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Cells, chemicals for life, transport and gas exchange",
+          "subtopics": [
+            "Microscopy",
+            "water",
+            "proteins and enzymes",
+            "nucleic acids",
+            "heart and circulation",
+            "exchange in mammals and plants",
+            "plant transport"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Cell division, development and disease control",
+          "subtopics": [
+            "Mitosis and differentiation",
+            "meiosis and development",
+            "evolution and classification",
+            "pathogens and immune responses",
+            "infectious disease control",
+            "cancers and respiratory disease"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment opportunity",
+          "text": "OCR’s final assessment for H022 is June 2027. OCR does not offer a later resit."
+        },
+        {
+          "label": "Practical skills",
+          "text": "Practical work supports the course and practical reasoning is assessed in the written papers. There is no separately reported practical endorsement at AS."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/biology-b-advancing-biology-h022-h422-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171746-specification-accredited-as-level-biology-b-advancing-biology-h022.pdf"
+        },
+        {
+          "label": "OCR qualification withdrawal notice",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/chemistry/ocr-a": [
+    {
+      "id": "ocr-h432",
+      "name": "OCR A Level Chemistry A",
+      "code": "H432",
+      "summary": "Three written exams, including one synoptic paper across the full course, plus the separately reported practical endorsement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Periodic table, elements and physical chemistry",
+          "code": "H432/01",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Modules 1, 2, 3 and 5, with relevant practical skills."
+        },
+        {
+          "id": "p2",
+          "label": "Synthesis and analytical techniques",
+          "code": "H432/02",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Modules 1, 2, 4 and 6, with relevant practical skills."
+        },
+        {
+          "id": "p3",
+          "label": "Unified chemistry",
+          "code": "H432/03",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "26%",
+          "summary": "A synoptic paper covering all six modules."
+        },
+        {
+          "id": "p4",
+          "label": "Practical endorsement",
+          "code": "H432/04",
+          "weight": "Reported separately",
+          "summary": "Centre-assessed practical competence, separate from the written-exam grade."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Practical skills",
+          "subtopics": [
+            "Planning, implementing, analysing and evaluating experiments"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Foundations in chemistry",
+          "subtopics": [
+            "Formulae and equations",
+            "moles and quantitative analysis",
+            "acid–base and redox reactions",
+            "electronic structure, bonding and shapes"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Periodic table and energy",
+          "subtopics": [
+            "Periodicity",
+            "Group 2 and halogens",
+            "qualitative analysis",
+            "enthalpy",
+            "qualitative rates and equilibria"
+          ],
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Core organic chemistry",
+          "subtopics": [
+            "Nomenclature and isomerism",
+            "hydrocarbons",
+            "alcohols and haloalkanes",
+            "synthesis",
+            "infrared and mass spectra"
+          ],
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Physical chemistry and transition elements",
+          "subtopics": [
+            "Quantitative kinetics and equilibrium",
+            "acids, pH and buffers",
+            "enthalpy, entropy and free energy",
+            "electrode potentials",
+            "transition metals"
+          ],
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Organic chemistry and analysis",
+          "subtopics": [
+            "Arenes",
+            "carbonyls",
+            "carboxylic acids and esters",
+            "nitrogen compounds",
+            "polymers",
+            "synthesis",
+            "chromatography and NMR"
+          ],
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical endorsement",
+          "text": "The separate practical endorsement is not included in the numerical grade. Complete at least 12 appropriate practical activities and demonstrate the required skills, techniques and apparatus use. Your centre assesses practical competence; written exams also test practical reasoning."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-a-h032-h432-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171720-specification-accredited-a-level-gce-chemistry-a-h432.pdf"
+        },
+        {
+          "label": "OCR practical endorsement guidance",
+          "href": "https://www.ocr.org.uk/subjects/science/positive-about-practical/"
+        }
+      ]
+    }
+  ],
+  "as-level/chemistry/ocr-a": [
+    {
+      "id": "ocr-h032",
+      "name": "OCR AS Level Chemistry A",
+      "code": "H032",
+      "summary": "Two equally weighted written papers on the AS content, including practical reasoning.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Breadth in chemistry",
+          "code": "H032/01",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, including practical skills."
+        },
+        {
+          "id": "p2",
+          "label": "Depth in chemistry",
+          "code": "H032/02",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, testing depth and application."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Practical skills",
+          "subtopics": [
+            "Planning, implementing, analysing and evaluating experiments"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Foundations in chemistry",
+          "subtopics": [
+            "Formulae and equations",
+            "moles and quantitative analysis",
+            "acid–base and redox reactions",
+            "electronic structure, bonding and shapes"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Periodic table and energy",
+          "subtopics": [
+            "Periodicity",
+            "Group 2 and halogens",
+            "qualitative analysis",
+            "enthalpy",
+            "qualitative rates and equilibria"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Core organic chemistry",
+          "subtopics": [
+            "Nomenclature and isomerism",
+            "hydrocarbons",
+            "alcohols and haloalkanes",
+            "synthesis",
+            "infrared and mass spectra"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical skills",
+          "text": "Practical work supports the course and practical reasoning is assessed in the written papers. There is no separately reported practical endorsement at AS."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-a-h032-h432-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171750-specification-accredited-as-level-gce-chemistry-a-h032.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/chemistry/ocr-b": [
+    {
+      "id": "ocr-h433",
+      "name": "OCR A Level Chemistry B (Salters)",
+      "code": "H433",
+      "summary": "Three written exams test the course in different formats, including scientific literacy and practical reasoning, plus a separate practical endorsement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Fundamentals of chemistry",
+          "code": "H433/01",
+          "minutes": 135,
+          "marks": 110,
+          "weight": "41%",
+          "summary": "Questions can draw on the whole course, including practical understanding."
+        },
+        {
+          "id": "p2",
+          "label": "Scientific literacy in chemistry",
+          "code": "H433/02",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Scientific literacy and application across the course, including work with the Advance Notice Article."
+        },
+        {
+          "id": "p3",
+          "label": "Practical skills in chemistry",
+          "code": "H433/03",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "22%",
+          "summary": "Written assessment of practical skills and data, with questions drawing on the course content."
+        },
+        {
+          "id": "p4",
+          "label": "Practical endorsement",
+          "code": "H433/04",
+          "weight": "Reported separately",
+          "summary": "Centre-assessed practical competence, separate from the written-exam grade."
+        }
+      ],
+      "topics": [
+        {
+          "number": "Skills",
+          "title": "Practical skills",
+          "subtopics": [
+            "Design and execution of experiments",
+            "processing data",
+            "uncertainty and evaluation"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "number": "Storyline 1",
+          "title": "Elements of life",
+          "subtopics": [
+            "Atoms and ions",
+            "chemical equations and amount of substance",
+            "bonding and periodic trends"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "Storyline 2",
+          "title": "Developing fuels",
+          "subtopics": [
+            "Combustion and energy",
+            "enthalpy cycles",
+            "hydrocarbons and the properties of fuels"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "Storyline 3",
+          "title": "Elements from the sea",
+          "subtopics": [
+            "Group 17 chemistry",
+            "redox",
+            "extraction and use of elements from brine"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "Storyline 4",
+          "title": "The ozone story",
+          "subtopics": [
+            "Reaction rates",
+            "radicals and atmospheric chemistry",
+            "ozone production and depletion"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "Storyline 5",
+          "title": "What’s in a medicine?",
+          "subtopics": [
+            "Organic functional groups and reactions",
+            "medicines, stereochemistry and analytical evidence"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "Storyline 6",
+          "title": "The chemical industry",
+          "subtopics": [
+            "Rates and equilibria in manufacturing",
+            "industrial chemical design"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "Storyline 7",
+          "title": "Polymers and life",
+          "subtopics": [
+            "Polymer structure and properties",
+            "proteins and other molecules in living systems"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "Storyline 8",
+          "title": "Oceans",
+          "subtopics": [
+            "Acids, bases and equilibria in the marine environment",
+            "energy and the properties of water"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "Storyline 9",
+          "title": "Developing metals",
+          "subtopics": [
+            "Redox and electrode potentials",
+            "metals and their uses"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "Storyline 10",
+          "title": "Colour by design",
+          "subtopics": [
+            "Organic colour chemistry",
+            "structural analysis",
+            "light absorption and transition-metal complexes"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Chemical literacy",
+          "subtopics": [
+            "Extract and interpret information from unfamiliar text",
+            "Use evidence to calculate, explain and construct scientific arguments"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical endorsement",
+          "text": "The separate practical endorsement is not included in the numerical grade. Complete at least 12 appropriate practical activities and demonstrate the required skills, techniques and apparatus use. Your centre assesses practical competence; written exams also test practical reasoning."
+        },
+        {
+          "label": "Advance Notice Article",
+          "text": "Read the article for your examination series before component H433/02. Questions test how you apply the course to the article; OCR provides the paper materials for the relevant sitting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-b-salters-h033-h433-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171723-specification-accredited-a-level-gce-chemistry-b-salters-h433.pdf"
+        },
+        {
+          "label": "OCR practical endorsement guidance",
+          "href": "https://www.ocr.org.uk/subjects/science/positive-about-practical/"
+        },
+        {
+          "label": "OCR assessment and advance notice materials",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-b-salters-h033-h433-from-2015/assessment/"
+        }
+      ]
+    }
+  ],
+  "as-level/chemistry/ocr-b": [
+    {
+      "id": "ocr-h033",
+      "name": "OCR AS Level Chemistry B (Salters)",
+      "code": "H033",
+      "summary": "Two equally weighted written papers on the AS content, including practical reasoning.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Foundations of chemistry",
+          "code": "H033/01",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, including practical skills."
+        },
+        {
+          "id": "p2",
+          "label": "Chemistry in depth",
+          "code": "H033/02",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, testing depth and application."
+        }
+      ],
+      "topics": [
+        {
+          "number": "Skills",
+          "title": "Practical skills",
+          "subtopics": [
+            "Design and execution of experiments",
+            "processing data",
+            "uncertainty and evaluation"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "Storyline 1",
+          "title": "Elements of life",
+          "subtopics": [
+            "Atoms and ions",
+            "chemical equations and amount of substance",
+            "bonding and periodic trends"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "Storyline 2",
+          "title": "Developing fuels",
+          "subtopics": [
+            "Combustion and energy",
+            "enthalpy cycles",
+            "hydrocarbons and the properties of fuels"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "Storyline 3",
+          "title": "Elements from the sea",
+          "subtopics": [
+            "Group 17 chemistry",
+            "redox",
+            "extraction and use of elements from brine"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "Storyline 4",
+          "title": "The ozone story",
+          "subtopics": [
+            "Reaction rates",
+            "radicals and atmospheric chemistry",
+            "ozone production and depletion"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "Storyline 5",
+          "title": "What’s in a medicine?",
+          "subtopics": [
+            "Organic functional groups and reactions",
+            "medicines, stereochemistry and analytical evidence"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment opportunity",
+          "text": "OCR’s final assessment for H033 is June 2027. OCR does not offer a later resit."
+        },
+        {
+          "label": "Practical skills",
+          "text": "Practical work supports the course and practical reasoning is assessed in the written papers. There is no separately reported practical endorsement at AS."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-b-salters-h033-h433-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171754-specification-accredited-as-level-gce-chemistry-b-salters-h033.pdf"
+        },
+        {
+          "label": "OCR qualification withdrawal notice",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/physics/ocr-a": [
+    {
+      "id": "ocr-h556",
+      "name": "OCR A Level Physics A",
+      "code": "H556",
+      "summary": "Three written exams, including one synoptic paper across the full course, plus the separately reported practical endorsement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Modelling physics",
+          "code": "H556/01",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Modules 1, 2, 3 and 5, with relevant practical skills."
+        },
+        {
+          "id": "p2",
+          "label": "Exploring physics",
+          "code": "H556/02",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Modules 1, 2, 4 and 6, with relevant practical skills."
+        },
+        {
+          "id": "p3",
+          "label": "Unified physics",
+          "code": "H556/03",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "26%",
+          "summary": "A synoptic paper covering all six modules."
+        },
+        {
+          "id": "p4",
+          "label": "Practical endorsement",
+          "code": "H556/04",
+          "weight": "Reported separately",
+          "summary": "Centre-assessed practical competence, separate from the written-exam grade."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Practical skills",
+          "subtopics": [
+            "Designing investigations",
+            "using apparatus",
+            "analysing uncertainty and evaluating data"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Foundations in physics",
+          "subtopics": [
+            "Units and dimensions",
+            "measurement and data analysis",
+            "scalars and vectors"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Forces and motion",
+          "subtopics": [
+            "Kinematics",
+            "forces",
+            "work, energy and power",
+            "materials",
+            "Newton’s laws and momentum"
+          ],
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Electrons, waves and photons",
+          "subtopics": [
+            "Charge and current",
+            "resistance and power",
+            "circuits",
+            "waves and quantum effects"
+          ],
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Newtonian world and astrophysics",
+          "subtopics": [
+            "Thermal physics",
+            "circular motion",
+            "oscillations",
+            "gravity",
+            "astrophysics and cosmology"
+          ],
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Particles and medical physics",
+          "subtopics": [
+            "Capacitors",
+            "electric fields and electromagnetism",
+            "nuclear and particle physics",
+            "imaging"
+          ],
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical endorsement",
+          "text": "The separate practical endorsement is not included in the numerical grade. Complete at least 12 appropriate practical activities and demonstrate the required skills, techniques and apparatus use. Your centre assesses practical competence; written exams also test practical reasoning."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/physics-a-h156-h556-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171726-specification-accredited-a-level-gce-physics-a-h556.pdf"
+        },
+        {
+          "label": "OCR practical endorsement guidance",
+          "href": "https://www.ocr.org.uk/subjects/science/positive-about-practical/"
+        }
+      ]
+    }
+  ],
+  "as-level/physics/ocr-a": [
+    {
+      "id": "ocr-h156",
+      "name": "OCR AS Level Physics A",
+      "code": "H156",
+      "summary": "Two equally weighted written papers on the AS content, including practical reasoning.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Breadth in physics",
+          "code": "H156/01",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, including practical skills."
+        },
+        {
+          "id": "p2",
+          "label": "Depth in physics",
+          "code": "H156/02",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, testing depth and application."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Practical skills",
+          "subtopics": [
+            "Designing investigations",
+            "using apparatus",
+            "analysing uncertainty and evaluating data"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Foundations in physics",
+          "subtopics": [
+            "Units and dimensions",
+            "measurement and data analysis",
+            "scalars and vectors"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Forces and motion",
+          "subtopics": [
+            "Kinematics",
+            "forces",
+            "work, energy and power",
+            "materials",
+            "Newton’s laws and momentum"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Electrons, waves and photons",
+          "subtopics": [
+            "Charge and current",
+            "resistance and power",
+            "circuits",
+            "waves and quantum effects"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical skills",
+          "text": "Practical work supports the course and practical reasoning is assessed in the written papers. There is no separately reported practical endorsement at AS."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/physics-a-h156-h556-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171759-specification-accredited-as-level-gce-physics-a-h156.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/physics/ocr-b": [
+    {
+      "id": "ocr-h557",
+      "name": "OCR A Level Physics B (Advancing Physics)",
+      "code": "H557",
+      "summary": "Three written exams test the course in different formats, including scientific literacy and practical reasoning, plus a separate practical endorsement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Fundamentals of physics",
+          "code": "H557/01",
+          "minutes": 135,
+          "marks": 110,
+          "weight": "41%",
+          "summary": "Questions can draw on the whole course, including practical understanding."
+        },
+        {
+          "id": "p2",
+          "label": "Scientific literacy in physics",
+          "code": "H557/02",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Scientific literacy and application across the course, including work with the Advance Notice Article."
+        },
+        {
+          "id": "p3",
+          "label": "Practical skills in physics",
+          "code": "H557/03",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "22%",
+          "summary": "Written assessment of practical skills and data, with questions drawing on the course content."
+        },
+        {
+          "id": "p4",
+          "label": "Practical endorsement",
+          "code": "H557/04",
+          "weight": "Reported separately",
+          "summary": "Centre-assessed practical competence, separate from the written-exam grade."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Practical skills",
+          "subtopics": [
+            "Planning, implementing, analysing and evaluating investigations"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Fundamental data analysis",
+          "subtopics": [
+            "Measurements, uncertainty, quantities, units and interpreting experimental data"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Physics in action",
+          "subtopics": [
+            "Imaging and signalling",
+            "sensing",
+            "mechanical properties of materials"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Understanding processes",
+          "subtopics": [
+            "Waves and quantum behaviour",
+            "space, time and motion"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Rise and fall of the clockwork universe",
+          "subtopics": [
+            "Physical models",
+            "orbits and gravity",
+            "cosmic scales",
+            "kinetic models and thermal behaviour"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Field and particle",
+          "subtopics": [
+            "Electromagnetism",
+            "charges and fields",
+            "particle and nuclear structure",
+            "ionising radiation and risk"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment opportunity",
+          "text": "OCR’s final assessment for H557 is June 2028. OCR does not offer a later resit."
+        },
+        {
+          "label": "Practical endorsement",
+          "text": "The separate practical endorsement is not included in the numerical grade. Complete at least 12 appropriate practical activities and demonstrate the required skills, techniques and apparatus use. Your centre assesses practical competence; written exams also test practical reasoning."
+        },
+        {
+          "label": "Advance Notice Article",
+          "text": "Read the article for your examination series before component H557/02. Questions test how you apply the course to the article; OCR provides the paper materials for the relevant sitting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/physics-b-advancing-physics-h157-h557-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171729-specification-accredited-a-level-gce-physics-b-advancing-physics-h557.pdf"
+        },
+        {
+          "label": "OCR qualification withdrawal notice",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        },
+        {
+          "label": "OCR practical endorsement guidance",
+          "href": "https://www.ocr.org.uk/subjects/science/positive-about-practical/"
+        },
+        {
+          "label": "OCR assessment and advance notice materials",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/physics-b-advancing-physics-h157-h557-from-2015/assessment/"
+        }
+      ]
+    }
+  ],
+  "as-level/physics/ocr-b": [
+    {
+      "id": "ocr-h157",
+      "name": "OCR AS Level Physics B (Advancing Physics)",
+      "code": "H157",
+      "summary": "Two equally weighted written papers on the AS content, including practical reasoning.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Foundations of physics",
+          "code": "H157/01",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, including practical skills."
+        },
+        {
+          "id": "p2",
+          "label": "Physics in depth",
+          "code": "H157/02",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions across the AS content, testing depth and application."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Practical skills",
+          "subtopics": [
+            "Planning, implementing, analysing and evaluating investigations"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Fundamental data analysis",
+          "subtopics": [
+            "Measurements, uncertainty, quantities, units and interpreting experimental data"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Physics in action",
+          "subtopics": [
+            "Imaging and signalling",
+            "sensing",
+            "mechanical properties of materials"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Understanding processes",
+          "subtopics": [
+            "Waves and quantum behaviour",
+            "space, time and motion"
+          ],
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment opportunity",
+          "text": "OCR’s final assessment for H157 is June 2027. OCR does not offer a later resit."
+        },
+        {
+          "label": "Practical skills",
+          "text": "Practical work supports the course and practical reasoning is assessed in the written papers. There is no separately reported practical endorsement at AS."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/physics-b-advancing-physics-h157-h557-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171768-specification-accredited-as-level-gce-physics-b-advancing-physics-h157.pdf"
+        },
+        {
+          "label": "OCR qualification withdrawal notice",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/computer-science/ocr": [
+    {
+      "id": "ocr-h446",
+      "name": "OCR A Level Computer Science",
+      "code": "H446",
+      "summary": "Two written papers and one individually chosen programming project.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Computer systems",
+          "code": "H446/01",
+          "minutes": 150,
+          "marks": 140,
+          "weight": "40%",
+          "summary": "Computer architecture, software, data exchange, data structures and the social and legal implications of computing."
+        },
+        {
+          "id": "p2",
+          "label": "Algorithms and programming",
+          "code": "H446/02",
+          "minutes": 150,
+          "marks": 140,
+          "weight": "40%",
+          "summary": "Computational thinking and how to apply programming and algorithms to solve problems."
+        },
+        {
+          "id": "p3",
+          "label": "Programming project (NEA)",
+          "code": "H446/03",
+          "marks": 70,
+          "weight": "20%",
+          "summary": "Analyse a problem, design a solution, develop and test it, then evaluate and document it."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Hardware and processors",
+          "subtopics": [
+            "CPU architecture",
+            "input, output and storage devices"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Software and software development",
+          "subtopics": [
+            "Systems and applications software",
+            "translation",
+            "development methods"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Data exchange",
+          "subtopics": [
+            "Networks, communications, compression and databases"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Information and representation",
+          "subtopics": [
+            "Data types and structures, algorithms and logic"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Legal, moral, cultural and ethical issues",
+          "subtopics": [
+            "Relevant legislation and the impacts of computing on people and society"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Computational thinking",
+          "subtopics": [
+            "Abstraction, decomposition, working ahead and reasoning procedurally"
+          ],
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Problem solving and programming",
+          "subtopics": [
+            "Construct, trace and test programs that solve problems"
+          ],
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Algorithms",
+          "subtopics": [
+            "Design, select and evaluate algorithms"
+          ],
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Programming project",
+          "subtopics": [
+            "Analysis: 10 marks",
+            "Design: 15 marks",
+            "Development and testing: 25 marks",
+            "Evaluation and documentation: 20 marks"
+          ],
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Non-exam assessment",
+          "text": "Choose and complete an individual software project in a suitable language, documenting the design, development, testing and evaluation."
+        },
+        {
+          "label": "Written-paper equipment",
+          "text": "Calculators are not permitted in either written exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/computer-science/ocr": [
+    {
+      "id": "ocr-h046",
+      "name": "OCR AS Level Computer Science",
+      "code": "H046",
+      "summary": "Two written papers and no programming-project coursework.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Computing principles",
+          "code": "H046/01",
+          "minutes": 75,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "A written paper on the technical and social foundations of computing."
+        },
+        {
+          "id": "p2",
+          "label": "Algorithms and problem solving",
+          "code": "H046/02",
+          "minutes": 75,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Apply computing knowledge and computational thinking to programming and algorithmic problems."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Hardware and processors",
+          "subtopics": [
+            "CPU architecture",
+            "input, output and storage devices"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Software and software development",
+          "subtopics": [
+            "Systems and applications software",
+            "translation",
+            "development methods"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Data exchange",
+          "subtopics": [
+            "Networks, communications, compression and databases"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Information and representation",
+          "subtopics": [
+            "Data types and structures, algorithms and logic"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Legal, moral, cultural and ethical issues",
+          "subtopics": [
+            "Relevant legislation and the impacts of computing on people and society"
+          ],
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Computational thinking",
+          "subtopics": [
+            "Abstraction, decomposition, working ahead and reasoning procedurally"
+          ],
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Problem solving and programming",
+          "subtopics": [
+            "Construct, trace and test programs that solve problems"
+          ],
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Algorithms",
+          "subtopics": [
+            "Design, select and evaluate algorithms"
+          ],
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written-paper equipment",
+          "text": "Calculators are not permitted in either written exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR assessment and content overview",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170845-specification-accredited-as-level-gce-computer-science-h046.pdf"
+        }
+      ]
+    }
+  ]
+}

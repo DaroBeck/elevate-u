@@ -1,0 +1,878 @@
+{
+  "as-level/accounting/edexcel-ial": [
+    {
+      "id": "XAC11",
+      "name": "International AS Accounting",
+      "code": "XAC11",
+      "summary": "Complete 1 mandatory units for the International AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "The Accounting System and Costing",
+          "code": "WAC11/01",
+          "minutes": 180,
+          "marks": 200,
+          "weight": "100%",
+          "summary": "Externally assessed written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Accounting System and Costing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Double-entry bookkeeping",
+            "Control procedures",
+            "Financial statements",
+            "Costing",
+            "Analysis of statements",
+            "Social and ethical accounting"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Accounting/2015/specification-and-sample-assessments/pearson-edexcel-ial-accounting-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/accounting/edexcel-ial": [
+    {
+      "id": "YAC11",
+      "name": "International A Level Accounting",
+      "code": "YAC11",
+      "summary": "Complete 2 mandatory units for the International A Level award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "The Accounting System and Costing",
+          "code": "WAC11/01",
+          "minutes": 180,
+          "marks": 200,
+          "weight": "50%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Corporate and Management Accounting",
+          "code": "WAC12/01",
+          "minutes": 180,
+          "marks": 200,
+          "weight": "50%",
+          "summary": "Externally assessed written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Accounting System and Costing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Double-entry bookkeeping",
+            "Control procedures",
+            "Financial statements",
+            "Costing",
+            "Analysis of statements",
+            "Social and ethical accounting"
+          ]
+        },
+        {
+          "title": "Corporate and Management Accounting",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Limited companies",
+            "Investment ratios",
+            "Cash flows",
+            "Budgeting",
+            "Standard costing",
+            "Project appraisal",
+            "Break-even analysis",
+            "Marginal and absorption costing",
+            "ICT in accounting"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Accounting/2015/specification-and-sample-assessments/pearson-edexcel-ial-accounting-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/business/edexcel-ial": [
+    {
+      "id": "XBS11",
+      "name": "International AS Business",
+      "code": "XBS11",
+      "summary": "Complete 2 mandatory units for the International AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Marketing and People",
+          "code": "WBS11/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Managing Business Activities",
+          "code": "WBS12/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Externally assessed written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Marketing and People",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Meeting customer needs",
+            "The market",
+            "Marketing mix and strategy",
+            "Managing people",
+            "Entrepreneurs and leaders"
+          ]
+        },
+        {
+          "title": "Managing Business Activities",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Planning",
+            "Finance",
+            "Resource management",
+            "External influences"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Business/2018/Specification-and-Sample-Assessment/International-A-Level-Business-Spec.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/business/edexcel-ial": [
+    {
+      "id": "YBS11",
+      "name": "International A Level Business",
+      "code": "YBS11",
+      "summary": "Complete 4 mandatory units for the International A Level award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Marketing and People",
+          "code": "WBS11/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Managing Business Activities",
+          "code": "WBS12/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u3",
+          "label": "Business Decisions and Strategy",
+          "code": "WBS13/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u4",
+          "label": "Global Business",
+          "code": "WBS14/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Marketing and People",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Meeting customer needs",
+            "The market",
+            "Marketing mix and strategy",
+            "Managing people",
+            "Entrepreneurs and leaders"
+          ]
+        },
+        {
+          "title": "Managing Business Activities",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Planning",
+            "Finance",
+            "Resource management",
+            "External influences"
+          ]
+        },
+        {
+          "title": "Business Decisions and Strategy",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Business objectives and strategy",
+            "Growth",
+            "Decision-making",
+            "Competitiveness",
+            "Managing change"
+          ]
+        },
+        {
+          "title": "Global Business",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Globalisation",
+            "Global markets and expansion",
+            "Global marketing",
+            "Global industries and multinational corporations"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Business/2018/Specification-and-Sample-Assessment/International-A-Level-Business-Spec.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/economics/edexcel-ial": [
+    {
+      "id": "XEC11",
+      "name": "International AS Economics",
+      "code": "XEC11",
+      "summary": "Complete 2 mandatory units for the International AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Markets in Action",
+          "code": "WEC11/01",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Macroeconomic Performance and Policy",
+          "code": "WEC12/01",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Externally assessed written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Markets in Action",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Scarcity and choices",
+            "Markets and market forces",
+            "Market failure and intervention"
+          ]
+        },
+        {
+          "title": "Macroeconomic Performance and Policy",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Measures of economic performance",
+            "Aggregate demand and supply",
+            "National income",
+            "Growth",
+            "Macroeconomic objectives and policies"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Economics/2018/Specification-and-Sample-Assessment/International-A-Level-Economics-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/economics/edexcel-ial": [
+    {
+      "id": "YEC11",
+      "name": "International A Level Economics",
+      "code": "YEC11",
+      "summary": "Complete 4 mandatory units for the International A Level award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Markets in Action",
+          "code": "WEC11/01",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Macroeconomic Performance and Policy",
+          "code": "WEC12/01",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u3",
+          "label": "Business Behaviour",
+          "code": "WEC13/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u4",
+          "label": "Developments in the Global Economy",
+          "code": "WEC14/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Markets in Action",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Scarcity and choices",
+            "Markets and market forces",
+            "Market failure and intervention"
+          ]
+        },
+        {
+          "title": "Macroeconomic Performance and Policy",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Measures of economic performance",
+            "Aggregate demand and supply",
+            "National income",
+            "Growth",
+            "Macroeconomic objectives and policies"
+          ]
+        },
+        {
+          "title": "Business Behaviour",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Business objectives",
+            "Revenues, costs and profits",
+            "Market structures",
+            "Labour markets",
+            "Government intervention"
+          ]
+        },
+        {
+          "title": "Developments in the Global Economy",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "International trade",
+            "Balance of payments and exchange rates",
+            "Poverty and inequality",
+            "Emerging and developing economies",
+            "The financial sector"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Economics/2018/Specification-and-Sample-Assessment/International-A-Level-Economics-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/psychology/edexcel-ial": [
+    {
+      "id": "XPS01",
+      "name": "International AS Psychology",
+      "code": "XPS01",
+      "summary": "Complete 2 mandatory units for the International AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Social and Cognitive Psychology",
+          "code": "WPS01/01",
+          "minutes": 90,
+          "marks": 64,
+          "weight": "40%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Biological Psychology, Learning Theories and Development",
+          "code": "WPS02/01",
+          "minutes": 120,
+          "marks": 96,
+          "weight": "60%",
+          "summary": "Externally assessed written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Social and Cognitive Psychology",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Social psychology",
+            "Cognitive psychology"
+          ]
+        },
+        {
+          "title": "Biological Psychology, Learning Theories and Development",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Biological psychology",
+            "Learning theories and development"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/psychology/2015/specification-and-sample-assessments/ial-psychology-specification-assessment-jan-2026.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/psychology/edexcel-ial": [
+    {
+      "id": "YPS01",
+      "name": "International A Level Psychology",
+      "code": "YPS01",
+      "summary": "Complete 4 mandatory units for the International A Level award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Social and Cognitive Psychology",
+          "code": "WPS01/01",
+          "minutes": 90,
+          "marks": 64,
+          "weight": "20%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Biological Psychology, Learning Theories and Development",
+          "code": "WPS02/01",
+          "minutes": 120,
+          "marks": 96,
+          "weight": "30%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u3",
+          "label": "Applications of Psychology",
+          "code": "WPS03/01",
+          "minutes": 90,
+          "marks": 64,
+          "weight": "20%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u4",
+          "label": "Clinical Psychology and Psychological Skills",
+          "code": "WPS04/01",
+          "minutes": 120,
+          "marks": 96,
+          "weight": "30%",
+          "summary": "Externally assessed written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Social and Cognitive Psychology",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Social psychology",
+            "Cognitive psychology"
+          ]
+        },
+        {
+          "title": "Biological Psychology, Learning Theories and Development",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Biological psychology",
+            "Learning theories and development"
+          ]
+        },
+        {
+          "title": "Applications of Psychology",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Developmental psychology",
+            "Criminological psychology (option)",
+            "Health psychology (option)"
+          ]
+        },
+        {
+          "title": "Clinical Psychology and Psychological Skills",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Clinical psychology",
+            "Psychological skills"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applications of psychology",
+          "text": "In Unit 3, developmental psychology is compulsory. Choose criminological psychology or health psychology as your second topic."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/psychology/2015/specification-and-sample-assessments/ial-psychology-specification-assessment-jan-2026.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/information-technology/edexcel-ial": [
+    {
+      "id": "XIT11",
+      "name": "International AS Information Technology",
+      "code": "XIT11",
+      "summary": "Complete 2 mandatory units for the International AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Theory",
+          "code": "WIT11/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Web Development",
+          "code": "WIT12/01",
+          "minutes": 180,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Externally assessed practical unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Unit 1 · Theory",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Hardware and software",
+            "Networks",
+            "Online environment",
+            "IT systems",
+            "Data and databases",
+            "Wider issues"
+          ]
+        },
+        {
+          "title": "Unit 2 · Web Development",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Web page design",
+            "Semantic web"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Information-Technology/2018/specification-and-sample-assessment/International-AL-Information-Technology-Spec.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/information-technology/edexcel-ial": [
+    {
+      "id": "YIT11",
+      "name": "International A Level Information Technology",
+      "code": "YIT11",
+      "summary": "Complete 4 mandatory units for the International A Level award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Theory",
+          "code": "WIT11/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Web Development",
+          "code": "WIT12/01",
+          "minutes": 180,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed practical unit."
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Theory",
+          "code": "WIT13/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Practical and Theoretical Skills",
+          "code": "WIT14/01",
+          "minutes": 180,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Externally assessed practical unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Unit 1 · Theory",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Hardware and software",
+            "Networks",
+            "Online environment",
+            "IT systems",
+            "Data and databases",
+            "Wider issues"
+          ]
+        },
+        {
+          "title": "Unit 2 · Web Development",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Web page design",
+            "Semantic web"
+          ]
+        },
+        {
+          "title": "Unit 3 · Theory",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Advanced hardware and software",
+            "Networks and online services",
+            "IT systems and data"
+          ]
+        },
+        {
+          "title": "Unit 4 · Practical and Theoretical Skills",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Practical computing and data tasks"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Information-Technology/2018/specification-and-sample-assessment/International-AL-Information-Technology-Spec.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/law/edexcel-ial": [
+    {
+      "id": "YLA1",
+      "name": "International A Level Law",
+      "code": "YLA1",
+      "summary": "Complete 2 mandatory papers for the International A Level award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Underlying Principles of Law and the English Legal System",
+          "code": "YLA1/01",
+          "minutes": 180,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer all five questions, each worth 20 marks."
+        },
+        {
+          "id": "u2",
+          "label": "The Law in Action",
+          "code": "YLA1/02",
+          "minutes": 180,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer all five questions, each worth 20 marks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Underlying Principles of Law and the English Legal System",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Nature and purpose of law",
+            "Justice and morality",
+            "Parliamentary and judicial lawmaking",
+            "Dispute resolution"
+          ]
+        },
+        {
+          "title": "The Law in Action",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Civil and criminal outcomes",
+            "Applying legal principles",
+            "Decided cases and statutes",
+            "Law in different contexts"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Law/2015/specification-and-sample-assessments/Pearson-Edexcel-IAL-Law-Specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/global-skills-projects/oxfordaqa": [
+    {
+      "id": "9697",
+      "name": "International GCSE Global Skills Projects",
+      "code": "9697",
+      "summary": "Two portfolio-based projects with no written examination.",
+      "assessments": [
+        {
+          "id": "individual",
+          "label": "Individual project",
+          "weight": "60%",
+          "summary": "Research report around 2,500 words, or an artefact and minimum 500-word research report."
+        },
+        {
+          "id": "group",
+          "label": "Group sustainability action project",
+          "weight": "40%",
+          "summary": "Take part in a sustainability project and submit an individual report no longer than 2,000 words."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Independent research, planning and evaluation",
+          "assessedIn": [
+            "individual"
+          ]
+        },
+        {
+          "title": "Collaboration, sustainability and individual reflection",
+          "assessedIn": [
+            "group"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Project choices",
+          "text": "Agree your individual project topic with your centre. The group sustainability topic is set or agreed by the centre."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA specification PDF",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-globalskillsprojects-specification.pdf"
+        }
+      ]
+    }
+  ]
+}

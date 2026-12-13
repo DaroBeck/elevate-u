@@ -1,0 +1,458 @@
+{
+  "igcse/accounting/cambridge": [
+    {
+      "id": "cambridge-0452",
+      "name": "Cambridge IGCSE Accounting (A*–G)",
+      "code": "0452",
+      "summary": "For exams 2027–29. Take both written papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Answer all 40 multiple-choice questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Structured Written Paper",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "70%",
+          "summary": "Work through compulsory structured accounting questions."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The fundamentals of accounting",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Sources and recording of data",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Verification of accounting records",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Accounting procedures",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Preparation of financial statements",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Analysis and interpretation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Accounting principles and policies",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written assessments",
+          "text": "Both papers are externally assessed. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (0452, 2027–29)",
+          "href": "https://www.cambridgeinternational.org/Images/718141-2027-2029-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0985",
+      "name": "Cambridge IGCSE Accounting (9–1)",
+      "code": "0985",
+      "summary": "For exams 2027–29. Take both written papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Answer all 40 multiple-choice questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Structured Written Paper",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "70%",
+          "summary": "Work through compulsory structured accounting questions."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The fundamentals of accounting",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Sources and recording of data",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Verification of accounting records",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Accounting procedures",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Preparation of financial statements",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Analysis and interpretation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Accounting principles and policies",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written assessments",
+          "text": "Both papers are externally assessed. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (0985, 2027–29)",
+          "href": "https://www.cambridgeinternational.org/Images/718200-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/accounting/cambridge": [
+    {
+      "id": "cambridge-7707",
+      "name": "Cambridge O Level Accounting",
+      "code": "7707",
+      "summary": "For exams 2027–29. Take both written papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Answer all 40 multiple-choice questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Structured Written Paper",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "70%",
+          "summary": "Work through compulsory structured accounting questions."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The fundamentals of accounting",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Sources and recording of data",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Verification of accounting records",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Accounting procedures",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Preparation of financial statements",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Analysis and interpretation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Accounting principles and policies",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written assessments",
+          "text": "Both papers are externally assessed. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (7707, 2027–29)",
+          "href": "https://www.cambridgeinternational.org/Images/718213-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/sociology/cambridge": [
+    {
+      "id": "cambridge-0495",
+      "name": "Cambridge IGCSE Sociology",
+      "code": "0495",
+      "summary": "For exams 2025–27. Take both written papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Research Methods, Identity and Inequality",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Answer questions on all three Paper 1 topics."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Family, Education and Crime",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Answer questions on two of the three Paper 2 topics."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Research methods",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Identity: self and society",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Social stratification and inequality",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Family",
+          "assessedIn": [
+            "p2"
+          ],
+          "note": "Paper 2: take two of the three topic sections."
+        },
+        {
+          "number": "5",
+          "title": "Education",
+          "assessedIn": [
+            "p2"
+          ],
+          "note": "Paper 2: take two of the three topic sections."
+        },
+        {
+          "number": "6",
+          "title": "Crime, deviance and social control",
+          "assessedIn": [
+            "p2"
+          ],
+          "note": "Paper 2: take two of the three topic sections."
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Choose two Paper 2 topics",
+          "text": "Prepare all three topics for Paper 1. Your course prepares two of Family, Education and Crime for Paper 2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (0495, 2025–27)",
+          "href": "https://www.cambridgeinternational.org/Images/662464-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/sociology/cambridge": [
+    {
+      "id": "cambridge-2251",
+      "name": "Cambridge O Level Sociology",
+      "code": "2251",
+      "summary": "For exams 2025–27. Take both written papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Research Methods, Identity and Inequality",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Answer questions on all three Paper 1 topics."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Family, Education and Crime",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Answer questions on two of the three Paper 2 topics."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Research methods",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Identity: self and society",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Social stratification and inequality",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Family",
+          "assessedIn": [
+            "p2"
+          ],
+          "note": "Paper 2: take two of the three topic sections."
+        },
+        {
+          "number": "5",
+          "title": "Education",
+          "assessedIn": [
+            "p2"
+          ],
+          "note": "Paper 2: take two of the three topic sections."
+        },
+        {
+          "number": "6",
+          "title": "Crime, deviance and social control",
+          "assessedIn": [
+            "p2"
+          ],
+          "note": "Paper 2: take two of the three topic sections."
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Choose two Paper 2 topics",
+          "text": "Prepare all three topics for Paper 1. Your course prepares two of Family, Education and Crime for Paper 2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus (2251, 2025–27)",
+          "href": "https://www.cambridgeinternational.org/Images/662478-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ]
+}

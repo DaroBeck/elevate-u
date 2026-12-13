@@ -1,0 +1,959 @@
+{
+  "igcse/accounting/edexcel": [
+    {
+      "id": "4AC1",
+      "name": "Accounting · Linear",
+      "code": "4AC1",
+      "summary": "Both papers are taken in the same series.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Introduction to Bookkeeping and Accounting",
+          "code": "4AC1/01",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "66⅔%",
+          "summary": "Accounting environment, bookkeeping and control processes."
+        },
+        {
+          "id": "u2",
+          "label": "Financial Statements",
+          "code": "4AC1/02",
+          "minutes": 75,
+          "marks": 50,
+          "weight": "33⅓%",
+          "summary": "Preparation of statements and adjustments at the end of the accounting period."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The accounting environment",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Introduction to bookkeeping",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Introduction to control processes",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Preparation of financial statements",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Accounting for end-of-period adjustments",
+          "assessedIn": [
+            "u2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-accounting-2017.html"
+        },
+        {
+          "label": "Pearson specification PDF",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2017/Specification-and-sample-assessments/ig-accountancy-spec.pdf"
+        }
+      ]
+    },
+    {
+      "id": "4XAC1",
+      "name": "Accounting · Modular",
+      "code": "4XAC1",
+      "summary": "Two mandatory units, which may be taken in separate series.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Introduction to Bookkeeping and Accounting",
+          "code": "4WAC1/01",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "66⅔%",
+          "summary": "Accounting environment, bookkeeping and control processes."
+        },
+        {
+          "id": "u2",
+          "label": "Financial Statements",
+          "code": "4WAC2/01",
+          "minutes": 75,
+          "marks": 50,
+          "weight": "33⅓%",
+          "summary": "Preparation of statements and adjustments at the end of the accounting period."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The accounting environment",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Introduction to bookkeeping",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Introduction to control processes",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Preparation of financial statements",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Accounting for end-of-period adjustments",
+          "assessedIn": [
+            "u2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/accounting-2023-modular.html"
+        },
+        {
+          "label": "Pearson specification PDF",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2023/specification-and-sample-assessments/international-gcse-in-accounting-modular-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/mathematics/edexcel-b": [
+    {
+      "id": "4MB1",
+      "name": "Mathematics B",
+      "code": "4MB1",
+      "summary": "Two calculator papers assess the same specification and carry different weightings.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1",
+          "code": "4MB1/01",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "33⅓%",
+          "summary": "Approximately 26–30 questions, with varying marks."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "code": "4MB1/02",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "66⅔%",
+          "summary": "Approximately 11–12 questions, typically more substantial."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Number and algebra",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Geometry and trigonometry",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Statistics and probability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "An approved calculator is permitted on both papers."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-mathematics-b-2016.html"
+        },
+        {
+          "label": "Pearson specification PDF",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Mathematics%20B/2016/Specification%20and%20sample%20assessments/international-gcse-in-mathematics-spec-b.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/business/edexcel": [
+    {
+      "id": "4BS1",
+      "name": "Business · Current linear specification",
+      "code": "4BS1",
+      "summary": "Two equally weighted papers, one using small business contexts and one using large business contexts.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Investigating Small Businesses",
+          "code": "4BS1/01",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Four compulsory questions in small-business contexts."
+        },
+        {
+          "id": "p2",
+          "label": "Investigating Large Businesses",
+          "code": "4BS1/02",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Four compulsory questions in large-business contexts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business activity and influences on business",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "People in business",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business finance",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Marketing",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business operations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Last assessment November 2028. Pearson has announced new linear and modular pathways for first teaching September 2027, first assessment May/June 2028, and first certification in 2029. The detailed specifications are not yet published."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/business-2017.html"
+        },
+        {
+          "label": "Pearson specification PDF",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Business%20Studies/2017/specification-and-sample-assessment/9781446942765-international-gcse-business-specification.pdf"
+        },
+        {
+          "label": "Pearson announced 2027 specification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/business-2027.html"
+        }
+      ]
+    }
+  ],
+  "igcse/english-as-2nd-language/edexcel": [
+    {
+      "id": "4XES2",
+      "name": "English as a Second Language · Unitised",
+      "code": "4XES2",
+      "summary": "Four equally weighted units, one per language skill.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Reading",
+          "code": "4WES1/01",
+          "minutes": 60,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Read informational, explanatory, opinion and narrative texts."
+        },
+        {
+          "id": "u2",
+          "label": "Listening",
+          "code": "4WES2/01",
+          "minutes": 45,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Listen to recordings across a range of formats and purposes."
+        },
+        {
+          "id": "u3",
+          "label": "Writing",
+          "code": "4WES3/01",
+          "minutes": 75,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write for different audiences and purposes, including a summary."
+        },
+        {
+          "id": "u4",
+          "label": "Speaking",
+          "code": "4WES4/01",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Oral assessment of 22–23 minutes, including preparation. Discuss your selected global-issues subtopic."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Myself and others",
+          "assessedIn": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ]
+        },
+        {
+          "title": "Travel and tourism",
+          "assessedIn": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ]
+        },
+        {
+          "title": "Education",
+          "assessedIn": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ]
+        },
+        {
+          "title": "Employment",
+          "assessedIn": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ]
+        },
+        {
+          "title": "Global issues · chosen subtopic",
+          "assessedIn": [
+            "u3",
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Choose one of Pearson’s Global Issues subtopics for productive skills. All other topic areas apply across all units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/english-as-a-second-language-2023.html"
+        },
+        {
+          "label": "Pearson specification PDF",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20%28as%202nd%20language%29/2023/specification-and-sample-assessments/int-gcse-english-esl.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/science-single-award/edexcel": [
+    {
+      "id": "4SS0",
+      "name": "Science · Single Award",
+      "code": "4SS0",
+      "summary": "One qualification grade, from three equally weighted science papers. This specification has a reduced content scope relative to Double Award.",
+      "assessments": [
+        {
+          "id": "b",
+          "label": "Biology Paper 1",
+          "code": "4SS0/1B",
+          "minutes": 70,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Assesses the biology content of the Single Award specification."
+        },
+        {
+          "id": "c",
+          "label": "Chemistry Paper 1",
+          "code": "4SS0/1C",
+          "minutes": 70,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Assesses the chemistry content of the Single Award specification."
+        },
+        {
+          "id": "p",
+          "label": "Physics Paper 1",
+          "code": "4SS0/1P",
+          "minutes": 70,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Assesses the physics content of the Single Award specification."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Nature and variety of living organisms",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Structures and functions in living organisms",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Reproduction and inheritance",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Ecology and the environment",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Use of biological resources",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Principles of chemistry",
+          "assessedIn": [
+            "c"
+          ]
+        },
+        {
+          "title": "Inorganic chemistry",
+          "assessedIn": [
+            "c"
+          ]
+        },
+        {
+          "title": "Physical chemistry",
+          "assessedIn": [
+            "c"
+          ]
+        },
+        {
+          "title": "Organic chemistry",
+          "assessedIn": [
+            "c"
+          ]
+        },
+        {
+          "title": "Forces and motion",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Electricity",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Waves",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Energy resources and energy transfers",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Solids, liquids and gases",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Magnetism and electromagnetism",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Radioactivity and particles",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Astrophysics",
+          "assessedIn": [
+            "p"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all three externally assessed papers. An approved calculator is permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/international-gcse-science-single-award-2017.html"
+        },
+        {
+          "label": "Pearson specification PDF",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Science%20%28Single%20Award%29/2017/specification-and-sample-assessments/9781446934302-int-gcse-science-sa-spec-web.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/combined-double-science/edexcel": [
+    {
+      "id": "4SD0",
+      "name": "Science · Double Award · Linear",
+      "code": "4SD0",
+      "summary": "Two qualification grades from three equally weighted science papers.",
+      "assessments": [
+        {
+          "id": "b",
+          "label": "Biology Paper 1",
+          "code": "4SD0/1B",
+          "minutes": 120,
+          "marks": 110,
+          "weight": "33⅓%",
+          "summary": "Assesses the biology content of the Double Award specification."
+        },
+        {
+          "id": "c",
+          "label": "Chemistry Paper 1",
+          "code": "4SD0/1C",
+          "minutes": 120,
+          "marks": 110,
+          "weight": "33⅓%",
+          "summary": "Assesses the chemistry content of the Double Award specification."
+        },
+        {
+          "id": "p",
+          "label": "Physics Paper 1",
+          "code": "4SD0/1P",
+          "minutes": 120,
+          "marks": 110,
+          "weight": "33⅓%",
+          "summary": "Assesses the physics content of the Double Award specification."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Nature and variety of living organisms",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Structures and functions in living organisms",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Reproduction and inheritance",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Ecology and the environment",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Use of biological resources",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Principles of chemistry",
+          "assessedIn": [
+            "c"
+          ]
+        },
+        {
+          "title": "Inorganic chemistry",
+          "assessedIn": [
+            "c"
+          ]
+        },
+        {
+          "title": "Physical chemistry",
+          "assessedIn": [
+            "c"
+          ]
+        },
+        {
+          "title": "Organic chemistry",
+          "assessedIn": [
+            "c"
+          ]
+        },
+        {
+          "title": "Forces and motion",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Electricity",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Waves",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Energy resources and energy transfers",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Solids, liquids and gases",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Magnetism and electromagnetism",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Radioactivity and particles",
+          "assessedIn": [
+            "p"
+          ]
+        },
+        {
+          "title": "Astrophysics",
+          "assessedIn": [
+            "p"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all three externally assessed papers. An approved calculator is permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/science-double-award-2017.html"
+        },
+        {
+          "label": "Pearson specification PDF",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Science%20%28Double%20Award%29/2017/specification-and-sample-assessments/international-gcse-science-double-award-2017-specification1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "4XSD1",
+      "name": "Science · Double Award · Modular",
+      "code": "4XSD1",
+      "summary": "Six equal units: two each in Biology, Chemistry and Physics.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Biology",
+          "code": "4WSD1/1B",
+          "minutes": 70,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Written biology unit. An approved calculator is permitted."
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Biology",
+          "code": "4WSD2/1B",
+          "minutes": 70,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Written biology unit. An approved calculator is permitted."
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Chemistry",
+          "code": "4WSD3/1C",
+          "minutes": 70,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Written chemistry unit. An approved calculator is permitted."
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Chemistry",
+          "code": "4WSD4/1C",
+          "minutes": 70,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Written chemistry unit. An approved calculator is permitted."
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Physics",
+          "code": "4WSD5/1P",
+          "minutes": 70,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Written physics unit. An approved calculator is permitted."
+        },
+        {
+          "id": "u6",
+          "label": "Unit 6 · Physics",
+          "code": "4WSD6/1P",
+          "minutes": 70,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Written physics unit. An approved calculator is permitted."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Nature and variety of living organisms",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Structures and functions: cells, molecules, movement, nutrition, respiration and gas exchange",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Structures and functions: transport, excretion and coordination",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reproduction and inheritance",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Ecology and the environment",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Use of biological resources",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "States of matter, elements, mixtures and compounds",
+          "assessedIn": [
+            "u3",
+            "u4",
+            "u4"
+          ]
+        },
+        {
+          "title": "Atomic structure",
+          "assessedIn": [
+            "u3",
+            "u4",
+            "u4"
+          ]
+        },
+        {
+          "title": "Periodic table",
+          "assessedIn": [
+            "u3",
+            "u4",
+            "u4"
+          ]
+        },
+        {
+          "title": "Chemical formulae, equations and calculations",
+          "assessedIn": [
+            "u3",
+            "u4",
+            "u4"
+          ]
+        },
+        {
+          "title": "Reactivity and acids",
+          "assessedIn": [
+            "u3",
+            "u4",
+            "u4"
+          ]
+        },
+        {
+          "title": "Energetics",
+          "assessedIn": [
+            "u3",
+            "u4",
+            "u4"
+          ]
+        },
+        {
+          "title": "Crude oil, alkanes and alkenes",
+          "assessedIn": [
+            "u3",
+            "u4",
+            "u4"
+          ]
+        },
+        {
+          "title": "Ionic and covalent bonding",
+          "assessedIn": [
+            "u4"
+          ]
+        },
+        {
+          "title": "Groups 1 and 7, atmosphere and chemical tests",
+          "assessedIn": [
+            "u4"
+          ]
+        },
+        {
+          "title": "Rates and equilibrium",
+          "assessedIn": [
+            "u4"
+          ]
+        },
+        {
+          "title": "Synthetic polymers",
+          "assessedIn": [
+            "u4"
+          ]
+        },
+        {
+          "title": "Forces and motion",
+          "assessedIn": [
+            "u5"
+          ]
+        },
+        {
+          "title": "Electricity",
+          "assessedIn": [
+            "u5"
+          ]
+        },
+        {
+          "title": "Energy resources and transfers",
+          "assessedIn": [
+            "u5"
+          ]
+        },
+        {
+          "title": "Solids, liquids and gases: density and pressure",
+          "assessedIn": [
+            "u5"
+          ]
+        },
+        {
+          "title": "Waves",
+          "assessedIn": [
+            "u6"
+          ]
+        },
+        {
+          "title": "Solids, liquids and gases: ideal gas molecules",
+          "assessedIn": [
+            "u6"
+          ]
+        },
+        {
+          "title": "Magnetism and electromagnetism",
+          "assessedIn": [
+            "u6"
+          ]
+        },
+        {
+          "title": "Radioactivity and particles",
+          "assessedIn": [
+            "u6"
+          ]
+        },
+        {
+          "title": "Astrophysics",
+          "assessedIn": [
+            "u6"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson qualification",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/science-double-award-2024-modular.html"
+        },
+        {
+          "label": "Pearson specification PDF",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Science%20%28Double%20Award%29/2024/specification-and-sample-assessments/international-gcse-science-da-modular-specification.pdf"
+        }
+      ]
+    }
+  ]
+}
