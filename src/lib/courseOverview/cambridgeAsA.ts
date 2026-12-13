@@ -43,7 +43,7 @@ function mathematics(isFurther:boolean,as:boolean,name:string,papers:number[],pa
   topics:papers.map(n=>({title:book[n-1][0],assessedIn:["p"+n],subtopics:book[n-1][5].split("|")})),
   topicNote:"The list shows the principal topic coverage. Earlier mathematical work may be assumed where the syllabus specifies.",
   requirements:[{label:"Calculators",text:"Bring a standard scientific calculator. Graphical or symbolic-algebra calculators are not allowed."},{label:"Coursework",text:"All components are externally assessed written examinations. No coursework."}],
-  sources:source(isFurther?"further-mathematics":"mathematics",code,"2026–27",isFurther?"697357-2026-2027":"697427-2026-2027"),
+  sources:source(isFurther?"mathematics-further":"mathematics",code,"2026–27",isFurther?"697357-2026-2027":"697427-2026-2027"),
  };
 }
 cambridgeAsA["as-level/mathematics/cambridge"]=[
