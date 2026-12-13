@@ -1,6 +1,10 @@
+import ocrGcse from "./gradeBoundaries/ocr-gcse.json";
+
 type GradeBoundarySitting = {
   sitting: string;
-  marks: readonly number[];
+  marks: readonly (number | null)[];
+  tier?: "Foundation" | "Higher";
+  maxMark?: number;
   source: string;
 } | {
   sitting: string;
@@ -14,6 +18,8 @@ type GradeBoundarySeries = {
   grades: readonly string[];
   sittings: readonly GradeBoundarySitting[];
   summaryPdf: string;
+  scope?: "qualification" | "unit";
+  notes?: readonly string[];
 };
 
 const ocr = (name: string) => `https://www.ocr.org.uk/Images/${name}.pdf`;
@@ -37,6 +43,7 @@ const fsmq: GradeBoundarySeries = {
 
 const seriesByRoute: Readonly<Record<string, GradeBoundarySeries>> = {
   "level-3/additional-maths/ocr": fsmq,
+  ...Object.fromEntries(ocrGcse.map((entry): [string, GradeBoundarySeries] => [entry.route, { ...entry.series, scope: "qualification", sittings: entry.series.sittings.map(row => ({ ...row, tier: "tier" in row && (row.tier === "Foundation" || row.tier === "Higher") ? row.tier : undefined })) }])),
 };
 
 export function getGradeBoundarySeries(level: string, subject: string, board: string): GradeBoundarySeries | undefined {

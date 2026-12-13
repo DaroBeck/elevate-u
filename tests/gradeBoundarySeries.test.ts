@@ -21,8 +21,26 @@ test("OCR FSMQ archive keeps cancelled sittings distinct from historical boundar
   for (const row of series.sittings) if ("marks" in row) {
     assert.equal(row.marks.length, series.grades.length);
     assert.equal(row.marks.at(-1), 0);
-    assert.ok(row.marks.every((mark, i) => mark <= (row.marks[i - 1] ?? series.maxMark)));
+    assert.ok(row.marks.every((mark, i) => mark !== null && mark <= (row.marks[i - 1] ?? series.maxMark)));
   }
   assert.equal(getGradeBoundarySeries("level-2", "additional-maths", "wjec"), undefined);
   assert.equal(readFileSync(`public${series.summaryPdf}`).subarray(0, 5).toString(), "%PDF-");
+});
+
+test("OCR GCSE qualification boundaries use exact codes, sittings and tier labels", () => {
+  const maths = getGradeBoundarySeries("gcse", "mathematics", "ocr")!;
+  assert.equal(maths.sittings.length, 26);
+  const june = maths.sittings.filter(r => "marks" in r).filter(r => r.sitting === "June 2026");
+  assert.deepEqual(june.map(r=>r.tier), ["Foundation","Higher"]);
+  assert.deepEqual(june[0].marks.slice(0,6), [null,null,null,null,183,133]);
+  assert.equal(june[1].marks[0],264);
+  const bioA = getGradeBoundarySeries("gcse", "biology", "ocr-a")!;
+  const bioB = getGradeBoundarySeries("gcse", "biology", "ocr-b")!;
+  assert.deepEqual([bioA.code,bioB.code],["J247","J257"]);
+  assert.ok(getGradeBoundarySeries("gcse","english-literature","ocr")?.sittings.some(r=>"marks" in r&&r.maxMark===120));
+  const combined = getGradeBoundarySeries("gcse","combined-science","ocr-a")!;
+  assert.equal(combined.grades.length,18);
+  assert.deepEqual(combined.grades.slice(0,3),["9-9","9-8","8-8"]);
+  assert.equal(getGradeBoundarySeries("gcse","history","ocr-b"),undefined);
+  assert.equal(readFileSync(`public${maths.summaryPdf}`).subarray(0,5).toString(), "%PDF-");
 });
