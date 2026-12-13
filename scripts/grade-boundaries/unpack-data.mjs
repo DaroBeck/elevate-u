@@ -13,8 +13,19 @@ const seen = new Set();
 for (const { path, data, sha256 } of entries) {
   if (!permitted.test(path) || seen.has(path)) throw new Error("Unexpected grade resource path: " + path);
   seen.add(path);
-  const content = Buffer.from(data, "base64");
-  if (createHash("sha256").update(content).digest("hex") !== sha256) throw new Error("Corrupt grade resource: " + path);
+  const archived = Buffer.from(data, "base64");
+  if (createHash("sha256").update(archived).digest("hex") !== sha256) throw new Error("Corrupt grade resource: " + path);
+  // Reviewed replacement data can be shipped without repacking every board.
+  const isDataset = path.startsWith("src/lib/gradeBoundaries/");
+  const override = isDataset && new URL("./data-updates/" + path.split("/").at(-1), import.meta.url);
+  const additions = isDataset && new URL("./data-updates/" + path.split("/").at(-1).replace(/\.json$/, ".add.json"), import.meta.url);
+  let content = override && existsSync(override) ? readFileSync(override) : archived;
+  if (additions && existsSync(additions)) {
+    const combined = [...JSON.parse(content), ...JSON.parse(readFileSync(additions))];
+    const routes = combined.map(entry => entry.route);
+    if (new Set(routes).size !== routes.length) throw new Error("Duplicate grade dataset route: " + path);
+    content = Buffer.from(JSON.stringify(combined) + "\n");
+  }
   const target = resolve(root, path);
   if (existsSync(target) && readFileSync(target).equals(content)) continue;
   mkdirSync(dirname(target), { recursive: true });

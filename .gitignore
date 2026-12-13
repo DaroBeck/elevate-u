@@ -990,3 +990,4 @@ next-env.d.ts
 /src/lib/gradeBoundaries/*.json
 /scripts/grade-boundaries/assets/*.ttf
 /scripts/grade-boundaries/assets/*.png
+/public/grade-boundaries/cambridge-o-level/design-and-communication-cambridge.pdf

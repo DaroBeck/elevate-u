@@ -1,0 +1,92 @@
+[
+  {
+    "route": "o-level/design-and-communication/cambridge",
+    "series": {
+      "title": "Cambridge O Level CDT: Design and Communication",
+      "code": "7048",
+      "boardName": "Cambridge International",
+      "maxMark": 200,
+      "grades": [
+        "A*",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "scale": "scaled",
+      "scope": "qualification",
+      "sittings": [
+        {
+          "sitting": "November 2017",
+          "maxMark": 200,
+          "marks": [
+            175,
+            153,
+            130,
+            108,
+            96,
+            84
+          ],
+          "source": "https://www.cambridgeinternational.org/Images/459278-cdt-design-and-communication.pdf#page=1",
+          "sourceLabel": "Official Cambridge historical threshold table",
+          "scale": "scaled",
+          "option": "01, 02"
+        },
+        {
+          "sitting": "November 2016",
+          "maxMark": 200,
+          "marks": [
+            184,
+            162,
+            140,
+            119,
+            107,
+            95
+          ],
+          "source": "https://www.cambridgeinternational.org/images/350446-design-and-communication-7048-november-2016.pdf#page=1",
+          "sourceLabel": "Official Cambridge historical threshold table",
+          "scale": "scaled",
+          "option": "01, 02"
+        },
+        {
+          "sitting": "November 2015",
+          "maxMark": 200,
+          "marks": [
+            183,
+            162,
+            139,
+            119,
+            105,
+            92
+          ],
+          "source": "https://www.cambridgeinternational.org/images/283855-design-and-communication-7048-grade-threshold-november-2015.pdf#page=1",
+          "sourceLabel": "Official Cambridge historical threshold table",
+          "scale": "scaled",
+          "option": "01, 02"
+        },
+        {
+          "sitting": "November 2014",
+          "maxMark": 200,
+          "marks": [
+            176,
+            160,
+            134,
+            114,
+            100,
+            86
+          ],
+          "source": "https://www.cambridgeinternational.org/images/257973-cdt-design-and-communication-7048-.pdf#page=1",
+          "sourceLabel": "Official Cambridge historical threshold table",
+          "scale": "scaled",
+          "option": "01, 02"
+        }
+      ],
+      "summaryPdf": "/grade-boundaries/cambridge-o-level/design-and-communication-cambridge.pdf",
+      "notes": [
+        "Historical archive only: these thresholds apply to the November 2014–2017 papers listed, not to the current assessment series. No 2019–2026 threshold table was verified.",
+        "These are overall qualification thresholds for components 01 and 02, after any weighting. Do not use individual component marks as qualification cutoffs."
+      ]
+    }
+  }
+]

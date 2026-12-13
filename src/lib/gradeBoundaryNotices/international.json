@@ -1,0 +1,194 @@
+{
+  "igcse/business/cambridge": {
+    "message": "The replacement Business specifications first assess in March 2027 for A*–G (0264) and June 2027 for 9–1 (0774). Grade thresholds from the previous Business Studies specifications do not apply.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-business-0264/",
+      "external": true
+    }
+  },
+  "igcse/commerce/cambridge": {
+    "message": "The first examination for Cambridge IGCSE Commerce (0715) is June 2028. There are no results from this specification yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.cambridgeinternational.org/Images/745979-2028-syllabus.pdf#page=1",
+      "external": true
+    }
+  },
+  "igcse/japanese/cambridge": {
+    "message": "The first examination for Cambridge IGCSE Japanese (0716) is June 2027. There are no results from this specification yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.cambridgeinternational.org/Images/722865-2027-2029-syllabus.pdf#page=1",
+      "external": true
+    }
+  },
+  "igcse/psychology/cambridge": {
+    "message": "The first examination for Cambridge IGCSE Psychology (0266) is June 2027. There are no results from this specification yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-psychology-0266/",
+      "external": true
+    }
+  },
+  "igcse/statistics/cambridge": {
+    "message": "The first examination for Cambridge IGCSE Statistics (0479) is June 2027. Availability depends on your administrative zone.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-statistics-0479/",
+      "external": true
+    }
+  },
+  "igcse/global-skills-projects/oxfordaqa": {
+    "message": "The first assessment was May/June 2026. No overall grade-boundary row for Global Skills Projects (9697) was verified in the board’s public report. Coursework assessment criteria are not numerical boundaries.",
+    "action": {
+      "label": "View the official grade-boundary report",
+      "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/09/OxfordAQA-June-2026-International-GCSE-Grade-Boundaries.pdf",
+      "external": true
+    }
+  },
+  "igcse/additional-mathematics/oxfordaqa": {
+    "message": "OxfordAQA lists the first examinations for this specification (9234) in May/June 2029. There are no results from it yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.oxfordaqa.com/qualification/international-gcse-additional-mathematics-9234/",
+      "external": true
+    }
+  },
+  "igcse/arabic-first-language/oxfordaqa": {
+    "message": "OxfordAQA lists the first examinations for this specification (9267) in May/June 2028. There are no results from it yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.oxfordaqa.com/wp-content/uploads/2025/08/oxfordaqa-international-gcse-arabic-specification.pdf#page=19",
+      "external": true
+    }
+  },
+  "igcse/bangla/oxfordaqa": {
+    "message": "OxfordAQA lists the first examinations for this specification (9268) in May/June 2028. There are no results from it yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-bangla-specification.pdf#page=1",
+      "external": true
+    }
+  },
+  "igcse/chinese-first-language/oxfordaqa": {
+    "message": "OxfordAQA lists the first examinations for this specification (9263) in May/June 2028. There are no results from it yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-gcse-chinese-specification.pdf#page=2",
+      "external": true
+    }
+  },
+  "igcse/digital-and-information-technology/oxfordaqa": {
+    "message": "OxfordAQA lists the first examinations for this specification (9213) in May/June 2028. There are no results from it yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/10/oxfordaqa-international-gcse-dit-specification.pdf#page=1",
+      "external": true
+    }
+  },
+  "igcse/history/oxfordaqa": {
+    "message": "OxfordAQA lists the first examinations for this specification (9245) in May/June 2028. There are no results from it yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/02/oxfordaqa-international-gcse-history-specification.pdf#page=18",
+      "external": true
+    }
+  },
+  "igcse/sociology/oxfordaqa": {
+    "message": "OxfordAQA lists the first examinations for this specification (9292) in May/June 2028. There are no results from it yet.",
+    "action": {
+      "label": "View the exam board’s qualification information",
+      "href": "https://www.oxfordaqa.com/qualification/new-international-gcse-sociology-9292/",
+      "external": true
+    }
+  },
+  "o-level/english-as-a-second-language/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 1158. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=3",
+      "external": true
+    }
+  },
+  "o-level/french-literature/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 2020. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=4",
+      "external": true
+    }
+  },
+  "o-level/literature-in-hindi/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 2026. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=5",
+      "external": true
+    }
+  },
+  "o-level/french/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 3014. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=8",
+      "external": true
+    }
+  },
+  "o-level/hindi/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 3201. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=11",
+      "external": true
+    }
+  },
+  "o-level/telugu/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 3214. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=14",
+      "external": true
+    }
+  },
+  "o-level/sanskrit/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 3216. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=15",
+      "external": true
+    }
+  },
+  "o-level/marathi/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 3218. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=16",
+      "external": true
+    }
+  },
+  "o-level/modern-standard-chinese/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 3252. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=17",
+      "external": true
+    }
+  },
+  "o-level/enterprise/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 4054. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=20",
+      "external": true
+    }
+  },
+  "o-level/physical-education/cambridge": {
+    "message": "No published overall boundaries have been verified for the exact regional syllabus 5016. Other Cambridge syllabus codes and grade distributions are not substitutes.",
+    "action": {
+      "label": "View Cambridge’s regional course resources",
+      "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=21",
+      "external": true
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import internationalNotices from "./gradeBoundaryNotices/international.json";
 import ualNotices from "./gradeBoundaryNotices/ual.json";
 
 type GradeBoundaryNotice = {
@@ -16,6 +17,8 @@ const eduqasSpecifications = new Set(["electronics", "film-studies", "geology", 
 export function getGradeBoundaryNotice(level: string, subject: string, board: string): GradeBoundaryNotice | undefined {
   const ualNotice = (ualNotices as Readonly<Record<string, GradeBoundaryNotice>>)[`${level}/${subject}/${board}`];
   if (ualNotice) return ualNotice;
+  const internationalNotice = (internationalNotices as Readonly<Record<string, GradeBoundaryNotice>>)[`${level}/${subject}/${board}`];
+  if (internationalNotice) return internationalNotice;
   if (level === "level-3" && subject.startsWith("t-level-")) {
     return {
       message: "The overall T Level grade combines the Core and Occupational Specialism grades. Students must also complete the industry placement. A mark from one exam is not a cutoff for the full T Level.",

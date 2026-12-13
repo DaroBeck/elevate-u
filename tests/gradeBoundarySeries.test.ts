@@ -126,3 +126,26 @@ test("fixed awarding rules are not represented as exam sittings or single A-star
   assert.match(getGradeBoundaryNotice("ib", "biology", "hl")?.message ?? "", /coordinator/);
   assert.match(getGradeBoundaryNotice("ap", "ap-biology", "collegeboard")?.message ?? "", /differ between versions/);
 });
+
+test("new CCEA evidence preserves exact awards and first-sitting notes", () => {
+  const double = getGradeBoundarySeries("gcse", "combined-science", "ccea")!;
+  const june = double.sittings.find(r => r.sitting === "June 2026");
+  assert.ok(june && "marks" in june);
+  assert.equal(june.option, "Double Award");
+  assert.deepEqual(june.marks.slice(0, 3), [541, 510, 480]);
+  assert.equal(june.scale, "ums");
+  const digital = getGradeBoundarySeries("gcse", "digital-technology", "ccea")!;
+  assert.deepEqual(digital.sittings.filter(r => r.sitting === "June 2026").map(r => "marks" in r ? r.option : null), [
+    "Multimedia (G9582)", "Programming (G9583)",
+  ]);
+  assert.match(getGradeBoundaryNotice("igcse", "business", "cambridge")?.message ?? "", /March 2027.*June 2027/);
+  assert.match(getGradeBoundaryNotice("igcse", "global-skills-projects", "oxfordaqa")?.message ?? "", /first assessment was May\/June 2026/);
+});
+
+test("regional O Level archive is the exact syllabus and never labelled current", () => {
+  const design = getGradeBoundarySeries("o-level", "design-and-communication", "cambridge")!;
+  assert.equal(design.code, "7048");
+  assert.deepEqual(design.sittings.map(r => r.sitting), ["November 2017", "November 2016", "November 2015", "November 2014"]);
+  assert.match(design.notes?.[0] ?? "", /Historical archive only/);
+  assert.match(getGradeBoundaryNotice("o-level", "french", "cambridge")?.message ?? "", /3014/);
+});
