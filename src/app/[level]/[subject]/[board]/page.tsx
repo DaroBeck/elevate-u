@@ -103,34 +103,27 @@ export default async function SubjectBoardPage({
     const asDocs = getSpecificationDocs("as-level", subject, board);
     const aDocs = getSpecificationDocs("a-level", subject, board);
     const aUrls = new Set(aDocs.map((doc) => doc.url));
+    const describesRelatedOnly = (label: string) => /related a level|no standalone|as course was withdrawn/i.test(label);
+    const genericLabel = (label: string) => /^(?:AS |A[ -]Level )?Specification$/i.test(label);
     const standaloneAs = asDocs.filter((doc) => !aUrls.has(doc.url));
 
     for (const doc of standaloneAs) {
       specChips.push({
-        label:
-          standaloneAs.length > 1
-            ? `AS Specification — ${doc.label}`
-            : "AS Specification (standalone qualification)",
+        label: genericLabel(doc.label) ? "AS Specification (standalone qualification)" : doc.label,
         href: doc.url,
       });
     }
     for (const doc of aDocs) {
+      const shared = asDocs.some((asDoc) => asDoc.url === doc.url && !describesRelatedOnly(asDoc.label) && !describesRelatedOnly(doc.label));
+      const combinedLabel = /AS (?:and|&) A[ -]Level/i.test(doc.label);
       specChips.push({
-        label:
-          aDocs.length > 1
-            ? `A-Level Specification — ${doc.label}`
-            : asDocs.some((asDoc) => asDoc.url === doc.url && !doc.label.includes("no standalone") && !asDoc.label.includes("no standalone"))
-              ? "AS and A Level specification"
-              : "A-Level Specification (full 2-year course)",
+        label: shared
+          ? combinedLabel ? doc.label : genericLabel(doc.label) ? "AS and A Level specification" : `AS and A Level specification — ${doc.label}`
+          : genericLabel(doc.label) ? "A-Level Specification (full 2-year course)" : `A-Level Specification — ${doc.label}`,
         href: doc.url,
       });
     }
-    // AS-only subject (no A-Level spec exists): show the AS spec on its own.
-    if (specChips.length === 0) {
-      for (const doc of asDocs) {
-        specChips.push({ label: "AS Specification", href: doc.url });
-      }
-    }
+
   } else {
     // AP calls its spec the "Course and Exam Description"; everywhere else
     // it's a "Specification".
