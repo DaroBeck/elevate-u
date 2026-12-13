@@ -149,3 +149,16 @@ test("regional O Level archive is the exact syllabus and never labelled current"
   assert.match(design.notes?.[0] ?? "", /Historical archive only/);
   assert.match(getGradeBoundaryNotice("o-level", "french", "cambridge")?.message ?? "", /3014/);
 });
+
+test("CCEA historical GCSE tables preserve different 2022 grading routes", () => {
+  const economics = getGradeBoundarySeries("gcse", "economics", "ccea")!;
+  const latest = economics.sittings.find(r => r.sitting === "June 2025");
+  assert.ok(latest && "marks" in latest);
+  assert.deepEqual(latest.marks.slice(0, 3), [132, 112, 95]);
+  const movingImage = getGradeBoundarySeries("gcse", "moving-image-arts", "ccea")!;
+  const year = movingImage.sittings.filter(r => r.sitting === "June 2022");
+  assert.deepEqual(year.map(r => "marks" in r ? [r.option, r.scale, r.maxMark, r.marks[0]] : null), [
+    ["Standard grading", "scaled", 200, 170],
+    ["Alternative grading", "raw", 160, 136],
+  ]);
+});
