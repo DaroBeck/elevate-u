@@ -2,8 +2,9 @@ import type { CourseOverviewVariant, OverviewTopic } from "./courseOverview/mode
 import type { PastPaper } from "./pastPapers";
 import { archivePaperGroup, archiveSittingKey, archiveYearLabel, compareArchiveSittings, compareTiers } from "./paperPractice";
 
-type ExamLevel = "as-level" | "a-level";
 import { ocrBiologySubdivisions } from "./questionBankBiology";
+
+type ExamLevel = "as-level" | "a-level";
 
 export type BankTopic = { id: string; title: string; displayNumber?: string; year?: "12" | "13"; children?: BankTopic[] };
 
@@ -26,6 +27,52 @@ export type BankGroup = { id: string; title: string; topics: BankTopic[] };
 export type BankOutline = { id: string; label: string; source?: string; groups: BankGroup[] };
 export type BankFilterOption = { id: string; label: string; level?: ExamLevel; tier?: string };
 
+// Verified additions are loaded server-side for the exact route and specification variant.
+export type BankSpecNode = { code?: string; title: string; matchTitle?: string; children?: readonly BankSpecNode[] };
+export type BankSpecDetails = Readonly<Record<string, { source: string; topics: Readonly<Record<string, readonly BankSpecNode[]>>; replaceSections?: readonly string[] }>>;
+
+// Normalise only typography and existing numeric prefixes; do not conflate similarly named topics.
+export function bankTopicTitleKey(title: string) {
+  return title.normalize("NFKD").toLowerCase()
+    .replace(/^(?:(?:module|unit|topic|section)\s+)?(?:\d+(?:\.\d+)*|[a-z]{1,2}\d+)\s*[·.:–—-]?\s+(?=[a-z])/i, "")
+    .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function numberDisplay(node: BankSpecNode) {
+  return node.code && !/^\d{1,2}$/.test(node.code) ? node.code : undefined;
+}
+
+function enrichBankTopic(
+  group: BankGroup, detail: Readonly<Record<string, readonly BankSpecNode[]>>, replaceSections?: readonly string[],
+): BankGroup {
+  const leaf = group.topics.length === 1 && group.topics[0].id === group.id && !group.topics[0].children;
+  const children = detail[bankTopicTitleKey(group.title)] ?? (leaf ? detail[bankTopicTitleKey(group.topics[0].title)] : undefined);
+  const convert = (parentId: string, nodes: readonly BankSpecNode[], year?: BankTopic["year"]): BankTopic[] => nodes.map((node, index) => {
+    const part = node.code ?? (bankTopicTitleKey(node.title).replace(/ /g, "-") || String(index + 1));
+    const id = `${parentId}~${part}:${index + 1}`;
+    return { id, title: node.title, displayNumber: numberDisplay(node), year, ...(node.children?.length ? {children: convert(id, node.children, year)} : {}) };
+  });
+  if ((leaf || replaceSections?.includes(bankTopicTitleKey(group.title))) && children?.length) return { ...group, topics: convert(group.id, children, group.topics[0].year) };
+  if (!children?.length) return {
+    ...group,
+    topics: group.topics.map(topic => {
+      const direct = detail[bankTopicTitleKey(topic.title)];
+      return !topic.children?.length && direct?.length ? { ...topic, children: convert(topic.id, direct, topic.year) } : topic;
+    }),
+  };
+  const byTitle = new Map(children.map(node => [bankTopicTitleKey(node.matchTitle ?? node.title), node]));
+  const tops = group.topics.map(topic => {
+    const hit = byTitle.get(bankTopicTitleKey(topic.title));
+    return !hit || topic.children?.length ? topic : {
+      ...topic, title: hit.title, displayNumber: numberDisplay(hit) ?? topic.displayNumber,
+      ...(hit.children?.length ? {children: convert(topic.id, hit.children, topic.year)} : {}),
+    };
+  });
+  const previous = new Set(group.topics.map(topic => bankTopicTitleKey(topic.title)));
+  return { ...group, topics: [...tops, ...convert(group.id, children.filter(node => !previous.has(bankTopicTitleKey(node.matchTitle ?? node.title))))] };
+}
+
+
 const ocrBiologyCodes: Record<string, string[]> = {
   "1": ["1.1.1", "1.1.2", "1.1.3", "1.1.4"], "2": ["2.1.1", "2.1.2", "2.1.3", "2.1.4", "2.1.5", "2.1.6"],
   "3": ["3.1.1", "3.1.2", "3.1.3"], "4": ["4.1.1", "4.2.1", "4.2.2"],
@@ -44,9 +91,9 @@ function titleFor(topic: OverviewTopic) {
 }
 
 export function buildBankOutline(
-  variants: CourseOverviewVariant[] | undefined, level: string, subject: string, board: string,
+  variants: CourseOverviewVariant[] | undefined, level: string, subject: string, board: string, details: BankSpecDetails = {},
 ): BankOutline[] {
-  const rows = (variants ?? []).filter(variant => variant.topics?.length);
+  const rows = (variants ?? []).filter(variant => variant.topics?.length || variant.options?.some(option => option.choices.length));
   const ocrBiology = subject === "biology" && board === "ocr-a" && ["as-level", "a-level"].includes(level);
   const edexcelMaths = subject === "mathematics" && board === "edexcel";
   const isGCSENumberedMaths = level === "gcse" && edexcelMaths;
@@ -58,6 +105,14 @@ export function buildBankOutline(
     JSON.stringify(rows[0].topics?.map(({ title, subtopics }) => [title, subtopics])));
   return (sharedTier ? [rows[0]] : rows).map(variant => {
     const raw = variant.topics ?? [];
+    const distinction = details[variant.id];
+    const expand = (groups: BankGroup[]) => distinction ? groups.map(group => enrichBankTopic(group, distinction.topics, distinction.replaceSections)) : groups;
+    const optionGroups: BankGroup[] = (variant.options ?? []).filter(option => option.choices.length).map((option, index) => ({
+      id: "option-" + (index + 1), title: option.label,
+      topics: option.choices.map((choice, i) => ({
+        id: `option-${index + 1}:${i + 1}`, title: choice.title, displayNumber: choice.code || undefined,
+      })),
+    }));
     if (edexcelSixth) {
       const statistics = /^(Statistical|Data presentation|Probability|Hypothesis testing)/;
       const mechanics = /^(Quantities|Kinematics|Forces|Moments)/;
@@ -74,11 +129,14 @@ export function buildBankOutline(
             : level === "as-level" ? "12" as const : undefined,
         })),
       })).filter(group => group.topics.length);
-      return { id: variant.id, label: variant.name, source: variant.sources.at(-1)?.href, groups };
+      return { id: variant.id, label: variant.name, source: distinction?.source ?? variant.sources.at(-1)?.href, groups: [...expand(groups), ...optionGroups] };
     }
 
+    const seenGroups = new Set<string>();
     const groups = raw.map((topic, index): BankGroup => {
-      const groupId = topic.number ?? String(index + 1);
+      const baseId = topic.number ?? String(index + 1);
+      const groupId = seenGroups.has(baseId) ? `${baseId}~${index + 1}` : baseId;
+      seenGroups.add(groupId);
       const codes = ocrBiology ? ocrBiologyCodes[groupId] : undefined;
       const sectionTitles = ocrBiology && groupId === "1" ? ["Planning", "Implementing", "Analysis", "Evaluation"]
         : topic.subtopics?.length ? topic.subtopics
@@ -99,7 +157,13 @@ export function buildBankOutline(
         }) : [{ id: groupId, title: topic.title, year }],
       };
     });
-    return { id: variant.id, label: sharedTier ? variant.code : variant.name, source: variant.sources.at(-1)?.href, groups };
+    const enriched = expand(groups);
+    const flat = enriched.length > 1 && enriched.every(g => g.topics.length === 1 && g.topics[0].id === g.id && !g.topics[0].children?.length);
+    const topicGroups = flat ? [{
+      id: "specification-topics", title: "Specification topics",
+      topics: enriched.flatMap(g => g.topics.map(topic => ({ ...topic, title: g.title }))),
+    }] : enriched;
+    return { id: variant.id, label: sharedTier ? variant.code : variant.name, source: distinction?.source ?? variant.sources.at(-1)?.href, groups: [...topicGroups, ...optionGroups] };
   });
 }
 

@@ -156,7 +156,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
                   const innerOpen = activeTopic?.id === topic.id;
                   const topicLabel = /^(\d+(?:\.\d+)+)\s+(.+)$/.exec(topic.title);
                   return <div key={topic.id} className={`flex min-h-11 min-w-0 max-w-full rounded-[0.85rem] border ${line} ${styles.topic} ${selection !== false ? styles.selected : ""}`}>
-                    <Check label={topicLabel?.[2] ?? topic.title} number={topicLabel?.[1]} state={selection} toggle={() => choose(ids)} withLabel />
+                    <Check label={topicLabel?.[2] ?? topic.title} number={topic.displayNumber ?? topicLabel?.[1]} state={selection} toggle={() => choose(ids)} withLabel />
                     {topic.children?.length ? <button type="button" aria-label={`Subtopics of ${topic.title}`} aria-expanded={innerOpen}
                       aria-controls={`bank-subtopics-${group.id}-${topic.id}`}
                       onClick={() => setExpandedTopics(previous => ({ ...previous, [group.id]: innerOpen ? undefined : topic.id }))}

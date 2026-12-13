@@ -39,6 +39,7 @@ import { CourseView } from "@/components/course/CourseView";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { buildBankOutline, buildBankPaperFilters } from "@/lib/questionBank";
+import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
 import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
 import { MasteryView } from "@/components/mastery/MasteryView";
 
@@ -200,8 +201,8 @@ export default async function SubjectContentPage({
         />
       ) : isQuestionBank ? (
         <QuestionBankFoundation
-          outlines={buildBankOutline(getCourseOverview(level, subject, board), level, subject, board)}
-          alternateOutlines={bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board), "as-level", subject, board) : []}
+          outlines={buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, await getBankSpecificationDetails(level, subject, board))}
+          alternateOutlines={bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board), "as-level", subject, board, await getBankSpecificationDetails("as-level", subject, board)) : []}
           level={level}
           hasAs={bankAs}
           subjectPath={studySubject.path}

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { getBankSpecificationDetails } from "../src/lib/questionBankSpecDetails";
 import { getCourseOverview } from "../src/lib/courseOverview";
 import { bankLeafIds, bankSelectionState, buildBankOutline, buildBankPaperFilters, markBands, toggleBankSelection } from "../src/lib/questionBank";
 
@@ -61,4 +62,70 @@ test("a leaf changes both parent states and a module toggles all descendants", (
   selected = toggleBankSelection(moduleIds, selected);
   assert.equal(bankSelectionState(moduleIds, selected), false);
   assert.equal(selected.size, 0);
+});
+
+test("every active subject and board has a nonempty official topic or option outline", async () => {
+  const { allSubjectsForLevel, examBoardsFor, levelLabels, slugify, OTHER_SUBJECTS_LABEL } = await import("../src/lib/subjects");
+  const audit = new Set<string>();
+  for (const level of Object.keys(levelLabels) as (keyof typeof levelLabels)[]) {
+    for (const subject of allSubjectsForLevel(level)) {
+      if (subject === OTHER_SUBJECTS_LABEL) continue;
+      for (const board of examBoardsFor(level, subject)) {
+        const slug = slugify(subject);
+        const route = `${level}/${slug}/${board.code}`;
+        const details = await getBankSpecificationDetails(level, slug, board.code);
+        const rows = buildBankOutline(getCourseOverview(level, slug, board.code), level, slug, board.code, details);
+        assert.ok(rows.length, route);
+        audit.add(route);
+        for (const variant of rows) {
+          assert.ok(variant.source?.startsWith("https://") && variant.groups.length, route);
+          const groups = variant.groups.map(group => group.id);
+          assert.equal(new Set(groups).size, groups.length, route + "/" + variant.id);
+          const ids = variant.groups.flatMap(g => g.topics.flatMap(bankLeafIds));
+          assert.ok(ids.length, route);
+          assert.equal(new Set(ids).size, ids.length, route + "/" + variant.id);
+        }
+      }
+    }
+  }
+  assert.ok(audit.size >= 1414);
+});
+
+test("option-only official specifications are browsable without inventing topics", () => {
+  const result = outline("a-level", "history", "aqa");
+  assert.ok(result.length >= 1);
+  for (const variant of result) {
+    assert.ok(variant.groups.some(group => /option/i.test(group.title) && group.topics.some(topic => topic.displayNumber)));
+  }
+  assert.equal(outline("level-3", "aea-mathematics", "edexcel")[0]?.groups.length, 3);
+});
+
+
+const detailedOutline = async (level: string, subject: string, board: string) =>
+  buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, await getBankSpecificationDetails(level, subject, board));
+
+test("matched AQA Biology headings expose numbered third-level checkboxes", async () => {
+  const [first] = await detailedOutline("gcse", "biology", "aqa");
+  const cell = first.groups.flatMap(g => g.topics).find(t => t.displayNumber === "4.1.1");
+  assert.equal(cell?.title, "Cell structure");
+  assert.ok(cell.children?.some(t => t.displayNumber === "4.1.1.5" && t.title === "Microscopy"));
+  assert.equal(bankSelectionState(bankLeafIds(cell), new Set([bankLeafIds(cell)[0]])), "mixed");
+});
+
+test("matched Pearson headings keep scope and qualification variants separate", async () => {
+  const [linear, modular] = await detailedOutline("igcse", "biology", "edexcel");
+  assert.equal(linear.id, "linear");
+  assert.equal(modular.id, "modular");
+  assert.equal(linear.groups[0].topics.length, 2);
+  assert.ok(linear.groups[0].topics.some(t => t.title === "Characteristics of living organisms"));
+  const [full] = await detailedOutline("a-level", "chemistry", "edexcel");
+  const [as] = await detailedOutline("as-level", "chemistry", "edexcel");
+  assert.ok(full.groups.flatMap(g => g.topics).some(t => t.displayNumber === "19C" && t.title === "Chromatography"));
+  assert.ok(as.groups.flatMap(g => g.topics).some(t => t.displayNumber === "6B" && t.title === "Alkanes"));
+  assert.ok(!as.groups.flatMap(g => g.topics).some(t => t.displayNumber === "19C"));
+
+  const [fullMath] = await detailedOutline("a-level", "mathematics", "edexcel");
+  const [asMath] = await detailedOutline("as-level", "mathematics", "edexcel");
+  assert.ok(fullMath.groups[0].topics.find(t => t.title === "Proof")?.children?.some(t => t.title === "Proof by contradiction"));
+  assert.ok(!asMath.groups[0].topics.find(t => t.title === "Proof")?.children?.some(t => t.title === "Proof by contradiction"));
 });
