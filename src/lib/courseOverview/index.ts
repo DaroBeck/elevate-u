@@ -49,6 +49,7 @@ import { ibCoreAndArts } from "./ibCoreAndArts";
 import { ibSystemsSocietyAndHealth } from "./ibSystemsSocietyAndHealth";
 import { ibRemainingArtsAndDesign } from "./ibRemainingArtsAndDesign";
 import { ibAnthropologyAndWorldReligions } from "./ibAnthropologyAndWorldReligions";
+import { ibSchoolBased } from "./ibSchoolBased";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
@@ -72,6 +73,7 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...ibSystemsSocietyAndHealth,
   ...ibRemainingArtsAndDesign,
   ...ibAnthropologyAndWorldReligions,
+  ...ibSchoolBased,
   ...pearsonWave2,
   ...vocationalMathsOverviews,
   ...vocationalScienceOverviews,
