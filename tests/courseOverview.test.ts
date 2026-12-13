@@ -123,3 +123,16 @@ test("Pearson GCSE tier codes and shared-topic maps match the distinct qualifica
   assert.deepEqual(psych.topics?.find(t => t.title === "Criminal psychology")?.assessedIn, ["p1"]);
   assert.deepEqual(psych.topics?.find(t => t.title === "Research methods")?.assessedIn, ["p1", "p2"]);
 });
+
+test("IB core, coursework and science routes keep exact levels and syllabus editions", () => {
+  const tok = getCourseOverview("ib", "theory-of-knowledge", "core")?.[0];
+  assert.deepEqual(tok?.assessments.map(a => a.weight), ["33%", "67%"]);
+  assert.ok(getCourseOverview("ib", "creativity-activity-service", "core")?.[0].requirements[1].items?.length === 7);
+  assert.equal(getCourseOverview("ib", "theory-of-knowledge", "sl"), undefined);
+  assert.deepEqual(getCourseOverview("ib", "film", "sl")?.[0].assessments.map(a => a.weight), ["30%", "30%", "40%"]);
+  assert.equal(getCourseOverview("ib", "theatre", "hl")?.[0].assessments[3]?.weight, "35%");
+  assert.equal(getCourseOverview("ib", "dance", "hl")?.find(x => x.id === "dance-2029")?.assessments.length, 4);
+  assert.equal(getCourseOverview("ib", "digital-society", "sl")?.[0].assessments.some(a => a.id === "p3"), false);
+  assert.equal(getCourseOverview("ib", "environmental-systems-and-societies", "hl")?.[0].assessments[1].marks, 80);
+  assert.equal(getCourseOverview("ib", "sports-exercise-and-health-science", "hl")?.[0].assessments[0].minutes, 105);
+});
