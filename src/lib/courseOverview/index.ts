@@ -41,6 +41,9 @@ import { vocationalBusinessOverviews } from "./wave3-voc-business";
 import { pearsonTLevelOverviews } from "./wave3-pearson-t-levels";
 import wjecEnglishLangLit from "./wjec-english-lang-lit.json";
 import oxfordWave3 from "./oxford-wave3.json";
+import { pearsonGcseScience } from "./pearsonGcseScience";
+import { ocrGcseSocialScience } from "./ocrGcseSocialScience";
+import { pearsonGcseMore } from "./pearsonGcseMore";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
@@ -93,6 +96,9 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...vocationalBusinessOverviews,
   ...pearsonTLevelOverviews,
   ...wjecEnglishLangLit,
+  ...pearsonGcseScience,
+  ...pearsonGcseMore,
+  ...ocrGcseSocialScience,
 };
 
 export function getCourseOverview(level: string, subject: string, board: string): CourseOverviewVariant[] | undefined {
