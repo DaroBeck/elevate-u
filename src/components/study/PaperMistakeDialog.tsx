@@ -3,7 +3,7 @@ import { useEffect, useId, useRef } from "react";
 import Link from "next/link";
 import { MistakeForm, type MistakeSource } from "./MistakeBank";
 
-export function PaperMistakeDialog({ source, close }: { source: MistakeSource; close: () => void }) {
+export function PaperMistakeDialog({ source, close, onSaved }: { source: MistakeSource; close: () => void; onSaved?: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const heading = useId();
   useEffect(() => { if (!ref.current?.open) ref.current?.showModal(); }, []);
@@ -13,7 +13,7 @@ export function PaperMistakeDialog({ source, close }: { source: MistakeSource; c
         <h2 id={heading} className="text-lg font-bold">Add to Mistake Bank</h2>
         <button type="button" className="min-h-11 px-2 text-sm text-secondary hover:text-foreground" onClick={() => ref.current?.close()}>Close</button>
       </div>
-      <MistakeForm source={source} onSaved={() => ref.current?.close()} />
+      <MistakeForm source={source} onSaved={() => { onSaved?.(); ref.current?.close(); }} />
       <Link href="/mistake-bank" className="text-sm text-accent hover:underline">Open Mistake Bank</Link>
     </dialog>
   );

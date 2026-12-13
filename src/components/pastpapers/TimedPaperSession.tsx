@@ -1,9 +1,11 @@
 "use client";
 
+import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
+import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
 import { examActiveSeconds } from "@/lib/hubActivity";
 
-import { ArrowDown, ArrowLeftRight, ArrowUpRight, BookOpen, Columns2, Download, FileText, PanelLeft, Pause, Play, Square, X } from "lucide-react";
+import { ArrowDown, ArrowLeftRight, ArrowUpRight, BookOpen, Columns2, Download, FileText, NotebookPen, PanelLeft, Pause, Play, Square, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { paperTimerSeconds, secondsRemaining } from "@/lib/paperPractice";
@@ -98,6 +100,8 @@ export function TimedPaperSession({
   const [customMinutes, setCustomMinutes] = useState("");
   const [extraPercent, setExtraPercent] = useState<number | null>(0);
   const [confirmFinish, setConfirmFinish] = useState(false);
+  const [mistake, setMistake] = useState<MistakeSource>();
+  const [savedMistake, setSavedMistake] = useState(false);
   const layoutKey = key + ":layout";
   const [layout, setLayout] = useState(() => loadLayout(layoutKey));
   const hasPublishedTime = paperTimerSeconds(paper.durationMinutes, "", 0) > 0;
@@ -226,7 +230,21 @@ export function TimedPaperSession({
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  function openMistake() {
+    if (!subject) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("attempt");
+    setSavedMistake(false);
+    setMistake({
+      title: [paper.title, paper.session, paper.code].filter(Boolean).join(" · "),
+      subject: [subject.level, subject.name, subject.board].filter(Boolean).join(" "),
+      href: url.pathname + url.search,
+      paperUrl: paper.questionPaper,
+    });
+  }
+
   return (
+    <>
     <dialog ref={dialog} aria-labelledby={titleId} onClose={onClose}
       className="m-auto h-[96dvh] max-h-none w-[min(98vw,100rem)] max-w-none overflow-y-auto rounded-2xl border border-[var(--surface-border)] bg-primary p-0 text-foreground shadow-2xl backdrop:bg-black/70 lg:overflow-hidden">
       <div className="flex min-h-full flex-col lg:h-full">
@@ -325,6 +343,10 @@ export function TimedPaperSession({
             </section>
 
             <div className="grid gap-2">
+              {subject && <button type="button" onClick={openMistake} className={resourceClass + " text-left"}>
+                <NotebookPen className="size-4 shrink-0 text-accent" aria-hidden="true" />Add to Mistake Bank
+              </button>}
+              {savedMistake && <p className="px-1 text-xs font-medium text-accent" role="status">Saved to Mistake Bank.</p>}
               {deskLink && <Link href={deskLink} className={resourceClass + " border-accent/45 text-accent"} onClick={() => dialog.current?.close()}><BookOpen className="size-4" aria-hidden="true" />Open Interactive Exam Desk</Link>}
               {(markScheme || examinerReport) && <div className={card + " grid gap-2 p-3"}>
                 <p className="text-xs font-semibold text-secondary">After the attempt</p>
@@ -353,5 +375,7 @@ export function TimedPaperSession({
         </div>
       </div>
     </dialog>
+    {mistake && <PaperMistakeDialog source={mistake} close={() => setMistake(undefined)} onSaved={() => setSavedMistake(true)} />}
+    </>
   );
 }

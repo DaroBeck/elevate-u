@@ -6,8 +6,6 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
 import { checklistChange, checklistSnapshot, markPaperManually, paperAttemptKey, storeAutomaticCompletions } from "@/lib/paperChecklist";
 import { TimedPaperSession } from "./TimedPaperSession";
-import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
-import type { MistakeSource } from "@/components/study/MistakeBank";
 import { recordStudyVisit } from "@/components/study/studyStorage";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
@@ -58,7 +56,6 @@ export function PastPapersView({
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
   const [checklistFeedback, setChecklistFeedback] = useState("");
   const [activePaper, setActivePaper] = useState<PastPaper | null>(null);
-  const [mistakePaper, setMistakePaper] = useState<MistakeSource | null>(null);
   // `scores` = current (possibly-unsaved) values; `saved` = what's persisted.
   const [scores, setScores] = useState<Scores>({});
   const [saved, setSaved] = useState<Scores>({});
@@ -190,35 +187,37 @@ export function PastPapersView({
 
   function saveScore(paper: PastPaper) {
     const key = pastPaperKey(paper);
-    const next = { ...saved };
-    if (hasRecordedScore(scores[key])) next[key] = scores[key];
-    else delete next[key];
+    const score = scores[key]?.trim() ?? "";
+    if (!hasRecordedScore(score) || Number(score) < 0 ||
+      (paper.maxMarks !== undefined && Number(score) > paper.maxMarks)) return;
+    const next = { ...saved, [key]: score };
     try {
       localStorage.setItem(lsKey, JSON.stringify(next));
     } catch {
-      // ignore write failures
+      setChecklistFeedback("This browser couldn’t save your score.");
+      return;
     }
     setSaved(next);
+    setChecklistFeedback("");
   }
 
-  // Clear a recorded score entirely (both the input and the saved value).
   function removeScore(paper: PastPaper) {
     const key = pastPaperKey(paper);
+    const next = { ...saved };
+    delete next[key];
+    try {
+      localStorage.setItem(lsKey, JSON.stringify(next));
+    } catch {
+      setChecklistFeedback("This browser couldn’t remove your saved score.");
+      return;
+    }
     setScores((current) => {
-      const next = { ...current };
-      delete next[key];
-      return next;
+      const inputs = { ...current };
+      delete inputs[key];
+      return inputs;
     });
-    setSaved((current) => {
-      const next = { ...current };
-      delete next[key];
-      try {
-        localStorage.setItem(lsKey, JSON.stringify(next));
-      } catch {
-        // ignore write failures
-      }
-      return next;
-    });
+    setSaved(next);
+    setChecklistFeedback("");
   }
 
   const allPapers = useMemo(() => {
@@ -288,16 +287,6 @@ export function PastPapersView({
     onSave: saveScore,
     onRemove: removeScore,
     onSit: pilot ? setActivePaper : undefined,
-    onMistake: studySubject ? (paper: PastPaper) => {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("attempt");
-      setMistakePaper({
-        title: paper.title + " · " + paper.session,
-        subject: [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" "),
-        href: url.pathname + url.search,
-        paperUrl: paper.questionPaper,
-      });
-    } : undefined,
     showQualifications: combinedLevel,
   };
 
@@ -317,7 +306,6 @@ export function PastPapersView({
     </label>
   );
   const checklistStatus = checklistFeedback && <p className="mt-2 text-sm text-secondary" role="status">{checklistFeedback}</p>;
-  const mistakeDialog = mistakePaper ? <PaperMistakeDialog source={mistakePaper} close={() => setMistakePaper(null)} /> : null;
 
   if (pilot) {
     const hasFilters = filters.query || filters.group || filters.year || filters.variant || filters.order !== "newest" || filters.qualification || hideCompleted;
@@ -460,7 +448,6 @@ export function PastPapersView({
             {!pilotScope.length ? (legacy ? "No verified legacy papers are linked here yet." : "No verified current papers are linked here yet.") : hideCompleted && matchedPapers.length ? "You’ve completed every paper in this view." : "No papers match these filters."}
           </p>
         )}
-        {mistakeDialog}
         {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} onRemember={(started) => rememberAttempt(activePaper, started)} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
@@ -526,7 +513,6 @@ export function PastPapersView({
           <p className="mt-6 text-sm text-secondary">No current papers match this view.</p>
       )}
 
-      {mistakeDialog}
       {legacyPapers.some(showPaper) && (
         <div className="mt-12">
           <h2 className="text-lg font-bold text-foreground">
@@ -594,7 +580,6 @@ type GroupProps = {
   order?: ArchiveFilters["order"];
   showQualifications?: boolean;
   onSit?: (paper: PastPaper) => void;
-  onMistake?: (paper: PastPaper) => void;
   scores: Scores;
   saved: Scores;
   checked: ReadonlySet<string>;
@@ -611,7 +596,6 @@ function PaperGroups({
   order = "newest",
   showQualifications,
   onSit,
-  onMistake,
   scores,
   saved,
   checked,
@@ -665,7 +649,6 @@ function PaperGroups({
                     onSave={() => onSave(paper)}
                     onRemove={() => onRemove(paper)}
                     onSit={onSit && writtenPaper(paper) ? () => onSit(paper) : undefined}
-                    onMistake={onMistake && writtenPaper(paper) ? () => onMistake(paper) : undefined}
                   />
                 );
               })}
@@ -680,7 +663,7 @@ function PaperGroups({
 const action = "inline-flex min-h-10 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
 
 function PaperRow({
-  paper, done, onToggleDone, showYear, showQualification, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onMistake,
+  paper, done, onToggleDone, showYear, showQualification, value, dirty, hasSaved, onChange, onSave, onRemove, onSit,
 }: {
   paper: PastPaper;
   done: boolean;
@@ -694,10 +677,11 @@ function PaperRow({
   onSave: () => void;
   onRemove: () => void;
   onSit?: () => void;
-  onMistake?: () => void;
 }) {
   const num = value.trim() === "" ? NaN : Number(value);
-  const pct = paper.maxMarks && Number.isFinite(num) ? Math.round((num / paper.maxMarks) * 100) : null;
+  const canSave = Number.isFinite(num) && num >= 0 && (paper.maxMarks === undefined || num <= paper.maxMarks);
+  const title = [paper.title, paper.session, paper.code].filter(Boolean).join(", ");
+  const pct = paper.maxMarks && canSave ? Math.round((num / paper.maxMarks) * 100) : null;
   const grade = Number.isFinite(num) ? gradeForScore(num, paper.gradeBoundaries) : null;
   const freeResponse = paper.assessmentType === "free-response";
   const qp = paper.questionPaperLabel ?? (/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ?
@@ -712,7 +696,7 @@ function PaperRow({
     onSit && paper.durationMinutes ? `${paper.durationMinutes} min` : null,
   ].filter(Boolean);
   return (
-    <li className="grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)] gap-x-1 px-2 py-2.5 sm:gap-x-2 sm:px-3 lg:grid-cols-[2.25rem_minmax(10rem,1fr)_minmax(0,1.8fr)] lg:items-start">
+    <li className="grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)] gap-x-1 px-2 py-2.5 sm:gap-x-2 sm:px-3 lg:grid-cols-[2.25rem_minmax(9rem,1fr)_minmax(0,4fr)] lg:items-start">
       <label className="inline-flex min-h-10 cursor-pointer items-center justify-center self-start" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
         <input type="checkbox" checked={done} onChange={event => onToggleDone(event.target.checked)}
           aria-label={`Done: ${paper.title}, ${paper.session}${paper.code ? `, ${paper.code}` : ""}`}
@@ -738,28 +722,25 @@ function PaperRow({
               <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit paper"}
             </button>
           )}
-        </div>
-        <div className="mt-1 flex flex-wrap items-start gap-x-3 gap-y-1">
-          <details className="min-w-0">
-            <summary className="min-h-8 cursor-pointer py-1 text-xs font-medium text-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
-              {hasSaved && !dirty ? `Score: ${value}${paper.maxMarks ? ` / ${paper.maxMarks}` : ""}${grade ? ` · Grade ${grade}` : ""}` : "Record score"}
-            </summary>
-            <div className="mb-1 flex flex-wrap items-center gap-2 rounded-md border border-[var(--surface-border)] p-2 text-xs">
-              <label className="inline-flex items-center gap-1.5 text-secondary">
-                <span>Score</span>
-                <input type="number" inputMode="numeric" min={0} max={paper.maxMarks} value={value} placeholder="—"
-                  onChange={event => onChange(event.target.value)} aria-label={`Your score for ${paper.title}`}
-                  className="min-h-8 w-14 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground" />
-                <span>/ {paper.maxMarks ?? "—"}</span>
-              </label>
-              <button type="button" onClick={onSave} disabled={!dirty} className="min-h-8 rounded-md px-2 font-semibold text-accent disabled:text-secondary">
-                {dirty || !hasSaved ? "Save score" : "Saved"}
-              </button>
-              {pct !== null && <span className="text-secondary">{pct}%{grade ? ` · Grade ${grade}` : ""}</span>}
-              {hasSaved && <button type="button" onClick={onRemove} className="inline-flex min-h-8 items-center gap-1 text-secondary hover:text-red-400"><X className="size-3" aria-hidden="true" /> Remove score</button>}
-            </div>
-          </details>
-          {onMistake && <button type="button" onClick={onMistake} className="min-h-8 text-xs font-medium text-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">Add to Mistake Bank</button>}
+          <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (dirty && canSave) onSave(); }}
+            className="col-span-2 flex min-h-10 min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 rounded-md border border-[var(--surface-border)] px-2 py-0.5 text-xs">
+            <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary">
+              <span>Score</span>
+              <input type="number" inputMode="decimal" step="any" min={0} max={paper.maxMarks} value={value} placeholder="—"
+                onChange={event => onChange(event.target.value)} aria-label={`Your score for ${title}`}
+                className="h-8 w-14 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
+              {paper.maxMarks ? <span>/ {paper.maxMarks}</span> : null}
+            </label>
+            <button type="submit" disabled={!dirty || !canSave}
+              className="min-h-8 rounded px-1 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
+              {hasSaved && !dirty ? "Saved" : "Save score"}
+            </button>
+            {hasSaved && !dirty && pct !== null && <span className="text-secondary">{pct}%{grade ? ` · Grade ${grade}` : ""}</span>}
+            {hasSaved && <button type="button" onClick={onRemove} title="Remove score" aria-label={`Remove score for ${title}`}
+              className="grid size-8 shrink-0 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
+              <X className="size-3.5" aria-hidden="true" />
+            </button>}
+          </form>
         </div>
       </div>
     </li>
