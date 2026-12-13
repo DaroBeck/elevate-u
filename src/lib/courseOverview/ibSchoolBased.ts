@@ -67,7 +67,47 @@ const turkey = course("turkey-20th-century","Turkey in the 20th Century","Two wr
     note:i===5?"Always eligible for Paper 2.":"Eligible for only one paper per sitting."})),
   [{label:"Topic rotation",text:"The Paper 1 topic is not disclosed in advance. Prepare all six topics rather than using a past year's Paper 1 as a forecast."}]);
 
+const marineGuide = "https://xmltwo.ibo.org/publications/EAD/2026_EN/SBS/SBS_MarineScience_EN.pdf";
+const marine = course("marine-science", "Marine Science",
+  "First assessed in 2026. Two written papers assess the full syllabus, alongside an individual scientific investigation.",
+  [
+    p("p1", "Paper 1 · Short answers and data", 90, 40, "Both sections are compulsory: short answers (25 marks), then questions on data and experimental work (25 marks).", 50),
+    p("p2", "Paper 2 · Written responses", 90, 40, "Complete the compulsory data and short-answer questions (34 marks), then choose one of two extended-response questions (16 marks).", 50),
+    p("ia", "Scientific investigation · internal", undefined, 20, "Investigate a research question and submit a report of up to 3,000 words. Your school marks the work and the IB moderates it.", 24),
+  ],
+  [
+    { number: "1", title: "Ocean basin formation, structure and change", assessedIn: ["p1", "p2"], subtopics: [
+      "Origins of the oceans", "Basin structure and features", "Mapping and describing ocean basins", "Plate tectonics and earthquakes", "Coastal landforms and processes", "Living on changing coastlines",
+    ] },
+    { number: "2", title: "Physical and chemical properties of seawater", assessedIn: ["p1", "p2"], subtopics: [
+      "Physical properties of water", "Seawater chemistry", "Acidification", "How ocean water properties vary with depth",
+    ] },
+    { number: "3", title: "Water movement", assessedIn: ["p1", "p2"], subtopics: [
+      "Surface currents", "Waves driven by wind", "Tsunamis and wave hazards", "Tides", "Density-driven circulation and upwelling",
+    ] },
+    { number: "4", title: "The ocean, atmosphere and climate", assessedIn: ["p1", "p2"], subtopics: [
+      "Ocean–atmosphere interactions", "The water cycle", "Storms over the ocean", "Ice and climate", "Past climate records and climate change",
+    ] },
+    { number: "5", title: "Energy, productivity and life in the sea", assessedIn: ["p1", "p2"], subtopics: [
+      "Energy and biological productivity", "The role of plankton", "Life on and near the seabed", "Life in the water column",
+    ] },
+    { number: "6", title: "Marine ecosystems", assessedIn: ["p1", "p2"], subtopics: [
+      "Ecosystems built around plants and algae", "Life between the tides", "Open-ocean ecosystems",
+    ] },
+    { title: "Individual scientific investigation", assessedIn: ["ia"] },
+  ],
+  [
+    { label: "Practical programme", text: "Allow 20 hours for practical work, 10 for the collaborative sciences project and 10 for the individual investigation." },
+    { label: "Calculators", text: "Calculators are allowed on both papers, subject to the IB’s rules for the examination session." },
+    { label: "Paper 2 choice", text: "The choice is between extended-response questions, not between optional topics to study. There is no fixed topic split between the two papers." },
+  ],
+);
+marine.sources = [
+  { label: "IB Marine Science guide · first assessment 2026", href: marineGuide },
+  { label: "IB Examiner Instructions · school-based syllabuses", href: "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=16" },
+];
+
 export const ibSchoolBased: Record<string, CourseOverviewVariant[]> = {
-  "ib/art-history/sl": [art], "ib/astronomy/sl": [astro], "ib/food-science-and-technology/sl": [food],
+  "ib/marine-science/sl": [marine], "ib/art-history/sl": [art], "ib/astronomy/sl": [astro], "ib/food-science-and-technology/sl": [food],
   "ib/literary-arts/sl": [literary], "ib/brazilian-social-studies/sl": [brazil], "ib/turkey-in-the-20th-century/sl": [turkey],
 };

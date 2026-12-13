@@ -228,3 +228,17 @@ test("final overview tranches keep award formats and occupational pathways separ
   assert.ok(getCourseOverview("a-level", "computer-science", "eduqas")?.length);
   assert.ok(getCourseOverview("as-level", "health-and-social-care", "ccea")?.length);
 });
+
+test("IB Marine Science SL uses the syllabus first assessed in 2026", () => {
+  const [marine] = getCourseOverview("ib", "marine-science", "sl")!;
+  assert.match(marine.summary, /2026/);
+  assert.deepEqual(marine.assessments.map(({ minutes, marks, weight }) => [minutes, marks, weight]), [
+    [90, 50, "40%"], [90, 50, "40%"], [undefined, 24, "20%"],
+  ]);
+  assert.deepEqual(marine.topics?.map(t => t.assessedIn), [
+    ["p1", "p2"], ["p1", "p2"], ["p1", "p2"], ["p1", "p2"], ["p1", "p2"], ["p1", "p2"], ["ia"],
+  ]);
+  assert.deepEqual(marine.topics?.slice(0, 6).map(t => t.subtopics?.length), [6, 4, 5, 5, 4, 3]);
+  assert.match(marine.sources[0].href, /2026_EN\/SBS\/SBS_MarineScience_EN\.pdf$/);
+  assert.equal(getCourseOverview("ib", "marine-science", "hl"), undefined);
+});
