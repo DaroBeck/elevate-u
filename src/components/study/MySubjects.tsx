@@ -20,7 +20,7 @@ const browseLevels = [
   ["level-3", "Additional Level 3 qualifications"],
 ] as const satisfies readonly (readonly [Level, string])[];
 
-export function MySubjects() {
+export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
   const { subjects, recent } = useStudy();
   const latest = recent[0];
   const [status, setStatus] = useState("");
@@ -28,12 +28,12 @@ export function MySubjects() {
 
   return (
     <div className="space-y-9 sm:space-y-11">
-      <section aria-labelledby="study-title" className="relative isolate overflow-hidden rounded-[2rem] border border-accent/25 bg-primary-light p-6 sm:p-10">
+      {!embedded && <section aria-labelledby="study-title" className="relative isolate overflow-hidden rounded-[2rem] border border-accent/25 bg-primary-light p-6 sm:p-10">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,var(--color-accent),transparent_65%)] opacity-15" />
         <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">
-              <Sparkles className="size-4" aria-hidden="true" /> Your study space
+              <Sparkles className="size-4" aria-hidden="true" /> Saved courses
             </p>
             <h1 id="study-title" className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">My Subjects</h1>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-secondary sm:text-base">Keep your courses together and jump back into revision. Your subjects and progress are saved in this browser.</p>
@@ -41,6 +41,7 @@ export function MySubjects() {
               <a href="#browse-qualifications" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent/15 px-4 text-sm font-semibold text-foreground hover:bg-accent/25">
                 Browse qualifications <ArrowDown className="size-4" aria-hidden="true" />
               </a>
+              <Link href="/hub" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--surface-border-strong)] px-4 text-sm font-semibold hover:text-accent">Student Hub <ArrowRight className="size-4" aria-hidden="true" /></Link>
               <Link href="/mistake-bank" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--surface-border-strong)] px-4 text-sm font-semibold text-foreground hover:bg-[var(--surface-strong)]">
                 <NotebookPen className="size-4 text-accent" aria-hidden="true" /> Mistake Bank
               </Link>
@@ -66,11 +67,11 @@ export function MySubjects() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       <section aria-labelledby="saved-subjects">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 id="saved-subjects" className="text-2xl font-bold tracking-tight">My subjects</h2>
+          <h2 id="saved-subjects" className="text-2xl font-bold tracking-tight">{embedded ? 'Pinned in this browser' : 'My subjects'}</h2>
           <span className="rounded-full border border-[var(--surface-border-strong)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-secondary">{subjects.length} saved</span>
         </div>
         {subjects.length ? (

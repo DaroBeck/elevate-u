@@ -28,8 +28,8 @@ export function MobileMenu({
         />
       </div>
 
-      <nav aria-label="Your study space" className="mb-5">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-secondary">Your study space</p>
+      <nav aria-label="Study" className="mb-5">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-secondary">Study</p>
         <ul className="grid grid-cols-2 gap-2">
           {studyMenu.map((item) => (
             <li key={item.href}>

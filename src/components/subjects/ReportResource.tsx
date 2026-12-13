@@ -1,0 +1,48 @@
+"use client";
+
+import { Flag } from "lucide-react";
+import { useActionState, useState } from "react";
+import { reportResource, type ResourceReportTarget, type ResourceReportResult } from "@/app/resource-report/actions";
+
+const fieldStyle = "w-full rounded-lg border border-white/15 bg-primary px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent";
+const sections = [["specification", "Specification or syllabus"], ["overview", "Course overview"], ["past-papers", "Past papers or mark schemes"], ["grade-boundaries", "Grade boundaries"], ["revision-notes", "Revision notes"], ["topical-questions", "Topical questions"], ["subject-mastery", "Subject mastery"], ["flashcards", "Flashcards"], ["mindmaps", "Mindmaps"], ["mock-papers", "Mock papers"], ["solved-papers-model-answers", "Solved papers or model answers"], ["full-course", "Full course"]] as const;
+
+export function ReportResource({ target, initialItem = "", initialKind = "" }: { target: ResourceReportTarget; initialItem?: string; initialKind?: "" | "missing" | "broken" }) {
+  const [state, action, pending] = useActionState(reportResource.bind(null, target), null as ResourceReportResult);
+  const [resource, setResource] = useState("");
+  const [kind, setKind] = useState(initialKind);
+  const [item, setItem] = useState(initialItem);
+  const [details, setDetails] = useState("");
+  return (
+    <details className="mt-4 w-full max-w-lg rounded-lg border border-white/10 bg-white/5 px-3 text-sm">
+      <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 py-2 font-semibold text-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+        <Flag className="size-4 shrink-0" aria-hidden="true" /> Report a missing or broken resource
+      </summary>
+      {state?.ok ? <p role="status" className="pb-3 text-foreground">Thanks. Your report was saved for the ElevateU team.</p> : (
+        <form action={action} className="grid gap-3 pb-3">
+          <p className="text-xs text-secondary">The course is included automatically. Don’t include personal information.</p>
+          {!target.section && <label className="grid gap-1">Resource
+            <select name="resource" required className={fieldStyle} value={resource} onChange={event => setResource(event.target.value)}>
+              <option value="">Choose a resource</option>
+              {sections.map(([slug,label]) => <option key={slug} value={slug}>{label}</option>)}
+            </select>
+          </label>}
+          <label className="grid gap-1">What’s wrong?
+            <select name="kind" required className={fieldStyle} value={kind} onChange={event => setKind(event.target.value as typeof kind)}>
+              <option value="">Choose an issue</option><option value="missing">A resource is missing</option><option value="broken">A link or file is broken</option>
+            </select>
+          </label>
+          <label className="grid gap-1">Document or exam sitting (optional)
+            <input name="item" maxLength={120} placeholder="e.g. June 2025 Paper 2 mark scheme" value={item} onChange={event => setItem(event.target.value)} className={fieldStyle} />
+          </label>
+          <label className="grid gap-1">Details
+            <textarea name="details" required minLength={8} maxLength={1000} rows={3} value={details} onChange={event => setDetails(event.target.value)} className={fieldStyle} />
+          </label>
+          <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+          {state && !state.ok && <p role="alert" className="text-sm text-red-300">{state.error}</p>}
+          <button type="submit" disabled={pending} className="justify-self-start rounded-full bg-accent px-4 py-2 font-semibold text-white disabled:opacity-50">{pending ? "Saving…" : "Send report"}</button>
+        </form>
+      )}
+    </details>
+  );
+}

@@ -1,4 +1,7 @@
 "use client";
+
+import { saveHubActivity } from "@/components/hub/hubActivityStorage";
+import { examActiveSeconds } from "@/lib/hubActivity";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download, PenLine, Pause, Play, Square, Type } from "lucide-react";
@@ -61,11 +64,13 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
     if (status === "running" && clock.deadline !== null) {
       const deadline = clock.deadline;
       storeDeskProgress(exam.id, finished ? { finishedAt: deadline } : { deadline });
+      if (finished) saveHubActivity({ id: `desk:${exam.id}:${deadline}`, kind: "paper",
+        endedAt: deadline, seconds: clock.total, questions: totalAnswered });
     } else {
       // A checked state can also be recovered when reopening a finished pre-checklist desk.
       storeDeskProgress(exam.id, status === "finished" ? { finishedAt: 1 } : {});
     }
-  }, [workReady, clock, exam.id, finished]);
+  }, [workReady, clock, exam.id, finished, totalAnswered]);
 
   function save(next:ExamWork){
     live.current=next;setWork(next);
@@ -79,7 +84,10 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
     const previous = live.current.clock;
     const next = advanceClock(previous, action, time);
     if (previous.status !== "finished" && next.status === "finished") {
-      storeDeskProgress(exam.id, { finishedAt: previous.deadline !== null && previous.deadline <= time ? previous.deadline : time });
+      const endedAt = previous.deadline !== null && previous.deadline <= time ? previous.deadline : time;
+      storeDeskProgress(exam.id, { finishedAt: endedAt });
+      saveHubActivity({ id: `desk:${exam.id}:${endedAt}`, kind: "paper", endedAt,
+        seconds: examActiveSeconds(previous.total, clockLeft(previous, time)), questions: totalAnswered });
     }
     setNow(time);save({...live.current,clock:next});setFinishConfirm(false);
   }

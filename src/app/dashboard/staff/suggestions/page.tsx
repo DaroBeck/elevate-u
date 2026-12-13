@@ -1,3 +1,4 @@
+import { getStaffRole } from "@/lib/roles.server";
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -18,6 +19,7 @@ export default async function StaffSuggestionsPage() {
 
   const user = await currentUser();
   if (!user) redirect("/sign-in");
+  if (!(await getStaffRole())) redirect("/hub");
 
   let suggestions: Awaited<ReturnType<typeof prisma.suggestion.findMany>> = [];
   let loadError = false;
@@ -38,13 +40,9 @@ export default async function StaffSuggestionsPage() {
         Suggestions Log
       </h1>
       <p className="mt-2 text-sm text-secondary sm:text-base">
-        Everything submitted through the public suggestions form.
+        Suggestions and resource reports submitted by visitors.
       </p>
-      <p className="mt-1 text-xs text-secondary/70">
-        This page isn&apos;t role-gated yet — anyone signed in can currently
-        reach it. Add staff-role checks here once ElevateU has a roles
-        system.
-      </p>
+
 
       <div className="mt-8">
         {loadError ? (

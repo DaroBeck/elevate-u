@@ -1,3 +1,4 @@
+import { ReportResource } from "@/components/subjects/ReportResource";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
 import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
 import type { Metadata } from "next";
@@ -172,6 +173,7 @@ export default async function SubjectContentPage({
         <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
         <SubjectStudyActions subject={studySubject} label={displayLabel} />
       </div>
+      <ReportResource target={{ level, subject, board, section: contentType.slug }} />
 
       {isSubjectMastery && masteryPublic ? (
         <MasteryView

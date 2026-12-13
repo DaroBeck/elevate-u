@@ -1,3 +1,4 @@
+import { ReportResource } from "@/components/subjects/ReportResource";
 import { getQualificationNote } from "@/lib/currentQualifications";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
 import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
@@ -204,6 +205,7 @@ export default async function SubjectBoardPage({
         <ExamBoardSwitcher level={level} subject={subject} board={board} />
         <SubjectStudyActions subject={studySubject} label="Subject overview" />
       </div>
+      <ReportResource target={{ level, subject, board }} />
 
       {qualificationNote && (
         <p className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">

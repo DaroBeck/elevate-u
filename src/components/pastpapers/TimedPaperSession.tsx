@@ -1,5 +1,8 @@
 "use client";
 
+import { saveHubActivity } from "@/components/hub/hubActivityStorage";
+import { examActiveSeconds } from "@/lib/hubActivity";
+
 import { ArrowDown, ArrowLeftRight, ArrowUpRight, BookOpen, Columns2, Download, FileText, PanelLeft, Pause, Play, Square, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -141,6 +144,13 @@ export function TimedPaperSession({
     };
   }, [running]);
 
+  useEffect(() => {
+    if (expired && attempt.endsAt !== null && attempt.totalSeconds) {
+      saveHubActivity({ id: `paper:${storageKey}:${paperKey}:${attempt.endsAt}`.slice(0, 300),
+        kind: "paper", endedAt: attempt.endsAt, seconds: attempt.totalSeconds });
+    }
+  }, [expired, attempt.endsAt, attempt.totalSeconds, storageKey, paperKey]);
+
   function saveAttempt(next: Attempt) {
     setAttempt(next);
     try {
@@ -150,6 +160,12 @@ export function TimedPaperSession({
         localStorage.removeItem(key);
       } else {
         localStorage.setItem(key, JSON.stringify(next));
+      }
+      if (next.finishedAt && !attempt.finishedAt && attempt.endsAt !== null && attempt.totalSeconds) {
+        const endedAt = Math.min(next.finishedAt, attempt.pausedMs === undefined ? attempt.endsAt : next.finishedAt);
+        const left = attempt.pausedMs !== undefined ? Math.ceil(attempt.pausedMs / 1000) : secondsRemaining(attempt.endsAt, endedAt);
+        saveHubActivity({ id: `paper:${storageKey}:${paperKey}:${endedAt}`.slice(0, 300),
+          kind: "paper", endedAt, seconds: examActiveSeconds(attempt.totalSeconds, left) });
       }
       if (next.finishedAt !== attempt.finishedAt || next.endsAt !== attempt.endsAt || next.pausedMs !== attempt.pausedMs) notifyChecklistChanged();
       onRemember?.(next.endsAt !== null && next.finishedAt === null);

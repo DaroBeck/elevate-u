@@ -4,7 +4,6 @@ import { isClerkConfigured } from "@/lib/clerk";
 
 const isProtectedRoute = createRouteMatcher([
   "/dashboard(.*)",
-  "/hub(.*)",
   "/staff(.*)",
 ]);
 

@@ -6,7 +6,7 @@ export type NavItem = {
 
 // Top-level exam levels shown inline in the desktop header.
 // Each of these opens a subject -> exam board flyout (see subjects.ts).
-// HUB is intentionally excluded — it lives in secondaryMenu (hamburger)
+// Student Hub lives in the study menu (hamburger)
 // instead, since it isn't an exam level with subjects of its own.
 export const levelNav: NavItem[] = [
   { label: "GCSE", href: "/gcse" },
@@ -30,12 +30,12 @@ export const otherDropdown: NavItem[] = [
 
 // Contents of the hamburger (utility) menu, present at every breakpoint.
 export const studyMenu: NavItem[] = [
+  { label: "Student Hub", href: "/hub" },
   { label: "My Subjects", href: "/my-subjects" },
   { label: "Mistake Bank", href: "/mistake-bank" },
 ];
 
 export const secondaryMenu: NavItem[] = [
-  { label: "Hub", href: "/hub" },
   { label: "Articles", href: "/articles" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },

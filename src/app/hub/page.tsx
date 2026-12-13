@@ -1,43 +1,30 @@
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { AuthNotConfigured } from "@/components/auth/AuthNotConfigured";
-import { HubShell } from "@/components/hub/HubShell";
+import { StudentHub } from "@/components/hub/StudentHub";
 import { isClerkConfigured } from "@/lib/clerk";
 import { parseSelections, subjectChangeStatus } from "@/lib/onboarding";
+import { levelLabels } from "@/lib/subjects";
+import "./student-hub.css";
 
-export const metadata: Metadata = { title: "Hub | ElevateU" };
+export const metadata: Metadata = { title: { absolute: "Student Hub | ElevateU" } };
 
-export default async function HubPage() {
-  if (!isClerkConfigured) {
-    return (
-      <div className="flex flex-1 items-center justify-center px-4 py-16">
-        <AuthNotConfigured title="Hub" />
-      </div>
-    );
-  }
+export default async function HubPage({searchParams}: {searchParams: Promise<Record<string, string | string[] | undefined>>}) {
+  // Guests can use browser-only study tools even if account sign-in is unavailable.
+  // Account choices are read only from the authenticated request.
+  const user = isClerkConfigured ? await currentUser() : null;
 
-  const user = await currentUser();
-  if (!user) redirect("/sign-in");
-
-  const firstName = user.firstName || user.username || "there";
-  const memberSince = new Date(user.createdAt).toLocaleDateString("en-GB", {
-    month: "long",
-    year: "numeric",
-  });
-  const subjects = parseSelections(user.publicMetadata?.subjects);
-  const updatedAt = user.publicMetadata?.subjectsUpdatedAt;
-  const { locked, nextChangeAt } = subjectChangeStatus(
-    typeof updatedAt === "number" ? updatedAt : undefined,
-  );
-
-  return (
-    <HubShell
-      firstName={firstName}
-      memberSince={memberSince}
-      subjects={subjects}
-      canEditSubjects={!locked}
-      nextChangeAt={nextChangeAt}
-    />
-  );
+  const params = await searchParams;
+  const selectedDay = typeof params.day === "string" && /^20\d{2}-\d{2}-\d{2}$/.test(params.day) ? params.day : undefined;
+  const selectedDate = selectedDay ? new Date(selectedDay + "T12:00:00Z") : undefined;
+  const initialDay = selectedDate && Number.isFinite(+selectedDate) && selectedDate.toISOString().slice(0,10) === selectedDay ? selectedDay : undefined;
+  const accountSubjects = parseSelections(user?.publicMetadata?.subjects).map(s => ({
+    path: `/${s.level}/${s.subject}/${s.board}`, name: s.subjectName, level: levelLabels[s.level], board: s.boardName,
+  }));
+  // An uncached server request supplies the same initial timestamp to both renders.
+  // eslint-disable-next-line react-hooks/purity
+  const serverTime = Date.now();
+  const updatedAt = user?.publicMetadata?.subjectsUpdatedAt;
+  const status = subjectChangeStatus(typeof updatedAt === "number" ? updatedAt : undefined);
+  return <StudentHub userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
+    view={typeof params.view === "string" ? params.view : undefined} initialDay={initialDay} serverTime={serverTime} accountChangeAt={status.locked ? status.nextChangeAt ?? undefined : undefined} />;
 }

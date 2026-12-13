@@ -1,0 +1,91 @@
+.student-hub {
+  --hub-soft-surface: color-mix(in srgb, var(--color-primary-light) 64%, var(--background));
+  --hub-blue: #78aeff;
+  --hub-mint: #6cd9bb;
+  --hub-lavender: #ae99fb;
+  --hub-peach: #edb789;
+}
+:root[data-theme="light"] .student-hub {
+  --hub-soft-surface: #fff;
+  --hub-blue: #5392ed;
+  --hub-mint: #3db290;
+  --hub-lavender: #a389f6;
+  --hub-peach: #df9c6e;
+}
+.student-hub :is(a,button,select,input):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.hub-card {
+  min-width: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 1.35rem;
+  background: var(--hub-soft-surface);
+  box-shadow: 0 5px 22px rgb(7 18 73 / .08);
+}
+.hub-nav, .hub-soft, .hub-primary, .hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 650;
+  border-radius: .75rem;
+}
+.hub-nav { min-height: 2.65rem; padding: .4rem .55rem; font-size: .8rem; color: var(--color-secondary); }
+.hub-nav:hover,.hub-soft:hover { background: var(--surface-strong); color: var(--foreground); }
+.hub-nav[aria-current="page"] {
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  color: var(--foreground);
+  box-shadow: inset 2px 0 var(--color-accent);
+}
+.hub-nav[aria-current="page"] svg { color: var(--color-accent); }
+.hub-soft,.hub-primary { min-height: 2.65rem; padding: .42rem .75rem; font-size: .8rem; border: 1px solid var(--surface-border-strong); }
+.hub-soft svg,.hub-link { color: var(--color-accent); }
+.hub-primary { color: white; background: #245db9; border-color: #6599ec; }
+.hub-primary:hover { background: #1b4b98; }
+.hub-link { min-height: 2.2rem; font-size: .8rem; }
+.hub-link:hover { text-decoration: underline; }
+.hub-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 36%, var(--surface-border));
+  border-radius: 1.65rem;
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+  min-height: 13rem;
+  background: radial-gradient(ellipse at 99% 90%, #3b65b4 0, transparent 63%), linear-gradient(132deg, #101646, #19285d 83%);
+}
+:root[data-theme="light"] .hub-hero {
+  background: radial-gradient(ellipse at 102% 90%, #a6c8fc 0, transparent 66%), linear-gradient(132deg, #eff4ff, #e3ebff 90%);
+}
+.hub-illustration { position: absolute; right: 0; bottom: 0; width: 55%; height: 100%; color: #cadcff; pointer-events: none; }
+:root[data-theme="light"] .hub-illustration { color: #375da8; }
+.hub-hero .hub-soft { background: var(--hub-soft-surface); }
+.hub-hero .hub-soft:hover { border-color: var(--color-accent); }
+.hub-icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  height: 2.35rem; width: 2.35rem; border-radius: .8rem;
+  color: var(--foreground); background: color-mix(in srgb, var(--tile, var(--color-accent)) 24%, transparent);
+}
+.hub-subject, .hub-shortcut {
+  display: flex; align-items: center; gap: .7rem; min-width: 0; min-height: 4.4rem;
+  border-radius: 1rem; border: 1px solid color-mix(in srgb, var(--tile, var(--color-accent)) 21%, var(--surface-border));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tile, var(--color-accent)) 12%, var(--hub-soft-surface)), var(--hub-soft-surface));
+  padding: .65rem .8rem;
+}
+.hub-subject:hover,.hub-shortcut:hover,.hub-stat:hover { border-color: var(--color-accent); }
+.hub-blue { --tile: var(--hub-blue); }
+.hub-mint { --tile: var(--hub-mint); }
+.hub-lavender { --tile: var(--hub-lavender); }
+.hub-peach { --tile: var(--hub-peach); }
+.hub-day {
+  display: flex; min-width: 0; align-items: center; flex-direction: column; gap: .23rem;
+  padding: .4rem .1rem; border: 1px solid var(--surface-border); border-radius: .7rem;
+  background: var(--surface); min-height: 3.75rem;
+}
+.hub-day[aria-current="date"],.hub-day:hover { border-color: var(--color-accent); }
+.hub-garden {
+  background: radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--hub-mint) 20%, transparent), transparent 72%), var(--hub-soft-surface);
+}
+@media (width < 640px) {
+  .hub-illustration { width: 70%; opacity: .33; }
+}
