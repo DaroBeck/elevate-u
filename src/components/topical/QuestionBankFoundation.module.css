@@ -1,3 +1,27 @@
+@font-face {
+  font-family: "ElevateU Poppins";
+  src: url("/fonts/poppins/poppins-latin-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ElevateU Poppins";
+  src: url("/fonts/poppins/poppins-latin-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ElevateU Poppins";
+  src: url("/fonts/poppins/poppins-latin-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
 /* Keep the reading surfaces quiet; use the cap blue and brain pink from
    the ElevateU logo only as accents, with separate light-mode contrasts. */
 .panel {
@@ -11,6 +35,7 @@
   --bank-parent-number: #b8bed8;
   --bank-selected-border: #7789d3;
   background-color: var(--bank-panel);
+  font-family: "ElevateU Poppins", var(--font-geist-sans), system-ui, sans-serif;
 }
 
 :global([data-theme="light"]) .panel {
@@ -27,26 +52,26 @@
 
 .fieldLabel {
   color: var(--bank-label);
-  font-family: Georgia, "Times New Roman", serif;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .005em;
   line-height: 1.25;
 }
 
 .module {
   background-color: var(--bank-module);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 12%);
 }
 
 .moduleTitle {
-  font-family: Georgia, "Times New Roman", serif;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .005em;
 }
 
 .topic {
   background-color: var(--bank-topic);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 12%);
 }
 
 .detail {
@@ -57,7 +82,7 @@
   color: var(--bank-number);
   flex-shrink: 0;
   font-size: .75rem;
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 

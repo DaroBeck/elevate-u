@@ -16,7 +16,7 @@ const difficulty: Choice[] = [
 ];
 const line = "border-[color:var(--bank-border)]";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--bank-label)]";
-const control = `min-h-9 rounded-lg border ${line} bg-primary-light px-2.5 py-1.5 text-sm text-foreground ${focus}`;
+const control = `min-h-10 rounded-xl border ${line} bg-primary-light px-2.5 py-1.5 text-sm text-foreground ${focus}`;
 const fieldLabel = `shrink-0 ${styles.fieldLabel}`;
 
 function Segments({ label, items, value, change }: {
@@ -24,9 +24,9 @@ function Segments({ label, items, value, change }: {
 }) {
   return <div role="group" aria-label={label} className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
     <span className={fieldLabel}>{label}</span>
-    <div className={`inline-flex max-w-full flex-wrap rounded-lg border ${line} bg-primary-light`}>
+    <div className={`inline-flex max-w-full flex-wrap overflow-hidden rounded-xl border ${line} bg-primary-light`}>
       {items.map(item => <button key={item.id} type="button" aria-pressed={item.id === value}
-        className={`min-h-9 border-r px-2.5 py-1.5 text-sm font-medium last:border-r-0 sm:px-3 hover:bg-[var(--surface)] ${line} ${focus} ${styles.pressed}`}
+        className={`min-h-10 border-r px-3 py-2 text-sm font-medium last:border-r-0 sm:px-4 hover:bg-[var(--surface)] ${line} ${focus} ${styles.pressed}`}
         onClick={() => change(item.id)}>{item.label}</button>)}
     </div>
   </div>;
@@ -50,11 +50,11 @@ function SelectFilter({ label, value, options, onChange }: {
 function Check({ label, number, state, toggle, withLabel = false }: {
   label: string; number?: string; state: boolean | "mixed"; toggle: () => void; withLabel?: boolean;
 }) {
-  return <label className={`flex min-h-9 cursor-pointer items-center gap-2 ${withLabel ? "px-2.5 py-1.5" : "justify-center px-3"}`}>
+  return <label className={`flex min-h-9 cursor-pointer items-center gap-2 ${withLabel ? "px-3 py-2.5" : "min-w-12 justify-center px-3"}`}>
     <input type="checkbox" aria-label={number ? `${number} ${label}` : label} checked={state === true}
       ref={el => { if (el) el.indeterminate = state === "mixed"; }}
       onChange={toggle} className={`size-4 shrink-0 cursor-pointer scheme-dark [[data-theme=light]_&]:scheme-light ${styles.checkbox} ${focus}`} />
-    {withLabel && <span className="flex min-w-0 items-baseline gap-1.5 text-sm leading-snug">
+    {withLabel && <span className="flex min-w-0 items-baseline gap-2 text-sm font-medium leading-snug">
       {number && <span className={styles.number}>{number}</span>}
       <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
     </span>}
@@ -63,7 +63,7 @@ function Check({ label, number, state, toggle, withLabel = false }: {
 
 function Subtopics({ topic, chosen, toggle }: { topic: BankTopic; chosen: ReadonlySet<string>; toggle: (ids: string[]) => void }) {
   return <div role="group" aria-label={`Subtopics of ${topic.title}`}
-    className={`grid min-w-0 gap-x-4 rounded-lg border border-dashed ${line} ${styles.detail} px-1 py-1 sm:grid-cols-2 sm:px-2`}>
+    className={`grid min-w-0 gap-x-4 rounded-2xl border border-dashed ${line} ${styles.detail} px-1.5 py-2 sm:grid-cols-2 sm:px-3`}>
     {topic.children?.map(child => <Check key={child.id}
       label={child.title} number={child.displayNumber} state={chosen.has(child.id)} toggle={() => toggle([child.id])} withLabel />)}
   </div>;
@@ -77,7 +77,6 @@ type Props = {
 
 export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath }: Props) {
   const aLevel = level === "a-level";
-  const [year, setYear] = useState("all");
   const [examLevel, setExamLevel] = useState("all");
   const [spec, setSpec] = useState("");
   const [chosen, setChosen] = useState<Set<string>>(() => new Set());
@@ -97,32 +96,25 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const displayOutlines = examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
   const paperOptions = papers.filter(p => examLevel === "all" || !p.level || p.level === examLevel);
-  const groups = (outline?.groups ?? []).map(g => ({
-    ...g, topics: g.topics.filter(t => year === "all" || !t.year || t.year === year),
-  })).filter(g => g.topics.length);
+  const groups = (outline?.groups ?? []).filter(g => g.topics.length);
   const toggle = (items: string[], id: string) => items.includes(id) ? items.filter(item => item !== id) : [...items, id];
   const choose = (ids: string[]) => setChosen(previous => toggleBankSelection(ids, previous));
   const clearTopics = () => { setChosen(new Set()); setOpenGroups([]); setExpandedTopics({}); };
   function reset() {
-    setYear("all"); setExamLevel("all"); setSpec(""); clearTopics(); setDifficulty([]);
+    setExamLevel("all"); setSpec(""); clearTopics(); setDifficulty([]);
     setBands([]); setPaper("all"); setSitting("all"); setTier("all"); setSpecEra("current");
     setCalculation("all"); setSearch(""); setShow("parts"); setSort("newest");
   }
   return <div className="mt-5">
     <section aria-label="Question Bank filters" className={`rounded-xl border ${line} ${styles.panel} p-3 sm:p-5`}>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-secondary">
-        <span>Choose a whole topic or open it to pick individual areas.</span>
-        <button type="button" onClick={reset} className={`rounded px-1 py-1 font-medium ${styles.action} hover:underline ${focus}`}>Reset filters</button>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        {aLevel && hasAs && <Segments label="Level" items={[
+          {id:"all",label:"A Level and AS"},{id:"a-level",label:"A Level (Year 13)"},{id:"as-level",label:"AS Level (Year 12)"},
+        ]} value={examLevel} change={id => {
+          if (id !== examLevel) { setExamLevel(id); setSpec(""); setPaper("all"); clearTopics(); }
+        }} />}
+        <button type="button" onClick={reset} className={`ml-auto rounded px-1 py-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Reset filters</button>
       </div>
-      {aLevel && <div className="mb-4 flex flex-wrap items-start gap-x-5 gap-y-2">
-        <Segments label="School year" items={[{id:"all",label:"Both years"},{id:"12",label:"Year 12"},
-          ...(examLevel === "as-level" ? [] : [{id:"13",label:"Year 13"}])]} value={year}
-          change={id => { if (id !== year) { setYear(id); clearTopics(); } }} />
-        {hasAs && <Segments label="Level" items={[{id:"all",label:"A Level and AS"},{id:"a-level",label:"A Level"},{id:"as-level",label:"AS"}]}
-          value={examLevel} change={id => {
-            if (id !== examLevel) { setExamLevel(id); setSpec(""); setPaper("all"); clearTopics(); if (id === "as-level") setYear("all"); }
-          }} />}
-      </div>}
       {displayOutlines.length > 1 && <div className="mb-3">
         <SelectFilter label="Course specification" value={outline?.id ?? ""} options={displayOutlines.map(o => ({id:o.id,label:o.label}))}
           onChange={id => { setSpec(id); clearTopics(); }} />
@@ -132,7 +124,6 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           <h2 className={fieldLabel}>Topics</h2>
           {chosen.size > 0 && <button type="button" onClick={() => setChosen(new Set())} className={`rounded px-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Clear topic selection</button>}
         </div>
-        {aLevel && year !== "all" && <p className="text-xs text-secondary">Shared topics stay visible. Schools may teach topics in a different order.</p>}
         {!groups.length && <p className="text-sm text-secondary">No topic outline is available for this selection.</p>}
         {groups.map(group => {
           const expanded = openGroups.includes(group.id);
@@ -141,35 +132,35 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           const groupIds = group.topics.flatMap(bankLeafIds);
           const groupState = bankSelectionState(groupIds, chosen);
           const groupPanel = `bank-group-${group.id}`;
-          return <div key={group.id} className="space-y-2">
-            <div className={`flex min-w-0 rounded-xl border ${line} ${styles.module} ${groupState !== false ? styles.selected : ""}`}>
+          return <div key={group.id} className="space-y-2.5">
+            <div className={`flex min-h-[3.35rem] min-w-0 rounded-2xl border ${line} ${styles.module} ${groupState !== false ? styles.selected : ""}`}>
               {leafOnly ? <Check label={group.title} state={groupState} toggle={() => choose(groupIds)} withLabel /> : <>
                 <div className={`flex shrink-0 border-r border-dashed ${line}`}>
                   <Check label={`All of ${group.title}`} state={groupState} toggle={() => choose(groupIds)} />
                 </div>
                 <button type="button" aria-expanded={expanded} aria-controls={groupPanel}
                   onClick={() => setOpenGroups(previous => toggle(previous, group.id))}
-                  className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-r-xl px-2.5 py-2 text-left hover:bg-[var(--surface)] sm:px-3 ${focus}`}>
+                  className={`flex min-h-[3.25rem] min-w-0 flex-1 items-center gap-3 rounded-r-2xl px-3 py-2 text-left hover:bg-[var(--surface)] sm:px-4 ${focus}`}>
                   <span className={`min-w-0 flex-1 leading-snug ${styles.moduleTitle}`}>{group.title}</span>
-                  <span className="hidden shrink-0 text-xs text-secondary sm:inline">{group.topics.length} {group.topics.length === 1 ? "topic" : "topics"}</span>
+                  <span className="hidden shrink-0 text-sm text-secondary sm:inline">{group.topics.length} {group.topics.length === 1 ? "topic" : "topics"}</span>
                   {expanded ? <Minus className="size-4 shrink-0 text-secondary" aria-hidden="true" />
                     : <Plus className="size-4 shrink-0 text-secondary" aria-hidden="true" />}
                 </button>
               </>}
             </div>
             {!leafOnly && <div id={groupPanel} hidden={!expanded} className="space-y-2">
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {expanded && group.topics.map(topic => {
                   const ids = bankLeafIds(topic);
                   const selection = bankSelectionState(ids, chosen);
                   const innerOpen = activeTopic?.id === topic.id;
                   const topicLabel = /^(\d+(?:\.\d+)+)\s+(.+)$/.exec(topic.title);
-                  return <div key={topic.id} className={`flex min-w-0 max-w-full rounded-lg border ${line} ${styles.topic} ${selection !== false ? styles.selected : ""}`}>
+                  return <div key={topic.id} className={`flex min-h-11 min-w-0 max-w-full rounded-[0.85rem] border ${line} ${styles.topic} ${selection !== false ? styles.selected : ""}`}>
                     <Check label={topicLabel?.[2] ?? topic.title} number={topicLabel?.[1]} state={selection} toggle={() => choose(ids)} withLabel />
                     {topic.children?.length ? <button type="button" aria-label={`Subtopics of ${topic.title}`} aria-expanded={innerOpen}
                       aria-controls={`bank-subtopics-${group.id}-${topic.id}`}
                       onClick={() => setExpandedTopics(previous => ({ ...previous, [group.id]: innerOpen ? undefined : topic.id }))}
-                      className={`grid w-9 shrink-0 place-items-center rounded-r-lg border-l border-dashed ${line} text-secondary hover:bg-[var(--surface)] ${focus}`}>
+                      className={`grid w-10 shrink-0 place-items-center rounded-r-[0.85rem] border-l border-dashed ${line} text-secondary hover:bg-[var(--surface)] ${focus}`}>
                       {innerOpen ? <Minus className="size-3.5" aria-hidden="true" /> : <Plus className="size-3.5" aria-hidden="true" />}
                     </button> : null}
                   </div>;
