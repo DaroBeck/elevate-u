@@ -22,6 +22,7 @@ for (const level of Object.keys(levelLabels) as Level[]) {
       out.push({
         level, route: [level,slug,board.code].join("/"), subject, board:board.name, spec, relatedSpec,
         source:archive?.source?.url, legacySource:archive?.legacySource?.url, note:archive?.archiveNote,
+        collections:archive?.collections ?? [],
         papers:papers.length, standard:standard.length,
         current:uniqueSittings(standard.filter(p=>!p.legacy&&exam(p))),
         legacy:uniqueSittings(standard.filter(p=>p.legacy&&exam(p))),

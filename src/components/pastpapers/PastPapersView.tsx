@@ -3,7 +3,7 @@
 import { ArrowUpRight, Check, ChevronDown, Clock3, Download, FileText, Link2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
-import { archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFilters } from "@/lib/paperPractice";
+import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import type { MistakeSource } from "@/components/study/MistakeBank";
@@ -48,6 +48,7 @@ export function PastPapersView({
   const [showModified, setShowModified] = useState(false);
   const defaultLegacy = pilot && defaultLegacyArchive(data?.papers ?? []);
   const [legacy, setLegacy] = useState(defaultLegacy);
+  const [family, setFamily] = useState<ArchiveFamily>();
   const [filters, setFilters] = useState(defaultFilters);
   const [locationReady, setLocationReady] = useState(false);
   const [shareFeedback, setShareFeedback] = useState("");
@@ -75,6 +76,8 @@ export function PastPapersView({
   }, [lsKey]);
 
   const archivePapers = data?.papers;
+  const familyProfile = useMemo(() => pilot && archivePapers ? archiveFamilyProfile(storageKey, archivePapers) : undefined, [archivePapers, pilot, storageKey]);
+  const activeFamily = family && familyProfile?.families.includes(family) ? family : familyProfile?.defaultFamily;
   useEffect(() => {
     if (!pilot || !archivePapers) return;
     const key = new URLSearchParams(window.location.search).get("attempt");
@@ -104,26 +107,27 @@ export function PastPapersView({
     if (!pilot || !archivePapers) return;
     function loadFilters() {
       if (!archivePapers) return;
-      const selection = readArchiveSelection(new URLSearchParams(window.location.search), archivePapers);
+      const selection = readArchiveSelection(new URLSearchParams(window.location.search), archivePapers, storageKey, familyProfile);
       setFilters(selection.filters);
       setGroupBy(selection.groupBy);
       setLegacy(selection.legacy);
+      setFamily(selection.family);
       setShowModified(selection.modified);
       setLocationReady(true);
     }
     loadFilters();
     window.addEventListener("popstate", loadFilters);
     return () => window.removeEventListener("popstate", loadFilters);
-  }, [archivePapers, pilot]);
+  }, [archivePapers, pilot, storageKey, familyProfile]);
 
   useEffect(() => {
     if (!pilot || !locationReady) return;
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, filters }, defaultLegacy);
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily);
     if (next.href !== window.location.href) window.history.replaceState(null, "", next);
-  }, [defaultLegacy, filters, groupBy, legacy, locationReady, pilot, showModified]);
+  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, legacy, locationReady, pilot, showModified]);
 
   async function copyFilterLink() {
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, filters }, defaultLegacy);
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily);
     next.searchParams.delete("attempt");
     try {
       await navigator.clipboard.writeText(next.href);
@@ -174,24 +178,25 @@ export function PastPapersView({
 
   const allPapers = useMemo(() => {
     if (!data) return [];
+    if (activeFamily && familyProfile) return data.papers.filter(p => archiveFamily(p, familyProfile.kind) === activeFamily);
     return variant && !pilot
       ? data.papers.filter((p) => !p.variant || p.variant === variant)
       : data.papers;
-  }, [data, pilot, variant]);
+  }, [activeFamily, data, familyProfile, pilot, variant]);
 
   const hasModified = allPapers.some((p) => p.modified && (!pilot || Boolean(p.legacy) === legacy));
   const scoped = allPapers.filter((p) => Boolean(p.modified) === showModified);
   const currentPapers = scoped.filter((p) => !p.legacy);
   const legacyPapers = scoped.filter((p) => p.legacy);
   const pilotScope = legacy ? legacyPapers : currentPapers;
-  const matchedPapers = pilot ? filterArchive(pilotScope, filters) : [];
+  const matchedPapers = pilot ? filterArchive(pilotScope, filters, storageKey, familyProfile) : [];
   const archiveResult = hideCompleted ? matchedPapers.filter((p) => !hasRecordedScore(saved[pastPaperKey(p)])) : matchedPapers;
   const combinedLevel = storageKey.startsWith("a-level/") && allPapers.some((paper) => paper.qualificationLevel === "as-level");
   const availableQualifications = [...new Set(pilotScope.flatMap((p) => p.qualificationLevel ? [p.qualificationLevel] : []))];
   const selectionScope = filters.qualification ? pilotScope.filter((p) => p.qualificationLevel === filters.qualification) : pilotScope;
   const availableYears = [...new Set(selectionScope.map(archiveSittingKey))].sort((a, b) => compareArchiveSittings(a, b, "newest"));
-  const availableGroups = [...new Set(selectionScope.map((p) => p.group))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-  const availableTiers = [...new Set(selectionScope.flatMap((p) => p.variant ? [p.variant] : []))].sort(compareTiers);
+  const availableGroups = [...new Set(selectionScope.map((p) => archivePaperGroup(p, storageKey)).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const availableTiers = [...new Set(selectionScope.map((p) => archiveTier(p, familyProfile)).filter(Boolean))].sort(compareTiers);
   const tierLabel = availableTiers.every((option) => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(option)) ? "Tier" : "Variant";
 
   const officialCollections = data?.collections?.length ? (
@@ -226,6 +231,7 @@ export function PastPapersView({
 
   const groupProps = {
     groupBy,
+    storageKey,
     scores,
     saved,
     onScore: setScore,
@@ -265,6 +271,20 @@ export function PastPapersView({
                 <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>Legacy</ToggleButton>
               </div>
             </div>
+            {familyProfile && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <span className="text-xs font-medium text-secondary">{familyProfile.kind === "edexcel" ? "Course format" : "Grading scale"}</span>
+                <div aria-label={familyProfile.kind === "edexcel" ? "Course format" : "Grading scale"} role="group" className={quietToggleGroup}>
+                  {familyProfile.families.map(option => (
+                    <ToggleButton key={option} quiet active={activeFamily === option} onClick={() => {
+                      setFamily(option);
+                      setShowModified(false);
+                      setFilters({ ...defaultFilters, order: filters.order });
+                    }}>{archiveFamilyLabels[option]}</ToggleButton>
+                  ))}
+                </div>
+              </div>
+            )}
             {data.source && (
               <a href={data.source.url} className="inline-flex items-center gap-1.5 rounded-md text-sm text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 target="_blank" rel="noopener noreferrer">
@@ -498,6 +518,7 @@ function ToggleButton({
 type GroupProps = {
   papers: PastPaper[];
   groupBy: GroupBy;
+  storageKey?: string;
   order?: ArchiveFilters["order"];
   showQualifications?: boolean;
   onSit?: (paper: PastPaper) => void;
@@ -512,6 +533,7 @@ type GroupProps = {
 function PaperGroups({
   papers,
   groupBy,
+  storageKey,
   order = "newest",
   showQualifications,
   onSit,
@@ -525,7 +547,7 @@ function PaperGroups({
   const groups = useMemo(() => {
     const map = new Map<string, PastPaper[]>();
     for (const paper of papers) {
-      const key = groupBy === "year" ? archiveSittingKey(paper) : paper.group;
+      const key = groupBy === "year" ? archiveSittingKey(paper) : archivePaperGroup(paper, storageKey) || archiveYearLabel(archiveSittingKey(paper));
       (map.get(key) ?? map.set(key, []).get(key)!).push(paper);
     }
     const entries = [...map.entries()];
@@ -535,7 +557,7 @@ function PaperGroups({
         : a[0].localeCompare(b[0], undefined, { numeric: true }),
     );
     return entries;
-  }, [papers, groupBy, order]);
+  }, [papers, groupBy, order, storageKey]);
 
   return (
     <div className="mt-6 space-y-8">

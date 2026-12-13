@@ -176,3 +176,37 @@ test("Cambridge IGCSE Biology uses cover-verified times for both grading variant
   assert.equal(known.length, 24);
   for (const paper of known) assert.equal(paper.durationMinutes, timings[Number(paper.group.at(-1)) - 1], paper.code);
 });
+
+test("Pearson IGCSE switches format separately and distinguishes regional papers and units", async () => {
+  const { archiveFamily, archiveFamilyProfile, archivePaperGroup } = await import("../src/lib/paperPractice");
+  const key = "igcse/chemistry/edexcel";
+  const papers = getPastPapers("igcse", "chemistry", "edexcel")!.papers;
+  const profile = archiveFamilyProfile(key, papers)!;
+  assert.deepEqual(profile.families, ["linear", "modular"]);
+  assert.equal(readArchiveSelection(new URLSearchParams(), papers, key, profile).family, "linear");
+  const sitting = papers.filter(p => p.session === "June 2025" && !p.modified);
+  const byFormat = (format: "linear" | "modular") => [...new Set(sitting.filter(p => archiveFamily(p, "edexcel") === format).map(p=>archivePaperGroup(p,key)))].sort();
+  assert.deepEqual(byFormat("linear"), ["Paper 1", "Paper 1R", "Paper 2", "Paper 2R"]);
+  assert.deepEqual(byFormat("modular"), ["Unit 1", "Unit 1R", "Unit 2", "Unit 2R"]);
+  const sample = papers.find(p => p.code === "4XCH1")!;
+  assert.equal(archivePaperGroup(sample, key), "");
+  assert.equal(archiveSittingKey(sample), "sample");
+  const configured = readArchiveSelection(new URLSearchParams("format=modular&paper=Unit+2R&session=June+2025"), papers, key, profile);
+  assert.equal(configured.filters.group, "Unit 2R");
+  assert.equal(writeArchiveSelection(new URL("https://example.test"), configured, false, profile.defaultFamily).searchParams.get("format"),"modular");
+});
+
+test("Cambridge IGCSE opens in 9–1 when both grading scales exist and keeps Core and Extended separate", async () => {
+  const { archiveFamily, archiveFamilyProfile, archiveTier } = await import("../src/lib/paperPractice");
+  const key = "igcse/biology/cambridge";
+  const papers = getPastPapers("igcse", "biology", "cambridge")!.papers;
+  const profile = archiveFamilyProfile(key, papers)!;
+  const selected = readArchiveSelection(new URLSearchParams(), papers, key, profile);
+  assert.equal(selected.family, "9-1");
+  assert.equal(archiveTier(papers.find(p=>p.code==="0970/21")!,profile),"Extended");
+  assert.equal(archiveFamily(papers.find(p=>p.code==="0610/21")!, profile.kind),"a-star-g");
+  const oldLink = readArchiveSelection(new URLSearchParams("tier=A*%E2%80%93G+%C2%B7+Core"), papers, key, profile);
+  assert.equal(oldLink.family,"a-star-g");
+  assert.equal(oldLink.filters.variant,"Core");
+  assert.equal(archiveFamilyProfile("o-level/biology/cambridge",papers),undefined);
+});

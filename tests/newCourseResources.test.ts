@@ -5,7 +5,7 @@ import { getSpecificationDocs } from "../src/lib/specifications";
 
 test("CCEA official archives are collections, not mislabeled exam sessions", () => {
   const gcse = getExactPastPapers("gcse", "biology", "ccea")!;
-  assert.equal(gcse.papers.length, 0);
+  assert.ok(gcse.papers.every(p => p.legacy && p.kind === "past" && !p.questionPaper?.endsWith(".zip")));
   assert.equal(gcse.source?.url, "https://apps.ccea.org.uk/pastpapers/GCSE/biology/biology-gcse.zip");
   assert.ok(gcse.collections?.some(x => x.label.includes("specimen")));
   const as = getExactPastPapers("as-level", "biology", "ccea")!;
@@ -27,4 +27,22 @@ test("new IB school-based subjects link official guides without inventing exams"
   const archive = getExactPastPapers("ib", "astronomy", "sl")!;
   assert.equal(archive.papers.length, 0);
   assert.match(archive.archiveNote ?? "", /does not list public sample exam papers/);
+});
+
+test("catalogue audit adds verified legacy originals and keeps active syllabuses ahead of future ones", async () => {
+  const { getSpecificationDocs } = await import("../src/lib/specifications");
+  const { getExactPastPapers } = await import("../src/lib/paperCatalog");
+  const chemistry = getExactPastPapers("igcse", "chemistry", "edexcel")!;
+  assert.ok(chemistry.papers.some(p=>p.legacy&&p.session==="November 2006"&&p.code==="4335/2H"&&p.questionPaper?.includes("freeexampapers")));
+  assert.ok(chemistry.papers.filter(p=>p.session==="May 2005"&&p.legacy).every(p=>p.markScheme===p.examinerReport&&p.markScheme?.includes("269540")));
+  const ocr = getExactPastPapers("gcse","mathematics","ocr")!;
+  assert.equal(ocr.papers.filter(p=>p.session==="June 2015"&&p.code==="J567/02").length,1);
+  assert.match(ocr.papers.find(p=>p.session==="November 2016"&&p.code==="J567/03")?.markScheme ?? "",/462030/);
+  const camSpec = getSpecificationDocs("a-level", "biology", "cambridge");
+  assert.match(camSpec[0].url, /664560-2025-2027/);
+  assert.ok(camSpec.some(d=>d.url.includes("744622-2028")));
+  assert.ok(getSpecificationDocs("as-level","accounting","aqa")[0].label.includes("Archived AQA AS"));
+  assert.ok(getSpecificationDocs("as-level","law","aqa").some(d=>d.label.includes("not the AS specification")));
+  const ccea = getExactPastPapers("gcse","biology","ccea")!;
+  assert.equal(ccea.papers.filter(p=>p.legacy&&p.code?.startsWith("GBY")).length,9);
 });

@@ -56,7 +56,7 @@ export function ExamBoardPopover({ children }: { children: ReactNode }) {
         id={popoverId}
         ref={popoverRef}
         popover="auto"
-        className="fixed inset-auto m-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 text-foreground shadow-lg"
+        className="fixed inset-auto m-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--surface-border-strong)] bg-primary-light p-3 text-foreground shadow-xl"
       >
         {children}
       </div>

@@ -12,7 +12,7 @@ const levelPath = "(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)
 const subjectCore = "/" + levelPath + "/[a-z0-9-]+/[a-z0-9-]+";
 const subjectPattern = new RegExp("^" + subjectCore + "$");
 const resourcePattern = new RegExp("^(" + subjectCore + ")(?:/[a-z0-9-]+)?$");
-const allowedParams = new Set(["spec", "tier", "paper", "session", "year", "variant", "qualification", "sort", "by", "group", "modified", "attempt", "item"]);
+const allowedParams = new Set(["spec", "tier", "paper", "session", "year", "variant", "qualification", "format", "sort", "view", "by", "group", "modified", "attempt", "item"]);
 const field = (input: unknown, length: number) => typeof input === "string" ? input.trim().slice(0, length) : "";
 function positiveDate(input: unknown): input is number {
   return typeof input === "number" && Number.isFinite(input) && input >= 0;

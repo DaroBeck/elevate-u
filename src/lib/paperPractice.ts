@@ -87,19 +87,78 @@ export function compareArchiveSittings(a: string, b: string, order: ArchiveFilte
   return compareArchiveYears(a, b, order) || a.localeCompare(b);
 }
 
-export function filterArchive(papers: PastPaper[], filters: ArchiveFilters): PastPaper[] {
+export type ArchiveFamily = "linear" | "modular" | "9-1" | "a-star-g" | "other";
+type ArchiveKind = "edexcel" | "cambridge";
+export type ArchiveFamilyProfile = { kind: ArchiveKind; families: ArchiveFamily[]; defaultFamily: ArchiveFamily };
+const igcseEdexcel = /^igcse\/[^/]+\/edexcel(?:-[ab])?$/;
+const igcseCambridge = /^igcse\/[^/]+\/cambridge$/;
+export const archiveFamilyLabels: Record<ArchiveFamily, string> = {
+  linear: "Linear", modular: "Modular", "9-1": "9–1", "a-star-g": "A*–G", other: "Other versions",
+};
+
+function cambridgeGrade(value?: string): ArchiveFamily | undefined {
+  if (/^9\s*[-–—]\s*1\b/i.test(value ?? "")) return "9-1";
+  if (/^A\*\s*[-–—]\s*G\b/i.test(value ?? "")) return "a-star-g";
+}
+
+export function archiveFamily(paper: PastPaper, kind: ArchiveKind): ArchiveFamily {
+  if (kind === "cambridge") return cambridgeGrade(paper.variant) ?? "other";
+  const code = paper.code?.trim().toUpperCase() ?? "";
+  // Pearson published school units use 4W and their award/SAM codes use 4X.
+  // Older linear codes take precedence over misleading imported “Modular” headings.
+  if (/^4[WX][A-Z0-9]{2,}/.test(code)) return "modular";
+  if (/^4[A-Z0-9]{2,}/.test(code)) return "linear";
+  if (/^modular$/i.test(paper.variant ?? "") || /\(modular\)/i.test(paper.title)) return "modular";
+  return "linear";
+}
+
+export function archiveFamilyProfile(storageKey: string, papers: PastPaper[]): ArchiveFamilyProfile | undefined {
+  const kind = igcseEdexcel.test(storageKey) ? "edexcel" : igcseCambridge.test(storageKey) ? "cambridge" : undefined;
+  if (!kind) return;
+  const present = new Set(papers.map(paper => archiveFamily(paper, kind)));
+  const primary = kind === "edexcel" ? ["linear", "modular"] as const : ["9-1", "a-star-g"] as const;
+  if (!primary.every(family => present.has(family))) return;
+  return {kind, families: [...primary, ...(present.has("other") ? ["other" as const] : [])], defaultFamily: primary[0]};
+}
+
+export function archiveTier(paper: PastPaper, profile?: ArchiveFamilyProfile): string {
+  const value = paper.variant ?? "";
+  if (profile?.kind === "cambridge" && cambridgeGrade(value)) return value.split(/\s+·\s+/).slice(1).join(" · ");
+  if (profile?.kind === "edexcel" && /^(linear|modular)$/i.test(value)) return "";
+  return value;
+}
+
+// Display/filter grouping is deliberately separate from pastPaperKey; old saved
+// scores, mistake references and in-progress attempts must keep their raw keys.
+export function archivePaperGroup(paper: PastPaper, storageKey?: string): string {
+  const group = paper.group.trim();
+  if (/^(?:sample|specimen|practice)(?:\s+(?:assessment\s+)?(?:materials?|papers?|sets?|resources?))?(?:\s*\(.*\))?$/i.test(group)) return "";
+  if (!storageKey || !igcseEdexcel.test(storageKey)) return group;
+  const title = paper.title.match(/\b(?:paper|unit)\s*0?(\d+)([a-z]{0,3})\b/i);
+  const code = paper.code?.match(/\/(?:0)?(\d+)([a-z]{0,3})$/i);
+  const modular = archiveFamily(paper, "edexcel") === "modular";
+  // Modular unit 2 commonly has a component suffix of /1 (e.g. 4WCH2/1C).
+  // The published title or unit qualification code is authoritative.
+  const unit = paper.code?.match(/^4W(?:[A-Z]{2})?(\d)(?:[A-Z]|\/|$)/i);
+  const number = modular ? title?.[1] ?? unit?.[1] ?? code?.[1] : title?.[1] ?? code?.[1];
+  if (!number || !/^(?:Paper|Unit)\s*\d/i.test(group)) return group;
+  const regional = /R$/i.test(code?.[2] ?? "") || /R$/i.test(title?.[2] ?? "");
+  return `${modular ? "Unit" : "Paper"} ${Number(number)}${regional ? "R" : ""}`;
+}
+
+export function filterArchive(papers: PastPaper[], filters: ArchiveFilters, storageKey?: string, profile?: ArchiveFamilyProfile): PastPaper[] {
   const direction = filters.order === "oldest" ? 1 : -1;
   return papers.filter((paper) =>
-    (!filters.group || paper.group === filters.group) &&
+    (!filters.group || archivePaperGroup(paper, storageKey) === filters.group) &&
     (!filters.year || archiveSittingKey(paper) === filters.year || /^\d{4}$/.test(filters.year) && archiveYearKey(paper) === filters.year) &&
     (!filters.qualification || paper.qualificationLevel === filters.qualification) &&
-    (!filters.variant || paper.variant === filters.variant),
+    (!filters.variant || archiveTier(paper, profile) === filters.variant),
   ).sort((a, b) =>
     compareArchiveSittings(archiveSittingKey(a), archiveSittingKey(b), filters.order) ||
     direction * (a.year - b.year) ||
     direction * (sessionMonth(a.session) - sessionMonth(b.session)) ||
-    a.group.localeCompare(b.group, undefined, { numeric: true }) ||
-    compareTiers(a.variant ?? "", b.variant ?? "") ||
+    archivePaperGroup(a, storageKey).localeCompare(archivePaperGroup(b, storageKey), undefined, { numeric: true }) ||
+    compareTiers(archiveTier(a, profile), archiveTier(b, profile)) ||
     a.session.localeCompare(b.session),
   );
 }
@@ -137,6 +196,7 @@ export type ArchiveSelection = {
   legacy: boolean;
   modified: boolean;
   groupBy: "year" | "group";
+  family?: ArchiveFamily;
   filters: ArchiveFilters;
 };
 
@@ -144,11 +204,15 @@ export function defaultLegacyArchive(papers: PastPaper[]): boolean {
   return papers.some((paper) => paper.legacy) && !papers.some((paper) => !paper.legacy);
 }
 
-export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[]): ArchiveSelection {
+export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[], storageKey?: string, profile?: ArchiveFamilyProfile): ArchiveSelection {
   const spec = params.get("spec");
+  const oldTier = params.get("tier") ?? "";
+  const requestedFamily = params.get("format") ?? (profile?.kind === "cambridge" ? cambridgeGrade(oldTier) : (["linear","modular"].includes(oldTier.toLowerCase()) ? oldTier.toLowerCase() : undefined));
+  const family = profile?.families.find(option => option === requestedFamily) ?? profile?.defaultFamily;
   const legacy = spec === "legacy" || (spec !== "current" && defaultLegacyArchive(papers));
-  const modified = params.get("modified") === "1" && papers.some((p) => p.modified && Boolean(p.legacy) === legacy);
-  const scope = papers.filter((p) => Boolean(p.legacy) === legacy && Boolean(p.modified) === modified);
+  const pool = family && profile ? papers.filter(p => archiveFamily(p, profile.kind) === family) : papers;
+  const modified = params.get("modified") === "1" && pool.some((p) => p.modified && Boolean(p.legacy) === legacy);
+  const scope = pool.filter((p) => Boolean(p.legacy) === legacy && Boolean(p.modified) === modified);
   const group = params.get("paper") ?? "";
   const requestedSitting = params.get("session") ?? params.get("year") ?? "";
   const qualification = params.get("qualification");
@@ -160,24 +224,26 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
     /^\d{4}$/.test(requestedSitting)
       ? sittings.filter((key) => key.includes(requestedSitting)).sort((a, b) => compareArchiveSittings(a, b, "newest"))[0] ?? ""
       : "";
-  const variant = params.get("tier") ?? "";
+  const variant = profile?.kind === "cambridge" && cambridgeGrade(oldTier) ? oldTier.split(/\s+·\s+/).slice(1).join(" · ") : oldTier;
   return {
     legacy,
     modified,
     groupBy: params.get("view") === "paper" ? "group" : "year",
+    ...(family ? { family } : {}),
     filters: {
-      group: available.some((p) => p.group === group) ? group : "",
+      group: available.some((p) => archivePaperGroup(p, storageKey) === group) ? group : "",
       year,
-      variant: available.some((p) => p.variant === variant) ? variant : "",
+      variant: available.some((p) => archiveTier(p, profile) === variant) ? variant : "",
       ...(selectedLevel ? { qualification: selectedLevel } : {}),
       order: params.get("sort") === "oldest" ? "oldest" : "newest",
     },
   };
 }
 
-export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, filters }: ArchiveSelection, defaultLegacy = false): URL {
+export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, family, filters }: ArchiveSelection, defaultLegacy = false, defaultFamily?: ArchiveFamily): URL {
   const next = new URL(url);
   const changes: Record<string, string> = {
+    format: family && family !== defaultFamily ? family : "",
     spec: legacy ? "legacy" : defaultLegacy ? "current" : "",
     modified: modified ? "1" : "",
     view: groupBy === "group" ? "paper" : "",

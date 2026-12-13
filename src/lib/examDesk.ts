@@ -4,7 +4,7 @@ export type ExamEdition = {
   source: string; sha256: string; questions: ExamQuestion[];
 };
 
-export const pilotArchive = "/igcse/biology/cambridge/past-papers?session=June+2024";
+export const pilotArchive = "/igcse/biology/cambridge/past-papers?session=June+2024&format=a-star-g";
 const base = "https://www.cambridgeinternational.org/Images/";
 const choicePages = [2,2,2,2,3,3,3,3,4,4,5,5,6,6,7,7,7,7,8,8,8,9,9,9,9,10,10,10,10,11,12,12,13,14,14,15,15,16,16,16];
 // Heading offsets in PDF points from the top of each exact public PDF page.

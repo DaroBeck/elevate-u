@@ -2,6 +2,7 @@ import { addedQualifications } from "./qualificationAdditions";
 import { slugify } from "./subjects";
 import auditedSpecRepairs from "./paperArchives/spec-link-repairs.json";
 import sixthFormSpecifications from "./paperArchives/asa-specifications.json";
+import catalogueSpecEnrichments from "./paperArchives/catalogue-spec-enrichments.json";
 import publicSpecificationAdditions from "./paperArchives/public-specifications.json";
 // Links out to exam boards' own official specification / content overview
 // PDFs — we never download or rehost these ourselves (copyright), we just
@@ -1970,6 +1971,12 @@ function key(level: string, subjectSlug: string, boardCode: string): string {
   return `${level}/${subjectSlug}/${boardCode}`;
 }
 
+// These old AS route fallbacks point to A-Level-only AQA PDFs. Keep the
+// related resource available, but never pass it off as the AS specification.
+const relatedAqaALevelOnly = new Set(["accounting","art-and-design","bengali","design-and-technology",
+  "design-and-technology-fashion-and-textiles","drama-and-theatre","english-language-and-literature","environmental-science",
+  "hebrew-biblical","law","media-studies","music","philosophy","physical-education","politics"]);
+
 // Every specification document for a page, each with a display label. A
 // plain-string entry becomes one doc labelled with `fallbackLabel` (the
 // page supplies its level-appropriate wording, e.g. "AS Specification").
@@ -1985,11 +1992,17 @@ export function getSpecificationDocs(
     ?? (auditedSpecRepairs as Readonly<Record<string, SpecDoc[]>>)[route]
     ?? (publicSpecificationAdditions as Readonly<Record<string, SpecDoc[]>>)[route]
     ?? (sixthFormSpecifications as Readonly<Record<string, SpecDoc[]>>)[route];
-  if (additions?.length) return additions;
   const entry = specificationLinks[route];
-  if (!entry) return [];
-  if (typeof entry === "string") return [{ label: fallbackLabel, url: entry }];
-  return entry;
+  const relatedOnly = level === "as-level" && boardCode === "aqa" && relatedAqaALevelOnly.has(subjectSlug);
+  const base = additions?.length ? additions : typeof entry === "string" ? [{ label: relatedOnly ? "Related A Level specification (not the AS specification)" : fallbackLabel, url: entry }] : entry ?? [];
+  const enrichment = (catalogueSpecEnrichments as Readonly<Record<string, { primary?: SpecDoc[]; additional?: SpecDoc[] }>>)[route];
+  // Keep active syllabuses in view, without dropping future or older official material.
+  const seen = new Set<string>();
+  return [...(enrichment?.primary ?? []), ...base, ...(enrichment?.additional ?? [])].filter(doc => {
+    if (seen.has(doc.url)) return false;
+    seen.add(doc.url);
+    return true;
+  });
 }
 
 export function getContentOverviewUrl(
