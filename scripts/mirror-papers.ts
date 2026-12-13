@@ -195,12 +195,15 @@ async function main() {
     ...JSON.parse(readFileSync(mapPath, "utf8")),
     ...(existsSync(progressPath) ? JSON.parse(readFileSync(progressPath, "utf8")) : {}),
   };
-  const failures: Record<string, string> = {};
+  // Files that failed before (blocked or removed) are skipped unless --retry-failed.
+  const failurePath = path.join(workDir, "failures.json");
+  const failures: Record<string, string> = existsSync(failurePath) && !process.argv.includes("--retry-failed")
+    ? JSON.parse(readFileSync(failurePath, "utf8")) : {};
   const limit = Number(arg("limit") ?? Infinity);
   const concurrency = Number(arg("concurrency") ?? 6);
   // Alternate between websites so several boards are downloaded at once.
   const byHost = new Map<string, Job[]>();
-  for (const job of collectJobs(arg("only")).filter((job) => !map[job.url])) {
+  for (const job of collectJobs(arg("only")).filter((job) => !map[job.url] && !failures[job.url])) {
     const host = new URL(job.url).hostname;
     byHost.set(host, [...(byHost.get(host) ?? []), job]);
   }
@@ -220,6 +223,7 @@ async function main() {
   // Spread requests across hosts so no single board gets hammered.
   const lastHit = new Map<string, number>();
   let done = 0, copied = 0, next = 0;
+  const failedBefore = Object.keys(failures).length;
   async function worker() {
     while (next < jobs.length) {
       const job = jobs[next++];
@@ -241,13 +245,13 @@ async function main() {
       done++;
       if (done % 25 === 0 || done === jobs.length) {
         save();
-        console.log(`${done}/${jobs.length} — copied ${copied}, failed ${Object.keys(failures).length}`);
+        console.log(`${done}/${jobs.length} — copied ${copied}, failed ${Object.keys(failures).length - failedBefore}`);
       }
     }
   }
   await Promise.all(Array.from({ length: concurrency }, worker));
   save(true);
-  console.log(`Done. ${copied} copied, ${Object.keys(failures).length} failed (see .paper-mirror/failures.json).`);
+  console.log(`Done. ${copied} copied, ${Object.keys(failures).length - failedBefore} failed this run, ${Object.keys(failures).length} failed in all (see .paper-mirror/failures.json; --retry-failed tries them again).`);
   console.log("Commit src/lib/paperArchives/mirror/ and redeploy to serve the hosted copies.");
 }
 
