@@ -23,6 +23,7 @@ const fsmq: GradeBoundarySeries = {
   maxMark: 100,
   grades: ["A", "B", "C", "D", "E", "U"],
   sittings: [
+    { sitting: "June 2026", marks: [81, 74, 67, 60, 54, 0], source: ocr("760862-core-maths-extended-project-and-fsmq-grade-boundaries-june-2026") },
     { sitting: "June 2025", marks: [67, 60, 53, 47, 41, 0], source: ocr("739510-core-maths-extended-project-and-fsmq-grade-boundaries-june-2025") },
     { sitting: "June 2024", marks: [76, 68, 60, 53, 46, 0], source: ocr("714688-core-maths-extended-project-and-fsmq-grade-boundaries-june-2024") },
     { sitting: "June 2023", marks: [75, 67, 59, 52, 45, 0], source: ocr("690903-core-maths-extended-project-and-fsmq-grade-boundaries-june-2023") },
@@ -31,7 +32,7 @@ const fsmq: GradeBoundarySeries = {
     { sitting: "June 2020", unavailable: "No exam sat; no grade boundaries published." },
     { sitting: "June 2019", marks: [71, 63, 55, 48, 41, 0], source: ocr("552361-level-3-certificate-fsmq-extended-project-grade-boundaries-june-2019") },
   ],
-  summaryPdf: "/grade-boundaries/ocr-fsmq/additional-maths-2019-2025.pdf",
+  summaryPdf: "/grade-boundaries/ocr-fsmq/additional-maths-2019-2026.pdf",
 };
 
 const seriesByRoute: Readonly<Record<string, GradeBoundarySeries>> = {

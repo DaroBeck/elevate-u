@@ -8,9 +8,13 @@ test("OCR FSMQ archive keeps cancelled sittings distinct from historical boundar
   assert.ok(series);
   assert.equal(series.code, "6993/01");
   assert.equal(series.maxMark, 100);
-  assert.equal(series.sittings.length, 7);
+  assert.equal(series.sittings.length, 8);
   assert.deepEqual(series.sittings.filter(row => "unavailable" in row).map(row => row.sitting), ["June 2021", "June 2020"]);
   assert.deepEqual(series.sittings[0], {
+    sitting: "June 2026", marks: [81, 74, 67, 60, 54, 0],
+    source: "https://www.ocr.org.uk/Images/760862-core-maths-extended-project-and-fsmq-grade-boundaries-june-2026.pdf",
+  });
+  assert.deepEqual(series.sittings[1], {
     sitting: "June 2025", marks: [67, 60, 53, 47, 41, 0],
     source: "https://www.ocr.org.uk/Images/739510-core-maths-extended-project-and-fsmq-grade-boundaries-june-2025.pdf",
   });
