@@ -46,3 +46,27 @@ test("catalogue audit adds verified legacy originals and keeps active syllabuses
   const ccea = getExactPastPapers("gcse","biology","ccea")!;
   assert.equal(ccea.papers.filter(p=>p.legacy&&p.code?.startsWith("GBY")).length,9);
 });
+
+test("specific course downloads take priority over landing pages without losing transition syllabuses", async () => {
+  const { getSpecificationDocs } = await import("../src/lib/specifications");
+  for (const subject of ["english-literature", "history", "hospitality", "religious-studies"]) {
+    const docs = getSpecificationDocs("gcse", subject, "ccea");
+    assert.match(docs[0].url, /ccea\.org\.uk\/downloads\/docs\/Specifications\/GCSE\/.+-specification-Standard_0\.pdf$/);
+    assert.ok(docs.some(d => d.url.includes("/key-stage-4/")));
+  }
+  for (const stage of ["as-level", "a-level"]) {
+    assert.match(getSpecificationDocs(stage,"religious-studies","ccea")[0].url,/\/Specifications\/GCE\//);
+    assert.match(getSpecificationDocs(stage,"chinese","oxfordaqa")[0].url,/oxfordaqa-international-alevel-chinese-specification\.pdf$/);
+    const business=getSpecificationDocs(stage,"business","aqa");
+    assert.ok(business[0].label.includes("7131/7132"));
+    assert.ok(business[1].label.includes("7137/7138"));
+  }
+  assert.match(getSpecificationDocs("igcse","chinese-mandarin-foreign-language","edexcel")[0].url,/9781446944516-ig-chinese\.pdf$/);
+  const maths = getSpecificationDocs("igcse", "mathematics", "oxfordaqa");
+  assert.ok(maths[0].label.includes("9260") && maths[1].label.includes("9233"));
+  const comp = getSpecificationDocs("igcse", "computer-science", "oxfordaqa");
+  assert.ok(comp[0].label.includes("9210") && comp[1].label.includes("9212"));
+  assert.match(getSpecificationDocs("igcse","additional-mathematics","oxfordaqa")[0].url,/additional-mathematics-specification\.pdf$/);
+  assert.ok(!getSpecificationDocs("igcse","additional-mathematics","oxfordaqa").some(d=>d.url.endsWith("-xxxx/")));
+  assert.match(getSpecificationDocs("as-level","french","edexcel")[0].label,/AS course was withdrawn/);
+});

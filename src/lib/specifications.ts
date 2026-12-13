@@ -1,3 +1,4 @@
+import verifiedSpecificationDownloads from "./paperArchives/direct-specification-downloads.json";
 import { addedQualifications } from "./qualificationAdditions";
 import { slugify } from "./subjects";
 import auditedSpecRepairs from "./paperArchives/spec-link-repairs.json";
@@ -1977,6 +1978,8 @@ const relatedAqaALevelOnly = new Set(["accounting","art-and-design","bengali","d
   "design-and-technology-fashion-and-textiles","drama-and-theatre","english-language-and-literature","environmental-science",
   "hebrew-biblical","law","media-studies","music","philosophy","physical-education","politics"]);
 
+const withdrawnPearsonAS = new Set(["art-and-design","design-and-technology","drama-and-theatre","french","german","music","physical-education","spanish"]);
+
 // Every specification document for a page, each with a display label. A
 // plain-string entry becomes one doc labelled with `fallbackLabel` (the
 // page supplies its level-appropriate wording, e.g. "AS Specification").
@@ -1997,8 +2000,16 @@ export function getSpecificationDocs(
   const base = additions?.length ? additions : typeof entry === "string" ? [{ label: relatedOnly ? "Related A Level specification (not the AS specification)" : fallbackLabel, url: entry }] : entry ?? [];
   const enrichment = (catalogueSpecEnrichments as Readonly<Record<string, { primary?: SpecDoc[]; additional?: SpecDoc[] }>>)[route];
   // Keep active syllabuses in view, without dropping future or older official material.
+  const downloads = (verifiedSpecificationDownloads as Readonly<Record<string, SpecDoc[]>>)[route] ?? [];
+  const pearsonASWithdrawn = level === "as-level" && (boardCode === "edexcel" && withdrawnPearsonAS.has(subjectSlug) ||
+    boardCode === "edexcel-b" && subjectSlug === "economics");
+  const supportingPage = route === "igcse/additional-mathematics/oxfordaqa"
+    ? [{ label: "OxfordAQA Additional Mathematics (9234) course page", url: "https://www.oxfordaqa.com/qualification/international-gcse-additional-mathematics-9234/" }]
+    : pearsonASWithdrawn ? base.map(doc => /\.html?(?:[?#]|$)/i.test(doc.url)
+        ? { ...doc, label: "Pearson qualification information (this AS course was withdrawn)" } : doc)
+      : base;
   const seen = new Set<string>();
-  return [...(enrichment?.primary ?? []), ...base, ...(enrichment?.additional ?? [])].filter(doc => {
+  return [...downloads, ...(enrichment?.primary ?? []), ...supportingPage, ...(enrichment?.additional ?? [])].filter(doc => {
     if (seen.has(doc.url)) return false;
     seen.add(doc.url);
     return true;
