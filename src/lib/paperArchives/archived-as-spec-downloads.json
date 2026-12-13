@@ -1,0 +1,15 @@
+{
+  "a-level/art-and-design/edexcel": [{"label":"Pearson Edexcel A Level Art and Design (9AD0–9PY0), Issue 6 (PDF)","url":"https://qualifications.pearson.com/content/dam/pdf/A%20Level/Art%20and%20Design/2015/specification-and-sample-assessment-materials/gce-a-level-art-and-design-specification-issue-4.pdf"}],
+  "as-level/art-and-design/edexcel": [{"label":"Archived Edexcel AS Art and Design (all six 8-series endorsements), school-hosted PDF","url":"https://intranet.coloma.croydon.sch.uk/files/depts/specifications/Art%20~%20AS%20~%20Current%20~%20EDEXCEL%20~%208FA0.pdf"}],
+  "as-level/design-and-technology/aqa": [
+    {"label":"Archived AQA AS Product Design (7551), original specification (archive PDF)","url":"https://pastpapers.papacambridge.com/directories/AQA/AQA-pastpapers/upload/aqa-7551-sp-2017.pdf"},
+    {"label":"Archived AQA AS Fashion and Textiles (7561), original specification (archive PDF)","url":"https://pastpapers.papacambridge.com/directories/AQA/AQA-pastpapers/upload/aqa-7561-sp-2017.pdf"}
+  ],
+  "as-level/design-and-technology/edexcel": [{"label":"Archived Edexcel AS Product Design (8DT0), original specification (archive PDF)","url":"https://syllabus.papacambridge.com/directories/Pearson/Pearson-syllabus/upload/specification-gce-l3-as-in-design-and-technology.pdf"}],
+  "as-level/drama-and-theatre/edexcel": [{"label":"Archived Edexcel AS Drama and Theatre (8DR0), original specification (archive PDF)","url":"https://syllabus.papacambridge.com/directories/Pearson/Pearson-syllabus/upload/as-level_drama_spec.pdf"}],
+  "as-level/economics/edexcel-b": [{"label":"Archived Edexcel AS Economics B (8EB0), original specification (archive PDF)","url":"https://wearequrious.com/wp-content/uploads/past-papers/a-level/Edexcel-Economics-B-AS-Level-Specification.pdf"}],
+  "as-level/english-language-and-literature/aqa": [{"label":"Archived AQA AS English Language and Literature (7706), joint original AS/A specification (archive PDF)","url":"https://pastpapers.papacambridge.com/directories/AQA/AQA-pastpapers/upload/aqa-7706-7707-sp-2015.pdf#page=9"}],
+  "as-level/law/aqa": [{"label":"Archived AQA AS Law (7161), original specification (archive PDF)","url":"https://pastpapers.papacambridge.com/directories/AQA/AQA-pastpapers/upload/aqa-7161-sp-2017.pdf"}],
+  "as-level/music/edexcel": [{"label":"Archived Edexcel AS Music (8MU0), school-hosted PDF","url":"https://intranet.coloma.croydon.sch.uk/files/depts/specifications/Music%20~%20AS%20~%20Current%20~%20EDEXCEL%20~%208MU0.pdf"}],
+  "as-level/spanish/edexcel": [{"label":"Archived Edexcel AS Spanish (8SP0), original specification (archive PDF)","url":"https://www.lisabeta.co.uk/uploads/1/5/6/6/15665070/edexcel_8sp0_as_spanish_specification_2016.pdf"}]
+}

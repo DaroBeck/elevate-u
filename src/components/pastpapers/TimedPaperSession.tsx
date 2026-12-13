@@ -52,12 +52,12 @@ const secondaryButton = "min-h-10 rounded-lg border border-[var(--surface-border
 const resourceClass = "flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] bg-primary px-3 py-2 text-sm font-medium hover:border-accent/60 hover:text-accent";
 const selectClass = "min-h-10 w-full rounded-lg border border-[var(--surface-border)] bg-primary px-2.5 text-sm text-foreground";
 
-function publicDoc(label: string, value: string): PaperDocument | undefined {
+function publicDoc(label: string, value: string, outboundOnly = false): PaperDocument | undefined {
   try {
     const url = new URL(value);
     if (url.protocol !== "https:" || url.username || url.password) return;
     // Only frame official public PDFs. Never pass catalogue URLs through a proxy.
-    return { label, url: url.href, inline: Boolean(officialPaperLink(url.href)) && /\.pdf$/i.test(url.pathname) };
+    return { label, url: url.href, inline: !outboundOnly && Boolean(officialPaperLink(url.href)) && /\.pdf$/i.test(url.pathname) };
   } catch { /* An invalid or non-public document link is not embeddable. */ }
 }
 
@@ -97,7 +97,7 @@ export function TimedPaperSession({
   const [layout, setLayout] = useState(() => loadLayout(layoutKey));
   const hasPublishedTime = paperTimerSeconds(paper.durationMinutes, "", 0) > 0;
   const duration = extraPercent === null ? 0 : paperTimerSeconds(paper.durationMinutes, customMinutes, extraPercent);
-  const question = paper.questionPaper && publicDoc(paper.assessmentType === "free-response" ? "Free-response questions" : "Question paper", paper.questionPaper);
+  const question = paper.questionPaper && publicDoc(paper.assessmentType === "free-response" ? "Free-response questions" : "Question paper", paper.questionPaper, paper.questionPaperOutboundOnly);
   const allDocuments = new Map<string, PaperDocument>();
   if (question) allDocuments.set(question.url, question);
   for (const extra of paper.extras ?? []) {

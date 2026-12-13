@@ -70,3 +70,45 @@ test("specific course downloads take priority over landing pages without losing 
   assert.ok(!getSpecificationDocs("igcse","additional-mathematics","oxfordaqa").some(d=>d.url.endsWith("-xxxx/")));
   assert.match(getSpecificationDocs("as-level","french","edexcel")[0].label,/AS course was withdrawn/);
 });
+
+test("verified Pearson IAL variants stay separate, in the right stage, and outbound-only", () => {
+  const as = getExactPastPapers("as-level", "mathematics", "edexcel-ial")!;
+  const a = getExactPastPapers("a-level", "mathematics", "edexcel-ial")!;
+  const further = getExactPastPapers("a-level", "further-mathematics", "edexcel-ial")!;
+  const variants = [...as.papers, ...a.papers, ...further.papers].filter(p => p.questionPaperOutboundOnly);
+  assert.equal(variants.length, 9);
+  assert.equal(new Set(variants.map(p => p.questionPaper)).size, 8);
+  assert.ok(variants.every(p => p.questionPaper?.startsWith("https://qualifications.pearson.com/")));
+  assert.ok(as.papers.some(p => p.code === "WMA11/01A" && p.qualificationLevel === "as-level"));
+  assert.ok(as.papers.some(p => p.code === "WMA11/01R" && p.session === "June 2024"));
+  assert.ok(a.papers.some(p => p.code === "WMA13/01A" && p.qualificationLevel === "a-level"));
+  assert.ok(further.papers.some(p => p.code === "WFM02/01A"));
+});
+
+test("IB lists only verified levels while linking each named language to its shared guide", async () => {
+  const { examBoardsFor, resolveSubjectForLevel, allSubjectsForLevel, slugify } = await import("../src/lib/subjects");
+  for (const name of ["Food Science and Technology","Bemba A Literature","Sinhala A Literature","Arabic ab initio","Hebrew B"]) {
+    assert.deepEqual(examBoardsFor("ib",name).map(b=>b.code),["sl"],name);
+    assert.ok(getSpecificationDocs("ib",slugify(name),"sl").some(d=>/\.pdf/i.test(d.url)),name);
+  }
+  assert.deepEqual(examBoardsFor("ib","French B").map(b=>b.code),["sl","hl"]);
+  assert.deepEqual(examBoardsFor("ib","Latin").map(b=>b.code),["sl","hl"]);
+  assert.equal(resolveSubjectForLevel("ib","swahili-a-literature"),"Kiswahili A Literature");
+  assert.equal(resolveSubjectForLevel("ib","information-technology-in-a-global-society-itgs"),undefined);
+  assert.equal(resolveSubjectForLevel("ib","tigrinya-a-literature"),undefined);
+  assert.equal(getSpecificationDocs("ib","food-science-and-technology","hl").length,0);
+  const all=allSubjectsForLevel("ib");
+  assert.equal(new Set(all.map(slugify)).size,all.length);
+  assert.ok(all.length>150);
+  assert.ok(getSpecificationDocs("ib","english-a-literature","hl")[0].label.startsWith("Shared IB framework"));
+  assert.equal(getExactPastPapers("ib","english-a-literature","hl")?.papers.length,0);
+});
+
+test("Edexcel AS Art and Design links the standalone 8-series specification", () => {
+  const as=getSpecificationDocs("as-level","art-and-design","edexcel");
+  const full=getSpecificationDocs("a-level","art-and-design","edexcel");
+  assert.match(as[0].url,/8FA0\.pdf$/);
+  assert.match(full[0].url,/gce-a-level-art-and-design-specification-issue-4\.pdf$/);
+  assert.notEqual(as[0].url,full[0].url);
+  assert.match(getSpecificationDocs("as-level","english-language-and-literature","aqa")[0].url,/7706-7707/);
+});

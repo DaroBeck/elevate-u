@@ -1,4 +1,5 @@
 import { addedQualifications } from "./qualificationAdditions";
+import { findIbNamedLanguage, ibNamedLanguageGroups } from "./ibLanguageRoutes";
 
 export type Level =
   | "gcse"
@@ -1457,21 +1458,8 @@ export const ibGroups: { name: string; subjects: IbSubject[] }[] = [
   {
     name: "Other IB Subjects (Limited Availability)",
     subjects: [
-      { name: "Information Technology in a Global Society (ITGS)", levels: SLHL },
       { name: "Marine Science", levels: SL },
-      { name: "Amharic A Literature", levels: SLHL },
-      { name: "Armenian A Literature", levels: SLHL },
-      { name: "Bemba A Literature", levels: SLHL },
-      { name: "Burmese A Literature", levels: SLHL },
-      { name: "Filipino A Literature", levels: SLHL },
-      { name: "Khmer A Literature", levels: SLHL },
-      { name: "Mongolian A Literature", levels: SLHL },
-      { name: "Nepali A Literature", levels: SLHL },
-      { name: "Sinhala A Literature", levels: SLHL },
-      { name: "Swahili A Literature", levels: SLHL },
-      { name: "Tigrinya A Literature", levels: SLHL },
-      { name: "Urdu A Literature", levels: SLHL },
-      { name: "Food Science and Technology", levels: SLHL },
+      { name: "Food Science and Technology", levels: SL },
     ],
   },
 ];
@@ -1482,6 +1470,8 @@ ibGroups.push({
     name: row.subject, levels: [row.board.code as IbLevelCode],
   })),
 });
+
+ibGroups.push(...ibNamedLanguageGroups);
 
 export const ibSubjects: string[] = ibGroups.flatMap((group) =>
   group.subjects.map((subject) => subject.name),
@@ -1582,6 +1572,10 @@ export function resolveSubjectForLevel(
   slug: string,
 ): string | undefined {
   if (slug === slugify(OTHER_SUBJECTS_LABEL)) return OTHER_SUBJECTS_LABEL;
+  if (level === "ib") {
+    const language = findIbNamedLanguage(slug);
+    if (language) return language.name;
+  }
   return allSubjectsForLevel(level).find((subject) => slugify(subject) === slug);
 }
 

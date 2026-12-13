@@ -1,4 +1,4 @@
-import type { PastPaper, SubjectPastPapers } from "../pastPapers";
+import { pastPaperKey, type PastPaper, type SubjectPastPapers } from "../pastPapers";
 
 const caBase = "https://www.cambridgeinternational.org/Images/";
 type CambridgeSpecimen = [paper: number, question: number, scheme: number | null, minutes: number, marks: number, tier?: "Core" | "Extended"];
@@ -127,6 +127,20 @@ const previousEnglish: PastPaper[] = (["F","H"] as const).map(tier => {
 
 export function fillVerifiedPaperAttachments(key: string, archive?: SubjectPastPapers): SubjectPastPapers | undefined {
   if (!archive) return archive;
+  const variants = ialKnownVariants[key];
+  if (variants) {
+    const byUrl = new Map(variants.map(row => {
+      const paper = pearsonIalVariant(row);
+      return [paper.questionPaper, paper] as const;
+    }));
+    return { ...archive, papers: archive.papers.map(paper => {
+      const verified = byUrl.get(paper.questionPaper);
+      if (!verified || paper.code === verified.code && paper.questionPaperOutboundOnly) return paper;
+      return {
+        ...paper, ...verified, savedProgressKey: pastPaperKey(paper),
+      };
+    }) };
+  }
   if (key === "gcse/mathematics/ocr") return { ...archive, papers: archive.papers.map(p =>
     p.session === "November 2016" && p.code === "J567/03" && !p.markScheme
       // OCR's slug incorrectly says Foundation; its cover verifies Higher J567/03.
@@ -174,7 +188,47 @@ const wjecGce: PastPaper[] = wjecOldModules.map(([code,module,title])=>({
   questionPaper:revisionMaths+`s16-${code}-01.pdf`, questionPaperLabel:"Question Paper (archive)",
   ...(code==="0983"?{markScheme:revisionMaths+"s16-mathematics---0983-01-gce-maths-s1-ms-summ1-ms.pdf",markSchemeLabel:"Mark Scheme (archive)"}:{}),
 }));
+const ialMathsBase = "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/Mathematics/2018/Exam-materials/";
+type IalMathsRow = [unit: string, label: string, variant: "01A" | "01R", date: string, supportDate: string];
+function pearsonIalVariant([unit,label,variant,date,supportDate]: IalMathsRow): PastPaper {
+  const year = Number(date.slice(0,4));
+  const file = `${unit.toLowerCase()}-${variant.toLowerCase()}`;
+  return {
+    year, session: `June ${year}`, title: `${label} (${variant})`, group: label.slice(label.lastIndexOf(" ") + 1),
+    code: `${unit}/${variant}`, kind:"past",
+    questionPaper: `${ialMathsBase}${file}-que-${date}.pdf`,
+    markScheme: `${ialMathsBase}${file}-rms-${supportDate}.pdf`,
+    examinerReport: `${ialMathsBase}${file}-pef-${supportDate}.pdf`,
+    questionPaperOutboundOnly: true,
+  };
+}
+const ialAsMaths: IalMathsRow[] = [
+  ["WMA11","Pure Mathematics P1","01A","20250509","20250814"],
+  ["WMA12","Pure Mathematics P2","01A","20250514","20250814"],
+  ["WMA11","Pure Mathematics P1","01R","20240510","20240815"],
+  ["WMA12","Pure Mathematics P2","01R","20240515","20240815"],
+];
+const ialMechanics: IalMathsRow = ["WME02","Mechanics M2","01A","20250603","20250814"];
+const ialAMaths: IalMathsRow[] = [
+  ["WMA13","Pure Mathematics P3","01A","20250530","20250814"],
+  ["WMA14","Pure Mathematics P4","01A","20250606","20250814"],
+  ialMechanics,
+];
+const ialFurtherMaths: IalMathsRow[] = [
+  ["WFM02","Further Pure Mathematics FP2","01A","20250604","20250814"],
+  ialMechanics,
+];
+
+const ialKnownVariants: Readonly<Record<string, IalMathsRow[]>> = {
+  "as-level/mathematics/edexcel-ial": ialAsMaths,
+  "a-level/mathematics/edexcel-ial": ialAMaths,
+  "a-level/further-mathematics/edexcel-ial": ialFurtherMaths,
+};
+
 export const cataloguePaperEnrichments: Readonly<Record<string, SubjectPastPapers>> = {
+  "as-level/mathematics/edexcel-ial": { papers: ialAsMaths.map(pearsonIalVariant) },
+  "a-level/mathematics/edexcel-ial": { papers: ialAMaths.map(pearsonIalVariant) },
+  "a-level/further-mathematics/edexcel-ial": { papers: ialFurtherMaths.map(pearsonIalVariant) },
   "gcse/mathematics/ccea": { papers: cceaMaths.map(([year, unit, file, bundled]) => ({
     year, session:`June ${year}`, title:`Unit T${unit} · Higher calculator`, group:`Unit T${unit}`, code:`GMT${unit}1`,
     legacy:true, kind:"past", variant:"Higher", durationMinutes:120, maxMarks:100,

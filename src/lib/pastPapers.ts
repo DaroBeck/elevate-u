@@ -52,6 +52,10 @@ export type PastPaper = {
   questionPaperLabel?: string;
   markSchemeLabel?: string;
   questionPaper?: string;
+  // A verified publisher link; use a new browser tab, not an embedded copy.
+  questionPaperOutboundOnly?: boolean;
+  // Retains browser progress when a verified code correction changes the display metadata.
+  savedProgressKey?: string;
   markScheme?: string;
   examinerReport?: string;
   // Any extra files that come with the paper (formulae sheet, insert, etc.).
@@ -92,6 +96,7 @@ export type SubjectPastPapers = {
 // particular a modified paper shares its code + session with the standard
 // version, so the key also folds in the title, variant and modified flag.
 export function pastPaperKey(paper: PastPaper): string {
+  if (paper.savedProgressKey) return paper.savedProgressKey;
   return [
     paper.year,
     paper.session,

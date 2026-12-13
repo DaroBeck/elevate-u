@@ -1,5 +1,6 @@
 import type { SubjectPastPapers } from "../pastPapers";
 import { ibGroups, slugify } from "../subjects";
+import { findIbNamedLanguage } from "../ibLanguageRoutes";
 
 const curriculum = "https://www.ibo.org/programmes/diploma-programme/curriculum/";
 const groupPaths = [
@@ -14,6 +15,14 @@ const core = {
 } as const;
 
 export function getIbAssessmentGuide(subject: string, level: string): SubjectPastPapers | undefined {
+  const language = findIbNamedLanguage(subject);
+  if (language) {
+    if (!language.levels.some(code => code === level)) return undefined;
+    const path = language.sharedGuide.startsWith("language-a-") ? "language-and-literature/" : "language-acquisition/";
+    return { papers: [], archiveNote: "This language and level appear in the IB subject list. No language-specific past paper is linked here. Availability varies by school; the IB guide describes the shared assessment framework.", source: {
+      label: "IB curriculum and assessment guidance", url: curriculum + path,
+    } };
+  }
   const index = ibGroups.findIndex((group) =>
     group.subjects.some((item) => slugify(item.name) === subject && item.levels.some((code) => code === level)),
   );
@@ -23,15 +32,9 @@ export function getIbAssessmentGuide(subject: string, level: string): SubjectPas
     return { papers: [], archiveNote: coreGuide[1], source: { label: "IB official DP core guidance", url: curriculum + "dp-core/" + coreGuide[0] } };
   }
   if (subject === "marine-science") {
-    return { papers: [], archiveNote: "This school-based syllabus was offered at SL. The IB guide lists its final assessment as 2025. No public examination paper is linked here.", source: {
-      label: "IB Marine Science SL guide",
-      url: "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/marine-science-guide-sbs-last-assessment-2025.pdf",
-    } };
-  }
-  if (subject === "information-technology-in-a-global-society-itgs") {
-    return { papers: [], archiveNote: "Information Technology in a Global Society was replaced by Digital Society. No public ITGS question paper is linked here.", source: {
-      label: "IB Diploma Programme subject list",
-      url: "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/all-dp-subjects-list-en.pdf",
+    return { papers: [], archiveNote: "Marine Science is an SL school-based syllabus. The current guide applies from first assessment 2026. No public examination paper is linked here.", source: {
+      label: "IB Marine Science school-based subject information",
+      url: curriculum + "other-dp-subjects-offered-by-the-ib/",
     } };
   }
   const area = groupPaths[index];

@@ -1,3 +1,4 @@
+import { officialIbSubjectList } from "@/lib/ibLanguageRoutes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -85,13 +86,17 @@ export default async function LevelPage({
           IB Subjects
         </h1>
         <p className="mt-2 text-sm text-secondary sm:text-base">
-          Choose a subject, then pick Standard Level (SL) or Higher Level (HL).
+          Pick Standard Level (SL), Higher Level (HL) or a DP Core component. School-based subjects and named languages are not available at every school.
         </p>
+        <div className="mt-4 flex flex-wrap gap-3 text-sm font-medium text-accent">
+          <a href="#ib-named-languages" className="hover:underline">Browse named languages</a>
+          <a href={officialIbSubjectList} target="_blank" rel="noopener noreferrer" className="hover:underline">Official IB subject and level list</a>
+        </div>
 
         <div className="mt-8 space-y-8">
-          {ibGroups.map((group) => (
-            <section key={group.name}>
-              <h2 className="text-lg font-bold text-foreground">{group.name}</h2>
+          {ibGroups.map((group) => {
+            const namedLanguageGroup = group.name.startsWith("Named languages:");
+            const list = (
               <ul className="mt-3 flex flex-col divide-y divide-white/10 rounded-2xl border border-white/10">
                 {group.subjects.map((subject) => {
                   const slug = slugify(subject.name);
@@ -132,8 +137,23 @@ export default async function LevelPage({
                   );
                 })}
               </ul>
-            </section>
-          ))}
+            );
+            return namedLanguageGroup ? (
+              <details key={group.name} id={group.name.includes("— Literature") ? "ib-named-languages" : undefined}
+                className="scroll-mt-36 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
+                <summary className="cursor-pointer text-sm font-bold text-foreground">
+                  {group.name.replace("Named languages: ", "")}
+                  <span className="ml-2 text-xs font-medium text-secondary">{group.subjects.length} subjects</span>
+                </summary>
+                {list}
+              </details>
+            ) : (
+              <section key={group.name}>
+                <h2 className="text-lg font-bold text-foreground">{group.name}</h2>
+                {list}
+              </section>
+            );
+          })}
         </div>
       </div>
     );

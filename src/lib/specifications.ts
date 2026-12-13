@@ -1,3 +1,5 @@
+import archivedAsSpecificationDownloads from "./paperArchives/archived-as-spec-downloads.json";
+import { findIbNamedLanguage, officialIbSubjectList } from "./ibLanguageRoutes";
 import verifiedSpecificationDownloads from "./paperArchives/direct-specification-downloads.json";
 import { addedQualifications } from "./qualificationAdditions";
 import { slugify } from "./subjects";
@@ -1990,6 +1992,17 @@ export function getSpecificationDocs(
   fallbackLabel = "Specification",
 ): SpecDoc[] {
   const route = key(level, subjectSlug, boardCode);
+  if (level === "ib") {
+    const language = findIbNamedLanguage(subjectSlug);
+    if (language) {
+      if (!language.levels.some(code => code === boardCode)) return [];
+      const docs = getSpecificationDocs("ib", language.sharedGuide, boardCode)
+        .map(doc => ({ ...doc, label: `Shared IB framework: ${doc.label}` }));
+      return [...docs, { label: "IB official language and level list", url: officialIbSubjectList }];
+    }
+    if (["tigrinya-a-literature", "information-technology-in-a-global-society-itgs"].includes(subjectSlug) ||
+        subjectSlug === "food-science-and-technology" && boardCode === "hl") return [];
+  }
   const additions = addedQualifications.find(row =>
     row.level === level && slugify(row.subject) === subjectSlug && row.board.code === boardCode)?.docs
     ?? (auditedSpecRepairs as Readonly<Record<string, SpecDoc[]>>)[route]
@@ -2000,6 +2013,7 @@ export function getSpecificationDocs(
   const base = additions?.length ? additions : typeof entry === "string" ? [{ label: relatedOnly ? "Related A Level specification (not the AS specification)" : fallbackLabel, url: entry }] : entry ?? [];
   const enrichment = (catalogueSpecEnrichments as Readonly<Record<string, { primary?: SpecDoc[]; additional?: SpecDoc[] }>>)[route];
   // Keep active syllabuses in view, without dropping future or older official material.
+  const archivedAs = (archivedAsSpecificationDownloads as Readonly<Record<string, SpecDoc[]>>)[route] ?? [];
   const downloads = (verifiedSpecificationDownloads as Readonly<Record<string, SpecDoc[]>>)[route] ?? [];
   const pearsonASWithdrawn = level === "as-level" && (boardCode === "edexcel" && withdrawnPearsonAS.has(subjectSlug) ||
     boardCode === "edexcel-b" && subjectSlug === "economics");
@@ -2009,7 +2023,7 @@ export function getSpecificationDocs(
         ? { ...doc, label: "Pearson qualification information (this AS course was withdrawn)" } : doc)
       : base;
   const seen = new Set<string>();
-  return [...downloads, ...(enrichment?.primary ?? []), ...supportingPage, ...(enrichment?.additional ?? [])].filter(doc => {
+  return [...downloads, ...archivedAs, ...(enrichment?.primary ?? []), ...supportingPage, ...(enrichment?.additional ?? [])].filter(doc => {
     if (seen.has(doc.url)) return false;
     seen.add(doc.url);
     return true;
