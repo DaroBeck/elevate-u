@@ -46,9 +46,9 @@ test("paper controls preserve AS and full paper numbers, series, specimens and t
 });
 
 test("a leaf changes both parent states and a module toggles all descendants", () => {
-  const module = outline("a-level", "biology", "ocr-a")[0].groups[1];
-  const moduleIds = module.topics.flatMap(bankLeafIds);
-  const cellIds = bankLeafIds(module.topics[0]);
+  const topicGroup = outline("a-level", "biology", "ocr-a")[0].groups[1];
+  const moduleIds = topicGroup.topics.flatMap(bankLeafIds);
+  const cellIds = bankLeafIds(topicGroup.topics[0]);
   let selected = toggleBankSelection([cellIds[0]], new Set());
   assert.equal(bankSelectionState(cellIds, selected), "mixed");
   assert.equal(bankSelectionState(moduleIds, selected), "mixed");
