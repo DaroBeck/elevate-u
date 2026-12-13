@@ -216,6 +216,7 @@ export default async function SubjectContentPage({
             storageKey={`${level}/${subject}/${board}`}
             relatedLink={relatedLink}
             pilot={hasVerifiedArchive}
+            examDeskEnabled={isClerkConfigured}
             studySubject={studySubject}
           />
         </>

@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { extraTimeOptions, formatClock, paperTimerSeconds, secondsRemaining } from "@/lib/paperPractice";
 import { pastPaperKey, type PastPaper } from "@/lib/pastPapers";
 import { officialPaperLink, type StudySubject } from "@/lib/studyWorkspace";
+import { examDeskHref } from "@/lib/examDesk";
 import { PaperDocumentPane, type PaperDocument } from "./PaperDocumentPane";
 
 type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number };
@@ -49,14 +50,16 @@ function ResourceLink({ url, children }: { url: string; children: React.ReactNod
 }
 
 export function TimedPaperSession({
-  paper, storageKey, subject, onClose, onRemember,
+  paper, storageKey, subject, examDeskEnabled, onClose, onRemember,
 }: {
   paper: PastPaper;
   storageKey: string;
   subject?: StudySubject;
+  examDeskEnabled?: boolean;
   onClose: () => void;
   onRemember?: (started: boolean) => void;
 }) {
+  const deskLink = examDeskEnabled ? examDeskHref(storageKey, paper.questionPaper) : undefined;
   const key = `elevateu:paper-attempt:${storageKey}:${pastPaperKey(paper)}`;
   const titleId = useId();
   const notesId = useId();
@@ -229,6 +232,7 @@ export function TimedPaperSession({
             </section>
 
             <div className="grid gap-2">
+              {deskLink && <Link href={deskLink} className={resourceClass + " border-accent/45 text-accent"} onClick={() => dialog.current?.close()}><BookOpen className="size-4" aria-hidden="true" />Open Interactive Exam Desk</Link>}
               {markScheme && <ResourceLink url={markScheme.url}>{markScheme.label}</ResourceLink>}
               {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
               {question && <ResourceLink url={question.url}>{question.inline ? "View PDF in browser" : "Open question paper in browser"}</ResourceLink>}

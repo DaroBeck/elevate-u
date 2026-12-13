@@ -31,12 +31,14 @@ export function PastPapersView({
   storageKey,
   relatedLink,
   pilot = false,
+  examDeskEnabled = false,
   studySubject,
 }: {
   data: SubjectPastPapers | null;
   storageKey: string;
   relatedLink?: { href: string; label: string };
   pilot?: boolean;
+  examDeskEnabled?: boolean;
   studySubject?: StudySubject;
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("year");
@@ -370,7 +372,7 @@ export function PastPapersView({
           </p>
         )}
         {mistakeDialog}
-        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} onRemember={(started) => rememberAttempt(activePaper, started)} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
+        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} onRemember={(started) => rememberAttempt(activePaper, started)} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }
