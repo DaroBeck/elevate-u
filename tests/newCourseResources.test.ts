@@ -3,9 +3,11 @@ import { test } from "node:test";
 import { getExactPastPapers, getPastPapers } from "../src/lib/paperCatalog";
 import { getSpecificationDocs } from "../src/lib/specifications";
 
-test("CCEA official archives are collections, not mislabeled exam sessions", () => {
+test("CCEA official collections stay separate from individually verified exam sittings", () => {
   const gcse = getExactPastPapers("gcse", "biology", "ccea")!;
-  assert.ok(gcse.papers.every(p => p.legacy && p.kind === "past" && !p.questionPaper?.endsWith(".zip")));
+  assert.ok(gcse.papers.every(p => (p.kind === undefined || p.kind === "past") && /^(June|November) \d{4}$/.test(p.session) && !p.questionPaper?.endsWith(".zip")));
+  assert.ok(gcse.papers.some(p => p.legacy));
+  assert.ok(gcse.papers.some(p => !p.legacy && p.session === "June 2025" && p.code === "GBL11"));
   assert.equal(gcse.source?.url, "https://apps.ccea.org.uk/pastpapers/GCSE/biology/biology-gcse.zip");
   assert.ok(gcse.collections?.some(x => x.label.includes("specimen")));
   const as = getExactPastPapers("as-level", "biology", "ccea")!;
