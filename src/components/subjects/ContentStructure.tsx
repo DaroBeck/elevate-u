@@ -3,9 +3,11 @@
 import { useUser } from "@clerk/nextjs";
 import { ArrowUpRight, ChevronDown, FileText, LockKeyhole, Settings2 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { Block } from "@/lib/contentOverview";
 import { isStaffRole } from "@/lib/roles";
+import type { CourseOverviewVariant } from "@/lib/courseOverview/model";
+import { CourseOverviewPanel } from "./CourseOverviewPanel";
 import { ContentBlocks } from "@/components/subjects/ContentBlocks";
 
 export type SpecChip = { label: string; href?: string; kind: "link" | "content" };
@@ -14,19 +16,24 @@ const pill =
   "flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-secondary transition-colors hover:border-accent hover:text-accent";
 
 // Renders the "Course Content Structure and Overview" chips. Spec / grade
-// boundary chips are plain links; the "Content Overview" chip is a toggle that
-// expands an inline, staff-authored HTML embed below the row.
+// boundary chips are plain links; Course Overview expands the structured
+// guide and any staff-authored material without leaving the subject page.
 export function ContentStructure({
   chips,
   blocks,
+  variants,
+  startOpen = false,
   manage,
 }: {
   chips: SpecChip[];
   blocks: Block[];
+  variants?: CourseOverviewVariant[];
+  startOpen?: boolean;
   manage?: { level: string; subject: string; board: string };
 }) {
-  const [open, setOpen] = useState(false);
-  const hasOverview = blocks.length > 0;
+  const [open, setOpen] = useState(startOpen);
+  const panelId = useId();
+  const hasOverview = blocks.length > 0 || Boolean(variants?.length);
 
   return (
     <div>
@@ -54,7 +61,8 @@ export function ContentStructure({
                 type="button"
                 onClick={() => setOpen((o) => !o)}
                 aria-expanded={open}
-                className={pill}
+                aria-controls={panelId}
+                className={pill + " aria-expanded:border-accent/50 aria-expanded:bg-accent/10 aria-expanded:text-accent"}
               >
                 <FileText className="size-4" aria-hidden="true" />
                 {chip.label}
@@ -86,10 +94,11 @@ export function ContentStructure({
           <StaffEditLink {...manage} />
         </div>
       )}
-      {open && hasOverview && (
-        <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-6">
+      {hasOverview && (
+        <div id={panelId} hidden={!open} className="mt-4 rounded-2xl border border-[var(--surface-border)] bg-primary-light p-3 sm:p-6">
           {manage && <StaffEditLink {...manage} />}
-          <ContentBlocks blocks={blocks} />
+          {variants?.length ? <CourseOverviewPanel variants={variants} /> : null}
+          {blocks.length > 0 && <div className={variants?.length ? "mt-6 border-t border-[var(--surface-border)] pt-4" : undefined}><ContentBlocks blocks={blocks} /></div>}
         </div>
       )}
     </div>
@@ -115,7 +124,7 @@ function StaffEditLink({
       className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1.5 text-sm font-semibold text-accent hover:bg-accent/20 transition-colors"
     >
       <Settings2 className="size-4" aria-hidden="true" />
-      Edit content overview
+      Edit course overview
     </Link>
   );
 }

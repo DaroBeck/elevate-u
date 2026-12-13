@@ -23,6 +23,7 @@ import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
 import { contentTypes } from "@/lib/subjectContent";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
+import { getCourseOverview } from "@/lib/courseOverview";
 import { getContentOverviewBlocks } from "@/lib/contentOverviewStore";
 import {
   ContentStructure,
@@ -72,10 +73,12 @@ export async function generateMetadata({
 
 export default async function SubjectBoardPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ level: string; subject: string; board: string }>;
+  searchParams: Promise<{ overview?: string | string[] }>;
 }) {
-  const { level, subject, board } = await params;
+  const [{ level, subject, board }, query] = await Promise.all([params, searchParams]);
   if (!isLevel(level)) notFound();
 
   const subjectName = resolveSubjectForLevel(level, subject);
@@ -182,7 +185,7 @@ export default async function SubjectBoardPage({
 
   const chips: SpecChip[] = [
     ...specChips.map((chip) => ({ ...chip, kind: "link" as const })),
-    { label: "Content Overview", kind: "content" },
+    { label: "Course Overview", kind: "content" },
     { label: "Grade Boundaries", href: gradeBoundariesHref, kind: "link" },
   ];
   const cardStyle = "flex flex-col rounded-2xl border p-5";
@@ -219,11 +222,13 @@ export default async function SubjectBoardPage({
           id="content-structure-heading"
           className="text-lg font-bold text-foreground"
         >
-          Course Content Structure and Overview
+          Specification and assessment
         </h2>
         <ContentStructure
           chips={chips}
           blocks={contentBlocks}
+          variants={getCourseOverview(level, subject, board)}
+          startOpen={query.overview === "1"}
           manage={isClerkConfigured ? { level, subject, board } : undefined}
         />
       </section>
