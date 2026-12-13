@@ -52,6 +52,7 @@ import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
 import { ocrFsmq } from "./paperArchives/ocrFsmq";
 import { aqaFurtherMaths } from "./paperArchives/aqaFurtherMaths";
 import { wjecAdditionalMaths } from "./paperArchives/wjecAdditionalMaths";
+import { addVerifiedTimings } from "./paperArchives/verifiedPaperTimings";
 
 // Papers are managed in the database via the staff back-office; this static
 // map is kept as an optional fallback/seed source.
@@ -158,7 +159,7 @@ export function getExactPastPapers(
   boardCode: string,
 ): SubjectPastPapers | undefined {
   const key = `${level}/${subjectSlug}/${boardCode}`;
-  const archive = mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]));
+  const archive = addVerifiedTimings(key, mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key])));
   if (archive && level === "as-level" && boardCode === "aqa" && withdrawnAqaAS.has(subjectSlug)) {
     archive.archiveNote = "AQA withdrew this AS qualification in 2021. No public question-paper PDFs were verified for it. The separate A Level archive is linked below.";
   }

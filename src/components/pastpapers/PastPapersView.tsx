@@ -94,6 +94,7 @@ export function PastPapersView({
     const url = new URL(window.location.href);
     if (started) url.searchParams.set("attempt", pastPaperKey(paper));
     else url.searchParams.delete("attempt");
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
     recordStudyVisit(studySubject, url.pathname + url.search, started ? paper.title : "Past Papers", true);
   }
 
@@ -369,7 +370,7 @@ export function PastPapersView({
           </p>
         )}
         {mistakeDialog}
-        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} onRemember={(started) => rememberAttempt(activePaper, started)} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
+        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} onRemember={(started) => rememberAttempt(activePaper, started)} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }

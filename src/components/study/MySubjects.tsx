@@ -1,41 +1,94 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookmarkMinus } from "lucide-react";
+import { ArrowDown, ArrowRight, Bookmark, BookmarkMinus, Compass, NotebookPen, Play, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { levelLabels, type Level } from "@/lib/subjects";
 import { studyResumeHref } from "@/lib/studyWorkspace";
 import { toggleStudySubject, useStudy } from "./studyStorage";
+
+const browseLevels = [
+  ["gcse", "UK secondary qualifications"],
+  ["igcse", "International GCSE qualifications"],
+  ["o-level", "Cambridge O Level"],
+  ["as-level", "Advanced Subsidiary qualifications"],
+  ["a-level", "Advanced Level qualifications"],
+  ["ib", "International Baccalaureate"],
+  ["ap", "Advanced Placement"],
+  ["level-2", "Additional Level 2 qualifications"],
+  ["level-3", "Additional Level 3 qualifications"],
+] as const satisfies readonly (readonly [Level, string])[];
 
 export function MySubjects() {
   const { subjects, recent } = useStudy();
   const latest = recent[0];
   const [status, setStatus] = useState("");
+
   return (
-    <div className="mt-7 space-y-8">
-      {latest && (
-        <section aria-labelledby="resume-subject" className="rounded-2xl border border-accent/35 bg-accent/8 p-5 sm:p-6">
-          <h2 id="resume-subject" className="text-lg font-bold">Resume</h2>
-          <p className="mt-1 font-semibold">{latest.subject.name} · {latest.subject.level} · {latest.subject.board}</p>
-          <Link href={studyResumeHref(latest.subject, latest)} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent/15 px-3 text-sm font-semibold text-accent hover:underline">
-            Continue {latest.label} <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </section>
-      )}
-      <section aria-labelledby="pinned-subjects">
-        <h2 id="pinned-subjects" className="text-lg font-bold">Pinned subjects</h2>
+    <div className="space-y-9 sm:space-y-11">
+      <section aria-labelledby="study-title" className="relative isolate overflow-hidden rounded-[2rem] border border-accent/25 bg-primary-light p-6 sm:p-10">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,var(--color-accent),transparent_65%)] opacity-15" />
+        <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div>
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">
+              <Sparkles className="size-4" aria-hidden="true" /> Your study space
+            </p>
+            <h1 id="study-title" className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">My Subjects</h1>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-secondary sm:text-base">Keep your courses together and jump back into revision. Your subjects and progress are saved in this browser.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href="#browse-qualifications" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent/15 px-4 text-sm font-semibold text-foreground hover:bg-accent/25">
+                Browse qualifications <ArrowDown className="size-4" aria-hidden="true" />
+              </a>
+              <Link href="/mistake-bank" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--surface-border-strong)] px-4 text-sm font-semibold text-foreground hover:bg-[var(--surface-strong)]">
+                <NotebookPen className="size-4 text-accent" aria-hidden="true" /> Mistake Bank
+              </Link>
+            </div>
+          </div>
+          <div className="min-w-0 rounded-2xl border border-[var(--surface-border-strong)] bg-[var(--surface)] p-5 sm:p-6">
+            <div className="flex gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent"><Play className="size-4" aria-hidden="true" /></span>
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold">Pick up where you left off</h2>
+                {latest ? (
+                  <>
+                    <p className="mt-1 break-words text-sm font-semibold">{latest.subject.name}</p>
+                    <p className="mt-1 text-xs text-secondary">{latest.subject.level} · {latest.subject.board}</p>
+                    <Link href={studyResumeHref(latest.subject, latest)} className="mt-2 inline-flex min-h-11 items-center gap-2 break-words text-sm font-semibold text-accent hover:underline">
+                      Continue {latest.label} <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </>
+                ) : (
+                  <p className="mt-1 text-sm leading-relaxed text-secondary">The last course or paper you open will appear here so you can find it again quickly.</p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="saved-subjects">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 id="saved-subjects" className="text-2xl font-bold tracking-tight">My subjects</h2>
+          <span className="rounded-full border border-[var(--surface-border-strong)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-secondary">{subjects.length} saved</span>
+        </div>
         {subjects.length ? (
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {subjects.map(s => {
               const previous = recent.find(v => v.subject.path === s.path);
               return (
-                <li key={s.path} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
-                  <Link href={s.path} className="font-semibold hover:text-accent hover:underline">{s.name}</Link>
-                  <p className="mt-1 text-sm text-secondary">{s.level} · {s.board}</p>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                    <Link className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline" href={studyResumeHref(s, previous)}>
-                      {previous ? "Resume " + previous.label : "Open subject"}
+                <li key={s.path} className="flex min-w-0 flex-col rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 hover:border-accent/45">
+                  <div className="flex items-start gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent"><Bookmark className="size-4" aria-hidden="true" /></span>
+                    <div className="min-w-0">
+                      <Link href={s.path} className="break-words font-bold hover:text-accent hover:underline">{s.name}</Link>
+                      <p className="mt-1 text-sm text-secondary">{s.level} · {s.board}</p>
+                    </div>
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 border-t border-[var(--surface-border)] pt-1">
+                    <Link className="inline-flex min-h-11 items-center gap-1.5 break-words text-sm font-semibold text-accent hover:underline" href={studyResumeHref(s, previous)}>
+                      {previous ? "Resume " + previous.label : "Open subject"} <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                     </Link>
-                    <button type="button" aria-label={"Unpin " + s.name} className="flex min-h-11 items-center gap-1.5 px-2 text-xs text-secondary hover:text-foreground"
+                    <button type="button" aria-label={"Unpin " + s.name} className="flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground"
                       onClick={() => setStatus(toggleStudySubject(s) ? s.name + " unpinned." : "This browser couldn’t save that change.")}>
                       <BookmarkMinus aria-hidden="true" className="size-4" /> Unpin
                     </button>
@@ -45,14 +98,36 @@ export function MySubjects() {
             })}
           </ul>
         ) : (
-          <div className="mt-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-5">
-            <p className="text-sm text-secondary">Choose a subject and exam board, then tap <strong>Pin to My Subjects</strong>.</p>
-            <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-accent">
-              <Link href="/gcse">Browse GCSE</Link><Link href="/igcse">Browse IGCSE</Link><Link href="/a-level">Browse A Level</Link>
+          <div className="mt-4 flex items-start gap-3 rounded-2xl border border-dashed border-[var(--surface-border-strong)] bg-[var(--surface)] p-5 sm:p-6">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent"><Bookmark className="size-5" aria-hidden="true" /></span>
+            <div>
+              <p className="font-semibold">No saved subjects yet</p>
+              <p className="mt-1 text-sm leading-relaxed text-secondary">Choose a qualification below, pick a subject and exam board, then select <strong>Pin to My Subjects</strong>.</p>
             </div>
           </div>
         )}
-        <p aria-live="polite" className="mt-2 text-sm text-secondary">{status}</p>
+        <p role="status" className={status ? "mt-3 text-sm text-secondary" : "sr-only"}>{status}</p>
+      </section>
+
+      <section id="browse-qualifications" aria-labelledby="qualification-title" className="scroll-mt-32">
+        <h2 id="qualification-title" className="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
+          <Compass className="size-5 shrink-0 text-accent" aria-hidden="true" /> Browse qualifications
+        </h2>
+        <p className="mt-1 text-sm text-secondary">Find your subject and exam board across all levels.</p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {browseLevels.map(([level, description]) => (
+            <li key={level}>
+              <Link href={"/" + level} className="group flex h-full min-h-16 items-center justify-between gap-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-2.5 hover:border-accent/50 hover:bg-accent/8">
+                <span>
+                  <span className="block text-sm font-bold">{levelLabels[level]}</span>
+                  <span className="mt-0.5 block text-xs text-secondary">{description}</span>
+                </span>
+                <ArrowRight className="size-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-secondary">Looking for another subject? <Link href="/search" className="font-semibold text-accent hover:underline">Search all subjects</Link>.</p>
       </section>
     </div>
   );

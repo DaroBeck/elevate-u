@@ -21,13 +21,24 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
     function onClickOutside(e: MouseEvent) {
       if (
         hamburgerWrapRef.current &&
-        !hamburgerWrapRef.current.contains(e.target as Node)
+        !hamburgerWrapRef.current.contains(e.target as Node) &&
+        !(e.target instanceof Element && e.target.closest("#mobile-menu"))
       ) {
         setMenuOpen(false);
       }
     }
+    function onEscape(e: KeyboardEvent) {
+      if (e.key === "Escape" && hamburgerWrapRef.current?.querySelector("button")?.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+        hamburgerWrapRef.current.querySelector("button")?.focus();
+      }
+    }
     document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("mousedown", onClickOutside);
+      document.removeEventListener("keydown", onEscape);
+    };
   }, []);
 
   return (
@@ -62,7 +73,7 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
+              aria-controls={menuOpen ? "mobile-menu desktop-utility-menu" : undefined}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               className="flex size-11 items-center justify-center rounded-full text-foreground hover:bg-white/10 transition-colors"
             >

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { levelNav, otherDropdown, secondaryMenu } from "@/lib/navigation";
+import { levelNav, otherDropdown, secondaryMenu, studyMenu } from "@/lib/navigation";
 import { AuthControls } from "./AuthControls";
 import { LockedLink } from "./LockedLink";
 import { SearchBar } from "./SearchBar";
@@ -16,7 +16,7 @@ export function MobileMenu({
   return (
     <div
       id="mobile-menu"
-      className="lg:hidden border-t border-white/10 bg-primary px-4 pb-6 pt-4"
+      className="max-h-[calc(100dvh-7rem)] overflow-y-auto lg:hidden border-t border-white/10 bg-primary px-4 pb-6 pt-4"
     >
       <SearchBar className="mb-4 w-full" />
 
@@ -27,6 +27,19 @@ export function MobileMenu({
           onNavigate={onClose}
         />
       </div>
+
+      <nav aria-label="Your study space" className="mb-5">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-secondary">Your study space</p>
+        <ul className="grid grid-cols-2 gap-2">
+          {studyMenu.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} onClick={onClose} className="flex min-h-11 items-center rounded-lg border border-accent/25 bg-accent/10 px-3 text-sm font-semibold text-foreground hover:bg-accent/20">
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <nav aria-label="Exam levels" className="mb-5">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-secondary">

@@ -104,6 +104,16 @@ export function filterArchive(papers: PastPaper[], filters: ArchiveFilters): Pas
   );
 }
 
+export const extraTimeOptions = [0, 25, 50] as const;
+
+export function paperTimerSeconds(publishedMinutes: number | undefined, customMinutes: string, extraPercent: number): number {
+  const hasPublishedTime = typeof publishedMinutes === "number" && Number.isFinite(publishedMinutes) && publishedMinutes > 0 && publishedMinutes <= 600;
+  const minutes = hasPublishedTime ? publishedMinutes : Number(customMinutes);
+  if (!Number.isFinite(minutes) || minutes < 1 || minutes > 600 || (!hasPublishedTime && !Number.isInteger(minutes))) return 0;
+  const extra = extraTimeOptions.some((option) => option === extraPercent) ? extraPercent : 0;
+  return Math.round(minutes * 60 * (100 + extra) / 100);
+}
+
 export function secondsRemaining(deadline: number, now: number) {
   return Math.max(0, Math.ceil((deadline - now) / 1000));
 }

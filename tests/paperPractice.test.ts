@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { archiveSittingKey, compareArchiveSittings, archiveYearKey, archiveYearLabel, compareTiers, filterArchive, formatClock, hasRecordedScore, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
+import { archiveSittingKey, compareArchiveSittings, archiveYearKey, archiveYearLabel, compareTiers, filterArchive, formatClock, hasRecordedScore, paperTimerSeconds, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
 import { pastPaperKey } from "../src/lib/pastPapers";
 import { combineALevelArchives, getPastPapers, tagPaperQualification } from "../src/lib/paperCatalog";
 
@@ -36,6 +36,16 @@ test("the timer is deadline-based and stops counting at zero", () => {
   assert.equal(secondsRemaining(60500, 60000), 1);
   assert.equal(secondsRemaining(60000, 75000), 0);
   assert.equal(formatClock(0), "00:00:00");
+});
+
+test("extra time extends a verified or explicitly entered base time, not a guess", () => {
+  assert.equal(formatClock(paperTimerSeconds(45, "", 25)), "00:56:15");
+  assert.equal(formatClock(paperTimerSeconds(105, "60", 50)), "02:37:30");
+  assert.equal(formatClock(paperTimerSeconds(undefined, "45", 50)), "01:07:30");
+  assert.equal(paperTimerSeconds(undefined, "", 25), 0);
+  assert.equal(paperTimerSeconds(undefined, "601", 0), 0);
+  assert.equal(paperTimerSeconds(undefined, "50.5", 0), 0);
+  assert.equal(paperTimerSeconds(45, "", 999), 2700);
 });
 
 test("shared links restore public filters without sharing completion data", () => {
@@ -146,4 +156,14 @@ test("representative published AS and A Level archives retain exact stages", () 
   const noStandalone = getPastPapers("as-level", "law", "edexcel-ial");
   assert.ok(noStandalone?.archiveNote?.includes("not a standalone"));
   assert.equal(noStandalone?.papers.length, 0);
+});
+
+test("Cambridge IGCSE Biology uses cover-verified times for both grading variants", () => {
+  const archive = getPastPapers("igcse", "biology", "cambridge");
+  assert.ok(archive);
+  const timings = [45, 45, 75, 75, 75, 60];
+  const known = archive.papers.filter((paper) => /^(?:0610|0970)\/(?:0[1-6]|[1-6]1)$/.test(paper.code ?? "") &&
+    ["June 2024", "Specimen (2023)"].includes(paper.session));
+  assert.equal(known.length, 24);
+  for (const paper of known) assert.equal(paper.durationMinutes, timings[Number(paper.group.at(-1)) - 1], paper.code);
 });
