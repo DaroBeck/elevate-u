@@ -1,23 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import {
   bankLeafIds, bankSelectionState, markBands, toggleBankSelection,
   type BankOutline, type BankFilterOption, type BankTopic,
 } from "@/lib/questionBank";
+import styles from "./QuestionBankFoundation.module.css";
 
 type Choice = { id: string; label: string };
 const difficulty: Choice[] = [
   { id: "warm-up", label: "Warm-up" }, { id: "core", label: "Core" },
   { id: "stretch", label: "Stretch" }, { id: "challenge", label: "Challenge" },
 ];
-const line = "border-[var(--surface-border-strong)]";
-const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const line = "border-[color:var(--bank-border)]";
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--bank-label)]";
 const control = `min-h-9 rounded-lg border ${line} bg-primary-light px-2.5 py-1.5 text-sm text-foreground ${focus}`;
-const selectedTone = "bg-accent/15 text-foreground";
-const fieldLabel = "shrink-0 text-sm font-semibold text-accent";
+const fieldLabel = `shrink-0 ${styles.fieldLabel}`;
 
 function Segments({ label, items, value, change }: {
   label: string; items: Choice[]; value: string; change: (value: string) => void;
@@ -26,7 +26,7 @@ function Segments({ label, items, value, change }: {
     <span className={fieldLabel}>{label}</span>
     <div className={`inline-flex max-w-full flex-wrap rounded-lg border ${line} bg-primary-light`}>
       {items.map(item => <button key={item.id} type="button" aria-pressed={item.id === value}
-        className={`min-h-9 border-r px-2.5 py-1.5 text-sm font-medium last:border-r-0 sm:px-3 ${line} ${focus} ${item.id === value ? selectedTone : "hover:bg-[var(--surface)]"}`}
+        className={`min-h-9 border-r px-2.5 py-1.5 text-sm font-medium last:border-r-0 sm:px-3 hover:bg-[var(--surface)] ${line} ${focus} ${styles.pressed}`}
         onClick={() => change(item.id)}>{item.label}</button>)}
     </div>
   </div>;
@@ -47,32 +47,35 @@ function SelectFilter({ label, value, options, onChange }: {
   </label>;
 }
 
-function Check({ label, state, toggle, withLabel = false }: {
-  label: string; state: boolean | "mixed"; toggle: () => void; withLabel?: boolean;
+function Check({ label, number, state, toggle, withLabel = false }: {
+  label: string; number?: string; state: boolean | "mixed"; toggle: () => void; withLabel?: boolean;
 }) {
   return <label className={`flex min-h-9 cursor-pointer items-center gap-2 ${withLabel ? "px-2.5 py-1.5" : "justify-center px-3"}`}>
-    <input type="checkbox" aria-label={label} checked={state === true}
+    <input type="checkbox" aria-label={number ? `${number} ${label}` : label} checked={state === true}
       ref={el => { if (el) el.indeterminate = state === "mixed"; }}
-      onChange={toggle} className={`size-4 shrink-0 cursor-pointer accent-accent scheme-dark [[data-theme=light]_&]:scheme-light ${focus}`} />
-    {withLabel && <span className="min-w-0 text-sm leading-snug [overflow-wrap:anywhere]">{label}</span>}
+      onChange={toggle} className={`size-4 shrink-0 cursor-pointer scheme-dark [[data-theme=light]_&]:scheme-light ${styles.checkbox} ${focus}`} />
+    {withLabel && <span className="flex min-w-0 items-baseline gap-1.5 text-sm leading-snug">
+      {number && <span className={styles.number}>{number}</span>}
+      <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+    </span>}
   </label>;
 }
 
 function Subtopics({ topic, chosen, toggle }: { topic: BankTopic; chosen: ReadonlySet<string>; toggle: (ids: string[]) => void }) {
   return <div role="group" aria-label={`Subtopics of ${topic.title}`}
-    className={`grid min-w-0 gap-x-4 rounded-lg border border-dashed ${line} px-1 py-1 sm:grid-cols-2 sm:px-2`}>
+    className={`grid min-w-0 gap-x-4 rounded-lg border border-dashed ${line} ${styles.detail} px-1 py-1 sm:grid-cols-2 sm:px-2`}>
     {topic.children?.map(child => <Check key={child.id}
-      label={child.title} state={chosen.has(child.id)} toggle={() => toggle([child.id])} withLabel />)}
+      label={child.title} number={child.displayNumber} state={chosen.has(child.id)} toggle={() => toggle([child.id])} withLabel />)}
   </div>;
 }
 
 type Props = {
   outlines: BankOutline[]; level: string; hasAs: boolean; alternateOutlines: BankOutline[];
   papers: BankFilterOption[]; sittings: BankFilterOption[]; tiers: BankFilterOption[];
-  subjectPath: string; children?: ReactNode;
+  subjectPath: string;
 };
 
-export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, children }: Props) {
+export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath }: Props) {
   const aLevel = level === "a-level";
   const [year, setYear] = useState("all");
   const [examLevel, setExamLevel] = useState("all");
@@ -106,10 +109,10 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     setCalculation("all"); setSearch(""); setShow("parts"); setSort("newest");
   }
   return <div className="mt-5">
-    <section aria-label="Question Bank filters" className={`rounded-xl border ${line} bg-[var(--surface)] p-3 sm:p-5`}>
+    <section aria-label="Question Bank filters" className={`rounded-xl border ${line} ${styles.panel} p-3 sm:p-5`}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-secondary">
         <span>Choose a whole topic or open it to pick individual areas.</span>
-        <button type="button" onClick={reset} className={`rounded px-1 py-1 font-medium text-accent hover:underline ${focus}`}>Reset filters</button>
+        <button type="button" onClick={reset} className={`rounded px-1 py-1 font-medium ${styles.action} hover:underline ${focus}`}>Reset filters</button>
       </div>
       {aLevel && <div className="mb-4 flex flex-wrap items-start gap-x-5 gap-y-2">
         <Segments label="School year" items={[{id:"all",label:"Both years"},{id:"12",label:"Year 12"},
@@ -127,7 +130,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className={fieldLabel}>Topics</h2>
-          {chosen.size > 0 && <button type="button" onClick={() => setChosen(new Set())} className={`rounded px-1 text-xs font-medium text-accent hover:underline ${focus}`}>Clear topic selection</button>}
+          {chosen.size > 0 && <button type="button" onClick={() => setChosen(new Set())} className={`rounded px-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Clear topic selection</button>}
         </div>
         {aLevel && year !== "all" && <p className="text-xs text-secondary">Shared topics stay visible. Schools may teach topics in a different order.</p>}
         {!groups.length && <p className="text-sm text-secondary">No topic outline is available for this selection.</p>}
@@ -139,7 +142,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           const groupState = bankSelectionState(groupIds, chosen);
           const groupPanel = `bank-group-${group.id}`;
           return <div key={group.id} className="space-y-2">
-            <div className={`flex min-w-0 rounded-xl border ${line} ${groupState !== false ? selectedTone : "bg-primary-light"}`}>
+            <div className={`flex min-w-0 rounded-xl border ${line} ${styles.module} ${groupState !== false ? styles.selected : ""}`}>
               {leafOnly ? <Check label={group.title} state={groupState} toggle={() => choose(groupIds)} withLabel /> : <>
                 <div className={`flex shrink-0 border-r border-dashed ${line}`}>
                   <Check label={`All of ${group.title}`} state={groupState} toggle={() => choose(groupIds)} />
@@ -147,7 +150,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
                 <button type="button" aria-expanded={expanded} aria-controls={groupPanel}
                   onClick={() => setOpenGroups(previous => toggle(previous, group.id))}
                   className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-r-xl px-2.5 py-2 text-left hover:bg-[var(--surface)] sm:px-3 ${focus}`}>
-                  <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{group.title}</span>
+                  <span className={`min-w-0 flex-1 leading-snug ${styles.moduleTitle}`}>{group.title}</span>
                   <span className="hidden shrink-0 text-xs text-secondary sm:inline">{group.topics.length} {group.topics.length === 1 ? "topic" : "topics"}</span>
                   {expanded ? <Minus className="size-4 shrink-0 text-secondary" aria-hidden="true" />
                     : <Plus className="size-4 shrink-0 text-secondary" aria-hidden="true" />}
@@ -160,8 +163,9 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
                   const ids = bankLeafIds(topic);
                   const selection = bankSelectionState(ids, chosen);
                   const innerOpen = activeTopic?.id === topic.id;
-                  return <div key={topic.id} className={`flex min-w-0 max-w-full rounded-lg border ${line} ${selection !== false ? selectedTone : "bg-primary-light"}`}>
-                    <Check label={topic.title} state={selection} toggle={() => choose(ids)} withLabel />
+                  const topicLabel = /^(\d+(?:\.\d+)+)\s+(.+)$/.exec(topic.title);
+                  return <div key={topic.id} className={`flex min-w-0 max-w-full rounded-lg border ${line} ${styles.topic} ${selection !== false ? styles.selected : ""}`}>
+                    <Check label={topicLabel?.[2] ?? topic.title} number={topicLabel?.[1]} state={selection} toggle={() => choose(ids)} withLabel />
                     {topic.children?.length ? <button type="button" aria-label={`Subtopics of ${topic.title}`} aria-expanded={innerOpen}
                       aria-controls={`bank-subtopics-${group.id}-${topic.id}`}
                       onClick={() => setExpandedTopics(previous => ({ ...previous, [group.id]: innerOpen ? undefined : topic.id }))}
@@ -199,9 +203,9 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
                 const isOn = difficultyChoice.includes(item.id);
                 return <button key={item.id} type="button" aria-pressed={isOn}
                   onClick={() => setDifficulty(previous => toggle(previous, item.id))}
-                  className={`${control} inline-flex items-center gap-1.5 font-medium hover:border-accent/70 ${isOn ? "aria-pressed:border-accent/75 aria-pressed:bg-accent/15" : ""}`}>
+                  className={`${control} inline-flex items-center gap-1.5 font-medium hover:border-[color:var(--bank-label)] ${styles.pressed}`}>
                   <span className="flex h-3.5 items-end gap-0.5" aria-hidden="true">
-                    {[5,8,11,14].map((height, bar) => <span key={height} style={{height}} className={`w-0.5 rounded-sm ${bar <= index ? "bg-accent" : "bg-current opacity-20"}`} />)}
+                    {[5,8,11,14].map((height, bar) => <span key={height} style={{height}} className={`w-0.5 rounded-sm ${bar <= index ? styles.difficultyBar : "bg-current opacity-20"}`} />)}
                   </span>
                   {item.label}
                 </button>;
@@ -210,7 +214,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           </div>
         </div>
         <details className={`group border-t border-dashed ${line} pt-2`}>
-          <summary className={`inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded px-1 text-sm font-semibold text-accent ${focus}`}>
+          <summary className={`inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded px-1 text-sm font-semibold ${styles.action} ${focus}`}>
             More filters <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-1 pt-2">
@@ -219,7 +223,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
               {[{id:"multiple-choice",label:"Multiple choice"},...markBands].map(option =>
                 <button key={option.id} type="button" aria-pressed={bands.includes(option.id)}
                   onClick={() => setBands(previous => toggle(previous, option.id))}
-                  className={`${control} hover:border-accent/70 aria-pressed:border-accent/75 aria-pressed:bg-accent/15`}>{option.label}</button>)}
+                  className={`${control} hover:border-[color:var(--bank-label)] ${styles.pressed}`}>{option.label}</button>)}
             </div>
             <Segments label="Show" items={[{id:"parts",label:"Each part"},{id:"whole",label:"Whole questions"}]} value={show} change={setShow} />
             <Segments label="Calculations" items={[{id:"all",label:"Include all"},{id:"only",label:"Only these"},{id:"exclude",label:"Leave out"}]} value={calculation} change={setCalculation} />
@@ -229,8 +233,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     </section>
     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
       <p>No questions have been added to this bank yet.</p>
-      <Link href={`${subjectPath}/past-papers`} className={`rounded font-medium text-accent hover:underline ${focus}`}>View whole past papers →</Link>
+      <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>
     </div>
-    {children && <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-secondary">{children}</div>}
   </div>;
 }

@@ -5,7 +5,7 @@ import { archivePaperGroup, archiveSittingKey, archiveYearLabel, compareArchiveS
 type ExamLevel = "as-level" | "a-level";
 import { ocrBiologySubdivisions } from "./questionBankBiology";
 
-export type BankTopic = { id: string; title: string; year?: "12" | "13"; children?: BankTopic[] };
+export type BankTopic = { id: string; title: string; displayNumber?: string; year?: "12" | "13"; children?: BankTopic[] };
 
 export function bankLeafIds(topic: BankTopic): string[] {
   return topic.children?.length ? topic.children.flatMap(bankLeafIds) : [topic.id];
@@ -94,7 +94,7 @@ export function buildBankOutline(
           const subdivisions = code ? ocrBiologySubdivisions[code] : undefined;
           return {
             id, title: code ? `${code} ${title}` : title, year,
-            ...(subdivisions ? { children: subdivisions.map((label, j) => ({ id: `${id}:${j + 1}`, title: label })) } : {}),
+            ...(subdivisions ? { children: subdivisions.map((label, j) => ({ id: `${id}:${j + 1}`, displayNumber: `${code}.${j + 1}`, title: label })) } : {}),
           };
         }) : [{ id: groupId, title: topic.title, year }],
       };

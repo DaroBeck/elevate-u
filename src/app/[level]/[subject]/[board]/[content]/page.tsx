@@ -39,7 +39,6 @@ import { CourseView } from "@/components/course/CourseView";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { buildBankOutline, buildBankPaperFilters } from "@/lib/questionBank";
-import { examBoardSwitchContext } from "@/lib/examBoardSwitch";
 import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
 import { MasteryView } from "@/components/mastery/MasteryView";
 
@@ -112,7 +111,6 @@ export default async function SubjectContentPage({
     ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
     : null;
   const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
-  const bankSwitcher = isQuestionBank && examBoardSwitchContext(level, subject, board);
 
   const mastery = isSubjectMastery
     ? await getDisplayMastery(level, subject, board)
@@ -184,7 +182,7 @@ export default async function SubjectContentPage({
             ? `${subjectName} — ${contentType.description}`
             : `${examBoard.name} ${levelLabel} ${subjectName} — ${contentType.description}`}
         </p>
-        {!isQuestionBank && <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />}
+        <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
         <SubjectStudyActions subject={studySubject} label={displayLabel} />
       </div>
       <ReportResource target={{ level, subject, board, section: contentType.slug }} />
@@ -208,12 +206,7 @@ export default async function SubjectContentPage({
           hasAs={bankAs}
           subjectPath={studySubject.path}
           {...buildBankPaperFilters(getPastPapers(level, subject, board)?.papers ?? [], `${level}/${subject}/${board}`)}
-        >
-          {bankSwitcher && <>
-            <span>Looking for a different exam board?</span>
-            <ExamBoardSwitcher level={level} subject={subject} board={board} section="question-bank" />
-          </>}
-        </QuestionBankFoundation>
+        />
       ) : topicalQuestions ? (
         <TopicalQuestionsView
           data={topicalQuestions}

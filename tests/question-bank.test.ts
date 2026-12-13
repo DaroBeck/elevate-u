@@ -12,6 +12,7 @@ test("OCR Biology A uses official module IDs, subtopic numbers and the AS split"
   const { children, ...cell } = full.groups[1].topics[0];
   assert.deepEqual(cell, { id: "2.1.1", title: "2.1.1 Cell structure", year: "12" });
   assert.equal(children?.length, 6);
+  assert.deepEqual(children?.map(node => node.displayNumber), ["2.1.1.1", "2.1.1.2", "2.1.1.3", "2.1.1.4", "2.1.1.5", "2.1.1.6"]);
   assert.match(children?.[0].title ?? "", /light microscope/i);
   assert.equal(full.groups[4].topics.find(t => t.id === "5.2.1")?.year, "13");
   const as = outline("as-level", "biology", "ocr-a")[0];

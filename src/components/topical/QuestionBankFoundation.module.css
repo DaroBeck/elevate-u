@@ -1,0 +1,85 @@
+.panel {
+  --bank-panel: #15152f;
+  --bank-module: #1d1c3b;
+  --bank-topic: #242043;
+  --bank-detail: #1a1834;
+  --bank-border: #655b83;
+  --bank-label: #d5c5fa;
+  --bank-number: #f2bfdc;
+  --bank-active: #382d57;
+  --bank-selected-border: #9a7cb2;
+  background-color: var(--bank-panel);
+}
+
+:global([data-theme="light"]) .panel {
+  --bank-panel: #f8f5fe;
+  --bank-module: #f0ebfa;
+  --bank-topic: #f7edfa;
+  --bank-detail: #fcf7fc;
+  --bank-border: #aa9abc;
+  --bank-label: #55377a;
+  --bank-number: #773860;
+  --bank-active: #e9ddf8;
+  --bank-selected-border: #8a6cab;
+}
+
+.fieldLabel {
+  color: var(--bank-label);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .005em;
+  line-height: 1.25;
+}
+
+.module {
+  background-color: var(--bank-module);
+}
+
+.moduleTitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .005em;
+}
+
+.topic {
+  background-color: var(--bank-topic);
+}
+
+.detail {
+  background-color: var(--bank-detail);
+}
+
+.number {
+  color: var(--bank-number);
+  flex-shrink: 0;
+  font-size: .75rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.selected,
+.pressed[aria-pressed="true"] {
+  background-color: var(--bank-active);
+}
+
+.selected {
+  border-color: var(--bank-selected-border);
+}
+
+.pressed[aria-pressed="true"]:is(button) {
+  border-color: var(--bank-selected-border);
+}
+
+.checkbox {
+  accent-color: var(--bank-label);
+}
+
+.difficultyBar {
+  background-color: var(--bank-number);
+}
+
+.action {
+  color: var(--bank-label);
+}
