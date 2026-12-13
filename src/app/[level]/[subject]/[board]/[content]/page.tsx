@@ -37,8 +37,6 @@ import { currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
 import { CourseView } from "@/components/course/CourseView";
 import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
-import { CellBiologyPilot } from "@/components/topical/CellBiologyPilot";
-import { cellBiologyPilotPath } from "@/lib/cellBiologyPilot";
 import { MasteryView } from "@/components/mastery/MasteryView";
 
 function isLevel(value: string): value is Level {
@@ -74,10 +72,8 @@ export async function generateMetadata({
 
 export default async function SubjectContentPage({
   params,
-  searchParams,
 }: {
   params: Promise<PageParams>;
-  searchParams: Promise<{ item?: string | string[] }>;
 }) {
   const { level, subject, board, content } = await params;
   const resolved = resolveParams(await params);
@@ -97,15 +93,7 @@ export default async function SubjectContentPage({
   const isCourse = contentType.slug === "full-course";
   const isQuestionBank = contentType.slug === "question-bank";
   const isTopicPractice = contentType.slug === "topic-practice";
-  if (content === "topical-questions") {
-    const query = await searchParams;
-    const isPilotBookmark = `/${level}/${subject}/${board}/topic-practice` === cellBiologyPilotPath &&
-      typeof query.item === "string" && /^q(?:[1-9]|1[0-2])$/.test(query.item);
-    if (isPilotBookmark) redirect(cellBiologyPilotPath + "?item=" + query.item);
-    redirect(`/${level}/${subject}/${board}/question-bank`);
-  }
-  const hasCellBiologyPilot = "/" + [level, subject, board, contentType.slug].join("/") === cellBiologyPilotPath;
-  const questionItem = hasCellBiologyPilot ? (await searchParams).item : undefined;
+  if (content === "topical-questions") redirect(`/${level}/${subject}/${board}/question-bank`);
   const isSubjectMastery = contentType.slug === "subject-mastery";
   const gradeBoundaryDocs = isGradeBoundaries
     ? await getGradeBoundaryDocs(level, subject, board)
@@ -207,21 +195,16 @@ export default async function SubjectContentPage({
           signedIn={Boolean(masteryUser)}
         />
       ) : topicalQuestions ? (
-        <>
-          {hasCellBiologyPilot && <CellBiologyPilot item={typeof questionItem === "string" ? questionItem : undefined} />}
-          {(!hasCellBiologyPilot || topicalQuestions.topics.some(topic => topic.subtopics.length > 0)) && (
-            <TopicalQuestionsView
-              data={topicalQuestions}
-              studySubject={studySubject}
-              subjectName={subjectName}
-              boardName={level === "ap" ? "" : examBoard.name}
-              label={contentType.label}
-              emptyMessage={isQuestionBank
-                ? "Past paper questions will be organised by topic once the paper archive is ready."
-                : "Original exam-style practice questions are coming soon for this course."}
-            />
-          )}
-        </>
+        <TopicalQuestionsView
+          data={topicalQuestions}
+          studySubject={studySubject}
+          subjectName={subjectName}
+          boardName={level === "ap" ? "" : examBoard.name}
+          label={contentType.label}
+          emptyMessage={isQuestionBank
+            ? "Past paper questions will be organised by topic once the paper archive is ready."
+            : "Original exam-style practice questions are coming soon for this course."}
+        />
       ) : isCourse && course ? (
         <CourseView
           course={course}

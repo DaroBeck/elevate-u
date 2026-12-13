@@ -19,7 +19,7 @@ export type ContentType = {
   description: string;
 };
 
-// The 9 standard content blocks shown on every subject/board page, in a
+// The 10 standard content blocks shown on every subject/board page, in a
 // fixed order. Each links to /[level]/[subject]/[board]/[content].
 export const contentTypes: ContentType[] = [
   {
@@ -33,6 +33,12 @@ export const contentTypes: ContentType[] = [
     label: "Question Bank",
     icon: HelpCircle,
     description: "Past paper questions organised by topic.",
+  },
+  {
+    slug: "topic-practice",
+    label: "Topic Practice",
+    icon: BookOpen,
+    description: "Original exam-style questions to test your knowledge by topic.",
   },
   {
     slug: "revision-notes",
@@ -53,10 +59,10 @@ export const contentTypes: ContentType[] = [
     description: "Visual maps linking topics and key concepts together.",
   },
   {
-    slug: "topic-practice",
-    label: "Topic Practice",
+    slug: "subject-mastery",
+    label: "Subject Mastery",
     icon: BookOpen,
-    description: "Original exam-style questions to test your knowledge by topic.",
+    description: "A guided walkthrough of the full syllabus.",
   },
   {
     slug: "mock-papers",
@@ -79,7 +85,7 @@ export const contentTypes: ContentType[] = [
 ];
 
 // Grade Boundaries is linked from the spec section (a button under "Course
-// Content Structure and Overview"), not shown as one of the 9 content cards —
+// Content Structure and Overview"), not shown as one of the 10 content cards —
 // so it lives outside `contentTypes` but still resolves as a valid page.
 export const gradeBoundariesContentType: ContentType = {
   slug: "grade-boundaries",
@@ -88,17 +94,8 @@ export const gradeBoundariesContentType: ContentType = {
   description: "The grade boundaries for each exam series.",
 };
 
-// Keep existing bookmarks to the mastery experience working, without a grid card.
-const legacyMasteryContentType: ContentType = {
-  slug: "subject-mastery",
-  label: "Subject Mastery",
-  icon: BookOpen,
-  description: "A guided walkthrough of the full syllabus.",
-};
-
 export function findContentType(slug: string): ContentType | undefined {
   if (slug === gradeBoundariesContentType.slug) return gradeBoundariesContentType;
-  if (slug === legacyMasteryContentType.slug) return legacyMasteryContentType;
   const canonicalSlug = slug === "topical-questions" ? "question-bank" : slug;
   return contentTypes.find((content) => content.slug === canonicalSlug);
 }

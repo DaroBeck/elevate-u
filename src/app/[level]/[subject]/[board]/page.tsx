@@ -21,7 +21,6 @@ import { getDisplayCourse } from "@/lib/courseStore";
 import { getAvailableResources, hasContentBlock } from "@/lib/resourceAvailability";
 import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
 import { contentTypes } from "@/lib/subjectContent";
-import { cellBiologyPilotPath } from "@/lib/cellBiologyPilot";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
 import { getGradeBoundarySeries } from "@/lib/gradeBoundarySeries";
@@ -237,13 +236,11 @@ export default async function SubjectBoardPage({
       <section className="mt-8" aria-label="Subject content">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {contentTypes.map(({ slug, label, icon: Icon, description }) => {
-            const isCellBiologyPilot = `/${level}/${subject}/${board}/${slug}` === cellBiologyPilotPath;
             const assessmentOnly = slug === "past-papers" && !resources[slug] &&
               Boolean(pastPapers?.source?.url && pastPapers?.archiveNote);
             const labelText = assessmentOnly ? "Assessment resources" : slug === "past-papers" && level === "ap" ? "Released assessment materials" : label;
-            const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline."
-              : isCellBiologyPilot ? "Try 12 free Cell Biology questions with worked answers." : description;
-            if (!resources[slug] && !assessmentOnly && !isCellBiologyPilot) {
+            const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline." : description;
+            if (!resources[slug] && !assessmentOnly) {
               return (
                 <div key={slug} className={`${cardStyle} border-white/10 bg-white/[0.02]`}>
                   <div className="flex items-center justify-between gap-2">
