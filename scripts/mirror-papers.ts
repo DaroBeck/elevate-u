@@ -188,17 +188,32 @@ async function main() {
   }
   const { put, publicBase } = await storage();
   mkdirSync(workDir, { recursive: true });
-  const map: Record<string, string> = JSON.parse(readFileSync(mapPath, "utf8"));
+  // Progress is kept in the untracked .paper-mirror folder during a run and
+  // copied into the committed map only at the end, so the repo stays clean.
+  const progressPath = path.join(workDir, "files.json");
+  const map: Record<string, string> = {
+    ...JSON.parse(readFileSync(mapPath, "utf8")),
+    ...(existsSync(progressPath) ? JSON.parse(readFileSync(progressPath, "utf8")) : {}),
+  };
   const failures: Record<string, string> = {};
   const limit = Number(arg("limit") ?? Infinity);
   const concurrency = Number(arg("concurrency") ?? 6);
-  const jobs = collectJobs(arg("only")).filter((job) => !map[job.url]).slice(0, limit);
+  // Alternate between websites so several boards are downloaded at once.
+  const byHost = new Map<string, Job[]>();
+  for (const job of collectJobs(arg("only")).filter((job) => !map[job.url])) {
+    const host = new URL(job.url).hostname;
+    byHost.set(host, [...(byHost.get(host) ?? []), job]);
+  }
+  const queues = [...byHost.values()];
+  const jobs: Job[] = [];
+  for (let i = 0; queues.some((q) => i < q.length); i++) for (const q of queues) if (i < q.length) jobs.push(q[i]);
+  jobs.splice(limit);
   console.log(`${Object.keys(map).length} already hosted, ${jobs.length} to copy.`);
 
-  const save = () => {
+  const save = (final = false) => {
     const sorted = Object.fromEntries(Object.entries(map).sort(([a], [b]) => a.localeCompare(b)));
-    writeFileSync(mapPath, JSON.stringify(sorted, null, 1) + "\n");
-    writeFileSync(basePath, JSON.stringify({ base: publicBase }, null, 2) + "\n");
+    writeFileSync(final ? mapPath : progressPath, JSON.stringify(sorted, null, 1) + "\n");
+    if (final) writeFileSync(basePath, JSON.stringify({ base: publicBase }, null, 2) + "\n");
     writeFileSync(path.join(workDir, "failures.json"), JSON.stringify(failures, null, 2) + "\n");
   };
 
@@ -209,7 +224,7 @@ async function main() {
     while (next < jobs.length) {
       const job = jobs[next++];
       const host = new URL(job.url).hostname;
-      const wait = (lastHit.get(host) ?? 0) + 400 - Date.now();
+      const wait = (lastHit.get(host) ?? 0) + 200 - Date.now();
       lastHit.set(host, Date.now() + Math.max(wait, 0));
       if (wait > 0) await sleep(wait);
       try {
@@ -231,7 +246,7 @@ async function main() {
     }
   }
   await Promise.all(Array.from({ length: concurrency }, worker));
-  save();
+  save(true);
   console.log(`Done. ${copied} copied, ${Object.keys(failures).length} failed (see .paper-mirror/failures.json).`);
   console.log("Commit src/lib/paperArchives/mirror/ and redeploy to serve the hosted copies.");
 }
