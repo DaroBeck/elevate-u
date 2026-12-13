@@ -1,3 +1,4 @@
+import { ocrGcseCoursework } from "./ocrGcseCoursework";
 import { aqaGcseBiology, edexcelInternationalBiology } from "./biology";
 import { aqaALevelHistory } from "./history";
 import { apOverviews } from "./ap";
@@ -68,6 +69,7 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...aqaSixthFormOverviews,
   ...cambridgeAsA,
   ...ocrGcseOverviews,
+  ...ocrGcseCoursework,
   ...ocrGcseHumanities,
   ...ibCoreAndArts,
   ...ibSystemsSocietyAndHealth,
