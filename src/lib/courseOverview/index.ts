@@ -1,3 +1,10 @@
+import pearson1534 from "./pearson-igcse1534.json";
+import oxford1534 from "./oxford-sixth1534.json";
+import wjec1534 from "./wjec-sixth1534.json";
+import ocr1534 from "./ocr-sixth1534.json";
+import ccea1534 from "./ccea-sixth1534.json";
+import cambridgeUpper1534 from "./cambridge-upper1534.json";
+import cambridgeLower1534 from "./cambridge-lower1534.json";
 import cambridgeLower1522 from "./cambridge-lower1522.json";
 import cambridgeUpper1522 from "./cambridge-upper1522.json";
 import aqaLanguages1522 from "./aqa-languages1522.json";
@@ -74,6 +81,13 @@ import ialAndOxford1450Final from "./ial-and-oxford-1450-final.json";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
+  ...pearson1534,
+  ...oxford1534,
+  ...wjec1534,
+  ...ocr1534,
+  ...ccea1534,
+  ...cambridgeUpper1534,
+  ...cambridgeLower1534,
   ...cambridgeLower1522,
   ...cambridgeUpper1522,
   ...aqaLanguages1522,

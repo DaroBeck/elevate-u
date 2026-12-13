@@ -1,0 +1,3468 @@
+{
+  "as-level/mathematics/ocr-a": [
+    {
+      "id": "ocr-h230",
+      "name": "AS Mathematics A",
+      "code": "H230",
+      "summary": "Two equally weighted papers with shared pure content.",
+      "assessments": [
+        {
+          "id": "stats",
+          "label": "Pure mathematics and statistics",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "About 50 marks of pure mathematics and 25 marks of statistics. Questions can use the pre-release data set.",
+          "minutes": 90,
+          "code": "H230/01"
+        },
+        {
+          "id": "mech",
+          "label": "Pure mathematics and mechanics",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "About 50 marks of pure mathematics and 25 marks of mechanics.",
+          "minutes": 90,
+          "code": "H230/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure mathematics",
+          "assessedIn": [
+            "stats",
+            "mech"
+          ],
+          "subtopics": [
+            "Proof",
+            "algebra",
+            "coordinate geometry",
+            "sequences and series",
+            "trigonometry",
+            "exponentials and logarithms",
+            "differentiation",
+            "integration",
+            "vectors"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "stats"
+          ],
+          "subtopics": [
+            "Sampling",
+            "data presentation",
+            "probability",
+            "distributions",
+            "hypothesis testing"
+          ]
+        },
+        {
+          "title": "Mechanics",
+          "assessedIn": [
+            "mech"
+          ],
+          "subtopics": [
+            "Quantities and units",
+            "kinematics",
+            "forces and Newton’s laws"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Pre-release data set",
+          "text": "Study the OCR pre-release data set for your assessment series before the statistics paper."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-a-h230-h240-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-a-h230-h240-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308720-specification-accredited-as-level-gce-mathematics-a-h230.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/mathematics/ocr-a": [
+    {
+      "id": "ocr-h240",
+      "name": "A Level Mathematics A",
+      "code": "H240",
+      "summary": "Three equally weighted papers: pure mathematics, pure with statistics, and pure with mechanics.",
+      "assessments": [
+        {
+          "id": "pure",
+          "label": "Pure mathematics",
+          "marks": 100,
+          "weight": "33⅓%",
+          "summary": "A mix of short and longer questions on pure mathematics.",
+          "minutes": 120,
+          "code": "H240/01"
+        },
+        {
+          "id": "stats",
+          "label": "Pure mathematics and statistics",
+          "marks": 100,
+          "weight": "33⅓%",
+          "summary": "About 50 marks each of pure mathematics and statistics. Questions can use the pre-release data set.",
+          "minutes": 120,
+          "code": "H240/02"
+        },
+        {
+          "id": "mech",
+          "label": "Pure mathematics and mechanics",
+          "marks": 100,
+          "weight": "33⅓%",
+          "summary": "About 50 marks of pure mathematics and 50 marks of mechanics.",
+          "minutes": 120,
+          "code": "H240/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure mathematics",
+          "assessedIn": [
+            "pure",
+            "stats",
+            "mech"
+          ],
+          "subtopics": [
+            "Proof",
+            "algebra",
+            "coordinate geometry",
+            "sequences and series",
+            "trigonometry",
+            "exponentials and logarithms",
+            "differentiation",
+            "integration",
+            "vectors",
+            "numerical methods"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "stats"
+          ],
+          "subtopics": [
+            "Sampling",
+            "data presentation",
+            "probability",
+            "distributions",
+            "hypothesis testing"
+          ]
+        },
+        {
+          "title": "Mechanics",
+          "assessedIn": [
+            "mech"
+          ],
+          "subtopics": [
+            "Quantities and units",
+            "kinematics",
+            "forces and Newton’s laws",
+            "moments"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Pre-release data set",
+          "text": "Study the OCR pre-release data set for your assessment series before the statistics paper."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-a-h230-h240-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-a-h230-h240-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308723-specification-accredited-a-level-gce-mathematics-a-h240.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/further-mathematics/ocr-a": [
+    {
+      "id": "ocr-h235-12",
+      "name": "AS Further Mathematics A: Statistics + Mechanics",
+      "code": "H235",
+      "summary": "One compulsory pure paper plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "33⅓%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y531"
+        },
+        {
+          "id": "opt0",
+          "label": "Statistics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y532"
+        },
+        {
+          "id": "opt1",
+          "label": "Mechanics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y533"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Probability",
+            "discrete random variables",
+            "chi-squared tests",
+            "correlation",
+            "linear regression"
+          ]
+        },
+        {
+          "title": "Mechanics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Dimensional analysis",
+            "work, energy and power",
+            "impulse and momentum",
+            "motion in a circle"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308750-specification-accredited-as-level-gce-further-mathematics-a-h235.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h235-13",
+      "name": "AS Further Mathematics A: Statistics + Discrete mathematics",
+      "code": "H235",
+      "summary": "One compulsory pure paper plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "33⅓%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y531"
+        },
+        {
+          "id": "opt0",
+          "label": "Statistics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y532"
+        },
+        {
+          "id": "opt1",
+          "label": "Discrete mathematics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y534"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Probability",
+            "discrete random variables",
+            "chi-squared tests",
+            "correlation",
+            "linear regression"
+          ]
+        },
+        {
+          "title": "Discrete mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Graphs and networks",
+            "algorithms",
+            "network algorithms",
+            "project management",
+            "graphical linear programming",
+            "game theory"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308750-specification-accredited-as-level-gce-further-mathematics-a-h235.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h235-14",
+      "name": "AS Further Mathematics A: Statistics + Additional pure mathematics",
+      "code": "H235",
+      "summary": "One compulsory pure paper plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "33⅓%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y531"
+        },
+        {
+          "id": "opt0",
+          "label": "Statistics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y532"
+        },
+        {
+          "id": "opt1",
+          "label": "Additional pure mathematics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y535"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Probability",
+            "discrete random variables",
+            "chi-squared tests",
+            "correlation",
+            "linear regression"
+          ]
+        },
+        {
+          "title": "Additional pure mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Sequences and series",
+            "number theory",
+            "groups",
+            "further vectors",
+            "surfaces and partial differentiation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308750-specification-accredited-as-level-gce-further-mathematics-a-h235.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h235-23",
+      "name": "AS Further Mathematics A: Mechanics + Discrete mathematics",
+      "code": "H235",
+      "summary": "One compulsory pure paper plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "33⅓%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y531"
+        },
+        {
+          "id": "opt0",
+          "label": "Mechanics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y533"
+        },
+        {
+          "id": "opt1",
+          "label": "Discrete mathematics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y534"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra"
+          ]
+        },
+        {
+          "title": "Mechanics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Dimensional analysis",
+            "work, energy and power",
+            "impulse and momentum",
+            "motion in a circle"
+          ]
+        },
+        {
+          "title": "Discrete mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Graphs and networks",
+            "algorithms",
+            "network algorithms",
+            "project management",
+            "graphical linear programming",
+            "game theory"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308750-specification-accredited-as-level-gce-further-mathematics-a-h235.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h235-24",
+      "name": "AS Further Mathematics A: Mechanics + Additional pure mathematics",
+      "code": "H235",
+      "summary": "One compulsory pure paper plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "33⅓%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y531"
+        },
+        {
+          "id": "opt0",
+          "label": "Mechanics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y533"
+        },
+        {
+          "id": "opt1",
+          "label": "Additional pure mathematics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y535"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra"
+          ]
+        },
+        {
+          "title": "Mechanics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Dimensional analysis",
+            "work, energy and power",
+            "impulse and momentum",
+            "motion in a circle"
+          ]
+        },
+        {
+          "title": "Additional pure mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Sequences and series",
+            "number theory",
+            "groups",
+            "further vectors",
+            "surfaces and partial differentiation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308750-specification-accredited-as-level-gce-further-mathematics-a-h235.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h235-34",
+      "name": "AS Further Mathematics A: Discrete mathematics + Additional pure mathematics",
+      "code": "H235",
+      "summary": "One compulsory pure paper plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "33⅓%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y531"
+        },
+        {
+          "id": "opt0",
+          "label": "Discrete mathematics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y534"
+        },
+        {
+          "id": "opt1",
+          "label": "Additional pure mathematics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 75,
+          "code": "Y535"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra"
+          ]
+        },
+        {
+          "title": "Discrete mathematics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Graphs and networks",
+            "algorithms",
+            "network algorithms",
+            "project management",
+            "graphical linear programming",
+            "game theory"
+          ]
+        },
+        {
+          "title": "Additional pure mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Sequences and series",
+            "number theory",
+            "groups",
+            "further vectors",
+            "surfaces and partial differentiation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308750-specification-accredited-as-level-gce-further-mathematics-a-h235.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/further-mathematics/ocr-a": [
+    {
+      "id": "ocr-h245-12",
+      "name": "A Level Further Mathematics A: Statistics + Mechanics",
+      "code": "H245",
+      "summary": "Two compulsory pure papers plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y540"
+        },
+        {
+          "id": "core2",
+          "label": "Pure core 2",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y541"
+        },
+        {
+          "id": "opt0",
+          "label": "Statistics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y542"
+        },
+        {
+          "id": "opt1",
+          "label": "Mechanics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y543"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1",
+            "core2"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra",
+            "series",
+            "hyperbolic functions",
+            "further calculus",
+            "polar coordinates",
+            "differential equations"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Probability",
+            "discrete random variables",
+            "chi-squared tests",
+            "correlation",
+            "linear regression",
+            "Continuous random variables",
+            "linear combinations",
+            "hypothesis testing and confidence intervals",
+            "non-parametric tests"
+          ]
+        },
+        {
+          "title": "Mechanics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Dimensional analysis",
+            "work, energy and power",
+            "impulse and momentum",
+            "motion in a circle",
+            "Centre of mass",
+            "further dynamics and kinematics"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308752-specification-accredited-a-level-gce-further-mathematics-a-h245.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h245-13",
+      "name": "A Level Further Mathematics A: Statistics + Discrete mathematics",
+      "code": "H245",
+      "summary": "Two compulsory pure papers plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y540"
+        },
+        {
+          "id": "core2",
+          "label": "Pure core 2",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y541"
+        },
+        {
+          "id": "opt0",
+          "label": "Statistics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y542"
+        },
+        {
+          "id": "opt1",
+          "label": "Discrete mathematics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y544"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1",
+            "core2"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra",
+            "series",
+            "hyperbolic functions",
+            "further calculus",
+            "polar coordinates",
+            "differential equations"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Probability",
+            "discrete random variables",
+            "chi-squared tests",
+            "correlation",
+            "linear regression",
+            "Continuous random variables",
+            "linear combinations",
+            "hypothesis testing and confidence intervals",
+            "non-parametric tests"
+          ]
+        },
+        {
+          "title": "Discrete mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Graphs and networks",
+            "algorithms",
+            "network algorithms",
+            "project management",
+            "graphical linear programming",
+            "game theory",
+            "The simplex algorithm"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308752-specification-accredited-a-level-gce-further-mathematics-a-h245.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h245-14",
+      "name": "A Level Further Mathematics A: Statistics + Additional pure mathematics",
+      "code": "H245",
+      "summary": "Two compulsory pure papers plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y540"
+        },
+        {
+          "id": "core2",
+          "label": "Pure core 2",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y541"
+        },
+        {
+          "id": "opt0",
+          "label": "Statistics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y542"
+        },
+        {
+          "id": "opt1",
+          "label": "Additional pure mathematics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y545"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1",
+            "core2"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra",
+            "series",
+            "hyperbolic functions",
+            "further calculus",
+            "polar coordinates",
+            "differential equations"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Probability",
+            "discrete random variables",
+            "chi-squared tests",
+            "correlation",
+            "linear regression",
+            "Continuous random variables",
+            "linear combinations",
+            "hypothesis testing and confidence intervals",
+            "non-parametric tests"
+          ]
+        },
+        {
+          "title": "Additional pure mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Sequences and series",
+            "number theory",
+            "groups",
+            "further vectors",
+            "surfaces and partial differentiation",
+            "Further calculus"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308752-specification-accredited-a-level-gce-further-mathematics-a-h245.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h245-23",
+      "name": "A Level Further Mathematics A: Mechanics + Discrete mathematics",
+      "code": "H245",
+      "summary": "Two compulsory pure papers plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y540"
+        },
+        {
+          "id": "core2",
+          "label": "Pure core 2",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y541"
+        },
+        {
+          "id": "opt0",
+          "label": "Mechanics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y543"
+        },
+        {
+          "id": "opt1",
+          "label": "Discrete mathematics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y544"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1",
+            "core2"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra",
+            "series",
+            "hyperbolic functions",
+            "further calculus",
+            "polar coordinates",
+            "differential equations"
+          ]
+        },
+        {
+          "title": "Mechanics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Dimensional analysis",
+            "work, energy and power",
+            "impulse and momentum",
+            "motion in a circle",
+            "Centre of mass",
+            "further dynamics and kinematics"
+          ]
+        },
+        {
+          "title": "Discrete mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Graphs and networks",
+            "algorithms",
+            "network algorithms",
+            "project management",
+            "graphical linear programming",
+            "game theory",
+            "The simplex algorithm"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308752-specification-accredited-a-level-gce-further-mathematics-a-h245.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h245-24",
+      "name": "A Level Further Mathematics A: Mechanics + Additional pure mathematics",
+      "code": "H245",
+      "summary": "Two compulsory pure papers plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y540"
+        },
+        {
+          "id": "core2",
+          "label": "Pure core 2",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y541"
+        },
+        {
+          "id": "opt0",
+          "label": "Mechanics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y543"
+        },
+        {
+          "id": "opt1",
+          "label": "Additional pure mathematics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y545"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1",
+            "core2"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra",
+            "series",
+            "hyperbolic functions",
+            "further calculus",
+            "polar coordinates",
+            "differential equations"
+          ]
+        },
+        {
+          "title": "Mechanics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Dimensional analysis",
+            "work, energy and power",
+            "impulse and momentum",
+            "motion in a circle",
+            "Centre of mass",
+            "further dynamics and kinematics"
+          ]
+        },
+        {
+          "title": "Additional pure mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Sequences and series",
+            "number theory",
+            "groups",
+            "further vectors",
+            "surfaces and partial differentiation",
+            "Further calculus"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308752-specification-accredited-a-level-gce-further-mathematics-a-h245.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h245-34",
+      "name": "A Level Further Mathematics A: Discrete mathematics + Additional pure mathematics",
+      "code": "H245",
+      "summary": "Two compulsory pure papers plus two options counted for the qualification.",
+      "assessments": [
+        {
+          "id": "core1",
+          "label": "Pure core 1",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y540"
+        },
+        {
+          "id": "core2",
+          "label": "Pure core 2",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "All pure core content and the overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y541"
+        },
+        {
+          "id": "opt0",
+          "label": "Discrete mathematics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y544"
+        },
+        {
+          "id": "opt1",
+          "label": "Additional pure mathematics",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "The optional specification content and overarching mathematical themes.",
+          "minutes": 90,
+          "code": "Y545"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Compulsory pure mathematics",
+          "assessedIn": [
+            "core1",
+            "core2"
+          ],
+          "subtopics": [
+            "Proof",
+            "complex numbers",
+            "matrices",
+            "further vectors",
+            "further algebra",
+            "series",
+            "hyperbolic functions",
+            "further calculus",
+            "polar coordinates",
+            "differential equations"
+          ]
+        },
+        {
+          "title": "Discrete mathematics",
+          "assessedIn": [
+            "opt0"
+          ],
+          "subtopics": [
+            "Graphs and networks",
+            "algorithms",
+            "network algorithms",
+            "project management",
+            "graphical linear programming",
+            "game theory",
+            "The simplex algorithm"
+          ]
+        },
+        {
+          "title": "Additional pure mathematics",
+          "assessedIn": [
+            "opt1"
+          ],
+          "subtopics": [
+            "Sequences and series",
+            "number theory",
+            "groups",
+            "further vectors",
+            "surfaces and partial differentiation",
+            "Further calculus"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option entry",
+          "text": "Choose two from Statistics, Mechanics, Discrete Mathematics and Additional Pure Mathematics. If you sit extra optional papers, OCR uses the permitted combination giving the best grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-a-h235-h245-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/308752-specification-accredited-a-level-gce-further-mathematics-a-h245.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/economics/ocr": [
+    {
+      "id": "ocr-h060",
+      "name": "AS Economics",
+      "code": "H060",
+      "summary": "Two written exams with synoptic assessment.",
+      "assessments": [
+        {
+          "id": "micro",
+          "label": "Microeconomics",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Economic agents, markets, market failures and government intervention.",
+          "minutes": 90,
+          "code": "H060/01"
+        },
+        {
+          "id": "macro",
+          "label": "Macroeconomics",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Aggregate economic performance, policy and the domestic and global economy.",
+          "minutes": 90,
+          "code": "H060/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Microeconomics",
+          "assessedIn": [
+            "micro"
+          ],
+          "subtopics": [
+            "Economic agents and markets",
+            "Market failure and intervention"
+          ]
+        },
+        {
+          "title": "Macroeconomics",
+          "assessedIn": [
+            "macro"
+          ],
+          "subtopics": [
+            "Domestic and global economy",
+            "Macroeconomic policy and performance"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/economics-h060-h460-from-2019/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/economics-h060-h460-from-2019/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/536454-specification-accredited-as-level-gce-economics-h060.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/economics/ocr": [
+    {
+      "id": "ocr-h460",
+      "name": "A Level Economics",
+      "code": "H460",
+      "summary": "Two subject papers and a synoptic third paper using an unseen theme.",
+      "assessments": [
+        {
+          "id": "micro",
+          "label": "Microeconomics",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Economic agents, markets, market failures and government intervention.",
+          "minutes": 120,
+          "code": "H460/01"
+        },
+        {
+          "id": "macro",
+          "label": "Macroeconomics",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Aggregate economic performance, policy and the domestic and global economy.",
+          "minutes": 120,
+          "code": "H460/02"
+        },
+        {
+          "id": "themes",
+          "label": "Themes in economics",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Apply microeconomics and macroeconomics together to an unseen theme.",
+          "minutes": 120,
+          "code": "H460/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Microeconomics",
+          "assessedIn": [
+            "micro",
+            "themes"
+          ],
+          "subtopics": [
+            "Economic agents and markets",
+            "Market failure and intervention"
+          ]
+        },
+        {
+          "title": "Macroeconomics",
+          "assessedIn": [
+            "macro",
+            "themes"
+          ],
+          "subtopics": [
+            "Domestic and global economy",
+            "Macroeconomic policy and performance"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/economics-h060-h460-from-2019/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/economics-h060-h460-from-2019/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/536455-specification-accredited-a-level-gce-economics-h460.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/law/ocr": [
+    {
+      "id": "ocr-h018",
+      "name": "AS Law",
+      "code": "H018",
+      "summary": "Two compulsory synoptic written papers.",
+      "assessments": [
+        {
+          "id": "criminal",
+          "label": "The legal system and criminal law",
+          "marks": 64,
+          "weight": "50%",
+          "summary": "32 marks on each half.",
+          "minutes": 90,
+          "code": "H018/01"
+        },
+        {
+          "id": "tort",
+          "label": "Law making and the law of tort",
+          "marks": 64,
+          "weight": "50%",
+          "summary": "32 marks on each half.",
+          "minutes": 90,
+          "code": "H018/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "English legal system",
+          "assessedIn": [
+            "criminal"
+          ]
+        },
+        {
+          "title": "Criminal law",
+          "assessedIn": [
+            "criminal"
+          ]
+        },
+        {
+          "title": "Law making",
+          "assessedIn": [
+            "tort"
+          ]
+        },
+        {
+          "title": "Law of tort",
+          "assessedIn": [
+            "tort"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/law-h018-h418-from-2020/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/law-h018-h418-from-2020/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/587303-specification-accredited-as-level-gce-law-h018.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/law/ocr": [
+    {
+      "id": "ocr-h418-rights",
+      "name": "A Level Law: Human rights",
+      "code": "H418",
+      "summary": "Two compulsory papers and one optional paper.",
+      "assessments": [
+        {
+          "id": "criminal",
+          "label": "The legal system and criminal law",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Legal system 20 marks; criminal law 60 marks.",
+          "minutes": 120,
+          "code": "H418/01"
+        },
+        {
+          "id": "tort",
+          "label": "Law making and the law of tort",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Law making 20 marks; tort 60 marks.",
+          "minutes": 120,
+          "code": "H418/02"
+        },
+        {
+          "id": "option",
+          "label": "The nature of law and human rights",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Nature of law 20 marks; chosen legal area 60 marks.",
+          "minutes": 120,
+          "code": "H418/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "English legal system",
+          "assessedIn": [
+            "criminal"
+          ]
+        },
+        {
+          "title": "Criminal law",
+          "assessedIn": [
+            "criminal"
+          ]
+        },
+        {
+          "title": "Law making",
+          "assessedIn": [
+            "tort"
+          ]
+        },
+        {
+          "title": "Law of tort",
+          "assessedIn": [
+            "tort"
+          ]
+        },
+        {
+          "title": "The nature of law",
+          "assessedIn": [
+            "option"
+          ]
+        },
+        {
+          "title": "Human rights",
+          "assessedIn": [
+            "option"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/law-h018-h418-from-2020/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/law-h018-h418-from-2020/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/587304-specification-accredited-a-level-gce-law-h418.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h418-contract",
+      "name": "A Level Law: Contract law",
+      "code": "H418",
+      "summary": "Two compulsory papers and one optional paper.",
+      "assessments": [
+        {
+          "id": "criminal",
+          "label": "The legal system and criminal law",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Legal system 20 marks; criminal law 60 marks.",
+          "minutes": 120,
+          "code": "H418/01"
+        },
+        {
+          "id": "tort",
+          "label": "Law making and the law of tort",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Law making 20 marks; tort 60 marks.",
+          "minutes": 120,
+          "code": "H418/02"
+        },
+        {
+          "id": "option",
+          "label": "The nature of law and contract law",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Nature of law 20 marks; chosen legal area 60 marks.",
+          "minutes": 120,
+          "code": "H418/04"
+        }
+      ],
+      "topics": [
+        {
+          "title": "English legal system",
+          "assessedIn": [
+            "criminal"
+          ]
+        },
+        {
+          "title": "Criminal law",
+          "assessedIn": [
+            "criminal"
+          ]
+        },
+        {
+          "title": "Law making",
+          "assessedIn": [
+            "tort"
+          ]
+        },
+        {
+          "title": "Law of tort",
+          "assessedIn": [
+            "tort"
+          ]
+        },
+        {
+          "title": "The nature of law",
+          "assessedIn": [
+            "option"
+          ]
+        },
+        {
+          "title": "Contract law",
+          "assessedIn": [
+            "option"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/law-h018-h418-from-2020/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/law-h018-h418-from-2020/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/587304-specification-accredited-a-level-gce-law-h418.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/business/ocr": [
+    {
+      "id": "ocr-h031",
+      "name": "AS Business · final exams 2027",
+      "code": "H031",
+      "summary": "Outgoing specification: final assessment opportunity in summer 2027.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "The local business environment",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Apply business concepts to the context in this exam. Questions can draw on all topics.",
+          "minutes": 90,
+          "code": "H031/01"
+        },
+        {
+          "id": "p2",
+          "label": "The wider business environment",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Apply business concepts to the context in this exam. Questions can draw on all topics.",
+          "minutes": 90,
+          "code": "H031/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business objectives and strategic decisions",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "External influences",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Marketing and marketing strategies",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Operational strategy",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Human resources",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Accounting and financial considerations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/business-h031-h431-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/business-h031-h431-from-2015/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170843-specification-accredited-as-level-gce-business-h031.pdf"
+        },
+        {
+          "label": "Cambridge OCR Business cohort dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/asal-business-new-spec-751568/"
+        }
+      ]
+    }
+  ],
+  "a-level/business/ocr": [
+    {
+      "id": "ocr-h431",
+      "name": "A Level Business · final exams 2027",
+      "code": "H431",
+      "summary": "Outgoing specification: final assessment opportunity in summer 2027.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Operating in a local business environment",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Apply business concepts to the context in this exam. Questions can draw on all topics.",
+          "minutes": 120,
+          "code": "H431/01"
+        },
+        {
+          "id": "p2",
+          "label": "The UK business environment",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Apply business concepts to the context in this exam. Questions can draw on all topics.",
+          "minutes": 120,
+          "code": "H431/02"
+        },
+        {
+          "id": "p3",
+          "label": "The global business environment",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Apply business concepts to the context in this exam. Questions can draw on all topics.",
+          "minutes": 120,
+          "code": "H431/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business objectives and strategic decisions",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "External influences",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Marketing and marketing strategies",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Operational strategy",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Human resources",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Accounting and financial considerations",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "The global environment of business",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/business-h031-h431-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/business-h031-h431-from-2015/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170837-specification-accredited-a-level-gce-business-h431.pdf"
+        },
+        {
+          "label": "Cambridge OCR Business cohort dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/asal-business-new-spec-751568/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h436",
+      "name": "A Level Business · first teaching 2026",
+      "code": "H436",
+      "summary": "Refreshed A Level specification. First assessment summer 2028.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Business activity, marketing and people",
+          "marks": 90,
+          "weight": "33⅓%",
+          "summary": "Enterprise, growth and business activity, marketing and people management.",
+          "minutes": 120,
+          "code": "H436/01"
+        },
+        {
+          "id": "p2",
+          "label": "Operations, finance and external influences",
+          "marks": 90,
+          "weight": "33⅓%",
+          "summary": "Operations management, accounting and finance, and business responses to external influences.",
+          "minutes": 120,
+          "code": "H436/02"
+        },
+        {
+          "id": "p3",
+          "label": "Strategy, risk and managing change",
+          "marks": 90,
+          "weight": "33⅓%",
+          "summary": "Apply business functions and external influences to strategic choices, risk and change.",
+          "minutes": 120,
+          "code": "H436/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Enterprise and business activity",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Marketing and people",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Operations, accounting and finance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "External influences",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Business strategy, risk and change",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/business-h436-from-2026/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/business-h436-from-2026/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/716172-specification-accredited-a-level-gce-business-h436.pdf"
+        },
+        {
+          "label": "Cambridge OCR Business cohort dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/asal-business-new-spec-751568/"
+        }
+      ]
+    }
+  ],
+  "as-level/geography/ocr": [
+    {
+      "id": "ocr-h081",
+      "name": "AS Geography · final exams 2027",
+      "code": "H081",
+      "summary": "Two written examinations. The last assessment opportunity is June 2027.",
+      "assessments": [
+        {
+          "id": "land",
+          "label": "Landscape and place",
+          "marks": 82,
+          "weight": "55%",
+          "summary": "One landscape option, Changing spaces; making places, and geographical and fieldwork skills.",
+          "minutes": 105,
+          "code": "H081/01"
+        },
+        {
+          "id": "debates",
+          "label": "Geographical debates",
+          "marks": 68,
+          "weight": "45%",
+          "summary": "Study one chosen debate for this synoptic assessment.",
+          "minutes": 90,
+          "code": "H081/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Landscape systems",
+          "assessedIn": [
+            "land"
+          ]
+        },
+        {
+          "title": "Changing spaces; making places",
+          "assessedIn": [
+            "land"
+          ]
+        },
+        {
+          "title": "Geographical and fieldwork skills",
+          "assessedIn": [
+            "land"
+          ]
+        },
+        {
+          "title": "One geographical debate",
+          "assessedIn": [
+            "debates"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Complete at least two days covering both physical and human geography. There is no separate AS coursework mark."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/geography-h081-h481-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/geography-h081-h481-from-2016/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/222975-specification-accredited-as-level-gce-geography-h081.pdf"
+        },
+        {
+          "label": "Cambridge OCR required fieldwork days",
+          "href": "https://support.ocr.org.uk/hc/en-gb/articles/360034880991-How-much-fieldwork-is-expected-at-AS-compared-to-A-Level"
+        },
+        {
+          "label": "Cambridge OCR withdrawal and last assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Landscape systems",
+          "intro": "Choose one landscape option.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Coastal landscapes"
+            },
+            {
+              "code": "2",
+              "title": "Glaciated landscapes"
+            },
+            {
+              "code": "3",
+              "title": "Dryland landscapes"
+            }
+          ]
+        },
+        {
+          "label": "Geographical debates",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Climate change"
+            },
+            {
+              "code": "2",
+              "title": "Disease dilemmas"
+            },
+            {
+              "code": "3",
+              "title": "Exploring oceans"
+            },
+            {
+              "code": "4",
+              "title": "Future of food"
+            },
+            {
+              "code": "5",
+              "title": "Hazardous Earth"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/geography/ocr": [
+    {
+      "id": "ocr-h481",
+      "name": "A Level Geography",
+      "code": "H481",
+      "summary": "Three written examinations and one independently researched geographical investigation.",
+      "assessments": [
+        {
+          "id": "physical",
+          "label": "Physical systems",
+          "marks": 66,
+          "weight": "22%",
+          "summary": "Landscape systems and Earth’s life support systems.",
+          "minutes": 90,
+          "code": "H481/01"
+        },
+        {
+          "id": "human",
+          "label": "Human interaction",
+          "marks": 66,
+          "weight": "22%",
+          "summary": "Changing spaces; making places, plus one global systems and one global governance option.",
+          "minutes": 90,
+          "code": "H481/02"
+        },
+        {
+          "id": "debates",
+          "label": "Geographical debates",
+          "marks": 108,
+          "weight": "36%",
+          "summary": "Synoptic paper on two chosen geographical debates.",
+          "minutes": 150,
+          "code": "H481/03"
+        },
+        {
+          "id": "nea",
+          "label": "Investigative geography",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Produce an independent investigation report of around 3,000–4,000 words using geographical evidence.",
+          "code": "H481/04 or 05"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Landscape systems and Earth’s life support systems",
+          "assessedIn": [
+            "physical"
+          ]
+        },
+        {
+          "title": "Changing spaces; making places and global connections",
+          "assessedIn": [
+            "human"
+          ]
+        },
+        {
+          "title": "Two geographical debates",
+          "assessedIn": [
+            "debates"
+          ]
+        },
+        {
+          "title": "Independent fieldwork investigation",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Complete at least four days covering both physical and human geography. The investigation requires independent enquiry and analysis."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/geography-h081-h481-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/geography-h081-h481-from-2016/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/223012-specification-accredited-a-level-gce-geography-h481.pdf"
+        },
+        {
+          "label": "Cambridge OCR required fieldwork days",
+          "href": "https://support.ocr.org.uk/hc/en-gb/articles/360034880991-How-much-fieldwork-is-expected-at-AS-compared-to-A-Level"
+        }
+      ],
+      "options": [
+        {
+          "label": "Landscape systems",
+          "intro": "Choose one landscape option.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Coastal landscapes"
+            },
+            {
+              "code": "2",
+              "title": "Glaciated landscapes"
+            },
+            {
+              "code": "3",
+              "title": "Dryland landscapes"
+            }
+          ]
+        },
+        {
+          "label": "Global systems",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Trade in the contemporary world"
+            },
+            {
+              "code": "2",
+              "title": "Global migration"
+            }
+          ]
+        },
+        {
+          "label": "Global governance",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Human rights"
+            },
+            {
+              "code": "2",
+              "title": "Power and borders"
+            }
+          ]
+        },
+        {
+          "label": "Geographical debates",
+          "intro": "Choose two.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Climate change"
+            },
+            {
+              "code": "2",
+              "title": "Disease dilemmas"
+            },
+            {
+              "code": "3",
+              "title": "Exploring oceans"
+            },
+            {
+              "code": "4",
+              "title": "Future of food"
+            },
+            {
+              "code": "5",
+              "title": "Hazardous Earth"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/geology/ocr": [
+    {
+      "id": "ocr-h014",
+      "name": "AS Geology · final exams 2027",
+      "code": "H014",
+      "summary": "A single written examination. Final assessment June 2027.",
+      "assessments": [
+        {
+          "id": "g",
+          "label": "Geology",
+          "marks": 120,
+          "weight": "100%",
+          "summary": "Any of the four AS modules, including practical and fieldwork skills.",
+          "minutes": 150,
+          "code": "H014/01"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Development of practical skills in geology",
+          "assessedIn": [
+            "g"
+          ]
+        },
+        {
+          "title": "Foundations in geology",
+          "assessedIn": [
+            "g"
+          ]
+        },
+        {
+          "title": "Global tectonics",
+          "assessedIn": [
+            "g"
+          ]
+        },
+        {
+          "title": "Interpreting the past",
+          "assessedIn": [
+            "g"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Complete a minimum of two days of fieldwork. Underlying practical and fieldwork skills are assessed in the written exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/geology-h014-h414-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/geology-h014-h414-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/322106-specification-accredited-as-level-gce-geology-h014.pdf"
+        },
+        {
+          "label": "Cambridge OCR withdrawal and last assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/geology/ocr": [
+    {
+      "id": "ocr-h414",
+      "name": "A Level Geology · final exams 2028",
+      "code": "H414",
+      "summary": "Three written examinations plus a separately reported practical endorsement. Final assessment June 2028.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Fundamentals of geology",
+          "marks": 110,
+          "weight": "41%",
+          "summary": "Knowledge and application from all seven modules.",
+          "minutes": 135,
+          "code": "H414/01"
+        },
+        {
+          "id": "two",
+          "label": "Scientific literacy in geology",
+          "marks": 100,
+          "weight": "37%",
+          "summary": "Use geological information in a passage and draw on content from all seven modules.",
+          "minutes": 135,
+          "code": "H414/02"
+        },
+        {
+          "id": "three",
+          "label": "Practical skills in geology",
+          "marks": 60,
+          "weight": "22%",
+          "summary": "Written paper assessing practical and fieldwork skills in the context of all seven modules.",
+          "minutes": 90,
+          "code": "H414/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Development of practical skills in geology",
+          "assessedIn": [
+            "one",
+            "two",
+            "three"
+          ]
+        },
+        {
+          "title": "Foundations in geology",
+          "assessedIn": [
+            "one",
+            "two",
+            "three"
+          ]
+        },
+        {
+          "title": "Global tectonics",
+          "assessedIn": [
+            "one",
+            "two",
+            "three"
+          ]
+        },
+        {
+          "title": "Interpreting the past",
+          "assessedIn": [
+            "one",
+            "two",
+            "three"
+          ]
+        },
+        {
+          "title": "Petrology and economic geology",
+          "assessedIn": [
+            "one",
+            "two",
+            "three"
+          ]
+        },
+        {
+          "title": "Geohazards",
+          "assessedIn": [
+            "one",
+            "two",
+            "three"
+          ]
+        },
+        {
+          "title": "Basin analysis",
+          "assessedIn": [
+            "one",
+            "two",
+            "three"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork and practical endorsement",
+          "text": "Complete at least four days of fieldwork. Enter the compulsory practical endorsement (H414/04) separately; it is reported independently of the three-paper A Level grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/geology-h014-h414-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/geology-h014-h414-from-2017/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/322105-specification-accredited-a-level-gce-geology-h414.pdf"
+        },
+        {
+          "label": "Cambridge OCR withdrawal and last assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "as-level/religious-studies/ocr": [
+    {
+      "id": "ocr-h173",
+      "name": "AS Religious Studies",
+      "code": "H173",
+      "summary": "Three equal written components, including the systematic study of one religion.",
+      "assessments": [
+        {
+          "id": "phil",
+          "label": "Philosophy of religion",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Philosophical thought, arguments about God, religious experience and the problem of evil.",
+          "minutes": 75,
+          "code": "H173/01"
+        },
+        {
+          "id": "ethics",
+          "label": "Religion and ethics",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Ethical theories and applications.",
+          "minutes": 75,
+          "code": "H173/02"
+        },
+        {
+          "id": "religion",
+          "label": "Developments in religious thought",
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Study beliefs, teachings, authority and religious identity in one chosen religion.",
+          "minutes": 75,
+          "code": "H173/03–07"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Philosophy of religion",
+          "assessedIn": [
+            "phil"
+          ],
+          "subtopics": [
+            "Ancient philosophical influences",
+            "Soul, mind and body",
+            "God’s existence",
+            "Religious experience",
+            "Problem of evil"
+          ]
+        },
+        {
+          "title": "Religion and ethics",
+          "assessedIn": [
+            "ethics"
+          ],
+          "subtopics": [
+            "Normative ethical theories",
+            "Euthanasia",
+            "Business ethics"
+          ]
+        },
+        {
+          "title": "Developments in religious thought",
+          "assessedIn": [
+            "religion"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/religious-studies-h173-h573-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/religious-studies-h173-h573-from-2016/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/242912-specification-accredited-as-level-gce-religious-studies-h173.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Developments in religious thought",
+          "intro": "Choose one religion: your choice determines the third component code.",
+          "choices": [
+            {
+              "code": "03",
+              "title": "Christianity"
+            },
+            {
+              "code": "04",
+              "title": "Islam"
+            },
+            {
+              "code": "05",
+              "title": "Judaism"
+            },
+            {
+              "code": "06",
+              "title": "Buddhism"
+            },
+            {
+              "code": "07",
+              "title": "Hinduism"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/religious-studies/ocr": [
+    {
+      "id": "ocr-h573",
+      "name": "A Level Religious Studies",
+      "code": "H573",
+      "summary": "Three equal written components, including the systematic study of one religion.",
+      "assessments": [
+        {
+          "id": "phil",
+          "label": "Philosophy of religion",
+          "marks": 120,
+          "weight": "33⅓%",
+          "summary": "Philosophical thought, arguments about God, religious experience and the problem of evil.",
+          "minutes": 120,
+          "code": "H573/01"
+        },
+        {
+          "id": "ethics",
+          "label": "Religion and ethics",
+          "marks": 120,
+          "weight": "33⅓%",
+          "summary": "Ethical theories and applications. Also ethics and language, conscience and sexual ethics.",
+          "minutes": 120,
+          "code": "H573/02"
+        },
+        {
+          "id": "religion",
+          "label": "Developments in religious thought",
+          "marks": 120,
+          "weight": "33⅓%",
+          "summary": "Study beliefs, teachings, authority and religious identity in one chosen religion. Consider social and historical developments and the relationship between religion and society.",
+          "minutes": 120,
+          "code": "H573/03–07"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Philosophy of religion",
+          "assessedIn": [
+            "phil"
+          ],
+          "subtopics": [
+            "Ancient philosophical influences",
+            "Soul, mind and body",
+            "God’s existence",
+            "Religious experience",
+            "Problem of evil",
+            "Nature of God",
+            "Religious language"
+          ]
+        },
+        {
+          "title": "Religion and ethics",
+          "assessedIn": [
+            "ethics"
+          ],
+          "subtopics": [
+            "Normative ethical theories",
+            "Euthanasia",
+            "Business ethics",
+            "Ethical language",
+            "Conscience",
+            "Sexual ethics"
+          ]
+        },
+        {
+          "title": "Developments in religious thought",
+          "assessedIn": [
+            "religion"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/religious-studies-h173-h573-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/religious-studies-h173-h573-from-2016/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/242913-specification-accredited-a-level-gce-religious-studies-h573.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Developments in religious thought",
+          "intro": "Choose one religion: your choice determines the third component code.",
+          "choices": [
+            {
+              "code": "03",
+              "title": "Christianity"
+            },
+            {
+              "code": "04",
+              "title": "Islam"
+            },
+            {
+              "code": "05",
+              "title": "Judaism"
+            },
+            {
+              "code": "06",
+              "title": "Buddhism"
+            },
+            {
+              "code": "07",
+              "title": "Hinduism"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/psychology/ocr": [
+    {
+      "id": "ocr-h167",
+      "name": "AS Psychology · final exams 2027",
+      "code": "H167",
+      "summary": "Two equally weighted papers. The final assessment opportunity is summer 2027.",
+      "assessments": [
+        {
+          "id": "rm",
+          "label": "Research methods",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Practical research, data collection, data analysis and reporting.",
+          "minutes": 90,
+          "code": "H167/01"
+        },
+        {
+          "id": "core",
+          "label": "Psychological themes through core studies",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Five themes, each with a classic and a contemporary study.",
+          "minutes": 90,
+          "code": "H167/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Research methods",
+          "assessedIn": [
+            "rm"
+          ],
+          "subtopics": [
+            "Self-report",
+            "Experiment",
+            "Observation",
+            "Correlation"
+          ]
+        },
+        {
+          "title": "Five core study themes",
+          "assessedIn": [
+            "core"
+          ],
+          "subtopics": [
+            "Social",
+            "Cognitive",
+            "Developmental",
+            "Biological",
+            "Individual differences"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical research",
+          "text": "Carry out small-scale practical activities as preparation for the written assessment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/psychology-h167-h567-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/psychology-h167-h567-from-2015/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171773-specification-accredited-as-level-gce-psychology-h167.pdf"
+        },
+        {
+          "label": "OCR Psychology qualification transition",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/alevel-psychology-update-757969/"
+        }
+      ]
+    }
+  ],
+  "a-level/psychology/ocr": [
+    {
+      "id": "ocr-h567",
+      "name": "A Level Psychology · final exams 2028",
+      "code": "H567",
+      "summary": "Current specification for existing cohorts; final assessment summer 2028.",
+      "assessments": [
+        {
+          "id": "rm",
+          "label": "Research methods",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Research design, methods, analysis and reporting.",
+          "minutes": 120,
+          "code": "H567/01"
+        },
+        {
+          "id": "core",
+          "label": "Psychological themes through core studies",
+          "marks": 105,
+          "weight": "35%",
+          "summary": "Ten themes, each with a classic and contemporary study.",
+          "minutes": 120,
+          "code": "H567/02"
+        },
+        {
+          "id": "applied",
+          "label": "Applied psychology",
+          "marks": 105,
+          "weight": "35%",
+          "summary": "Issues in mental health, and two chosen applied topics.",
+          "minutes": 120,
+          "code": "H567/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Research methods",
+          "assessedIn": [
+            "rm"
+          ],
+          "subtopics": [
+            "Self-report",
+            "Experiment",
+            "Observation",
+            "Correlation"
+          ]
+        },
+        {
+          "title": "Ten themes through core studies",
+          "assessedIn": [
+            "core"
+          ],
+          "subtopics": [
+            "Social",
+            "Cognitive",
+            "Developmental",
+            "Biological",
+            "Individual differences"
+          ]
+        },
+        {
+          "title": "Issues in mental health and two applied options",
+          "assessedIn": [
+            "applied"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical research",
+          "text": "Carry out small-scale practical activities as preparation for the written assessment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/psychology-h167-h567-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/psychology-h167-h567-from-2015/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171732-specification-accredited-a-level-gce-psychology-h567.pdf"
+        },
+        {
+          "label": "OCR Psychology qualification transition",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/alevel-psychology-update-757969/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Applied psychology options",
+          "intro": "Choose two in addition to compulsory issues in mental health.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Child psychology"
+            },
+            {
+              "code": "2",
+              "title": "Criminal psychology"
+            },
+            {
+              "code": "3",
+              "title": "Environmental psychology"
+            },
+            {
+              "code": "4",
+              "title": "Sport and exercise psychology"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-h569",
+      "name": "A Level Psychology · first teaching 2027",
+      "code": "H569",
+      "summary": "Accredited refreshed specification, first assessed summer 2029. Keep distinct from H567.",
+      "assessments": [
+        {
+          "id": "rm",
+          "label": "Research methods",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Research design, methods, analysis, practical investigations and reporting.",
+          "minutes": 120,
+          "code": "H569/01"
+        },
+        {
+          "id": "core",
+          "label": "Core studies in psychology",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Areas, perspectives, issues and debates, and the practical applications of research.",
+          "minutes": 120,
+          "code": "H569/02"
+        },
+        {
+          "id": "applied",
+          "label": "Applied psychology",
+          "marks": 80,
+          "weight": "33⅓%",
+          "summary": "Compulsory mental health and criminal psychology, plus one applied option.",
+          "minutes": 120,
+          "code": "H569/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Research methods",
+          "assessedIn": [
+            "rm"
+          ]
+        },
+        {
+          "title": "Core studies",
+          "assessedIn": [
+            "core"
+          ],
+          "subtopics": [
+            "Social",
+            "Cognitive",
+            "Developmental",
+            "Biological",
+            "Individual differences"
+          ]
+        },
+        {
+          "title": "Mental health and criminal psychology",
+          "assessedIn": [
+            "applied"
+          ]
+        },
+        {
+          "title": "One further applied option",
+          "assessedIn": [
+            "applied"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/psychology-h569-from-2027/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/psychology-h569-from-2027/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/711951-specification-a-level-gce-psychology-h569.pdf"
+        },
+        {
+          "label": "OCR Psychology qualification transition",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/alevel-psychology-update-757969/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Applied psychology options",
+          "intro": "Choose one in addition to both compulsory applied areas.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Child psychology"
+            },
+            {
+              "code": "2",
+              "title": "Environmental psychology"
+            },
+            {
+              "code": "3",
+              "title": "Sport and exercise psychology"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/sociology/ocr": [
+    {
+      "id": "ocr-h180",
+      "name": "AS Sociology",
+      "code": "H180",
+      "summary": "Two equally weighted written examinations.",
+      "assessments": [
+        {
+          "id": "s1",
+          "label": "Socialisation, culture and identity",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Core socialisation, culture and identity, plus one chosen context.",
+          "minutes": 90,
+          "code": "H180/01"
+        },
+        {
+          "id": "s2",
+          "label": "Researching and understanding social inequalities",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Sociological methods and social inequalities by class, gender, ethnicity and age.",
+          "minutes": 90,
+          "code": "H180/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Socialisation, culture and identity",
+          "assessedIn": [
+            "s1"
+          ]
+        },
+        {
+          "title": "Research methods and social inequalities",
+          "assessedIn": [
+            "s2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/sociology-h180-h580-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/sociology-h180-h580-from-2015/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170213-specification-accredited-as-level-gce-sociology-h180.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Socialisation, culture and identity option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Families and relationships"
+            },
+            {
+              "code": "2",
+              "title": "Youth subcultures"
+            },
+            {
+              "code": "3",
+              "title": "Media"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/sociology/ocr": [
+    {
+      "id": "ocr-h580",
+      "name": "A Level Sociology · final exams 2028",
+      "code": "H580",
+      "summary": "Current specification, with final assessment in summer 2028.",
+      "assessments": [
+        {
+          "id": "s1",
+          "label": "Socialisation, culture and identity",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Core socialisation, culture and identity, plus one chosen context.",
+          "minutes": 90,
+          "code": "H580/01"
+        },
+        {
+          "id": "s2",
+          "label": "Researching and understanding social inequalities",
+          "marks": 105,
+          "weight": "35%",
+          "summary": "Sociological methods and social inequalities by class, gender, ethnicity and age.",
+          "minutes": 135,
+          "code": "H580/02"
+        },
+        {
+          "id": "s3",
+          "label": "Debates in contemporary society",
+          "marks": 105,
+          "weight": "35%",
+          "summary": "Globalisation and the digital social world, plus one chosen debate.",
+          "minutes": 135,
+          "code": "H580/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Socialisation, culture and identity",
+          "assessedIn": [
+            "s1"
+          ]
+        },
+        {
+          "title": "Research methods and social inequalities",
+          "assessedIn": [
+            "s2"
+          ]
+        },
+        {
+          "title": "Globalisation and the digital social world",
+          "assessedIn": [
+            "s3"
+          ]
+        },
+        {
+          "title": "One contemporary sociology debate",
+          "assessedIn": [
+            "s3"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/sociology-h180-h580-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/sociology-h180-h580-from-2015/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Socialisation, culture and identity option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Families and relationships"
+            },
+            {
+              "code": "2",
+              "title": "Youth subcultures"
+            },
+            {
+              "code": "3",
+              "title": "Media"
+            }
+          ]
+        },
+        {
+          "label": "Debates in contemporary society option",
+          "intro": "Choose one in addition to globalisation and the digital social world.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Crime and deviance"
+            },
+            {
+              "code": "2",
+              "title": "Education"
+            },
+            {
+              "code": "3",
+              "title": "Religion, belief and faith"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-h583",
+      "name": "A Level Sociology · first teaching 2027",
+      "code": "H583",
+      "summary": "Accredited refreshed specification for first teaching September 2027.",
+      "assessments": [
+        {
+          "id": "s1",
+          "label": "Socialisation, culture and identity",
+          "marks": 70,
+          "weight": "33⅓%",
+          "summary": "Core socialisation, culture and identity, plus one chosen context.",
+          "minutes": 90,
+          "code": "H583/01"
+        },
+        {
+          "id": "s2",
+          "label": "Researching and understanding social inequalities",
+          "marks": 70,
+          "weight": "33⅓%",
+          "summary": "Sociological methods and social inequalities by class, gender, ethnicity and age.",
+          "minutes": 90,
+          "code": "H583/02"
+        },
+        {
+          "id": "s3",
+          "label": "Debates in contemporary society",
+          "marks": 70,
+          "weight": "33⅓%",
+          "summary": "Globalisation and the digital social world, plus one chosen debate.",
+          "minutes": 90,
+          "code": "H583/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Socialisation, culture and identity",
+          "assessedIn": [
+            "s1"
+          ]
+        },
+        {
+          "title": "Research methods and social inequalities",
+          "assessedIn": [
+            "s2"
+          ]
+        },
+        {
+          "title": "Globalisation and the digital social world",
+          "assessedIn": [
+            "s3"
+          ]
+        },
+        {
+          "title": "One contemporary sociology debate",
+          "assessedIn": [
+            "s3"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/sociology-h183-h583-from-2027/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR qualification",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/sociology-h183-h583-from-2027/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/758593-specification-a-level-gce-sociology-h583.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Socialisation, culture and identity option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Families and relationships"
+            },
+            {
+              "code": "2",
+              "title": "Youth subcultures"
+            },
+            {
+              "code": "3",
+              "title": "Media"
+            }
+          ]
+        },
+        {
+          "label": "Debates in contemporary society option",
+          "intro": "Choose one in addition to globalisation and the digital social world.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Crime and deviance"
+            },
+            {
+              "code": "2",
+              "title": "Education"
+            },
+            {
+              "code": "3",
+              "title": "Religion, belief and faith"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4962 @@
+{
+  "as-level/biology/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9610",
+      "code": "9610",
+      "name": "International AS Biology",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: The diversity of living organisms",
+          "code": "BL01",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Assesses the diversity of living organisms.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Biological systems and disease",
+          "code": "BL02",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Includes assessed practical and data skills.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "The diversity of living organisms",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Biological molecules and enzymes",
+            "Cell structure and transport",
+            "Gas exchange",
+            "DNA, chromosomes and protein synthesis",
+            "Variation and meiosis",
+            "Classification and biodiversity"
+          ]
+        },
+        {
+          "title": "Biological systems and disease",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Causes of disease",
+            "Digestion and absorption",
+            "Cholera and HIV",
+            "Immunity",
+            "Circulation and heart disease",
+            "Plant mass transport",
+            "Mitosis and cancer"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Complete the required practical activities. Practical understanding is assessed in written exams rather than through separate coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/biology/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9610",
+      "code": "9610",
+      "name": "International A Level Biology",
+      "summary": "5 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: The diversity of living organisms",
+          "code": "BL01",
+          "marks": 75,
+          "weight": "20%",
+          "summary": "Assesses the diversity of living organisms.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Biological systems and disease",
+          "code": "BL02",
+          "marks": 75,
+          "weight": "20%",
+          "summary": "Assesses biological systems and disease.",
+          "minutes": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Populations and genes",
+          "code": "BL03",
+          "marks": 75,
+          "weight": "20%",
+          "summary": "Assesses populations and genes.",
+          "minutes": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Control",
+          "code": "BL04",
+          "marks": 75,
+          "weight": "20%",
+          "summary": "Assesses control.",
+          "minutes": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5: Practical and synoptic biology",
+          "code": "BL05",
+          "marks": 75,
+          "weight": "20%",
+          "summary": "Assesses practical skills and draws on all four content units.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "The diversity of living organisms",
+          "assessedIn": [
+            "u1",
+            "u5"
+          ],
+          "subtopics": [
+            "Biological molecules and enzymes",
+            "Cell structure and transport",
+            "Gas exchange",
+            "DNA, chromosomes and protein synthesis",
+            "Variation and meiosis",
+            "Classification and biodiversity"
+          ]
+        },
+        {
+          "title": "Biological systems and disease",
+          "assessedIn": [
+            "u2",
+            "u5"
+          ],
+          "subtopics": [
+            "Causes of disease",
+            "Digestion and absorption",
+            "Cholera and HIV",
+            "Immunity",
+            "Circulation and heart disease",
+            "Plant mass transport",
+            "Mitosis and cancer"
+          ]
+        },
+        {
+          "title": "Populations and genes",
+          "assessedIn": [
+            "u3",
+            "u5"
+          ],
+          "subtopics": [
+            "Populations and ecosystems",
+            "ATP",
+            "Photosynthesis and respiration",
+            "Energy transfer",
+            "Inheritance, selection and speciation"
+          ]
+        },
+        {
+          "title": "Control",
+          "assessedIn": [
+            "u4",
+            "u5"
+          ],
+          "subtopics": [
+            "Nervous and hormonal control",
+            "Homeostasis",
+            "Muscle contraction",
+            "Gene expression and genetic technology"
+          ]
+        },
+        {
+          "title": "Practical and synoptic biology",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Practical techniques",
+            "Data interpretation",
+            "Synoptic reasoning"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Complete the required practical activities. Practical understanding is assessed in written exams rather than through separate coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-biology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/chemistry/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9620",
+      "code": "9620",
+      "name": "International AS Chemistry",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Inorganic 1 and Physical 1",
+          "code": "CH01",
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Assesses inorganic 1 and Physical 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Organic 1 and Physical 1",
+          "code": "CH02",
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Assesses organic 1 and Physical 1.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Inorganic 1 and Physical 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Atomic structure",
+            "Amount of substance",
+            "Bonding",
+            "Energetics and redox",
+            "Periodicity",
+            "Group 2 and halogens"
+          ]
+        },
+        {
+          "title": "Organic 1 and Physical 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Kinetics and equilibria",
+            "Hydrocarbons, halogenoalkanes and alcohols",
+            "Organic analysis"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Required laboratory activities develop skills assessed in written exams. Unit 5 draws on the whole specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/oaqaresources/specifications/oxfordaqa-international-as-and-a-level-chemistry-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/chemistry/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9620",
+      "code": "9620",
+      "name": "International A Level Chemistry",
+      "summary": "5 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Inorganic 1 and Physical 1",
+          "code": "CH01",
+          "marks": 70,
+          "weight": "20%",
+          "summary": "Assesses inorganic 1 and Physical 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Organic 1 and Physical 1",
+          "code": "CH02",
+          "marks": 70,
+          "weight": "20%",
+          "summary": "Assesses organic 1 and Physical 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Inorganic 2 and Physical 2",
+          "code": "CH03",
+          "marks": 80,
+          "weight": "21%",
+          "summary": "Assesses inorganic 2 and Physical 2.",
+          "minutes": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Organic 2 and Physical 2",
+          "code": "CH04",
+          "marks": 80,
+          "weight": "21%",
+          "summary": "Assesses organic 2 and Physical 2.",
+          "minutes": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5: Practical and synoptic chemistry",
+          "code": "CH05",
+          "marks": 60,
+          "weight": "18%",
+          "summary": "Practical skills and synoptic questions across the whole specification.",
+          "minutes": 85
+        }
+      ],
+      "topics": [
+        {
+          "title": "Inorganic 1 and Physical 1",
+          "assessedIn": [
+            "u1",
+            "u5"
+          ],
+          "subtopics": [
+            "Atomic structure",
+            "Amount of substance",
+            "Bonding",
+            "Energetics and redox",
+            "Periodicity",
+            "Group 2 and halogens"
+          ]
+        },
+        {
+          "title": "Organic 1 and Physical 1",
+          "assessedIn": [
+            "u2",
+            "u5"
+          ],
+          "subtopics": [
+            "Kinetics and equilibria",
+            "Hydrocarbons, halogenoalkanes and alcohols",
+            "Organic analysis"
+          ]
+        },
+        {
+          "title": "Inorganic 2 and Physical 2",
+          "assessedIn": [
+            "u3",
+            "u5"
+          ],
+          "subtopics": [
+            "Thermodynamics",
+            "Electrochemical cells",
+            "Acids and bases",
+            "Period 3",
+            "Transition metals",
+            "Aqueous ions"
+          ]
+        },
+        {
+          "title": "Organic 2 and Physical 2",
+          "assessedIn": [
+            "u4",
+            "u5"
+          ],
+          "subtopics": [
+            "Rate equations and Kp",
+            "Isomerism, carbonyls, aromatic chemistry and amines",
+            "Polymers",
+            "Synthesis and spectroscopy"
+          ]
+        },
+        {
+          "title": "Practical and synoptic chemistry",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Practical methods, results and uncertainty",
+            "Multiple-choice questions across the course"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Required laboratory activities develop skills assessed in written exams. Unit 5 draws on the whole specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/oaqaresources/specifications/oxfordaqa-international-as-and-a-level-chemistry-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/physics/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9630",
+      "code": "9630",
+      "name": "International AS Physics",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Mechanics, materials and atoms",
+          "code": "PH01",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses mechanics, materials and atoms.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Electricity, waves and particles",
+          "code": "PH02",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses electricity, waves and particles.",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Mechanics, materials and atoms",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Measurements and uncertainties",
+            "Forces, motion and momentum",
+            "Energy and properties of materials",
+            "Atoms, particles and radioactivity"
+          ]
+        },
+        {
+          "title": "Electricity, waves and particles",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Electrical circuits",
+            "Oscillations and waves",
+            "Wave-particle duality",
+            "Assumed knowledge of Units 1 and 2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Required practical work is taught in class. Unit 5 assesses experimental skills and data analysis in writing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/10/oxfordaqa-international-as-and-a-level-physics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/physics/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9630",
+      "code": "9630",
+      "name": "International A Level Physics",
+      "summary": "5 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Mechanics, materials and atoms",
+          "code": "PH01",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses mechanics, materials and atoms.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Electricity, waves and particles",
+          "code": "PH02",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses electricity, waves and particles.",
+          "minutes": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Fields and their consequences",
+          "code": "PH03",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses fields and their consequences.",
+          "minutes": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Energy and energy resources",
+          "code": "PH04",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses energy and energy resources.",
+          "minutes": 120
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5: Physics in practice",
+          "code": "PH05",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses physics in practice.",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Mechanics, materials and atoms",
+          "assessedIn": [
+            "u1",
+            "u5"
+          ],
+          "subtopics": [
+            "Measurements and uncertainties",
+            "Forces, motion and momentum",
+            "Energy and properties of materials",
+            "Atoms, particles and radioactivity"
+          ]
+        },
+        {
+          "title": "Electricity, waves and particles",
+          "assessedIn": [
+            "u2",
+            "u5"
+          ],
+          "subtopics": [
+            "Electrical circuits",
+            "Oscillations and waves",
+            "Wave-particle duality",
+            "Assumed knowledge of Units 1 and 2"
+          ]
+        },
+        {
+          "title": "Fields and their consequences",
+          "assessedIn": [
+            "u3",
+            "u5"
+          ],
+          "subtopics": [
+            "Circular and periodic motion",
+            "Gravitation and satellites",
+            "Electric fields and capacitors",
+            "Exponential change",
+            "Magnetic fields"
+          ]
+        },
+        {
+          "title": "Energy and energy resources",
+          "assessedIn": [
+            "u4",
+            "u5"
+          ],
+          "subtopics": [
+            "Thermal physics",
+            "Nuclear energy",
+            "Energy sources and efficiency"
+          ]
+        },
+        {
+          "title": "Physics in practice",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Experimental and data analysis",
+            "Synoptic applications"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Required practical work is taught in class. Unit 5 assesses experimental skills and data analysis in writing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/10/oxfordaqa-international-as-and-a-level-physics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/accounting/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9615",
+      "code": "9615",
+      "name": "International AS Accounting",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Introduction to Financial Accounting",
+          "code": "AC01",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses introduction to Financial Accounting.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Financial and Management Accounting",
+          "code": "AC02",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses financial and Management Accounting.",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to Financial Accounting",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Role of accounting",
+            "Business organisations",
+            "Double entry",
+            "Verification",
+            "Accounting concepts",
+            "Sole-trader statements",
+            "Financial analysis"
+          ]
+        },
+        {
+          "title": "Financial and Management Accounting",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Accounting fundamentals",
+            "Limited companies",
+            "Financial analysis",
+            "Budgeting",
+            "Marginal costing"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/03/oxfordaqa-a-level-accounting-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/accounting/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9615",
+      "code": "9615",
+      "name": "International A Level Accounting",
+      "summary": "4 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Introduction to Financial Accounting",
+          "code": "AC01",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses introduction to Financial Accounting.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Financial and Management Accounting",
+          "code": "AC02",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses financial and Management Accounting.",
+          "minutes": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Financial Accounting",
+          "code": "AC03",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Assesses financial Accounting.",
+          "minutes": 135
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Accounting for Analysis and Decision Making",
+          "code": "AC04",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Assesses accounting for Analysis and Decision Making.",
+          "minutes": 135
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to Financial Accounting",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Role of accounting",
+            "Business organisations",
+            "Double entry",
+            "Verification",
+            "Accounting concepts",
+            "Sole-trader statements",
+            "Financial analysis"
+          ]
+        },
+        {
+          "title": "Financial and Management Accounting",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Accounting fundamentals",
+            "Limited companies",
+            "Financial analysis",
+            "Budgeting",
+            "Marginal costing"
+          ]
+        },
+        {
+          "title": "Financial Accounting",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Incomplete records",
+            "Partnerships",
+            "Limited companies",
+            "Manufacturing and non-profit accounts",
+            "Interpreting accounts and ethics"
+          ]
+        },
+        {
+          "title": "Accounting for Analysis and Decision Making",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Standard and variance costing",
+            "Absorption and activity-based costing",
+            "Investment appraisal",
+            "Limited companies",
+            "Interpreting accounts and ethics"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/03/oxfordaqa-a-level-accounting-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/computer-science/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9645",
+      "code": "9645",
+      "name": "International AS Computer Science",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Programming",
+          "code": "CS01",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Assesses programming.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Concepts and principles of computer science",
+          "code": "CS02",
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Assesses concepts and principles of computer science.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Programming",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Procedural programming",
+            "Fundamental data structures",
+            "Program design",
+            "Search and sorting"
+          ]
+        },
+        {
+          "title": "Concepts and principles of computer science",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Data representation",
+            "Computer systems",
+            "Architecture",
+            "Machine code and assembly"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Programming exams",
+          "text": "Units 1 and 3 are on-screen. OxfordAQA supports C#, Python and VB.Net in those units. The other units are written; there is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2024/04/oxfordaqa-a-level-computer-science-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/computer-science/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9645",
+      "code": "9645",
+      "name": "International A Level Computer Science",
+      "summary": "4 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Programming",
+          "code": "CS01",
+          "marks": 75,
+          "weight": "20%",
+          "summary": "Assesses programming.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Concepts and principles of computer science",
+          "code": "CS02",
+          "marks": 75,
+          "weight": "20%",
+          "summary": "Assesses concepts and principles of computer science.",
+          "minutes": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Advanced Programming",
+          "code": "CS03",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Assesses advanced Programming.",
+          "minutes": 150
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Advanced concepts and principles of computer science",
+          "code": "CS04",
+          "marks": 75,
+          "weight": "30%",
+          "summary": "Assesses advanced concepts and principles of computer science.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Programming",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Procedural programming",
+            "Fundamental data structures",
+            "Program design",
+            "Search and sorting"
+          ]
+        },
+        {
+          "title": "Concepts and principles of computer science",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Data representation",
+            "Computer systems",
+            "Architecture",
+            "Machine code and assembly"
+          ]
+        },
+        {
+          "title": "Advanced Programming",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Object-oriented and additional programming",
+            "Advanced data structures and algorithms",
+            "Synoptic AS programming"
+          ]
+        },
+        {
+          "title": "Advanced concepts and principles of computer science",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Functional programming",
+            "Computation theory",
+            "Networks and cybersecurity",
+            "Databases",
+            "Artificial intelligence"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Programming exams",
+          "text": "Units 1 and 3 are on-screen. OxfordAQA supports C#, Python and VB.Net in those units. The other units are written; there is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2024/04/oxfordaqa-a-level-computer-science-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/economics/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9640",
+      "code": "9640",
+      "name": "International AS Economics",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Markets, market failure and government",
+          "code": "EC01",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses markets, market failure and government.",
+          "minutes": 105
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: The national economy in a global environment",
+          "code": "EC02",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses the national economy in a global environment.",
+          "minutes": 105
+        }
+      ],
+      "topics": [
+        {
+          "title": "Markets, market failure and government",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Demand and supply",
+            "Competitive markets",
+            "Market failure",
+            "Government intervention"
+          ]
+        },
+        {
+          "title": "The national economy in a global environment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Macroeconomic performance",
+            "Aggregate demand and supply",
+            "Policy",
+            "The global context"
+          ]
+        },
+        {
+          "title": "Quantitative skills",
+          "assessedIn": [
+            "u1",
+            "u2"
+          ],
+          "subtopics": [
+            "Interpreting data",
+            "Applying quantitative methods in different contexts"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-economics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/economics/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9640",
+      "code": "9640",
+      "name": "International A Level Economics",
+      "summary": "4 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Markets, market failure and government",
+          "code": "EC01",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses markets, market failure and government.",
+          "minutes": 105
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: The national economy in a global environment",
+          "code": "EC02",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses the national economy in a global environment.",
+          "minutes": 105
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Business behaviour and income distribution",
+          "code": "EC03",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Assesses business behaviour and income distribution.",
+          "minutes": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Economic development and the global economy",
+          "code": "EC04",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Assesses economic development and the global economy.",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Markets, market failure and government",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Demand and supply",
+            "Competitive markets",
+            "Market failure",
+            "Government intervention"
+          ]
+        },
+        {
+          "title": "The national economy in a global environment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Macroeconomic performance",
+            "Aggregate demand and supply",
+            "Policy",
+            "The global context"
+          ]
+        },
+        {
+          "title": "Business behaviour and income distribution",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Firms and market structures",
+            "Labour markets",
+            "Income and wealth distribution",
+            "Government policy"
+          ]
+        },
+        {
+          "title": "Economic development and the global economy",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Trade",
+            "International finance",
+            "Growth and development",
+            "Global economic policy"
+          ]
+        },
+        {
+          "title": "Quantitative skills",
+          "assessedIn": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "subtopics": [
+            "Interpreting data",
+            "Applying quantitative methods in different contexts"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-economics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/psychology/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9685",
+      "code": "9685",
+      "name": "International AS Psychology",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Introductory topics in psychology",
+          "code": "PS01",
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Assesses introductory topics in psychology.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Biopsychology, development and research methods 1",
+          "code": "PS02",
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Assesses biopsychology, development and research methods 1.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introductory topics in psychology",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Memory",
+            "Social psychology",
+            "Psychopathology"
+          ]
+        },
+        {
+          "title": "Biopsychology, development and research methods 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Biopsychology",
+            "Cognitive development",
+            "Research methods 1"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-psychology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/psychology/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9685",
+      "code": "9685",
+      "name": "International A Level Psychology",
+      "summary": "4 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Introductory topics in psychology",
+          "code": "PS01",
+          "marks": 90,
+          "weight": "20%",
+          "summary": "Assesses introductory topics in psychology.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Biopsychology, development and research methods 1",
+          "code": "PS02",
+          "marks": 90,
+          "weight": "20%",
+          "summary": "Assesses biopsychology, development and research methods 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Advanced topics and research methods 2",
+          "code": "PS03",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Assesses advanced topics and research methods 2.",
+          "minutes": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Approaches and applications",
+          "code": "PS04",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Assesses approaches and applications.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introductory topics in psychology",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Memory",
+            "Social psychology",
+            "Psychopathology"
+          ]
+        },
+        {
+          "title": "Biopsychology, development and research methods 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Biopsychology",
+            "Cognitive development",
+            "Research methods 1"
+          ]
+        },
+        {
+          "title": "Advanced topics and research methods 2",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Psychology of sleep",
+            "Schizophrenia",
+            "Research methods 2"
+          ]
+        },
+        {
+          "title": "Approaches and applications",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Scientific approaches",
+            "Issues and debates",
+            "Work and the individual"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-as-and-a-level-psychology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/geography/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9635",
+      "code": "9635",
+      "name": "International AS Geography",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Physical geography 1",
+          "code": "GG01A or GG01B",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses physical geography 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Human geography 1",
+          "code": "GG02",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses human geography 1.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Physical geography 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Living with hazards",
+            "Hot desert landscapes or coastal landscapes"
+          ]
+        },
+        {
+          "title": "Human geography 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Global systems and governance",
+            "Resource security"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-geography-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Physical geography option",
+          "intro": "Choose one for Unit 1; Living with hazards is compulsory in both.",
+          "choices": [
+            {
+              "code": "GG01A",
+              "title": "Hot desert systems and landscapes"
+            },
+            {
+              "code": "GG01B",
+              "title": "Coastal systems and landscapes"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/geography/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9635",
+      "code": "9635",
+      "name": "International A Level Geography",
+      "summary": "5 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Physical geography 1",
+          "code": "GG01A or GG01B",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses physical geography 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Human geography 1",
+          "code": "GG02",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses human geography 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Physical geography 2",
+          "code": "GG03",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses physical geography 2.",
+          "minutes": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Human geography 2",
+          "code": "GG04",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses human geography 2.",
+          "minutes": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5: Fieldwork and geographical skills",
+          "code": "GG05",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Assesses fieldwork and geographical skills.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Physical geography 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Living with hazards",
+            "Hot desert landscapes or coastal landscapes"
+          ]
+        },
+        {
+          "title": "Human geography 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Global systems and governance",
+            "Resource security"
+          ]
+        },
+        {
+          "title": "Physical geography 2",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Water, carbon and life on Earth",
+            "Ecosystems under stress"
+          ]
+        },
+        {
+          "title": "Human geography 2",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Changing places",
+            "People and urban environments"
+          ]
+        },
+        {
+          "title": "Fieldwork and geographical skills",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Fieldwork techniques",
+            "Quantitative and qualitative geographical skills"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "A Level fieldwork",
+          "text": "Carry out fieldwork and use the experience when answering Unit 5 questions. The assessment is a written paper, not coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-geography-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Physical geography option",
+          "intro": "Choose one for Unit 1; Living with hazards is compulsory in both.",
+          "choices": [
+            {
+              "code": "GG01A",
+              "title": "Hot desert systems and landscapes"
+            },
+            {
+              "code": "GG01B",
+              "title": "Coastal systems and landscapes"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/business/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9625",
+      "code": "9625",
+      "name": "International AS Business · Outgoing specification",
+      "summary": "2 assessment units. Final AS examination June 2026; January 2027 resit. The first two units form the AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Business and markets",
+          "code": "BU01",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses business and markets.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Managing operations, human resources and finance",
+          "code": "BU02",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses managing operations, human resources and finance.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business and markets",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Business activity and objectives",
+            "Marketing"
+          ]
+        },
+        {
+          "title": "Managing operations, human resources and finance",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Operations",
+            "Human resources",
+            "Finance"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/06/oxfordaqa-a-level-business-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9725",
+      "code": "9725",
+      "name": "International AS Business · Revised specification",
+      "summary": "2 assessment units. First AS assessment May/June 2027. The first two units form the AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Business and markets",
+          "code": "BSS1",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Assesses business and markets.",
+          "minutes": 75
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Managing operations, human resources and finance",
+          "code": "BSS2",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Assesses managing operations, human resources and finance.",
+          "minutes": 75
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business and markets",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Business activity and objectives",
+            "Marketing"
+          ]
+        },
+        {
+          "title": "Managing operations, human resources and finance",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Operations",
+            "Human resources",
+            "Finance"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/09/oxfordaqa-a-level-business-specification-revised.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/business/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9625",
+      "code": "9625",
+      "name": "International A Level Business · Outgoing specification",
+      "summary": "4 assessment units. Final A2 examination June 2027; January 2028 resit. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Business and markets",
+          "code": "BU01",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses business and markets.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Managing operations, human resources and finance",
+          "code": "BU02",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses managing operations, human resources and finance.",
+          "minutes": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Business strategy",
+          "code": "BU03",
+          "marks": 80,
+          "weight": "30%",
+          "summary": "Assesses business strategy.",
+          "minutes": 105
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Business decision making",
+          "code": "BU04",
+          "marks": 80,
+          "weight": "30%",
+          "summary": "Assesses business decision making.",
+          "minutes": 105
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business and markets",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Business activity and objectives",
+            "Marketing"
+          ]
+        },
+        {
+          "title": "Managing operations, human resources and finance",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Operations",
+            "Human resources",
+            "Finance"
+          ]
+        },
+        {
+          "title": "Business strategy",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Mission and objectives",
+            "Internal and external analysis",
+            "Strategic direction and methods"
+          ]
+        },
+        {
+          "title": "Business decision making",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Business decision making and strategic change",
+            "Investment appraisal",
+            "Synoptic strategy"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/06/oxfordaqa-a-level-business-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9725",
+      "code": "9725",
+      "name": "International A Level Business · Revised specification",
+      "summary": "4 assessment units. First full A Level assessment May/June 2028. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Business and markets",
+          "code": "BSS1",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Assesses business and markets.",
+          "minutes": 75
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Managing operations, human resources and finance",
+          "code": "BSS2",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Assesses managing operations, human resources and finance.",
+          "minutes": 75
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Business analysis",
+          "code": "BSS3",
+          "marks": 80,
+          "weight": "30%",
+          "summary": "Assesses business analysis.",
+          "minutes": 105
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Business strategy",
+          "code": "BSS4",
+          "marks": 80,
+          "weight": "30%",
+          "summary": "Assesses business strategy.",
+          "minutes": 105
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business and markets",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Business activity and objectives",
+            "Marketing"
+          ]
+        },
+        {
+          "title": "Managing operations, human resources and finance",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Operations",
+            "Human resources",
+            "Finance"
+          ]
+        },
+        {
+          "title": "Business analysis",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Mission, objectives and SWOT",
+            "Internal position",
+            "Internal and external analysis",
+            "Future sales"
+          ]
+        },
+        {
+          "title": "Business strategy",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Strategic options and positioning",
+            "Investment",
+            "Implementation",
+            "Change and uncertainty"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/09/oxfordaqa-a-level-business-specification-revised.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/chinese/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9680",
+      "code": "9680",
+      "name": "International AS Chinese First Language",
+      "summary": "2 assessment units. First AS assessment May/June 2027. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Listening and writing",
+          "code": "CN01",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Assesses listening and writing.",
+          "minutes": 75
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Reading",
+          "code": "CN02",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Assesses reading.",
+          "minutes": 105
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening and writing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Listen to spoken Chinese",
+            "Write for a purpose and audience"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Idioms, vocabulary and syntax",
+            "Critical reading"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment format",
+          "text": "Responses are in Chinese. The qualification has no speaking exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-alevel-chinese-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/chinese/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9680",
+      "code": "9680",
+      "name": "International A Level Chinese First Language",
+      "summary": "4 assessment units. First full A Level assessment May/June 2027. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Listening and writing",
+          "code": "CN01",
+          "marks": 50,
+          "weight": "20%",
+          "summary": "Assesses listening and writing.",
+          "minutes": 75
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Reading",
+          "code": "CN02",
+          "marks": 50,
+          "weight": "20%",
+          "summary": "Assesses reading.",
+          "minutes": 105
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Short-form literature and writing",
+          "code": "CN03",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Assesses short-form literature and writing.",
+          "minutes": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: The novel and writing",
+          "code": "CN04",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Assesses the novel and writing.",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening and writing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Listen to spoken Chinese",
+            "Write for a purpose and audience"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Idioms, vocabulary and syntax",
+            "Critical reading"
+          ]
+        },
+        {
+          "title": "Short-form literature and writing",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Poetry or short fiction",
+            "Open-letter writing"
+          ]
+        },
+        {
+          "title": "The novel and writing",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Prescribed novels",
+            "Narrative composition"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment format",
+          "text": "Responses are in Chinese. The qualification has no speaking exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-alevel-chinese-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-language/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9670",
+      "code": "9670",
+      "name": "International AS English Language",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Language and context",
+          "code": "EN01",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Assesses language and context.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Language and society",
+          "code": "EN02",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Assesses language and society.",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Language and context",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Text analysis",
+            "Directed writing"
+          ]
+        },
+        {
+          "title": "Language and society",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Language and social groups",
+            "Representation and writing"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-english-language-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9670",
+      "code": "9670",
+      "name": "International A Level English Language",
+      "summary": "4 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Language and context",
+          "code": "EN01",
+          "marks": 50,
+          "weight": "20%",
+          "summary": "Assesses language and context.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Language and society",
+          "code": "EN02",
+          "marks": 50,
+          "weight": "20%",
+          "summary": "Assesses language and society.",
+          "minutes": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Language variation",
+          "code": "EN03",
+          "marks": 50,
+          "weight": "30%",
+          "summary": "Assesses language variation.",
+          "minutes": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Language exploration",
+          "code": "EN04A or EN04B",
+          "marks": 50,
+          "weight": "30%",
+          "summary": "Written route: 120 minutes; coursework route: no written exam for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Language and context",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Text analysis",
+            "Directed writing"
+          ]
+        },
+        {
+          "title": "Language and society",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Language and social groups",
+            "Representation and writing"
+          ]
+        },
+        {
+          "title": "Language variation",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Language variation",
+            "Comparative study of language"
+          ]
+        },
+        {
+          "title": "Language exploration",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "An investigation into language within a defined context"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "A Level coursework choice",
+          "text": "For Unit 4, take either an exam or the approved non-exam assessment. Confirm which your centre offers."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-english-language-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "A Level Unit 4 route",
+          "intro": "Choose one route, not both.",
+          "choices": [
+            {
+              "code": "EN04A",
+              "title": "A written examination on language exploration"
+            },
+            {
+              "code": "EN04B",
+              "title": "An independent language investigation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/english-literature/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9675",
+      "code": "9675",
+      "name": "International AS English Literature",
+      "summary": "2 assessment units. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Aspects of dramatic tragedy",
+          "code": "LT01",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Assesses aspects of dramatic tragedy.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Place in literary texts",
+          "code": "LT02",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Assesses place in literary texts.",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Aspects of dramatic tragedy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Dramatic tragedy",
+            "Shakespeare and other set drama"
+          ]
+        },
+        {
+          "title": "Place in literary texts",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Place as a literary concept",
+            "Prose and poetry"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-english-literature-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-literature/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9675",
+      "code": "9675",
+      "name": "International A Level English Literature",
+      "summary": "4 assessment units. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Aspects of dramatic tragedy",
+          "code": "LT01",
+          "marks": 50,
+          "weight": "20%",
+          "summary": "Assesses aspects of dramatic tragedy.",
+          "minutes": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Place in literary texts",
+          "code": "LT02",
+          "marks": 50,
+          "weight": "20%",
+          "summary": "Assesses place in literary texts.",
+          "minutes": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Elements of crime and mystery",
+          "code": "LT03",
+          "marks": 50,
+          "weight": "30%",
+          "summary": "Assesses elements of crime and mystery.",
+          "minutes": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Literary representations",
+          "code": "LT04A or LT04B",
+          "marks": 50,
+          "weight": "30%",
+          "summary": "Written route: 150 minutes; coursework route: no written exam for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Aspects of dramatic tragedy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Dramatic tragedy",
+            "Shakespeare and other set drama"
+          ]
+        },
+        {
+          "title": "Place in literary texts",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Place as a literary concept",
+            "Prose and poetry"
+          ]
+        },
+        {
+          "title": "Elements of crime and mystery",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Crime and mystery",
+            "Unseen material and prescribed texts"
+          ]
+        },
+        {
+          "title": "Literary representations",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Literary representations",
+            "Prose and poetry or an independent coursework study"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "A Level coursework choice",
+          "text": "For Unit 4, take either an exam or the approved non-exam assessment. Confirm which your centre offers."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-english-literature-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "A Level Unit 4 route",
+          "intro": "Choose one route, not both.",
+          "choices": [
+            {
+              "code": "LT04A",
+              "title": "Written examination on prose and poetry"
+            },
+            {
+              "code": "LT04B",
+              "title": "Coursework on literary representations"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/mathematics/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9660",
+      "code": "9660",
+      "name": "International AS Mathematics · Outgoing specification",
+      "summary": "2 assessment units. Final scheduled AS examinations May/June 2027. The first two units form the AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Pure Mathematics 1",
+          "code": "MA01",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses pure Mathematics 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Pure, Statistics and Mechanics 1",
+          "code": "MA02",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses pure, Statistics and Mechanics 1.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Algebra",
+            "Coordinate geometry",
+            "Differentiation",
+            "Integration",
+            "Sequences and series"
+          ]
+        },
+        {
+          "title": "Pure Mathematics, Statistics and Mechanics 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Circle",
+            "Trigonometry",
+            "Exponential and logarithms",
+            "Further probability",
+            "Discrete random variables",
+            "Bernoulli and binomial distributions",
+            "Motion in a straight line with constant acceleration",
+            "Motion in a straight line with variable acceleration",
+            "Forces and Newton’s Laws",
+            "Momentum and impulse (Restricted to motion in a straight line)"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9760-2",
+      "code": "9760",
+      "name": "Revised · Statistics 1",
+      "summary": "Three unit exams; first AS assessment May/June 2028. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Pure Mathematics 1",
+          "code": "MT1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Pure Mathematics 2",
+          "code": "MT2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "3s1",
+          "label": "Statistics 1",
+          "code": "MT3S1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra",
+            "Coordinate geometry",
+            "Differentiation",
+            "Integration"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Circles",
+            "Graph techniques",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Sequences and series"
+          ]
+        },
+        {
+          "title": "Statistics 1",
+          "assessedIn": [
+            "3s1"
+          ],
+          "subtopics": [
+            "Measures of central tendency and spread",
+            "Bivariate data",
+            "Probability",
+            "Discrete random variables",
+            "The binomial distribution",
+            "Hypothesis testing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9760-3",
+      "code": "9760",
+      "name": "Revised · Mechanics 1",
+      "summary": "Three unit exams; first AS assessment May/June 2028. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Pure Mathematics 1",
+          "code": "MT1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Pure Mathematics 2",
+          "code": "MT2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "4m1",
+          "label": "Mechanics 1",
+          "code": "MT4M1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra",
+            "Coordinate geometry",
+            "Differentiation",
+            "Integration"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Circles",
+            "Graph techniques",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Sequences and series"
+          ]
+        },
+        {
+          "title": "Mechanics 1",
+          "assessedIn": [
+            "4m1"
+          ],
+          "subtopics": [
+            "Mathematical modelling",
+            "Kinematics in one dimension",
+            "Constant acceleration in one dimension",
+            "Variable acceleration in one dimension",
+            "Forces and Newton’s laws of motion",
+            "Momentum, impulse and collisions in one dimension",
+            "Work done and energy"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-mathematics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/mathematics/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9660",
+      "code": "9660",
+      "name": "International A Level Mathematics · Outgoing specification",
+      "summary": "4 assessment units. Final scheduled A2 examinations May/June 2028. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Pure Mathematics 1",
+          "code": "MA01",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses pure Mathematics 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Pure, Statistics and Mechanics 1",
+          "code": "MA02",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses pure, Statistics and Mechanics 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Pure Mathematics 2",
+          "code": "MA03",
+          "marks": 120,
+          "weight": "37.5%",
+          "summary": "Assesses pure Mathematics 2.",
+          "minutes": 150
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Statistics 2 or Mechanics 2",
+          "code": "MA04 or MA05",
+          "marks": 80,
+          "weight": "22.5%",
+          "summary": "Sit one of the two optional papers, not both.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Algebra",
+            "Coordinate geometry",
+            "Differentiation",
+            "Integration",
+            "Sequences and series"
+          ]
+        },
+        {
+          "title": "Pure Mathematics, Statistics and Mechanics 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Circle",
+            "Trigonometry",
+            "Exponential and logarithms",
+            "Further probability",
+            "Discrete random variables",
+            "Bernoulli and binomial distributions",
+            "Motion in a straight line with constant acceleration",
+            "Motion in a straight line with variable acceleration",
+            "Forces and Newton’s Laws",
+            "Momentum and impulse (Restricted to motion in a straight line)"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 2",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Sequences and series",
+            "Coordinate geometry in the (x, y) plane",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Differentiation",
+            "Integration",
+            "Differential equations",
+            "Numerical methods",
+            "Vectors"
+          ]
+        },
+        {
+          "title": "Statistics 2",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Poisson distribution",
+            "Continuous random variables",
+            "Exponential distribution",
+            "Normal distribution",
+            "Estimation",
+            "Hypothesis testing"
+          ],
+          "note": "Assessed only if you choose the Statistics option."
+        },
+        {
+          "title": "Mechanics 2",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Mathematical modelling",
+            "Kinematics",
+            "Statics and forces",
+            "Newton’s Law of Motion",
+            "Projectiles",
+            "Work and energy",
+            "Uniform circular motion"
+          ],
+          "note": "Assessed only if you choose the Mechanics option."
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-mathematics-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 option",
+          "intro": "Take one.",
+          "choices": [
+            {
+              "code": "MA04",
+              "title": "Statistics 2"
+            },
+            {
+              "code": "MA05",
+              "title": "Mechanics 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9760-23",
+      "code": "9760",
+      "name": "Revised · Statistics 1 + Mechanics 1",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Pure Mathematics 1",
+          "code": "MT1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Pure Mathematics 2",
+          "code": "MT2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "3s1",
+          "label": "Statistics 1",
+          "code": "MT3S1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Pure Mathematics 3",
+          "code": "MT5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Pure Mathematics 4",
+          "code": "MT6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "4m1",
+          "label": "Mechanics 1",
+          "code": "MT4M1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra",
+            "Coordinate geometry",
+            "Differentiation",
+            "Integration"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Circles",
+            "Graph techniques",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Sequences and series"
+          ]
+        },
+        {
+          "title": "Statistics 1",
+          "assessedIn": [
+            "3s1"
+          ],
+          "subtopics": [
+            "Measures of central tendency and spread",
+            "Bivariate data",
+            "Probability",
+            "Discrete random variables",
+            "The binomial distribution",
+            "Hypothesis testing"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Calculus",
+            "Numerical methods"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Coordinate geometry in the (x, y) plane",
+            "Series expansions",
+            "Trigonometry",
+            "Calculus, differential equations and modelling",
+            "Vectors"
+          ]
+        },
+        {
+          "title": "Mechanics 1",
+          "assessedIn": [
+            "4m1"
+          ],
+          "subtopics": [
+            "Mathematical modelling",
+            "Kinematics in one dimension",
+            "Constant acceleration in one dimension",
+            "Variable acceleration in one dimension",
+            "Forces and Newton’s laws of motion",
+            "Momentum, impulse and collisions in one dimension",
+            "Work done and energy"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9760-26",
+      "code": "9760",
+      "name": "Revised · Statistics 1 + Statistics 2",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Pure Mathematics 1",
+          "code": "MT1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Pure Mathematics 2",
+          "code": "MT2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "3s1",
+          "label": "Statistics 1",
+          "code": "MT3S1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Pure Mathematics 3",
+          "code": "MT5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Pure Mathematics 4",
+          "code": "MT6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "7s2",
+          "label": "Statistics 2",
+          "code": "MT7S2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra",
+            "Coordinate geometry",
+            "Differentiation",
+            "Integration"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Circles",
+            "Graph techniques",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Sequences and series"
+          ]
+        },
+        {
+          "title": "Statistics 1",
+          "assessedIn": [
+            "3s1"
+          ],
+          "subtopics": [
+            "Measures of central tendency and spread",
+            "Bivariate data",
+            "Probability",
+            "Discrete random variables",
+            "The binomial distribution",
+            "Hypothesis testing"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Calculus",
+            "Numerical methods"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Coordinate geometry in the (x, y) plane",
+            "Series expansions",
+            "Trigonometry",
+            "Calculus, differential equations and modelling",
+            "Vectors"
+          ]
+        },
+        {
+          "title": "Statistics 2",
+          "assessedIn": [
+            "7s2"
+          ],
+          "subtopics": [
+            "The Poisson distribution",
+            "Continuous random variables",
+            "The exponential distribution",
+            "The normal distribution",
+            "Estimation",
+            "Hypothesis testing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9760-37",
+      "code": "9760",
+      "name": "Revised · Mechanics 1 + Mechanics 2",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Pure Mathematics 1",
+          "code": "MT1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Pure Mathematics 2",
+          "code": "MT2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "4m1",
+          "label": "Mechanics 1",
+          "code": "MT4M1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Pure Mathematics 3",
+          "code": "MT5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Pure Mathematics 4",
+          "code": "MT6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "8m2",
+          "label": "Mechanics 2",
+          "code": "MT8M2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra",
+            "Coordinate geometry",
+            "Differentiation",
+            "Integration"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Circles",
+            "Graph techniques",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Sequences and series"
+          ]
+        },
+        {
+          "title": "Mechanics 1",
+          "assessedIn": [
+            "4m1"
+          ],
+          "subtopics": [
+            "Mathematical modelling",
+            "Kinematics in one dimension",
+            "Constant acceleration in one dimension",
+            "Variable acceleration in one dimension",
+            "Forces and Newton’s laws of motion",
+            "Momentum, impulse and collisions in one dimension",
+            "Work done and energy"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Calculus",
+            "Numerical methods"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Coordinate geometry in the (x, y) plane",
+            "Series expansions",
+            "Trigonometry",
+            "Calculus, differential equations and modelling",
+            "Vectors"
+          ]
+        },
+        {
+          "title": "Mechanics 2",
+          "assessedIn": [
+            "8m2"
+          ],
+          "subtopics": [
+            "Kinematics in one, two and three dimensions",
+            "Centre of mass and moments",
+            "Newton’s laws of motion and variable acceleration",
+            "Projectile motion",
+            "Work done and energy",
+            "Uniform circular motion"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9760-27",
+      "code": "9760",
+      "name": "Revised · Statistics 1 + Mechanics 2",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Pure Mathematics 1",
+          "code": "MT1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Pure Mathematics 2",
+          "code": "MT2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "3s1",
+          "label": "Statistics 1",
+          "code": "MT3S1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Pure Mathematics 3",
+          "code": "MT5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Pure Mathematics 4",
+          "code": "MT6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "8m2",
+          "label": "Mechanics 2",
+          "code": "MT8M2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra",
+            "Coordinate geometry",
+            "Differentiation",
+            "Integration"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Circles",
+            "Graph techniques",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Sequences and series"
+          ]
+        },
+        {
+          "title": "Statistics 1",
+          "assessedIn": [
+            "3s1"
+          ],
+          "subtopics": [
+            "Measures of central tendency and spread",
+            "Bivariate data",
+            "Probability",
+            "Discrete random variables",
+            "The binomial distribution",
+            "Hypothesis testing"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Calculus",
+            "Numerical methods"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Coordinate geometry in the (x, y) plane",
+            "Series expansions",
+            "Trigonometry",
+            "Calculus, differential equations and modelling",
+            "Vectors"
+          ]
+        },
+        {
+          "title": "Mechanics 2",
+          "assessedIn": [
+            "8m2"
+          ],
+          "subtopics": [
+            "Kinematics in one, two and three dimensions",
+            "Centre of mass and moments",
+            "Newton’s laws of motion and variable acceleration",
+            "Projectile motion",
+            "Work done and energy",
+            "Uniform circular motion"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9760-36",
+      "code": "9760",
+      "name": "Revised · Mechanics 1 + Statistics 2",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Pure Mathematics 1",
+          "code": "MT1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Pure Mathematics 2",
+          "code": "MT2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "4m1",
+          "label": "Mechanics 1",
+          "code": "MT4M1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Pure Mathematics 3",
+          "code": "MT5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Pure Mathematics 4",
+          "code": "MT6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "7s2",
+          "label": "Statistics 2",
+          "code": "MT7S2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra",
+            "Coordinate geometry",
+            "Differentiation",
+            "Integration"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Circles",
+            "Graph techniques",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Sequences and series"
+          ]
+        },
+        {
+          "title": "Mechanics 1",
+          "assessedIn": [
+            "4m1"
+          ],
+          "subtopics": [
+            "Mathematical modelling",
+            "Kinematics in one dimension",
+            "Constant acceleration in one dimension",
+            "Variable acceleration in one dimension",
+            "Forces and Newton’s laws of motion",
+            "Momentum, impulse and collisions in one dimension",
+            "Work done and energy"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Calculus",
+            "Numerical methods"
+          ]
+        },
+        {
+          "title": "Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Coordinate geometry in the (x, y) plane",
+            "Series expansions",
+            "Trigonometry",
+            "Calculus, differential equations and modelling",
+            "Vectors"
+          ]
+        },
+        {
+          "title": "Statistics 2",
+          "assessedIn": [
+            "7s2"
+          ],
+          "subtopics": [
+            "The Poisson distribution",
+            "Continuous random variables",
+            "The exponential distribution",
+            "The normal distribution",
+            "Estimation",
+            "Hypothesis testing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-mathematics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/further-mathematics/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9665",
+      "code": "9665",
+      "name": "International AS Further Mathematics · Outgoing specification",
+      "summary": "2 assessment units. Final scheduled AS examinations May/June 2027. The first two units form the AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Further Pure Mathematics 1",
+          "code": "FM01",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses further Pure Mathematics 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Further Pure, Statistics and Mechanics 1",
+          "code": "FM02",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Assesses further Pure, Statistics and Mechanics 1.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Further Pure Mathematics 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Algebra and graphs",
+            "Coordinate geometry",
+            "Complex numbers",
+            "Roots and coefficients of a quadratic equation",
+            "Series",
+            "Trigonometry",
+            "Calculus"
+          ]
+        },
+        {
+          "title": "Pure Mathematics, Statistics and Mechanics 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Matrices and transformations",
+            "Linear graphs",
+            "Numerical methods",
+            "Bayes’ Theorem",
+            "Uniform distribution",
+            "Geometric distribution",
+            "Probability generating functions (pgf)",
+            "Linear combinations of discrete random variables",
+            "Constant velocity in two dimensions",
+            "Dimensional analysis",
+            "Collisions in one dimension"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-further-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9765-2",
+      "code": "9765",
+      "name": "Revised · Further Statistics 1",
+      "summary": "Three unit exams; first AS assessment May/June 2028. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Further Pure Mathematics 1",
+          "code": "FM1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Further Pure Mathematics 2",
+          "code": "FM2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "3s1",
+          "label": "Further Statistics 1",
+          "code": "FM3S1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Further Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra and graphs",
+            "Coordinate geometry",
+            "Complex numbers",
+            "Roots and coefficients of quadratic equations",
+            "Series"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Trigonometry",
+            "Calculus",
+            "Numerical methods",
+            "Matrices and transformations"
+          ]
+        },
+        {
+          "title": "Further Statistics 1",
+          "assessedIn": [
+            "3s1"
+          ],
+          "subtopics": [
+            "Bayes' theorem",
+            "The discrete uniform distribution",
+            "The geometric distribution",
+            "The negative binomial distribution",
+            "Linear combinations of discrete random variables",
+            "Probability generating functions",
+            "Measures and hypothesis testing of correlation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-further-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9765-3",
+      "code": "9765",
+      "name": "Revised · Further Mechanics 1",
+      "summary": "Three unit exams; first AS assessment May/June 2028. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Further Pure Mathematics 1",
+          "code": "FM1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Further Pure Mathematics 2",
+          "code": "FM2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "4m1",
+          "label": "Further Mechanics 1",
+          "code": "FM4M1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "33⅓%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Further Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra and graphs",
+            "Coordinate geometry",
+            "Complex numbers",
+            "Roots and coefficients of quadratic equations",
+            "Series"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Trigonometry",
+            "Calculus",
+            "Numerical methods",
+            "Matrices and transformations"
+          ]
+        },
+        {
+          "title": "Further Mechanics 1",
+          "assessedIn": [
+            "4m1"
+          ],
+          "subtopics": [
+            "Constant velocity in two dimensions",
+            "Dimensional analysis",
+            "Centres of mass",
+            "Collisions in one dimension",
+            "Collisions in two dimensions",
+            "Elastic strings and springs"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-further-mathematics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/further-mathematics/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9665",
+      "code": "9665",
+      "name": "International A Level Further Mathematics · Outgoing specification",
+      "summary": "4 assessment units. Final scheduled A2 examinations May/June 2028. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Further Pure Mathematics 1",
+          "code": "FM01",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses further Pure Mathematics 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Further Pure, Statistics and Mechanics 1",
+          "code": "FM02",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Assesses further Pure, Statistics and Mechanics 1.",
+          "minutes": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: Further Pure Mathematics 2",
+          "code": "FM03",
+          "marks": 120,
+          "weight": "37.5%",
+          "summary": "Assesses further Pure Mathematics 2.",
+          "minutes": 150
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: Further Statistics 2 or Further Mechanics 2",
+          "code": "FM04 or FM05",
+          "marks": 80,
+          "weight": "22.5%",
+          "summary": "Sit one of the two optional papers, not both.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Further Pure Mathematics 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Algebra and graphs",
+            "Coordinate geometry",
+            "Complex numbers",
+            "Roots and coefficients of a quadratic equation",
+            "Series",
+            "Trigonometry",
+            "Calculus"
+          ]
+        },
+        {
+          "title": "Pure Mathematics, Statistics and Mechanics 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Matrices and transformations",
+            "Linear graphs",
+            "Numerical methods",
+            "Bayes’ Theorem",
+            "Uniform distribution",
+            "Geometric distribution",
+            "Probability generating functions (pgf)",
+            "Linear combinations of discrete random variables",
+            "Constant velocity in two dimensions",
+            "Dimensional analysis",
+            "Collisions in one dimension"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 2",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Roots and polynomials",
+            "De Moivre’s Theorem",
+            "Polar coordinates",
+            "Proof by induction",
+            "Finite series",
+            "Series and limits",
+            "The calculus of inverse trigonometrical functions",
+            "Arc length and area of surface of revolution about the x-axis",
+            "Hyperbolic functions",
+            "Differential equations – first order",
+            "Differential equations – second order",
+            "Vectors and three-dimensional coordinate geometry",
+            "Matrix algebra",
+            "Solution of linear equations"
+          ]
+        },
+        {
+          "title": "Further Statistics 2",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Moment generating functions (mgf)",
+            "Estimators",
+            "Estimation",
+            "Further hypothesis testing"
+          ],
+          "note": "Assessed only if you choose the Statistics option."
+        },
+        {
+          "title": "Further Mechanics 2",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Vertical circular motion",
+            "Projectiles launched onto inclined planes",
+            "Elastic strings and springs",
+            "Collisions in two dimensions",
+            "Application of differential equations",
+            "Simple harmonic motion"
+          ],
+          "note": "Assessed only if you choose the Mechanics option."
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-a-level-further-mathematics-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 option",
+          "intro": "Take one.",
+          "choices": [
+            {
+              "code": "FM04",
+              "title": "Further Statistics 2"
+            },
+            {
+              "code": "FM05",
+              "title": "Further Mechanics 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9765-23",
+      "code": "9765",
+      "name": "Revised · Further Statistics 1 + Further Mechanics 1",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Further Pure Mathematics 1",
+          "code": "FM1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Further Pure Mathematics 2",
+          "code": "FM2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "3s1",
+          "label": "Further Statistics 1",
+          "code": "FM3S1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Further Pure Mathematics 3",
+          "code": "FM5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Further Pure Mathematics 4",
+          "code": "FM6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "4m1",
+          "label": "Further Mechanics 1",
+          "code": "FM4M1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Further Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra and graphs",
+            "Coordinate geometry",
+            "Complex numbers",
+            "Roots and coefficients of quadratic equations",
+            "Series"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Trigonometry",
+            "Calculus",
+            "Numerical methods",
+            "Matrices and transformations"
+          ]
+        },
+        {
+          "title": "Further Statistics 1",
+          "assessedIn": [
+            "3s1"
+          ],
+          "subtopics": [
+            "Bayes' theorem",
+            "The discrete uniform distribution",
+            "The geometric distribution",
+            "The negative binomial distribution",
+            "Linear combinations of discrete random variables",
+            "Probability generating functions",
+            "Measures and hypothesis testing of correlation"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Series, limits and improper integrals",
+            "Calculus of inverse and reciprocal trigonometric functions",
+            "Hyperbolic functions",
+            "Arc length and area of surface of revolution about the x-axis",
+            "Differential equations",
+            "Polar coordinates"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Vectors and three-dimensional coordinate geometry",
+            "Matrix algebra and linear equations",
+            "Proof by induction and series",
+            "Roots and coefficients of polynomial equations",
+            "Complex numbers"
+          ]
+        },
+        {
+          "title": "Further Mechanics 1",
+          "assessedIn": [
+            "4m1"
+          ],
+          "subtopics": [
+            "Constant velocity in two dimensions",
+            "Dimensional analysis",
+            "Centres of mass",
+            "Collisions in one dimension",
+            "Collisions in two dimensions",
+            "Elastic strings and springs"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-further-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9765-26",
+      "code": "9765",
+      "name": "Revised · Further Statistics 1 + Further Statistics 2",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Further Pure Mathematics 1",
+          "code": "FM1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Further Pure Mathematics 2",
+          "code": "FM2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "3s1",
+          "label": "Further Statistics 1",
+          "code": "FM3S1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Further Pure Mathematics 3",
+          "code": "FM5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Further Pure Mathematics 4",
+          "code": "FM6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "7s2",
+          "label": "Further Statistics 2",
+          "code": "FM7S2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Further Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra and graphs",
+            "Coordinate geometry",
+            "Complex numbers",
+            "Roots and coefficients of quadratic equations",
+            "Series"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Trigonometry",
+            "Calculus",
+            "Numerical methods",
+            "Matrices and transformations"
+          ]
+        },
+        {
+          "title": "Further Statistics 1",
+          "assessedIn": [
+            "3s1"
+          ],
+          "subtopics": [
+            "Bayes' theorem",
+            "The discrete uniform distribution",
+            "The geometric distribution",
+            "The negative binomial distribution",
+            "Linear combinations of discrete random variables",
+            "Probability generating functions",
+            "Measures and hypothesis testing of correlation"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Series, limits and improper integrals",
+            "Calculus of inverse and reciprocal trigonometric functions",
+            "Hyperbolic functions",
+            "Arc length and area of surface of revolution about the x-axis",
+            "Differential equations",
+            "Polar coordinates"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Vectors and three-dimensional coordinate geometry",
+            "Matrix algebra and linear equations",
+            "Proof by induction and series",
+            "Roots and coefficients of polynomial equations",
+            "Complex numbers"
+          ]
+        },
+        {
+          "title": "Further Statistics 2",
+          "assessedIn": [
+            "7s2"
+          ],
+          "subtopics": [
+            "Moment generating functions",
+            "Estimators",
+            "Estimation",
+            "Hypothesis testing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-further-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9765-37",
+      "code": "9765",
+      "name": "Revised · Further Mechanics 1 + Further Mechanics 2",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Further Pure Mathematics 1",
+          "code": "FM1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Further Pure Mathematics 2",
+          "code": "FM2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "4m1",
+          "label": "Further Mechanics 1",
+          "code": "FM4M1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Further Pure Mathematics 3",
+          "code": "FM5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Further Pure Mathematics 4",
+          "code": "FM6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "8m2",
+          "label": "Further Mechanics 2",
+          "code": "FM8M2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Further Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra and graphs",
+            "Coordinate geometry",
+            "Complex numbers",
+            "Roots and coefficients of quadratic equations",
+            "Series"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Trigonometry",
+            "Calculus",
+            "Numerical methods",
+            "Matrices and transformations"
+          ]
+        },
+        {
+          "title": "Further Mechanics 1",
+          "assessedIn": [
+            "4m1"
+          ],
+          "subtopics": [
+            "Constant velocity in two dimensions",
+            "Dimensional analysis",
+            "Centres of mass",
+            "Collisions in one dimension",
+            "Collisions in two dimensions",
+            "Elastic strings and springs"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Series, limits and improper integrals",
+            "Calculus of inverse and reciprocal trigonometric functions",
+            "Hyperbolic functions",
+            "Arc length and area of surface of revolution about the x-axis",
+            "Differential equations",
+            "Polar coordinates"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Vectors and three-dimensional coordinate geometry",
+            "Matrix algebra and linear equations",
+            "Proof by induction and series",
+            "Roots and coefficients of polynomial equations",
+            "Complex numbers"
+          ]
+        },
+        {
+          "title": "Further Mechanics 2",
+          "assessedIn": [
+            "8m2"
+          ],
+          "subtopics": [
+            "Vertical circular motion",
+            "Projectile motion on inclined planes",
+            "Collisions in two dimensions",
+            "Application of differential equations",
+            "Simple harmonic motion",
+            "Centre of mass"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-further-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9765-27",
+      "code": "9765",
+      "name": "Revised · Further Statistics 1 + Further Mechanics 2",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Further Pure Mathematics 1",
+          "code": "FM1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Further Pure Mathematics 2",
+          "code": "FM2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "3s1",
+          "label": "Further Statistics 1",
+          "code": "FM3S1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Further Pure Mathematics 3",
+          "code": "FM5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Further Pure Mathematics 4",
+          "code": "FM6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "8m2",
+          "label": "Further Mechanics 2",
+          "code": "FM8M2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Further Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra and graphs",
+            "Coordinate geometry",
+            "Complex numbers",
+            "Roots and coefficients of quadratic equations",
+            "Series"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Trigonometry",
+            "Calculus",
+            "Numerical methods",
+            "Matrices and transformations"
+          ]
+        },
+        {
+          "title": "Further Statistics 1",
+          "assessedIn": [
+            "3s1"
+          ],
+          "subtopics": [
+            "Bayes' theorem",
+            "The discrete uniform distribution",
+            "The geometric distribution",
+            "The negative binomial distribution",
+            "Linear combinations of discrete random variables",
+            "Probability generating functions",
+            "Measures and hypothesis testing of correlation"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Series, limits and improper integrals",
+            "Calculus of inverse and reciprocal trigonometric functions",
+            "Hyperbolic functions",
+            "Arc length and area of surface of revolution about the x-axis",
+            "Differential equations",
+            "Polar coordinates"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Vectors and three-dimensional coordinate geometry",
+            "Matrix algebra and linear equations",
+            "Proof by induction and series",
+            "Roots and coefficients of polynomial equations",
+            "Complex numbers"
+          ]
+        },
+        {
+          "title": "Further Mechanics 2",
+          "assessedIn": [
+            "8m2"
+          ],
+          "subtopics": [
+            "Vertical circular motion",
+            "Projectile motion on inclined planes",
+            "Collisions in two dimensions",
+            "Application of differential equations",
+            "Simple harmonic motion",
+            "Centre of mass"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-further-mathematics-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oxfordaqa-9765-36",
+      "code": "9765",
+      "name": "Revised · Further Mechanics 1 + Further Statistics 2",
+      "summary": "Six unit exams; first full A Level assessment May/June 2029. The choice shown applies to this route.",
+      "assessments": [
+        {
+          "id": "1p1",
+          "label": "Further Pure Mathematics 1",
+          "code": "FM1P1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "2p2",
+          "label": "Further Pure Mathematics 2",
+          "code": "FM2P2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "4m1",
+          "label": "Further Mechanics 1",
+          "code": "FM4M1",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "5p3",
+          "label": "Further Pure Mathematics 3",
+          "code": "FM5P3",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "6p4",
+          "label": "Further Pure Mathematics 4",
+          "code": "FM6P4",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        },
+        {
+          "id": "7s2",
+          "label": "Further Statistics 2",
+          "code": "FM7S2",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "16⅔%",
+          "summary": "Calculator allowed. Assesses the topics specified for this unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Further Pure Mathematics 1",
+          "assessedIn": [
+            "1p1"
+          ],
+          "subtopics": [
+            "Algebra and graphs",
+            "Coordinate geometry",
+            "Complex numbers",
+            "Roots and coefficients of quadratic equations",
+            "Series"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 2",
+          "assessedIn": [
+            "2p2"
+          ],
+          "subtopics": [
+            "Trigonometry",
+            "Calculus",
+            "Numerical methods",
+            "Matrices and transformations"
+          ]
+        },
+        {
+          "title": "Further Mechanics 1",
+          "assessedIn": [
+            "4m1"
+          ],
+          "subtopics": [
+            "Constant velocity in two dimensions",
+            "Dimensional analysis",
+            "Centres of mass",
+            "Collisions in one dimension",
+            "Collisions in two dimensions",
+            "Elastic strings and springs"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 3",
+          "assessedIn": [
+            "5p3"
+          ],
+          "subtopics": [
+            "Series, limits and improper integrals",
+            "Calculus of inverse and reciprocal trigonometric functions",
+            "Hyperbolic functions",
+            "Arc length and area of surface of revolution about the x-axis",
+            "Differential equations",
+            "Polar coordinates"
+          ]
+        },
+        {
+          "title": "Further Pure Mathematics 4",
+          "assessedIn": [
+            "6p4"
+          ],
+          "subtopics": [
+            "Vectors and three-dimensional coordinate geometry",
+            "Matrix algebra and linear equations",
+            "Proof by induction and series",
+            "Roots and coefficients of polynomial equations",
+            "Complex numbers"
+          ]
+        },
+        {
+          "title": "Further Statistics 2",
+          "assessedIn": [
+            "7s2"
+          ],
+          "subtopics": [
+            "Moment generating functions",
+            "Estimators",
+            "Estimation",
+            "Hypothesis testing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Applied units",
+          "text": "Both AS pure units are compulsory. Choose one AS applied unit; A Level also requires two more pure units and a permitted second applied unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OxfordAQA official revised specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/11/oxfordaqa-international-as-and-a-level-further-mathematics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/extended-project/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9695",
+      "code": "9695",
+      "name": "International Extended Project Qualification",
+      "summary": "An independent project with an assessed production log, product and presentation. No written examination.",
+      "assessments": [
+        {
+          "id": "epq",
+          "label": "Independent project and evidence",
+          "weight": "100%",
+          "summary": "Submit the production log, final project outcome and the presentation record."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Manage",
+          "assessedIn": [
+            "epq"
+          ],
+          "subtopics": [
+            "Define a question or aim",
+            "Plan and monitor work"
+          ]
+        },
+        {
+          "title": "Use resources",
+          "assessedIn": [
+            "epq"
+          ],
+          "subtopics": [
+            "Find, select and evaluate sources",
+            "Reference research"
+          ]
+        },
+        {
+          "title": "Develop and realise",
+          "assessedIn": [
+            "epq"
+          ],
+          "subtopics": [
+            "Apply relevant skills",
+            "Produce the report or artefact"
+          ]
+        },
+        {
+          "title": "Review",
+          "assessedIn": [
+            "epq"
+          ],
+          "subtopics": [
+            "Evaluate results",
+            "Review your decisions and learning",
+            "Present to a non-specialist audience"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Project report",
+          "text": "Submit a 5,000-word research report or an artefact supported by a report of at least 1,000 words."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official OxfordAQA specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/07/oxfordaqa-international-extended-project-qualification-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/sociology/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9690",
+      "code": "9690",
+      "name": "International AS Sociology",
+      "summary": "2 assessment units. First AS exams May/June 2027. The two units form the stand-alone AS award.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Introducing Sociology",
+          "code": "SCL1",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Assesses introducing Sociology.",
+          "minutes": 105
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Exploring Sociology",
+          "code": "SCL2",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Assesses exploring Sociology.",
+          "minutes": 105
+        }
+      ],
+      "topics": [
+        {
+          "title": "Families",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Family diversity",
+            "Roles and relationships",
+            "Families and social change"
+          ]
+        },
+        {
+          "title": "Socialisation and social control",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Culture and identity",
+            "Socialisation",
+            "Norms",
+            "Social control"
+          ]
+        },
+        {
+          "title": "Research methods and theory",
+          "assessedIn": [
+            "u1",
+            "u2"
+          ],
+          "subtopics": [
+            "Research design",
+            "Evidence",
+            "Theoretical approaches"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/10/oxfordaqa-international-a-level-sociology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/sociology/oxfordaqa": [
+    {
+      "id": "oxfordaqa-9690",
+      "code": "9690",
+      "name": "International A Level Sociology",
+      "summary": "5 assessment units. First full A Level exams May/June 2028. The two AS units count toward the full qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1: Introducing Sociology",
+          "code": "SCL1",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Assesses introducing Sociology.",
+          "minutes": 105
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2: Exploring Sociology",
+          "code": "SCL2",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Assesses exploring Sociology.",
+          "minutes": 105
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3: People and development",
+          "code": "SCL3",
+          "marks": 50,
+          "weight": "20%",
+          "summary": "Assesses people and development.",
+          "minutes": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4: People and the environment",
+          "code": "SCL4",
+          "marks": 50,
+          "weight": "20%",
+          "summary": "Assesses people and the environment.",
+          "minutes": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5: People and technology",
+          "code": "SCL5",
+          "marks": 50,
+          "weight": "20%",
+          "summary": "Assesses people and technology.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Families",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Family diversity",
+            "Roles and relationships",
+            "Families and social change"
+          ]
+        },
+        {
+          "title": "Socialisation and social control",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Culture and identity",
+            "Socialisation",
+            "Norms",
+            "Social control"
+          ]
+        },
+        {
+          "title": "Research methods and theory",
+          "assessedIn": [
+            "u1",
+            "u2"
+          ],
+          "subtopics": [
+            "Research design",
+            "Evidence",
+            "Theoretical approaches"
+          ]
+        },
+        {
+          "title": "People and development",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Global development",
+            "Inequality",
+            "Social change"
+          ]
+        },
+        {
+          "title": "People and the environment",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Environmental change",
+            "Unequal impacts",
+            "Responses"
+          ]
+        },
+        {
+          "title": "People and technology",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Technological change",
+            "Digital societies",
+            "Social implications"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "OxfordAQA official specification",
+          "href": "https://www.oxfordaqa.com/wp-content/uploads/2026/10/oxfordaqa-international-a-level-sociology-specification.pdf"
+        }
+      ]
+    }
+  ]
+}

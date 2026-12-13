@@ -189,3 +189,18 @@ test("AQA coursework and Cambridge International route choices retain board-spec
   const modern = getCourseOverview("as-level", "us-history-since-1877", "cambridge")![0];
   assert.notEqual(early.code, modern.code);
 });
+
+test("international and devolved-nation overviews keep specifications and entries separate", () => {
+  const old = getCourseOverview("a-level", "mathematics", "oxfordaqa")!.find(v => v.code === "9660")!;
+  const revised = getCourseOverview("a-level", "mathematics", "oxfordaqa")!.filter(v => v.code === "9760");
+  assert.equal(old.assessments.length, 4);
+  assert.ok(revised.length >= 5 && revised.every(v => v.assessments.length === 6));
+  assert.ok(revised.every(v => /2029/.test(v.summary)));
+  const english = getCourseOverview("a-level", "english-language", "oxfordaqa")![0];
+  assert.equal(english.options?.at(-1)?.choices.length, 2);
+  const pearson = getCourseOverview("igcse", "geography", "edexcel")!;
+  assert.deepEqual(pearson.map(v => v.code).sort(), ["4GE1", "4XGE1"]);
+  assert.equal(getCourseOverview("igcse", "human-biology", "edexcel")!.length, 1);
+  assert.ok(getCourseOverview("as-level", "physics", "ccea")?.[0].assessments.length);
+  assert.ok(getCourseOverview("a-level", "physics", "wjec")?.[0].assessments.length);
+});

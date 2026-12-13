@@ -1,0 +1,1919 @@
+{
+  "igcse/bangla/edexcel": [
+    {
+      "id": "4ba0",
+      "name": "Bangla",
+      "code": "4BA0",
+      "summary": "One externally assessed component. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Reading, writing and translation",
+          "code": "4BA0/01",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Reading comprehension, two extended writing tasks and translation from English."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Home and abroad",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Personal life and relationships",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Social activities, fitness and health",
+          "assessedIn": [
+            "p1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "No speaking exam or separate coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Bangla/2017/Specification%20and%20Sample%20Assessment%20Material/international-gcse-bangla-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/sinhala/edexcel": [
+    {
+      "id": "4si1",
+      "name": "Sinhala",
+      "code": "4SI1",
+      "summary": "One externally assessed component. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Reading, writing and translation",
+          "code": "4SI1/01",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Reading comprehension, two extended writing tasks and translation from English."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Home and abroad",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Personal life and relationships",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Social activities, fitness and health",
+          "assessedIn": [
+            "p1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "No speaking exam or separate coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Sinhala/2017/specification-and-sample-assessments/international-gcse-specification-sinhala.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/tamil/edexcel": [
+    {
+      "id": "4ta1",
+      "name": "Tamil",
+      "code": "4TA1",
+      "summary": "One externally assessed component. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Reading, writing and translation",
+          "code": "4TA1/01",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Reading comprehension, two extended writing tasks and translation from English."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Home and abroad",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Personal life and relationships",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Social activities, fitness and health",
+          "assessedIn": [
+            "p1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "No speaking exam or separate coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Tamil/2017/specification-and-sample-assessments/international-gcse-in-tamil-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/swahili/edexcel": [
+    {
+      "id": "4sw1",
+      "name": "Swahili",
+      "code": "4SW1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Reading, writing and translation",
+          "code": "4SW1/01",
+          "minutes": 135,
+          "marks": 80,
+          "weight": "66⅔%",
+          "summary": "Reading comprehension, writing and translation from English."
+        },
+        {
+          "id": "p2",
+          "label": "Listening",
+          "code": "4SW1/02",
+          "minutes": 30,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Recorded extracts; five minutes of reading time in addition."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Home and abroad",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Personal life and relationships",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Social activities, fitness and health",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Optional speaking",
+          "text": "The ten-minute 4SW1/E speaking endorsement is graded separately and does not count towards the qualification grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Swahili/2017/specification-and-sample-assessments/international-gcse-swahili-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/arabic-first-language/edexcel": [
+    {
+      "id": "4aa1",
+      "name": "Arabic First Language",
+      "code": "4AA1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Reading, summary and grammar",
+          "code": "4AA1/01",
+          "minutes": 135,
+          "marks": 75,
+          "weight": "60%",
+          "summary": "Reading comprehension (49 marks), a summary (6) and grammar (20)."
+        },
+        {
+          "id": "p2",
+          "label": "Writing",
+          "code": "4AA1/02",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "40%",
+          "summary": "Two extended writing tasks worth 25 marks each."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Youth",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Media",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sport and leisure",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Travel and tourism",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business, work and employment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Environment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Two written papers. There is no separately submitted coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Arabic%20as%20a%20first%20language/2017/specification-and-sample-assessments/International-GCSE-Arabic-Spec.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/greek-as-a-first-language/edexcel": [
+    {
+      "id": "4gk1",
+      "name": "Greek First Language",
+      "code": "4GK1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Reading, summary and grammar",
+          "code": "4GK1/01",
+          "minutes": 135,
+          "marks": 75,
+          "weight": "60%",
+          "summary": "Reading comprehension (49 marks), a summary (6) and grammar (20)."
+        },
+        {
+          "id": "p2",
+          "label": "Writing",
+          "code": "4GK1/02",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "40%",
+          "summary": "Two extended writing tasks worth 25 marks each."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Youth",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Media",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sport and leisure",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Travel and tourism",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business, work and employment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Environment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Two written papers. There is no separately submitted coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/greek-as-a-first-language/2017/specification-and-sample-assessments/international-gcse-greek-Spec.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/chinese-mandarin-foreign-language/edexcel": [
+    {
+      "id": "4cn1",
+      "name": "Chinese Mandarin",
+      "code": "4CN1",
+      "summary": "3 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening",
+          "code": "4CN1/01",
+          "minutes": 30,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Includes five minutes of reading time in addition."
+        },
+        {
+          "id": "p2",
+          "label": "Reading and writing",
+          "code": "4CN1/02",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Comprehension, grammar and written responses; papers are offered in traditional and simplified characters."
+        },
+        {
+          "id": "p3",
+          "label": "Speaking (Mandarin)",
+          "code": "4CN1/03M",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Eight to ten minutes: a picture-based discussion and two conversations."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Home and abroad",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Personal life and relationships",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Social activities, fitness and health",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking scope",
+          "text": "Services, role models, childhood, weather and climate, and injuries and illness are excluded from speaking."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Chinese/2017/specification-and-sample-assessments/9781446944516-ig-chinese.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/computer-science/edexcel": [
+    {
+      "id": "4cp0",
+      "name": "Computer Science",
+      "code": "4CP0",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Principles of Computer Science",
+          "code": "4CP0/01",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Written theory questions."
+        },
+        {
+          "id": "p2",
+          "label": "Application of Computational Thinking",
+          "code": "4CP0/02",
+          "minutes": 180,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "On-screen assessment involving writing and testing programs."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Problem solving and algorithms",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Programming",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Data representation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Computers and logic",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Networks and the internet",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Emerging technologies and wider impacts",
+          "assessedIn": [
+            "p1"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/computer-science/2017/specification-and-sample-assessments/international-gcse-in-Computer-Science-Specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/information-and-communication-technology/edexcel": [
+    {
+      "id": "4it1",
+      "name": "Information and Communication Technology",
+      "code": "4IT1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Written paper",
+          "code": "4IT1/01",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Multiple-choice, short and extended responses."
+        },
+        {
+          "id": "p2",
+          "label": "Practical paper",
+          "code": "4IT1/02",
+          "minutes": 180,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Apply software skills to produce ICT solutions; time includes printing."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Digital devices",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Connectivity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Operating online",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Online goods and services",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying ICT",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Software skills",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Information%20and%20Communication%20Technology/2017/Specification%20and%20sample%20assessments/international-gcse-in-ict-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/art-and-design/edexcel": [
+    {
+      "id": "4fa1",
+      "name": "Fine Art",
+      "code": "4FA1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal portfolio",
+          "code": "4FA1/01",
+          "marks": 72,
+          "weight": "50%",
+          "summary": "A centre-set portfolio, with supporting work and a final outcome."
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "code": "4FA1/02",
+          "minutes": 600,
+          "marks": 72,
+          "weight": "50%",
+          "summary": "Preparation followed by ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Investigate and develop ideas",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Explore and refine",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Record observations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Both components are externally marked and assessed within the same endorsed discipline."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Art%20and%20Design/2017/specification-and-sample-assessments/art-design-spec-updated.pdf"
+        }
+      ]
+    },
+    {
+      "id": "4gc1",
+      "name": "Graphic Communication",
+      "code": "4GC1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal portfolio",
+          "code": "4GC1/01",
+          "marks": 72,
+          "weight": "50%",
+          "summary": "A centre-set portfolio, with supporting work and a final outcome."
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "code": "4GC1/02",
+          "minutes": 600,
+          "marks": 72,
+          "weight": "50%",
+          "summary": "Preparation followed by ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Investigate and develop ideas",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Explore and refine",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Record observations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Both components are externally marked and assessed within the same endorsed discipline."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Art%20and%20Design/2017/specification-and-sample-assessments/art-design-spec-updated.pdf"
+        }
+      ]
+    },
+    {
+      "id": "4py1",
+      "name": "Photography",
+      "code": "4PY1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal portfolio",
+          "code": "4PY1/01",
+          "marks": 72,
+          "weight": "50%",
+          "summary": "A centre-set portfolio, with supporting work and a final outcome."
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "code": "4PY1/02",
+          "minutes": 600,
+          "marks": 72,
+          "weight": "50%",
+          "summary": "Preparation followed by ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Investigate and develop ideas",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Explore and refine",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Record observations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Both components are externally marked and assessed within the same endorsed discipline."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Art%20and%20Design/2017/specification-and-sample-assessments/art-design-spec-updated.pdf"
+        }
+      ]
+    },
+    {
+      "id": "4te1",
+      "name": "Textile Design",
+      "code": "4TE1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal portfolio",
+          "code": "4TE1/01",
+          "marks": 72,
+          "weight": "50%",
+          "summary": "A centre-set portfolio, with supporting work and a final outcome."
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "code": "4TE1/02",
+          "minutes": 600,
+          "marks": 72,
+          "weight": "50%",
+          "summary": "Preparation followed by ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Investigate and develop ideas",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Explore and refine",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Record observations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Both components are externally marked and assessed within the same endorsed discipline."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Art%20and%20Design/2017/specification-and-sample-assessments/art-design-spec-updated.pdf"
+        }
+      ]
+    },
+    {
+      "id": "4td1",
+      "name": "Three-dimensional Design",
+      "code": "4TD1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal portfolio",
+          "code": "4TD1/01",
+          "marks": 72,
+          "weight": "50%",
+          "summary": "A centre-set portfolio, with supporting work and a final outcome."
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "code": "4TD1/02",
+          "minutes": 600,
+          "marks": 72,
+          "weight": "50%",
+          "summary": "Preparation followed by ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Investigate and develop ideas",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Explore and refine",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Record observations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Present a personal response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Both components are externally marked and assessed within the same endorsed discipline."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Art%20and%20Design/2017/specification-and-sample-assessments/art-design-spec-updated.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/global-perspectives/edexcel": [
+    {
+      "id": "4gl1",
+      "name": "Global Citizenship",
+      "code": "4GL1",
+      "summary": "One externally assessed component. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Global Citizenship",
+          "code": "4GL1/01",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Community action, two source-and-theme sections and a synoptic essay."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Politics and governance",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Economic development and the environment",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Culture and community",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Community action",
+          "assessedIn": [
+            "p1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Community action",
+          "text": "Carry out a project before the exam. You answer questions about it in the exam rather than submit it as coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Global%20Citizenship/2017/Specification%20and%20sample%20assessments/international-gcse-global-citizenship-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/islamic-studies/edexcel": [
+    {
+      "id": "4is1",
+      "name": "Islamic Studies",
+      "code": "4IS1",
+      "summary": "One externally assessed component. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Islamic Studies",
+          "code": "4IS1/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "100%",
+          "summary": "Extended writing, including questions using supplied passages."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Life, teachings and achievements of the Prophet Muhammad",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Beliefs and practices of the early Muslim community",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Living the Muslim life today",
+          "assessedIn": [
+            "p1"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/islamic-studies/2017/specification-and-sample-assessments/international-gcse-islamic-studies-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/human-biology/edexcel": [
+    {
+      "id": "4hb1",
+      "name": "Human Biology (linear)",
+      "code": "4HB1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1",
+          "code": "4HB1/01",
+          "minutes": 105,
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Any part of the specification may be assessed."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "code": "4HB1/02",
+          "minutes": 105,
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Any part of the specification may be assessed."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Cells and biological molecules",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Movement across cell membranes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Bones, muscles and joints",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Coordination",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Nutrition and energy",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Respiration",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Gas exchange",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Transport",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Homeostasis",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Reproduction and heredity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Disease",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Practical skills are assessed in writing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Human%20Biology/2017/specification-and-sample-assessment/international-gcse-human-biology-2017-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/geography/edexcel": [
+    {
+      "id": "4ge1",
+      "name": "Geography (linear)",
+      "code": "4GE1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Physical Geography",
+          "code": "4GE1/01",
+          "minutes": 70,
+          "marks": 70,
+          "weight": "40%",
+          "summary": "Choose two physical topics. Do fieldwork in one."
+        },
+        {
+          "id": "p2",
+          "label": "Human Geography",
+          "code": "4GE1/02",
+          "minutes": 105,
+          "marks": 105,
+          "weight": "60%",
+          "summary": "Choose two human topics and one global issue. Do fieldwork in one human topic."
+        }
+      ],
+      "topics": [
+        {
+          "title": "River environments",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Coastal environments",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Hazardous environments",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Economic activity and energy",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Rural environments",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Urban environments",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Fragile environments and climate change",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Globalisation and migration",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Development and human welfare",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Undertake one physical and one human fieldwork enquiry. Questions based on the fieldwork are assessed in writing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Geography/2017/specification-and-sample-assessments/9781446958360-int-gcse-geog-issue-3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "4xge1",
+      "name": "Geography (modular)",
+      "code": "4XGE1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Physical Geography",
+          "code": "4WGE1/01",
+          "minutes": 70,
+          "marks": 70,
+          "weight": "40%",
+          "summary": "Choose two physical topics. Do fieldwork in one."
+        },
+        {
+          "id": "p2",
+          "label": "Human Geography",
+          "code": "4WGE2/01",
+          "minutes": 105,
+          "marks": 105,
+          "weight": "60%",
+          "summary": "Choose two human topics and one global issue. Do fieldwork in one human topic."
+        }
+      ],
+      "topics": [
+        {
+          "title": "River environments",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Coastal environments",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Hazardous environments",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Economic activity and energy",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Rural environments",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Urban environments",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Fragile environments and climate change",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Globalisation and migration",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Development and human welfare",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Undertake one physical and one human fieldwork enquiry. Questions based on the fieldwork are assessed in writing."
+        },
+        {
+          "label": "Modular entry",
+          "text": "Take both units. The centre enters a cash-in code for certification. The modular route is for international centres."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Geography/2023/specification-and-sample-assessments/international-gcse-in-geography-modular-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/history/edexcel": [
+    {
+      "id": "4hi1",
+      "name": "History (linear)",
+      "code": "4HI1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Depth Studies",
+          "code": "4HI1/01",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Answer questions on two chosen depth studies."
+        },
+        {
+          "id": "p2",
+          "label": "Investigation and Breadth Studies",
+          "code": "4HI1/02",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Choose one historical investigation and one breadth study in change."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Depth studies: choose two",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "French Revolution",
+            "Italian unification",
+            "Germany: development of dictatorship",
+            "Colonial India",
+            "USSR: dictatorship and conflict",
+            "Superpower relations",
+            "US civil rights",
+            "South Africa and apartheid"
+          ]
+        },
+        {
+          "title": "Historical investigation: choose one",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "First World War",
+            "Russia, 1905–24",
+            "USA, 1918–41",
+            "Vietnam Conflict",
+            "East Germany"
+          ]
+        },
+        {
+          "title": "Breadth study: choose one",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "America, 1783–1877",
+            "Changes in medicine",
+            "Japan",
+            "China",
+            "League of Nations and United Nations",
+            "Changing warfare",
+            "The Middle East",
+            "Diversity, rights and equality in Britain"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/History/2017/specification-and-sample-assessments/int-gcse-history-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "4xhi1",
+      "name": "History (modular)",
+      "code": "4XHI1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Depth Studies",
+          "code": "4WHI1/01",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Answer questions on two chosen depth studies."
+        },
+        {
+          "id": "p2",
+          "label": "Investigation and Breadth Studies",
+          "code": "4WHI2/01",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Choose one historical investigation and one breadth study in change."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Depth studies: choose two",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "French Revolution",
+            "Italian unification",
+            "Germany: development of dictatorship",
+            "Colonial India",
+            "USSR: dictatorship and conflict",
+            "Superpower relations",
+            "US civil rights",
+            "South Africa and apartheid"
+          ]
+        },
+        {
+          "title": "Historical investigation: choose one",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "First World War",
+            "Russia, 1905–24",
+            "USA, 1918–41",
+            "Vietnam Conflict",
+            "East Germany"
+          ]
+        },
+        {
+          "title": "Breadth study: choose one",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "America, 1783–1877",
+            "Changes in medicine",
+            "Japan",
+            "China",
+            "League of Nations and United Nations",
+            "Changing warfare",
+            "The Middle East",
+            "Diversity, rights and equality in Britain"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "Both units are mandatory. Check the precise option dates and availability in the modular specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/History/2023/specification-and-sample-assessments/international-gcse-in-history-modular-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/bangladesh-studies/edexcel": [
+    {
+      "id": "4bn1",
+      "name": "Bangladesh Studies",
+      "code": "4BN1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "History and culture",
+          "code": "4BN1/01",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "One compulsory emergence question plus one earlier and one later history option."
+        },
+        {
+          "id": "p2",
+          "label": "Landscape, people and economy",
+          "code": "4BN1/02",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Three compulsory sections, including data questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Bengali independence",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Earlier Bengal, Mughal rule and British Bengal",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Partition and the establishment of Bangladesh",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Physical environment",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Human environment",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "National challenges",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Bangladesh%20Studies/2017/specification-and-sample-assessments/international-gcse-Bangladesh_Studies_Specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/pakistan-studies/edexcel": [
+    {
+      "id": "4pa1",
+      "name": "Pakistan Studies",
+      "code": "4PA1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "History and culture",
+          "code": "4PA1/01",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "One compulsory emergence question plus one earlier and one later history option."
+        },
+        {
+          "id": "p2",
+          "label": "Landscape, people and economy",
+          "code": "4PA1/02",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Three compulsory sections, including data questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Emergence of Pakistan",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Pre-Mughal and Mughal history; British rule and reform",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Consolidation and Pakistan’s international role",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Physical environment",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Human environment",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "National challenges",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Pakistan%20Studies/2017/specification-and-sample-assessments/international-gcse-pakistan-studies-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/religious-studies/edexcel": [
+    {
+      "id": "4rs1",
+      "name": "Religious Studies",
+      "code": "4RS1",
+      "summary": "2 assessment components. See the paper and topic breakdown below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Beliefs and Values",
+          "code": "4RS1/01",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "60%",
+          "summary": "One question on each of four themes."
+        },
+        {
+          "id": "p2",
+          "label": "The Religious Community",
+          "code": "4RS1/2A–2F",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Answer questions on one chosen religion."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Universe, creation and humanity",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Life and death",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Peace and conflict",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Rights, equality and social justice",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Origins and impact",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Celebration and pilgrimage",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Worship and practice",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Pearson Edexcel official specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Religious%20Studies/2017/Specification%20and%20sample%20assessments/international-gcse-in-religious-studies.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Religious community",
+          "intro": "Choose one for Paper 2.",
+          "choices": [
+            {
+              "title": "Buddhism",
+              "code": "2A"
+            },
+            {
+              "title": "Christianity",
+              "code": "2B"
+            },
+            {
+              "title": "Hinduism",
+              "code": "2C"
+            },
+            {
+              "title": "Islam",
+              "code": "2D"
+            },
+            {
+              "title": "Judaism",
+              "code": "2E"
+            },
+            {
+              "title": "Sikhism",
+              "code": "2F"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4544 @@
+{
+  "igcse/arabic-foreign-language/cambridge": [
+    {
+      "id": "cambridge-0544",
+      "name": "Cambridge IGCSE Arabic (Foreign Language)",
+      "code": "0544",
+      "summary": "For exams 2025–27. All four components are compulsory and each contributes 25%.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 50 minutes. Listen for meaning and respond to recorded material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Read different texts and work out meaning and relevant detail."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Speaking",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 10 minutes. A centre-administered speaking assessment."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Writing",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Produce written communication for the specified tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Everyday activities",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Personal and social life",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world of work",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The international world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking",
+          "text": "The centre administers the speaking test during the official window. Speaking contributes to the qualification grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664635-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/chinese-mandarin-foreign-language/cambridge": [
+    {
+      "id": "cambridge-0547",
+      "name": "Cambridge IGCSE Mandarin Chinese (Foreign Language)",
+      "code": "0547",
+      "summary": "For exams 2025–27. All four components are compulsory and each contributes 25%.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "marks": 30,
+          "weight": "25%",
+          "summary": "Approximately 40 minutes. Listen for meaning and respond to recorded material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Read different texts and work out meaning and relevant detail."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Speaking",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 10 minutes. A centre-administered speaking assessment."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Writing",
+          "minutes": 75,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Produce written communication for the specified tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Everyday activities",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Personal and social life",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world of work",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The international world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking",
+          "text": "The centre administers the speaking test during the official window. Speaking contributes to the qualification grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664639-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/malay-foreign-language/cambridge": [
+    {
+      "id": "cambridge-0546",
+      "name": "Cambridge IGCSE Malay (Foreign Language)",
+      "code": "0546",
+      "summary": "For exams 2025–27. All four components are compulsory and each contributes 25%.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 50 minutes. Listen for meaning and respond to recorded material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Read different texts and work out meaning and relevant detail."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Speaking",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 10 minutes. A centre-administered speaking assessment."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Writing",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Produce written communication for the specified tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Everyday activities",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Personal and social life",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world of work",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The international world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking",
+          "text": "The centre administers the speaking test during the official window. Speaking contributes to the qualification grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664637-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/italian-foreign-language/cambridge": [
+    {
+      "id": "cambridge-0535",
+      "name": "Cambridge IGCSE Italian (Foreign Language)",
+      "code": "0535",
+      "summary": "For exams 2025–27. All four components are compulsory and each contributes 25%.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 50 minutes. Listen for meaning and respond to recorded material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Read different texts and work out meaning and relevant detail."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Speaking",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 10 minutes. A centre-administered speaking assessment."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Writing",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Produce written communication for the specified tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Everyday activities",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Personal and social life",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world of work",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The international world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking",
+          "text": "The centre administers the speaking test during the official window. Speaking contributes to the qualification grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664629-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/japanese/cambridge": [
+    {
+      "id": "cambridge-0716",
+      "name": "Cambridge IGCSE Japanese",
+      "code": "0716",
+      "summary": "For exams 2027–29. All four components are compulsory and each contributes 25%.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 50 minutes. Listen for meaning and respond to recorded material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Read different texts and work out meaning and relevant detail."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Speaking",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 10 minutes. A centre-administered speaking assessment."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Writing",
+          "minutes": 75,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Produce written communication for the specified tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Everyday activities",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Personal and social life",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The world of work",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "The international world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking",
+          "text": "The centre administers the speaking test during the official window. Speaking contributes to the qualification grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/722865-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/arabic-9-1/cambridge": [
+    {
+      "id": "cambridge-7180",
+      "name": "Cambridge IGCSE Arabic (9–1)",
+      "code": "7180",
+      "summary": "For exams 2026–28. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Writing",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer one question from each of two sections."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Compulsory comprehension, grammar and writing questions including a short summary."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Writing for different purposes and audiences",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Communicating facts and viewpoints",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension and grammar",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Summarising a text",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification distinction",
+          "text": "This is Arabic 7180 with two written papers. It is not the separate First Language Arabic qualification or the four-paper Foreign Language Arabic qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/712178-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/hindi-as-a-second-language/cambridge": [
+    {
+      "id": "cambridge-0549",
+      "name": "Cambridge IGCSE Hindi as a Second Language",
+      "code": "0549",
+      "summary": "For exams 2027–29. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Writing",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "70%",
+          "summary": "Exercises test comprehension and different purposes for writing."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Listening",
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Approximately one hour. Respond to recorded spoken Hindi."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading for meaning and extracting information",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Writing for different purposes",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Understanding spoken Hindi",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both papers are compulsory; the syllabus lists no speaking component contributing to the grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/719328-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/travel-and-tourism/cambridge": [
+    {
+      "id": "cambridge-0471",
+      "name": "Cambridge IGCSE Travel & Tourism",
+      "code": "0471",
+      "summary": "For exams 2027–29. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Key Terms and Concepts",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Four scenarios on introductory concepts, destination impacts and customer service."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Managing and Marketing Destinations",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Four scenarios on managing and marketing destinations."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Travel and tourism concepts",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Travel and tourism organisations",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Customer service",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Global tourism and destination impacts",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Destination marketing and management",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both are scenario-based written papers; there is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721329-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/setswana-first-language/cambridge": [
+    {
+      "id": "cambridge-0698",
+      "name": "Cambridge IGCSE First Language Setswana",
+      "code": "0698",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Work with Setswana passages and produce written material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Literature",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer questions about the prescribed literary material."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding and interpreting Setswana texts",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Writing for purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed Setswana literature",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescribed texts",
+          "text": "Use Cambridge’s syllabus for your own examination year and confirm the set texts with your centre."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/663220-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/spanish-literature-in-spanish/cambridge": [
+    {
+      "id": "cambridge-0474",
+      "name": "Cambridge IGCSE Literature in Spanish",
+      "code": "0474",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Prose and Drama",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer questions on prescribed works of prose and drama."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Poetry and Unseen",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Respond to studied poetry and an unseen text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Spanish-language prose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Spanish-language drama",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Spanish-language poetry",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Unseen literary analysis",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescribed works",
+          "text": "Consult the syllabus for the exact texts and restrictions for your exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/663145-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/vietnamese-first-language/cambridge": [
+    {
+      "id": "cambridge-0695",
+      "name": "Cambridge IGCSE First Language Vietnamese",
+      "code": "0695",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Directed Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Demonstrate comprehension and write a directed response using the supplied material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Write extended original responses."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding Vietnamese texts",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Writing from source material for a purpose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Original writing and control of written Vietnamese",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "The qualification is assessed through two written papers."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/683274-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/agriculture/cambridge": [
+    {
+      "id": "cambridge-0600",
+      "name": "Cambridge IGCSE Agriculture",
+      "code": "0600",
+      "summary": "For exams 2027–28. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "70%",
+          "summary": "Short, structured and extended questions on subject content."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Practical Coursework",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "At least four practical exercises and a practical investigation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "General agriculture",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Soil",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Principles of plant growth",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Crop production",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Crop protection",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Livestock anatomy and physiology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Livestock production and health",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Pasture management",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Livestock and crop breeding",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Farm structure and tools",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Practical exercises and investigation",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework",
+          "text": "The centre assesses the practical coursework and Cambridge moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721347-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/biblical-studies/cambridge": [
+    {
+      "id": "cambridge-2035",
+      "name": "Cambridge O Level Biblical Studies",
+      "code": "2035",
+      "summary": "For exams 2027–29. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · The Portrayal of God in the Bible",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Questions on the set biblical texts and themes of Paper 1."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · The Portrayal of Jesus in the Synoptic Gospels",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Questions on the set gospel texts and themes of Paper 2."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Portrayal of God",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Creator",
+            "Covenant-giver",
+            "Liberator",
+            "King",
+            "Prophecy-giver",
+            "Jesus as saviour",
+            "Holy Spirit as guide"
+          ]
+        },
+        {
+          "title": "Portrayal of Jesus",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Historical background",
+            "Events up to the transfiguration",
+            "Last week, resurrection and ascension",
+            "Conflict and opposition",
+            "Miracles",
+            "Parables",
+            "Teachings and sayings"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set passages",
+          "text": "Questions focus on specified texts listed under each topic; study all listed content for both papers."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721451-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/commerce/cambridge": [
+    {
+      "id": "cambridge-7100",
+      "name": "Cambridge O Level Commerce",
+      "code": "7100",
+      "summary": "For exams 2026–28. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "40 multiple-choice questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Written",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "70%",
+          "summary": "Structured written questions, including application of business and commercial concepts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Commerce and production",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial operations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Globalisation of trade",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Logistics in commerce",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Aids to trade",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and ethics",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/693604-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/fashion-and-textiles/cambridge": [
+    {
+      "id": "cambridge-6130-c2",
+      "name": "Cambridge O Level Fashion & Textiles · Ministry centres",
+      "code": "6130",
+      "summary": "For exams 2026–28. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Short-answer and design work in Section A; answer three structured questions in Section B."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Coursework",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Submit one garment and one bag with a supporting folder."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Textile materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Fashion and design",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Garment and accessory manufacture",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Patterns",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Manufacturing processes",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Dyeing and surface decoration",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Product labelling",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Environmental issues",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Design, manufacture and document textile products",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework",
+          "text": "Ministry and non-ministry centres follow different administration instructions. Your centre assesses the work and Cambridge moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/694056-2026-2028-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-6130-c3",
+      "name": "Cambridge O Level Fashion & Textiles · Non-ministry centres",
+      "code": "6130",
+      "summary": "For exams 2026–28. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Short-answer and design work in Section A; answer three structured questions in Section B."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Coursework",
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Submit one garment and one bag with a supporting folder."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Textile materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Fashion and design",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Garment and accessory manufacture",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Patterns",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Manufacturing processes",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Dyeing and surface decoration",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Product labelling",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Environmental issues",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Design, manufacture and document textile products",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework",
+          "text": "Ministry and non-ministry centres follow different administration instructions. Your centre assesses the work and Cambridge moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/694056-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/statistics/cambridge": [
+    {
+      "id": "cambridge-4040",
+      "name": "Cambridge O Level Statistics",
+      "code": "4040",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer all short and long statistical questions; use an electronic calculator."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer all short and long statistical questions; use an electronic calculator."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Data collection",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Summary representation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Grouped and ungrouped frequencies",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Cumulative frequency",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Statistical measures and interpretation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Transforming means and standard deviations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Crude and standardised rates",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Index numbers",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Bivariate data and scatter diagrams",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Time series",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Probability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Probability distributions",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Calculator and working",
+          "text": "Use an electronic calculator on both papers; show the working needed for full credit. This syllabus lists November examinations."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664481-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/urdu-second-language/cambridge": [
+    {
+      "id": "cambridge-3248",
+      "name": "Cambridge O Level Urdu as a Second Language",
+      "code": "3248",
+      "summary": "For exams 2027–29. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Writing",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Demonstrate reading comprehension and respond in writing."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Grammar, Writing and Translation",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Complete grammar and writing tasks and translate."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and responding to texts",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Writing in Urdu",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Urdu grammar",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Writing and translation",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721465-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/global-perspectives/cambridge": [
+    {
+      "id": "cambridge-0457",
+      "name": "Cambridge IGCSE Global Perspectives",
+      "code": "0457",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Written Exam",
+          "minutes": 85,
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Answer questions on sources supplied with the paper."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Individual Report",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Research one global issue and write an individual 1,500–2,000-word report."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Team Project",
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Work in a team on an issue and submit an individual reflective paper of 750–1,000 words."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Arts in society",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Change in culture and communities",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Climate change, energy and resources",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Conflict and peace",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Development, trade and aid",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Digital world",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Education for all",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Employment",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Environment, pollution and conservation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Globalisation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Health and wellbeing",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Law and criminality",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Media and communication",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Migration and urbanisation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Political power and action",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Poverty and inequality",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Social identity and inclusion",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Sport and recreation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Technology, industry and innovation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Transport, travel and tourism",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Values and beliefs",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Water, food and agriculture",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Topic choice",
+          "text": "These are possible contexts for all components, not an exhaustive set of facts to memorise. Choose suitable topics and issues with your teacher."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/662457-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/global-perspectives/cambridge": [
+    {
+      "id": "cambridge-2069",
+      "name": "Cambridge O Level Global Perspectives",
+      "code": "2069",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Written Exam",
+          "minutes": 85,
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Answer questions on sources supplied with the paper."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Individual Report",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Research one global issue and write an individual 1,500–2,000-word report."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Team Project",
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Work in a team on an issue and submit an individual reflective paper of 750–1,000 words."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Arts in society",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Change in culture and communities",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Climate change, energy and resources",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Conflict and peace",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Development, trade and aid",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Digital world",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Education for all",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Employment",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Environment, pollution and conservation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Globalisation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Health and wellbeing",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Law and criminality",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Media and communication",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Migration and urbanisation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Political power and action",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Poverty and inequality",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Social identity and inclusion",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Sport and recreation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Technology, industry and innovation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Transport, travel and tourism",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Values and beliefs",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Water, food and agriculture",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Topic choice",
+          "text": "These are possible contexts for all components, not an exhaustive set of facts to memorise. Choose suitable topics and issues with your teacher."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/662476-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/pakistan-studies/cambridge": [
+    {
+      "id": "cambridge-0448",
+      "name": "Cambridge IGCSE Pakistan Studies",
+      "code": "0448",
+      "summary": "For exams 2027. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · History and Culture of Pakistan",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Answer one question in Section A and two in Section B."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Environment of Pakistan",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Answer three 25-mark questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Cultural and historical background to the Pakistan Movement",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Emergence of Pakistan 1906–47",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Nationhood 1947–99",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Land of Pakistan",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Natural resources and sustainability",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Power",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Agriculture",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Industrial development",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Trade",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Transport and telecommunications",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Population and employment",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both papers are compulsory and there is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/732847-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/pakistan-studies/cambridge": [
+    {
+      "id": "cambridge-2059",
+      "name": "Cambridge O Level Pakistan Studies",
+      "code": "2059",
+      "summary": "For exams 2027. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · History and Culture of Pakistan",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Answer one question in Section A and two in Section B."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Environment of Pakistan",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Answer three 25-mark questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Cultural and historical background to the Pakistan Movement",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Emergence of Pakistan 1906–47",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Nationhood 1947–99",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Land of Pakistan",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Natural resources and sustainability",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Power",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Agriculture",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Industrial development",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Trade",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Transport and telecommunications",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Population and employment",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both papers are compulsory and there is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/732849-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/enterprise/cambridge": [
+    {
+      "id": "cambridge-0454",
+      "name": "Cambridge IGCSE Enterprise",
+      "code": "0454",
+      "summary": "For exams 2027. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Written Paper",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "A written paper based on a pre-released case study."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Coursework",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Choose, plan, implement and evaluate an actual enterprise project."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to enterprise",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Setting up an enterprise",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Enterprise skills",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Opportunities, risks, legal and ethical issues",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Negotiation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Finance",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Business planning",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Markets and customers",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Support for enterprises",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Communication",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Enterprise project",
+          "text": "The coursework has four stages and includes written evidence; the centre assesses it, and Cambridge moderates it."
+        },
+        {
+          "label": "Exam case study",
+          "text": "Study the pre-release material, but do not take prepared materials into the exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721305-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/world-literature/cambridge": [
+    {
+      "id": "cambridge-0408",
+      "name": "Cambridge IGCSE World Literature",
+      "code": "0408",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Coursework",
+          "marks": 50,
+          "weight": "38.5%",
+          "summary": "Submit two written assignments on one prose and one drama text."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Unseen Poetry",
+          "minutes": 75,
+          "marks": 30,
+          "weight": "23%",
+          "summary": "Answer two questions on one unseen poem."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Set Texts",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "38.5%",
+          "summary": "Answer one question in each of the two sections."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prose and drama coursework",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Unseen poetry interpretation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Prescribed literary texts",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts and moderation",
+          "text": "Use the set-text list for your exam year. The centre assesses the coursework and Cambridge moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664592-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/statistics/cambridge": [
+    {
+      "id": "cambridge-0479",
+      "name": "Cambridge IGCSE Statistics",
+      "code": "0479",
+      "summary": "For exams 2027. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer all compulsory written statistical questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer all compulsory written statistical questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Data and its collection",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Representation of data",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Frequency distributions",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Central tendency",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Quartiles, percentiles and dispersion",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Transformations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Probability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Probability distributions",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Crude and standardised rates",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Index numbers",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Bivariate distributions",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Time series",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Calculator and working",
+          "text": "Use a calculator and give the necessary working on both papers. This edition lists the June series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/718153-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/religious-studies/cambridge": [
+    {
+      "id": "cambridge-0490",
+      "name": "Cambridge IGCSE Religious Studies",
+      "code": "0490",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Worship, Beliefs, Scriptures and Sacred Places",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Choose two religion sections and answer two questions in each."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Festivals, Fasts, Family Life and Social Action",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Choose two religion sections and answer two questions in each."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Worship and sacred places",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Beliefs and sacred writing",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Festivals and fasting",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Family life and social action",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religions",
+          "text": "The syllabus offers Christianity, Islam and Judaism. Study two religions for the compulsory papers."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/663158-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/isizulu-as-a-second-language/cambridge": [
+    {
+      "id": "cambridge-0531",
+      "name": "Cambridge IGCSE IsiZulu as a Second Language",
+      "code": "0531",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Writing",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "70%",
+          "summary": "Read texts for information and produce written responses."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Listening",
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Approximately 50 minutes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding written information and viewpoints",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Written communication",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Understanding spoken material",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both papers contribute to the grade; no additional speaking assessment is listed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/663184-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/afrikaans-second-language/cambridge": [
+    {
+      "id": "cambridge-0548",
+      "name": "Cambridge IGCSE Afrikaans as a Second Language",
+      "code": "0548",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Writing",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "70%",
+          "summary": "Read texts for information and produce written responses."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Listening",
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Approximately 50 minutes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding written information and viewpoints",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Written communication",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Understanding spoken material",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both papers contribute to the grade; no additional speaking assessment is listed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/663202-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/urdu-as-a-second-language/cambridge": [
+    {
+      "id": "cambridge-0539",
+      "name": "Cambridge IGCSE Urdu as a Second Language",
+      "code": "0539",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Writing",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "67%",
+          "summary": "Read texts for information and produce written responses."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Listening",
+          "marks": 30,
+          "weight": "33%",
+          "summary": "Approximately 35–45 minutes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding written information and viewpoints",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Written communication",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Understanding spoken material",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Optional speaking",
+          "text": "Centres may enter you for a 60-mark spoken-language endorsement, about 10–12 minutes. It is reported separately, not counted towards the qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664633-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/swahili/cambridge": [
+    {
+      "id": "cambridge-0262",
+      "name": "Cambridge IGCSE Swahili",
+      "code": "0262",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Writing",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "67%",
+          "summary": "Read texts for information and produce written responses."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Listening",
+          "marks": 30,
+          "weight": "33%",
+          "summary": "Approximately 35–45 minutes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding written information and viewpoints",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Written communication",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Understanding spoken material",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Optional speaking",
+          "text": "Centres may enter you for a 60-mark spoken-language endorsement, about 10–12 minutes. It is reported separately, not counted towards the qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664586-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/thai-first-language/cambridge": [
+    {
+      "id": "cambridge-0518",
+      "name": "Cambridge IGCSE First Language Thai",
+      "code": "0518",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Directed Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Respond to texts and use the source material for a writing task."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Composition",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Produce original writing responses."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and critical response",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directed writing for a purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Original writing and composition",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664618-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/turkish-first-language/cambridge": [
+    {
+      "id": "cambridge-0513",
+      "name": "Cambridge IGCSE First Language Turkish",
+      "code": "0513",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Directed Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Respond to texts and use the source material for a writing task."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Produce original writing responses."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and critical response",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directed writing for a purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Original writing and composition",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664970-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/islamic-studies/cambridge": [
+    {
+      "id": "cambridge-2068",
+      "name": "Cambridge O Level Islamic Studies",
+      "code": "2068",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · History and Scriptures",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Structured questions covering early religious history, the Prophet and prescribed texts."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Development, Sources, Beliefs and Observances",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Structured questions covering key figures, beliefs and contemporary observance."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Religious traditions and practices before the prophethood of Muhammad",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Life of Prophet Muhammad",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Qur’an passages and hadith",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "The Four Pious Caliphs",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "The Qur’an and Hadith, beliefs and worship",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Festivals, rites of passage and social interactions",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification distinction",
+          "text": "Study the passages in this 2068 specification. It is separately examined from Cambridge O Level Islamiyat 2058."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/663659-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/bangladesh-studies/cambridge": [
+    {
+      "id": "cambridge-7094",
+      "name": "Cambridge O Level Bangladesh Studies",
+      "code": "7094",
+      "summary": "For exams 2025–27. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · History and Culture of Bangladesh",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Choose three of four structured questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Environment and Development of Bangladesh",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Answer all structured questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Control of the Indian subcontinent, 1204–1784",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Growing opposition, 1784–1911",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "In search of independence, 1911–71",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Post-independence Bangladesh, 1971–2001",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Environment and natural resources",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Economy and production",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Population and society",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Development issues",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both papers are compulsory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/665158-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/bengali/cambridge": [
+    {
+      "id": "cambridge-3204",
+      "name": "Cambridge O Level Bengali",
+      "code": "3204",
+      "summary": "For exams 2027. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Composition",
+          "minutes": 120,
+          "marks": 90,
+          "weight": "45%",
+          "summary": "Write responses to the two composition sections."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Language Usage and Comprehension",
+          "minutes": 90,
+          "marks": 110,
+          "weight": "55%",
+          "summary": "Answer the language-use and reading tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Composition and written expression",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Language usage",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Two written papers are compulsory. Check the examination session and zone for your centre."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721457-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/sinhala/cambridge": [
+    {
+      "id": "cambridge-3205",
+      "name": "Cambridge O Level Sinhala",
+      "code": "3205",
+      "summary": "For exams 2027. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Composition",
+          "minutes": 90,
+          "marks": 45,
+          "weight": "45%",
+          "summary": "Write responses to the two composition sections."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Translation and Reading Comprehension",
+          "minutes": 90,
+          "marks": 55,
+          "weight": "55%",
+          "summary": "Translate a passage and answer reading comprehension questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Composition and written expression",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Translation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Two written papers are compulsory. Check the examination session and zone for your centre."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721459-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/tamil/cambridge": [
+    {
+      "id": "cambridge-3226",
+      "name": "Cambridge O Level Tamil",
+      "code": "3226",
+      "summary": "For exams 2027. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Composition",
+          "minutes": 90,
+          "marks": 45,
+          "weight": "45%",
+          "summary": "Write responses to the two composition sections."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Translation and Reading Comprehension",
+          "minutes": 90,
+          "marks": 55,
+          "weight": "55%",
+          "summary": "Translate a passage and answer reading comprehension questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Composition and written expression",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Translation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Two written papers are compulsory. Check the examination session and zone for your centre."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721461-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/urdu-first-language/cambridge": [
+    {
+      "id": "cambridge-3247",
+      "name": "Cambridge O Level First Language Urdu",
+      "code": "3247",
+      "summary": "For exams 2027. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Writing",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Use the material to demonstrate comprehension and writing skills."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Texts",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Respond to unseen and prescribed literary material."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and interpretation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Writing in Urdu",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Unseen and prescribed literature",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Language of answers",
+          "text": "All answers must be in Urdu. Use the 2027 syllabus for the required texts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721463-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/commerce/cambridge": [
+    {
+      "id": "cambridge-0715",
+      "name": "Cambridge IGCSE Commerce · First exams 2028",
+      "code": "0715",
+      "summary": "For exams 2028. Cambridge first offers exams on this IGCSE syllabus in 2028.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "40 multiple-choice questions, which may include simple calculations."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Written",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "70%",
+          "summary": "Answer all structured questions, which may include simple calculations."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Commerce and production",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial operations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Globalisation of trade",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Logistics in commerce",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Aids to trade",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and ethics",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "First examination",
+          "text": "This is a new syllabus for 2028. There is no 2027 edition of this IGCSE qualification; do not use the separate O Level 7100 as a substitute."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/745979-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/arabic/cambridge": [
+    {
+      "id": "cambridge-3180",
+      "name": "Cambridge O Level Arabic · Brunei and Mauritius",
+      "code": "3180",
+      "summary": "For exams 2027. Regional qualification for centres in Brunei and Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Composition",
+          "minutes": 90,
+          "marks": 45,
+          "weight": "45%",
+          "summary": "Complete the writing task in Section A and the longer composition in Section B."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Translation and Reading Comprehension",
+          "minutes": 90,
+          "marks": 55,
+          "weight": "55%",
+          "summary": "Complete translation and comprehension tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Writing for purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Extended composition",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Translation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory. Follow the examination instructions for the specified language."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=9#module-161426"
+        }
+      ]
+    }
+  ],
+  "o-level/hindi/cambridge": [
+    {
+      "id": "cambridge-3201",
+      "name": "Cambridge O Level Hindi · Mauritius",
+      "code": "3201",
+      "summary": "For exams 2027. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Composition",
+          "minutes": 90,
+          "marks": 45,
+          "weight": "45%",
+          "summary": "Complete the writing task in Section A and the longer composition in Section B."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Translation and Reading Comprehension",
+          "minutes": 90,
+          "marks": 55,
+          "weight": "55%",
+          "summary": "Complete translation and comprehension tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Writing for purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Extended composition",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Translation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory. Follow the examination instructions for the specified language."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=11#module-163190"
+        }
+      ]
+    }
+  ],
+  "o-level/telugu/cambridge": [
+    {
+      "id": "cambridge-3214",
+      "name": "Cambridge O Level Telugu · Mauritius",
+      "code": "3214",
+      "summary": "For exams 2027. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Composition",
+          "minutes": 90,
+          "marks": 45,
+          "weight": "45%",
+          "summary": "Complete the writing task in Section A and the longer composition in Section B."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Translation and Reading Comprehension",
+          "minutes": 90,
+          "marks": 55,
+          "weight": "55%",
+          "summary": "Complete translation and comprehension tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Writing for purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Extended composition",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Translation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory. Follow the examination instructions for the specified language."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=14#module-162878"
+        }
+      ]
+    }
+  ],
+  "o-level/marathi/cambridge": [
+    {
+      "id": "cambridge-3218",
+      "name": "Cambridge O Level Marathi · Mauritius",
+      "code": "3218",
+      "summary": "For exams 2027. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Composition",
+          "minutes": 90,
+          "marks": 45,
+          "weight": "45%",
+          "summary": "Complete the writing task in Section A and the longer composition in Section B."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Translation and Reading Comprehension",
+          "minutes": 90,
+          "marks": 55,
+          "weight": "55%",
+          "summary": "Complete translation and comprehension tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Writing for purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Extended composition",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Translation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory. Follow the examination instructions for the specified language."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=16#module-163188"
+        }
+      ]
+    }
+  ],
+  "o-level/modern-standard-chinese/cambridge": [
+    {
+      "id": "cambridge-3252",
+      "name": "Cambridge O Level Modern Standard Chinese · Mauritius",
+      "code": "3252",
+      "summary": "For exams 2027. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Composition",
+          "minutes": 90,
+          "marks": 45,
+          "weight": "45%",
+          "summary": "Complete the writing task in Section A and the longer composition in Section B."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Translation and Reading Comprehension",
+          "minutes": 90,
+          "marks": 55,
+          "weight": "55%",
+          "summary": "Complete translation and comprehension tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Writing for purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Extended composition",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Translation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory. Follow the examination instructions for the specified language."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=17#module-162880"
+        }
+      ]
+    }
+  ],
+  "o-level/french/cambridge": [
+    {
+      "id": "cambridge-3014",
+      "name": "Cambridge O Level French · Mauritius",
+      "code": "3014",
+      "summary": "For exams 2025–27. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Usage",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer five exercises involving reading and use of French."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 75,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Complete two writing exercises."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Use of French",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Written French for different purposes",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers count equally; this qualification does not use the Cambridge IGCSE foreign-language format."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=8#module-157258"
+        }
+      ]
+    }
+  ],
+  "o-level/english-as-a-second-language/cambridge": [
+    {
+      "id": "cambridge-1158",
+      "name": "Cambridge O Level English as a Second Language · Mauritius",
+      "code": "1158",
+      "summary": "For exams 2027–29. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Reading and Writing",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Complete reading and written-response exercises."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 50 minutes. Respond to spoken English recordings."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Speaking",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 10–15 minutes. Speaking contributes to the final grade."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding written texts and communicating in writing",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Understanding spoken texts",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Communication and interaction in spoken English",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking window",
+          "text": "Follow the Mauritius Examinations Syndicate timetable for the oral test."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=3#module-160912"
+        }
+      ]
+    }
+  ],
+  "o-level/french-literature/cambridge": [
+    {
+      "id": "cambridge-2020",
+      "name": "Cambridge O Level French Literature · Mauritius",
+      "code": "2020",
+      "summary": "For exams 2027. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Prescribed Texts",
+          "minutes": 120,
+          "weight": "67%",
+          "summary": "Answer three questions on three different set texts, including at least one text from each section."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Extract-based Question",
+          "minutes": 60,
+          "weight": "33%",
+          "summary": "Answer one of five questions based on short extracts from the set texts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed literary texts and their themes",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Critical and creative response to literature",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Close reading of an extract and contextual interpretation",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set-text choice",
+          "text": "Use the Mauritius 2027 list. Paper 1 allows at most two creative answers; Paper 2 uses one passage-based question."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=4#module-162245"
+        }
+      ]
+    }
+  ],
+  "o-level/literature-in-hindi/cambridge": [
+    {
+      "id": "cambridge-2026",
+      "name": "Cambridge O Level Literature in Hindi · Mauritius",
+      "code": "2026",
+      "summary": "For exams 2025–27. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Poetry and Prose",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Answer two poetry questions and three prose essays; all five questions carry equal marks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Indian poetry",
+            "Mauritian poetry",
+            "Passage-based interpretation"
+          ]
+        },
+        {
+          "title": "Prescribed prose",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Novels",
+            "Short stories",
+            "Essay interpretation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use the exam-year Hindi literature reading list in the regional syllabus."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=5#module-150888"
+        }
+      ]
+    }
+  ],
+  "o-level/enterprise/cambridge": [
+    {
+      "id": "cambridge-4054",
+      "name": "Cambridge O Level Enterprise · Mauritius",
+      "code": "4054",
+      "summary": "For exams 2027. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Written Paper",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer questions based on a pre-released case study."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Coursework",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Choose, plan, implement and evaluate an enterprise project."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to enterprise",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Setting up an enterprise",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Enterprise skills",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Opportunities, risks and legal and ethical issues",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Negotiation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Finance",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Business planning",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Markets and customers",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Enterprise support",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Communication",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework",
+          "text": "The centre assesses the enterprise project and Cambridge moderates it. Do not bring prepared materials into the written examination."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=20#module-163705"
+        }
+      ]
+    }
+  ],
+  "o-level/physical-education/cambridge": [
+    {
+      "id": "cambridge-5016",
+      "name": "Cambridge O Level Physical Education · Mauritius",
+      "code": "5016",
+      "summary": "For exams 2027–28. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer all short and structured questions."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Coursework",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Perform four different activities drawn from at least two approved categories."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Anatomy and physiology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Health, fitness and training",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Skill acquisition and psychology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Social, cultural and ethical influences",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Practical performance in physical activity",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical assessment",
+          "text": "Practical work is centre assessed and externally moderated."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=21#module-160915"
+        }
+      ]
+    }
+  ],
+  "o-level/agriculture/cambridge": [
+    {
+      "id": "cambridge-5038",
+      "name": "Cambridge O Level Agriculture · Brunei and Mauritius",
+      "code": "5038",
+      "summary": "For exams 2027. Regional qualification for centres in Brunei and Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "70%",
+          "summary": "Short, structured and extended responses on the full subject content."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Practical Coursework",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Complete at least four practical exercises and one practical investigation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "General agriculture",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Soil",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Plant growth",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Crop production",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Crop protection",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Livestock anatomy and physiology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Livestock production and health",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Pasture management",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Livestock and crop breeding",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Farm structure and tools",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Practical skills and agricultural investigation",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical assessment",
+          "text": "The centre assesses coursework; Cambridge moderates it."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=25#module-165446"
+        }
+      ]
+    }
+  ],
+  "o-level/design-and-technology/cambridge": [
+    {
+      "id": "cambridge-6043",
+      "name": "Cambridge O Level Design & Technology · Mauritius",
+      "code": "6043",
+      "summary": "For exams 2027. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Product Design",
+          "minutes": 75,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Answer one written and drawing question on common product-design content."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Project",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Complete a centre-assessed design-and-make project."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Resistant Materials",
+          "minutes": 60,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Complete Section A and one Section B question on resistant materials and common product design."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Product Design",
+          "assessedIn": [
+            "p1",
+            "c2",
+            "p3"
+          ],
+          "subtopics": [
+            "Research and specification",
+            "Generating and evaluating design ideas",
+            "Practical design and realisation",
+            "Safety, sustainability and society"
+          ]
+        },
+        {
+          "title": "Resistant Materials",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Material types",
+            "Preparation and measurement",
+            "Shaping",
+            "Joining",
+            "Finishing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Component choice",
+          "text": "The current regional assessment overview specifies Paper 3 Resistant Materials. Do not assume the alternative specialist papers from 0445 are offered here."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=27#module-160918"
+        }
+      ]
+    }
+  ],
+  "o-level/design-and-communication/cambridge": [
+    {
+      "id": "cambridge-7048",
+      "name": "Cambridge O Level CDT: Design and Communication · Mauritius",
+      "code": "7048",
+      "summary": "For exams 2025–27. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Written Examination",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "60%",
+          "summary": "Answer the compulsory 30-mark question and two of three 25-mark questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Design Project",
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Develop a design project over two terms, internally assessed and Cambridge moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Freehand sketching",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Geometrical constructions",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Isometric and perspective views",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Orthographic projection",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Graphic communication and design",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Research and development of a design project",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Drawing tools",
+          "text": "The syllabus specifies basic drawing equipment. Drafting aids allowed in the project are not automatically allowed in the written examination."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=28#module-150897"
+        }
+      ]
+    }
+  ],
+  "o-level/travel-and-tourism/cambridge": [
+    {
+      "id": "cambridge-7096",
+      "name": "Cambridge O Level Travel & Tourism · Brunei and Mauritius",
+      "code": "7096",
+      "summary": "For exams 2027–29. Regional qualification for centres in Brunei and Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Key Terms and Concepts",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Four scenario-based questions on concepts, customer service and destination impacts."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Managing and Marketing Destinations",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Four scenario-based questions about management and marketing of destinations."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Travel and tourism definitions and concepts",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Travel and tourism organisations",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Customer service",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Global tourism and impacts at destinations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Destination management and marketing",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both written papers are compulsory."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=29#module-165046"
+        }
+      ]
+    }
+  ],
+  "o-level/hinduism/cambridge": [
+    {
+      "id": "cambridge-2055",
+      "name": "Cambridge O Level Hinduism · Mauritius",
+      "code": "2055",
+      "summary": "For exams 2026–28. Regional qualification for centres in Mauritius. Take the components listed below.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Hindu Gods and Festivals",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Choose one structured question apiece from Gods, Avatars and Festivals."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Hindu Scriptures, Life and Ethics",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Choose one structured question in each of three sections on knowledge, life and reform."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Hindu gods",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Avatars",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Festivals",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Knowledge, action and devotion",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Hindu life and ceremonies",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Religious and social reforms",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both papers are compulsory. Follow the scripture and topic coverage in the regional syllabus."
+        },
+        {
+          "label": "Official syllabus access",
+          "text": "Open the official Cambridge regional course page and select the displayed syllabus file. A guest session may be required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge regional syllabus · select the published file",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=6#module-157615"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1988 @@
+{
+  "as-level/french/cambridge": [
+    {
+      "id": "8028",
+      "code": "8028",
+      "name": "International AS French Language",
+      "summary": "4 assessed components in the 8028 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 60 minutes. Respond to recorded material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Read and respond to texts in the target language."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Writing",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Write for different purposes and audiences."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Speaking",
+          "minutes": 16,
+          "marks": 65,
+          "weight": "25%",
+          "summary": "Approximately 16 minutes. Complete the oral test within the official test window."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Health and well-being",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Education and future plans",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Community and society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Our responsibility for the planet",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all four papers in the same exam series. This AS qualification is separately certificated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/664288-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/french/cambridge": [
+    {
+      "id": "9898",
+      "code": "9898",
+      "name": "International A Level French Language & Literature",
+      "summary": "3 assessed components in the 9898 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Read and respond to target-language texts."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Write extended responses in the target language."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Literature",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Study and answer on prescribed literary texts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and well-being",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education and future plans",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Community and society",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Our responsibility for the planet",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Prescribed literary texts",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Literary analysis",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all three papers. There is no listening or speaking examination in this specification. Check the prescribed literary texts for your exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/664368-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/german/cambridge": [
+    {
+      "id": "8027",
+      "code": "8027",
+      "name": "International AS German Language",
+      "summary": "4 assessed components in the 8027 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 60 minutes. Respond to recorded material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Read and respond to texts in the target language."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Writing",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Write for different purposes and audiences."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Speaking",
+          "minutes": 16,
+          "marks": 65,
+          "weight": "25%",
+          "summary": "Approximately 16 minutes. Complete the oral test within the official test window."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Health and well-being",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Education and future plans",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Community and society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Our responsibility for the planet",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all four papers in the same exam series. This AS qualification is separately certificated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/663716-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/german/cambridge": [
+    {
+      "id": "9897",
+      "code": "9897",
+      "name": "International A Level German Language & Literature",
+      "summary": "3 assessed components in the 9897 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Read and respond to target-language texts."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Write extended responses in the target language."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Literature",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Study and answer on prescribed literary texts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and well-being",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education and future plans",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Community and society",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Our responsibility for the planet",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Prescribed literary texts",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Literary analysis",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all three papers. There is no listening or speaking examination in this specification. Check the prescribed literary texts for your exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/664366-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/spanish/cambridge": [
+    {
+      "id": "8022",
+      "code": "8022",
+      "name": "International AS Spanish Language",
+      "summary": "4 assessed components in the 8022 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 60 minutes. Respond to recorded material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Read and respond to texts in the target language."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Writing",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Write for different purposes and audiences."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Speaking",
+          "minutes": 16,
+          "marks": 65,
+          "weight": "25%",
+          "summary": "Approximately 16 minutes. Complete the oral test within the official test window."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Health and well-being",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Education and future plans",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Community and society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Our responsibility for the planet",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all four papers in the same exam series. This AS qualification is separately certificated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721321-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/spanish/cambridge": [
+    {
+      "id": "9844",
+      "code": "9844",
+      "name": "International A Level Spanish Language & Literature",
+      "summary": "3 assessed components in the 9844 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Read and respond to target-language texts."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Write extended responses in the target language."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Literature",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Study and answer on prescribed literary texts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and well-being",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education and future plans",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Community and society",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Our responsibility for the planet",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Prescribed literary texts",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Literary analysis",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all three papers. There is no listening or speaking examination in this specification. Check the prescribed literary texts for your exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721428-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/chinese/cambridge": [
+    {
+      "id": "8238",
+      "code": "8238",
+      "name": "International AS Chinese Language",
+      "summary": "4 assessed components in the 8238 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 60 minutes. Respond to recorded material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Read and respond to texts in the target language."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Writing",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Write for different purposes and audiences."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Speaking",
+          "minutes": 16,
+          "marks": 65,
+          "weight": "25%",
+          "summary": "Approximately 16 minutes. Complete the oral test within the official test window."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Health and well-being",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Education and future plans",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Community and society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Our responsibility for the planet",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all four papers in the same exam series. This AS qualification is separately certificated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721326-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/chinese/cambridge": [
+    {
+      "id": "9868",
+      "code": "9868",
+      "name": "International A Level Chinese Language & Literature",
+      "summary": "3 assessed components in the 9868 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Read and respond to target-language texts."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Write extended responses in the target language."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Literature",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Study and answer on prescribed literary texts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and well-being",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education and future plans",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Community and society",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Our responsibility for the planet",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Prescribed literary texts",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Literary analysis",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Take all three papers. There is no listening or speaking examination in this specification. Check the prescribed literary texts for your exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721432-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/urdu/cambridge": [
+    {
+      "id": "9866",
+      "code": "9866",
+      "name": "International A Level Urdu Language & Literature",
+      "summary": "3 assessed components in the 9866 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Read and respond to target-language texts."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Write extended responses in the target language."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Literature",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "33⅓%",
+          "summary": "Study and answer on prescribed literary texts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and well-being",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education and future plans",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Community and society",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Our responsibility for the planet",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Prescribed literary texts",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Literary analysis",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "For centres in Pakistan. Take all three papers. There is no listening or speaking examination in this specification. Check the prescribed literary texts for your exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/719330-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/arabic/cambridge": [
+    {
+      "id": "8680",
+      "code": "8680",
+      "name": "International AS Arabic Language",
+      "summary": "2 assessed components in the 8680 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 2 · Reading and Writing",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "70%",
+          "summary": "Two passages on related themes, with comprehension and a response."
+        },
+        {
+          "id": "p2",
+          "label": "Component 3 · Essay",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Write an essay on one of the published topics."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Human relationships and family",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Young people and society",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Media and culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Work and leisure",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Travel and tourism",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Environment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Politics and international affairs",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "This syllabus is for the 2027 examinations. Check the syllabus for availability in your administrative zone and exam-year essay topics and texts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721342-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/portuguese/cambridge": [
+    {
+      "id": "8684",
+      "code": "8684",
+      "name": "International AS Portuguese Language",
+      "summary": "3 assessed components in the 8684 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 1 · Speaking Test",
+          "minutes": 20,
+          "marks": 100,
+          "weight": "29%",
+          "summary": "A prepared presentation, topic conversation and general conversation."
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Answer questions and write a response on two related source texts."
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "21%",
+          "summary": "Write an essay on one of the published topics."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Human relationships and family",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Young people and society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Media and culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Work and leisure",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Travel and tourism",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Health",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Environment",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Politics and international affairs",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "This syllabus is for the 2027 examinations. Check the year’s essay topics and prescribed texts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721345-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/drama/cambridge": [
+    {
+      "id": "9482",
+      "code": "9482",
+      "name": "International AS Drama",
+      "summary": "2 assessed components in the 9482 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 1 · Written Exam",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Open-book exam; answer one question from each section."
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Practical Drama",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Group devised piece and self-evaluation, plus a group performance of a scripted extract."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Set plays",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directorial and performance interpretation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Devising",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Scripted performance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Self-evaluation",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Coursework performance components are centre assessed and externally moderated. Use the set texts, stimulus and practitioner list for the exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721645-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/arabic/cambridge": [
+    {
+      "id": "9680",
+      "code": "9680",
+      "name": "International A Level Arabic",
+      "summary": "4 assessed components in the 9680 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 2 · Reading and Writing",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Two passages on related themes, with comprehension and a response."
+        },
+        {
+          "id": "p2",
+          "label": "Component 3 · Essay",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Write an essay on one of the published topics."
+        },
+        {
+          "id": "p3",
+          "label": "Component 4 · Texts",
+          "minutes": 150,
+          "marks": 75,
+          "weight": "35%",
+          "summary": "Write on prescribed Arabic literary texts."
+        },
+        {
+          "id": "p4",
+          "label": "Component 5 · Prose",
+          "minutes": 45,
+          "marks": 40,
+          "weight": "10%",
+          "summary": "Translate a passage of prose into Arabic."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Human relationships and family",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Young people and society",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Media and culture",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Work and leisure",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Travel and tourism",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Environment",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Politics and international affairs",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Prescribed texts",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Prose translation",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "This syllabus is for the 2027 examinations. Check the syllabus for availability in your administrative zone and exam-year essay topics and texts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721342-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/portuguese/cambridge": [
+    {
+      "id": "9718",
+      "code": "9718",
+      "name": "International A Level Portuguese",
+      "summary": "4 assessed components in the 9718 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 1 · Speaking Test",
+          "minutes": 20,
+          "marks": 100,
+          "weight": "20%",
+          "summary": "A prepared presentation, topic conversation and general conversation."
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Answer questions and write a response on two related source texts."
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "15%",
+          "summary": "Write an essay on one of the published topics."
+        },
+        {
+          "id": "p4",
+          "label": "Component 4 · Texts",
+          "minutes": 150,
+          "marks": 75,
+          "weight": "30%",
+          "summary": "Write on prescribed Portuguese literary texts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Human relationships and family",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Young people and society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Media and culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Education and employment",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Work and leisure",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Travel and tourism",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Health",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Environment",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Politics and international affairs",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Prescribed texts",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "This syllabus is for the 2027 examinations. Check the year’s essay topics and prescribed texts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721345-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/drama/cambridge": [
+    {
+      "id": "9482",
+      "code": "9482",
+      "name": "International A Level Drama",
+      "summary": "4 assessed components in the 9482 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 1 · Written Exam",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Open-book exam; answer one question from each section."
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Practical Drama",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Group devised piece and self-evaluation, plus a group performance of a scripted extract."
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Theatre-making and Performing",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Group devised performance and analysis, plus individual thematic performance."
+        },
+        {
+          "id": "p4",
+          "label": "Component 4 · Theatre in Context",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "An independent 2,500–3,000-word research essay."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Set plays",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directorial and performance interpretation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Devising",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Scripted performance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Self-evaluation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Theatre practitioners, traditions or styles",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Group devising",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Individual performance",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Independent theatre research",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Coursework performance components are centre assessed and externally moderated. Use the set texts, stimulus and practitioner list for the exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721645-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/sport-and-physical-education/cambridge": [
+    {
+      "id": "8386",
+      "code": "8386",
+      "name": "International AS Sport & Physical Education",
+      "summary": "2 assessed components in the 8386 syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 1 · Theory",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Externally assessed structured questions."
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Coursework",
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Demonstrate performance in two approved activities, 35 marks each."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Joints, movements and muscles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Biomechanics",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Cardiovascular and respiratory systems",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Skill and ability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Learning theories",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Information processing",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Practice and learning",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sociocultural issues",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Ethics and deviance",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Commercialisation and the media",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Practical performance",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Choose two physical activities from the official syllabus list and follow its combination rules. This is an AS-only qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721331-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/afrikaans/cambridge": [
+    {
+      "id": "8679",
+      "code": "8679",
+      "name": "International AS Afrikaans Language",
+      "summary": "Two weighted written papers and an optional, separately reported speaking test.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 1 · Optional speaking test",
+          "minutes": 20,
+          "marks": 100,
+          "weight": "Not counted",
+          "summary": "Separate endorsement. Includes prepared presentation, topic conversation and general conversation."
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "70%",
+          "summary": "Two texts on related topics, with questions including a written response."
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Write an essay on one of the permitted topics."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Spoken communication",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Written response",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Structured essay writing",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Contemporary social issues",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "The optional speaking test does not contribute to the overall AS grade. Use the applicable November exam series and confirm availability by centre."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721338-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/tamil/cambridge": [
+    {
+      "id": "9689",
+      "code": "9689",
+      "name": "International A Level Tamil",
+      "summary": "Reading, writing, and study of Tamil literature, assessed in four components.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 2 · Reading and Writing",
+          "minutes": 105,
+          "weight": "35%",
+          "summary": "Two passages with comprehension and a written response."
+        },
+        {
+          "id": "p2",
+          "label": "Component 3 · Essay",
+          "minutes": 90,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Write an essay on one of the published topics."
+        },
+        {
+          "id": "p3",
+          "label": "Component 4 · Texts",
+          "minutes": 150,
+          "marks": 75,
+          "weight": "35%",
+          "summary": "Answer questions on prescribed Tamil texts."
+        },
+        {
+          "id": "p4",
+          "label": "Component 5 · Prose",
+          "minutes": 45,
+          "marks": 40,
+          "weight": "10%",
+          "summary": "Translate a prose passage into Tamil."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Written response",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Structured essay writing",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Prescribed Tamil literature",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Prose translation",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Use the 2027 set texts and official update. All components are taken in the same exam series. The assessment overview and description give conflicting raw totals for Component 2, so its raw mark is not shown."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721408-2027-syllabus.pdf"
+        },
+        {
+          "label": "Official Cambridge syllabus update",
+          "href": "https://www.cambridgeinternational.org/Images/757380-2027-syllabus-update.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/us-government-and-politics/cambridge": [
+    {
+      "id": "8293",
+      "code": "8293",
+      "name": "International AS US Government & Politics · First exams 2028",
+      "summary": "Two equally weighted papers on the US political system, with first exams in 2028.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 1 · Government",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Questions on the Constitution and institutions of government."
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Politics",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Questions on political processes and constitutional protections."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Constitution",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Institutions of government",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Features of politics",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Constitutional protections",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Use the 2028–2030 specification. This is an AS qualification, not an A Level."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/762762-2028-2030-syllabus.pdf"
+        }
+      ]
+    }
+  ]
+}

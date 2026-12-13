@@ -1,0 +1,2101 @@
+{
+  "as-level/mathematics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Mathematics",
+      "code": "2210",
+      "summary": "A unitised course covering pure mathematics and applied mathematics.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Pure Mathematics",
+          "marks": 100,
+          "minutes": 105,
+          "weight": "60%",
+          "summary": "Compulsory questions on AS pure mathematics."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Applied Mathematics",
+          "marks": 70,
+          "minutes": 75,
+          "weight": "40%",
+          "summary": "Answer both sections, mechanics and statistics. Each contributes half the raw marks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Coordinate geometry",
+            "Sequences, trigonometry and calculus"
+          ]
+        },
+        {
+          "title": "Applied Mathematics",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Vectors and mechanics",
+            "Exploring data, probability and distributions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "Complete the AS units shown. Together, they account for 40% of a full CCEA A level."
+        },
+        {
+          "label": "Large data set",
+          "text": "Use and interrogate large data sets as part of the applied units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-mathematics-2018"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Mathematics%20%282018%29/GCE%20Mathematics%20%282018%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/mathematics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Mathematics",
+      "code": "2210",
+      "summary": "A unitised course covering pure mathematics and applied mathematics, with further study at A2.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Pure Mathematics",
+          "marks": 100,
+          "minutes": 105,
+          "weight": "24%",
+          "summary": "Compulsory questions on AS pure mathematics."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Applied Mathematics",
+          "marks": 70,
+          "minutes": 75,
+          "weight": "16%",
+          "summary": "Answer both sections, mechanics and statistics. Each contributes half the raw marks."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Pure Mathematics",
+          "marks": 150,
+          "minutes": 150,
+          "weight": "36%",
+          "summary": "Compulsory questions on the full A2 pure mathematics unit."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Applied Mathematics",
+          "marks": 100,
+          "minutes": 90,
+          "weight": "24%",
+          "summary": "Answer both the mechanics and statistics sections; each is half of the paper."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Algebra and functions",
+            "Coordinate geometry",
+            "Sequences, trigonometry and calculus"
+          ]
+        },
+        {
+          "title": "Applied Mathematics",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Vectors and mechanics",
+            "Exploring data, probability and distributions"
+          ]
+        },
+        {
+          "title": "Pure Mathematics",
+          "assessedIn": [
+            "a21"
+          ],
+          "subtopics": [
+            "Advanced algebra and functions",
+            "Trigonometry",
+            "Differentiation, integration and numerical methods"
+          ]
+        },
+        {
+          "title": "Applied Mathematics",
+          "assessedIn": [
+            "a22"
+          ],
+          "subtopics": [
+            "Kinematics and forces",
+            "Probability and statistical inference"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units account for 40% of the full A level; A2 units account for 60%."
+        },
+        {
+          "label": "Large data set",
+          "text": "Use and interrogate large data sets as part of the applied units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-mathematics-2018"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Mathematics%20%282018%29/GCE%20Mathematics%20%282018%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/further-mathematics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Further Mathematics",
+      "code": "2330",
+      "summary": "A unitised course covering pure mathematics and applied mathematics.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Pure Mathematics",
+          "marks": 100,
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Answer all written questions. This builds on CCEA AS Mathematics."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Applied Mathematics",
+          "marks": 100,
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Answer questions from two of the four applied sections."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Further pure techniques and proof"
+          ]
+        },
+        {
+          "title": "Applied Mathematics",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Mechanics 1 and 2",
+            "Statistics",
+            "Discrete and Decision Mathematics"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "Complete the AS units shown. Together, they account for 40% of a full CCEA A level."
+        },
+        {
+          "label": "Prerequisite knowledge",
+          "text": "The course builds on the corresponding AS or A-level units in CCEA GCE Mathematics."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS applied sections",
+          "intro": "Select two sections: A+B, A+C, A+D or C+D. Section B builds on Section A.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "A · Mechanics 1"
+            },
+            {
+              "code": "2",
+              "title": "B · Mechanics 2"
+            },
+            {
+              "code": "3",
+              "title": "C · Statistics"
+            },
+            {
+              "code": "4",
+              "title": "D · Discrete and Decision Mathematics"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-further-mathematics-2018"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Further%20Mathematics%20%282018%29/GCE%20Further%20Mathematics%20%282018%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/further-mathematics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Further Mathematics",
+      "code": "2330",
+      "summary": "A unitised course covering pure mathematics and applied mathematics, with further study at A2.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Pure Mathematics",
+          "marks": 100,
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Answer all written questions. This builds on CCEA AS Mathematics."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Applied Mathematics",
+          "marks": 100,
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Answer questions from two of the four applied sections."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Pure Mathematics",
+          "marks": 150,
+          "minutes": 135,
+          "weight": "30%",
+          "summary": "Answer all written questions, drawing on AS Further Mathematics and the main Mathematics course."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Applied Mathematics",
+          "marks": 150,
+          "minutes": 135,
+          "weight": "30%",
+          "summary": "Answer two selected sections. Progression follows the corresponding AS prerequisites in the specification."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pure Mathematics",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Further pure techniques and proof"
+          ]
+        },
+        {
+          "title": "Applied Mathematics",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Mechanics 1 and 2",
+            "Statistics",
+            "Discrete and Decision Mathematics"
+          ]
+        },
+        {
+          "title": "Pure Mathematics",
+          "assessedIn": [
+            "a21"
+          ],
+          "subtopics": [
+            "Advanced pure mathematical methods"
+          ]
+        },
+        {
+          "title": "Applied Mathematics",
+          "assessedIn": [
+            "a22"
+          ],
+          "subtopics": [
+            "Mechanics 1 and 2",
+            "Statistics",
+            "Discrete and Decision Mathematics"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units account for 40% of the full A level; A2 units account for 60%."
+        },
+        {
+          "label": "Prerequisite knowledge",
+          "text": "The course builds on the corresponding AS or A-level units in CCEA GCE Mathematics."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS applied sections",
+          "intro": "Select two sections: A+B, A+C, A+D or C+D. Section B builds on Section A.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "A · Mechanics 1"
+            },
+            {
+              "code": "2",
+              "title": "B · Mechanics 2"
+            },
+            {
+              "code": "3",
+              "title": "C · Statistics"
+            },
+            {
+              "code": "4",
+              "title": "D · Discrete and Decision Mathematics"
+            }
+          ]
+        },
+        {
+          "label": "A2 applied sections",
+          "intro": "Select two sections: A+B, A+C, A+D or C+D. Section B builds on Section A.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "A · Mechanics 1"
+            },
+            {
+              "code": "2",
+              "title": "B · Mechanics 2"
+            },
+            {
+              "code": "3",
+              "title": "C · Statistics"
+            },
+            {
+              "code": "4",
+              "title": "D · Discrete and Decision Mathematics"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-further-mathematics-2018"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Further%20Mathematics%20%282018%29/GCE%20Further%20Mathematics%20%282018%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/biology/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Biology",
+      "code": "1010",
+      "summary": "A unitised course covering molecules and cells and organisms and biodiversity.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Molecules and Cells",
+          "minutes": 90,
+          "weight": "37.5%",
+          "summary": "Written paper with structured questions and an essay."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Organisms and Biodiversity",
+          "minutes": 90,
+          "weight": "37.5%",
+          "summary": "Written paper with structured questions and an essay."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Practical Skills in AS Biology",
+          "minutes": 60,
+          "weight": "25%",
+          "summary": "One-hour written practical-skills exam plus internally assessed practical work moderated by CCEA."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Molecules and Cells",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Biological molecules",
+            "Enzymes",
+            "Cell structure and organisation"
+          ]
+        },
+        {
+          "title": "Organisms and Biodiversity",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Organisms and transport",
+            "Biodiversity"
+          ]
+        },
+        {
+          "title": "Practical Skills in AS Biology",
+          "assessedIn": [
+            "as3"
+          ],
+          "subtopics": [
+            "Experimental methods, data and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "Complete the AS units shown. Together, they account for 40% of a full CCEA A level."
+        },
+        {
+          "label": "Practical assessment",
+          "text": "The practical units include a written paper and assessed practical work. The minutes displayed apply to the written paper only."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-biology-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Biology%20%282016%29/GCE%20Biology%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/biology/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Biology",
+      "code": "1010",
+      "summary": "A unitised course covering molecules and cells and organisms and biodiversity, with further study at A2.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Molecules and Cells",
+          "minutes": 90,
+          "weight": "15%",
+          "summary": "Written paper with structured questions and an essay."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Organisms and Biodiversity",
+          "minutes": 90,
+          "weight": "15%",
+          "summary": "Written paper with structured questions and an essay."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Practical Skills in AS Biology",
+          "minutes": 60,
+          "weight": "10%",
+          "summary": "One-hour written practical-skills exam plus internally assessed practical work moderated by CCEA."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Physiology, Co-ordination and Control, and Ecosystems",
+          "minutes": 135,
+          "weight": "24%",
+          "summary": "Written paper with six to nine structured questions and an essay."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Biochemistry, Genetics and Evolutionary Trends",
+          "minutes": 135,
+          "weight": "24%",
+          "summary": "Written paper with six to nine structured questions and an essay."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Practical Skills in Biology",
+          "minutes": 75,
+          "weight": "12%",
+          "summary": "Written practical-skills examination plus internally assessed practical work moderated by CCEA."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Molecules and Cells",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Biological molecules",
+            "Enzymes",
+            "Cell structure and organisation"
+          ]
+        },
+        {
+          "title": "Organisms and Biodiversity",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Organisms and transport",
+            "Biodiversity"
+          ]
+        },
+        {
+          "title": "Practical Skills in AS Biology",
+          "assessedIn": [
+            "as3"
+          ],
+          "subtopics": [
+            "Experimental methods, data and evaluation"
+          ]
+        },
+        {
+          "title": "Physiology, Co-ordination and Control, and Ecosystems",
+          "assessedIn": [
+            "a21"
+          ],
+          "subtopics": [
+            "Physiology",
+            "Internal regulation",
+            "Ecosystems"
+          ]
+        },
+        {
+          "title": "Biochemistry, Genetics and Evolutionary Trends",
+          "assessedIn": [
+            "a22"
+          ],
+          "subtopics": [
+            "Biochemistry",
+            "Genetics",
+            "Evolution"
+          ]
+        },
+        {
+          "title": "Practical Skills in Biology",
+          "assessedIn": [
+            "a23"
+          ],
+          "subtopics": [
+            "Planning experiments",
+            "Analysing and evaluating results"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units account for 40% of the full A level; A2 units account for 60%."
+        },
+        {
+          "label": "Practical assessment",
+          "text": "The practical units include a written paper and assessed practical work. The minutes displayed apply to the written paper only."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-biology-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Biology%20%282016%29/GCE%20Biology%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/physics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Physics",
+      "code": "1210",
+      "summary": "A unitised course covering forces, energy and electricity and waves, photons and astronomy.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Forces, Energy and Electricity",
+          "minutes": 105,
+          "weight": "40%",
+          "summary": "Compulsory short-answer and extended-writing questions."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Waves, Photons and Astronomy",
+          "minutes": 105,
+          "weight": "40%",
+          "summary": "Compulsory short-answer and extended-writing questions."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Practical Techniques and Data Analysis",
+          "minutes": 120,
+          "weight": "20%",
+          "summary": "Two separate one-hour externally assessed components: practical tasks and a data-analysis paper."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Forces, Energy and Electricity",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Mechanics, work and energy",
+            "Electric circuits"
+          ]
+        },
+        {
+          "title": "Waves, Photons and Astronomy",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Waves",
+            "Photons",
+            "Astronomy"
+          ]
+        },
+        {
+          "title": "Practical Techniques and Data Analysis",
+          "assessedIn": [
+            "as3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "Complete the AS units shown. Together, they account for 40% of a full CCEA A level."
+        },
+        {
+          "label": "Practical assessment",
+          "text": "CCEA externally assesses both the practical activity and the separate data-analysis paper at each level."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-physics-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Physics%20%282016%29/GCE%20Physics%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/physics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Physics",
+      "code": "1210",
+      "summary": "A unitised course covering forces, energy and electricity and waves, photons and astronomy, with further study at A2.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Forces, Energy and Electricity",
+          "minutes": 105,
+          "weight": "16%",
+          "summary": "Compulsory short-answer and extended-writing questions."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Waves, Photons and Astronomy",
+          "minutes": 105,
+          "weight": "16%",
+          "summary": "Compulsory short-answer and extended-writing questions."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Practical Techniques and Data Analysis",
+          "minutes": 120,
+          "weight": "8%",
+          "summary": "Two separate one-hour externally assessed components: practical tasks and a data-analysis paper."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Deformation of Solids, Thermal Physics, Circular Motion, Oscillations and Atomic and Nuclear Physics",
+          "minutes": 120,
+          "weight": "24%",
+          "summary": "Written examination with compulsory questions and synoptic assessment."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Fields, Capacitors and Particle Physics",
+          "minutes": 120,
+          "weight": "24%",
+          "summary": "Written examination with compulsory questions and synoptic assessment."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Practical Techniques and Data Analysis",
+          "minutes": 120,
+          "weight": "12%",
+          "summary": "Two one-hour components: two experimental tests in the practical component and a separate data-analysis paper."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Forces, Energy and Electricity",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Mechanics, work and energy",
+            "Electric circuits"
+          ]
+        },
+        {
+          "title": "Waves, Photons and Astronomy",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Waves",
+            "Photons",
+            "Astronomy"
+          ]
+        },
+        {
+          "title": "Practical Techniques and Data Analysis",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "Deformation of Solids, Thermal Physics, Circular Motion, Oscillations and Atomic and Nuclear Physics",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Fields, Capacitors and Particle Physics",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Practical Techniques and Data Analysis",
+          "assessedIn": [
+            "a23"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units account for 40% of the full A level; A2 units account for 60%."
+        },
+        {
+          "label": "Practical assessment",
+          "text": "CCEA externally assesses both the practical activity and the separate data-analysis paper at each level."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-physics-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Physics%20%282016%29/GCE%20Physics%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/business/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Business",
+      "code": "3210",
+      "summary": "A unitised course covering introduction to business and growing the business.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Introduction to Business",
+          "marks": 80,
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Complete two compulsory structured data responses."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Growing the Business",
+          "marks": 80,
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Complete two compulsory structured data responses."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to Business",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "The business environment",
+            "Starting a business and operational choices"
+          ]
+        },
+        {
+          "title": "Growing the Business",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Growth",
+            "Resources and business performance"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "Complete the AS units shown. Together, they account for 40% of a full CCEA A level."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-business-studies-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Business%20Studies%20%282016%29/GCE%20Business%20Studies%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/business/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Business",
+      "code": "3210",
+      "summary": "A unitised course covering introduction to business and growing the business, with further study at A2.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Introduction to Business",
+          "marks": 80,
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Complete two compulsory structured data responses."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Growing the Business",
+          "marks": 80,
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Complete two compulsory structured data responses."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Strategic Decision Making",
+          "marks": 90,
+          "minutes": 120,
+          "weight": "30%",
+          "summary": "Complete five compulsory structured data responses."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: The Competitive Business Environment",
+          "marks": 90,
+          "minutes": 120,
+          "weight": "30%",
+          "summary": "Complete six compulsory structured data responses."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to Business",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "The business environment",
+            "Starting a business and operational choices"
+          ]
+        },
+        {
+          "title": "Growing the Business",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Growth",
+            "Resources and business performance"
+          ]
+        },
+        {
+          "title": "Strategic Decision Making",
+          "assessedIn": [
+            "a21"
+          ],
+          "subtopics": [
+            "Decision-making in business"
+          ]
+        },
+        {
+          "title": "The Competitive Business Environment",
+          "assessedIn": [
+            "a22"
+          ],
+          "subtopics": [
+            "Competition and the wider business environment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units account for 40% of the full A level; A2 units account for 60%."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-business-studies-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Business%20Studies%20%282016%29/GCE%20Business%20Studies%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/digital-technology/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Digital Technology",
+      "code": "2650",
+      "summary": "A unitised course covering approaches to systems development and fundamentals of digital technology.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Approaches to Systems Development",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Short and extended written questions on approaches to development."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Fundamentals of Digital Technology",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Short and extended questions on the fundamentals of digital technology."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Approaches to Systems Development",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Systems lifecycle",
+            "Systems design and implementation"
+          ]
+        },
+        {
+          "title": "Fundamentals of Digital Technology",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "Complete the AS units shown. Together, they account for 40% of a full CCEA A level."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-digital-technology-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Digital%20Technology%20%282016%29/GCE%20Digital%20Technology%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/digital-technology/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Digital Technology",
+      "code": "2650",
+      "summary": "A unitised course covering approaches to systems development and fundamentals of digital technology, with further study at A2.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Approaches to Systems Development",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Short and extended written questions on approaches to development."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Fundamentals of Digital Technology",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Short and extended questions on the fundamentals of digital technology."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Information Systems",
+          "minutes": 150,
+          "weight": "40%",
+          "summary": "Short and extended written questions on information systems."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Application Development",
+          "weight": "20%",
+          "summary": "Coursework portfolio based on an application for a specified end user."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Approaches to Systems Development",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Systems lifecycle",
+            "Systems design and implementation"
+          ]
+        },
+        {
+          "title": "Fundamentals of Digital Technology",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Information Systems",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Application Development",
+          "assessedIn": [
+            "a22"
+          ],
+          "subtopics": [
+            "Analysis, design and development",
+            "Testing and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units account for 40% of the full A level; A2 units account for 60%."
+        },
+        {
+          "label": "Portfolio",
+          "text": "A2 2 is internally assessed. Show evidence of the complete development process."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-digital-technology-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Digital%20Technology%20%282016%29/GCE%20Digital%20Technology%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/politics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Politics",
+      "code": "4830",
+      "summary": "A unitised course covering the government and politics of northern ireland and the british political process.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: The Government and Politics of Northern Ireland",
+          "minutes": 75,
+          "weight": "40%",
+          "summary": "External written paper with one source and four questions."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: The British Political Process",
+          "minutes": 105,
+          "weight": "60%",
+          "summary": "External written paper with five questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Government and Politics of Northern Ireland",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "The British Political Process",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "Complete the AS units shown. Together, they account for 40% of a full CCEA A level."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-government-and-politics-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Government%20and%20Politics%20%282016%29/GCE%20Government%20and%20Politics%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/politics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Politics",
+      "code": "4830",
+      "summary": "A unitised course covering the government and politics of northern ireland and the british political process, with further study at A2.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: The Government and Politics of Northern Ireland",
+          "minutes": 75,
+          "weight": "16%",
+          "summary": "External written paper with one source and four questions."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: The British Political Process",
+          "minutes": 105,
+          "weight": "24%",
+          "summary": "External written paper with five questions."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Comparative Government and Politics",
+          "minutes": 135,
+          "weight": "35%",
+          "summary": "External written paper on the selected comparative option, with a source and six questions."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Political Power or Political Ideas",
+          "minutes": 90,
+          "weight": "25%",
+          "summary": "External written paper on the selected option, with a source and five questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Government and Politics of Northern Ireland",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "The British Political Process",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Comparative Government and Politics",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Political Power or Political Ideas",
+          "assessedIn": [
+            "a22"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units account for 40% of the full A level; A2 units account for 60%."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 1: Comparative study",
+          "intro": "Choose one comparison.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "UK and United States"
+            },
+            {
+              "code": "2",
+              "title": "UK and Republic of Ireland"
+            }
+          ]
+        },
+        {
+          "label": "A2 2: Political theory",
+          "intro": "Choose one option.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Political Power"
+            },
+            {
+              "code": "2",
+              "title": "Political Ideas"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-government-and-politics-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Government%20and%20Politics%20%282016%29/GCE%20Government%20and%20Politics%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/geography/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Geography",
+      "code": "3910",
+      "summary": "A unitised course covering physical geography and human geography.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Physical Geography",
+          "minutes": 75,
+          "weight": "40%",
+          "summary": "Answer compulsory structured questions on all three themes and extended questions on two."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Human Geography",
+          "minutes": 75,
+          "weight": "40%",
+          "summary": "Answer compulsory structured questions on all three themes and extended questions on two."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Fieldwork Skills and Techniques in Geography",
+          "minutes": 60,
+          "weight": "20%",
+          "summary": "Written examination supported by the candidate’s own fieldwork booklet."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Physical Geography",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Fluvial environments",
+            "Local and global ecosystems",
+            "Weather and climate"
+          ]
+        },
+        {
+          "title": "Human Geography",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Population",
+            "Settlement",
+            "Development"
+          ]
+        },
+        {
+          "title": "Fieldwork Skills and Techniques in Geography",
+          "assessedIn": [
+            "as3"
+          ],
+          "subtopics": [
+            "Sampling",
+            "Primary and secondary data",
+            "Analysis and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "Complete the AS units shown. Together, they account for 40% of a full CCEA A level."
+        },
+        {
+          "label": "Fieldwork",
+          "text": "Submit the completed CCEA fieldwork booklet, with statement and raw data, with the AS 3 examination paper."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-geography-2018"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Geography%20%282018%29/GCE%20Geography%20%282018%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/geography/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Geography",
+      "code": "3910",
+      "summary": "A unitised course covering physical geography and human geography, with further study at A2.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Physical Geography",
+          "minutes": 75,
+          "weight": "16%",
+          "summary": "Answer compulsory structured questions on all three themes and extended questions on two."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Human Geography",
+          "minutes": 75,
+          "weight": "16%",
+          "summary": "Answer compulsory structured questions on all three themes and extended questions on two."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Fieldwork Skills and Techniques in Geography",
+          "minutes": 60,
+          "weight": "8%",
+          "summary": "Written examination supported by the candidate’s own fieldwork booklet."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Physical Processes, Landforms and Management",
+          "minutes": 90,
+          "weight": "24%",
+          "summary": "Answer one question on each of two chosen physical geography options."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Processes and Issues in Human Geography",
+          "minutes": 90,
+          "weight": "24%",
+          "summary": "Answer one question on each of two chosen human geography options."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Decision Making in Geography",
+          "minutes": 90,
+          "weight": "12%",
+          "summary": "Compulsory resource-based case study. Compare options, make a recommendation and justify it."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Physical Geography",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Fluvial environments",
+            "Local and global ecosystems",
+            "Weather and climate"
+          ]
+        },
+        {
+          "title": "Human Geography",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Population",
+            "Settlement",
+            "Development"
+          ]
+        },
+        {
+          "title": "Fieldwork Skills and Techniques in Geography",
+          "assessedIn": [
+            "as3"
+          ],
+          "subtopics": [
+            "Sampling",
+            "Primary and secondary data",
+            "Analysis and evaluation"
+          ]
+        },
+        {
+          "title": "Physical Processes, Landforms and Management",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Processes and Issues in Human Geography",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Decision Making in Geography",
+          "assessedIn": [
+            "a23"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units account for 40% of the full A level; A2 units account for 60%."
+        },
+        {
+          "label": "Fieldwork",
+          "text": "Submit the completed CCEA fieldwork booklet, with statement and raw data, with the AS 3 examination paper."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 1 physical options",
+          "intro": "Choose two.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Plate Tectonics: Theory and Outcomes"
+            },
+            {
+              "code": "2",
+              "title": "Tropical Ecosystems: Nature and Sustainability"
+            },
+            {
+              "code": "3",
+              "title": "Dynamic Coastal Environments"
+            },
+            {
+              "code": "4",
+              "title": "Climate Change: Past and Present"
+            }
+          ]
+        },
+        {
+          "label": "A2 2 human options",
+          "intro": "Choose two.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Cultural Geography"
+            },
+            {
+              "code": "2",
+              "title": "Planning for Sustainable Settlements"
+            },
+            {
+              "code": "3",
+              "title": "Ethnic Diversity"
+            },
+            {
+              "code": "4",
+              "title": "Tourism"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-geography-2018"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Geography%20%282018%29/GCE%20Geography%20%282018%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/economics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Economics",
+      "code": "4410",
+      "summary": "Markets and Market Failure, Managing the National Economy.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Markets and Market Failure",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Four short answers, one multi-part case study and one of two extended responses."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Managing the National Economy",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Six short answers, one multi-part case study and one of two extended responses."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Markets and Market Failure",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Markets",
+            "Market failure"
+          ]
+        },
+        {
+          "title": "Managing the National Economy",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Economic performance and policy"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units shown make up the standalone AS, and contribute 40% of the full A level."
+        },
+        {
+          "label": "Question choice",
+          "text": "All four exams include a question choice only for the final extended response."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-economics-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Economics%20%282016%29/GCE%20Economics%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/economics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Economics",
+      "code": "4410",
+      "summary": "Markets and Market Failure, Managing the National Economy, Business Economics.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Markets and Market Failure",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Four short answers, one multi-part case study and one of two extended responses."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Managing the National Economy",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Six short answers, one multi-part case study and one of two extended responses."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Business Economics",
+          "minutes": 120,
+          "weight": "30%",
+          "summary": "Three short answers, a multi-part case study and one of two extended responses."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Managing the Economy in a Global World",
+          "minutes": 120,
+          "weight": "30%",
+          "summary": "Four short answers, a multi-part case study and one of two extended responses."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Markets and Market Failure",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Markets",
+            "Market failure"
+          ]
+        },
+        {
+          "title": "Managing the National Economy",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Economic performance and policy"
+          ]
+        },
+        {
+          "title": "Business Economics",
+          "assessedIn": [
+            "a21"
+          ],
+          "subtopics": [
+            "Business decisions and market structures"
+          ]
+        },
+        {
+          "title": "Managing the Economy in a Global World",
+          "assessedIn": [
+            "a22"
+          ],
+          "subtopics": [
+            "Global markets and economic management"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units contribute 40% of the full A level; the A2 units contribute 60%."
+        },
+        {
+          "label": "Question choice",
+          "text": "All four exams include a question choice only for the final extended response."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-economics-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Economics%20%282016%29/GCE%20Economics%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/software-systems-development/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Software Systems Development",
+      "code": "CL4",
+      "summary": "Introduction to Object Oriented Development, Event Driven Programming.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Introduction to Object Oriented Development",
+          "minutes": 120,
+          "weight": "50%",
+          "summary": "Written paper with short, extended, stimulus and data-response questions on object-oriented development."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Event Driven Programming",
+          "weight": "50%",
+          "summary": "Internally assessed portfolio designing, implementing, testing and evaluating an event-driven application."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to Object Oriented Development",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Event Driven Programming",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units shown make up the standalone AS, and contribute 40% of the full A level."
+        },
+        {
+          "label": "Portfolio",
+          "text": "AS 2 is a practical programming portfolio; A2 2 is an additional solution-development portfolio for the full A level."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-software-systems-development-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Software%20Systems%20Development%20%282016%29/GCE%20Software%20Systems%20Development%20%282016%29-specification-Standard_1.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/software-systems-development/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Software Systems Development",
+      "code": "CL4",
+      "summary": "Introduction to Object Oriented Development, Event Driven Programming, Systems Approaches and Database Concepts.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Introduction to Object Oriented Development",
+          "minutes": 120,
+          "weight": "20%",
+          "summary": "Written paper with short, extended, stimulus and data-response questions on object-oriented development."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Event Driven Programming",
+          "weight": "20%",
+          "summary": "Internally assessed portfolio designing, implementing, testing and evaluating an event-driven application."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Systems Approaches and Database Concepts",
+          "minutes": 120,
+          "weight": "30%",
+          "summary": "Written questions on modern systems approaches and databases based on a pre-release case study."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Implementing Solutions",
+          "weight": "30%",
+          "summary": "Internally assessed portfolio for the analysis, design and implementation of a solution to a pre-released case study and task."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to Object Oriented Development",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Event Driven Programming",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Systems Approaches and Database Concepts",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Implementing Solutions",
+          "assessedIn": [
+            "a22"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units contribute 40% of the full A level; the A2 units contribute 60%."
+        },
+        {
+          "label": "Portfolio",
+          "text": "AS 2 is a practical programming portfolio; A2 2 is an additional solution-development portfolio for the full A level."
+        },
+        {
+          "label": "Pre-release material",
+          "text": "Use the case study and task issued by CCEA for the relevant exam series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-software-systems-development-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Software%20Systems%20Development%20%282016%29/GCE%20Software%20Systems%20Development%20%282016%29-specification-Standard_1.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/music/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Music",
+      "code": "7010",
+      "summary": "Performing, Composing, Responding to Music.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Performing",
+          "marks": 51,
+          "weight": "32.5%",
+          "summary": "Solo performance and viva voce, externally assessed by a visiting examiner."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Composing",
+          "weight": "32.5%",
+          "summary": "Choose composition or composition with technology, with a written commentary."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Responding to Music",
+          "minutes": 180,
+          "marks": 140,
+          "weight": "35%",
+          "summary": "Two papers of 70 marks each: an approximately 60-minute aural test and a 120-minute written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Performing",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Composing",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Responding to Music",
+          "assessedIn": [
+            "as3"
+          ],
+          "subtopics": [
+            "Music for Orchestra, 1700–1900",
+            "Sacred Vocal Music (Anthems)",
+            "Secular Vocal Music (Musicals)"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units shown make up the standalone AS, and contribute 40% of the full A level."
+        },
+        {
+          "label": "Exam coverage",
+          "text": "All three areas of study at each stage are compulsory. The assessment can use familiar and unfamiliar music."
+        }
+      ],
+      "options": [
+        {
+          "label": "Composing option",
+          "intro": "Choose the task format for the composing unit.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Composition Task"
+            },
+            {
+              "code": "B",
+              "title": "Composition with Technology Task"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-music-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Music%20%282016%29/GCE%20Music%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/music/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Music",
+      "code": "7010",
+      "summary": "Performing, Composing, Responding to Music.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Performing",
+          "marks": 51,
+          "weight": "13%",
+          "summary": "Solo performance and viva voce, externally assessed by a visiting examiner."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Composing",
+          "weight": "13%",
+          "summary": "Choose composition or composition with technology, with a written commentary."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Responding to Music",
+          "minutes": 180,
+          "marks": 140,
+          "weight": "14%",
+          "summary": "Two papers of 70 marks each: an approximately 60-minute aural test and a 120-minute written examination."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Performing",
+          "weight": "19.5%",
+          "summary": "Solo performance and viva voce, externally assessed by a visiting examiner."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Composing",
+          "weight": "19.5%",
+          "summary": "Choose composition or composition with technology, with a written commentary."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Responding to Music",
+          "minutes": 195,
+          "marks": 140,
+          "weight": "21%",
+          "summary": "Two papers of 70 marks each: an approximately 75-minute aural test and a 120-minute written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Performing",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Composing",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Responding to Music",
+          "assessedIn": [
+            "as3"
+          ],
+          "subtopics": [
+            "Music for Orchestra, 1700–1900",
+            "Sacred Vocal Music (Anthems)",
+            "Secular Vocal Music (Musicals)"
+          ]
+        },
+        {
+          "title": "Performing",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Composing",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Responding to Music",
+          "assessedIn": [
+            "a23"
+          ],
+          "subtopics": [
+            "Music for Orchestra in the Twentieth Century",
+            "Sacred Vocal Music (Mass/Requiem Mass)",
+            "Secular Vocal Music, 1600 to the Present Day"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit structure",
+          "text": "The AS units contribute 40% of the full A level; the A2 units contribute 60%."
+        },
+        {
+          "label": "Exam coverage",
+          "text": "All three areas of study at each stage are compulsory. The assessment can use familiar and unfamiliar music."
+        }
+      ],
+      "options": [
+        {
+          "label": "Composing option",
+          "intro": "Choose the task format for the composing unit.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Composition Task"
+            },
+            {
+              "code": "B",
+              "title": "Composition with Technology Task"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-music-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Music%20%282016%29/GCE%20Music%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3412 @@
+{
+  "as-level/mathematics/wjec": [
+    {
+      "id": "wjec-2300qs",
+      "name": "Mathematics · AS Level",
+      "code": "2300QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Pure Mathematics A",
+          "code": "2300U1",
+          "weight": "62.5%",
+          "summary": "Short and longer pure mathematics questions, including questions spanning multiple topics.",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Applied Mathematics A",
+          "code": "2300U2",
+          "weight": "37.5%",
+          "summary": "Statistics (40 marks) and mechanics (35 marks) in one paper.",
+          "minutes": 105,
+          "marks": 75
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Pure Mathematics A",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Proof",
+            "Algebra and Functions",
+            "Coordinate geometry in the (x, y) plane",
+            "Sequences and Series - The Binomial Theorem",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Differentiation",
+            "Integration",
+            "Vectors"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Applied Mathematics A",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Statistical Sampling",
+            "Data presentation and interpretation",
+            "Probability",
+            "Statistical distributions",
+            "Statistical hypothesis testing",
+            "Quantities and units in mechanics",
+            "Kinematics",
+            "Forces and Newton’s laws",
+            "Vectors"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "Calculator",
+          "text": "A calculator is allowed in the assessment units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/lm3fegtu/wjec-gce-maths-spec-from-2017-e.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/mathematics/wjec": [
+    {
+      "id": "wjec-1300qs",
+      "name": "Mathematics · A Level",
+      "code": "1300QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Pure Mathematics A",
+          "code": "2300U1",
+          "weight": "25%",
+          "summary": "Short and longer pure mathematics questions, including questions spanning multiple topics.",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Applied Mathematics A",
+          "code": "2300U2",
+          "weight": "15%",
+          "summary": "Statistics (40 marks) and mechanics (35 marks) in one paper.",
+          "minutes": 105,
+          "marks": 75
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Pure Mathematics B",
+          "code": "1300U3",
+          "weight": "35%",
+          "summary": "Short and longer questions on advanced pure content.",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Applied Mathematics B",
+          "code": "1300U4",
+          "weight": "25%",
+          "summary": "Statistics and Differential Equations and Mechanics sections, each worth 40 marks.",
+          "minutes": 105,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Pure Mathematics A",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Proof",
+            "Algebra and Functions",
+            "Coordinate geometry in the (x, y) plane",
+            "Sequences and Series - The Binomial Theorem",
+            "Trigonometry",
+            "Exponentials and logarithms",
+            "Differentiation",
+            "Integration",
+            "Vectors"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Applied Mathematics A",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Statistical Sampling",
+            "Data presentation and interpretation",
+            "Probability",
+            "Statistical distributions",
+            "Statistical hypothesis testing",
+            "Quantities and units in mechanics",
+            "Kinematics",
+            "Forces and Newton’s laws",
+            "Vectors"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Pure Mathematics B",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Proof",
+            "Algebra and Functions",
+            "Coordinate geometry in the (x, y) plane",
+            "Sequences and Series",
+            "Trigonometry",
+            "Differentiation",
+            "Integration",
+            "Numerical Methods"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Applied Mathematics B",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Probability",
+            "Statistical distributions",
+            "Statistical hypothesis testing",
+            "Trigonometry",
+            "Differentiation",
+            "Integration",
+            "Quantities and units in mechanics",
+            "Kinematics",
+            "Forces and Newton’s laws",
+            "Moments",
+            "Vectors"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Calculator",
+          "text": "A calculator is allowed in the assessment units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/lm3fegtu/wjec-gce-maths-spec-from-2017-e.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/further-mathematics/wjec": [
+    {
+      "id": "wjec-2305qs",
+      "name": "Further Mathematics · AS Level",
+      "code": "2305QS",
+      "summary": "This WJEC Wales qualification comprises 3 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Further Pure Mathematics A",
+          "code": "2305U1",
+          "weight": "33⅓%",
+          "summary": "Compulsory paper assessing further pure mathematics.",
+          "minutes": 90,
+          "marks": 70
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Further Statistics A",
+          "code": "2305U2",
+          "weight": "33⅓%",
+          "summary": "Compulsory paper assessing further statistics.",
+          "minutes": 90,
+          "marks": 70
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Further Mechanics A",
+          "code": "2305U3",
+          "weight": "33⅓%",
+          "summary": "Compulsory paper assessing further mechanics.",
+          "minutes": 90,
+          "marks": 70
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Further Pure Mathematics A",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Proof",
+            "Complex Numbers",
+            "Matrices",
+            "Further Algebra and Functions",
+            "Further Vectors"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Further Statistics A",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Random Variables and the Poisson Process",
+            "Exploring relationships between variables and goodness of fit"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Further Mechanics A",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Momentum and Impulse",
+            "Hooke's Law, Work, Energy and Power",
+            "Circular Motion",
+            "Differentiation and Integration of Vectors"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/hcpnsu41/wjec-gce-further-maths-spec-from-2017-e.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/further-mathematics/wjec": [
+    {
+      "id": "wjec-1305qs-statistics-option",
+      "name": "Further Mathematics · A Level · Statistics option",
+      "code": "1305QS",
+      "summary": "This WJEC Wales qualification comprises 5 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Further Pure Mathematics A",
+          "code": "2305U1",
+          "weight": "13⅓%",
+          "summary": "Compulsory paper assessing further pure mathematics.",
+          "minutes": 90,
+          "marks": 70
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Further Statistics A",
+          "code": "2305U2",
+          "weight": "13⅓%",
+          "summary": "Compulsory paper assessing further statistics.",
+          "minutes": 90,
+          "marks": 70
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Further Mechanics A",
+          "code": "2305U3",
+          "weight": "13⅓%",
+          "summary": "Compulsory paper assessing further mechanics.",
+          "minutes": 90,
+          "marks": 70
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Further Pure Mathematics B",
+          "code": "1305U4",
+          "weight": "35%",
+          "summary": "Compulsory advanced further pure paper.",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Further Statistics B",
+          "code": "1305U5",
+          "weight": "25%",
+          "summary": "One of two A2 option papers; candidates take Unit 5 or Unit 6, not both.",
+          "minutes": 105,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Further Pure Mathematics A",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Proof",
+            "Complex Numbers",
+            "Matrices",
+            "Further Algebra and Functions",
+            "Further Vectors"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Further Statistics A",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Random Variables and the Poisson Process",
+            "Exploring relationships between variables and goodness of fit"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Further Mechanics A",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Momentum and Impulse",
+            "Hooke's Law, Work, Energy and Power",
+            "Circular Motion",
+            "Differentiation and Integration of Vectors"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Further Pure Mathematics B",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Complex Numbers",
+            "Further Trigonometry",
+            "Matrices",
+            "Further Algebra and Functions",
+            "Further Calculus",
+            "Polar Coordinates",
+            "Hyperbolic functions",
+            "Differential equations"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Further Statistics B",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Samples and Populations",
+            "Statistical Distributions",
+            "Hypothesis Testing",
+            "Estimation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "AS weighting",
+          "text": "At full A Level, each of the three AS units is exactly 13⅓%, not 33⅓%."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/hcpnsu41/wjec-gce-further-maths-spec-from-2017-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1305qs-mechanics-option",
+      "name": "Further Mathematics · A Level · Mechanics option",
+      "code": "1305QS",
+      "summary": "This WJEC Wales qualification comprises 5 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Further Pure Mathematics A",
+          "code": "2305U1",
+          "weight": "13⅓%",
+          "summary": "Compulsory paper assessing further pure mathematics.",
+          "minutes": 90,
+          "marks": 70
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Further Statistics A",
+          "code": "2305U2",
+          "weight": "13⅓%",
+          "summary": "Compulsory paper assessing further statistics.",
+          "minutes": 90,
+          "marks": 70
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Further Mechanics A",
+          "code": "2305U3",
+          "weight": "13⅓%",
+          "summary": "Compulsory paper assessing further mechanics.",
+          "minutes": 90,
+          "marks": 70
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Further Pure Mathematics B",
+          "code": "1305U4",
+          "weight": "35%",
+          "summary": "Compulsory advanced further pure paper.",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "u6",
+          "label": "Unit 6 · Further Mechanics B",
+          "code": "1305U6",
+          "weight": "25%",
+          "summary": "One of two A2 option papers; candidates take Unit 5 or Unit 6, not both.",
+          "minutes": 105,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Further Pure Mathematics A",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Proof",
+            "Complex Numbers",
+            "Matrices",
+            "Further Algebra and Functions",
+            "Further Vectors"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Further Statistics A",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Random Variables and the Poisson Process",
+            "Exploring relationships between variables and goodness of fit"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Further Mechanics A",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Momentum and Impulse",
+            "Hooke's Law, Work, Energy and Power",
+            "Circular Motion",
+            "Differentiation and Integration of Vectors"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Further Pure Mathematics B",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Complex Numbers",
+            "Further Trigonometry",
+            "Matrices",
+            "Further Algebra and Functions",
+            "Further Calculus",
+            "Polar Coordinates",
+            "Hyperbolic functions",
+            "Differential equations"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Further Mechanics B",
+          "assessedIn": [
+            "u6"
+          ],
+          "subtopics": [
+            "Rectilinear motion",
+            "Momentum and Impulse",
+            "Moments and Centre of Mass",
+            "Equilibrium of Rigid Bodies",
+            "Differential Equations"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "AS weighting",
+          "text": "At full A Level, each of the three AS units is exactly 13⅓%, not 33⅓%."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/hcpnsu41/wjec-gce-further-maths-spec-from-2017-e.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/government-and-politics/wjec": [
+    {
+      "id": "wjec-2160qs",
+      "name": "Government and Politics · AS Level",
+      "code": "2160QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Government in Wales and the United Kingdom",
+          "code": "2160U1",
+          "weight": "50%",
+          "summary": "Structured and extended responses across Welsh and UK government.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Living and Participating in a Democracy",
+          "code": "2160U2",
+          "weight": "50%",
+          "summary": "Structured and extended responses on democratic participation.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Government in Wales and the United Kingdom",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Sovereignty and accountability",
+            "UK government",
+            "Devolution in Wales and the wider UK"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Living and Participating in a Democracy",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Citizenship and rights",
+            "Voting and elections",
+            "Political parties, pressure groups and participation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/kzca3xqp/wjec-gce-gov-and-politics-spec-from-2017-e-15-11-2022-1.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/government-and-politics/wjec": [
+    {
+      "id": "wjec-1160qs",
+      "name": "Government and Politics · A Level",
+      "code": "1160QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Government in Wales and the United Kingdom",
+          "code": "2160U1",
+          "weight": "20%",
+          "summary": "Structured and extended responses across Welsh and UK government.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Living and Participating in a Democracy",
+          "code": "2160U2",
+          "weight": "20%",
+          "summary": "Structured and extended responses on democratic participation.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Political Concepts and Theories",
+          "code": "1160U3",
+          "weight": "30%",
+          "summary": "Compulsory and optional responses on political ideologies.",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Government and Politics of the USA",
+          "code": "1160U4",
+          "weight": "30%",
+          "summary": "Structured and extended responses on US democracy and government.",
+          "minutes": 150,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Government in Wales and the United Kingdom",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Sovereignty and accountability",
+            "UK government",
+            "Devolution in Wales and the wider UK"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Living and Participating in a Democracy",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Citizenship and rights",
+            "Voting and elections",
+            "Political parties, pressure groups and participation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Political Concepts and Theories",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Liberalism",
+            "Conservatism",
+            "Socialism and communism",
+            "Nationalism"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Government and Politics of the USA",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Constitution and federalism",
+            "US branches of government",
+            "Participation in US politics"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/kzca3xqp/wjec-gce-gov-and-politics-spec-from-2017-e-15-11-2022-1.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/law/wjec": [
+    {
+      "id": "wjec-2150qs",
+      "name": "Law · AS Level",
+      "code": "2150QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · The Nature of Law and the Welsh and English Legal Systems",
+          "code": "2150U1",
+          "weight": "62.5%",
+          "summary": "Compulsory and optional questions on law-making and legal institutions, including a scenario.",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · The Law of Tort",
+          "code": "2150U2",
+          "weight": "37.5%",
+          "summary": "Five questions including short answers, essays and a scenario.",
+          "minutes": 90,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Nature of Law and the Welsh and English Legal Systems",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Nature of law",
+            "Legislation and judicial precedent",
+            "Welsh and English legal systems"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The Law of Tort",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Liability in negligence",
+            "Occupiers’ liability",
+            "Remedies and defences"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4u0hfoof/wjec-gce-law-spec-from-2017-e-28-10-22.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/law/wjec": [
+    {
+      "id": "wjec-1150qs",
+      "name": "Law · A Level",
+      "code": "1150QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · The Nature of Law and the Welsh and English Legal Systems",
+          "code": "2150U1",
+          "weight": "25%",
+          "summary": "Compulsory and optional questions on law-making and legal institutions, including a scenario.",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · The Law of Tort",
+          "code": "2150U2",
+          "weight": "15%",
+          "summary": "Five questions including short answers, essays and a scenario.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · The Practice of Substantive Law",
+          "code": "1150U3",
+          "weight": "30%",
+          "summary": "Answer one scenario question from each of two selected areas.",
+          "minutes": 105,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Substantive Law Perspectives",
+          "code": "1150U4",
+          "weight": "30%",
+          "summary": "Answer one essay from each of two selected areas.",
+          "minutes": 120,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Nature of Law and the Welsh and English Legal Systems",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Nature of law",
+            "Legislation and judicial precedent",
+            "Welsh and English legal systems"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The Law of Tort",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Liability in negligence",
+            "Occupiers’ liability",
+            "Remedies and defences"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "The Practice of Substantive Law",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Human rights law",
+            "Contract law",
+            "Criminal law"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Substantive Law Perspectives",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Human rights law",
+            "Contract law",
+            "Criminal law"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Optional substantive areas",
+          "text": "For each A2 paper, two sections are selected from human rights, contract and criminal law."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4u0hfoof/wjec-gce-law-spec-from-2017-e-28-10-22.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/digital-technology/wjec": [
+    {
+      "id": "wjec-2540qs",
+      "name": "Digital Technology · AS Level",
+      "code": "2540QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Innovation in Digital Technology",
+          "code": "2540U1",
+          "weight": "50%",
+          "summary": "Compulsory questions in an on-screen examination.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Creative Digital Practices",
+          "code": "2540U2",
+          "weight": "50%",
+          "summary": "NEA: approximately 45 hours to plan, develop, test and review a game.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Innovation in Digital Technology",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Connected systems and smart devices",
+            "Artificial intelligence",
+            "Development lifecycles",
+            "User experience and human–computer interaction",
+            "Social media"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Creative Digital Practices",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Game investigation",
+            "Design and development",
+            "Testing and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "AS non-exam assessment",
+          "text": "Unit 2 is a game development project; its marks contribute to the grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/0guiggrp/wjec-gce-digital-technology-specification-e-29-06-2022.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/digital-technology/wjec": [
+    {
+      "id": "wjec-1540qs",
+      "name": "Digital Technology · A Level",
+      "code": "1540QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Innovation in Digital Technology",
+          "code": "2540U1",
+          "weight": "20%",
+          "summary": "Compulsory questions in an on-screen examination.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Creative Digital Practices",
+          "code": "2540U2",
+          "weight": "20%",
+          "summary": "NEA: approximately 45 hours to plan, develop, test and review a game.",
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Connected Systems",
+          "code": "1540U3",
+          "weight": "30%",
+          "summary": "Compulsory on-screen questions on data, networks and security.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Digital Solutions",
+          "code": "1540U4",
+          "weight": "30%",
+          "summary": "NEA: approximately 45 hours to develop a transactional website linked to a server-based relational database.",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Innovation in Digital Technology",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Connected systems and smart devices",
+            "Artificial intelligence",
+            "Development lifecycles",
+            "User experience and human–computer interaction",
+            "Social media"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Creative Digital Practices",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Game investigation",
+            "Design and development",
+            "Testing and evaluation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Connected Systems",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Data collection and analysis",
+            "Networks",
+            "Cyber security"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Digital Solutions",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Planning and design",
+            "Website and database development",
+            "Testing and refinement"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "AS non-exam assessment",
+          "text": "Unit 2 is a game development project; its marks contribute to the grade."
+        },
+        {
+          "label": "A2 non-exam assessment",
+          "text": "Unit 4 is a separate website and database project."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/0guiggrp/wjec-gce-digital-technology-specification-e-29-06-2022.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/built-environment/wjec": [
+    {
+      "id": "wjec-2509qs",
+      "name": "Built Environment · AS Level",
+      "code": "2509QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Our Built Environment",
+          "code": "2509U1",
+          "weight": "50%",
+          "summary": "Compulsory written questions on the built environment.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design and Planning Practices",
+          "code": "2509U2",
+          "weight": "50%",
+          "summary": "NEA: approximately 30 hours on a WJEC-set brief, producing planning, practical and evaluation evidence.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Our Built Environment",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Construction sectors",
+            "Roles and responsibilities",
+            "Sustainability",
+            "Planning and regulation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and Planning Practices",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Design and planning",
+            "Project outcomes",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "AS practical brief",
+          "text": "WJEC sets the contextualised Unit 2 project brief."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/x02b00xo/wjec-gce-built-environment-specification-e-23-08-2021.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/built-environment/wjec": [
+    {
+      "id": "wjec-1509qs-building-surveying",
+      "name": "Built Environment · A Level · Building surveying",
+      "code": "1509QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Our Built Environment",
+          "code": "2509U1",
+          "weight": "20%",
+          "summary": "Compulsory written questions on the built environment.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design and Planning Practices",
+          "code": "2509U2",
+          "weight": "20%",
+          "summary": "NEA: approximately 30 hours on a WJEC-set brief, producing planning, practical and evaluation evidence.",
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Materials, Technologies and Techniques",
+          "code": "1509U3",
+          "weight": "30%",
+          "summary": "Compulsory written questions on materials, technology and construction methods.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Construction Practices",
+          "code": "1509UA",
+          "weight": "30%",
+          "summary": "NEA: approximately 40 hours, using survey findings to develop a proposal and construction management documents.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Our Built Environment",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Construction sectors",
+            "Roles and responsibilities",
+            "Sustainability",
+            "Planning and regulation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and Planning Practices",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Design and planning",
+            "Project outcomes",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Materials, Technologies and Techniques",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Construction materials",
+            "Construction technology",
+            "Construction and building services techniques"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Construction Practices",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Building surveying",
+            "Development concept",
+            "Purchasing and finance",
+            "Construction programme"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "AS practical brief",
+          "text": "WJEC sets the contextualised Unit 2 project brief."
+        },
+        {
+          "label": "A2 pathway",
+          "text": "Unit 4 offers Building Surveying or Surveying Land. Only one pathway is assessed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/x02b00xo/wjec-gce-built-environment-specification-e-23-08-2021.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1509qs-surveying-land",
+      "name": "Built Environment · A Level · Surveying land",
+      "code": "1509QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Our Built Environment",
+          "code": "2509U1",
+          "weight": "20%",
+          "summary": "Compulsory written questions on the built environment.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design and Planning Practices",
+          "code": "2509U2",
+          "weight": "20%",
+          "summary": "NEA: approximately 30 hours on a WJEC-set brief, producing planning, practical and evaluation evidence.",
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Materials, Technologies and Techniques",
+          "code": "1509U3",
+          "weight": "30%",
+          "summary": "Compulsory written questions on materials, technology and construction methods.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Construction Practices",
+          "code": "1509UB",
+          "weight": "30%",
+          "summary": "NEA: approximately 40 hours, using survey findings to develop a proposal and construction management documents.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Our Built Environment",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Construction sectors",
+            "Roles and responsibilities",
+            "Sustainability",
+            "Planning and regulation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and Planning Practices",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Design and planning",
+            "Project outcomes",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Materials, Technologies and Techniques",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Construction materials",
+            "Construction technology",
+            "Construction and building services techniques"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Construction Practices",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Surveying land",
+            "Development concept",
+            "Purchasing and finance",
+            "Construction programme"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "AS practical brief",
+          "text": "WJEC sets the contextualised Unit 2 project brief."
+        },
+        {
+          "label": "A2 pathway",
+          "text": "Unit 4 offers Building Surveying or Surveying Land. Only one pathway is assessed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/x02b00xo/wjec-gce-built-environment-specification-e-23-08-2021.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/design-and-technology/wjec": [
+    {
+      "id": "wjec-2601qs-engineering-design",
+      "name": "Design and Technology · AS Level · Engineering Design",
+      "code": "2601QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Written Paper 1",
+          "code": "2601U1",
+          "weight": "50%",
+          "summary": "Structured and extended written questions in the endorsed area.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design and Make Task",
+          "code": "2601U2",
+          "weight": "50%",
+          "summary": "NEA: approximately 40 hours to investigate a brief, prototype and evaluate.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Written Paper 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Materials and manufacturing",
+            "Electronic and mechanical systems",
+            "Design engineering",
+            "Technical, design and making principles"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and Make Task",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Investigation and briefing",
+            "Prototyping",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "Endorsed area",
+          "text": "The written paper and non-exam assessment must be in the same endorsed subject area."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/h40jkb2v/wjec-gce-design-tech-spec-from-2017-e-07-10-2021.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2602qs-fashion-and-textiles",
+      "name": "Design and Technology · AS Level · Fashion and Textiles",
+      "code": "2602QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Written Paper 1",
+          "code": "2602U1",
+          "weight": "50%",
+          "summary": "Structured and extended written questions in the endorsed area.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design and Make Task",
+          "code": "2602U2",
+          "weight": "50%",
+          "summary": "NEA: approximately 40 hours to investigate a brief, prototype and evaluate.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Written Paper 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Fibres and fabrics",
+            "Garment construction",
+            "Textile manufacture and finish",
+            "Technical, design and making principles"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and Make Task",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Investigation and briefing",
+            "Prototyping",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "Endorsed area",
+          "text": "The written paper and non-exam assessment must be in the same endorsed subject area."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/h40jkb2v/wjec-gce-design-tech-spec-from-2017-e-07-10-2021.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2603qs-product-design",
+      "name": "Design and Technology · AS Level · Product Design",
+      "code": "2603QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Written Paper 1",
+          "code": "2603U1",
+          "weight": "50%",
+          "summary": "Structured and extended written questions in the endorsed area.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design and Make Task",
+          "code": "2603U2",
+          "weight": "50%",
+          "summary": "NEA: approximately 40 hours to investigate a brief, prototype and evaluate.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Written Paper 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Materials",
+            "Manufacturing methods",
+            "Product development and performance",
+            "Technical, design and making principles"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and Make Task",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Investigation and briefing",
+            "Prototyping",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "Endorsed area",
+          "text": "The written paper and non-exam assessment must be in the same endorsed subject area."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/h40jkb2v/wjec-gce-design-tech-spec-from-2017-e-07-10-2021.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/design-and-technology/wjec": [
+    {
+      "id": "wjec-1601qs-engineering-design",
+      "name": "Design and Technology · A Level · Engineering Design",
+      "code": "1601QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Written Paper 1",
+          "code": "2601U1",
+          "weight": "20%",
+          "summary": "Structured and extended written questions in the endorsed area.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design and Make Task",
+          "code": "2601U2",
+          "weight": "20%",
+          "summary": "NEA: approximately 40 hours to investigate a brief, prototype and evaluate.",
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Written Paper 2",
+          "code": "1601U3",
+          "weight": "30%",
+          "summary": "Written questions on extended technical knowledge and design thinking in the endorsed area.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Design and Make Project",
+          "code": "1601U4",
+          "weight": "30%",
+          "summary": "NEA: approximately 60 hours for a design-and-make project in the endorsed area.",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Written Paper 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Materials and manufacturing",
+            "Electronic and mechanical systems",
+            "Design engineering",
+            "Technical, design and making principles"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and Make Task",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Investigation and briefing",
+            "Prototyping",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Written Paper 2",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Materials and manufacturing",
+            "Electronic and mechanical systems",
+            "Design engineering",
+            "Analysis of design decisions and wider issues"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Design and Make Project",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Design brief",
+            "Development",
+            "Manufacture",
+            "Testing and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Endorsed area",
+          "text": "The written paper and non-exam assessment must be in the same endorsed subject area."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/h40jkb2v/wjec-gce-design-tech-spec-from-2017-e-07-10-2021.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1602qs-fashion-and-textiles",
+      "name": "Design and Technology · A Level · Fashion and Textiles",
+      "code": "1602QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Written Paper 1",
+          "code": "2602U1",
+          "weight": "20%",
+          "summary": "Structured and extended written questions in the endorsed area.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design and Make Task",
+          "code": "2602U2",
+          "weight": "20%",
+          "summary": "NEA: approximately 40 hours to investigate a brief, prototype and evaluate.",
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Written Paper 2",
+          "code": "1602U3",
+          "weight": "30%",
+          "summary": "Written questions on extended technical knowledge and design thinking in the endorsed area.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Design and Make Project",
+          "code": "1602U4",
+          "weight": "30%",
+          "summary": "NEA: approximately 60 hours for a design-and-make project in the endorsed area.",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Written Paper 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Fibres and fabrics",
+            "Garment construction",
+            "Textile manufacture and finish",
+            "Technical, design and making principles"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and Make Task",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Investigation and briefing",
+            "Prototyping",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Written Paper 2",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Fibres and fabrics",
+            "Garment construction",
+            "Textile manufacture and finish",
+            "Analysis of design decisions and wider issues"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Design and Make Project",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Design brief",
+            "Development",
+            "Manufacture",
+            "Testing and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Endorsed area",
+          "text": "The written paper and non-exam assessment must be in the same endorsed subject area."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/h40jkb2v/wjec-gce-design-tech-spec-from-2017-e-07-10-2021.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1603qs-product-design",
+      "name": "Design and Technology · A Level · Product Design",
+      "code": "1603QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Written Paper 1",
+          "code": "2603U1",
+          "weight": "20%",
+          "summary": "Structured and extended written questions in the endorsed area.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design and Make Task",
+          "code": "2603U2",
+          "weight": "20%",
+          "summary": "NEA: approximately 40 hours to investigate a brief, prototype and evaluate.",
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Written Paper 2",
+          "code": "1603U3",
+          "weight": "30%",
+          "summary": "Written questions on extended technical knowledge and design thinking in the endorsed area.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Design and Make Project",
+          "code": "1603U4",
+          "weight": "30%",
+          "summary": "NEA: approximately 60 hours for a design-and-make project in the endorsed area.",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Written Paper 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Materials",
+            "Manufacturing methods",
+            "Product development and performance",
+            "Technical, design and making principles"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and Make Task",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Investigation and briefing",
+            "Prototyping",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Written Paper 2",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Materials",
+            "Manufacturing methods",
+            "Product development and performance",
+            "Analysis of design decisions and wider issues"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Design and Make Project",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Design brief",
+            "Development",
+            "Manufacture",
+            "Testing and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Endorsed area",
+          "text": "The written paper and non-exam assessment must be in the same endorsed subject area."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/h40jkb2v/wjec-gce-design-tech-spec-from-2017-e-07-10-2021.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/computer-science/wjec": [
+    {
+      "id": "wjec-2500qs",
+      "name": "Computer Science · AS Level",
+      "code": "2500QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Fundamentals of Computer Science",
+          "code": "2500U1",
+          "weight": "62.5%",
+          "summary": "Written examination on computer science concepts.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Practical Programming to Solve Problems",
+          "code": "2500U2",
+          "weight": "37.5%",
+          "summary": "On-screen programming tasks using Visual Basic .NET, Python or Java.",
+          "minutes": 120,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Fundamentals of Computer Science",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Architecture and communication",
+            "Data representation",
+            "Data structures",
+            "Software",
+            "Algorithms and logic",
+            "Programming approaches and social impacts"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Practical Programming to Solve Problems",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Reading and constructing programs",
+            "Developing algorithms",
+            "Testing and debugging"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/wl4kj5l1/wjec-gce-computer-science-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/computer-science/wjec": [
+    {
+      "id": "wjec-1500qs",
+      "name": "Computer Science · A Level",
+      "code": "1500QS",
+      "summary": "This WJEC Wales qualification comprises 5 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Fundamentals of Computer Science",
+          "code": "2500U1",
+          "weight": "25%",
+          "summary": "Written examination on computer science concepts.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Practical Programming to Solve Problems",
+          "code": "2500U2",
+          "weight": "15%",
+          "summary": "On-screen programming tasks using Visual Basic .NET, Python or Java.",
+          "minutes": 120,
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Programming and System Development",
+          "code": "1500U3",
+          "weight": "20%",
+          "summary": "Written questions on programming, algorithms and the societal impact of computer science.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Computer Architecture, Data, Communication and Applications",
+          "code": "1500U4",
+          "weight": "20%",
+          "summary": "Written questions on computer systems, data and applications.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Programmed Solution to a Problem",
+          "code": "1500U5",
+          "weight": "20%",
+          "summary": "NEA: build, test and evaluate an original solution using code.",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Fundamentals of Computer Science",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Architecture and communication",
+            "Data representation",
+            "Data structures",
+            "Software",
+            "Algorithms and logic",
+            "Programming approaches and social impacts"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Practical Programming to Solve Problems",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Reading and constructing programs",
+            "Developing algorithms",
+            "Testing and debugging"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Programming and System Development",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Programming",
+            "Data structures",
+            "Algorithms and logic",
+            "System development and social impacts"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Computer Architecture, Data, Communication and Applications",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Architecture and communication",
+            "Data representation and organisation",
+            "Programs, algorithms and applications"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Programmed Solution to a Problem",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Problem investigation and design",
+            "Prototyping and implementation",
+            "Testing and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Original code",
+          "text": "The A2 programming project is a substantial, individual, candidate-chosen problem."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/wl4kj5l1/wjec-gce-computer-science-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/biology/wjec": [
+    {
+      "id": "wjec-2400qs",
+      "name": "Biology · AS Level",
+      "code": "2400QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Basic Biochemistry and Cell Organisation",
+          "code": "2400U1",
+          "weight": "50%",
+          "summary": "Structured questions and extended writing on biological molecules and cells.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Biodiversity and Physiology of Body Systems",
+          "code": "2400U2",
+          "weight": "50%",
+          "summary": "Structured questions and extended writing on evolution and body systems.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Basic Biochemistry and Cell Organisation",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Biological molecules",
+            "Cell structure and organisation",
+            "Membranes and transport",
+            "Enzymes",
+            "Nucleic acids and their functions"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Biodiversity and Physiology of Body Systems",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Evolutionary relationships",
+            "Gas exchange",
+            "Transport",
+            "Nutrition"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "Practical work",
+          "text": "Practical skills underpin the written units, including at AS."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mxbh1zaf/wjec-gce-biology-spec-from-2015-e-101025.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/biology/wjec": [
+    {
+      "id": "wjec-1400qs",
+      "name": "Biology · A Level",
+      "code": "1400QS",
+      "summary": "This WJEC Wales qualification comprises 5 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Basic Biochemistry and Cell Organisation",
+          "code": "2400U1",
+          "weight": "20%",
+          "summary": "Structured questions and extended writing on biological molecules and cells.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Biodiversity and Physiology of Body Systems",
+          "code": "2400U2",
+          "weight": "20%",
+          "summary": "Structured questions and extended writing on evolution and body systems.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Energy, Homeostasis and the Environment",
+          "code": "1400U3",
+          "weight": "25%",
+          "summary": "Structured and extended written questions on energy transfers, ecology, regulation and coordination.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Variation, Inheritance and Options",
+          "code": "1400U4",
+          "weight": "25%",
+          "summary": "Compulsory core (70 marks) and one option (20 marks).",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Practical Examination",
+          "code": "1400U5",
+          "weight": "10%",
+          "summary": "Two controlled tasks: experimental work (20 marks) and practical analysis (30 marks).",
+          "marks": 50
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Basic Biochemistry and Cell Organisation",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Biological molecules",
+            "Cell structure and organisation",
+            "Membranes and transport",
+            "Enzymes",
+            "Nucleic acids and their functions"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Biodiversity and Physiology of Body Systems",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Evolutionary relationships",
+            "Gas exchange",
+            "Transport",
+            "Nutrition"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Energy, Homeostasis and the Environment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "ATP",
+            "Photosynthesis",
+            "Respiration",
+            "Microbiology",
+            "Population size and ecosystems",
+            "Human impact",
+            "Homeostasis and the kidney",
+            "Nervous system"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Variation, Inheritance and Options",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Human and plant reproduction",
+            "Inheritance",
+            "Variation and evolution",
+            "Applications of reproduction and genetics",
+            "One optional topic"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Practical Examination",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Experimental techniques and measurements",
+            "Analysis and interpretation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Practical work",
+          "text": "Practical skills underpin the written units, including at AS."
+        },
+        {
+          "label": "Unit 4 options",
+          "text": "One of Immunology and Disease, Human Musculoskeletal Anatomy, or Neurobiology and Behaviour."
+        },
+        {
+          "label": "Graded practical",
+          "text": "Unit 5 contributes 10% to the A Level grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mxbh1zaf/wjec-gce-biology-spec-from-2015-e-101025.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/chemistry/wjec": [
+    {
+      "id": "wjec-2410qs",
+      "name": "Chemistry · AS Level",
+      "code": "2410QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · The Language of Chemistry, Structure of Matter and Simple Reactions",
+          "code": "2410U1",
+          "weight": "50%",
+          "summary": "Short, structured and extended questions covering the main quantitative and inorganic foundations.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Energy, Rate and Chemistry of Carbon Compounds",
+          "code": "2410U2",
+          "weight": "50%",
+          "summary": "Short, structured and extended questions on energetics, kinetics, organic chemistry and analysis.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Language of Chemistry, Structure of Matter and Simple Reactions",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Formulae and equations",
+            "Atoms and calculations",
+            "Chemical bonding and solid structures",
+            "Periodicity",
+            "Simple equilibria and acid–base reactions"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Energy, Rate and Chemistry of Carbon Compounds",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Thermochemistry and rates",
+            "Wider impact of chemistry",
+            "Hydrocarbons and halogenoalkanes",
+            "Alcohols and carboxylic acids",
+            "Instrumental analysis"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "Practical skills",
+          "text": "Experimental work supports preparation for written assessments."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/akbbkvwh/wjec-gce-chemistry-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/chemistry/wjec": [
+    {
+      "id": "wjec-1410qs",
+      "name": "Chemistry · A Level",
+      "code": "1410QS",
+      "summary": "This WJEC Wales qualification comprises 5 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · The Language of Chemistry, Structure of Matter and Simple Reactions",
+          "code": "2410U1",
+          "weight": "20%",
+          "summary": "Short, structured and extended questions covering the main quantitative and inorganic foundations.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Energy, Rate and Chemistry of Carbon Compounds",
+          "code": "2410U2",
+          "weight": "20%",
+          "summary": "Short, structured and extended questions on energetics, kinetics, organic chemistry and analysis.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Physical and Inorganic Chemistry",
+          "code": "1410U3",
+          "weight": "25%",
+          "summary": "Short, structured and extended questions on advanced physical and inorganic chemistry.",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Organic Chemistry and Analysis",
+          "code": "1410U4",
+          "weight": "25%",
+          "summary": "Short, structured and extended questions on advanced organic chemistry and analysis.",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Practical Examination",
+          "code": "1410U5",
+          "weight": "10%",
+          "summary": "Two controlled tasks: an experimental task and a practical methods and analysis task, 30 marks each.",
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Language of Chemistry, Structure of Matter and Simple Reactions",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Formulae and equations",
+            "Atoms and calculations",
+            "Chemical bonding and solid structures",
+            "Periodicity",
+            "Simple equilibria and acid–base reactions"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Energy, Rate and Chemistry of Carbon Compounds",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Thermochemistry and rates",
+            "Wider impact of chemistry",
+            "Hydrocarbons and halogenoalkanes",
+            "Alcohols and carboxylic acids",
+            "Instrumental analysis"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Physical and Inorganic Chemistry",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Redox and electrode potentials",
+            "Energetics",
+            "Kinetics and equilibrium",
+            "Acids and bases",
+            "Transition metals"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Organic Chemistry and Analysis",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Stereoisomerism",
+            "Aromatic compounds",
+            "Organic synthesis",
+            "Functional group chemistry",
+            "Spectroscopic analysis"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Practical Examination",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Experimental technique",
+            "Processing and evaluating results"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Practical skills",
+          "text": "Experimental work supports preparation for written assessments."
+        },
+        {
+          "label": "Graded practical",
+          "text": "The A2 practical examination contributes 10% of the qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/akbbkvwh/wjec-gce-chemistry-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/business/wjec": [
+    {
+      "id": "wjec-2510qs",
+      "name": "Business · AS Level",
+      "code": "2510QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Business Opportunities",
+          "code": "2510U1",
+          "weight": "37.5%",
+          "summary": "Short-answer and structured questions on businesses and their markets.",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Business Functions",
+          "code": "2510U2",
+          "weight": "62.5%",
+          "summary": "Data-response questions that can use all AS content.",
+          "minutes": 120,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Business Opportunities",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Enterprise",
+            "Business plans and start-ups",
+            "Markets",
+            "Ownership",
+            "Business finance and location"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Business Functions",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Marketing",
+            "Operations",
+            "Finance",
+            "People in organisations",
+            "Unit 1 themes"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/qdyp1wcl/wjec-gce-as-a-level-business-specification-formatted-2.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/business/wjec": [
+    {
+      "id": "wjec-1510qs",
+      "name": "Business · A Level",
+      "code": "1510QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Business Opportunities",
+          "code": "2510U1",
+          "weight": "15%",
+          "summary": "Short-answer and structured questions on businesses and their markets.",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Business Functions",
+          "code": "2510U2",
+          "weight": "25%",
+          "summary": "Data-response questions that can use all AS content.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Business Analysis and Strategy",
+          "code": "1510U3",
+          "weight": "30%",
+          "summary": "Data response and structured questions on analysis and decisions.",
+          "minutes": 135,
+          "marks": 80
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Business in a Changing World",
+          "code": "1510U4",
+          "weight": "30%",
+          "summary": "Case study and one essay from three; can use all A Level content.",
+          "minutes": 135,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Business Opportunities",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Enterprise",
+            "Business plans and start-ups",
+            "Markets",
+            "Ownership",
+            "Business finance and location"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Business Functions",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Marketing",
+            "Operations",
+            "Finance",
+            "People in organisations",
+            "Unit 1 themes"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Business Analysis and Strategy",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Data and financial analysis",
+            "Decision-making techniques",
+            "Objectives and strategy",
+            "Business growth"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Business in a Changing World",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Change and risk",
+            "External influences",
+            "Globalisation and international trade",
+            "Ethics and sustainability"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/qdyp1wcl/wjec-gce-as-a-level-business-specification-formatted-2.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/psychology/wjec": [
+    {
+      "id": "wjec-2290qs",
+      "name": "Psychology · AS Level",
+      "code": "2290QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Psychology: Past to Present",
+          "code": "2290U1",
+          "weight": "50%",
+          "summary": "Compulsory written questions on five approaches and landmark research.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Psychology: Using Psychological Concepts",
+          "code": "2290U2",
+          "weight": "50%",
+          "summary": "A contemporary debate plus research-methods questions, including an unseen scenario.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Psychology: Past to Present",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Biological",
+            "Psychodynamic",
+            "Behaviourist",
+            "Cognitive",
+            "Positive psychology",
+            "Approach-specific therapies and classic studies"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Psychology: Using Psychological Concepts",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Contemporary debates",
+            "Research design and principles",
+            "Social and developmental studies",
+            "Application to novel research"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/y1nk51u4/as-a-level-psychology-specification.pdf"
+        },
+        {
+          "label": "WJEC teacher guide confirming Unit 1 assessment (PDF, p. 3)",
+          "href": "https://www.wjec.co.uk/media/zvunw13f/wjec-a-as_psychology_teacher-guide.pdf#page=3"
+        }
+      ]
+    }
+  ],
+  "a-level/psychology/wjec": [
+    {
+      "id": "wjec-1290qs",
+      "name": "Psychology · A Level",
+      "code": "1290QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Psychology: Past to Present",
+          "code": "2290U1",
+          "weight": "20%",
+          "summary": "Compulsory written questions on five approaches and landmark research.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Psychology: Using Psychological Concepts",
+          "code": "2290U2",
+          "weight": "20%",
+          "summary": "A contemporary debate plus research-methods questions, including an unseen scenario.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Psychology: Implications in the Real World",
+          "code": "1290U3",
+          "weight": "40%",
+          "summary": "Three structured essays from six behaviour questions and one synoptic controversy from two.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Psychology: Applied Research Methods",
+          "code": "1290U4",
+          "weight": "20%",
+          "summary": "Written questions on personal investigations and unfamiliar scenarios.",
+          "minutes": 90,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Psychology: Past to Present",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Biological",
+            "Psychodynamic",
+            "Behaviourist",
+            "Cognitive",
+            "Positive psychology",
+            "Approach-specific therapies and classic studies"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Psychology: Using Psychological Concepts",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Contemporary debates",
+            "Research design and principles",
+            "Social and developmental studies",
+            "Application to novel research"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Psychology: Implications in the Real World",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Explanations and modification of behaviours",
+            "Psychological controversies"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Psychology: Applied Research Methods",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Personal investigations",
+            "Sampling and experimental design",
+            "Data presentation and analysis",
+            "Reliability, validity and ethics"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Personal investigations",
+          "text": "Learners conduct two specified investigations. The credited assessment is their responses in the written exam, not a submitted coursework report."
+        },
+        {
+          "label": "Behaviour options",
+          "text": "Study three of the six nominated behaviours for Unit 3."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/y1nk51u4/as-a-level-psychology-specification.pdf"
+        },
+        {
+          "label": "WJEC teacher guide confirming Unit 1 assessment (PDF, p. 3)",
+          "href": "https://www.wjec.co.uk/media/zvunw13f/wjec-a-as_psychology_teacher-guide.pdf#page=3"
+        }
+      ]
+    }
+  ],
+  "as-level/sociology/wjec": [
+    {
+      "id": "wjec-2200qs",
+      "name": "Sociology · AS Level",
+      "code": "2200QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Acquiring Culture",
+          "code": "2200U1",
+          "weight": "37.5%",
+          "summary": "Compulsory questions on culture and socialisation, plus one optional context.",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Understanding Society and Methods of Sociological Enquiry",
+          "code": "2200U2",
+          "weight": "62.5%",
+          "summary": "Research methods (35 marks), plus one society option (55 marks).",
+          "minutes": 120,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Acquiring Culture",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Culture, identity and socialisation",
+            "Families and households",
+            "Youth cultures"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Understanding Society and Methods of Sociological Enquiry",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Research methods",
+            "Education",
+            "Media",
+            "Religion"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "AS options",
+          "text": "Pick one option for Unit 1 and one for Unit 2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/owifffk1/wjec-gce-sociology-spec-from-2015-e-09-06-2020.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/sociology/wjec": [
+    {
+      "id": "wjec-1200qs",
+      "name": "Sociology · A Level",
+      "code": "1200QS",
+      "summary": "This WJEC Wales qualification comprises 4 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Acquiring Culture",
+          "code": "2200U1",
+          "weight": "15%",
+          "summary": "Compulsory questions on culture and socialisation, plus one optional context.",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Understanding Society and Methods of Sociological Enquiry",
+          "code": "2200U2",
+          "weight": "25%",
+          "summary": "Research methods (35 marks), plus one society option (55 marks).",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Power and Control",
+          "code": "1200U3",
+          "weight": "25%",
+          "summary": "Questions on power and social control in a chosen option.",
+          "minutes": 120,
+          "marks": 70
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Social Inequality and Applied Methods of Sociological Enquiry",
+          "code": "1200U4",
+          "weight": "35%",
+          "summary": "Applied research methods (40 marks) and social inequality (60 marks).",
+          "minutes": 135,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Acquiring Culture",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Culture, identity and socialisation",
+            "Families and households",
+            "Youth cultures"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Understanding Society and Methods of Sociological Enquiry",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Research methods",
+            "Education",
+            "Media",
+            "Religion"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Power and Control",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Power and stratification",
+            "Crime and deviance",
+            "Health and disability",
+            "World sociology"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Social Inequality and Applied Methods of Sociological Enquiry",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Applied methods",
+            "Class, gender, ethnicity and age inequalities",
+            "Power and stratification"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "AS options",
+          "text": "Pick one option for Unit 1 and one for Unit 2."
+        },
+        {
+          "label": "A2 options",
+          "text": "For current Unit 3 choose crime and deviance, health and disability, or world sociology. The Politics option in the PDF applied to 2021 only."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/owifffk1/wjec-gce-sociology-spec-from-2015-e-09-06-2020.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/physics/wjec": [
+    {
+      "id": "wjec-2420qs",
+      "name": "Physics · AS Level",
+      "code": "2420QS",
+      "summary": "This WJEC Wales qualification comprises 2 assessed units. Only the AS units apply.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Motion, Energy and Matter",
+          "code": "2420U1",
+          "weight": "50%",
+          "summary": "Short and extended structured responses, including applications in practical contexts.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Electricity and Light",
+          "code": "2420U2",
+          "weight": "50%",
+          "summary": "Short and extended structured responses, including applications in practical contexts.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Motion, Energy and Matter",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Basic measurements",
+            "Kinematics",
+            "Dynamics",
+            "Energy",
+            "Solids under stress",
+            "Radiation and stars",
+            "Particles and nuclei"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Electricity and Light",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Conduction and resistance",
+            "DC circuits",
+            "Waves and refraction",
+            "Photons",
+            "Lasers"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "AS percentage weights are for the standalone AS award."
+        },
+        {
+          "label": "Practical skills",
+          "text": "Practical skills can be tested in written examinations as well as the graded A2 practical."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/gxbjl243/wjec-gce-physics-spec-from-2015-e-22-09-22.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/physics/wjec": [
+    {
+      "id": "wjec-1420qs",
+      "name": "Physics · A Level",
+      "code": "1420QS",
+      "summary": "This WJEC Wales qualification comprises 5 assessed units. The AS units contribute 40% and the A2 units 60% of the full A Level.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Motion, Energy and Matter",
+          "code": "2420U1",
+          "weight": "20%",
+          "summary": "Short and extended structured responses, including applications in practical contexts.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Electricity and Light",
+          "code": "2420U2",
+          "weight": "20%",
+          "summary": "Short and extended structured responses, including applications in practical contexts.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Oscillations and Nuclei",
+          "code": "1420U3",
+          "weight": "25%",
+          "summary": "Structured questions (80 marks) and one comprehension question (20 marks).",
+          "minutes": 135,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Fields and Options",
+          "code": "1420U4",
+          "weight": "25%",
+          "summary": "Structured questions (80 marks) and one of four options (20 marks).",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Practical Examination",
+          "code": "1420U5",
+          "weight": "10%",
+          "summary": "Experimental task (25 marks) and practical analysis task (25 marks).",
+          "marks": 50
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Motion, Energy and Matter",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Basic measurements",
+            "Kinematics",
+            "Dynamics",
+            "Energy",
+            "Solids under stress",
+            "Radiation and stars",
+            "Particles and nuclei"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Electricity and Light",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Conduction and resistance",
+            "DC circuits",
+            "Waves and refraction",
+            "Photons",
+            "Lasers"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Oscillations and Nuclei",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Circular motion",
+            "Vibrations",
+            "Kinetic theory",
+            "Thermal physics",
+            "Nuclear decay and energy"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Fields and Options",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Capacitance",
+            "Electric and gravitational fields",
+            "Orbits and cosmology",
+            "Magnetic fields and electromagnetic induction",
+            "One specialist option"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Practical Examination",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Experimental design and technique",
+            "Analysis and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "How the units count",
+          "text": "These percentages are for the full A Level, including the AS units."
+        },
+        {
+          "label": "Practical skills",
+          "text": "Practical skills can be tested in written examinations as well as the graded A2 practical."
+        },
+        {
+          "label": "Unit 4 options",
+          "text": "Alternating Currents, Medical Physics, The Physics of Sports, or Energy and the Environment."
+        },
+        {
+          "label": "A2 practical",
+          "text": "Unit 5 is part of the A Level grade, rather than a separate endorsement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/gxbjl243/wjec-gce-physics-spec-from-2015-e-22-09-22.pdf"
+        }
+      ]
+    }
+  ]
+}
