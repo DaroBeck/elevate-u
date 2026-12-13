@@ -36,6 +36,8 @@ import { currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
 import { CourseView } from "@/components/course/CourseView";
 import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
+import { CellBiologyPilot } from "@/components/topical/CellBiologyPilot";
+import { cellBiologyPilotPath } from "@/lib/cellBiologyPilot";
 import { MasteryView } from "@/components/mastery/MasteryView";
 
 function isLevel(value: string): value is Level {
@@ -71,8 +73,10 @@ export async function generateMetadata({
 
 export default async function SubjectContentPage({
   params,
+  searchParams,
 }: {
   params: Promise<PageParams>;
+  searchParams: Promise<{ item?: string | string[] }>;
 }) {
   const { level, subject, board } = await params;
   const resolved = resolveParams(await params);
@@ -91,6 +95,8 @@ export default async function SubjectContentPage({
   const isRevisionNotes = contentType.slug === "revision-notes";
   const isCourse = contentType.slug === "full-course";
   const isTopicalQuestions = contentType.slug === "topical-questions";
+  const hasCellBiologyPilot = "/" + [level, subject, board, contentType.slug].join("/") === cellBiologyPilotPath;
+  const questionItem = hasCellBiologyPilot ? (await searchParams).item : undefined;
   const isSubjectMastery = contentType.slug === "subject-mastery";
   const gradeBoundaryDocs = isGradeBoundaries
     ? await getGradeBoundaryDocs(level, subject, board)
@@ -192,12 +198,17 @@ export default async function SubjectContentPage({
           signedIn={Boolean(masteryUser)}
         />
       ) : isTopicalQuestions && topicalQuestions ? (
-        <TopicalQuestionsView
-          data={topicalQuestions}
-          studySubject={studySubject}
-          subjectName={subjectName}
-          boardName={level === "ap" ? "" : examBoard.name}
-        />
+        <>
+          {hasCellBiologyPilot && <CellBiologyPilot item={typeof questionItem === "string" ? questionItem : undefined} />}
+          {(!hasCellBiologyPilot || topicalQuestions.topics.some(topic => topic.subtopics.length > 0)) && (
+            <TopicalQuestionsView
+              data={topicalQuestions}
+              studySubject={studySubject}
+              subjectName={subjectName}
+              boardName={level === "ap" ? "" : examBoard.name}
+            />
+          )}
+        </>
       ) : isCourse && course ? (
         <CourseView
           course={course}
