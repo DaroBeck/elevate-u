@@ -1,0 +1,350 @@
+{
+  "source": {
+    "label": "Pearson Edexcel AEA course materials",
+    "url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/advanced-extension-award-mathematics-2018.coursematerials.html"
+  },
+  "legacySource": {
+    "label": "Pearson legacy AEA exam materials",
+    "url": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=Advanced-Extension-Award&Specification-Code=Pearson-UK%3ASpecification-Code%2F9801"
+  },
+  "archiveNote": "Current papers use 9811; older papers use 9801 and appear under Legacy. The October 2020 paper retains the original June date on its cover. Pearson has not publicly released the June 2026 question paper.",
+  "papers": [
+    {
+      "year": 2025,
+      "session": "June 2025",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9811/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced-Extension-Award/Mathematics/2018/Exam-materials/9811-01-que-20250625.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced-Extension-Award/Mathematics/2018/Exam-materials/9811-01-rms-20250814.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced-Extension-Award/Mathematics/2018/Exam-materials/9811-01-pef-20250814.pdf",
+      "extras": [
+        {
+          "label": "Question insert",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced-Extension-Award/Mathematics/2018/Exam-materials/9811-01-que-20250625.pdf#page=33"
+        },
+        {
+          "label": "Formulae and statistical tables",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "session": "June 2024",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9811/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced-Extension-Award/Mathematics/2018/Exam-materials/9811-01-que-20240626.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced-Extension-Award/Mathematics/2018/Exam-materials/9811-01-rms-20240815.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced-Extension-Award/Mathematics/2018/Exam-materials/9811-01-pef-20240815.pdf",
+      "extras": [
+        {
+          "label": "Question insert",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced-Extension-Award/Mathematics/2018/Exam-materials/9811-01-que-20240626.pdf#page=33"
+        },
+        {
+          "label": "Formulae and statistical tables",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "session": "June 2023",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9811/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811-01-que-20230628.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811-01-rms-20230824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811-01-pef-20230817.pdf",
+      "extras": [
+        {
+          "label": "Question insert",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811-01-que-20230628.pdf#page=37"
+        },
+        {
+          "label": "Formulae and statistical tables",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "session": "June 2022",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9811/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811-01-rms-20220818.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811-01-que-20220629.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811-01-pef-20220818.pdf",
+      "extras": [
+        {
+          "label": "Question insert",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811-01-que-20220629.pdf#page=37"
+        },
+        {
+          "label": "Formulae and statistical tables",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "session": "October 2020",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9811/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811_01_que_20201021.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811-01-msc-202001217.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9811-01-pef-20201217.pdf",
+      "extras": [
+        {
+          "label": "Question insert",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811_01_que_20201021.pdf#page=37"
+        },
+        {
+          "label": "Formulae and statistical tables",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "session": "June 2019",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9811/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811_01_que_20190815.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811_01_msc_20190815.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/exam-materials/9811_01_pef_20190815.pdf",
+      "extras": [
+        {
+          "label": "Formulae and statistical tables",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20180628.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20180815.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20180815.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20170816.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20170710.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20160630.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20150625.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20150812.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/Mark-scheme-Paper-1-June-2014.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/Examiner-report-Paper-1-June-2014.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/Question-paper-Paper-1-June-2014.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20130625.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20130815.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20120626.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20120816.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20110627.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20110708.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20110817.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20100714.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20100630.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/AEA-9801-01-que-20090624.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_AEA_Maths_rep_20090820_UA021532.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_AEA_Maths_msc_20090717_UA021532.pdf"
+    },
+    {
+      "year": 2008,
+      "session": "June 2008",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20080807.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20080625.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/333915_9801_Publication_AEA_Mathematics_rep_20080807_.pdf"
+    },
+    {
+      "year": 2006,
+      "session": "June 2006",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/272499_9801_GCE_Mathematics_rep_20060803.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/320261_AEA_Mathematices_Mark_Scheme_2006.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/AEA_Mathematics_Paper_June_2006.pdf"
+    },
+    {
+      "year": 2019,
+      "session": "Specimen",
+      "kind": "specimen",
+      "group": "Paper 1",
+      "title": "Specimen paper · Current specification",
+      "code": "9811/11",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/GCE_AEA_Mathematics_SAMs.pdf#page=9",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/GCE_AEA_Mathematics_SAMs.pdf#page=45",
+      "extras": [
+        {
+          "label": "Specimen question insert",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/GCE_AEA_Mathematics_SAMs.pdf#page=41"
+        },
+        {
+          "label": "Formulae and statistical tables",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        }
+      ]
+    },
+    {
+      "year": 2002,
+      "session": "Specimen",
+      "kind": "specimen",
+      "group": "Paper 1",
+      "title": "Specimen paper · Legacy specification",
+      "code": "9801",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/136296_uk_quals_aea_9801_ri_spms_25978.PDF#page=5",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/136296_uk_quals_aea_9801_ri_spms_25978.PDF#page=10"
+    }
+  ]
+}

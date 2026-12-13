@@ -1,3 +1,5 @@
+import { aeaMathematicsRoute } from "./aeaMathematics";
+import aeaMathematicsPapers from "./paperArchives/aeaMathematics.json";
 import { cataloguePaperEnrichments, fillVerifiedPaperAttachments } from "./paperArchives/catalogue-paper-enrichments";
 import newCourses0 from "./paperArchives/addons/new-courses-aqa-1.json";
 import newCourses1 from "./paperArchives/addons/new-courses-cambridge-1.json";
@@ -65,6 +67,7 @@ import { addVerifiedTimings } from "./paperArchives/verifiedPaperTimings";
 // Papers are managed in the database via the staff back-office; this static
 // map is kept as an optional fallback/seed source.
 const pastPapers: Record<string, SubjectPastPapers> = {
+  [aeaMathematicsRoute]: aeaMathematicsPapers as SubjectPastPapers,
   ...aqaGcseCatalog,
   ...ocrGcseCatalog,
   ...edexcelGcseCatalog,
