@@ -47,6 +47,8 @@ import { pearsonGcseMore } from "./pearsonGcseMore";
 import { ocrGcseHumanities } from "./ocrGcseHumanities";
 import { ibCoreAndArts } from "./ibCoreAndArts";
 import { ibSystemsSocietyAndHealth } from "./ibSystemsSocietyAndHealth";
+import { ibRemainingArtsAndDesign } from "./ibRemainingArtsAndDesign";
+import { ibAnthropologyAndWorldReligions } from "./ibAnthropologyAndWorldReligions";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
@@ -68,6 +70,8 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...ocrGcseHumanities,
   ...ibCoreAndArts,
   ...ibSystemsSocietyAndHealth,
+  ...ibRemainingArtsAndDesign,
+  ...ibAnthropologyAndWorldReligions,
   ...pearsonWave2,
   ...vocationalMathsOverviews,
   ...vocationalScienceOverviews,

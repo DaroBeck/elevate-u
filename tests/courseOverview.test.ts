@@ -136,3 +136,16 @@ test("IB core, coursework and science routes keep exact levels and syllabus edit
   assert.equal(getCourseOverview("ib", "environmental-systems-and-societies", "hl")?.[0].assessments[1].marks, 80);
   assert.equal(getCourseOverview("ib", "sports-exercise-and-health-science", "hl")?.[0].assessments[0].minutes, 105);
 });
+
+test("IB assessment editions retain different written papers and coursework", () => {
+  const [designNew, designOld] = getCourseOverview("ib", "design-technology", "hl")!;
+  assert.deepEqual(designNew.assessments.map(p => p.weight), ["25%", "45%", "30%"]);
+  assert.deepEqual(designOld.assessments.map(p => p.weight), ["20%", "20%", "20%", "40%"]);
+  const [visualSl] = getCourseOverview("ib", "visual-arts", "sl")!;
+  const [visualHl] = getCourseOverview("ib", "visual-arts", "hl")!;
+  assert.match(visualSl.assessments[1].label, /Connections study/);
+  assert.match(visualHl.assessments[1].label, /Artist project/);
+  assert.equal(getCourseOverview("ib", "music", "hl")?.[0].assessments.length, 4);
+  assert.equal(getCourseOverview("ib", "literature-and-performance", "sl")?.[0].assessments[0].minutes, 105);
+  assert.equal(getCourseOverview("ib", "world-religions", "sl")?.[0].assessments[0].marks, 27);
+});
