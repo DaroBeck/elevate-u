@@ -24,6 +24,29 @@ import { aqaOtherSixthFormOverviews } from "./aqa-other";
 import { vocationalFoodOverviews } from "./vocationalFood";
 import ibExtra from "./ib-extra.json";
 import oxfordAqaWave2 from "./oxford-aqa-wave2.json";
+import { aqaWave3Gcse } from "./aqa-gcse";
+import { aqaWave3Sixth } from "./aqa-sixth";
+import { aqaWave3English } from "./aqa-english";
+import { cambridgeIgcseWave3 } from "./cambridgeIgcseWave3";
+import { eduqasWave3 } from "./eduqasWave3";
+import { ocrScienceB } from "./ocrScienceB";
+import { pearsonIalWave3 } from "./pearsonIalWave3";
+import { careOverviews } from "./wave3-care";
+import { tourismOverviews } from "./wave3-tourism";
+import { tLevelEducationOverviews } from "./wave3-educationTLevel";
+import cceaGcse from "./ccea-gcse-core.json";
+import cceaCombined from "./ccea-combined.json";
+import wjecWales from "./wjec-made-in-wales.json";
+import { vocationalBusinessOverviews } from "./wave3-voc-business";
+import { pearsonTLevelOverviews } from "./wave3-pearson-t-levels";
+import wjecEnglishLangLit from "./wjec-english-lang-lit.json";
+import oxfordWave3 from "./oxford-wave3.json";
+import { pearsonGcseScience } from "./pearsonGcseScience";
+import { ocrGcseSocialScience } from "./ocrGcseSocialScience";
+import { pearsonGcseMore } from "./pearsonGcseMore";
+import { ocrGcseHumanities } from "./ocrGcseHumanities";
+import { ibCoreAndArts } from "./ibCoreAndArts";
+import { ibSystemsSocietyAndHealth } from "./ibSystemsSocietyAndHealth";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
@@ -42,6 +65,9 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...aqaSixthFormOverviews,
   ...cambridgeAsA,
   ...ocrGcseOverviews,
+  ...ocrGcseHumanities,
+  ...ibCoreAndArts,
+  ...ibSystemsSocietyAndHealth,
   ...pearsonWave2,
   ...vocationalMathsOverviews,
   ...vocationalScienceOverviews,
@@ -55,6 +81,30 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...oxfordAqaWave2,
   ...vocationalFoodOverviews,
   ...ibExtra,
+  ...aqaWave3Gcse,
+  ...aqaWave3Sixth,
+  ...aqaWave3English,
+  "a-level/english-literature/aqa": [
+    ...aqaOtherSixthFormOverviews["a-level/english-literature/aqa"],
+    ...aqaWave3English["a-level/english-literature/aqa"],
+  ],
+  ...cambridgeIgcseWave3,
+  ...eduqasWave3,
+  ...ocrScienceB,
+  ...pearsonIalWave3,
+  ...careOverviews,
+  ...tourismOverviews,
+  ...tLevelEducationOverviews,
+  ...cceaGcse,
+  ...cceaCombined,
+  ...wjecWales,
+  ...oxfordWave3,
+  ...vocationalBusinessOverviews,
+  ...pearsonTLevelOverviews,
+  ...wjecEnglishLangLit,
+  ...pearsonGcseScience,
+  ...pearsonGcseMore,
+  ...ocrGcseSocialScience,
 };
 
 export function getCourseOverview(level: string, subject: string, board: string): CourseOverviewVariant[] | undefined {
