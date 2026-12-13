@@ -1,26 +1,28 @@
+/* Keep the reading surfaces quiet; use the cap blue and brain pink from
+   the ElevateU logo only as accents, with separate light-mode contrasts. */
 .panel {
-  --bank-panel: #15152f;
-  --bank-module: #1d1c3b;
-  --bank-topic: #242043;
-  --bank-detail: #1a1834;
-  --bank-border: #655b83;
-  --bank-label: #d5c5fa;
-  --bank-number: #f2bfdc;
-  --bank-active: #382d57;
-  --bank-selected-border: #9a7cb2;
+  --bank-panel: #11132e;
+  --bank-module: #161833;
+  --bank-topic: #161833;
+  --bank-detail: #11132e;
+  --bank-border: #424763;
+  --bank-label: #b8c7f1;
+  --bank-number: #e7a9bc;
+  --bank-parent-number: #b8bed8;
+  --bank-selected-border: #7789d3;
   background-color: var(--bank-panel);
 }
 
 :global([data-theme="light"]) .panel {
-  --bank-panel: #f8f5fe;
-  --bank-module: #f0ebfa;
-  --bank-topic: #f7edfa;
-  --bank-detail: #fcf7fc;
-  --bank-border: #aa9abc;
-  --bank-label: #55377a;
-  --bank-number: #773860;
-  --bank-active: #e9ddf8;
-  --bank-selected-border: #8a6cab;
+  --bank-panel: #f8f9fc;
+  --bank-module: #fff;
+  --bank-topic: #fff;
+  --bank-detail: #f8f9fc;
+  --bank-border: #b1b6c8;
+  --bank-label: #3b487b;
+  --bank-number: #8e3a59;
+  --bank-parent-number: #515976;
+  --bank-selected-border: #5467b5;
 }
 
 .fieldLabel {
@@ -59,25 +61,25 @@
   font-variant-numeric: tabular-nums;
 }
 
-.selected,
-.pressed[aria-pressed="true"] {
-  background-color: var(--bank-active);
+.topic .number {
+  color: var(--bank-parent-number);
 }
 
 .selected {
   border-color: var(--bank-selected-border);
 }
 
-.pressed[aria-pressed="true"]:is(button) {
-  border-color: var(--bank-selected-border);
+.pressed[aria-pressed="true"] {
+  color: var(--bank-label);
+  box-shadow: inset 0 -2px var(--bank-selected-border);
 }
 
 .checkbox {
-  accent-color: var(--bank-label);
+  accent-color: var(--bank-selected-border);
 }
 
 .difficultyBar {
-  background-color: var(--bank-number);
+  background-color: var(--bank-label);
 }
 
 .action {
