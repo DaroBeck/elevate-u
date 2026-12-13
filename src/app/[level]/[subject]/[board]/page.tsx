@@ -24,6 +24,7 @@ import { contentTypes } from "@/lib/subjectContent";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
 import { getGradeBoundarySeries } from "@/lib/gradeBoundarySeries";
+import { getGradeBoundaryNotice } from "@/lib/gradeBoundaryNotices";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { getContentOverviewBlocks } from "@/lib/contentOverviewStore";
 import {
@@ -178,7 +179,7 @@ export default async function SubjectBoardPage({
   // Link straight to a sole document; use the listing for multiple documents.
   const boundaryDocs = gradeBoundaryDocs.filter((doc) => doc.url.trim());
   const gradeBoundariesHref =
-    getGradeBoundarySeries(level, subject, board) || boundaryDocs.length > 1
+    getGradeBoundarySeries(level, subject, board) || getGradeBoundaryNotice(level, subject, board) || boundaryDocs.length > 1
       ? `/${level}/${subject}/${board}/grade-boundaries`
       : boundaryDocs[0]?.url;
 

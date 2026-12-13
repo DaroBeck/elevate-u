@@ -4,14 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
-    "postinstall": "prisma generate",
+    "build": "npm run prepare:grade-boundaries && prisma generate && next build",
+    "postinstall": "npm run unpack:grade-data && prisma generate",
     "start": "next start",
     "lint": "eslint",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "prepare:grade-boundaries": "npm run unpack:grade-data && bash scripts/grade-boundaries/prepare-pdfs.sh",
+    "unpack:grade-data": "node scripts/grade-boundaries/unpack-data.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

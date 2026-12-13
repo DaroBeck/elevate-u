@@ -17,6 +17,7 @@ import { getPastPapers } from "@/lib/paperCatalog";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
 import { getGradeBoundarySeries } from "@/lib/gradeBoundarySeries";
+import { getGradeBoundaryNotice } from "@/lib/gradeBoundaryNotices";
 import { GradeBoundarySeriesTable } from "@/components/pastpapers/GradeBoundarySeriesTable";
 import { ManageGradeBoundariesLink } from "@/components/pastpapers/ManageGradeBoundariesLink";
 import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
@@ -95,6 +96,7 @@ export default async function SubjectContentPage({
     ? await getGradeBoundaryDocs(level, subject, board)
     : [];
   const gradeBoundarySeries = isGradeBoundaries ? getGradeBoundarySeries(level, subject, board) : undefined;
+  const gradeBoundaryNotice = isGradeBoundaries ? getGradeBoundaryNotice(level, subject, board) : undefined;
   const revisionNotes = isRevisionNotes
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
@@ -260,8 +262,15 @@ export default async function SubjectContentPage({
           ) : !gradeBoundarySeries ? (
             <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
               <p className="text-sm text-secondary">
-                Grade boundaries for {subjectName} are coming soon.
+                {gradeBoundaryNotice?.message ?? `Grade boundaries for ${subjectName} are coming soon.`}
               </p>
+              {gradeBoundaryNotice && (
+                <a className="mt-3 inline-block text-sm text-accent underline underline-offset-2"
+                  href={gradeBoundaryNotice.action.href}
+                  {...(gradeBoundaryNotice.action.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                  {gradeBoundaryNotice.action.label}
+                </a>
+              )}
             </div>
           ) : null}
         </>

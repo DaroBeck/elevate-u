@@ -1,0 +1,154 @@
+{
+  "level-2/drawing/ual": {
+    "message": "UAL assesses the Award and Certificate against the published unit criteria. You must pass every required unit to achieve the qualification. There is no numerical grade-boundaries table.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/488642/L2_Award_and_Certificate_in_Drawing-Accessible.pdf#page=11",
+      "external": true
+    }
+  },
+  "level-3/drawing/ual": {
+    "message": "UAL assesses the Award and Certificate against the published unit criteria. You must pass every required unit to achieve the qualification. There is no numerical grade-boundaries table.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0036/489375/UAL-Level-3-Award-and-Certificate-in-Drawing-v3.pdf#page=11",
+      "external": true
+    }
+  },
+  "level-2/photography/ual": {
+    "message": "UAL assesses the Award and Certificate against the published unit criteria. You must pass every required unit to achieve the qualification. There is no numerical grade-boundaries table.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0041/488849/L2_Award-and-Certificate_In_Photography-Accessible.pdf#page=14",
+      "external": true
+    }
+  },
+  "level-3/photography/ual": {
+    "message": "UAL assesses the Award and Certificate against the published unit criteria. You must pass every required unit to achieve the qualification. There is no numerical grade-boundaries table.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0029/489404/UAL-Level-3-Award-and-Certificate-in-Photography.pdf#page=14",
+      "external": true
+    }
+  },
+  "level-2/printmaking/ual": {
+    "message": "UAL assesses the Award against the published unit criteria. You must pass every required unit to achieve the qualification. There is no numerical grade-boundaries table.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0026/490157/UAL-Level-2-Award-in-Printmaking.pdf#page=13",
+      "external": true
+    }
+  },
+  "level-3/printmaking/ual": {
+    "message": "UAL assesses the Award against the published unit criteria. You must pass every required unit to achieve the qualification. There is no numerical grade-boundaries table.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/490489/UAL-Level-3-Award-in-Printmaking.pdf#page=13",
+      "external": true
+    }
+  },
+  "level-2/applied-drawing/ual": {
+    "message": "Both units must be passed. UAL combines the criterion-based Unit 1 and Unit 2 grades equally using the table in section 4.2, giving Pass, High Pass, Merit, High Merit or Distinction. It does not use numeric exam mark cutoffs.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/196891/Web-version-Level-2-Certificate-in-Applied-Drawing-specification-v8.pdf#page=15",
+      "external": true
+    }
+  },
+  "level-2/art-and-design/ual": {
+    "message": "The Award is pass/fail. For the Diploma, pass the required units; the grade for the final project in Unit 8 determines whether you earn Pass, Merit or Distinction. UAL uses published assessment criteria, not numerical exam boundaries.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/624866/UAL-Level-2-Award-and-Diploma-in-Art-and-Design-2026-v1.pdf#page=43",
+      "external": true
+    }
+  },
+  "level-2/creative-media-production-and-technology/ual": {
+    "message": "The Award is pass/fail. For the Diploma, pass the required units; the grade for the final project in Unit 8 determines whether you earn Pass, Merit or Distinction. UAL uses published assessment criteria, not numerical exam boundaries.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0031/488542/Level-2-Award_and_Diploma_in_Creative_Media_Production_and_Technology-Reduced-Accessible.pdf#page=46",
+      "external": true
+    }
+  },
+  "level-2/fashion-business-and-retail/ual": {
+    "message": "The Award is pass/fail. For the Diploma, pass the required units; the grade for the final project in Unit 8 determines whether you earn Pass, Merit or Distinction. UAL uses published assessment criteria, not numerical exam boundaries.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0021/624630/UAL-Level-2-Award-and-Diploma-in-Fashion-Business-and-Retail-v2.pdf#page=47",
+      "external": true
+    }
+  },
+  "level-2/music-performance-and-production/ual": {
+    "message": "The Award is pass/fail. For the Diploma, pass the required units; the grade for the final project in Unit 8 determines whether you earn Pass, Merit or Distinction. UAL uses published assessment criteria, not numerical exam boundaries.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0030/625368/UAL-Level-2-Award-and-Diploma-in-Music-Performance-and-Production-v4.2.pdf#page=46",
+      "external": true
+    }
+  },
+  "level-2/performing-and-production-arts/ual": {
+    "message": "The Award is pass/fail. For the Diploma, pass the required units; the grade for the final project in Unit 9 determines whether you earn Pass, Merit or Distinction. UAL uses published assessment criteria, not numerical exam boundaries.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/488545/L2_Award_and_Diploma_in_Performing_and_Production_Arts-Reduced-Accessible.pdf#page=50",
+      "external": true
+    }
+  },
+  "level-3/art-and-design-diploma-legacy-cohorts/ual": {
+    "message": "The criterion-based grade for Unit 8 determines the Diploma grade and Unit 13 determines the Extended Diploma grade: Pass, Merit or Distinction. Pass the other required units. There are no numerical exam boundaries.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0030/488541/L3_Diploma_and_Extended_Diploma_in_Art_-and-_Design-Reduced-Accessible.pdf#page=58",
+      "external": true
+    }
+  },
+  "level-3/creative-media-production-and-technology/ual": {
+    "message": "The criterion-based grade for Unit 8 determines the Diploma grade and Unit 13 determines the Extended Diploma grade: Pass, Merit or Distinction. Pass the other required units. There are no numerical exam boundaries.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/488543/L3_Diploma_and_Extended_Diploma_in_Creative_Media_Production-_-and-_Technology-Reduced-Accessible.pdf#page=59",
+      "external": true
+    }
+  },
+  "level-3/creative-practice-art-design-and-communication/ual": {
+    "message": "The criterion-based grade for Unit 3 determines the Diploma grade and Unit 6 determines the Extended Diploma grade: Pass, Merit or Distinction. Pass the other required units. There are no numerical exam boundaries.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0024/630834/UAL-Level-3-Diploma-and-Extended-Diploma-in-Creative-Practice-v6.1.pdf#page=54",
+      "external": true
+    }
+  },
+  "level-3/performing-and-production-arts/ual": {
+    "message": "The criterion-based grade for Unit 8 determines the Diploma grade and Unit 12 determines the Extended Diploma grade: Pass, Merit or Distinction. Pass the other required units. There are no numerical exam boundaries.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0043/488599/L3_Diploma_and_Extended_Diploma_In_Performing_and_Production_Arts-Accessible.pdf#page=56",
+      "external": true
+    }
+  },
+  "level-3/fashion-business-and-retail/ual": {
+    "message": "The Diploma grade is the Unit 8 grade (Pass, Merit or Distinction). The Extended Diploma combines the criterion-based Unit 12 and 13 grades at 40% and 60% using UAL’s table, yielding Pass, High Pass, Merit, High Merit or Distinction. These are unit-grade combinations, not raw mark thresholds.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0018/621504/UAL-Level-3-Diploma-and-Extended-Diploma-in-Fashion-Business-and-Retail-2026.pdf#page=70",
+      "external": true
+    }
+  },
+  "level-3/music-performance-and-production/ual": {
+    "message": "The Diploma grade is the Unit 8 grade (Pass, Merit or Distinction). The Extended Diploma combines the criterion-based Unit 12 and 13 grades at 40% and 60% using UAL’s table, yielding Pass, High Pass, Merit, High Merit or Distinction. These are unit-grade combinations, not raw mark thresholds.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0031/625369/UAL-Level-3-Diploma-and-Extended-Diploma-in-Music-Performance-and-Production-v3.2.pdf#page=69",
+      "external": true
+    }
+  },
+  "level-3/foundation-diploma-in-art-and-design/ual": {
+    "message": "Pass all required units. The criterion-based grade for Unit 3 (Consolidating Practice) determines the whole Level 3 Foundation Diploma grade of Pass, Merit or Distinction, even though Unit 3 is at Level 4. There is no numerical boundaries table.",
+    "action": {
+      "label": "Official UAL qualification specification",
+      "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/485854/UAL-Levels-3-Foundation-Diploma-in-Art-and-Design-specification-v4.pdf#page=40",
+      "external": true
+    }
+  }
+}
