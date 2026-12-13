@@ -16,6 +16,8 @@ import { findContentType } from "@/lib/subjectContent";
 import { getPastPapers } from "@/lib/paperCatalog";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
+import { getGradeBoundarySeries } from "@/lib/gradeBoundarySeries";
+import { GradeBoundarySeriesTable } from "@/components/pastpapers/GradeBoundarySeriesTable";
 import { ManageGradeBoundariesLink } from "@/components/pastpapers/ManageGradeBoundariesLink";
 import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
 import { PastPapersView } from "@/components/pastpapers/PastPapersView";
@@ -92,6 +94,7 @@ export default async function SubjectContentPage({
   const gradeBoundaryDocs = isGradeBoundaries
     ? await getGradeBoundaryDocs(level, subject, board)
     : [];
+  const gradeBoundarySeries = isGradeBoundaries ? getGradeBoundarySeries(level, subject, board) : undefined;
   const revisionNotes = isRevisionNotes
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
@@ -233,6 +236,7 @@ export default async function SubjectContentPage({
               />
             </div>
           )}
+          {gradeBoundarySeries && <GradeBoundarySeriesTable series={gradeBoundarySeries} />}
           {gradeBoundaryDocs.length > 0 ? (
             <div className="mt-6 flex flex-col gap-2">
               {gradeBoundaryDocs.map((doc, i) => (
@@ -253,13 +257,13 @@ export default async function SubjectContentPage({
                 </a>
               ))}
             </div>
-          ) : (
+          ) : !gradeBoundarySeries ? (
             <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
               <p className="text-sm text-secondary">
                 Grade boundaries for {subjectName} are coming soon.
               </p>
             </div>
-          )}
+          ) : null}
         </>
       ) : (
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">

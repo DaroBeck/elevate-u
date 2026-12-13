@@ -23,6 +23,7 @@ import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
 import { contentTypes } from "@/lib/subjectContent";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
+import { getGradeBoundarySeries } from "@/lib/gradeBoundarySeries";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { getContentOverviewBlocks } from "@/lib/contentOverviewStore";
 import {
@@ -177,11 +178,9 @@ export default async function SubjectBoardPage({
   // Link straight to a sole document; use the listing for multiple documents.
   const boundaryDocs = gradeBoundaryDocs.filter((doc) => doc.url.trim());
   const gradeBoundariesHref =
-    boundaryDocs.length === 1
-      ? boundaryDocs[0].url
-      : boundaryDocs.length > 1
-        ? `/${level}/${subject}/${board}/grade-boundaries`
-        : undefined;
+    getGradeBoundarySeries(level, subject, board) || boundaryDocs.length > 1
+      ? `/${level}/${subject}/${board}/grade-boundaries`
+      : boundaryDocs[0]?.url;
 
   const chips: SpecChip[] = [
     ...specChips.map((chip) => ({ ...chip, kind: "link" as const })),
