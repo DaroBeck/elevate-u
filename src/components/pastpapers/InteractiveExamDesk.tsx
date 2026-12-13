@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download, PenLine, Pause, Play, Square, Type } from "lucide-react";
 import { advanceClock, choices, clockLeft, examDocumentHref, isExamExtraPercent, pilotArchive, readyClock, type ExamEdition } from "@/lib/examDesk";
 import { emptyResponse, hasExamResponse, isExamQuestionAnswered, newExamWork, parseExamWork, type ExamResponse, type ExamWork } from "@/lib/examDeskWork";
+import { storeDeskProgress } from "@/lib/paperChecklist";
 import { ExamMarkup } from "./ExamMarkup";
 import { ExamCalculator } from "./ExamCalculator";
 import { ExtraTimePicker } from "./ExtraTimePicker";
@@ -22,6 +23,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
   const [original,setOriginal]=useState<Uint8Array<ArrayBuffer>>();
   const live=useRef<ExamWork|null>(null),heading=useRef<HTMLHeadingElement>(null);
   const state=work??newExamWork(exam), clock=state.clock, remaining=clockLeft(clock,now);
+  const workReady = work !== null;
   const finished=clock.status==="finished"||(clock.status==="running"&&remaining===0);
   const active=exam.questions.find(q=>q.number===state.active);
   const documentPage=page||active?.page||1;
@@ -53,6 +55,18 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
     return ()=>{window.clearInterval(timer);window.removeEventListener("focus",update);document.removeEventListener("visibilitychange",update);};
   },[clock.status,finished]);
 
+  useEffect(() => {
+    if (!workReady) return;
+    const status = clock.status;
+    if (status === "running" && clock.deadline !== null) {
+      const deadline = clock.deadline;
+      storeDeskProgress(exam.id, finished ? { finishedAt: deadline } : { deadline });
+    } else {
+      // A checked state can also be recovered when reopening a finished pre-checklist desk.
+      storeDeskProgress(exam.id, status === "finished" ? { finishedAt: 1 } : {});
+    }
+  }, [workReady, clock, exam.id, finished]);
+
   function save(next:ExamWork){
     live.current=next;setWork(next);
     try{const data=JSON.stringify(next);if(data.length>4_000_000)throw new Error("Storage full");localStorage.setItem(storageKey,data);}
@@ -61,7 +75,13 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
   function timer(action:"start"|"pause"|"finish"){
     if(!live.current||(action==="start"&&extraInvalid))return;
     // eslint-disable-next-line react-hooks/purity -- called only by clock control events
-    const time=Date.now();setNow(time);save({...live.current,clock:advanceClock(live.current.clock,action,time)});setFinishConfirm(false);
+    const time=Date.now();
+    const previous = live.current.clock;
+    const next = advanceClock(previous, action, time);
+    if (previous.status !== "finished" && next.status === "finished") {
+      storeDeskProgress(exam.id, { finishedAt: previous.deadline !== null && previous.deadline <= time ? previous.deadline : time });
+    }
+    setNow(time);save({...live.current,clock:next});setFinishConfirm(false);
   }
   function go(question:number){
     if(!live.current)return;

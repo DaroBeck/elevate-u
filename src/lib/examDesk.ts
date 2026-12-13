@@ -24,9 +24,13 @@ const pilotEditions: ExamEdition[] = [
 
 export function getExamEdition(id: string) { return pilotEditions.find((exam) => exam.id === id); }
 
-export function examDeskHref(storageKey: string, questionUrl?: string) {
+export function examDeskEditionForPaper(storageKey: string, questionUrl?: string) {
   if (storageKey !== "igcse/biology/cambridge" || !questionUrl) return undefined;
-  const exam = pilotEditions.find((entry) => entry.source === questionUrl);
+  return pilotEditions.find((entry) => entry.source === questionUrl);
+}
+
+export function examDeskHref(storageKey: string, questionUrl?: string) {
+  const exam = examDeskEditionForPaper(storageKey, questionUrl);
   return exam ? "/exam-desk/" + exam.id : undefined;
 }
 

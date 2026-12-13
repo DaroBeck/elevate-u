@@ -7,6 +7,7 @@ import { paperTimerSeconds, secondsRemaining } from "@/lib/paperPractice";
 import { pastPaperKey, type PastPaper } from "@/lib/pastPapers";
 import { officialPaperLink, type StudySubject } from "@/lib/studyWorkspace";
 import { examDeskHref } from "@/lib/examDesk";
+import { notifyChecklistChanged, paperAttemptKey, storeAutomaticCompletions } from "@/lib/paperChecklist";
 import { PaperDocumentPane, type PaperDocument } from "./PaperDocumentPane";
 
 import { PracticeClock } from "./PracticeClock";
@@ -81,7 +82,8 @@ export function TimedPaperSession({
   onRemember?: (started: boolean) => void;
 }) {
   const deskLink = examDeskEnabled ? examDeskHref(storageKey, paper.questionPaper) : undefined;
-  const key = `elevateu:paper-attempt:${storageKey}:${pastPaperKey(paper)}`;
+  const paperKey = pastPaperKey(paper);
+  const key = paperAttemptKey(storageKey, paperKey);
   const titleId = useId();
   const notesId = useId();
   const timerId = useId();
@@ -142,9 +144,15 @@ export function TimedPaperSession({
   function saveAttempt(next: Attempt) {
     setAttempt(next);
     try {
-      if (next === empty) localStorage.removeItem(key);
-      else localStorage.setItem(key, JSON.stringify(next));
-      onRemember?.(next.endsAt !== null);
+      if (next === empty) {
+        const finishedAt = attempt.finishedAt ?? (expired ? attempt.endsAt : null);
+        if (finishedAt !== null) storeAutomaticCompletions(storageKey, { [paperKey]: finishedAt });
+        localStorage.removeItem(key);
+      } else {
+        localStorage.setItem(key, JSON.stringify(next));
+      }
+      if (next.finishedAt !== attempt.finishedAt || next.endsAt !== attempt.endsAt || next.pausedMs !== attempt.pausedMs) notifyChecklistChanged();
+      onRemember?.(next.endsAt !== null && next.finishedAt === null);
     } catch {
       setStorageFailed(true);
     }

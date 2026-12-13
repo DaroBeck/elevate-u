@@ -6,6 +6,7 @@ export type ArchiveFilters = {
   variant: string;
   qualification?: "as-level" | "a-level";
   order: "newest" | "oldest";
+  query?: string;
 };
 
 const sessionMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -146,9 +147,25 @@ export function archivePaperGroup(paper: PastPaper, storageKey?: string): string
   return `${modular ? "Unit" : "Paper"} ${Number(number)}${regional ? "R" : ""}`;
 }
 
+export function paperMatchesSearch(paper: PastPaper, query: string, storageKey?: string): boolean {
+  let rest = query.toLowerCase();
+  const text = [paper.title, paper.group, archivePaperGroup(paper, storageKey), paper.code,
+    paper.session, paper.year, paper.variant, paper.modificationLabel, paper.qualificationLevel]
+    .filter(Boolean).join(" ").toLowerCase();
+  // “Paper 1” must not match Paper 2 just because the year includes a 1.
+  const component = /\b(paper|unit|component|section)\s*(\d+[a-z]?)\b/g;
+  const components = [...text.matchAll(component)].map((m) => m[1] + m[2]);
+  if ([...rest.matchAll(component)].some((m) => !components.includes(m[1] + m[2]))) return false;
+  rest = rest.replace(component, " ");
+  const words = rest.match(/[a-z0-9]+/g) ?? [];
+  const compactCode = (paper.code ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return words.every(word => text.includes(word) || compactCode.includes(word));
+}
+
 export function filterArchive(papers: PastPaper[], filters: ArchiveFilters, storageKey?: string, profile?: ArchiveFamilyProfile): PastPaper[] {
   const direction = filters.order === "oldest" ? 1 : -1;
   return papers.filter((paper) =>
+    (!filters.query || paperMatchesSearch(paper, filters.query, storageKey)) &&
     (!filters.group || archivePaperGroup(paper, storageKey) === filters.group) &&
     (!filters.year || archiveSittingKey(paper) === filters.year || /^\d{4}$/.test(filters.year) && archiveYearKey(paper) === filters.year) &&
     (!filters.qualification || paper.qualificationLevel === filters.qualification) &&
@@ -236,6 +253,7 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
       variant: available.some((p) => archiveTier(p, profile) === variant) ? variant : "",
       ...(selectedLevel ? { qualification: selectedLevel } : {}),
       order: params.get("sort") === "oldest" ? "oldest" : "newest",
+      ...(params.get("q")?.trim() ? { query: params.get("q")!.trim().slice(0, 100) } : {}),
     },
   };
 }
@@ -253,6 +271,7 @@ export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, fam
     session: filters.year,
     qualification: filters.qualification ?? "",
     sort: filters.order === "oldest" ? "oldest" : "",
+    q: filters.query?.trim().slice(0, 100) ?? "",
   };
   for (const [key, value] of Object.entries(changes)) {
     if (next.searchParams.get(key) === value) continue;
