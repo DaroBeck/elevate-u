@@ -149,3 +149,15 @@ test("IB assessment editions retain different written papers and coursework", ()
   assert.equal(getCourseOverview("ib", "literature-and-performance", "sl")?.[0].assessments[0].minutes, 105);
   assert.equal(getCourseOverview("ib", "world-religions", "sl")?.[0].assessments[0].marks, 27);
 });
+
+test("UK classics and citizenship courses retain exact paper choices and level", () => {
+  const [ancient] = getCourseOverview("gcse","ancient-history","ocr")!;
+  assert.deepEqual(ancient.assessments.map(p=>p.marks),[105,105]);
+  assert.deepEqual(ancient.options?.map(g=>g.choices.length),[3,3]);
+  assert.deepEqual(getCourseOverview("gcse","classical-greek","ocr")?.map(v=>v.id),["greek-through-2027","greek-from-2028"]);
+  assert.deepEqual(getCourseOverview("as-level","latin","ocr")?.[0].assessments.map(p=>p.code),["H043/01","H043/02"]);
+  assert.deepEqual(getCourseOverview("a-level","classical-greek","ocr")?.[0].assessments.map(p=>p.minutes),[105,75,120,120]);
+  assert.deepEqual(getCourseOverview("gcse","citizenship-studies","ocr")?.[0].assessments.map(p=>p.marks),[50,100,50]);
+  assert.deepEqual(getCourseOverview("gcse","citizenship-studies","edexcel")?.[0].assessments.map(p=>p.marks),[80,80]);
+  assert.equal(getCourseOverview("gcse","psychology","edexcel")?.[0].options?.[0].choices.length,5);
+});

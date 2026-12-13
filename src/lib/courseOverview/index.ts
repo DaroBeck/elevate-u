@@ -51,6 +51,7 @@ import { ibSystemsSocietyAndHealth } from "./ibSystemsSocietyAndHealth";
 import { ibRemainingArtsAndDesign } from "./ibRemainingArtsAndDesign";
 import { ibAnthropologyAndWorldReligions } from "./ibAnthropologyAndWorldReligions";
 import { ibSchoolBased } from "./ibSchoolBased";
+import { ukClassicsCitizenship } from "./ukClassicsCitizenship";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
@@ -70,6 +71,7 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...cambridgeAsA,
   ...ocrGcseOverviews,
   ...ocrGcseCoursework,
+  ...ukClassicsCitizenship,
   ...ocrGcseHumanities,
   ...ibCoreAndArts,
   ...ibSystemsSocietyAndHealth,
