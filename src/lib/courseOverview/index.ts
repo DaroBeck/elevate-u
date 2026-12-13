@@ -44,6 +44,7 @@ import oxfordWave3 from "./oxford-wave3.json";
 import { pearsonGcseScience } from "./pearsonGcseScience";
 import { ocrGcseSocialScience } from "./ocrGcseSocialScience";
 import { pearsonGcseMore } from "./pearsonGcseMore";
+import { ocrGcseHumanities } from "./ocrGcseHumanities";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
@@ -62,6 +63,7 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...aqaSixthFormOverviews,
   ...cambridgeAsA,
   ...ocrGcseOverviews,
+  ...ocrGcseHumanities,
   ...pearsonWave2,
   ...vocationalMathsOverviews,
   ...vocationalScienceOverviews,
