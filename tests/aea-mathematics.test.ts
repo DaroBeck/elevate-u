@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getCourseOverview } from "../src/lib/courseOverview";
+import { getGradeBoundarySeries } from "../src/lib/gradeBoundarySeries";
+import { gradeForScore } from "../src/lib/pastPapers";
 import { getPastPapers } from "../src/lib/paperCatalog";
 import { getSpecificationDocs } from "../src/lib/specifications";
 import { examBoardsFor, level3MenuSubjects, resolveSubjectForLevel } from "../src/lib/subjects";
@@ -35,4 +37,28 @@ test("Pearson's AEA series separate actual sittings, current and legacy papers, 
     real[0].questionPaper + "#page=33");
   assert.ok(archive.papers.flatMap(p => [p.questionPaper, p.markScheme, p.examinerReport, ...(p.extras?.map(e => e.url) ?? [])].filter(Boolean))
     .every(u => new URL(u!).hostname === "qualifications.pearson.com" && !u!.includes("/secure/")));
+});
+
+test("AEA grade boundaries preserve both specifications, real sittings and unavailable marks", () => {
+  const series = getGradeBoundarySeries(level, subject, board)!;
+  assert.equal(series.scope, "qualification");
+  assert.deepEqual(series.grades, ["Distinction", "Merit"]);
+  assert.deepEqual(series.sittings.filter(s => "marks" in s).length, 20);
+  for (const [date, code, marks] of [
+    ["June 2026", "9811", [66, 43]], ["October 2020", "9811", [57, 37]], ["June 2008", "9801", [72, 54]],
+  ] as const) {
+    const row = series.sittings.find(s => s.sitting === date);
+    assert.ok(row && "marks" in row);
+    assert.equal(row.entryCode, code);
+    assert.deepEqual(row.marks, marks);
+    assert.equal(new URL(row.source).hostname, "qualifications.pearson.com");
+  }
+  assert.ok(series.sittings.filter(row => "unavailable" in row).every(row => !("marks" in row)));
+  const archive = getPastPapers(level, subject, board)!;
+  const p = archive.papers.find(paper => paper.session === "June 2025")!;
+  assert.equal(gradeForScore(77, p.gradeBoundaries), "Distinction");
+  assert.equal(gradeForScore(54, p.gradeBoundaries), "Merit");
+  assert.equal(gradeForScore(53, p.gradeBoundaries), "Unclassified");
+  assert.equal(archive.papers.filter(paper => paper.kind === "past" && Boolean(paper.gradeBoundaries)).length, 17);
+  assert.equal(archive.papers.filter(paper => paper.extras?.some(extra => extra.label === "Pearson worked solutions")).length, 2);
 });

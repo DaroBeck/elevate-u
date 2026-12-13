@@ -1,0 +1,260 @@
+[
+  {
+    "route": "level-3/aea-mathematics/edexcel",
+    "series": {
+      "title": "Pearson Edexcel AEA Mathematics",
+      "code": "9811 / 9801",
+      "maxMark": 100,
+      "grades": [
+        "Distinction",
+        "Merit"
+      ],
+      "sittings": [
+        {
+          "sitting": "June 2026",
+          "entryCode": "9811",
+          "maxMark": 100,
+          "marks": [
+            66,
+            43
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/grade-boundaries-june-2026-advanced-extension-award.pdf#page=3"
+        },
+        {
+          "sitting": "June 2025",
+          "entryCode": "9811",
+          "maxMark": 100,
+          "marks": [
+            77,
+            54
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/grade-boundaries-june-2025-advanced-extension-award.pdf#page=3"
+        },
+        {
+          "sitting": "June 2024",
+          "entryCode": "9811",
+          "maxMark": 100,
+          "marks": [
+            72,
+            48
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/grade-boundaries-june-2024-advanced-extension-award.pdf#page=3"
+        },
+        {
+          "sitting": "June 2023",
+          "entryCode": "9811",
+          "maxMark": 100,
+          "marks": [
+            65,
+            43
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/2306-aea-subject-grade-boundaries.pdf#page=3"
+        },
+        {
+          "sitting": "June 2022",
+          "entryCode": "9811",
+          "maxMark": 100,
+          "marks": [
+            50,
+            33
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/2206-aea-subject-grade-boundaries.pdf#page=3"
+        },
+        {
+          "sitting": "June 2021",
+          "unavailable": "No summer exam sat; no exam grade boundaries."
+        },
+        {
+          "sitting": "October 2020",
+          "entryCode": "9811",
+          "maxMark": 100,
+          "marks": [
+            57,
+            37
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/grade-boundaries-october-2020-aea.pdf#page=3"
+        },
+        {
+          "sitting": "June 2020",
+          "unavailable": "No summer exam sat. The October sitting has its own boundaries."
+        },
+        {
+          "sitting": "June 2019",
+          "entryCode": "9811",
+          "maxMark": 100,
+          "marks": [
+            70,
+            50
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1906%20AEA%20Grade%20Boundaries%20v1.pdf#page=3"
+        },
+        {
+          "sitting": "June 2018",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            70,
+            51
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1806-aea-grade-boundaries1.pdf#page=3"
+        },
+        {
+          "sitting": "June 2017",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            82,
+            65
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1706-aea-grade-boundaries-v1.pdf#page=3"
+        },
+        {
+          "sitting": "June 2016",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            73,
+            55
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1606_AEA_Grade_Boundaries_Final.pdf#page=3"
+        },
+        {
+          "sitting": "June 2015",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            70,
+            54
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1506-AEA-Grade-Boundaries.pdf#page=3"
+        },
+        {
+          "sitting": "June 2014",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            68,
+            48
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1406_AEA_Grade_Boundaries.pdf#page=3"
+        },
+        {
+          "sitting": "June 2013",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            70,
+            51
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/AEA-composite-1306.pdf#page=3"
+        },
+        {
+          "sitting": "June 2012",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            75,
+            56
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1206-AEA-Grade-Boundaries.pdf#page=1"
+        },
+        {
+          "sitting": "June 2011",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            70,
+            50
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1106-AEA-Grade-Boundaries.pdf#page=1"
+        },
+        {
+          "sitting": "June 2010",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            81,
+            63
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1006-AEA-Grade-Boundaries-(Home-and-Int).pdf#page=1"
+        },
+        {
+          "sitting": "June 2009",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            69,
+            51
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/0906-AEA-Grade-Boundaries.pdf#page=1"
+        },
+        {
+          "sitting": "June 2008",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            72,
+            54
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/333915_9801_Publication_AEA_Mathematics_rep_20080807_.pdf#page=9",
+          "sourceLabel": "Pearson examiner report"
+        },
+        {
+          "sitting": "June 2007",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            68,
+            49
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/314473_9801_AEA_Mathematics_rep_20070809.pdf#page=6",
+          "sourceLabel": "Pearson examiner report"
+        },
+        {
+          "sitting": "June 2006",
+          "unavailable": "This paper is available, but its overall boundaries could not be verified from a Pearson source."
+        },
+        {
+          "sitting": "June 2003",
+          "entryCode": "9801",
+          "maxMark": 100,
+          "marks": [
+            70,
+            50
+          ],
+          "scale": "raw",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/319760_AEA_Maths_Subject_Examiners_Report_Jun_03.pdf#page=7",
+          "sourceLabel": "Pearson examiner report"
+        }
+      ],
+      "scale": "raw",
+      "scope": "qualification",
+      "boardName": "Pearson Edexcel",
+      "summaryPdf": "/grade-boundaries/pearson-edexcel-level-3/aea-mathematics-2003-2026.pdf",
+      "notes": [
+        "These are raw overall marks out of 100. Marks below Merit are Unclassified.",
+        "Current specification: 9811 since 2019. Earlier papers use 9801.",
+        "June 2020 and June 2021 had no summer exam. October 2020 was a separate sitting."
+      ]
+    }
+  }
+]

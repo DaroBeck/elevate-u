@@ -29,6 +29,24 @@
         {
           "label": "Formulae and statistical tables",
           "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        },
+        {
+          "label": "Pearson worked solutions",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/teaching-and-learning-materials/2506-aea-mathematics-june-2025-marked-worked-solutions-pdf.pdf"
+        }
+      ],
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 77
+        },
+        {
+          "grade": "Merit",
+          "min": 54
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
         }
       ]
     },
@@ -52,6 +70,24 @@
         {
           "label": "Formulae and statistical tables",
           "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        },
+        {
+          "label": "Pearson worked solutions",
+          "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/teaching-and-learning-materials/2406-aea-mathematics-june-2024-marked-worked-solutions-pdf.pdf"
+        }
+      ],
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 72
+        },
+        {
+          "grade": "Merit",
+          "min": 48
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
         }
       ]
     },
@@ -76,6 +112,20 @@
           "label": "Formulae and statistical tables",
           "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
         }
+      ],
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 65
+        },
+        {
+          "grade": "Merit",
+          "min": 43
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
       ]
     },
     {
@@ -98,6 +148,20 @@
         {
           "label": "Formulae and statistical tables",
           "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
+        }
+      ],
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 50
+        },
+        {
+          "grade": "Merit",
+          "min": 33
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
         }
       ]
     },
@@ -122,6 +186,20 @@
           "label": "Formulae and statistical tables",
           "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
         }
+      ],
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 57
+        },
+        {
+          "grade": "Merit",
+          "min": 37
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
       ]
     },
     {
@@ -141,6 +219,20 @@
           "label": "Formulae and statistical tables",
           "url": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2018/specification-and-sample-assessment-materials/pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf"
         }
+      ],
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 70
+        },
+        {
+          "grade": "Merit",
+          "min": 50
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
       ]
     },
     {
@@ -155,7 +247,21 @@
       "legacy": true,
       "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20180628.pdf",
       "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20180815.pdf",
-      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20180815.pdf"
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20180815.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 70
+        },
+        {
+          "grade": "Merit",
+          "min": 51
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2017,
@@ -169,7 +275,21 @@
       "legacy": true,
       "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20170816.pdf",
       "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20170816.pdf",
-      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20170710.pdf"
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20170710.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 82
+        },
+        {
+          "grade": "Merit",
+          "min": 65
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2016,
@@ -183,7 +303,21 @@
       "legacy": true,
       "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20160817.pdf",
       "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20160817.pdf",
-      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20160630.pdf"
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20160630.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 73
+        },
+        {
+          "grade": "Merit",
+          "min": 55
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2015,
@@ -197,7 +331,21 @@
       "legacy": true,
       "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20150625.pdf",
       "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20150812.pdf",
-      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20150812.pdf"
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20150812.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 70
+        },
+        {
+          "grade": "Merit",
+          "min": 54
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2014,
@@ -211,7 +359,21 @@
       "legacy": true,
       "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/Mark-scheme-Paper-1-June-2014.pdf",
       "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/Examiner-report-Paper-1-June-2014.pdf",
-      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/Question-paper-Paper-1-June-2014.pdf"
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/Question-paper-Paper-1-June-2014.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 68
+        },
+        {
+          "grade": "Merit",
+          "min": 48
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2013,
@@ -225,7 +387,21 @@
       "legacy": true,
       "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20130625.pdf",
       "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20130815.pdf",
-      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20130815.pdf"
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20130815.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 70
+        },
+        {
+          "grade": "Merit",
+          "min": 51
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2012,
@@ -239,7 +415,21 @@
       "legacy": true,
       "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20120816.pdf",
       "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20120626.pdf",
-      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20120816.pdf"
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20120816.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 75
+        },
+        {
+          "grade": "Merit",
+          "min": 56
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2011,
@@ -253,7 +443,21 @@
       "legacy": true,
       "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20110627.pdf",
       "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20110708.pdf",
-      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20110817.pdf"
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20110817.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 70
+        },
+        {
+          "grade": "Merit",
+          "min": 50
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2010,
@@ -267,7 +471,21 @@
       "legacy": true,
       "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_pef_20100818.pdf",
       "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_msc_20100714.pdf",
-      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20100630.pdf"
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20100630.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 81
+        },
+        {
+          "grade": "Merit",
+          "min": 63
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2009,
@@ -281,7 +499,21 @@
       "legacy": true,
       "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/AEA-9801-01-que-20090624.pdf",
       "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_AEA_Maths_rep_20090820_UA021532.pdf",
-      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_AEA_Maths_msc_20090717_UA021532.pdf"
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_AEA_Maths_msc_20090717_UA021532.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 69
+        },
+        {
+          "grade": "Merit",
+          "min": 51
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2008,
@@ -295,7 +527,21 @@
       "legacy": true,
       "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_rms_20080807.pdf",
       "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/9801_01_que_20080625.pdf",
-      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/333915_9801_Publication_AEA_Mathematics_rep_20080807_.pdf"
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/333915_9801_Publication_AEA_Mathematics_rep_20080807_.pdf",
+      "gradeBoundaries": [
+        {
+          "grade": "Distinction",
+          "min": 72
+        },
+        {
+          "grade": "Merit",
+          "min": 54
+        },
+        {
+          "grade": "Unclassified",
+          "min": 0
+        }
+      ]
     },
     {
       "year": 2006,

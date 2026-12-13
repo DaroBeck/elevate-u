@@ -13,6 +13,11 @@ export const aeaMathematicsQualification = {
   subject: "AEA Mathematics",
   board: { code: "edexcel", name: "Edexcel" },
   syllabusCode: "9811",
-  docs: [{ label: "Pearson Edexcel AEA Mathematics specification (9811)", url: aeaMathematicsSpecification }],
+  docs: [
+    { label: "Pearson Edexcel AEA Mathematics specification (9811)", url: aeaMathematicsSpecification },
+    { label: "Pearson formulae and statistical tables booklet", url: base + "pearson-edexcel-a-level-gce-in-mathematics-formulae-book.pdf" },
+    { label: "Pearson’s guide to AEA Mathematics", url: "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/aea-qualifications.html" },
+    { label: "Legacy 9801 guidance for students and centres", url: "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/136296_uk_quals_aea_9801_ri_spms_25978.PDF#page=16" },
+  ],
   source: aeaMathematicsSource,
 };
