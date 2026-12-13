@@ -147,3 +147,42 @@ test("reviewed catalogue lists active routes, retains regional cohorts and exclu
   assert.match(getSpecificationDocs("a-level","urdu","cambridge")[0].label,/9866/);
   assert.match(getSpecificationDocs("gcse","religious-studies","ocr")[1].label,/J125/);
 });
+
+test("official download buttons replace course-page fallbacks for WJEC and legacy T Levels", () => {
+  const routes = [
+    ["level-2", "event-operations", "wjec"],
+    ["level-2", "global-business-communication-german", "wjec"],
+    ["level-2", "global-business-communication-spanish", "wjec"],
+    ["level-2", "tourism-vocational-award", "wjec"],
+    ["level-3", "t-level-building-services-engineering-for-construction-legacy-cohort", "city-and-guilds"],
+    ["level-3", "t-level-onsite-construction-legacy-cohort", "city-and-guilds"],
+    ["level-3", "t-level-design-surveying-and-planning-for-construction-legacy-cohort", "edexcel"],
+    ["level-3", "t-level-digital-production-design-and-development-legacy-cohort", "edexcel"],
+    ...["digital-business-services", "digital-support-services", "education-and-early-years",
+      "health", "healthcare-science", "science"].map(s => ["level-3", `t-level-${s}-legacy-cohort`, "ncfe"]),
+  ];
+  for (const [level, subject, board] of routes) {
+    const [primary] = getSpecificationDocs(level, subject, board);
+    assert.match(primary?.url ?? "", /\.pdf(?:[?#]|$)/i, subject);
+    assert.match(primary?.label ?? "", /specification/i, subject);
+  }
+  for (const level of ["as-level", "a-level"]) {
+    const docs = getSpecificationDocs(level, "life-and-health-sciences", "ccea");
+    assert.match(docs[0].url, /Standard_2\.pdf$/);
+    assert.ok(!docs.some(d => d.url.endsWith("Standard_0.pdf")));
+  }
+  for (const level of ["sl", "hl"]) {
+    const docs = getSpecificationDocs("ib", "history", level);
+    assert.match(docs[0].url, /history-guide\.pdf$/);
+    assert.match(docs[1].url, /history-guide-en-2028\.pdf$/);
+    assert.ok(!docs.some(d => d.url.includes("xmltwo.ibo.org")));
+  }
+});
+
+test("regional Cambridge syllabus links lead to the public year selector", async () => {
+  const { getQualificationNote } = await import("../src/lib/currentQualifications");
+  const docs = getSpecificationDocs("as-level", "urdu", "cambridge");
+  assert.match(docs[0].label, /Cambridge syllabus downloads/);
+  assert.match(docs[0].url, /learning\.cambridgeinternational\.org\/classroom\/course\//);
+  assert.match(getQualificationNote("as-level","urdu","cambridge")?.text ?? "", /select the syllabus for your exam year/);
+});
