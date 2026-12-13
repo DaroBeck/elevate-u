@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, Bookmark, BookmarkMinus, Compass, NotebookPen, P
 import { useState } from "react";
 import { levelLabels, type Level } from "@/lib/subjects";
 import { studyResumeHref } from "@/lib/studyWorkspace";
+import { StudySubjectPicker } from "./StudySubjectPicker";
 import { toggleStudySubject, useStudy } from "./studyStorage";
 
 const browseLevels = [
@@ -23,6 +24,7 @@ export function MySubjects() {
   const { subjects, recent } = useStudy();
   const latest = recent[0];
   const [status, setStatus] = useState("");
+  const [browseLevel, setBrowseLevel] = useState<Level | null>(null);
 
   return (
     <div className="space-y-9 sm:space-y-11">
@@ -102,7 +104,7 @@ export function MySubjects() {
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent"><Bookmark className="size-5" aria-hidden="true" /></span>
             <div>
               <p className="font-semibold">No saved subjects yet</p>
-              <p className="mt-1 text-sm leading-relaxed text-secondary">Choose a qualification below, pick a subject and exam board, then select <strong>Pin to My Subjects</strong>.</p>
+              <p className="mt-1 text-sm leading-relaxed text-secondary">Choose a qualification below, pick a subject and exam board, then select <strong>Add this subject</strong>.</p>
             </div>
           </div>
         )}
@@ -117,18 +119,19 @@ export function MySubjects() {
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {browseLevels.map(([level, description]) => (
             <li key={level}>
-              <Link href={"/" + level} className="group flex h-full min-h-16 items-center justify-between gap-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-2.5 hover:border-accent/50 hover:bg-accent/8">
+              <button type="button" aria-haspopup="dialog" onClick={() => setBrowseLevel(level)} className="group flex h-full min-h-16 w-full items-center justify-between gap-3 text-left rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-2.5 hover:border-accent/50 hover:bg-accent/8">
                 <span>
                   <span className="block text-sm font-bold">{levelLabels[level]}</span>
                   <span className="mt-0.5 block text-xs text-secondary">{description}</span>
                 </span>
                 <ArrowRight className="size-4 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" aria-hidden="true" />
-              </Link>
+              </button>
             </li>
           ))}
         </ul>
         <p className="mt-4 text-sm text-secondary">Looking for another subject? <Link href="/search" className="font-semibold text-accent hover:underline">Search all subjects</Link>.</p>
       </section>
+      {browseLevel && <StudySubjectPicker key={browseLevel} level={browseLevel} saved={subjects} onClose={() => setBrowseLevel(null)} onAdd={subject => setStatus(subject.name + " added to My Subjects.")} />}
     </div>
   );
 }

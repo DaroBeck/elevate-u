@@ -106,11 +106,18 @@ export function filterArchive(papers: PastPaper[], filters: ArchiveFilters): Pas
 
 export const extraTimeOptions = [0, 25, 50] as const;
 
+export function parseExtraTime(value: string): number | null {
+  const text = value.trim().replace(",", ".");
+  if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
+  const percentage = Number(text);
+  return Number.isFinite(percentage) && percentage >= 0 && percentage <= 200 ? percentage : null;
+}
+
 export function paperTimerSeconds(publishedMinutes: number | undefined, customMinutes: string, extraPercent: number): number {
   const hasPublishedTime = typeof publishedMinutes === "number" && Number.isFinite(publishedMinutes) && publishedMinutes > 0 && publishedMinutes <= 600;
   const minutes = hasPublishedTime ? publishedMinutes : Number(customMinutes);
   if (!Number.isFinite(minutes) || minutes < 1 || minutes > 600 || (!hasPublishedTime && !Number.isInteger(minutes))) return 0;
-  const extra = extraTimeOptions.some((option) => option === extraPercent) ? extraPercent : 0;
+  const extra = Number.isFinite(extraPercent) && extraPercent >= 0 && extraPercent <= 200 ? extraPercent : 0;
   return Math.round(minutes * 60 * (100 + extra) / 100);
 }
 

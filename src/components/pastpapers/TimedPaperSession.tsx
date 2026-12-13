@@ -1,15 +1,31 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, BookOpen, Clock3, Columns2, Download, FileText, PanelLeft, X } from "lucide-react";
+import { ArrowDown, ArrowLeftRight, ArrowUpRight, BookOpen, Columns2, Download, FileText, PanelLeft, Pause, Play, Square, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { extraTimeOptions, formatClock, paperTimerSeconds, secondsRemaining } from "@/lib/paperPractice";
+import { paperTimerSeconds, secondsRemaining } from "@/lib/paperPractice";
 import { pastPaperKey, type PastPaper } from "@/lib/pastPapers";
 import { officialPaperLink, type StudySubject } from "@/lib/studyWorkspace";
 import { examDeskHref } from "@/lib/examDesk";
 import { PaperDocumentPane, type PaperDocument } from "./PaperDocumentPane";
 
-type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number };
+import { PracticeClock } from "./PracticeClock";
+import { ExtraTimePicker } from "./ExtraTimePicker";
+
+type DocumentLayout = { order: string[]; split: boolean; swapped: boolean };
+const defaultLayout: DocumentLayout = {order: [], split: false, swapped: false};
+function loadLayout(key: string): DocumentLayout {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? "null");
+    if (saved && Array.isArray(saved.order)) return {
+      order: saved.order.slice(0, 40).filter((url: unknown): url is string => typeof url === "string"),
+      split: saved.split === true, swapped: saved.swapped === true,
+    };
+  } catch { /* Browsers may disable storage. */ }
+  return defaultLayout;
+}
+
+type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number; totalSeconds?: number; pausedMs?: number };
 const empty: Attempt = { endsAt: null, finishedAt: null, answers: "" };
 
 function loadAttempt(key: string): Attempt {
@@ -18,7 +34,12 @@ function loadAttempt(key: string): Attempt {
     if (saved && typeof saved.answers === "string" &&
         (saved.endsAt === null || Number.isFinite(saved.endsAt)) &&
         (saved.finishedAt === null || Number.isFinite(saved.finishedAt))) {
-      return saved;
+      return {
+        endsAt: saved.endsAt, finishedAt: saved.finishedAt, answers: saved.answers,
+        extraPercent: Number.isFinite(saved.extraPercent) && saved.extraPercent >= 0 && saved.extraPercent <= 200 ? saved.extraPercent : undefined,
+        totalSeconds: Number.isFinite(saved.totalSeconds) && saved.totalSeconds > 0 && saved.totalSeconds <= 108000 ? saved.totalSeconds : undefined,
+        pausedMs: Number.isFinite(saved.pausedMs) && saved.pausedMs >= 0 && saved.pausedMs <= 108000000 ? saved.pausedMs : undefined,
+      };
     }
   } catch {
     // Storage may be unavailable, or the saved attempt may be damaged.
@@ -70,10 +91,12 @@ export function TimedPaperSession({
   const [storageFailed, setStorageFailed] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [customMinutes, setCustomMinutes] = useState("");
-  const [extraPercent, setExtraPercent] = useState(0);
-  const [split, setSplit] = useState(false);
+  const [extraPercent, setExtraPercent] = useState<number | null>(0);
+  const [confirmFinish, setConfirmFinish] = useState(false);
+  const layoutKey = key + ":layout";
+  const [layout, setLayout] = useState(() => loadLayout(layoutKey));
   const hasPublishedTime = paperTimerSeconds(paper.durationMinutes, "", 0) > 0;
-  const duration = paperTimerSeconds(paper.durationMinutes, customMinutes, extraPercent);
+  const duration = extraPercent === null ? 0 : paperTimerSeconds(paper.durationMinutes, customMinutes, extraPercent);
   const question = paper.questionPaper && publicDoc(paper.assessmentType === "free-response" ? "Free-response questions" : "Question paper", paper.questionPaper);
   const allDocuments = new Map<string, PaperDocument>();
   if (question) allDocuments.set(question.url, question);
@@ -81,16 +104,22 @@ export function TimedPaperSession({
     const doc = publicDoc(extra.label, extra.url);
     if (doc && !allDocuments.has(doc.url)) allDocuments.set(doc.url, doc);
   }
-  const documents = [...allDocuments.values()];
+  const documents = [...new Set([...layout.order, ...allDocuments.keys()])].flatMap((url) => {
+    const doc = allDocuments.get(url);
+    return doc ? [doc] : [];
+  });
   const supporting = question ? documents.filter((doc) => doc.url !== question.url) : [];
-  const splitActive = split && Boolean(question) && supporting.length > 0;
+  const splitActive = layout.split && Boolean(question) && supporting.length > 0;
   const markScheme = paper.markScheme && publicDoc(paper.markSchemeLabel ?? (paper.assessmentType === "free-response" ? "Scoring guidelines" : "Mark scheme"), paper.markScheme);
   const examinerReport = paper.examinerReport && publicDoc("Examiner’s report", paper.examinerReport);
-  const remaining = attempt.endsAt === null ? duration :
-    secondsRemaining(attempt.endsAt, attempt.finishedAt ?? now);
+  const remaining = attempt.endsAt === null ? duration : attempt.pausedMs === undefined ?
+    secondsRemaining(attempt.endsAt, attempt.finishedAt ?? now) : Math.ceil(attempt.pausedMs / 1000);
   const expired = attempt.endsAt !== null && remaining === 0 && attempt.finishedAt === null;
   const complete = attempt.finishedAt !== null || expired;
-  const running = attempt.endsAt !== null && !complete;
+  const paused = attempt.endsAt !== null && !complete && attempt.pausedMs !== undefined;
+  const running = attempt.endsAt !== null && !complete && !paused;
+  const total = attempt.endsAt === null ? duration : attempt.totalSeconds ?? Math.max(remaining, paperTimerSeconds(paper.durationMinutes, "", attempt.extraPercent ?? 0));
+  const clockState = complete ? "finished" : paused ? "paused" : running ? "running" : "ready";
 
   useEffect(() => {
     if (dialog.current && !dialog.current.open) dialog.current.showModal();
@@ -122,11 +151,43 @@ export function TimedPaperSession({
   }
 
   function start() {
-    if (!duration) return;
+    if (!duration || extraPercent === null) return;
     const started = Date.now();
     setNow(started);
-    saveAttempt({ ...attempt, extraPercent, endsAt: started + duration * 1000 });
+    saveAttempt({ ...attempt, extraPercent, totalSeconds: duration, endsAt: started + duration * 1000, finishedAt: null, pausedMs: undefined });
   }
+
+  function pauseOrResume() {
+    const time = Date.now();
+    if (attempt.endsAt === null || complete) return;
+    setNow(time);
+    if (paused && attempt.pausedMs !== undefined) {
+      saveAttempt({ ...attempt, totalSeconds: total, endsAt: time + attempt.pausedMs, pausedMs: undefined });
+    } else {
+      const left = Math.max(0, attempt.endsAt - time);
+      if (left) saveAttempt({ ...attempt, totalSeconds: total, pausedMs: left });
+    }
+  }
+
+  function saveLayout(next: DocumentLayout) {
+    setLayout(next);
+    try { localStorage.setItem(layoutKey, JSON.stringify(next)); } catch { /* Optional preference. */ }
+  }
+
+  function reorder(from: string, to: string) {
+    const order = documents.map(doc => doc.url);
+    const source = order.indexOf(from), destination = order.indexOf(to);
+    if (source < 0 || destination < 0 || source === destination) return;
+    order.splice(source, 1);
+    order.splice(destination, 0, from);
+    saveLayout({ ...layout, order });
+  }
+
+  const panes = splitActive && question ? [
+    { label: "Main document", docs: [question] },
+    { label: "Supporting documents", docs: supporting },
+  ] : [{ label: "Main document", docs: documents }];
+  if (panes.length === 2 && layout.swapped) panes.reverse();
 
   function download() {
     const blob = new Blob(
@@ -164,9 +225,13 @@ export function TimedPaperSession({
                 <a href={"#" + timerId} onClick={(event) => { event.preventDefault(); document.getElementById(timerId)?.focus(); }} className="inline-flex items-center gap-1 text-xs font-semibold text-accent lg:hidden">
                   Timer <ArrowDown className="size-3.5" aria-hidden="true" />
                 </a>
+                {splitActive && <button type="button" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
+                  onClick={() => saveLayout({ ...layout, swapped: !layout.swapped })}>
+                  <ArrowLeftRight className="size-4" aria-hidden="true" /> Swap panes
+                </button>}
                 {supporting.length > 0 && (
                   <button type="button" aria-pressed={splitActive} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
-                    onClick={() => setSplit(!splitActive)}>
+                    onClick={() => saveLayout({ ...layout, split: !splitActive })}>
                     {splitActive ? <PanelLeft className="size-4" aria-hidden="true" /> : <Columns2 className="size-4" aria-hidden="true" />}
                     {splitActive ? "Single view" : "Split view"}
                   </button>
@@ -175,21 +240,15 @@ export function TimedPaperSession({
             </div>
             {documents.length > 0 && (
               <div className={`grid min-h-0 flex-1 gap-2.5 ${splitActive ? "xl:grid-cols-2 lg:grid-rows-2 xl:grid-rows-1" : ""}`}>
-                <PaperDocumentPane label="Main document" documents={splitActive && question ? [question] : documents} />
-                {splitActive && <PaperDocumentPane label="Supporting documents" documents={supporting} />}
+                {panes.map(pane => <PaperDocumentPane key={pane.label} label={pane.label} documents={pane.docs} onReorder={reorder} />)}
               </div>
             )}
           </div>
 
           <aside aria-label="Timer and paper resources" className="min-w-0 space-y-4 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
             <section id={timerId} tabIndex={-1} aria-label="Practice timer" className={card + " space-y-3 p-4 focus-visible:outline-accent"}>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-secondary">
-                <span className="inline-flex items-center gap-1.5"><Clock3 className="size-4 text-accent" aria-hidden="true" />{hasPublishedTime ? `${paper.durationMinutes} min standard` : "Custom timer"}</span>
-                {paper.maxMarks && <span>{paper.maxMarks} marks</span>}
-              </div>
-              <div className="rounded-lg border border-[var(--surface-border)] bg-primary px-2 py-3 text-center font-mono text-3xl font-semibold tabular-nums" role="timer" aria-label="Time remaining">
-                {duration || attempt.endsAt !== null ? formatClock(remaining) : "–:–:–"}
-              </div>
+              <PracticeClock remaining={remaining} total={total} state={clockState}
+                detail={[hasPublishedTime ? `${paper.durationMinutes} min standard` : "Custom base time", paper.maxMarks ? `${paper.maxMarks} marks` : ""].filter(Boolean).join(" · ")} />
               {attempt.endsAt === null ? (
                 <>
                   {!hasPublishedTime && (
@@ -200,12 +259,7 @@ export function TimedPaperSession({
                       <span>Check the time on the paper’s front cover.</span>
                     </label>
                   )}
-                  <label className="grid gap-1 text-xs text-secondary">
-                    Extra time
-                    <select value={extraPercent} onChange={(event) => setExtraPercent(Number(event.target.value))} className={selectClass}>
-                      {extraTimeOptions.map((percent) => <option key={percent} value={percent}>{percent ? `+${percent}%` : "No extra time"}</option>)}
-                    </select>
-                  </label>
+                  <ExtraTimePicker initial={extraPercent ?? 0} value={extraPercent} onChange={setExtraPercent} />
                   <button type="button" disabled={!duration} className="min-h-11 w-full rounded-lg bg-accent px-4 py-2 text-sm font-bold text-primary disabled:opacity-50" onClick={start}>Start timer</button>
                 </>
               ) : (
@@ -213,14 +267,29 @@ export function TimedPaperSession({
                   {Boolean(attempt.extraPercent) && <p className="text-xs font-medium text-accent">+{attempt.extraPercent}% extra time applied</p>}
                   <p className="text-xs leading-relaxed text-secondary" role="status">
                     {expired ? "Time is up. Your saved answers are available below." :
-                      complete ? "Attempt finished. Download or mark your answers below." : "The timer keeps running if you close this view."}
+                      complete ? "Attempt finished. Download or mark your answers below." : paused ? "Pause is saved. Pick up here whenever you’re ready." : "The clock keeps running if you close without pausing."}
                   </p>
-                  {running ? (
-                    <button type="button" className={secondaryButton + " w-full"} onClick={() => saveAttempt({ ...attempt, finishedAt: Date.now() })}>Finish attempt</button>
+                  {!complete ? (
+                    <div className="grid grid-cols-2 gap-2">
+                      <button type="button" className={secondaryButton + " inline-flex items-center justify-center gap-1.5 bg-accent/12 text-accent"} onClick={pauseOrResume}>
+                        {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}{paused ? "Resume" : "Pause"}
+                      </button>
+                      <button type="button" className={secondaryButton + " inline-flex items-center justify-center gap-1.5"} onClick={() => setConfirmFinish(true)}>
+                        <Square className="size-3.5" aria-hidden="true" /> Finish
+                      </button>
+                    </div>
                   ) : (
                     <button type="button" className={secondaryButton + " w-full"} onClick={() => setConfirmReset(true)}>New attempt</button>
                   )}
                 </>
+              )}
+              {confirmFinish && !complete && (
+                <div className="space-y-2 text-sm" role="alert">
+                  <p>Finish now and unlock the marking resources?</p>
+                  <button type="button" className="mr-3 font-semibold text-accent underline"
+                    onClick={() => { saveAttempt({ ...attempt, finishedAt: Date.now() }); setConfirmFinish(false); }}>Finish attempt</button>
+                  <button type="button" className="text-secondary underline" onClick={() => setConfirmFinish(false)}>Keep working</button>
+                </div>
               )}
               {confirmReset && (
                 <div className="space-y-2 text-sm" role="alert">
@@ -233,9 +302,13 @@ export function TimedPaperSession({
 
             <div className="grid gap-2">
               {deskLink && <Link href={deskLink} className={resourceClass + " border-accent/45 text-accent"} onClick={() => dialog.current?.close()}><BookOpen className="size-4" aria-hidden="true" />Open Interactive Exam Desk</Link>}
-              {markScheme && <ResourceLink url={markScheme.url}>{markScheme.label}</ResourceLink>}
-              {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
-              {question && <ResourceLink url={question.url}>{question.inline ? "View PDF in browser" : "Open question paper in browser"}</ResourceLink>}
+              {(markScheme || examinerReport) && <div className={card + " grid gap-2 p-3"}>
+                <p className="text-xs font-semibold text-secondary">After the attempt</p>
+                {complete ? <>
+                  {markScheme && <ResourceLink url={markScheme.url}>{markScheme.label}</ResourceLink>}
+                  {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
+                </> : <p className="text-xs leading-relaxed text-secondary">Finish to open the marking resources here. They’re also available in the archive.</p>}
+              </div>}
               {subject && (
                 <Link href={subject.path} className={resourceClass} onClick={() => dialog.current?.close()}>
                   <BookOpen className="size-4 shrink-0 text-accent" aria-hidden="true" />{subject.name} resources

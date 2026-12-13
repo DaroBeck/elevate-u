@@ -33,6 +33,17 @@ test("timer preserves elapsed time through pause, resume and finish",()=>{
   assert.equal(advanceClock(finish,"start",100000),finish);
   assert.equal(advanceClock(resume,"pause",9e7).status,"finished");
 });
+test("decimal extra time and legacy saved clocks survive re-opening the desk",()=>{
+  const preferred=readyClock(45,12.5);
+  assert.equal(preferred.total,3038);
+  assert.equal(parseExamWork(JSON.stringify({...newExamWork(mcq),clock:preferred}),mcq).clock.extraPercent,12.5);
+  const largest=readyClock(45,200);
+  assert.equal(parseExamWork(JSON.stringify({...newExamWork(mcq),clock:largest}),mcq).clock.total,8100);
+  const legacy=readyClock(45,25);
+  delete legacy.extraPercent;
+  assert.equal(parseExamWork(JSON.stringify({...newExamWork(mcq),clock:legacy}),mcq).clock.total,3375);
+});
+
 test("local work limits restores to valid questions and tracks a meaningful answer",()=>{
   const work=newExamWork(mcq);
   const parsed=parseExamWork(JSON.stringify({...work,active:999,responses:{

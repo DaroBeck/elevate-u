@@ -37,11 +37,15 @@ export function examDocumentHref(exam: ExamEdition, page: number, question?: Exa
 }
 
 export const choices = ["A", "B", "C", "D"] as const;
-export const allowances = [0, 25, 50] as const;
-export type ExamClock = { status: "ready" | "running" | "paused" | "finished"; total: number; remaining: number; deadline: number | null };
+export const maxExamExtraPercent = 200;
+export function isExamExtraPercent(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= maxExamExtraPercent;
+}
+export type ExamClock = { status: "ready" | "running" | "paused" | "finished"; total: number; remaining: number; deadline: number | null; extraPercent?: number };
 export function readyClock(minutes: number, extra = 0): ExamClock {
-  const total = Math.round(minutes * 60 * (1 + (allowances.some((percent)=> percent === extra) ? extra : 0) / 100));
-  return {status:"ready",total,remaining:total,deadline:null};
+  const extraPercent = isExamExtraPercent(extra) ? extra : 0;
+  const total = Math.round(minutes * 60 * (1 + extraPercent / 100));
+  return {status:"ready",total,remaining:total,deadline:null,extraPercent};
 }
 export function clockLeft(clock: ExamClock, now: number) {
   return clock.status === "running" && clock.deadline !== null ? Math.min(clock.total,Math.max(0, Math.ceil((clock.deadline-now)/1000))) : clock.remaining;

@@ -1,20 +1,36 @@
 "use client";
 
-import { ArrowUpRight, FileText } from "lucide-react";
-import { useId, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, GripVertical } from "lucide-react";
+import { useId, useRef, useState } from "react";
 
 export type PaperDocument = { label: string; url: string; inline: boolean };
 
-export function PaperDocumentPane({ documents, label }: { documents: PaperDocument[]; label: string }) {
+export function PaperDocumentPane({ documents, label, onReorder }: {
+  documents: PaperDocument[]; label: string; onReorder: (from: string, to: string) => void;
+}) {
   const id = useId();
   const [requestedUrl, setRequestedUrl] = useState(documents[0]?.url);
   const [opened, setOpened] = useState(() => new Set([documents[0]?.url]));
+  const dragged = useRef<string | null>(null);
+  const [over, setOver] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState("");
   const active = Math.max(0, documents.findIndex((doc) => doc.url === requestedUrl));
+  const tabControl = "grid size-8 shrink-0 place-items-center rounded-md border border-[var(--surface-border)] text-secondary hover:text-accent disabled:opacity-35";
 
   function choose(index: number) {
-    const url = documents[index].url;
-    setRequestedUrl(url);
-    setOpened((prev) => new Set([...prev, url]));
+    const item = documents[index];
+    if (!item) return;
+    setRequestedUrl(item.url);
+    setOpened((prev) => new Set([...prev, item.url]));
+  }
+
+  function move(from: string, to: string) {
+    if (from === to) return;
+    const source = documents.find(doc => doc.url === from);
+    const index = documents.findIndex(doc => doc.url === to);
+    if (!source || index < 0) return;
+    onReorder(from, to);
+    setFeedback(`${source.label} moved to position ${index + 1} of ${documents.length}.`);
   }
 
   return (
@@ -22,42 +38,72 @@ export function PaperDocumentPane({ documents, label }: { documents: PaperDocume
       <div role="tablist" aria-label={label + " tabs"} className="flex shrink-0 gap-1 overflow-x-auto border-b border-[var(--surface-border)] p-1.5">
         {documents.map((doc, index) => (
           <button key={doc.url} type="button" id={`${id}-tab-${index}`} role="tab" aria-selected={active === index}
-            aria-controls={`${id}-panel-${index}`} tabIndex={active === index ? 0 : -1}
-            className={`min-h-9 shrink-0 rounded-lg px-3 text-xs font-semibold ${active === index ? "bg-accent/15 text-accent" : "text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground"}`}
+            aria-controls={`${id}-panel-${index}`} tabIndex={active === index ? 0 : -1} draggable={documents.length > 1}
+            className={`inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg border border-transparent px-2.5 text-xs font-semibold ${active === index ? "bg-accent/15 text-accent" : "text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground"} ${over === doc.url ? "border-accent" : ""}`}
             onClick={() => choose(index)}
+            onDragStart={(event) => {
+              if (documents.length < 2) return;
+              dragged.current = doc.url;
+              event.dataTransfer.setData("text/plain", doc.label);
+              event.dataTransfer.effectAllowed = "move";
+            }}
+            onDragOver={(event) => {
+              if (!dragged.current || dragged.current === doc.url) return;
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "move";
+              setOver(doc.url);
+            }}
+            onDragLeave={() => setOver(null)}
+            onDragEnd={() => { dragged.current = null; setOver(null); }}
+            onDrop={(event) => {
+              if (!dragged.current) return;
+              event.preventDefault();
+              move(dragged.current, doc.url);
+              dragged.current = null; setOver(null);
+            }}
             onKeyDown={(event) => {
               const target = event.key === "ArrowRight" ? (index + 1) % documents.length :
                 event.key === "ArrowLeft" ? (index + documents.length - 1) % documents.length :
                   event.key === "Home" ? 0 : event.key === "End" ? documents.length - 1 : null;
               if (target === null) return;
               event.preventDefault();
-              choose(target);
-              document.getElementById(`${id}-tab-${target}`)?.focus();
+              if (event.altKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+                const next = index + (event.key === "ArrowLeft" ? -1 : 1);
+                if (documents[next]) move(doc.url, documents[next].url);
+              } else {
+                choose(target);
+                document.getElementById(`${id}-tab-${target}`)?.focus();
+              }
             }}>
+            {documents.length > 1 && <GripVertical className="size-3.5 shrink-0 cursor-grab opacity-65" aria-hidden="true" />}
             {doc.label}
           </button>
         ))}
       </div>
+      <p role="status" aria-live="polite" className="sr-only">{feedback}</p>
       {documents.map((doc, index) => (
         <div key={doc.url} role="tabpanel" id={`${id}-panel-${index}`} aria-labelledby={`${id}-tab-${index}`}
           hidden={active !== index} className="min-h-0 flex-1 [&:not([hidden])]:flex [&:not([hidden])]:flex-col">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-[var(--surface-border)] bg-primary px-2.5 py-1.5">
+            <a href={doc.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${doc.label} in browser`}
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-accent/10 px-2.5 text-xs font-bold text-accent hover:bg-accent/20 hover:underline">
+              <ArrowUpRight className="size-4" aria-hidden="true" />{doc.inline ? "Open PDF in browser" : "Open document in browser"}
+            </a>
+            {documents.length > 1 && <div role="group" aria-label="Reorder selected tab" className="flex gap-1">
+              <button type="button" className={tabControl} aria-label="Move selected tab left" title="Move selected tab left" disabled={index === 0}
+                onClick={() => move(doc.url, documents[index - 1].url)}><ArrowLeft className="size-4" aria-hidden="true" /></button>
+              <button type="button" className={tabControl} aria-label="Move selected tab right" title="Move selected tab right" disabled={index === documents.length - 1}
+                onClick={() => move(doc.url, documents[index + 1].url)}><ArrowRight className="size-4" aria-hidden="true" /></button>
+            </div>}
+          </div>
           {doc.inline ? (
-            <>
-              <div className="relative min-h-[48dvh] flex-1 bg-[var(--surface-strong)] lg:min-h-0">
-                {opened.has(doc.url) && <iframe src={doc.url} title={label + ": " + doc.label} className="absolute inset-0 block h-full w-full border-0" referrerPolicy="no-referrer" />}
-              </div>
-              <div className="flex shrink-0 items-center justify-between gap-2 px-3 py-2 text-xs text-secondary">
-                <span>Preview not showing?</span>
-                <a href={doc.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-accent hover:underline">
-                  Open this PDF <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </>
+            <div className="relative min-h-[48dvh] flex-1 bg-[var(--surface-strong)] lg:min-h-0">
+              {(active === index || opened.has(doc.url)) && <iframe src={doc.url} title={label + ": " + doc.label} className="absolute inset-0 block h-full w-full border-0" referrerPolicy="no-referrer" />}
+            </div>
           ) : (
-            <div className="grid min-h-48 flex-1 content-center justify-items-center gap-2 p-5 text-center">
+            <div className="grid min-h-32 flex-1 content-center justify-items-center gap-2 p-5 text-center">
               <FileText className="size-6 text-accent" aria-hidden="true" />
               <p className="text-sm text-secondary">This resource opens on the exam board’s site.</p>
-              <a href={doc.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-accent hover:underline">Open {doc.label} ↗</a>
             </div>
           )}
         </div>

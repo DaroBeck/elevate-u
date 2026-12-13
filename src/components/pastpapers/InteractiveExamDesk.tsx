@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Clock3, Download, PenLine, Pause, Play, Square, Type } from "lucide-react";
-import { advanceClock, allowances, choices, clockLeft, examDocumentHref, pilotArchive, readyClock, type ExamEdition } from "@/lib/examDesk";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download, PenLine, Pause, Play, Square, Type } from "lucide-react";
+import { advanceClock, choices, clockLeft, examDocumentHref, isExamExtraPercent, pilotArchive, readyClock, type ExamEdition } from "@/lib/examDesk";
 import { emptyResponse, hasExamResponse, isExamQuestionAnswered, newExamWork, parseExamWork, type ExamResponse, type ExamWork } from "@/lib/examDeskWork";
-import { formatClock } from "@/lib/paperPractice";
 import { ExamMarkup } from "./ExamMarkup";
 import { ExamCalculator } from "./ExamCalculator";
+import { ExtraTimePicker } from "./ExtraTimePicker";
+import { PracticeClock } from "./PracticeClock";
 
 const surface="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]";
 const button="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold hover:border-accent disabled:opacity-45";
@@ -17,6 +18,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
   const [work,setWork]=useState<ExamWork|null>(null),[now,setNow]=useState(Date.now),[storageError,setStorageError]=useState(false);
   const [page,setPage]=useState(0),[showSheet,setShowSheet]=useState(false),[finishConfirm,setFinishConfirm]=useState(false);
   const [exportOpen,setExportOpen]=useState(false),[exporting,setExporting]=useState(false),[notice,setNotice]=useState("");
+  const [extraInvalid,setExtraInvalid]=useState(false);
   const [original,setOriginal]=useState<Uint8Array<ArrayBuffer>>();
   const live=useRef<ExamWork|null>(null),heading=useRef<HTMLHeadingElement>(null);
   const state=work??newExamWork(exam), clock=state.clock, remaining=clockLeft(clock,now);
@@ -27,7 +29,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
   const response=active?(state.responses[active.number]??emptyResponse):emptyResponse;
   const totalAnswered=exam.questions.filter(q=>isExamQuestionAnswered(q,state.responses[q.number])).length;
   const hasWork=exam.questions.some(q=>hasExamResponse(state.responses[q.number]));
-  const extra=Math.round(100*(clock.total/(exam.minutes*60)-1));
+  const extra=clock.extraPercent??Math.round(100*(clock.total/(exam.minutes*60)-1));
 
   useEffect(()=>{
     let active = true;
@@ -57,7 +59,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
     catch{setStorageError(true);}
   }
   function timer(action:"start"|"pause"|"finish"){
-    if(!live.current)return;
+    if(!live.current||(action==="start"&&extraInvalid))return;
     // eslint-disable-next-line react-hooks/purity -- called only by clock control events
     const time=Date.now();setNow(time);save({...live.current,clock:advanceClock(live.current.clock,action,time)});setFinishConfirm(false);
   }
@@ -158,17 +160,16 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
 
         <aside className="order-first min-w-0 space-y-3 lg:order-last lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto" aria-label="Exam controls">
           <div className={surface+" overflow-hidden"}>
-            <div className="border-b border-accent/15 bg-gradient-to-br from-accent/20 via-accent/8 to-transparent p-4">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent"><Clock3 className="size-4" aria-hidden="true"/>Time left</p>
-              <p role="timer" aria-label="Time remaining" className="mt-2 font-mono text-4xl font-semibold tabular-nums">{formatClock(remaining)}</p>
-              <p className="mt-1 text-xs text-secondary">of {formatClock(clock.total)}{extra? ` · +${extra}% extra time`:""}</p>
-              <progress aria-label="Time remaining proportion" className="mt-3 h-1.5 w-full accent-accent" value={remaining} max={clock.total}/>
-            </div>
+            <div className="p-3 pb-0"><PracticeClock remaining={remaining} total={clock.total} state={finished?"finished":clock.status}
+              detail={extra?`+${extra}% extra time`:undefined}/></div>
             <div className="space-y-3 p-4">
-              {clock.status==="ready"&&<label className="flex items-center justify-between gap-2 text-sm">Extra time<select aria-label="Extra time" value={extra} disabled={!work} onChange={e=>live.current&&save({...live.current,clock:readyClock(exam.minutes,Number(e.target.value))})} className={button+" bg-primary"}>{allowances.map(n=><option value={n} key={n}>{n?`+${n}%`:"No extra time"}</option>)}</select></label>}
+              {work&&clock.status==="ready"&&<ExtraTimePicker initial={extra} value={extraInvalid?null:extra} onChange={value=>{
+                setExtraInvalid(!isExamExtraPercent(value));
+                if (isExamExtraPercent(value)&&live.current?.clock.status==="ready") save({...live.current,clock:readyClock(exam.minutes,value)});
+              }}/>}
               {finished?<p role="status" className="text-sm font-semibold">{remaining?"Attempt finished.":"Time’s up. Your work is locked and ready to download."}</p>:(
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" disabled={!work} className={accent+" flex-1"} onClick={()=>timer(clock.status==="running"?"pause":"start")}>{clock.status==="running"?<Pause className="size-4" aria-hidden="true"/>:<Play className="size-4" aria-hidden="true"/>}{clock.status==="running"?"Pause":clock.status==="paused"?"Resume":"Start timer"}</button>
+                  <button type="button" disabled={!work||extraInvalid} className={accent+" flex-1"} onClick={()=>timer(clock.status==="running"?"pause":"start")}>{clock.status==="running"?<Pause className="size-4" aria-hidden="true"/>:<Play className="size-4" aria-hidden="true"/>}{clock.status==="running"?"Pause":clock.status==="paused"?"Resume":"Start timer"}</button>
                   <button type="button" disabled={!work||clock.status==="ready"} className={button+" flex-1"} onClick={()=>setFinishConfirm(true)}><Square className="size-3.5" aria-hidden="true"/>Finish</button>
                 </div>
               )}

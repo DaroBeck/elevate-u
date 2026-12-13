@@ -1,4 +1,4 @@
-import { choices, readyClock, type ExamClock, type ExamEdition, type ExamQuestion } from "./examDesk";
+import { choices, isExamExtraPercent, maxExamExtraPercent, readyClock, type ExamClock, type ExamEdition, type ExamQuestion } from "./examDesk";
 import type { ExamMark } from "../components/pastpapers/ExamMarkup";
 
 export type ExamResponse = { answer: string; marks: ExamMark[] };
@@ -27,8 +27,9 @@ export function parseExamWork(raw: string | null, exam: ExamEdition): ExamWork {
     const value = JSON.parse(raw);
     const clock = value?.clock;
     if (clock && ["ready","running","paused","finished"].includes(clock.status) &&
-      isNumberWithin(clock.total, Math.ceil(exam.minutes * 90)) && clock.total >= exam.minutes * 60 &&
+      isNumberWithin(clock.total, readyClock(exam.minutes, maxExamExtraPercent).total) && clock.total >= exam.minutes * 60 &&
       isNumberWithin(clock.remaining, clock.total) &&
+      (clock.extraPercent === undefined || (isExamExtraPercent(clock.extraPercent) && readyClock(exam.minutes, clock.extraPercent).total === clock.total)) &&
       (clock.status === "running" ? isNumberWithin(clock.deadline, 9e15) : clock.deadline === null)) fresh.clock = clock;
     fresh.active = exam.questions.some(q => q.number === value?.active) ? value.active : 0;
     for (const q of exam.questions) {

@@ -41,6 +41,13 @@ function change(update: (current: StudyWorkspace) => StudyWorkspace): boolean {
   } catch { return false; }
 }
 
+export function addStudySubject(subject: StudySubject) {
+  const current = read();
+  if (current.subjects.some(item => item.path === subject.path)) return true;
+  if (current.subjects.length >= 48) return false;
+  return change(state => ({ ...state, subjects: [subject, ...state.subjects] }));
+}
+
 export function toggleStudySubject(subject: StudySubject) {
   return change(s => s.subjects.some(x => x.path === subject.path)
     ? { ...s, subjects: s.subjects.filter(x => x.path !== subject.path) }

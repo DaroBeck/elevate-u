@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { archiveSittingKey, compareArchiveSittings, archiveYearKey, archiveYearLabel, compareTiers, filterArchive, formatClock, hasRecordedScore, paperTimerSeconds, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
+import { archiveSittingKey, compareArchiveSittings, archiveYearKey, archiveYearLabel, compareTiers, filterArchive, formatClock, hasRecordedScore, paperTimerSeconds, parseExtraTime, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
 import { pastPaperKey } from "../src/lib/pastPapers";
 import { combineALevelArchives, getPastPapers, tagPaperQualification } from "../src/lib/paperCatalog";
 
@@ -46,6 +46,15 @@ test("extra time extends a verified or explicitly entered base time, not a guess
   assert.equal(paperTimerSeconds(undefined, "601", 0), 0);
   assert.equal(paperTimerSeconds(undefined, "50.5", 0), 0);
   assert.equal(paperTimerSeconds(45, "", 999), 2700);
+});
+
+test("custom extra time accepts decimals without silently defaulting invalid input", () => {
+  assert.equal(parseExtraTime("37.5"), 37.5);
+  assert.equal(parseExtraTime("12,5"), 12.5);
+  assert.equal(parseExtraTime("0"), 0);
+  assert.equal(parseExtraTime("200"), 200);
+  for (const invalid of ["", "201", "-1", "Infinity", "1e1", "100%"]) assert.equal(parseExtraTime(invalid), null);
+  assert.equal(formatClock(paperTimerSeconds(105, "", 37.5)), "02:24:23");
 });
 
 test("shared links restore public filters without sharing completion data", () => {

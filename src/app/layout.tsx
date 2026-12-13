@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import { Header } from "@/components/header/Header";
+import { SiteHistoryControls } from "@/components/header/SiteHistoryControls";
 import { Footer } from "@/components/layout/Footer";
 import { ClerkProviderGate } from "@/components/providers/ClerkProviderGate";
 import { isClerkConfigured } from "@/lib/clerk";
@@ -44,6 +45,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-primary text-foreground">
         <ClerkProviderGate>
           <Header authEnabled={isClerkConfigured} />
+          <SiteHistoryControls />
           <main className="flex-1">{children}</main>
           <Footer />
         </ClerkProviderGate>
