@@ -240,7 +240,7 @@ export default async function SubjectBoardPage({
               Boolean(pastPapers?.source?.url && pastPapers?.archiveNote);
             const labelText = assessmentOnly ? "Assessment resources" : slug === "past-papers" && level === "ap" ? "Released assessment materials" : label;
             const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline." : description;
-            if (!resources[slug] && !assessmentOnly) {
+            if (!resources[slug] && !assessmentOnly && slug !== "question-bank") {
               return (
                 <div key={slug} className={`${cardStyle} border-white/10 bg-white/[0.02]`}>
                   <div className="flex items-center justify-between gap-2">
@@ -270,6 +270,7 @@ export default async function SubjectBoardPage({
                   />
                 </div>
                 <p className="mt-4 font-bold text-foreground">{labelText}</p>
+                {slug === "question-bank" && <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent">Topic filters preview</span>}
                 <p className="mt-1 text-sm text-secondary">{detail}</p>
               </Link>
             );

@@ -36,6 +36,10 @@ import { getMembershipTier } from "@/lib/membership.server";
 import { currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
 import { CourseView } from "@/components/course/CourseView";
+import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
+import { getCourseOverview } from "@/lib/courseOverview";
+import { buildBankOutline, buildBankPaperFilters } from "@/lib/questionBank";
+import { examBoardSwitchContext } from "@/lib/examBoardSwitch";
 import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
 import { MasteryView } from "@/components/mastery/MasteryView";
 
@@ -104,9 +108,11 @@ export default async function SubjectContentPage({
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
   const course = isCourse ? await getDisplayCourse(level, subject, board) : null;
-  const topicalQuestions = isQuestionBank || isTopicPractice
-    ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), isQuestionBank ? "past-paper" : "original")
+  const topicalQuestions = isTopicPractice
+    ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
     : null;
+  const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
+  const bankSwitcher = isQuestionBank && examBoardSwitchContext(level, subject, board);
 
   const mastery = isSubjectMastery
     ? await getDisplayMastery(level, subject, board)
@@ -178,7 +184,7 @@ export default async function SubjectContentPage({
             ? `${subjectName} — ${contentType.description}`
             : `${examBoard.name} ${levelLabel} ${subjectName} — ${contentType.description}`}
         </p>
-        <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
+        {!isQuestionBank && <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />}
         <SubjectStudyActions subject={studySubject} label={displayLabel} />
       </div>
       <ReportResource target={{ level, subject, board, section: contentType.slug }} />
@@ -194,6 +200,20 @@ export default async function SubjectContentPage({
           initialXp={masteryXp.total}
           signedIn={Boolean(masteryUser)}
         />
+      ) : isQuestionBank ? (
+        <QuestionBankFoundation
+          outlines={buildBankOutline(getCourseOverview(level, subject, board), level, subject, board)}
+          alternateOutlines={bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board), "as-level", subject, board) : []}
+          level={level}
+          hasAs={bankAs}
+          subjectPath={studySubject.path}
+          {...buildBankPaperFilters(getPastPapers(level, subject, board)?.papers ?? [], `${level}/${subject}/${board}`)}
+        >
+          {bankSwitcher && <>
+            <span>Looking for a different exam board?</span>
+            <ExamBoardSwitcher level={level} subject={subject} board={board} section="question-bank" />
+          </>}
+        </QuestionBankFoundation>
       ) : topicalQuestions ? (
         <TopicalQuestionsView
           data={topicalQuestions}
@@ -201,9 +221,7 @@ export default async function SubjectContentPage({
           subjectName={subjectName}
           boardName={level === "ap" ? "" : examBoard.name}
           label={contentType.label}
-          emptyMessage={isQuestionBank
-            ? "Past paper questions will be organised by topic once the paper archive is ready."
-            : "Original exam-style practice questions are coming soon for this course."}
+          emptyMessage="Original exam-style practice questions are coming soon for this course."
         />
       ) : isCourse && course ? (
         <CourseView
