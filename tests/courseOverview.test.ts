@@ -161,3 +161,16 @@ test("UK classics and citizenship courses retain exact paper choices and level",
   assert.deepEqual(getCourseOverview("gcse","citizenship-studies","edexcel")?.[0].assessments.map(p=>p.marks),[80,80]);
   assert.equal(getCourseOverview("gcse","psychology","edexcel")?.[0].options?.[0].choices.length,5);
 });
+
+test("Pearson sixth-form courses distinguish level, specification and optional routes", () => {
+  const biologyA = getCourseOverview("a-level", "biology", "edexcel-a")![0];
+  const biologyB = getCourseOverview("a-level", "biology", "edexcel-b")![0];
+  assert.deepEqual(biologyA.assessments.map(p => p.minutes), [120, 120, 120]);
+  assert.deepEqual(biologyB.assessments.map(p => p.minutes), [105, 105, 150]);
+  assert.deepEqual(biologyB.topics?.[6].assessedIn, ["p1", "p3"]);
+  assert.deepEqual(getCourseOverview("as-level", "physics", "edexcel")![0].assessments.map(p => p.code), ["8PH0/01", "8PH0/02"]);
+  const newTestament = getCourseOverview("a-level", "religious-studies", "edexcel")![0];
+  assert.match(newTestament.options![0].intro, /Christianity cannot be combined/);
+  const chinese = getCourseOverview("a-level", "chinese", "edexcel")![0];
+  assert.deepEqual(chinese.options![0].choices.map(o => o.code), ["9CN0/03M", "9CN0/03C"]);
+});

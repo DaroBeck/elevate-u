@@ -1,0 +1,5415 @@
+{
+  "as-level/biology/edexcel-a": [
+    {
+      "id": "edexcel-8bn0",
+      "name": "AS Level Biology A (Salters-Nuffield)",
+      "code": "8BN0",
+      "summary": "Two externally assessed papers. Practical skills can appear in both written exams.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Lifestyle, Transport, Genes and Health",
+          "code": "8BN0/01",
+          "weight": "50%",
+          "summary": "Topics 1–2.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Development, Plants and the Environment",
+          "code": "8BN0/02",
+          "weight": "50%",
+          "summary": "Topics 3–4.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Lifestyle, Health and Risk",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Transport in mammals",
+            "Cardiovascular disease and risk",
+            "Lipids and carbohydrates"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Genes and Health",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Membranes and transport",
+            "Proteins and enzymes",
+            "DNA and inheritance"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Voice of the Genome",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Cell structure and division",
+            "Differentiation",
+            "Development and genetic effects"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Biodiversity and Natural Resources",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Classification and diversity",
+            "Evolution",
+            "Plant materials and sustainability"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core practicals",
+          "text": "Complete the practical activities in the specification. There is no separate AS Practical Endorsement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/biology-a/2015/specification-and-sample-assessment-materials/9781446930908_GCE2015_AS_BioA_spec.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-a-2015.html"
+        }
+      ]
+    }
+  ],
+  "a-level/biology/edexcel-a": [
+    {
+      "id": "edexcel-9bn0",
+      "name": "A Level Biology A (Salters-Nuffield)",
+      "code": "9BN0",
+      "summary": "Three written exams plus a separately reported Practical Endorsement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "The Natural Environment and Species Survival",
+          "code": "9BN0/01",
+          "weight": "33⅓%",
+          "summary": "Topics 1–6.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Energy, Exercise and Co-ordination",
+          "code": "9BN0/02",
+          "weight": "33⅓%",
+          "summary": "Topics 1–4 and 7–8.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "p3",
+          "label": "General and Practical Applications in Biology",
+          "code": "9BN0/03",
+          "weight": "33⅓%",
+          "summary": "Synoptic questions across the course and practical skills. Includes a question based on a pre-released scientific article.",
+          "minutes": 120,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Lifestyle, Health and Risk",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Transport in mammals",
+            "Cardiovascular disease and risk",
+            "Lipids and carbohydrates"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Genes and Health",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Membranes and transport",
+            "Proteins and enzymes",
+            "DNA and inheritance"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Voice of the Genome",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Cell structure and division",
+            "Differentiation",
+            "Development and genetic effects"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Biodiversity and Natural Resources",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Classification and diversity",
+            "Evolution",
+            "Plant materials and sustainability"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "On the Wild Side",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Ecosystems",
+            "Photosynthesis",
+            "Climate change and evolution"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Immunity, Infection and Forensics",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Immune responses",
+            "Pathogens and prevention",
+            "Forensic evidence and decomposition"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Run for your Life",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Muscles",
+            "Respiration",
+            "Exercise physiology"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Grey Matter",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Nerve signalling",
+            "Vision and the brain",
+            "Animal behaviour and learning"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical Endorsement",
+          "text": "The specification lists 18 core practicals. Practical competency is assessed separately by the centre and does not contribute to the written grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/biology-a/2015/specification-and-sample-assessment-materials/9781446930885-gce2015-a-bioa-spec.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-a-2015.html"
+        }
+      ]
+    }
+  ],
+  "as-level/biology/edexcel-b": [
+    {
+      "id": "edexcel-8bi0",
+      "name": "AS Level Biology B",
+      "code": "8BI0",
+      "summary": "Two externally assessed papers. Practical skills can appear in both written exams.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Cellular Biology and Microbiology",
+          "code": "8BI0/01",
+          "weight": "50%",
+          "summary": "Topics 1–2.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core Physiology and Ecology",
+          "code": "8BI0/02",
+          "weight": "50%",
+          "summary": "Topics 3–4.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Biological Molecules",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Carbohydrates and lipids",
+            "Proteins and enzymes",
+            "DNA and protein synthesis"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Cells, Viruses and Reproduction of Living Things",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Cell structure and division",
+            "Viruses",
+            "Plant and mammalian reproduction"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Classification and Biodiversity",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Classification and phylogeny",
+            "Natural selection",
+            "Measuring and conserving biodiversity"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Exchange and Transport",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Membranes and exchange surfaces",
+            "Circulation",
+            "Plant transport"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core practicals",
+          "text": "Complete the practical activities in the specification. There is no separate AS Practical Endorsement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/biology-b/2015/specification-and-sample-assessment-materials/9781446930915_GCE2015_AS_BioB_spec.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-b-2015.html"
+        }
+      ]
+    }
+  ],
+  "a-level/biology/edexcel-b": [
+    {
+      "id": "edexcel-9bi0",
+      "name": "A Level Biology B",
+      "code": "9BI0",
+      "summary": "Three written exams plus a separately reported Practical Endorsement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Advanced Biochemistry, Microbiology and Genetics",
+          "code": "9BI0/01",
+          "weight": "30%",
+          "summary": "Topics 1–7.",
+          "minutes": 105,
+          "marks": 90
+        },
+        {
+          "id": "p2",
+          "label": "Advanced Physiology, Evolution and Ecology",
+          "code": "9BI0/02",
+          "weight": "30%",
+          "summary": "Topics 1–4 and 8–10.",
+          "minutes": 105,
+          "marks": 90
+        },
+        {
+          "id": "p3",
+          "label": "General and Practical Principles in Biology",
+          "code": "9BI0/03",
+          "weight": "40%",
+          "summary": "Synoptic questions across the course and practical skills.",
+          "minutes": 150,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Biological Molecules",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Carbohydrates and lipids",
+            "Proteins and enzymes",
+            "DNA and protein synthesis"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Cells, Viruses and Reproduction of Living Things",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Cell structure and division",
+            "Viruses",
+            "Plant and mammalian reproduction"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Classification and Biodiversity",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Classification and phylogeny",
+            "Natural selection",
+            "Measuring and conserving biodiversity"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Exchange and Transport",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Membranes and exchange surfaces",
+            "Circulation",
+            "Plant transport"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Energy for Biological Processes",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "ATP",
+            "Photosynthesis",
+            "Aerobic and anaerobic respiration"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Microbiology and Pathogens",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Microbial growth",
+            "Disease transmission and immunity",
+            "Antibiotics"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Modern Genetics",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Genome analysis",
+            "Gene expression",
+            "Genetic technologies"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Origins of Genetic Variation",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Mutation and recombination",
+            "Patterns of inheritance",
+            "Population genetics"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Control Systems",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Neural and hormonal signalling",
+            "Homeostasis",
+            "Plant responses"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Ecosystems",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Population change",
+            "Energy and nutrient cycles",
+            "Succession and conservation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical Endorsement",
+          "text": "The specification lists 16 core practicals. Practical competency is assessed separately by the centre and does not contribute to the written grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/biology-b/2015/specification-and-sample-assessment-materials/9781446930892-gce2015-a-biob-spec.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-b-2015.html"
+        }
+      ]
+    }
+  ],
+  "as-level/economics/edexcel-a": [
+    {
+      "id": "edexcel-8ec0",
+      "name": "AS Level Economics A",
+      "code": "8EC0",
+      "summary": "Two written papers: one on microeconomics and one on macroeconomics.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Introduction to markets and market failure",
+          "code": "8EC0/01",
+          "weight": "50%",
+          "summary": "Assesses Theme 1.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "The UK economy: performance and policies",
+          "code": "8EC0/02",
+          "weight": "50%",
+          "summary": "Assesses Theme 2.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to markets and market failure",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "The nature of economics",
+            "How markets work",
+            "Market failure",
+            "Government intervention"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The UK economy: performance and policies",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Economic performance",
+            "Aggregate demand and supply",
+            "National income",
+            "Growth",
+            "Economic policy"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "No coursework. Quantitative skills account for at least 15% of the marks."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Economics/2015/specification-and-sample-assessment-materials/AS_Econ_A_Spec.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/economics-a-2015.html"
+        }
+      ]
+    }
+  ],
+  "a-level/economics/edexcel-a": [
+    {
+      "id": "edexcel-9ec0",
+      "name": "A Level Economics A",
+      "code": "9EC0",
+      "summary": "Three compulsory written papers, including one that combines microeconomics and macroeconomics.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Markets and business behaviour",
+          "code": "9EC0/01",
+          "weight": "35%",
+          "summary": "Themes 1 and 3.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "The national and global economy",
+          "code": "9EC0/02",
+          "weight": "35%",
+          "summary": "Themes 2 and 4.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "p3",
+          "label": "Microeconomics and macroeconomics",
+          "code": "9EC0/03",
+          "weight": "30%",
+          "summary": "All four themes, in two data-response contexts.",
+          "minutes": 120,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to markets and market failure",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "The nature of economics",
+            "How markets work",
+            "Market failure",
+            "Government intervention"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The UK economy: performance and policies",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Economic performance",
+            "Aggregate demand and supply",
+            "National income",
+            "Growth",
+            "Economic policy"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Business behaviour and the labour market",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Business growth and objectives",
+            "Revenues, costs and profits",
+            "Market structures",
+            "Labour markets",
+            "Government intervention"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "A global perspective",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "International economics",
+            "Poverty and inequality",
+            "Emerging and developing economies",
+            "The financial sector",
+            "The state in the macroeconomy"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "No coursework. Quantitative skills account for at least 20% of the marks."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Economics/2015/specification-and-sample-assessment-materials/A_Level_Econ_A_Spec.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/economics-a-2015.html"
+        }
+      ]
+    }
+  ],
+  "a-level/statistics/edexcel": [
+    {
+      "id": "edexcel-9st0",
+      "name": "A Level Statistics",
+      "code": "9ST0",
+      "summary": "Three compulsory written papers. Statistics in Practice can draw from the whole course.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Data and Probability",
+          "code": "9ST0/01",
+          "weight": "33⅓%",
+          "summary": "Data, probability models, distributions, regression and experimental design.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Statistical Inference",
+          "code": "9ST0/02",
+          "weight": "33⅓%",
+          "summary": "Hypothesis testing, inference, experimental design and effect size.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p3",
+          "label": "Statistics in Practice",
+          "code": "9ST0/03",
+          "weight": "33⅓%",
+          "summary": "Any topic, including the statistical enquiry cycle.",
+          "minutes": 120,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Numerical measures, graphs and diagrams",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Probability",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Population and samples",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Introduction to probability distributions",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Binomial distribution",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Normal distribution",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Correlation and linear regression (except section 7.2)",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Testing for correlation and regression (section 7.2)",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Introduction to hypothesis testing",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Contingency tables",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "One- and two-sample non-parametric tests",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Bayes’ theorem",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Probability distributions",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "13",
+          "title": "Experimental design",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "14",
+          "title": "Sampling, estimates and resampling",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "15",
+          "title": "Hypothesis testing, significance, confidence intervals and power",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "16",
+          "title": "Hypothesis testing for one and two samples",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "17",
+          "title": "Paired tests",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "18",
+          "title": "Exponential and Poisson distributions",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ]
+        },
+        {
+          "number": "19",
+          "title": "Goodness of fit",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "20",
+          "title": "Analysis of variance",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "21",
+          "title": "Effect size",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "number": "SEC",
+          "title": "Statistical enquiry cycle",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Exam materials",
+          "text": "Calculators are allowed. Pearson provides the Statistical Formulae and Tables booklet. No coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/statistics/2017/Specification%20and%20Sample%20assessment%20material/a-level-statistics-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/arabic/edexcel": [
+    {
+      "id": "edexcel-9aa0",
+      "name": "A Level Arabic",
+      "code": "9AA0",
+      "summary": "Three written papers, including listening and independent research. There is no speaking exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Translation into English, reading and research",
+          "code": "9AA0/01",
+          "weight": "40%",
+          "summary": "Translation, reading comprehension and an essay drawing on independently researched subject matter.",
+          "minutes": 150,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Translation and written response to works",
+          "code": "9AA0/02",
+          "weight": "30%",
+          "summary": "Translate into Arabic and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 110
+        },
+        {
+          "id": "p3",
+          "label": "Listening, reading and writing",
+          "code": "9AA0/03",
+          "weight": "30%",
+          "summary": "Listening comprehension plus a response using information from spoken and written material.",
+          "minutes": 135,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in Arab society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Family",
+            "Media",
+            "Social customs research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "2",
+          "title": "Artistic culture in the Arabic-speaking world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Music",
+            "Arab arts",
+            "Celebrations research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "3",
+          "title": "Work and citizenship",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Employment",
+            "Environmental responsibility",
+            "Tourism research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "4",
+          "title": "Political culture in the Arab world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Arab identity",
+            "Contemporary politics",
+            "Pan-Arabism research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Choose one of the four prescribed research subjects; follow its country or region requirement. The research is assessed through the Paper 1 essay, not submitted as coursework."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Arabic/2018/specification-and-sample-assessments/A-level-Arabic-Specification1.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/chinese/edexcel": [
+    {
+      "id": "edexcel-9cn0",
+      "name": "A Level Chinese",
+      "code": "9CN0",
+      "summary": "Two written exams and one speaking assessment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening, reading and translation",
+          "code": "9CN0/01",
+          "weight": "40%",
+          "summary": "Listening and reading across the four themes, plus translation into English.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Written response to works and translation",
+          "code": "9CN0/02",
+          "weight": "30%",
+          "summary": "Translate into Chinese and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 120
+        },
+        {
+          "id": "p3",
+          "label": "Speaking",
+          "code": "9CN0/03M or 9CN0/03C",
+          "weight": "30%",
+          "summary": "A theme-based discussion and a presentation and discussion of the independent research project. The assessment lasts 21–23 minutes, including 5 minutes’ preparation.",
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in contemporary Chinese-speaking societies",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Family",
+            "Education and work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Chinese culture",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Traditions",
+            "Cultural activities"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Evolving Chinese-speaking societies",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Communications and technology",
+            "Economy and environment"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Impact of reform and opening up since 1978",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Urban and social change",
+            "Reform and its consequences"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Research your own chosen question or subject for Paper 3."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chinese/2017/specification-and-sample-assessments/Specification_GCE_A_level_L3_in_Chinese.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Speaking entry",
+          "intro": "Choose the speaking variety at entry. The speaking paper has a separate code for each variety.",
+          "choices": [
+            {
+              "code": "9CN0/03M",
+              "title": "Mandarin"
+            },
+            {
+              "code": "9CN0/03C",
+              "title": "Cantonese"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/french/edexcel": [
+    {
+      "id": "edexcel-9fr0",
+      "name": "A Level French",
+      "code": "9FR0",
+      "summary": "Two written exams and one speaking assessment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening, reading and translation",
+          "code": "9FR0/01",
+          "weight": "40%",
+          "summary": "Listening and reading across the four themes, plus translation into English.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Written response to works and translation",
+          "code": "9FR0/02",
+          "weight": "30%",
+          "summary": "Translate into French and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 120
+        },
+        {
+          "id": "p3",
+          "label": "Speaking",
+          "code": "9FR0/03",
+          "weight": "30%",
+          "summary": "A theme-based discussion and a presentation and discussion of the independent research project. The assessment lasts 21–23 minutes, including 5 minutes’ preparation.",
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in French society",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Family structures",
+            "Education",
+            "Work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Politics and the arts in the French-speaking world",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Music",
+            "Media",
+            "Festivals and traditions"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Immigration and multicultural France",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Contributions of immigration",
+            "Integration",
+            "Public opinion"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "The Occupation and Resistance",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Occupied France",
+            "Vichy",
+            "Resistance"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Research your own chosen question or subject for Paper 3."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2016/Specification%20and%20sample%20assessments/Specification_GCE_A_level_L3_in_French.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/german/edexcel": [
+    {
+      "id": "edexcel-9gn0",
+      "name": "A Level German",
+      "code": "9GN0",
+      "summary": "Two written exams and one speaking assessment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening, reading and translation",
+          "code": "9GN0/01",
+          "weight": "40%",
+          "summary": "Listening and reading across the four themes, plus translation into English.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Written response to works and translation",
+          "code": "9GN0/02",
+          "weight": "30%",
+          "summary": "Translate into German and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 120
+        },
+        {
+          "id": "p3",
+          "label": "Speaking",
+          "code": "9GN0/03",
+          "weight": "30%",
+          "summary": "A theme-based discussion and a presentation and discussion of the independent research project. The assessment lasts 21–23 minutes, including 5 minutes’ preparation.",
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Social development in Germany",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Nature and environment",
+            "Education",
+            "Work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Politics and the arts in the German-speaking world",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Music",
+            "Media",
+            "Festivals and traditions"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Immigration and multicultural Germany",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Benefits of immigration",
+            "Integration",
+            "Public opinion"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "German reunification",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "East German society",
+            "Reunification events",
+            "After reunification"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Research your own chosen question or subject for Paper 3."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2016/Specification%20and%20sample%20assessments/Specification_GCE_A_level_L3_in_German.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/greek/edexcel": [
+    {
+      "id": "edexcel-9gk0",
+      "name": "A Level Greek",
+      "code": "9GK0",
+      "summary": "Three written papers, including listening and independent research. There is no speaking exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Translation into English, reading and research",
+          "code": "9GK0/01",
+          "weight": "40%",
+          "summary": "Translation, reading comprehension and an essay drawing on independently researched subject matter.",
+          "minutes": 150,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Translation and written response to works",
+          "code": "9GK0/02",
+          "weight": "30%",
+          "summary": "Translate into Greek and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 110
+        },
+        {
+          "id": "p3",
+          "label": "Listening, reading and writing",
+          "code": "9GK0/03",
+          "weight": "30%",
+          "summary": "Listening comprehension plus a response using information from spoken and written material.",
+          "minutes": 135,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in Greek society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Relationships and family",
+            "Work",
+            "Education research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "2",
+          "title": "Art and culture in Greece",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Media and popular culture",
+            "Traditions",
+            "Rebetiko research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "3",
+          "title": "Aspects of Cyprus",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Human geography",
+            "Physical geography",
+            "1974–1983 research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "4",
+          "title": "Political and economic developments",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Economy since 2009",
+            "Politics",
+            "Refugees research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Choose one of the four prescribed research subjects; follow its country or region requirement. The research is assessed through the Paper 1 essay, not submitted as coursework."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Greek/2018/specification/A-level-Greek-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/gujarati/edexcel": [
+    {
+      "id": "edexcel-9gu0",
+      "name": "A Level Gujarati",
+      "code": "9GU0",
+      "summary": "Three written papers, including listening and independent research. There is no speaking exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Translation into English, reading and research",
+          "code": "9GU0/01",
+          "weight": "40%",
+          "summary": "Translation, reading comprehension and an essay drawing on independently researched subject matter.",
+          "minutes": 150,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Translation and written response to works",
+          "code": "9GU0/02",
+          "weight": "30%",
+          "summary": "Translate into Gujarati and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 110
+        },
+        {
+          "id": "p3",
+          "label": "Listening, reading and writing",
+          "code": "9GU0/03",
+          "weight": "30%",
+          "summary": "Listening comprehension plus a response using information from spoken and written material.",
+          "minutes": 135,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in Gujarati society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Family patterns",
+            "Employment",
+            "Women in society research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "2",
+          "title": "Media and culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Media",
+            "Popular culture",
+            "Gandhi research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "3",
+          "title": "Contemporary Gujarati society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Internal migration",
+            "Ecology",
+            "Tourism research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "4",
+          "title": "Political culture in Gujarat",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Economic opportunities in Gujarat",
+            "Political and intellectual change"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Choose one of the four prescribed research subjects; follow its country or region requirement. The research is assessed through the Paper 1 essay, not submitted as coursework."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Gujarati/2018/specification-and-sample-assessments/A-level-Gujarati-Specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/italian/edexcel": [
+    {
+      "id": "edexcel-9in0",
+      "name": "A Level Italian",
+      "code": "9IN0",
+      "summary": "Two written exams and one speaking assessment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening, reading and translation",
+          "code": "9IN0/01",
+          "weight": "40%",
+          "summary": "Listening and reading across the four themes, plus translation into English.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Written response to works and translation",
+          "code": "9IN0/02",
+          "weight": "30%",
+          "summary": "Translate into Italian and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 120
+        },
+        {
+          "id": "p3",
+          "label": "Speaking",
+          "code": "9IN0/03",
+          "weight": "30%",
+          "summary": "A theme-based discussion and a presentation and discussion of the independent research project. The assessment lasts 21–23 minutes, including 5 minutes’ preparation.",
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in Italian society",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Family",
+            "Education",
+            "Work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Politics and the arts in Italian-speaking communities",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Music",
+            "Media",
+            "Cultural heritage"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "A changing Italian society",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Benefits of immigration",
+            "Issues related to migration",
+            "North–South divide"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "From Fascism to the present",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Rise of Mussolini",
+            "Fascism in the Second World War",
+            "Republic"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Research your own chosen question or subject for Paper 3."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Italian/2017/specification-and-sample-assessments/Specification_GCE_A_level_L3_in_Italian_August_2016_Draft.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/japanese/edexcel": [
+    {
+      "id": "edexcel-9ja0",
+      "name": "A Level Japanese",
+      "code": "9JA0",
+      "summary": "Three written papers, including listening and independent research. There is no speaking exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Translation into English, reading and research",
+          "code": "9JA0/01",
+          "weight": "40%",
+          "summary": "Translation, reading comprehension and an essay drawing on independently researched subject matter.",
+          "minutes": 150,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Translation and written response to works",
+          "code": "9JA0/02",
+          "weight": "30%",
+          "summary": "Translate into Japanese and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 110
+        },
+        {
+          "id": "p3",
+          "label": "Listening, reading and writing",
+          "code": "9JA0/03",
+          "weight": "30%",
+          "summary": "Listening comprehension plus a response using information from spoken and written material.",
+          "minutes": 135,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changing lives of young people",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Education",
+            "Health and wellbeing",
+            "Family relationships research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "2",
+          "title": "Changing culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Popular culture",
+            "Technology",
+            "Celebrations research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "3",
+          "title": "Changing outlooks on life",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Employment patterns",
+            "Economic stagnation",
+            "Ageing research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "4",
+          "title": "Japan after the 2011 earthquake",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Immediate response",
+            "Reconstruction",
+            "Energy conservation research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Choose one of the four prescribed research subjects; follow its country or region requirement. The research is assessed through the Paper 1 essay, not submitted as coursework."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study either two prescribed literary texts or one prescribed literary text and one prescribed film. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Japanese/2018/specification-and-sample-assessments/a-level-japanese-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/persian/edexcel": [
+    {
+      "id": "edexcel-9pn0",
+      "name": "A Level Persian",
+      "code": "9PN0",
+      "summary": "Three written papers, including listening and independent research. There is no speaking exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Translation into English, reading and research",
+          "code": "9PN0/01",
+          "weight": "40%",
+          "summary": "Translation, reading comprehension and an essay drawing on independently researched subject matter.",
+          "minutes": 150,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Translation and written response to works",
+          "code": "9PN0/02",
+          "weight": "30%",
+          "summary": "Translate into Persian and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 110
+        },
+        {
+          "id": "p3",
+          "label": "Listening, reading and writing",
+          "code": "9PN0/03",
+          "weight": "30%",
+          "summary": "Listening comprehension plus a response using information from spoken and written material.",
+          "minutes": 135,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in contemporary society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Family patterns",
+            "Education",
+            "Youth employment research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "2",
+          "title": "Media and culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Music",
+            "Festivals and traditions",
+            "Online media research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "3",
+          "title": "Aspects of Persian-speaking society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Environment",
+            "Tourism",
+            "Social change"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "4",
+          "title": "Political culture",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "War and migration in the Iranian context"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Choose one of the four prescribed research subjects; follow its country or region requirement. The research is assessed through the Paper 1 essay, not submitted as coursework."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Persian/2018/specification-and-sample-assessments/A-level-Persian-Specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/portuguese/edexcel": [
+    {
+      "id": "edexcel-9pg0",
+      "name": "A Level Portuguese",
+      "code": "9PG0",
+      "summary": "Three written papers, including listening and independent research. There is no speaking exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Translation into English, reading and research",
+          "code": "9PG0/01",
+          "weight": "40%",
+          "summary": "Translation, reading comprehension and an essay drawing on independently researched subject matter.",
+          "minutes": 150,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Translation and written response to works",
+          "code": "9PG0/02",
+          "weight": "30%",
+          "summary": "Translate into Portuguese and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 110
+        },
+        {
+          "id": "p3",
+          "label": "Listening, reading and writing",
+          "code": "9PG0/03",
+          "weight": "30%",
+          "summary": "Listening comprehension plus a response using information from spoken and written material.",
+          "minutes": 135,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in contemporary Portuguese society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Family structures",
+            "Work"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "2",
+          "title": "Politics and arts in Portuguese-speaking countries",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Media",
+            "Music",
+            "Lusofonia research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "3",
+          "title": "Migration",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Immigration and multicultural society",
+            "Emigration since 2000",
+            "Migration research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "4",
+          "title": "How history shaped politics",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Salazar’s dictatorship",
+            "Transition to democracy"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Choose one of the four prescribed research subjects; follow its country or region requirement. The research is assessed through the Paper 1 essay, not submitted as coursework."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Portuguese/2018/specification-and-sample-assessments/A-level-Portugese-Specification1.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/russian/edexcel": [
+    {
+      "id": "edexcel-9ru0",
+      "name": "A Level Russian",
+      "code": "9RU0",
+      "summary": "Two written exams and one speaking assessment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening, reading and translation",
+          "code": "9RU0/01",
+          "weight": "40%",
+          "summary": "Listening and reading across the four themes, plus translation into English.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Written response to works and translation",
+          "code": "9RU0/02",
+          "weight": "30%",
+          "summary": "Translate into Russian and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 120
+        },
+        {
+          "id": "p3",
+          "label": "Speaking",
+          "code": "9RU0/03",
+          "weight": "30%",
+          "summary": "A theme-based discussion and a presentation and discussion of the independent research project. The assessment lasts 21–23 minutes, including 5 minutes’ preparation.",
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Development of Russian society",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Youth",
+            "Education",
+            "Work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Politics and the arts in the Russian-speaking world",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Media",
+            "Popular culture",
+            "Festivals and traditions"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Changes in Moscow or St Petersburg",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Population",
+            "Social problems",
+            "Urban environment"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "The final years of the USSR, 1985–1991",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Perestroika",
+            "Glasnost",
+            "1991 and dissolution"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Research your own chosen question or subject for Paper 3."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Russian/2017/specification-sample-assessments/Specification_GCE_A_level_L3_in_Russian.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/spanish/edexcel": [
+    {
+      "id": "edexcel-9sp0",
+      "name": "A Level Spanish",
+      "code": "9SP0",
+      "summary": "Two written exams and one speaking assessment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Listening, reading and translation",
+          "code": "9SP0/01",
+          "weight": "40%",
+          "summary": "Listening and reading across the four themes, plus translation into English.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Written response to works and translation",
+          "code": "9SP0/02",
+          "weight": "30%",
+          "summary": "Translate into Spanish and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 120
+        },
+        {
+          "id": "p3",
+          "label": "Speaking",
+          "code": "9SP0/03",
+          "weight": "30%",
+          "summary": "A theme-based discussion and a presentation and discussion of the independent research project. The assessment lasts 21–23 minutes, including 5 minutes’ preparation.",
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Development of Spanish society",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Family structures",
+            "Work",
+            "Tourism"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Politics and the arts in the Spanish-speaking world",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Music",
+            "Media",
+            "Festivals and traditions"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Immigration and multicultural Spain",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Contributions",
+            "Integration",
+            "Public opinion"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Franco and the transition to democracy",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Civil War and Franco’s rise",
+            "Dictatorship",
+            "Transition"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Research your own chosen question or subject for Paper 3."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2016/Specification%20and%20sample%20assessments/Specification_GCE_A_level_L3_in_Spanish.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/turkish/edexcel": [
+    {
+      "id": "edexcel-9tu0",
+      "name": "A Level Turkish",
+      "code": "9TU0",
+      "summary": "Three written papers, including listening and independent research. There is no speaking exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Translation into English, reading and research",
+          "code": "9TU0/01",
+          "weight": "40%",
+          "summary": "Translation, reading comprehension and an essay drawing on independently researched subject matter.",
+          "minutes": 150,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Translation and written response to works",
+          "code": "9TU0/02",
+          "weight": "30%",
+          "summary": "Translate into Turkish and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 110
+        },
+        {
+          "id": "p3",
+          "label": "Listening, reading and writing",
+          "code": "9TU0/03",
+          "weight": "30%",
+          "summary": "Listening comprehension plus a response using information from spoken and written material.",
+          "minutes": 135,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in Turkish society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Family and relationships",
+            "Work",
+            "Education research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "2",
+          "title": "Art and culture in Turkey and Cyprus",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Culture and media",
+            "Traditional arts",
+            "Celebrations research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "3",
+          "title": "Perspectives on Turkey",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Human geography",
+            "Environment",
+            "Tourism research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "4",
+          "title": "Politics in Turkey",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Atatürk’s reforms",
+            "Political landscape",
+            "Refugees since 2015 research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Choose one of the four prescribed research subjects; follow its country or region requirement. The research is assessed through the Paper 1 essay, not submitted as coursework."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Turkish/2018/specification-and-sample-assessments/A-level-Turkish-Specification11.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/urdu/edexcel": [
+    {
+      "id": "edexcel-9ur0",
+      "name": "A Level Urdu",
+      "code": "9UR0",
+      "summary": "Three written papers, including listening and independent research. There is no speaking exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Translation into English, reading and research",
+          "code": "9UR0/01",
+          "weight": "40%",
+          "summary": "Translation, reading comprehension and an essay drawing on independently researched subject matter.",
+          "minutes": 150,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Translation and written response to works",
+          "code": "9UR0/02",
+          "weight": "30%",
+          "summary": "Translate into Urdu and write two essays on prescribed works.",
+          "minutes": 160,
+          "marks": 110
+        },
+        {
+          "id": "p3",
+          "label": "Listening, reading and writing",
+          "code": "9UR0/03",
+          "weight": "30%",
+          "summary": "Listening comprehension plus a response using information from spoken and written material.",
+          "minutes": 135,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changes in Pakistani society",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Family",
+            "Work",
+            "Education research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "2",
+          "title": "Culture and the arts in the Urdu-speaking world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Folklore",
+            "Film and television",
+            "Media research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "3",
+          "title": "Migration and multicultural society in Pakistan",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Diversity",
+            "Attitudes to migration",
+            "Emigration research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "4",
+          "title": "Pakistani politics",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Partition and democracy",
+            "Feudalism",
+            "Political culture research"
+          ],
+          "note": "Paper 2 draws on the themes for translation. The essays in Paper 2 assess the selected works."
+        },
+        {
+          "number": "5",
+          "title": "Translation into the target language and prescribed literary or film works",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent research",
+          "text": "Choose one of the four prescribed research subjects; follow its country or region requirement. The research is assessed through the Paper 1 essay, not submitted as coursework."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "Study two literary texts, or one literary text and one film, from the specification. Two films are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Urdu/2018/specification-and-sample-assessments/a-level-urdu-specification11.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/physics/edexcel": [
+    {
+      "id": "edexcel-8ph0",
+      "name": "AS Level Physics",
+      "code": "8PH0",
+      "summary": "Two written papers, each with a section that can draw on the whole AS course.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Physics I",
+          "code": "8PH0/01",
+          "weight": "50%",
+          "summary": "Section A: topics 1–3. Section B: data analysis drawing on any topic.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core Physics II",
+          "code": "8PH0/02",
+          "weight": "50%",
+          "summary": "Section A: topics 1, 4 and 5. Section B: an article and questions drawing on any topic.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Working as a Physicist",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Measurements",
+            "Units and uncertainties"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Mechanics",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Motion",
+            "Forces",
+            "Energy and momentum"
+          ],
+          "note": "Section A in Paper 1; Section B can draw on this topic in either paper."
+        },
+        {
+          "number": "3",
+          "title": "Electric Circuits",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Current and charge",
+            "Resistance",
+            "Circuit analysis"
+          ],
+          "note": "Section A in Paper 1; Section B can draw on this topic in either paper."
+        },
+        {
+          "number": "4",
+          "title": "Materials",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Density",
+            "Viscosity",
+            "Stress and strain"
+          ],
+          "note": "Section A in Paper 2; Section B can draw on this topic in either paper."
+        },
+        {
+          "number": "5",
+          "title": "Waves and Particle Nature of Light",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Wave behaviour",
+            "Interference",
+            "Photons"
+          ],
+          "note": "Section A in Paper 2; Section B can draw on this topic in either paper."
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Teaching approach",
+          "text": "Centres may use the Concept or Salters Horners approach. The exams and grading are the same; the topic map uses the Concept numbering."
+        },
+        {
+          "label": "Practical work",
+          "text": "Core practical skills can be assessed in either paper; there is no separate AS endorsement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2015/Specification%20and%20sample%20assessments/PearsonEdexcel-AS-Physics-Spec.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/physics-2015.html"
+        }
+      ]
+    }
+  ],
+  "a-level/physics/edexcel": [
+    {
+      "id": "edexcel-9ph0",
+      "name": "A Level Physics",
+      "code": "9PH0",
+      "summary": "Three written papers, plus a separately reported Practical Endorsement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Advanced Physics I",
+          "code": "9PH0/01",
+          "weight": "30%",
+          "summary": "Concept approach: topics 1–3 and 6–8.",
+          "minutes": 105,
+          "marks": 90
+        },
+        {
+          "id": "p2",
+          "label": "Advanced Physics II",
+          "code": "9PH0/02",
+          "weight": "30%",
+          "summary": "Concept approach: topics 1, 4, 5 and 9–13.",
+          "minutes": 105,
+          "marks": 90
+        },
+        {
+          "id": "p3",
+          "label": "General and Practical Principles in Physics",
+          "code": "9PH0/03",
+          "weight": "40%",
+          "summary": "Any topic, including synoptic problems and experimental methods.",
+          "minutes": 150,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Working as a Physicist",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Measurements",
+            "Units and uncertainties"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Mechanics",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Motion",
+            "Forces",
+            "Energy and momentum"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Electric Circuits",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Current and charge",
+            "Resistance",
+            "Circuit analysis"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Materials",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Density",
+            "Viscosity",
+            "Stress and strain"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Waves and Particle Nature of Light",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Wave behaviour",
+            "Interference",
+            "Photons"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Further Mechanics",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Impulse and collisions",
+            "Circular motion"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Electric and Magnetic Fields",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Electric fields",
+            "Capacitance",
+            "Magnetic fields and induction"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Nuclear and Particle Physics",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Atomic models",
+            "Accelerators and detectors",
+            "Particle classification"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Thermodynamics",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Thermal energy",
+            "Specific heat capacities",
+            "Ideal gases"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Space",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Stellar properties",
+            "Distances and cosmology"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Nuclear Radiation",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Radioactive decay",
+            "Half-life",
+            "Nuclear energy"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Gravitational Fields",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Gravitational forces",
+            "Potential and orbital motion"
+          ]
+        },
+        {
+          "number": "13",
+          "title": "Oscillations",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Simple harmonic motion",
+            "Resonance and damping"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Teaching approach",
+          "text": "Centres may use the Concept or Salters Horners approach. The exams and grading are the same; the topic map uses the Concept numbering."
+        },
+        {
+          "label": "Practical work",
+          "text": "The specification lists 16 core practicals. The centre assesses the Practical Endorsement separately from the written grade."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2015/Specification%20and%20sample%20assessments/pearsonedexcel-alevel-physics-spec.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/physics-2015.html"
+        }
+      ]
+    }
+  ],
+  "a-level/economics/edexcel-b": [
+    {
+      "id": "edexcel-9eb0",
+      "name": "A Level Economics B",
+      "code": "9EB0",
+      "summary": "Three written papers that apply economics to business and real markets.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Markets and how they work",
+          "code": "9EB0/01",
+          "weight": "35%",
+          "summary": "Themes 1 and 4.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Competing in the global economy",
+          "code": "9EB0/02",
+          "weight": "35%",
+          "summary": "Themes 2 and 3.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "p3",
+          "label": "The economic environment and business",
+          "code": "9EB0/03",
+          "weight": "30%",
+          "summary": "All themes. Pearson pre-releases a context for Section A.",
+          "minutes": 120,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Markets, consumers and firms",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Scarcity and choice",
+            "Demand and supply",
+            "Enterprise, markets and competition"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The wider economic environment",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Business growth",
+            "The economic cycle",
+            "Government and economic policy"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "The global economy",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Globalisation",
+            "Trade",
+            "Global markets and business",
+            "Growth and developing economies"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Making markets work",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Competition and market power",
+            "Market failure",
+            "Government intervention and macroeconomic policy"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Pre-release and quantitative skills",
+          "text": "Prepare for Paper 3 using the pre-released context. There is no coursework; quantitative skills account for at least 20% of the marks."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Economics/2015/specification-and-sample-assessment-materials/9781446914410_GCE2015_A_ECOB_WEB%20spec.PDF"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/economics-b-2015.html"
+        }
+      ]
+    }
+  ],
+  "as-level/geography/edexcel": [
+    {
+      "id": "edexcel-8ge0",
+      "name": "AS Level Geography",
+      "code": "8GE0",
+      "summary": "Two written exams, with compulsory fieldwork.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Dynamic Landscapes",
+          "code": "8GE0/01",
+          "weight": "50%",
+          "summary": "Tectonic hazards and landscapes. Includes fieldwork questions.",
+          "minutes": 105,
+          "marks": 90
+        },
+        {
+          "id": "p2",
+          "label": "Dynamic Places",
+          "code": "8GE0/02",
+          "weight": "50%",
+          "summary": "Globalisation and places. Includes fieldwork questions.",
+          "minutes": 105,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Tectonic Processes and Hazards",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Tectonic processes",
+            "Hazard impacts",
+            "Managing risk"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Landscape Systems, Processes and Change",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Glaciated landscapes or coastal landscapes"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Globalisation",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Causes",
+            "Flows",
+            "Impacts and responses"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Shaping Places",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Regenerating places or diverse places"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "At least two days of fieldwork, covering both physical and human geography."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2016/specification-and-sample-assessments/pearson-edexcel-as-geography-issue-5.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/geography-2016.html"
+        }
+      ],
+      "options": [
+        {
+          "label": "Landscape option",
+          "intro": "Choose one for Paper 1.",
+          "choices": [
+            {
+              "code": "2A",
+              "title": "Glaciated Landscapes and Change"
+            },
+            {
+              "code": "2B",
+              "title": "Coastal Landscapes and Change"
+            }
+          ]
+        },
+        {
+          "label": "Place option",
+          "intro": "Choose one for Paper 2.",
+          "choices": [
+            {
+              "code": "4A",
+              "title": "Regenerating Places"
+            },
+            {
+              "code": "4B",
+              "title": "Diverse Places"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/history/edexcel": [
+    {
+      "id": "edexcel-8hi0",
+      "name": "AS Level History",
+      "code": "8HI0",
+      "summary": "Two linked written papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Breadth study with interpretations",
+          "weight": "60%",
+          "summary": "Thematic breadth study with a historical interpretations question.",
+          "minutes": 135,
+          "marks": 60
+        },
+        {
+          "id": "p2",
+          "label": "Depth study",
+          "weight": "40%",
+          "summary": "A linked depth study assessed through sources and an essay.",
+          "minutes": 90,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Breadth study and historical interpretations",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Depth study and historical sources",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Route choice",
+          "text": "Pick one Paper 1 option. Paper 2 must have the same route letter; choose one of its permitted depth studies."
+        },
+        {
+          "label": "Coursework",
+          "text": "There is no coursework for AS."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2015/Specification%20and%20sample%20assessments/9781446949979-gce2015-as-history-iss5.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/history-2015.html"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 1 options",
+          "intro": "Choose one breadth study.",
+          "choices": [
+            {
+              "code": "1A",
+              "title": "The crusades, c1095–1204"
+            },
+            {
+              "code": "1B",
+              "title": "England, 1509–1603: authority, nation and religion"
+            },
+            {
+              "code": "1C",
+              "title": "Britain, 1625–1701: conflict, revolution and settlement"
+            },
+            {
+              "code": "1D",
+              "title": "Britain, c1785–c1870: democracy, protest and reform"
+            },
+            {
+              "code": "1E",
+              "title": "Russia, 1917–91: from Lenin to Yeltsin"
+            },
+            {
+              "code": "1F",
+              "title": "In search of the American Dream: the USA, c1917–96"
+            },
+            {
+              "code": "1G",
+              "title": "Germany and West Germany, 1918–89"
+            },
+            {
+              "code": "1H",
+              "title": "Britain transformed, 1918–97"
+            }
+          ]
+        },
+        {
+          "label": "Paper 2 options",
+          "intro": "Choose one depth study matching the letter of your Paper 1 option.",
+          "choices": [
+            {
+              "code": "2A.1",
+              "title": "Anglo-Saxon England and the Anglo-Norman Kingdom, c1053–1106"
+            },
+            {
+              "code": "2A.2",
+              "title": "England and the Angevin Empire in the reign of Henry II, 1154–89"
+            },
+            {
+              "code": "2B.1",
+              "title": "Luther and the German Reformation, c1515–55"
+            },
+            {
+              "code": "2B.2",
+              "title": "The Dutch Revolt, c1563–1609"
+            },
+            {
+              "code": "2C.1",
+              "title": "France in revolution, 1774–99"
+            },
+            {
+              "code": "2C.2",
+              "title": "Russia in revolution, 1894–1924"
+            },
+            {
+              "code": "2D.1",
+              "title": "The unification of Italy, c1830–70"
+            },
+            {
+              "code": "2D.2",
+              "title": "The unification of Germany, c1840–71"
+            },
+            {
+              "code": "2E.1",
+              "title": "Mao’s China, 1949–76"
+            },
+            {
+              "code": "2E.2",
+              "title": "The German Democratic Republic, 1949–90"
+            },
+            {
+              "code": "2F.1",
+              "title": "India, c1914–48: the road to independence"
+            },
+            {
+              "code": "2F.2",
+              "title": "South Africa, 1948–94: from apartheid state to rainbow nation"
+            },
+            {
+              "code": "2G.1",
+              "title": "The rise and fall of fascism in Italy, c1911–46"
+            },
+            {
+              "code": "2G.2",
+              "title": "Spain, 1930–78: republicanism, Francoism and the re-establishment of democracy"
+            },
+            {
+              "code": "2H.1",
+              "title": "The USA, c1920–55: boom, bust and recovery"
+            },
+            {
+              "code": "2H.2",
+              "title": "The USA, 1955–92: conformity and challenge"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/geography/edexcel": [
+    {
+      "id": "edexcel-9ge0",
+      "name": "A Level Geography",
+      "code": "9GE0",
+      "summary": "Three written exams and an independent fieldwork investigation.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Physical geography",
+          "code": "9GE0/01",
+          "weight": "30%",
+          "summary": "Tectonic hazards and landscapes. Also covers water and carbon.",
+          "minutes": 135,
+          "marks": 105
+        },
+        {
+          "id": "p2",
+          "label": "Human geography",
+          "code": "9GE0/02",
+          "weight": "30%",
+          "summary": "Globalisation and places. Also covers superpowers and global development.",
+          "minutes": 135,
+          "marks": 105
+        },
+        {
+          "id": "p3",
+          "label": "Synoptic investigation",
+          "code": "9GE0/03",
+          "weight": "20%",
+          "summary": "Resource-based investigation rooted in at least two compulsory topics.",
+          "minutes": 135,
+          "marks": 70
+        },
+        {
+          "id": "p4",
+          "label": "Independent investigation (NEA)",
+          "code": "9GE0/04",
+          "weight": "20%",
+          "summary": "A fieldwork-based report on a question you define.",
+          "marks": 70
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Tectonic Processes and Hazards",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Tectonic processes",
+            "Hazard impacts",
+            "Managing risk"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Landscape Systems, Processes and Change",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Glaciated landscapes or coastal landscapes"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Globalisation",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Causes",
+            "Flows",
+            "Impacts and responses"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Shaping Places",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Regenerating places or diverse places"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Water Cycle and Water Insecurity",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Water-cycle processes",
+            "Supplies, impacts and management"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Carbon Cycle and Energy Security",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Carbon stores and fluxes",
+            "Energy supply",
+            "Climate and management"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Superpowers",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Global power",
+            "Influence and changing relationships"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Global Development and Connections",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Health, human rights and intervention or migration, identity and sovereignty"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "At least four days of fieldwork. The independent investigation can be physical, human or integrated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2016/specification-and-sample-assessments/pearson-edexcel-a-level-geography-issue-6.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/geography-2016.html"
+        }
+      ],
+      "options": [
+        {
+          "label": "Landscape option",
+          "intro": "Choose one for Paper 1.",
+          "choices": [
+            {
+              "code": "2A",
+              "title": "Glaciated Landscapes and Change"
+            },
+            {
+              "code": "2B",
+              "title": "Coastal Landscapes and Change"
+            }
+          ]
+        },
+        {
+          "label": "Place option",
+          "intro": "Choose one for Paper 2.",
+          "choices": [
+            {
+              "code": "4A",
+              "title": "Regenerating Places"
+            },
+            {
+              "code": "4B",
+              "title": "Diverse Places"
+            }
+          ]
+        },
+        {
+          "label": "Global Development option",
+          "intro": "Choose one for Paper 2.",
+          "choices": [
+            {
+              "code": "8A",
+              "title": "Health, Human Rights and Intervention"
+            },
+            {
+              "code": "8B",
+              "title": "Migration, Identity and Sovereignty"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/history/edexcel": [
+    {
+      "id": "edexcel-9hi0",
+      "name": "A Level History",
+      "code": "9HI0",
+      "summary": "Three written papers and coursework.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Breadth study with interpretations",
+          "weight": "30%",
+          "summary": "Thematic breadth study with a historical interpretations question.",
+          "minutes": 135,
+          "marks": 60
+        },
+        {
+          "id": "p2",
+          "label": "Depth study",
+          "weight": "20%",
+          "summary": "A linked depth study assessed through sources and an essay.",
+          "minutes": 90,
+          "marks": 40
+        },
+        {
+          "id": "p3",
+          "label": "Themes in breadth with aspects in depth",
+          "weight": "30%",
+          "summary": "One chosen option, with source analysis and essays.",
+          "minutes": 135,
+          "marks": 60
+        },
+        {
+          "id": "p4",
+          "label": "Historical interpretations (coursework)",
+          "code": "9HI0/04",
+          "weight": "20%",
+          "summary": "Independently analyse and evaluate historical interpretations.",
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Breadth study and historical interpretations",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Depth study and historical sources",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Themes in breadth and aspects in depth",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Individual investigation of historical interpretations",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Route choice",
+          "text": "Pick one Paper 1 option. Paper 2 must have the same route letter; choose one of its permitted depth studies."
+        },
+        {
+          "label": "Coursework",
+          "text": "Complete a researched essay evaluating interpretations by three historians."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2015/Specification%20and%20sample%20assessments/9781446914366-gce-2015-a-hist.pdf"
+        },
+        {
+          "label": "Pearson Edexcel subject page",
+          "href": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/history-2015.html"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 1 options",
+          "intro": "Choose one breadth study.",
+          "choices": [
+            {
+              "code": "1A",
+              "title": "The crusades, c1095–1204"
+            },
+            {
+              "code": "1B",
+              "title": "England, 1509–1603: authority, nation and religion"
+            },
+            {
+              "code": "1C",
+              "title": "Britain, 1625–1701: conflict, revolution and settlement"
+            },
+            {
+              "code": "1D",
+              "title": "Britain, c1785–c1870: democracy, protest and reform"
+            },
+            {
+              "code": "1E",
+              "title": "Russia, 1917–91: from Lenin to Yeltsin"
+            },
+            {
+              "code": "1F",
+              "title": "In search of the American Dream: the USA, c1917–96"
+            },
+            {
+              "code": "1G",
+              "title": "Germany and West Germany, 1918–89"
+            },
+            {
+              "code": "1H",
+              "title": "Britain transformed, 1918–97"
+            }
+          ]
+        },
+        {
+          "label": "Paper 2 options",
+          "intro": "Choose one depth study matching the letter of your Paper 1 option.",
+          "choices": [
+            {
+              "code": "2A.1",
+              "title": "Anglo-Saxon England and the Anglo-Norman Kingdom, c1053–1106"
+            },
+            {
+              "code": "2A.2",
+              "title": "England and the Angevin Empire in the reign of Henry II, 1154–89"
+            },
+            {
+              "code": "2B.1",
+              "title": "Luther and the German Reformation, c1515–55"
+            },
+            {
+              "code": "2B.2",
+              "title": "The Dutch Revolt, c1563–1609"
+            },
+            {
+              "code": "2C.1",
+              "title": "France in revolution, 1774–99"
+            },
+            {
+              "code": "2C.2",
+              "title": "Russia in revolution, 1894–1924"
+            },
+            {
+              "code": "2D.1",
+              "title": "The unification of Italy, c1830–70"
+            },
+            {
+              "code": "2D.2",
+              "title": "The unification of Germany, c1840–71"
+            },
+            {
+              "code": "2E.1",
+              "title": "Mao’s China, 1949–76"
+            },
+            {
+              "code": "2E.2",
+              "title": "The German Democratic Republic, 1949–90"
+            },
+            {
+              "code": "2F.1",
+              "title": "India, c1914–48: the road to independence"
+            },
+            {
+              "code": "2F.2",
+              "title": "South Africa, 1948–94: from apartheid state to rainbow nation"
+            },
+            {
+              "code": "2G.1",
+              "title": "The rise and fall of fascism in Italy, c1911–46"
+            },
+            {
+              "code": "2G.2",
+              "title": "Spain, 1930–78: republicanism, Francoism and the re-establishment of democracy"
+            },
+            {
+              "code": "2H.1",
+              "title": "The USA, c1920–55: boom, bust and recovery"
+            },
+            {
+              "code": "2H.2",
+              "title": "The USA, 1955–92: conformity and challenge"
+            }
+          ]
+        },
+        {
+          "label": "Paper 3 options",
+          "intro": "Choose one option within the restrictions in the specification.",
+          "choices": [
+            {
+              "code": "30",
+              "title": "Lancastrians, Yorkists and Henry VII, 1399–1509"
+            },
+            {
+              "code": "31",
+              "title": "Rebellion and disorder under the Tudors, 1485–1603"
+            },
+            {
+              "code": "32",
+              "title": "The Golden Age of Spain, 1474–1598"
+            },
+            {
+              "code": "33",
+              "title": "The witch craze in Britain, Europe and North America, c1580–c1750"
+            },
+            {
+              "code": "34.1",
+              "title": "Industrialisation and social change in Britain, 1759–1928: forging a new society"
+            },
+            {
+              "code": "34.2",
+              "title": "Poverty, public health and the state in Britain, c1780–1939"
+            },
+            {
+              "code": "35.1",
+              "title": "Britain: losing and gaining an empire, 1763–1914"
+            },
+            {
+              "code": "35.2",
+              "title": "The British experience of warfare, c1790–1918"
+            },
+            {
+              "code": "36.1",
+              "title": "Protest, agitation and parliamentary reform in Britain, c1780–1928"
+            },
+            {
+              "code": "36.2",
+              "title": "Ireland and the Union, c1774–1923"
+            },
+            {
+              "code": "37.1",
+              "title": "The changing nature of warfare, 1859–1991: perception and reality"
+            },
+            {
+              "code": "37.2",
+              "title": "Germany, 1871–1990: united, divided and reunited"
+            },
+            {
+              "code": "38.1",
+              "title": "The making of modern Russia, 1855–1991"
+            },
+            {
+              "code": "38.2",
+              "title": "The making of modern China, 1860–1997"
+            },
+            {
+              "code": "39.1",
+              "title": "Civil rights and race relations in the USA, 1850–2009"
+            },
+            {
+              "code": "39.2",
+              "title": "Mass media and social change in Britain, 1882–2004"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/english-language/edexcel": [
+    {
+      "id": "edexcel-9en0",
+      "name": "A Level English Language",
+      "code": "9EN0",
+      "summary": "Three written papers and a coursework component.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Language Variation",
+          "code": "9EN0/01",
+          "weight": "35%",
+          "summary": "Individual variation and change over time.",
+          "minutes": 135,
+          "marks": 60
+        },
+        {
+          "id": "p2",
+          "label": "Child Language",
+          "code": "9EN0/02",
+          "weight": "20%",
+          "summary": "Analyse spoken or written data about child language.",
+          "minutes": 75,
+          "marks": 45
+        },
+        {
+          "id": "p3",
+          "label": "Investigating Language",
+          "code": "9EN0/03",
+          "weight": "25%",
+          "summary": "Respond to unseen data and draw on your own research into the pre-released subtopic.",
+          "minutes": 105,
+          "marks": 45
+        },
+        {
+          "id": "p4",
+          "label": "Crafting Language (coursework)",
+          "code": "9EN0/04",
+          "weight": "20%",
+          "summary": "Produce two original pieces in the same genre and an analytical commentary.",
+          "marks": 50
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Individual variation",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Identity",
+            "Audience, purpose and register",
+            "Spoken and written modes"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Language variation over time",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Language from around 1550 to the present",
+            "Causes and evidence of change"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Child language development",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Speech",
+            "Reading and writing",
+            "Development theories"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Independent language investigation",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Original writing and reflective commentary",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Pre-release",
+          "text": "Pearson releases a different subtopic for each of the five investigation areas before the exam. The research is assessed in Paper 3."
+        },
+        {
+          "label": "Coursework",
+          "text": "Choose a genre for both original pieces and reflect on your reading and your own language choices."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel A Level specification (9EN0)",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/English%20Language/2015/Specification%20and%20sample%20assessment/AS-EnglishLanguage-Spec.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 3 investigation",
+          "intro": "Research one of the five areas.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Global English"
+            },
+            {
+              "code": "2",
+              "title": "Language and Gender Identity"
+            },
+            {
+              "code": "3",
+              "title": "Language and Journalism"
+            },
+            {
+              "code": "4",
+              "title": "Language and Power"
+            },
+            {
+              "code": "5",
+              "title": "Regional Language Variation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/english-literature/edexcel": [
+    {
+      "id": "edexcel-8et0",
+      "name": "AS Level English Literature",
+      "code": "8ET0",
+      "summary": "Two open-book written papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Poetry and Drama",
+          "code": "8ET0/01",
+          "weight": "60%",
+          "summary": "One prescribed poetry text and one drama text.",
+          "minutes": 120,
+          "marks": 72
+        },
+        {
+          "id": "p2",
+          "label": "Prose",
+          "code": "8ET0/02",
+          "weight": "40%",
+          "summary": "A comparative essay on two prose texts in one theme, including a pre-1900 text.",
+          "minutes": 75,
+          "marks": 44
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drama",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Comparative prose",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescribed texts",
+          "text": "Select from the lists in the specification. Clean copies of the relevant prescribed texts are allowed in the exams."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/English%20Literature/2015/Specification%20and%20sample%20assessments/as-literature-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-literature/edexcel": [
+    {
+      "id": "edexcel-9et0",
+      "name": "A Level English Literature",
+      "code": "9ET0",
+      "summary": "Three open-book written papers and comparative coursework.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Drama",
+          "code": "9ET0/01",
+          "weight": "30%",
+          "summary": "One Shakespeare play and one other play.",
+          "minutes": 135,
+          "marks": 60
+        },
+        {
+          "id": "p2",
+          "label": "Prose",
+          "code": "9ET0/02",
+          "weight": "20%",
+          "summary": "Compare two prescribed prose texts on one theme; at least one predates 1900.",
+          "minutes": 75,
+          "marks": 40
+        },
+        {
+          "id": "p3",
+          "label": "Poetry",
+          "code": "9ET0/03",
+          "weight": "30%",
+          "summary": "Compare an unseen modern poem with a studied poem, and write on the chosen poet or movement.",
+          "minutes": 135,
+          "marks": 60
+        },
+        {
+          "id": "p4",
+          "label": "Comparative coursework",
+          "code": "9ET0/04",
+          "weight": "20%",
+          "summary": "One comparative essay on two other complete texts.",
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Shakespeare and critical interpretations",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Other drama",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Comparative prose",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Post-2000 poetry and an unseen poem",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Prescribed poet or movement",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Independent comparison",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescribed texts",
+          "text": "Select from the lists in the specification. Clean copies of the relevant prescribed texts are allowed in the exams."
+        },
+        {
+          "label": "Coursework",
+          "text": "Choose two complete texts different from the exam texts. The advisory length is 2,500–3,000 words."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/English%20Literature/2015/Specification%20and%20sample%20assessments/gce2015-a-level-eng-lit-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language-and-literature/edexcel": [
+    {
+      "id": "edexcel-9el0",
+      "name": "A Level English Language and Literature",
+      "code": "9EL0",
+      "summary": "Two open-book written papers and original-writing coursework.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Voices in Speech and Writing",
+          "code": "9EL0/01",
+          "weight": "40%",
+          "summary": "Compare texts from and beyond the anthology; analyse voice in a prescribed drama.",
+          "minutes": 150,
+          "marks": 50
+        },
+        {
+          "id": "p2",
+          "label": "Varieties in Language and Literature",
+          "code": "9EL0/02",
+          "weight": "40%",
+          "summary": "Analyse unseen non-fiction and compare two prescribed works within a theme.",
+          "minutes": 150,
+          "marks": 50
+        },
+        {
+          "id": "p3",
+          "label": "Investigating and Creating Texts",
+          "code": "9EL0/03",
+          "weight": "20%",
+          "summary": "Fiction, creative non-fiction and an analytical commentary.",
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Voices anthology and unseen texts",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drama and the construction of voice",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unseen prose non-fiction",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Prose fiction and other genres",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Original writing informed by fiction and non-fiction texts",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework",
+          "text": "Choose a topic and two related texts, one fiction and one non-fiction. The advisory combined length is 2,500–3,250 words."
+        },
+        {
+          "label": "Exam materials",
+          "text": "Clean copies of prescribed texts are allowed in the written exams."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/English%20Language%20and%20Literature/2015/Specification%20and%20sample%20assessments/a-level-englishlanglit-spec.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 2 theme",
+          "intro": "Select a prose fiction anchor text and a second text using the permitted lists.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Society and the Individual"
+            },
+            {
+              "code": "2",
+              "title": "Love and Loss"
+            },
+            {
+              "code": "3",
+              "title": "Encounters"
+            },
+            {
+              "code": "4",
+              "title": "Crossing Boundaries"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/design-and-technology/edexcel": [
+    {
+      "id": "edexcel-9dt0",
+      "name": "A Level Design and Technology: Product Design",
+      "code": "9DT0",
+      "summary": "One written paper and one independent design-and-make project.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Principles of Design and Technology",
+          "code": "9DT0/01",
+          "weight": "50%",
+          "summary": "Technical knowledge, calculations and evaluation of products.",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "p2",
+          "label": "Independent Design and Make Project (NEA)",
+          "code": "9DT0/02",
+          "weight": "50%",
+          "summary": "Investigate a design problem, develop and make a prototype, then evaluate both the process and outcome.",
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Performance characteristics of materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Processes and techniques",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Digital technologies",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Factors influencing the development of products",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Effects of technological developments",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Potential hazards and risk assessment",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Features of manufacturing industries",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Designing for maintenance and the cleaner environment",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Current legislation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Information handling, modelling and forward planning",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Further processes and techniques",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "13",
+          "title": "Design-and-make project",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Identify opportunities",
+            "Design",
+            "Make",
+            "Evaluate"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework",
+          "text": "Choose your own context, produce a portfolio and make a prototype. The school marks the project and Pearson moderates it."
+        },
+        {
+          "label": "Exam materials",
+          "text": "Bring a calculator and ruler."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Design%20and%20Technology%20-%20Product%20Design/2017/specification-and-sample-assessments/Pearson_Edexcel_Level_3_GCE_in_Design_and_Technology_Specification_issue2.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/physical-education/edexcel": [
+    {
+      "id": "edexcel-9pe0",
+      "name": "A Level Physical Education",
+      "code": "9PE0",
+      "summary": "Two written papers and two pieces of non-exam assessment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Scientific Principles of Physical Education",
+          "code": "9PE0/01",
+          "weight": "40%",
+          "summary": "Applied anatomy and physiology, exercise physiology and movement analysis.",
+          "minutes": 150,
+          "marks": 140
+        },
+        {
+          "id": "p2",
+          "label": "Psychological and Social Principles of Physical Education",
+          "code": "9PE0/02",
+          "weight": "30%",
+          "summary": "Skill acquisition, sport psychology, and sport and society.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "p3",
+          "label": "Practical Performance",
+          "code": "9PE0/03",
+          "weight": "15%",
+          "summary": "Perform or coach in one approved activity.",
+          "marks": 40
+        },
+        {
+          "id": "p4",
+          "label": "Performance Analysis and Development Programme",
+          "code": "9PE0/04",
+          "weight": "15%",
+          "summary": "Analyse performance and implement and evaluate a development programme.",
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Applied anatomy and physiology",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Musculoskeletal and cardiorespiratory systems",
+            "Energy systems"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Exercise physiology and applied movement analysis",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Training",
+            "Biomechanics",
+            "Injury prevention"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Skill acquisition",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Learning",
+            "Practice",
+            "Feedback and transfer"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Sport psychology",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Motivation",
+            "Arousal",
+            "Group dynamics"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Sport and society",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Social and historical developments",
+            "Contemporary sporting issues"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Performance and coaching",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Performance analysis and development",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical assessment",
+          "text": "Choose one activity from the specification in the role of performer or coach."
+        },
+        {
+          "label": "Performance analysis",
+          "text": "Analyse a physiological component and either a technical or tactical component, then complete a performance development programme."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physical%20Education/2016/Specification%20and%20sample%20assessments/a-level-pe-specification-issue-4.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/history-of-art/edexcel": [
+    {
+      "id": "edexcel-9ht0",
+      "name": "A Level History of Art",
+      "code": "9HT0",
+      "summary": "Two written papers and no coursework.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Visual analysis and themes",
+          "code": "9HT0/01",
+          "weight": "50%",
+          "summary": "Analyse three unseen works, then answer questions on two chosen themes.",
+          "minutes": 180,
+          "marks": 110
+        },
+        {
+          "id": "p2",
+          "label": "Periods",
+          "code": "9HT0/02",
+          "weight": "50%",
+          "summary": "Answer one multipart question on each of two chosen periods.",
+          "minutes": 180,
+          "marks": 110
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unseen visual analysis",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Painting",
+            "Sculpture",
+            "Architecture"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Thematic study",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Period study",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Works studied",
+          "text": "Follow the specification’s minimum coverage and prescribed example requirements for each selected theme and period."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/history-of-art/2017/specification-and-sample-assessments/specification-and-sample-assessments-GCE-HISOFART-SPEC.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 1 themes",
+          "intro": "Choose two.",
+          "choices": [
+            {
+              "code": "B1",
+              "title": "Nature in art and architecture"
+            },
+            {
+              "code": "B2",
+              "title": "Identities in art and architecture"
+            },
+            {
+              "code": "B3",
+              "title": "War in art and architecture"
+            }
+          ]
+        },
+        {
+          "label": "Paper 2 periods",
+          "intro": "Choose two.",
+          "choices": [
+            {
+              "code": "C1",
+              "title": "Renaissance in Italy (1420–1520)"
+            },
+            {
+              "code": "C2",
+              "title": "Baroque in Catholic Europe (1597–1685)"
+            },
+            {
+              "code": "C3",
+              "title": "British and French Avant-Garde (1848–99)"
+            },
+            {
+              "code": "C4",
+              "title": "Modernism in Europe (1900–39)"
+            },
+            {
+              "code": "C5",
+              "title": "British and American contemporary art and architecture (1960–2015)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/art-and-design/edexcel": [
+    {
+      "id": "edexcel-9ad0",
+      "name": "A Level Art and Design",
+      "code": "9AD0",
+      "summary": "Two assessed portfolios or projects. There is no conventional written exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal Investigation",
+          "weight": "60%",
+          "summary": "Practical investigation, development and outcomes, supported by a written personal study.",
+          "marks": 90
+        },
+        {
+          "id": "p2",
+          "label": "Externally Set Assignment",
+          "weight": "40%",
+          "summary": "Preparatory studies followed by 15 hours of supervised sustained work.",
+          "minutes": 900,
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Experimentation and refinement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Recording ideas, observations and insights",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Personal study",
+          "text": "The written personal study is part of Component 1 and contains at least 1,000 words of continuous prose."
+        },
+        {
+          "label": "Assessment",
+          "text": "Both components are marked by the centre and moderated by Pearson."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Art%20and%20Design/2015/specification-and-sample-assessment-materials/gce-a-level-art-and-design-specification-issue-4.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Art and Design title",
+          "intro": "Choose one entry title; the title determines the component codes.",
+          "choices": [
+            {
+              "code": "9AD0",
+              "title": "Art, Craft and Design"
+            },
+            {
+              "code": "9FA0",
+              "title": "Fine Art"
+            },
+            {
+              "code": "9GC0",
+              "title": "Graphic Communication"
+            },
+            {
+              "code": "9TE0",
+              "title": "Textile Design"
+            },
+            {
+              "code": "9TD0",
+              "title": "Three-dimensional Design"
+            },
+            {
+              "code": "9PY0",
+              "title": "Photography"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/drama-and-theatre/edexcel": [
+    {
+      "id": "edexcel-9dr0",
+      "name": "A Level Drama and Theatre",
+      "code": "9DR0",
+      "summary": "Two practical components and one written exam.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Devising",
+          "code": "9DR0/01",
+          "weight": "40%",
+          "summary": "Devise a performance from an extract and a practitioner, and document your creative process.",
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Text in Performance",
+          "code": "9DR0/02",
+          "weight": "20%",
+          "summary": "Contribute to a group extract and perform or design a monologue or duologue from a different text.",
+          "marks": 60
+        },
+        {
+          "id": "p3",
+          "label": "Theatre Makers in Practice",
+          "code": "9DR0/03",
+          "weight": "40%",
+          "summary": "Evaluate live theatre, interpret a set text for performance, and reimagine a second text using a practitioner.",
+          "minutes": 150,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Devised theatre and practitioner methods",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Group performance or design",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Monologue or duologue performance or design",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Evaluation of live theatre",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Page to stage: performance interpretation",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Reimagining a text: directorial choices",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Devising portfolio",
+          "text": "Submit written, recorded or mixed evidence. The written-only portfolio is 2,500–3,000 words; the recorded-only portfolio is 12–14 minutes."
+        },
+        {
+          "label": "Practical route",
+          "text": "Students may be assessed as performers or designers. Pearson assesses Component 2; the centre marks Component 1 and Pearson moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Drama-and-Theatre/2016/Specification%20and%20sample%20assessments/a-level-drama-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/music/edexcel": [
+    {
+      "id": "edexcel-9mu0",
+      "name": "A Level Music",
+      "code": "9MU0",
+      "summary": "One written listening and appraising paper plus performing and composing.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Performing",
+          "code": "9MU0/01",
+          "weight": "30%",
+          "summary": "Record a public recital of at least eight minutes.",
+          "marks": 60
+        },
+        {
+          "id": "p2",
+          "label": "Composing",
+          "code": "9MU0/02",
+          "weight": "30%",
+          "summary": "Submit two compositions totalling at least six minutes.",
+          "marks": 60
+        },
+        {
+          "id": "p3",
+          "label": "Appraising",
+          "code": "9MU0/03",
+          "weight": "40%",
+          "summary": "Set-work questions, dictation, an unfamiliar extract and evaluative writing.",
+          "minutes": 130,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Performance approaches",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Composition and musical technique",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Vocal Music",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Instrumental Music",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Music for Film",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Popular Music and Jazz",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Fusions",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "New Directions",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Performance options",
+          "text": "Play or sing solo or in an ensemble, improvise, or realise music using technology."
+        },
+        {
+          "label": "Composing options",
+          "text": "One piece is free or from a Pearson area-of-study brief; one must respond to a compositional-technique brief."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Music/2016/Specification%20and%20sample%20assessments/Pearson_Edexcel_Level_3_Advanced_GCE_in_Music_9MU0_specification_issue7.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/music-technology/edexcel": [
+    {
+      "id": "edexcel-8mt0",
+      "name": "AS Level Music Technology",
+      "code": "8MT0",
+      "summary": "Two exams plus two externally assessed practical projects.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Recording",
+          "code": "8MT0/01",
+          "weight": "20%",
+          "summary": "Record and mix a track selected from Pearson’s brief.",
+          "marks": 60
+        },
+        {
+          "id": "p2",
+          "label": "Technology-based Composition",
+          "code": "8MT0/02",
+          "weight": "20%",
+          "summary": "Compose and produce a track in response to a Pearson brief.",
+          "marks": 60
+        },
+        {
+          "id": "p3",
+          "label": "Listening and Analysing",
+          "code": "8MT0/03",
+          "weight": "25%",
+          "summary": "Analyse unfamiliar commercial recordings.",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "p4",
+          "label": "Producing and Analysing",
+          "code": "8MT0/04",
+          "weight": "35%",
+          "summary": "Edit and mix supplied audio and MIDI. There are 10 additional set-up minutes.",
+          "minutes": 105,
+          "marks": 84
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Recording and production techniques",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Principles of sound and audio technology",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Development of recording and production technology",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Non-exam assessment",
+          "text": "Submit the recordings and composition with the required logbooks and authentication forms."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Music-Technology/2017/specification-and-sample-assessments/Pearson_Edexcel_Level_3_Advanced_Subsidiary_GCE_in_Music_Technology_Specification_issue3.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/music-technology/edexcel": [
+    {
+      "id": "edexcel-9mt0",
+      "name": "A Level Music Technology",
+      "code": "9MT0",
+      "summary": "Two exams plus two externally assessed practical projects.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Recording",
+          "code": "9MT0/01",
+          "weight": "20%",
+          "summary": "Record and mix a track selected from Pearson’s brief.",
+          "marks": 60
+        },
+        {
+          "id": "p2",
+          "label": "Technology-based Composition",
+          "code": "9MT0/02",
+          "weight": "20%",
+          "summary": "Compose and produce a track in response to a Pearson brief.",
+          "marks": 60
+        },
+        {
+          "id": "p3",
+          "label": "Listening and Analysing",
+          "code": "9MT0/03",
+          "weight": "25%",
+          "summary": "Analyse unfamiliar commercial recordings.",
+          "minutes": 90,
+          "marks": 75
+        },
+        {
+          "id": "p4",
+          "label": "Producing and Analysing",
+          "code": "9MT0/04",
+          "weight": "35%",
+          "summary": "Edit and mix supplied audio and MIDI. There are 10 additional set-up minutes.",
+          "minutes": 135,
+          "marks": 105
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Recording and production techniques",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Principles of sound and audio technology",
+          "assessedIn": [
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Development of recording and production technology",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Non-exam assessment",
+          "text": "Submit the recordings and composition with the required logbooks and authentication forms."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Music-Technology/2017/specification-and-sample-assessments/Pearson_Edexcel_Level_3_Advanced_GCE_in_Music_Technology_Specification_issue3.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/religious-studies/edexcel": [
+    {
+      "id": "edexcel-8rs0",
+      "name": "AS Level Religious Studies",
+      "code": "8RS0",
+      "summary": "Sit three papers from four available areas. Each chosen paper counts for one third.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Philosophy of Religion",
+          "code": "8RS0/01",
+          "weight": "33⅓%",
+          "summary": "Arguments for God, religious experience and problems for belief.",
+          "minutes": 60,
+          "marks": 54
+        },
+        {
+          "id": "p2",
+          "label": "Religion and Ethics",
+          "code": "8RS0/02",
+          "weight": "33⅓%",
+          "summary": "Ethical theories, applied ethics and religious perspectives.",
+          "minutes": 60,
+          "marks": 54
+        },
+        {
+          "id": "p3",
+          "label": "New Testament Studies",
+          "code": "8RS0/03",
+          "weight": "33⅓%",
+          "summary": "Historical context, the Gospel texts and scholarly interpretation.",
+          "minutes": 60,
+          "marks": 54
+        },
+        {
+          "id": "p4",
+          "label": "Study of Religion",
+          "weight": "33⅓%",
+          "summary": "One religious tradition: beliefs, practices and development.",
+          "minutes": 60,
+          "marks": 54
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Philosophy of Religion",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Arguments for God",
+            "Religious experience",
+            "Evil and suffering"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Religion and Ethics",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Ethical theories",
+            "Applied ethical issues",
+            "Influential thinkers"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "New Testament Studies",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Social and historical context",
+            "Gospel texts",
+            "Interpretation"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Study of Religion",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Beliefs and teachings",
+            "Texts",
+            "Practices and expressions of identity"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry rules",
+          "text": "Choose any three of the four available papers, subject to Pearson’s Christianity restriction if also taking New Testament Studies."
+        },
+        {
+          "label": "Assessment",
+          "text": "No coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Religious%20Studies/2016/Specification%20and%20sample%20assessments/Specification_GCE_AS_Level_in_Religious_Studies.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 4 alternatives",
+          "intro": "If selecting Study of Religion, choose one tradition; Christianity cannot be combined with Paper 3 New Testament Studies.",
+          "choices": [
+            {
+              "code": "4A",
+              "title": "Buddhism"
+            },
+            {
+              "code": "4B",
+              "title": "Christianity"
+            },
+            {
+              "code": "4C",
+              "title": "Hinduism"
+            },
+            {
+              "code": "4D",
+              "title": "Islam"
+            },
+            {
+              "code": "4E",
+              "title": "Judaism"
+            },
+            {
+              "code": "4F",
+              "title": "Sikhism"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/religious-studies/edexcel": [
+    {
+      "id": "edexcel-9rs0",
+      "name": "A Level Religious Studies",
+      "code": "9RS0",
+      "summary": "Sit three papers from four available areas. Each chosen paper counts for one third.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Philosophy of Religion",
+          "code": "9RS0/01",
+          "weight": "33⅓%",
+          "summary": "Arguments for God, religious experience and problems for belief.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Religion and Ethics",
+          "code": "9RS0/02",
+          "weight": "33⅓%",
+          "summary": "Ethical theories, applied ethics and religious perspectives.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p3",
+          "label": "New Testament Studies",
+          "code": "9RS0/03",
+          "weight": "33⅓%",
+          "summary": "Historical context, the Gospel texts and scholarly interpretation.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p4",
+          "label": "Study of Religion",
+          "weight": "33⅓%",
+          "summary": "One religious tradition: beliefs, practices and development.",
+          "minutes": 120,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Philosophy of Religion",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Arguments for God",
+            "Religious experience",
+            "Evil and suffering"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Religion and Ethics",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Ethical theories",
+            "Applied ethical issues",
+            "Influential thinkers"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "New Testament Studies",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Social and historical context",
+            "Gospel texts",
+            "Interpretation"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Study of Religion",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Beliefs and teachings",
+            "Texts",
+            "Practices and expressions of identity"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry rules",
+          "text": "Choose any three of the four available papers, subject to Pearson’s Christianity restriction if also taking New Testament Studies."
+        },
+        {
+          "label": "Assessment",
+          "text": "No coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Religious%20Studies/2016/Specification%20and%20sample%20assessments/Specification_GCE_A_Level_in_Religious_Studies.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 4 alternatives",
+          "intro": "If selecting Study of Religion, choose one tradition; Christianity cannot be combined with Paper 3 New Testament Studies.",
+          "choices": [
+            {
+              "code": "4A",
+              "title": "Buddhism"
+            },
+            {
+              "code": "4B",
+              "title": "Christianity"
+            },
+            {
+              "code": "4C",
+              "title": "Hinduism"
+            },
+            {
+              "code": "4D",
+              "title": "Islam"
+            },
+            {
+              "code": "4E",
+              "title": "Judaism"
+            },
+            {
+              "code": "4F",
+              "title": "Sikhism"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
