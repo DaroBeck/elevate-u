@@ -22,8 +22,8 @@ test("Course Overview pilots use exact qualification routes and valid paper refe
       }
     }
   }
-  assert.equal(getCourseOverview("gcse", "chemistry", "ccea"), undefined);
-  assert.equal(getCourseOverview("gcse", "biology", "ccea"), undefined);
+  assert.equal(getCourseOverview("gcse", "chemistry", "not-a-board"), undefined);
+  assert.equal(getCourseOverview("gcse", "not-a-subject", "aqa"), undefined);
 });
 
 test("Course Overview distinguishes AQA topics, Edexcel linear and modular, and AQA History coursework", () => {
@@ -87,4 +87,17 @@ test("newly staged board-specific assessments keep major paths distinct", async 
   ]);
   const physics = getCourseOverview("ib", "physics", "hl")?.[0];
   assert.equal(physics?.assessments.length, 3);
+});
+
+test("new international and domestic variants distinguish awarding body and assessment pathways", () => {
+  assert.ok(getCourseOverview("a-level", "english-literature", "aqa")?.some(x=>x.code.startsWith("7712")));
+  assert.ok(getCourseOverview("a-level", "english-literature", "aqa")?.some(x=>x.code.startsWith("7717")));
+  const esl=getCourseOverview("igcse","english-as-2nd-language","cambridge")!;
+  assert.equal(esl.find(x=>x.code==="0510")?.assessments[2].weight,"Separately endorsed");
+  assert.equal(esl.find(x=>x.code==="0511")?.assessments[2].weight,"25%");
+  assert.equal(esl.find(x=>x.code==="0465")?.assessments.length,2);
+  const j260=getCourseOverview("gcse","combined-science","ocr-b")!;
+  assert.equal(j260[0].assessments[3].weight,"20.8%");
+  assert.equal(getCourseOverview("as-level","biology","edexcel-ial")?.[0].assessments.length,3);
+  assert.equal(getCourseOverview("a-level","biology","edexcel-ial")?.[0].assessments.length,6);
 });
