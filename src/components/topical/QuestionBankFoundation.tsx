@@ -2,54 +2,74 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { BookOpen, ChevronDown, ChevronRight, Filter, Layers, LibraryBig, Minus, Plus, RotateCcw } from "lucide-react";
-import { markBands, type BankOutline, type BankFilterOption } from "@/lib/questionBank";
+import { ChevronDown, Minus, Plus } from "lucide-react";
+import {
+  bankLeafIds, bankSelectionState, markBands, toggleBankSelection,
+  type BankOutline, type BankFilterOption, type BankTopic,
+} from "@/lib/questionBank";
 
 type Choice = { id: string; label: string };
-const difficulty = [
+const difficulty: Choice[] = [
   { id: "warm-up", label: "Warm-up" }, { id: "core", label: "Core" },
   { id: "stretch", label: "Stretch" }, { id: "challenge", label: "Challenge" },
 ];
-const chipStyle = "min-h-9 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const chipTone = (on: boolean) => on
-  ? "border-accent/65 bg-accent/15 text-accent"
-  : "border-[var(--surface-border)] bg-[var(--surface)] text-foreground hover:border-accent/50 hover:bg-accent/5";
-function Chips({ label, options, active, onClick }: {
-  label: string; options: readonly Choice[]; active: string[]; onClick: (id: string) => void;
+const line = "border-[var(--surface-border-strong)]";
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const control = `min-h-9 rounded-lg border ${line} bg-primary-light px-2.5 py-1.5 text-sm text-foreground ${focus}`;
+const selectedTone = "bg-accent/15 text-foreground";
+const fieldLabel = "shrink-0 text-sm font-semibold text-accent";
+
+function Segments({ label, items, value, change }: {
+  label: string; items: Choice[]; value: string; change: (value: string) => void;
 }) {
-  return (
-    <fieldset className="min-w-0">
-      <legend className="mb-2 text-sm font-semibold text-foreground">{label}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map(option => <button key={option.id} type="button" aria-pressed={active.includes(option.id)}
-          onClick={() => onClick(option.id)} className={`${chipStyle} ${chipTone(active.includes(option.id))}`}>
-          {option.label}
-        </button>)}
-      </div>
-    </fieldset>
-  );
+  return <div role="group" aria-label={label} className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+    <span className={fieldLabel}>{label}</span>
+    <div className={`inline-flex max-w-full flex-wrap rounded-lg border ${line} bg-primary-light`}>
+      {items.map(item => <button key={item.id} type="button" aria-pressed={item.id === value}
+        className={`min-h-9 border-r px-2.5 py-1.5 text-sm font-medium last:border-r-0 sm:px-3 ${line} ${focus} ${item.id === value ? selectedTone : "hover:bg-[var(--surface)]"}`}
+        onClick={() => change(item.id)}>{item.label}</button>)}
+    </div>
+  </div>;
 }
 
 function SelectFilter({ label, value, options, onChange }: {
   label: string; value: string; options: readonly Choice[]; onChange: (value: string) => void;
 }) {
-  return (
-    <label className="grid min-w-0 gap-2 text-sm font-semibold text-foreground">
-      {label}
-      <span className="relative">
-        <select className="h-10 w-full appearance-none truncate rounded-xl border border-[var(--surface-border)] bg-primary-light pl-3 pr-8 font-normal focus-visible:outline-2 focus-visible:outline-accent"
-          value={value} onChange={e => onChange(e.target.value)}>
-          {options.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
-        </select>
-        <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2.5 top-3 size-4 text-secondary" />
-      </span>
-    </label>
-  );
+  return <label className="inline-flex min-w-0 max-w-full items-center gap-2">
+    <span className={fieldLabel}>{label}</span>
+    <span className="relative min-w-0 max-w-full">
+      <select aria-label={label} className={`${control} max-w-full cursor-pointer appearance-none truncate pr-8`}
+        value={value} onChange={e => onChange(e.target.value)}>
+        {options.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+      </select>
+      <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2.5 top-3 size-3.5 text-secondary" />
+    </span>
+  </label>;
+}
+
+function Check({ label, state, toggle, withLabel = false }: {
+  label: string; state: boolean | "mixed"; toggle: () => void; withLabel?: boolean;
+}) {
+  return <label className={`flex min-h-9 cursor-pointer items-center gap-2 ${withLabel ? "px-2.5 py-1.5" : "justify-center px-3"}`}>
+    <input type="checkbox" aria-label={label} checked={state === true}
+      ref={el => { if (el) el.indeterminate = state === "mixed"; }}
+      onChange={toggle} className={`size-4 shrink-0 cursor-pointer accent-accent scheme-dark [[data-theme=light]_&]:scheme-light ${focus}`} />
+    {withLabel && <span className="min-w-0 text-sm leading-snug [overflow-wrap:anywhere]">{label}</span>}
+  </label>;
+}
+
+function Subtopics({ topic, chosen, toggle }: { topic: BankTopic; chosen: ReadonlySet<string>; toggle: (ids: string[]) => void }) {
+  return <div role="group" aria-label={`Subtopics of ${topic.title}`}
+    className={`grid min-w-0 gap-x-4 rounded-lg border border-dashed ${line} px-1 py-1 sm:grid-cols-2 sm:px-2`}>
+    {topic.children?.map(child => <Check key={child.id}
+      label={child.title} state={chosen.has(child.id)} toggle={() => toggle([child.id])} withLabel />)}
+  </div>;
 }
 
 type Props = {
   outlines: BankOutline[]; level: string; hasAs: boolean; alternateOutlines: BankOutline[];
-  papers: BankFilterOption[]; sittings: BankFilterOption[]; tiers: BankFilterOption[]; subjectPath: string; children?: ReactNode;
+  papers: BankFilterOption[]; sittings: BankFilterOption[]; tiers: BankFilterOption[];
+  subjectPath: string; children?: ReactNode;
 };
 
 export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, children }: Props) {
@@ -57,8 +77,9 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const [year, setYear] = useState("all");
   const [examLevel, setExamLevel] = useState("all");
   const [spec, setSpec] = useState("");
-  const [chosen, setChosen] = useState<string[]>([]);
+  const [chosen, setChosen] = useState<Set<string>>(() => new Set());
   const [openGroups, setOpenGroups] = useState<string[]>([]);
+  const [expandedTopics, setExpandedTopics] = useState<Record<string, string | undefined>>({});
   const [difficultyChoice, setDifficulty] = useState<string[]>([]);
   const [bands, setBands] = useState<string[]>([]);
   const [paper, setPaper] = useState("all");
@@ -67,8 +88,9 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const [specEra, setSpecEra] = useState("current");
   const [calculation, setCalculation] = useState("all");
   const [search, setSearch] = useState("");
-  const [show, setShow] = useState("all");
+  const [show, setShow] = useState("parts");
   const [sort, setSort] = useState("newest");
+
   const displayOutlines = examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
   const paperOptions = papers.filter(p => examLevel === "all" || !p.level || p.level === examLevel);
@@ -76,117 +98,139 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     ...g, topics: g.topics.filter(t => year === "all" || !t.year || t.year === year),
   })).filter(g => g.topics.length);
   const toggle = (items: string[], id: string) => items.includes(id) ? items.filter(item => item !== id) : [...items, id];
-  const clearTopics = () => { setChosen([]); setOpenGroups([]); };
+  const choose = (ids: string[]) => setChosen(previous => toggleBankSelection(ids, previous));
+  const clearTopics = () => { setChosen(new Set()); setOpenGroups([]); setExpandedTopics({}); };
   function reset() {
     setYear("all"); setExamLevel("all"); setSpec(""); clearTopics(); setDifficulty([]);
     setBands([]); setPaper("all"); setSitting("all"); setTier("all"); setSpecEra("current");
-    setCalculation("all"); setSearch(""); setShow("all"); setSort("newest");
+    setCalculation("all"); setSearch(""); setShow("parts"); setSort("newest");
   }
-  return (
-    <div className="mt-8">
-      <section aria-labelledby="bank-filter-heading" className="overflow-hidden rounded-3xl border border-accent/20 bg-[var(--surface)] shadow-sm">
-        <header className="flex flex-wrap items-start justify-between gap-3 border-b border-accent/15 bg-gradient-to-br from-accent/15 to-accent/5 px-4 py-5 sm:px-7">
-          <div className="flex items-start gap-3">
-            <span className="rounded-xl bg-accent/15 p-2.5 text-accent"><LibraryBig className="size-5" aria-hidden="true" /></span>
-            <div>
-              <h2 id="bank-filter-heading" className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Find questions by topic</h2>
-              <p className="mt-1 text-sm text-secondary">Choose from the specification, then narrow down by paper and question type.</p>
-            </div>
-          </div>
-          <button type="button" onClick={reset} className={`${chipStyle} ${chipTone(false)} inline-flex items-center gap-2`}>
-            <RotateCcw className="size-3.5" aria-hidden="true" /> Reset filters
-          </button>
-        </header>
-
-        <div className="space-y-6 p-4 sm:p-7">
-          {aLevel && (
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Chips label="School year" options={[{id:"all",label:"Both years"},{id:"12",label:"Year 12"}, ...(examLevel === "as-level" ? [] : [{id:"13",label:"Year 13"}])]}
-                active={[year]} onClick={id => { if (id !== year) { setYear(id); clearTopics(); } }} />
-              {hasAs && <Chips label="Level" options={[{id:"all",label:"A Level and AS"},{id:"a-level",label:"A Level"},{id:"as-level",label:"AS"}]}
-                active={[examLevel]} onClick={id => {
-                  if (id !== examLevel) { setExamLevel(id); setSpec(""); setPaper("all"); clearTopics(); if (id === "as-level") setYear("all"); }
-                }} />}
-            </div>
-          )}
-          {displayOutlines.length > 1 && (
-            <SelectFilter label="Course specification" value={outline?.id ?? ""} options={displayOutlines.map(o => ({ id: o.id, label: o.label }))}
-              onChange={id => { setSpec(id); clearTopics(); }} />
-          )}
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-              <h3 className="text-sm font-semibold text-foreground">Topics</h3>
-              {chosen.length > 0 && <button type="button" onClick={() => setChosen([])} className="text-xs font-medium text-accent hover:underline">{chosen.length} selected · clear</button>}
-            </div>
-            {aLevel && year !== "all" && <p className="text-xs text-secondary">Shared or unassigned topics still appear. The teaching order can vary by school.</p>}
-            {!groups.length && <p className="rounded-xl border border-[var(--surface-border)] p-3 text-sm text-secondary">No topic outline is available for this selection.</p>}
-            {groups.map(group => {
-              const expanded = openGroups.includes(group.id);
-              const selected = group.topics.filter(t => chosen.includes(t.id)).length;
-              const leaf = group.topics.length === 1 && group.topics[0].title === group.title;
-              return (
-                <div key={group.id} className="overflow-hidden rounded-xl border border-accent/15 bg-accent/[0.035]">
-                  <button type="button" aria-expanded={leaf ? undefined : expanded} aria-pressed={leaf ? selected > 0 : undefined}
-                    onClick={() => leaf ? setChosen(toggle(chosen, group.topics[0].id)) : setOpenGroups(toggle(openGroups, group.id))}
-                    className={`flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-accent/10 sm:px-4 ${selected ? "text-accent" : "text-foreground"}`}>
-                    <span className="flex-1">{group.title}</span>
-                    {!leaf && <span className="text-xs text-secondary">{selected ? `${selected} selected` : `${group.topics.length} ${group.topics.length === 1 ? "topic" : "topics"}`}</span>}
-                    {expanded || (leaf && selected) ? <Minus className="size-4 shrink-0" aria-hidden="true" /> : <Plus className="size-4 shrink-0" aria-hidden="true" />}
-                  </button>
-                  {expanded && !leaf && <div className="flex flex-wrap gap-2 border-t border-accent/15 p-3 sm:px-4">
-                    <button type="button" className={`${chipStyle} ${chipTone(selected === group.topics.length)}`} aria-pressed={selected === group.topics.length}
-                      onClick={() => {
-                        const rest = chosen.filter(id => !group.topics.some(t => t.id === id));
-                        setChosen(selected === group.topics.length ? rest : [...rest, ...group.topics.map(t => t.id)]);
-                      }}>All in this topic</button>
-                    {group.topics.map(topic => <button key={topic.id} type="button" aria-pressed={chosen.includes(topic.id)}
-                      onClick={() => setChosen(toggle(chosen, topic.id))} className={`${chipStyle} ${chipTone(chosen.includes(topic.id))} text-left`}>{topic.title}</button>)}
-                  </div>}
+  return <div className="mt-5">
+    <section aria-label="Question Bank filters" className={`rounded-xl border ${line} bg-[var(--surface)] p-3 sm:p-5`}>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-secondary">
+        <span>Choose a whole topic or open it to pick individual areas.</span>
+        <button type="button" onClick={reset} className={`rounded px-1 py-1 font-medium text-accent hover:underline ${focus}`}>Reset filters</button>
+      </div>
+      {aLevel && <div className="mb-4 flex flex-wrap items-start gap-x-5 gap-y-2">
+        <Segments label="School year" items={[{id:"all",label:"Both years"},{id:"12",label:"Year 12"},
+          ...(examLevel === "as-level" ? [] : [{id:"13",label:"Year 13"}])]} value={year}
+          change={id => { if (id !== year) { setYear(id); clearTopics(); } }} />
+        {hasAs && <Segments label="Level" items={[{id:"all",label:"A Level and AS"},{id:"a-level",label:"A Level"},{id:"as-level",label:"AS"}]}
+          value={examLevel} change={id => {
+            if (id !== examLevel) { setExamLevel(id); setSpec(""); setPaper("all"); clearTopics(); if (id === "as-level") setYear("all"); }
+          }} />}
+      </div>}
+      {displayOutlines.length > 1 && <div className="mb-3">
+        <SelectFilter label="Course specification" value={outline?.id ?? ""} options={displayOutlines.map(o => ({id:o.id,label:o.label}))}
+          onChange={id => { setSpec(id); clearTopics(); }} />
+      </div>}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className={fieldLabel}>Topics</h2>
+          {chosen.size > 0 && <button type="button" onClick={() => setChosen(new Set())} className={`rounded px-1 text-xs font-medium text-accent hover:underline ${focus}`}>Clear topic selection</button>}
+        </div>
+        {aLevel && year !== "all" && <p className="text-xs text-secondary">Shared topics stay visible. Schools may teach topics in a different order.</p>}
+        {!groups.length && <p className="text-sm text-secondary">No topic outline is available for this selection.</p>}
+        {groups.map(group => {
+          const expanded = openGroups.includes(group.id);
+          const leafOnly = group.topics.length === 1 && !group.topics[0].children && group.topics[0].title === group.title;
+          const activeTopic = group.topics.find(t => t.id === expandedTopics[group.id]);
+          const groupIds = group.topics.flatMap(bankLeafIds);
+          const groupState = bankSelectionState(groupIds, chosen);
+          const groupPanel = `bank-group-${group.id}`;
+          return <div key={group.id} className="space-y-2">
+            <div className={`flex min-w-0 rounded-xl border ${line} ${groupState !== false ? selectedTone : "bg-primary-light"}`}>
+              {leafOnly ? <Check label={group.title} state={groupState} toggle={() => choose(groupIds)} withLabel /> : <>
+                <div className={`flex shrink-0 border-r border-dashed ${line}`}>
+                  <Check label={`All of ${group.title}`} state={groupState} toggle={() => choose(groupIds)} />
                 </div>
-              );
-            })}
-            {outline?.source && <a href={outline.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 py-1 text-xs font-medium text-accent hover:underline">
-              Official specification <ChevronRight className="size-3" aria-hidden="true" />
-            </a>}
-          </div>
-          <Chips label="Difficulty" options={difficulty} active={difficultyChoice} onClick={id => setDifficulty(toggle(difficultyChoice, id))} />
-          <details className="group rounded-xl border border-[var(--surface-border)]">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-xl px-3 text-sm font-semibold text-foreground hover:bg-accent/5 focus-visible:outline-2 focus-visible:outline-accent sm:px-4">
-              <Filter className="size-4 text-accent" aria-hidden="true" /> More filters
-              <ChevronDown className="ml-auto size-4 text-secondary transition-transform group-open:rotate-180" aria-hidden="true" />
-            </summary>
-            <div className="space-y-5 border-t border-[var(--surface-border)] p-3 sm:p-4">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {tiers.length > 0 && <SelectFilter label="Tier" value={tier} options={[{id:"all",label:"All tiers"},...tiers]} onChange={setTier} />}
-                <SelectFilter label="Paper" value={paper} options={[{id:"all",label:"All papers"},...paperOptions]} onChange={setPaper} />
-                <SelectFilter label="Exam sitting" value={sitting} options={[{id:"all",label:"All sittings"},...sittings]} onChange={setSitting} />
-                <SelectFilter label="Sort" value={sort} options={[{id:"newest",label:"Newest first"},{id:"oldest",label:"Oldest first"},{id:"marks-low",label:"Fewest marks first"},{id:"marks-high",label:"Most marks first"}]} onChange={setSort} />
-                <SelectFilter label="Calculations" value={calculation} onChange={setCalculation} options={[{id:"all",label:"Include all"},{id:"only",label:"Calculations only"},{id:"exclude",label:"Leave out calculations"}]} />
-                <SelectFilter label="Show" value={show} onChange={setShow} options={[{id:"all",label:"All questions"},{id:"not-attempted",label:"Not attempted"},{id:"completed",label:"Completed"}]} />
-                <label className="grid gap-2 text-sm font-semibold text-foreground">Search
-                  <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Question keywords"
-                    className="h-10 min-w-0 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
-                </label>
-              </div>
-              <Chips label="Specification" options={[{id:"current",label:"Current specification"},{id:"legacy",label:"Legacy papers"},{id:"all",label:"Both"}]}
-                active={[specEra]} onClick={setSpecEra} />
-              <Chips label="Question type · by marks" options={markBands} active={bands} onClick={id => setBands(toggle(bands, id))} />
+                <button type="button" aria-expanded={expanded} aria-controls={groupPanel}
+                  onClick={() => setOpenGroups(previous => toggle(previous, group.id))}
+                  className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-r-xl px-2.5 py-2 text-left hover:bg-[var(--surface)] sm:px-3 ${focus}`}>
+                  <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{group.title}</span>
+                  <span className="hidden shrink-0 text-xs text-secondary sm:inline">{group.topics.length} {group.topics.length === 1 ? "topic" : "topics"}</span>
+                  {expanded ? <Minus className="size-4 shrink-0 text-secondary" aria-hidden="true" />
+                    : <Plus className="size-4 shrink-0 text-secondary" aria-hidden="true" />}
+                </button>
+              </>}
             </div>
-          </details>
+            {!leafOnly && <div id={groupPanel} hidden={!expanded} className="space-y-2">
+              <div className="flex flex-wrap gap-1.5">
+                {expanded && group.topics.map(topic => {
+                  const ids = bankLeafIds(topic);
+                  const selection = bankSelectionState(ids, chosen);
+                  const innerOpen = activeTopic?.id === topic.id;
+                  return <div key={topic.id} className={`flex min-w-0 max-w-full rounded-lg border ${line} ${selection !== false ? selectedTone : "bg-primary-light"}`}>
+                    <Check label={topic.title} state={selection} toggle={() => choose(ids)} withLabel />
+                    {topic.children?.length ? <button type="button" aria-label={`Subtopics of ${topic.title}`} aria-expanded={innerOpen}
+                      aria-controls={`bank-subtopics-${group.id}-${topic.id}`}
+                      onClick={() => setExpandedTopics(previous => ({ ...previous, [group.id]: innerOpen ? undefined : topic.id }))}
+                      className={`grid w-9 shrink-0 place-items-center rounded-r-lg border-l border-dashed ${line} text-secondary hover:bg-[var(--surface)] ${focus}`}>
+                      {innerOpen ? <Minus className="size-3.5" aria-hidden="true" /> : <Plus className="size-3.5" aria-hidden="true" />}
+                    </button> : null}
+                  </div>;
+                })}
+              </div>
+              {expanded && group.topics.filter(t => t.children?.length).map(topic => (
+                <div key={topic.id} id={`bank-subtopics-${group.id}-${topic.id}`} hidden={topic.id !== activeTopic?.id}>
+                  {topic.id === activeTopic?.id && <Subtopics topic={topic} chosen={chosen} toggle={choose} />}
+                </div>
+              ))}
+            </div>}
+          </div>;
+        })}
+      </div>
+      <div className="mt-4 space-y-2.5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {tiers.length > 0 && <SelectFilter label="Tier" value={tier} options={[{id:"all",label:"All tiers"},...tiers]} onChange={setTier} />}
+          <SelectFilter label="Paper" value={paper} options={[{id:"all",label:"All papers"},...paperOptions]} onChange={setPaper} />
+          <SelectFilter label="Exam sitting" value={sitting} options={[{id:"all",label:"All sittings"},...sittings]} onChange={setSitting} />
+          <SelectFilter label="Sort" value={sort} options={[{id:"newest",label:"Newest first"},{id:"oldest",label:"Oldest first"},{id:"marks-low",label:"Fewest marks first"},{id:"marks-high",label:"Most marks first"}]} onChange={setSort} />
+          <label className="inline-flex min-w-0 max-w-full items-center gap-2"><span className={fieldLabel}>Search</span>
+            <input type="search" className={`${control} w-40 max-w-full min-w-0`} value={search} onChange={e => setSearch(e.target.value)} placeholder="Question keywords" />
+          </label>
         </div>
-      </section>
-
-      <section aria-label="Question results" className="mt-5 flex flex-col items-start gap-3 rounded-2xl border border-dashed border-accent/25 bg-accent/[0.04] p-5 sm:flex-row sm:items-center">
-        <Layers className="size-6 shrink-0 text-accent" aria-hidden="true" />
-        <div className="flex-1">
-          <h2 className="text-sm font-semibold text-foreground">Questions coming later</h2>
-          <p className="mt-1 text-sm text-secondary">This bank isn’t populated yet. You can still open full past papers for this course.</p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Segments label="Specification" items={[{id:"current",label:"Current"},{id:"legacy",label:"Legacy"},{id:"all",label:"Both"}]} value={specEra} change={setSpecEra} />
+          <div role="group" aria-label="Difficulty" className="flex items-center gap-2">
+            <span className={fieldLabel}>Difficulty</span>
+            <div className="flex flex-wrap gap-1.5">
+              {difficulty.map((item, index) => {
+                const isOn = difficultyChoice.includes(item.id);
+                return <button key={item.id} type="button" aria-pressed={isOn}
+                  onClick={() => setDifficulty(previous => toggle(previous, item.id))}
+                  className={`${control} inline-flex items-center gap-1.5 font-medium hover:border-accent/70 ${isOn ? "aria-pressed:border-accent/75 aria-pressed:bg-accent/15" : ""}`}>
+                  <span className="flex h-3.5 items-end gap-0.5" aria-hidden="true">
+                    {[5,8,11,14].map((height, bar) => <span key={height} style={{height}} className={`w-0.5 rounded-sm ${bar <= index ? "bg-accent" : "bg-current opacity-20"}`} />)}
+                  </span>
+                  {item.label}
+                </button>;
+              })}
+            </div>
+          </div>
         </div>
-        <Link href={`${subjectPath}/past-papers`} className={`${chipStyle} ${chipTone(false)} inline-flex shrink-0 items-center gap-2`}>
-          <BookOpen className="size-4" aria-hidden="true" /> View past papers
-        </Link>
-      </section>
-      {children && <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-secondary">{children}</div>}
+        <details className={`group border-t border-dashed ${line} pt-2`}>
+          <summary className={`inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded px-1 text-sm font-semibold text-accent ${focus}`}>
+            More filters <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-1 pt-2">
+            <div role="group" aria-label="Question type" className="flex flex-wrap items-center gap-2">
+              <span className={fieldLabel}>Question type</span>
+              {[{id:"multiple-choice",label:"Multiple choice"},...markBands].map(option =>
+                <button key={option.id} type="button" aria-pressed={bands.includes(option.id)}
+                  onClick={() => setBands(previous => toggle(previous, option.id))}
+                  className={`${control} hover:border-accent/70 aria-pressed:border-accent/75 aria-pressed:bg-accent/15`}>{option.label}</button>)}
+            </div>
+            <Segments label="Show" items={[{id:"parts",label:"Each part"},{id:"whole",label:"Whole questions"}]} value={show} change={setShow} />
+            <Segments label="Calculations" items={[{id:"all",label:"Include all"},{id:"only",label:"Only these"},{id:"exclude",label:"Leave out"}]} value={calculation} change={setCalculation} />
+          </div>
+        </details>
+      </div>
+    </section>
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
+      <p>No questions have been added to this bank yet.</p>
+      <Link href={`${subjectPath}/past-papers`} className={`rounded font-medium text-accent hover:underline ${focus}`}>View whole past papers →</Link>
     </div>
-  );
+    {children && <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-secondary">{children}</div>}
+  </div>;
 }

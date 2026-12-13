@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getCourseOverview } from "../src/lib/courseOverview";
-import { buildBankOutline, buildBankPaperFilters, markBands } from "../src/lib/questionBank";
+import { bankLeafIds, bankSelectionState, buildBankOutline, buildBankPaperFilters, markBands, toggleBankSelection } from "../src/lib/questionBank";
 
 const outline = (level: string, subject: string, board: string) =>
   buildBankOutline(getCourseOverview(level, subject, board), level, subject, board);
@@ -9,7 +9,10 @@ const outline = (level: string, subject: string, board: string) =>
 test("OCR Biology A uses official module IDs, subtopic numbers and the AS split", () => {
   const full = outline("a-level", "biology", "ocr-a")[0];
   assert.deepEqual(full.groups.map(g => g.id), ["1", "2", "3", "4", "5", "6"]);
-  assert.deepEqual(full.groups[1].topics[0], { id: "2.1.1", title: "2.1.1 Cell structure", year: "12" });
+  const { children, ...cell } = full.groups[1].topics[0];
+  assert.deepEqual(cell, { id: "2.1.1", title: "2.1.1 Cell structure", year: "12" });
+  assert.equal(children?.length, 6);
+  assert.match(children?.[0].title ?? "", /light microscope/i);
   assert.equal(full.groups[4].topics.find(t => t.id === "5.2.1")?.year, "13");
   const as = outline("as-level", "biology", "ocr-a")[0];
   assert.deepEqual(as.groups.map(g => g.id), ["1", "2", "3", "4"]);
@@ -40,4 +43,21 @@ test("paper controls preserve AS and full paper numbers, series, specimens and t
   assert.deepEqual(options.tiers.map(t => t.label), ["Foundation", "Higher"]);
   assert.deepEqual(options.papers.map(p => p.id), ["a-level:Paper 1", ":Paper 1", "as-level:Paper 1"]);
   assert.deepEqual(markBands.map(({min,max}) => [min,max]), [[2,5],[6,9],[10,17]]);
+});
+
+test("a leaf changes both parent states and a module toggles all descendants", () => {
+  const module = outline("a-level", "biology", "ocr-a")[0].groups[1];
+  const moduleIds = module.topics.flatMap(bankLeafIds);
+  const cellIds = bankLeafIds(module.topics[0]);
+  let selected = toggleBankSelection([cellIds[0]], new Set());
+  assert.equal(bankSelectionState(cellIds, selected), "mixed");
+  assert.equal(bankSelectionState(moduleIds, selected), "mixed");
+  selected = toggleBankSelection(cellIds, selected);
+  assert.equal(bankSelectionState(cellIds, selected), true);
+  assert.equal(bankSelectionState(moduleIds, selected), "mixed");
+  selected = toggleBankSelection(moduleIds, selected);
+  assert.equal(bankSelectionState(moduleIds, selected), true);
+  selected = toggleBankSelection(moduleIds, selected);
+  assert.equal(bankSelectionState(moduleIds, selected), false);
+  assert.equal(selected.size, 0);
 });

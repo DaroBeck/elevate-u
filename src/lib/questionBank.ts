@@ -3,7 +3,25 @@ import type { PastPaper } from "./pastPapers";
 import { archivePaperGroup, archiveSittingKey, archiveYearLabel, compareArchiveSittings, compareTiers } from "./paperPractice";
 
 type ExamLevel = "as-level" | "a-level";
-export type BankTopic = { id: string; title: string; year?: "12" | "13" };
+import { ocrBiologySubdivisions } from "./questionBankBiology";
+
+export type BankTopic = { id: string; title: string; year?: "12" | "13"; children?: BankTopic[] };
+
+export function bankLeafIds(topic: BankTopic): string[] {
+  return topic.children?.length ? topic.children.flatMap(bankLeafIds) : [topic.id];
+}
+
+export function bankSelectionState(ids: readonly string[], selected: ReadonlySet<string>): boolean | "mixed" {
+  const count = ids.filter(id => selected.has(id)).length;
+  return count > 0 && count === ids.length ? true : count ? "mixed" : false;
+}
+
+export function toggleBankSelection(ids: readonly string[], selected: ReadonlySet<string>): Set<string> {
+  const remove = bankSelectionState(ids, selected) === true;
+  const next = new Set(selected);
+  ids.forEach(id => remove ? next.delete(id) : next.add(id));
+  return next;
+}
 export type BankGroup = { id: string; title: string; topics: BankTopic[] };
 export type BankOutline = { id: string; label: string; source?: string; groups: BankGroup[] };
 export type BankFilterOption = { id: string; label: string; level?: ExamLevel; tier?: string };
@@ -70,11 +88,15 @@ export function buildBankOutline(
       return {
         id: groupId,
         title: ocrBiology ? `Module ${groupId} · ${topic.title}` : titleFor(topic),
-        topics: sectionTitles.length ? sectionTitles.map((title, i) => ({
-          id: codes?.[i] ?? `${groupId}:${i + 1}`,
-          title: codes?.[i] ? `${codes[i]} ${title}` : title,
-          year,
-        })) : [{ id: groupId, title: topic.title, year }],
+        topics: sectionTitles.length ? sectionTitles.map((title, i) => {
+          const code = codes?.[i];
+          const id = code ?? `${groupId}:${i + 1}`;
+          const subdivisions = code ? ocrBiologySubdivisions[code] : undefined;
+          return {
+            id, title: code ? `${code} ${title}` : title, year,
+            ...(subdivisions ? { children: subdivisions.map((label, j) => ({ id: `${id}:${j + 1}`, title: label })) } : {}),
+          };
+        }) : [{ id: groupId, title: topic.title, year }],
       };
     });
     return { id: variant.id, label: sharedTier ? variant.code : variant.name, source: variant.sources.at(-1)?.href, groups };
