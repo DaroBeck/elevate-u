@@ -12,7 +12,7 @@ function years(papers: PastPaper[]) {
 const lines = [
   "# Public past-paper coverage",
   "",
-  "The years below reflect the official files included in this preview, not every series ever sat. Specimens, samples and practice sets are separate. An exam year can contain only some components, tiers or supporting files. Blank coverage is not filled from private Drive copies or unofficial mirrors.",
+  "The years below reflect the official files included in this preview, not every series ever sat. Specimens, samples and practice sets are separate. An exam year can contain only some components, tiers or supporting files.",
   "",
 ];
 for (const level of levels) {

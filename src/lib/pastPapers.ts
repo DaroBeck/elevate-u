@@ -85,6 +85,8 @@ export type SubjectPastPapers = {
   source?: { label: string; url: string };
   legacySource?: { label: string; url: string };
   archiveNote?: string;
+  // Shown when some files are served from ElevateU's hosted copies.
+  hostedCopyNote?: string;
   // Publisher-issued bundles and combined specimen booklets, not individual exam records.
   collections?: PaperResource[];
   // Explicitly checked byte-identical aliases kept out of the learner view.

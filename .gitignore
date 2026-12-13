@@ -998,3 +998,6 @@ next-env.d.ts
 /public/grade-boundaries/cambridge-as-level/telugu-cambridge.pdf
 /public/grade-boundaries/ocr-as-level/art-and-design-ocr.pdf
 /public/grade-boundaries/ocr-as-level/geology-ocr.pdf
+
+# R2 paper mirror working files
+/.paper-mirror/

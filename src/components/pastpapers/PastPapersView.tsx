@@ -362,6 +362,7 @@ export function PastPapersView({
             </div>
           )}
           {data.archiveNote && <p className="mt-3 text-sm text-secondary">{data.archiveNote}</p>}
+          {data.hostedCopyNote && <p className="mt-2 text-xs text-secondary">{data.hostedCopyNote}</p>}
           {officialCollections}
           {(combinedLevel || relatedLink) && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">

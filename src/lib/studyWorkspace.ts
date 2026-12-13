@@ -1,3 +1,5 @@
+import mirrorBase from "./paperArchives/mirror/base.json";
+
 export type StudySubject = { path: string; name: string; level: string; board: string };
 export type StudyVisit = { subject: StudySubject; href: string; label: string; at: number };
 export type Mistake = {
@@ -32,6 +34,11 @@ export function studyLink(value: unknown, subjectPath?: string): string | undefi
   } catch { return undefined; }
 }
 
+// ElevateU's hosted copies of official papers (see src/lib/paperMirror.ts).
+const mirrorHost = (() => {
+  try { return mirrorBase.base ? new URL(mirrorBase.base).hostname : ""; } catch { return ""; }
+})();
+
 export function officialPaperLink(value: unknown): string | undefined {
   if (typeof value !== "string" || value.length > 1600) return;
   try {
@@ -39,7 +46,8 @@ export function officialPaperLink(value: unknown): string | undefined {
     const official = ["aqa.org.uk", "ocr.org.uk", "pearson.com", "cambridgeinternational.org",
       "wjec.co.uk", "eduqas.co.uk", "cbac.co.uk", "ccea.org.uk", "oxfordaqa.com", "ibo.org",
       "collegeboard.org", "healthandcarelearning.wales"];
-    const host = official.some(domain => u.hostname === domain || u.hostname.endsWith("." + domain));
+    const host = official.some(domain => u.hostname === domain || u.hostname.endsWith("." + domain))
+      || (mirrorHost !== "" && u.hostname === mirrorHost);
     if (u.protocol === "https:" && host && !u.username && !u.password && !u.search) return u.href;
   } catch { /* malformed URL */ }
 }

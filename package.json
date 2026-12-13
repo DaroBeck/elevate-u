@@ -13,7 +13,9 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "prepare:grade-boundaries": "npm run unpack:grade-data && bash scripts/grade-boundaries/prepare-pdfs.sh",
-    "unpack:grade-data": "node scripts/grade-boundaries/unpack-data.mjs"
+    "unpack:grade-data": "node scripts/grade-boundaries/unpack-data.mjs",
+    "papers:mirror": "tsx scripts/mirror-papers.ts",
+    "papers:mirror:plan": "tsx scripts/mirror-papers.ts --plan"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

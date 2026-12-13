@@ -1,5 +1,6 @@
 import { combineALevelArchives, getExactPastPapers, supportsAsArchive, tagPaperQualification } from "@/lib/paperCatalog";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
+import { withMirroredFiles } from "@/lib/paperMirror";
 import {
   type GradeBoundary,
   type PaperResource,
@@ -55,6 +56,10 @@ async function getDisplayExactPastPapers(
 }
 
 export async function getDisplayPastPapers(level: string, subjectSlug: string, boardCode: string): Promise<SubjectPastPapers | null> {
+  return withMirroredFiles(await getDisplayArchive(level, subjectSlug, boardCode));
+}
+
+async function getDisplayArchive(level: string, subjectSlug: string, boardCode: string): Promise<SubjectPastPapers | null> {
   if (level !== "a-level" || !supportsAsArchive(subjectSlug, boardCode)) {
     return getDisplayExactPastPapers(level, subjectSlug, boardCode);
   }

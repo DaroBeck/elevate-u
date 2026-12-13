@@ -81,6 +81,8 @@ npm run db:generate      # regenerate Prisma client after schema changes
 npm run db:migrate        # create + apply a migration (needs DATABASE_URL)
 npm run db:seed             # run prisma/seed.ts
 npm run db:studio            # open Prisma Studio
+
+npm run papers:mirror         # copy catalogue PDFs into R2 (docs/hosting-past-papers.md)
 ```
 
 ## Adding a new feature

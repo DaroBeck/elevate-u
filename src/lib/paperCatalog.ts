@@ -190,3 +190,9 @@ export function getPastPapers(level: string, subjectSlug: string, boardCode: str
     ? combineALevelArchives(exact, getExactPastPapers("as-level", subjectSlug, boardCode))
     : exact;
 }
+
+// Every level/subject/board route that has a static archive (used by the
+// R2 mirroring script to find every official file).
+export function listCatalogueRoutes(): string[] {
+  return [...new Set([...Object.keys(pastPapers), ...supplements.flatMap((catalog) => Object.keys(catalog))])].sort();
+}
