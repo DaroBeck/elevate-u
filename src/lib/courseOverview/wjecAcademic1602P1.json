@@ -1,0 +1,5307 @@
+{
+  "as-level/french/wjec": [
+    {
+      "id": "wjec-2800qs",
+      "name": "French · AS Level",
+      "code": "2800QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Speaking",
+          "weight": "30%",
+          "summary": "Speaking test with two stimulus-card tasks, 12–15 minutes plus 15 minutes of preparation.",
+          "code": "2800U1",
+          "marks": 48
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Listening, Reading, Translation and Critical Response in Writing",
+          "weight": "70%",
+          "summary": "Written paper assessing comprehension, translation from French into English or Welsh and an essay on a prescribed film.",
+          "code": "2800U2",
+          "minutes": 150,
+          "marks": 84
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Speaking",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Being a young person in French-speaking society",
+            "Understanding the French-speaking world"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Listening, Reading, Translation and Critical Response in Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Being a young person in French-speaking society",
+            "Understanding the French-speaking world",
+            "Prescribed film"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "AS set text",
+          "text": "The AS written paper includes a prescribed film."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/w2pddqxs/wjec-gce-french-spec-from-2016-e-04-12-2019.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/french/wjec": [
+    {
+      "id": "wjec-1800qs",
+      "name": "French · A Level",
+      "code": "1800QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Speaking",
+          "weight": "12%",
+          "summary": "Speaking test with two stimulus-card tasks, 12–15 minutes plus 15 minutes of preparation.",
+          "code": "2800U1",
+          "marks": 48
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Listening, Reading, Translation and Critical Response in Writing",
+          "weight": "28%",
+          "summary": "Written paper assessing comprehension, translation from French into English or Welsh and an essay on a prescribed film.",
+          "code": "2800U2",
+          "minutes": 150,
+          "marks": 84
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Speaking",
+          "weight": "18%",
+          "summary": "An 11–12 minute speaking assessment: a short presentation and discussion of independent research.",
+          "code": "1800U3",
+          "marks": 72
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Listening, Reading and Translation",
+          "weight": "30%",
+          "summary": "Written paper on listening, reading and translation from English or Welsh into the target language.",
+          "code": "1800U4",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Critical and Analytical Response in Writing",
+          "weight": "12%",
+          "summary": "Write one essay in the target language on a prescribed literary work.",
+          "code": "1800U5",
+          "minutes": 90,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Speaking",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Being a young person in French-speaking society",
+            "Understanding the French-speaking world"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Listening, Reading, Translation and Critical Response in Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Being a young person in French-speaking society",
+            "Understanding the French-speaking world",
+            "Prescribed film"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Speaking",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Independent research in the target-language world",
+            "Presentation and discussion"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Listening, Reading and Translation",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Diversity and difference",
+            "France 1940–1950: occupation and post-war years"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Critical and Analytical Response in Writing",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Prescribed literary work",
+            "Critical and analytical expression"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "AS set text",
+          "text": "The AS written paper includes a prescribed film."
+        },
+        {
+          "label": "A2 distinct tasks",
+          "text": "Independent research is assessed in speaking, and a prescribed literary work in writing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/w2pddqxs/wjec-gce-french-spec-from-2016-e-04-12-2019.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/german/wjec": [
+    {
+      "id": "wjec-2820qs",
+      "name": "German · AS Level",
+      "code": "2820QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Speaking",
+          "weight": "30%",
+          "summary": "Speaking test with two stimulus-card tasks, 12–15 minutes plus 15 minutes of preparation.",
+          "code": "2820U1",
+          "marks": 48
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Listening, Reading, Translation and Critical Response in Writing",
+          "weight": "70%",
+          "summary": "Written paper assessing comprehension, translation from German into English or Welsh and an essay on a prescribed film.",
+          "code": "2820U2",
+          "minutes": 150,
+          "marks": 84
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Speaking",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Being a young person in German-speaking society",
+            "Understanding the German-speaking world"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Listening, Reading, Translation and Critical Response in Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Being a young person in German-speaking society",
+            "Understanding the German-speaking world",
+            "Prescribed film"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "AS set text",
+          "text": "The AS written paper includes a prescribed film."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/k0teon4q/wjec-gce-german-spec-from-2016-e-04-12-2019.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/german/wjec": [
+    {
+      "id": "wjec-1820qs",
+      "name": "German · A Level",
+      "code": "1820QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Speaking",
+          "weight": "12%",
+          "summary": "Speaking test with two stimulus-card tasks, 12–15 minutes plus 15 minutes of preparation.",
+          "code": "2820U1",
+          "marks": 48
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Listening, Reading, Translation and Critical Response in Writing",
+          "weight": "28%",
+          "summary": "Written paper assessing comprehension, translation from German into English or Welsh and an essay on a prescribed film.",
+          "code": "2820U2",
+          "minutes": 150,
+          "marks": 84
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Speaking",
+          "weight": "18%",
+          "summary": "An 11–12 minute speaking assessment: a short presentation and discussion of independent research.",
+          "code": "1820U3",
+          "marks": 72
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Listening, Reading and Translation",
+          "weight": "30%",
+          "summary": "Written paper on listening, reading and translation from English or Welsh into the target language.",
+          "code": "1820U4",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Critical and Analytical Response in Writing",
+          "weight": "12%",
+          "summary": "Write one essay in the target language on a prescribed literary work.",
+          "code": "1820U5",
+          "minutes": 90,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Speaking",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Being a young person in German-speaking society",
+            "Understanding the German-speaking world"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Listening, Reading, Translation and Critical Response in Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Being a young person in German-speaking society",
+            "Understanding the German-speaking world",
+            "Prescribed film"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Speaking",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Independent research in the target-language world",
+            "Presentation and discussion"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Listening, Reading and Translation",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Diversity and difference",
+            "The making of modern Germany from 1989"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Critical and Analytical Response in Writing",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Prescribed literary work",
+            "Critical and analytical expression"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "AS set text",
+          "text": "The AS written paper includes a prescribed film."
+        },
+        {
+          "label": "A2 distinct tasks",
+          "text": "Independent research is assessed in speaking, and a prescribed literary work in writing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/k0teon4q/wjec-gce-german-spec-from-2016-e-04-12-2019.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/spanish/wjec": [
+    {
+      "id": "wjec-2810qs",
+      "name": "Spanish · AS Level",
+      "code": "2810QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Speaking",
+          "weight": "30%",
+          "summary": "Speaking test with two stimulus-card tasks, 12–15 minutes plus 15 minutes of preparation.",
+          "code": "2810U1",
+          "marks": 48
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Listening, Reading, Translation and Critical Response in Writing",
+          "weight": "70%",
+          "summary": "Written paper assessing comprehension, translation from Spanish into English or Welsh and an essay on a prescribed film.",
+          "code": "2810U2",
+          "minutes": 150,
+          "marks": 84
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Speaking",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Being a young person in Spanish-speaking society",
+            "Understanding the Spanish-speaking world"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Listening, Reading, Translation and Critical Response in Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Being a young person in Spanish-speaking society",
+            "Understanding the Spanish-speaking world",
+            "Prescribed film"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "AS set text",
+          "text": "The AS written paper includes a prescribed film."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/qlpb0ici/wjec-gce-spanish-spec-from-2016-e.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/spanish/wjec": [
+    {
+      "id": "wjec-1810qs",
+      "name": "Spanish · A Level",
+      "code": "1810QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Speaking",
+          "weight": "12%",
+          "summary": "Speaking test with two stimulus-card tasks, 12–15 minutes plus 15 minutes of preparation.",
+          "code": "2810U1",
+          "marks": 48
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Listening, Reading, Translation and Critical Response in Writing",
+          "weight": "28%",
+          "summary": "Written paper assessing comprehension, translation from Spanish into English or Welsh and an essay on a prescribed film.",
+          "code": "2810U2",
+          "minutes": 150,
+          "marks": 84
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Speaking",
+          "weight": "18%",
+          "summary": "An 11–12 minute speaking assessment: a short presentation and discussion of independent research.",
+          "code": "1810U3",
+          "marks": 72
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Listening, Reading and Translation",
+          "weight": "30%",
+          "summary": "Written paper on listening, reading and translation from English or Welsh into the target language.",
+          "code": "1810U4",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Critical and Analytical Response in Writing",
+          "weight": "12%",
+          "summary": "Write one essay in the target language on a prescribed literary work.",
+          "code": "1810U5",
+          "minutes": 90,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Speaking",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Being a young person in Spanish-speaking society",
+            "Understanding the Spanish-speaking world"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Listening, Reading, Translation and Critical Response in Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Being a young person in Spanish-speaking society",
+            "Understanding the Spanish-speaking world",
+            "Prescribed film"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Speaking",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Independent research in the target-language world",
+            "Presentation and discussion"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Listening, Reading and Translation",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Diversity and difference",
+            "The Two Spains from 1936 onward"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Critical and Analytical Response in Writing",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Prescribed literary work",
+            "Critical and analytical expression"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "AS set text",
+          "text": "The AS written paper includes a prescribed film."
+        },
+        {
+          "label": "A2 distinct tasks",
+          "text": "Independent research is assessed in speaking, and a prescribed literary work in writing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/qlpb0ici/wjec-gce-spanish-spec-from-2016-e.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/drama-and-theatre/wjec": [
+    {
+      "id": "wjec-2690qs",
+      "name": "Drama and Theatre · AS Level",
+      "code": "2690QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Theatre Workshop",
+          "weight": "60%",
+          "summary": "Centre-assessed, externally moderated performance or design work, with a creative record and evaluation.",
+          "code": "2690U1",
+          "marks": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Text in Theatre",
+          "weight": "40%",
+          "summary": "Written paper exploring how a selected text can be realised for performance.",
+          "code": "2690U2",
+          "minutes": 90,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Theatre Workshop",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Reinterpret a text",
+            "Theatre practitioner or company",
+            "Performance or design",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Text in Theatre",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Set text",
+            "Performance and design decisions",
+            "Theatre contexts"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical route",
+          "text": "Learners can be assessed as performers or designers where the specification allows."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/r2fhsbfl/wjec-gce-drama-and-theatre-spec-from-2016-e-27826.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/drama-and-theatre/wjec": [
+    {
+      "id": "wjec-1690qs",
+      "name": "Drama and Theatre · A Level",
+      "code": "1690QS",
+      "summary": "The WJEC A Level comprises 4 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Theatre Workshop",
+          "weight": "24%",
+          "summary": "Centre-assessed, externally moderated performance or design work, with a creative record and evaluation.",
+          "code": "2690U1",
+          "marks": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Text in Theatre",
+          "weight": "16%",
+          "summary": "Written paper exploring how a selected text can be realised for performance.",
+          "code": "2690U2",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Text in Action",
+          "weight": "36%",
+          "summary": "Practical work externally assessed by a visiting examiner, supported by process and evaluation.",
+          "code": "1690U3",
+          "marks": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Text in Performance",
+          "weight": "24%",
+          "summary": "Written examination on prescribed texts and applied theatre interpretation.",
+          "code": "1690U4",
+          "minutes": 150,
+          "marks": 95
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Theatre Workshop",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Reinterpret a text",
+            "Theatre practitioner or company",
+            "Performance or design",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Text in Theatre",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Set text",
+            "Performance and design decisions",
+            "Theatre contexts"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Text in Action",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Devised work",
+            "Scripted work",
+            "Performance or design",
+            "Reflection"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Text in Performance",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Set texts",
+            "Production interpretation",
+            "Live theatre influence"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical route",
+          "text": "Learners can be assessed as performers or designers where the specification allows."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/r2fhsbfl/wjec-gce-drama-and-theatre-spec-from-2016-e-27826.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/geography/wjec": [
+    {
+      "id": "wjec-2110qs",
+      "name": "Geography · AS Level",
+      "code": "2110QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Changing Landscapes",
+          "weight": "60%",
+          "summary": "Structured data-response questions in one physical landscape option and compulsory tectonics.",
+          "code": "2110U1",
+          "minutes": 120,
+          "marks": 96
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Changing Places",
+          "weight": "40%",
+          "summary": "Data-response questions on changing places and on physical/human fieldwork.",
+          "code": "2110U2",
+          "minutes": 90,
+          "marks": 64
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changing Landscapes",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Coastal or glaciated landscapes",
+            "Tectonic hazards"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Changing Places",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Changing places",
+            "Fieldwork methods",
+            "Learner’s own fieldwork"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "AS fieldwork is assessed through the Changing Places paper."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/rn5hxeep/wjec-gce-geography-spec-from-2016-e-090926.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/geography/wjec": [
+    {
+      "id": "wjec-1110qs",
+      "name": "Geography · A Level",
+      "code": "1110QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Changing Landscapes",
+          "weight": "24%",
+          "summary": "Structured data-response questions in one physical landscape option and compulsory tectonics.",
+          "code": "2110U1",
+          "minutes": 120,
+          "marks": 96
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Changing Places",
+          "weight": "16%",
+          "summary": "Data-response questions on changing places and on physical/human fieldwork.",
+          "code": "2110U2",
+          "minutes": 90,
+          "marks": 64
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Global Systems and Global Governance",
+          "weight": "24%",
+          "summary": "Structured and extended responses on systems and global governance.",
+          "code": "1110U3",
+          "minutes": 120,
+          "marks": 96
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Contemporary Themes in Geography",
+          "weight": "16%",
+          "summary": "One compulsory tectonics response and an essay on each of two chosen themes.",
+          "code": "1110U4",
+          "minutes": 120,
+          "marks": 64
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Independent Investigation",
+          "weight": "20%",
+          "summary": "3,000–4,000 word non-exam investigation using primary data and secondary information.",
+          "code": "1110U5",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Changing Landscapes",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Coastal or glaciated landscapes",
+            "Tectonic hazards"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Changing Places",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Changing places",
+            "Fieldwork methods",
+            "Learner’s own fieldwork"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Global Systems and Global Governance",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Water and carbon cycles",
+            "Global migration",
+            "Global governance of oceans"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Contemporary Themes in Geography",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Tectonic hazards",
+            "Ecosystems",
+            "Economic growth and challenge",
+            "Energy challenges",
+            "Weather and climate"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Independent Investigation",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Independent geographical enquiry",
+            "Data analysis",
+            "Conclusions and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "AS fieldwork is assessed through the Changing Places paper."
+        },
+        {
+          "label": "A2 options",
+          "text": "Choose two of four contemporary themes. In the economic growth theme, the specification provides India, China or development in an African context."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/rn5hxeep/wjec-gce-geography-spec-from-2016-e-090926.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/media-studies/wjec": [
+    {
+      "id": "wjec-2680qs",
+      "name": "Media Studies · AS Level",
+      "code": "2680QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Investigating the Media",
+          "weight": "60%",
+          "summary": "Written examination across three media contexts.",
+          "code": "2680U1",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Creating a Media Production",
+          "weight": "40%",
+          "summary": "Coursework: research, plan, produce and reflect on a media product.",
+          "code": "2680U2",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Investigating the Media",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Advertising and music video",
+            "News in the online age",
+            "Film industries from Wales to Hollywood"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Creating a Media Production",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Comparable media products",
+            "Production planning",
+            "Making and reflective analysis"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/0zohosqo/wjec-gce-media-studies-spec-e-08-04-24.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/media-studies/wjec": [
+    {
+      "id": "wjec-1680qs",
+      "name": "Media Studies · A Level",
+      "code": "1680QS",
+      "summary": "The WJEC A Level comprises 4 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Investigating the Media",
+          "weight": "24%",
+          "summary": "Written examination across three media contexts.",
+          "code": "2680U1",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Creating a Media Production",
+          "weight": "16%",
+          "summary": "Coursework: research, plan, produce and reflect on a media product.",
+          "code": "2680U2",
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Media in the Global Age",
+          "weight": "36%",
+          "summary": "Written paper in three 30-mark sections.",
+          "code": "1680U3",
+          "minutes": 150,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Creating a Cross-Media Production",
+          "weight": "24%",
+          "summary": "Coursework: create linked media products with research, planning and critical analysis.",
+          "code": "1680U4",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Investigating the Media",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Advertising and music video",
+            "News in the online age",
+            "Film industries from Wales to Hollywood"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Creating a Media Production",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Comparable media products",
+            "Production planning",
+            "Making and reflective analysis"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Media in the Global Age",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Television in the global age",
+            "Magazine representation",
+            "Video games in the digital age"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Creating a Cross-Media Production",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Cross-media research and planning",
+            "Linked production",
+            "Critical analysis"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/0zohosqo/wjec-gce-media-studies-spec-e-08-04-24.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/physical-education/wjec": [
+    {
+      "id": "wjec-2550qs",
+      "name": "Physical Education · AS Level",
+      "code": "2550QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Exploring Physical Education",
+          "weight": "60%",
+          "summary": "Written examination on physical education and sports performance.",
+          "code": "2550U1",
+          "minutes": 105,
+          "marks": 72
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Improving Personal Performance in Physical Education",
+          "weight": "40%",
+          "summary": "NEA: performance as a player or performer, performance as a coach or official, and a Personal Performance Profile.",
+          "code": "2550U2",
+          "marks": 48
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Exploring Physical Education",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Applied anatomy and physiology",
+            "Skill acquisition",
+            "Sport psychology",
+            "Sport and society"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Improving Personal Performance in Physical Education",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Practical performance",
+            "Performance analysis and improvement"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Activity choice",
+          "text": "Use the activities and role conditions listed by the board."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/zpzffdr4/wjec-gce-physical-education-spec-from-2016.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/physical-education/wjec": [
+    {
+      "id": "wjec-1550qs",
+      "name": "Physical Education · A Level",
+      "code": "1550QS",
+      "summary": "The WJEC A Level comprises 4 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Exploring Physical Education",
+          "weight": "24%",
+          "summary": "Written examination on physical education and sports performance.",
+          "code": "2550U1",
+          "minutes": 105,
+          "marks": 72
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Improving Personal Performance in Physical Education",
+          "weight": "16%",
+          "summary": "NEA: performance as a player or performer, performance as a coach or official, and a Personal Performance Profile.",
+          "code": "2550U2",
+          "marks": 48
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Evaluating Physical Education",
+          "weight": "36%",
+          "summary": "Written examination on advanced sport participation and performance issues.",
+          "code": "1550U3",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Refining Personal Performance in Physical Education",
+          "weight": "24%",
+          "summary": "NEA: one approved activity as player, performer, coach or official, plus investigative research.",
+          "code": "1550U4",
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Exploring Physical Education",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Applied anatomy and physiology",
+            "Skill acquisition",
+            "Sport psychology",
+            "Sport and society"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Improving Personal Performance in Physical Education",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Practical performance",
+            "Performance analysis and improvement"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Evaluating Physical Education",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Exercise physiology",
+            "Movement analysis",
+            "Sport psychology",
+            "Socio-cultural issues"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Refining Personal Performance in Physical Education",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Performance in an approved activity",
+            "Investigation and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Activity choice",
+          "text": "Use the activities and role conditions listed by the board."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/zpzffdr4/wjec-gce-physical-education-spec-from-2016.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/art-and-design/wjec": [
+    {
+      "id": "wjec-2650qs:art-craft-and-design",
+      "name": "Art and Design · AS Level · Art, Craft and Design",
+      "code": "2650QS",
+      "summary": "The WJEC AS award comprises 1 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "100%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2650U1",
+          "marks": 160
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Art, Craft and Design",
+            "Exploration and development",
+            "Personal response"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2651qs:fine-art",
+      "name": "Art and Design · AS Level · Fine Art",
+      "code": "2651QS",
+      "summary": "The WJEC AS award comprises 1 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "100%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2651U1",
+          "marks": 160
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Fine Art",
+            "Exploration and development",
+            "Personal response"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2652qs:critical-and-contextual-studies",
+      "name": "Art and Design · AS Level · Critical and Contextual Studies",
+      "code": "2652QS",
+      "summary": "The WJEC AS award comprises 1 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "100%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2652U1",
+          "marks": 160
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Critical and Contextual Studies",
+            "Exploration and development",
+            "Personal response"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2653qs:textile-design",
+      "name": "Art and Design · AS Level · Textile Design",
+      "code": "2653QS",
+      "summary": "The WJEC AS award comprises 1 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "100%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2653U1",
+          "marks": 160
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Textile Design",
+            "Exploration and development",
+            "Personal response"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2654qs:graphic-communication",
+      "name": "Art and Design · AS Level · Graphic Communication",
+      "code": "2654QS",
+      "summary": "The WJEC AS award comprises 1 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "100%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2654U1",
+          "marks": 160
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Graphic Communication",
+            "Exploration and development",
+            "Personal response"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2655qs:three-dimensional-design",
+      "name": "Art and Design · AS Level · Three-dimensional Design",
+      "code": "2655QS",
+      "summary": "The WJEC AS award comprises 1 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "100%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2655U1",
+          "marks": 160
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Three-dimensional Design",
+            "Exploration and development",
+            "Personal response"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2656qs:photography",
+      "name": "Art and Design · AS Level · Photography",
+      "code": "2656QS",
+      "summary": "The WJEC AS award comprises 1 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "100%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2656U1",
+          "marks": 160
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Photography",
+            "Exploration and development",
+            "Personal response"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/art-and-design/wjec": [
+    {
+      "id": "wjec-1650qs:art-craft-and-design",
+      "name": "Art and Design · A Level · Art, Craft and Design",
+      "code": "1650QS",
+      "summary": "The WJEC A Level comprises 3 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "40%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2650U1",
+          "marks": 160
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Personal Investigation",
+          "weight": "36%",
+          "summary": "A sustained practical investigation supported by an extended written element.",
+          "code": "1650U2",
+          "marks": 160
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Externally Set Assignment",
+          "weight": "24%",
+          "summary": "Externally set starting point, preparatory studies and supervised sustained focus.",
+          "code": "1650U3",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Art, Craft and Design",
+            "Exploration and development",
+            "Personal response"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Personal Investigation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Art, Craft and Design",
+            "Personal investigation",
+            "Critical and contextual writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Externally Set Assignment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Art, Craft and Design",
+            "Preparation and development",
+            "Personal outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        },
+        {
+          "label": "Written study and supervised work",
+          "text": "The personal investigation includes an extended written element; the externally set assignment includes a supervised period."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1651qs:fine-art",
+      "name": "Art and Design · A Level · Fine Art",
+      "code": "1651QS",
+      "summary": "The WJEC A Level comprises 3 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "40%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2651U1",
+          "marks": 160
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Personal Investigation",
+          "weight": "36%",
+          "summary": "A sustained practical investigation supported by an extended written element.",
+          "code": "1651U2",
+          "marks": 160
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Externally Set Assignment",
+          "weight": "24%",
+          "summary": "Externally set starting point, preparatory studies and supervised sustained focus.",
+          "code": "1651U3",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Fine Art",
+            "Exploration and development",
+            "Personal response"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Personal Investigation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Fine Art",
+            "Personal investigation",
+            "Critical and contextual writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Externally Set Assignment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Fine Art",
+            "Preparation and development",
+            "Personal outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        },
+        {
+          "label": "Written study and supervised work",
+          "text": "The personal investigation includes an extended written element; the externally set assignment includes a supervised period."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1652qs:critical-and-contextual-studies",
+      "name": "Art and Design · A Level · Critical and Contextual Studies",
+      "code": "1652QS",
+      "summary": "The WJEC A Level comprises 3 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "40%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2652U1",
+          "marks": 160
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Personal Investigation",
+          "weight": "36%",
+          "summary": "A sustained practical investigation supported by an extended written element.",
+          "code": "1652U2",
+          "marks": 160
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Externally Set Assignment",
+          "weight": "24%",
+          "summary": "Externally set starting point, preparatory studies and supervised sustained focus.",
+          "code": "1652U3",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Critical and Contextual Studies",
+            "Exploration and development",
+            "Personal response"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Personal Investigation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Critical and Contextual Studies",
+            "Personal investigation",
+            "Critical and contextual writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Externally Set Assignment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Critical and Contextual Studies",
+            "Preparation and development",
+            "Personal outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        },
+        {
+          "label": "Written study and supervised work",
+          "text": "The personal investigation includes an extended written element; the externally set assignment includes a supervised period."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1653qs:textile-design",
+      "name": "Art and Design · A Level · Textile Design",
+      "code": "1653QS",
+      "summary": "The WJEC A Level comprises 3 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "40%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2653U1",
+          "marks": 160
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Personal Investigation",
+          "weight": "36%",
+          "summary": "A sustained practical investigation supported by an extended written element.",
+          "code": "1653U2",
+          "marks": 160
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Externally Set Assignment",
+          "weight": "24%",
+          "summary": "Externally set starting point, preparatory studies and supervised sustained focus.",
+          "code": "1653U3",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Textile Design",
+            "Exploration and development",
+            "Personal response"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Personal Investigation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Textile Design",
+            "Personal investigation",
+            "Critical and contextual writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Externally Set Assignment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Textile Design",
+            "Preparation and development",
+            "Personal outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        },
+        {
+          "label": "Written study and supervised work",
+          "text": "The personal investigation includes an extended written element; the externally set assignment includes a supervised period."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1654qs:graphic-communication",
+      "name": "Art and Design · A Level · Graphic Communication",
+      "code": "1654QS",
+      "summary": "The WJEC A Level comprises 3 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "40%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2654U1",
+          "marks": 160
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Personal Investigation",
+          "weight": "36%",
+          "summary": "A sustained practical investigation supported by an extended written element.",
+          "code": "1654U2",
+          "marks": 160
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Externally Set Assignment",
+          "weight": "24%",
+          "summary": "Externally set starting point, preparatory studies and supervised sustained focus.",
+          "code": "1654U3",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Graphic Communication",
+            "Exploration and development",
+            "Personal response"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Personal Investigation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Graphic Communication",
+            "Personal investigation",
+            "Critical and contextual writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Externally Set Assignment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Graphic Communication",
+            "Preparation and development",
+            "Personal outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        },
+        {
+          "label": "Written study and supervised work",
+          "text": "The personal investigation includes an extended written element; the externally set assignment includes a supervised period."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1655qs:three-dimensional-design",
+      "name": "Art and Design · A Level · Three-dimensional Design",
+      "code": "1655QS",
+      "summary": "The WJEC A Level comprises 3 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "40%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2655U1",
+          "marks": 160
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Personal Investigation",
+          "weight": "36%",
+          "summary": "A sustained practical investigation supported by an extended written element.",
+          "code": "1655U2",
+          "marks": 160
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Externally Set Assignment",
+          "weight": "24%",
+          "summary": "Externally set starting point, preparatory studies and supervised sustained focus.",
+          "code": "1655U3",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Three-dimensional Design",
+            "Exploration and development",
+            "Personal response"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Personal Investigation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Three-dimensional Design",
+            "Personal investigation",
+            "Critical and contextual writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Externally Set Assignment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Three-dimensional Design",
+            "Preparation and development",
+            "Personal outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        },
+        {
+          "label": "Written study and supervised work",
+          "text": "The personal investigation includes an extended written element; the externally set assignment includes a supervised period."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1656qs:photography",
+      "name": "Art and Design · A Level · Photography",
+      "code": "1656QS",
+      "summary": "The WJEC A Level comprises 3 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Personal Creative Enquiry",
+          "weight": "40%",
+          "summary": "Coursework: develop and present a personal creative enquiry, with evidence of contextual and practical development.",
+          "code": "2656U1",
+          "marks": 160
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Personal Investigation",
+          "weight": "36%",
+          "summary": "A sustained practical investigation supported by an extended written element.",
+          "code": "1656U2",
+          "marks": 160
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Externally Set Assignment",
+          "weight": "24%",
+          "summary": "Externally set starting point, preparatory studies and supervised sustained focus.",
+          "code": "1656U3",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Personal Creative Enquiry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Photography",
+            "Exploration and development",
+            "Personal response"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Personal Investigation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Photography",
+            "Personal investigation",
+            "Critical and contextual writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Externally Set Assignment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Photography",
+            "Preparation and development",
+            "Personal outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the same chosen endorsement across the units."
+        },
+        {
+          "label": "Written study and supervised work",
+          "text": "The personal investigation includes an extended written element; the externally set assignment includes a supervised period."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4b5ftor0/wjec-gce-art-and-design-spec-from-2015-e.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/music/wjec": [
+    {
+      "id": "wjec-2660qs",
+      "name": "Music · AS Level",
+      "code": "2660QS",
+      "summary": "The WJEC AS award comprises 3 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Performing",
+          "weight": "30%",
+          "summary": "Practical performance externally assessed by a visiting examiner.",
+          "code": "2660U1",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Composing",
+          "weight": "30%",
+          "summary": "Compositions externally assessed by WJEC.",
+          "code": "2660U2",
+          "marks": 54
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Appraising",
+          "weight": "40%",
+          "summary": "Written listening and appraising examination, approximately 90 minutes.",
+          "code": "2660U3",
+          "minutes": 90,
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Performing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Prepared repertoire",
+            "Technique and musical communication"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Composing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Composition to a brief",
+            "Free composition",
+            "Developing musical ideas"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Appraising",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Area of study A",
+            "One permitted alternative area of study",
+            "Set and unfamiliar music"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4ejbenyz/wjec-gce-music-spec-from-2016-e-021224.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/music/wjec": [
+    {
+      "id": "wjec-1660qs:option-a-performing-emphasis",
+      "name": "Music · A Level · Option A · performing emphasis",
+      "code": "1660QS",
+      "summary": "The WJEC A Level comprises 6 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Performing",
+          "weight": "12%",
+          "summary": "Practical performance externally assessed by a visiting examiner.",
+          "code": "2660U1",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Composing",
+          "weight": "12%",
+          "summary": "Compositions externally assessed by WJEC.",
+          "code": "2660U2",
+          "marks": 54
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Appraising",
+          "weight": "16%",
+          "summary": "Written listening and appraising examination, approximately 90 minutes.",
+          "code": "2660U3",
+          "minutes": 90,
+          "marks": 72
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Performing",
+          "weight": "22%",
+          "summary": "Externally assessed performance lasting 10–12 minutes in total.",
+          "code": "1660U4",
+          "marks": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Composing",
+          "weight": "14%",
+          "summary": "Externally assessed composition work lasting 3–6 minutes in total.",
+          "code": "1660U5",
+          "marks": 54
+        },
+        {
+          "id": "u6",
+          "label": "Unit 6 · Appraising",
+          "weight": "24%",
+          "summary": "Written listening and appraising examination, approximately 135 minutes.",
+          "code": "1660U6",
+          "minutes": 135,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Performing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Prepared repertoire",
+            "Technique and musical communication"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Composing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Composition to a brief",
+            "Free composition",
+            "Developing musical ideas"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Appraising",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Area of study A",
+            "One permitted alternative area of study",
+            "Set and unfamiliar music"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Performing",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Recital repertoire",
+            "Technical accuracy and expression"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Composing",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Composition brief",
+            "Free composition",
+            "Musical structure and development"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Appraising",
+          "assessedIn": [
+            "u6"
+          ],
+          "subtopics": [
+            "Set works",
+            "Unfamiliar music",
+            "Musical analysis and context"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Choose an emphasis",
+          "text": "Take the matching Performing and Composing versions: Option A emphasises performing, and Option B emphasises composing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4ejbenyz/wjec-gce-music-spec-from-2016-e-021224.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1660qs:option-b-composing-emphasis",
+      "name": "Music · A Level · Option B · composing emphasis",
+      "code": "1660QS",
+      "summary": "The WJEC A Level comprises 6 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Performing",
+          "weight": "12%",
+          "summary": "Practical performance externally assessed by a visiting examiner.",
+          "code": "2660U1",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Composing",
+          "weight": "12%",
+          "summary": "Compositions externally assessed by WJEC.",
+          "code": "2660U2",
+          "marks": 54
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Appraising",
+          "weight": "16%",
+          "summary": "Written listening and appraising examination, approximately 90 minutes.",
+          "code": "2660U3",
+          "minutes": 90,
+          "marks": 72
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Performing",
+          "weight": "14%",
+          "summary": "Externally assessed performance lasting 6–8 minutes in total.",
+          "code": "1660U4",
+          "marks": 60
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Composing",
+          "weight": "22%",
+          "summary": "Externally assessed composition work lasting 5–9 minutes in total.",
+          "code": "1660U5",
+          "marks": 90
+        },
+        {
+          "id": "u6",
+          "label": "Unit 6 · Appraising",
+          "weight": "24%",
+          "summary": "Written listening and appraising examination, approximately 135 minutes.",
+          "code": "1660U6",
+          "minutes": 135,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Performing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Prepared repertoire",
+            "Technique and musical communication"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Composing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Composition to a brief",
+            "Free composition",
+            "Developing musical ideas"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Appraising",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Area of study A",
+            "One permitted alternative area of study",
+            "Set and unfamiliar music"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Performing",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Recital repertoire",
+            "Technical accuracy and expression"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Composing",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Composition brief",
+            "Free composition",
+            "Musical structure and development"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Appraising",
+          "assessedIn": [
+            "u6"
+          ],
+          "subtopics": [
+            "Set works",
+            "Unfamiliar music",
+            "Musical analysis and context"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Choose an emphasis",
+          "text": "Take the matching Performing and Composing versions: Option A emphasises performing, and Option B emphasises composing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4ejbenyz/wjec-gce-music-spec-from-2016-e-021224.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-language/wjec": [
+    {
+      "id": "wjec-2700qs",
+      "name": "English Language · AS Level",
+      "code": "2700QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Exploring Language",
+          "weight": "50%",
+          "summary": "Two questions on unseen material: language analysis and contemporary English.",
+          "code": "2700U1",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Language Issues and Original and Critical Writing",
+          "weight": "50%",
+          "summary": "One issue essay plus original writing and commentary.",
+          "code": "2700U2",
+          "minutes": 120,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Exploring Language",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Language levels and close analysis",
+            "Contemporary English variation and usage"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Language Issues and Original and Critical Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Language issues",
+            "Original writing",
+            "Critical commentary"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/bxal1faf/gce-asa-english-language-accredited-specification-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language/wjec": [
+    {
+      "id": "wjec-1700qs",
+      "name": "English Language · A Level",
+      "code": "1700QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Exploring Language",
+          "weight": "20%",
+          "summary": "Two questions on unseen material: language analysis and contemporary English.",
+          "code": "2700U1",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Language Issues and Original and Critical Writing",
+          "weight": "20%",
+          "summary": "One issue essay plus original writing and commentary.",
+          "code": "2700U2",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Language Over Time",
+          "weight": "20%",
+          "summary": "A multi-part question and an essay on change over time.",
+          "code": "1700U3",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Spoken Texts and Creative Re-casting",
+          "weight": "20%",
+          "summary": "Analyse unseen speech transcripts then use them as stimulus for creative re-casting.",
+          "code": "1700U4",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Language and Identity",
+          "weight": "20%",
+          "summary": "2,500–3,500 word non-exam language investigation.",
+          "code": "1700U5",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Exploring Language",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Language levels and close analysis",
+            "Contemporary English variation and usage"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Language Issues and Original and Critical Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Language issues",
+            "Original writing",
+            "Critical commentary"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Language Over Time",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Historical language data",
+            "Language change",
+            "Analytical writing"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Spoken Texts and Creative Re-casting",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Speech analysis",
+            "Transcript evidence",
+            "Creative transformation"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Language and Identity",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Self-representation",
+            "Gender",
+            "Culture",
+            "Language diversity"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "NEA choice",
+          "text": "Investigate one permitted aspect of language and identity."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/bxal1faf/gce-asa-english-language-accredited-specification-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-language-and-literature/wjec": [
+    {
+      "id": "wjec-2710qs",
+      "name": "English Language and Literature · AS Level",
+      "code": "2710QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Comparative Analysis and Creative Writing",
+          "weight": "50%",
+          "summary": "Closed-book: compare pre-1914 anthology poetry with unseen text, then complete creative writing and commentary.",
+          "code": "2710U1",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Drama and Non-literary Text Study",
+          "weight": "50%",
+          "summary": "Open-book with clean copies: one prescribed drama and one prescribed non-literary text.",
+          "code": "2710U2",
+          "minutes": 120,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Comparative Analysis and Creative Writing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Pre-1914 poetry",
+            "Unseen spoken or written texts",
+            "Creative writing",
+            "Commentary"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drama and Non-literary Text Study",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Post-1900 drama",
+            "Non-literary text study"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mktlr0m1/wjec-gce-english-lang-lit-spec-from-2015-e.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language-and-literature/wjec": [
+    {
+      "id": "wjec-1710qs",
+      "name": "English Language and Literature · A Level",
+      "code": "1710QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Comparative Analysis and Creative Writing",
+          "weight": "20%",
+          "summary": "Closed-book: compare pre-1914 anthology poetry with unseen text, then complete creative writing and commentary.",
+          "code": "2710U1",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Drama and Non-literary Text Study",
+          "weight": "20%",
+          "summary": "Open-book with clean copies: one prescribed drama and one prescribed non-literary text.",
+          "code": "2710U2",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Shakespeare",
+          "weight": "20%",
+          "summary": "Closed-book Shakespeare extract question and essay.",
+          "code": "1710U3",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Unseen Texts and Prose Study",
+          "weight": "20%",
+          "summary": "Open-book with clean copies for the prescribed prose study; includes comparison of three unseen texts.",
+          "code": "1710U4",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Critical and Creative Genre Study",
+          "weight": "20%",
+          "summary": "2,500–3,500 word non-exam folder on a prose genre with related creative writing.",
+          "code": "1710U5",
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Comparative Analysis and Creative Writing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Pre-1914 poetry",
+            "Unseen spoken or written texts",
+            "Creative writing",
+            "Commentary"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drama and Non-literary Text Study",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Post-1900 drama",
+            "Non-literary text study"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Shakespeare",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Shakespeare extract analysis",
+            "Whole-play interpretation"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unseen Texts and Prose Study",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Unseen texts including spoken language",
+            "Prescribed prose"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Critical and Creative Genre Study",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Genre analysis",
+            "Original writing"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mktlr0m1/wjec-gce-english-lang-lit-spec-from-2015-e.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-literature/wjec": [
+    {
+      "id": "wjec-2720qs",
+      "name": "English Literature · AS Level",
+      "code": "2720QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Prose and Drama",
+          "weight": "50%",
+          "summary": "Closed-book paper with questions on one pre-1900 prose text and one prescribed play.",
+          "code": "2720U1",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Poetry Post-1900",
+          "weight": "50%",
+          "summary": "Open-book with clean copies: critical analysis and poetry comparison.",
+          "code": "2720U2",
+          "minutes": 120,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Prose and Drama",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Pre-1900 prose fiction",
+            "Drama"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Poetry Post-1900",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Post-1900 poetry",
+            "Close analysis",
+            "Comparative interpretation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/rwdp2iff/wjec-gce-english-lit-spec-from-2015-e-18-12-2019.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-literature/wjec": [
+    {
+      "id": "wjec-1720qs",
+      "name": "English Literature · A Level",
+      "code": "1720QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Prose and Drama",
+          "weight": "20%",
+          "summary": "Closed-book paper with questions on one pre-1900 prose text and one prescribed play.",
+          "code": "2720U1",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Poetry Post-1900",
+          "weight": "20%",
+          "summary": "Open-book with clean copies: critical analysis and poetry comparison.",
+          "code": "2720U2",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Poetry Pre-1900 and Unseen Poetry",
+          "weight": "20%",
+          "summary": "Open-book with clean copies for the set text; also compares two unseen poems.",
+          "code": "1720U3",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Shakespeare",
+          "weight": "20%",
+          "summary": "Closed-book extract analysis and Shakespeare essay.",
+          "code": "1720U4",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Prose Study",
+          "weight": "20%",
+          "summary": "2,500–3,500 word assessment on two centre-nominated prose texts.",
+          "code": "1720U5",
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Prose and Drama",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Pre-1900 prose fiction",
+            "Drama"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Poetry Post-1900",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Post-1900 poetry",
+            "Close analysis",
+            "Comparative interpretation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Poetry Pre-1900 and Unseen Poetry",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Pre-1900 poetry",
+            "Unseen poetry comparison"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Shakespeare",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Shakespeare extract",
+            "Whole-play essay"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Prose Study",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Pre-2000 prose",
+            "Post-2000 prose",
+            "Comparative analysis"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework text selection",
+          "text": "Study one prose text from before 2000 and one after 2000 in Unit 5."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/rwdp2iff/wjec-gce-english-lit-spec-from-2015-e-18-12-2019.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/economics/wjec": [
+    {
+      "id": "wjec-2520qs",
+      "name": "Economics · AS Level",
+      "code": "2520QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to Economic Principles",
+          "weight": "37.5%",
+          "summary": "Short and structured written responses introducing economic ideas.",
+          "code": "2520U1",
+          "minutes": 75,
+          "marks": 55
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Economics in Action",
+          "weight": "62.5%",
+          "summary": "Data-response application drawing on AS microeconomics and macroeconomics.",
+          "code": "2520U2",
+          "minutes": 120,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to Economic Principles",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Scarcity and choice",
+            "Markets and market failure",
+            "Macroeconomic objectives and indicators"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Economics in Action",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Application to economic data",
+            "Markets and government",
+            "The national economy"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/a0pbk0ys/wjec-gce-as-a-economics-specification-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/economics/wjec": [
+    {
+      "id": "wjec-1520qs",
+      "name": "Economics · A Level",
+      "code": "1520QS",
+      "summary": "The WJEC A Level comprises 4 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to Economic Principles",
+          "weight": "15%",
+          "summary": "Short and structured written responses introducing economic ideas.",
+          "code": "2520U1",
+          "minutes": 75,
+          "marks": 55
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Economics in Action",
+          "weight": "25%",
+          "summary": "Data-response application drawing on AS microeconomics and macroeconomics.",
+          "code": "2520U2",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Exploring Economic Behaviour",
+          "weight": "30%",
+          "summary": "Written application and analysis of economic behaviour across the specification.",
+          "code": "1520U3",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Evaluating Economic Models and Policies",
+          "weight": "30%",
+          "summary": "Written extended evaluation of economic reasoning and policy.",
+          "code": "1520U4",
+          "minutes": 150,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to Economic Principles",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Scarcity and choice",
+            "Markets and market failure",
+            "Macroeconomic objectives and indicators"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Economics in Action",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Application to economic data",
+            "Markets and government",
+            "The national economy"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Exploring Economic Behaviour",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Consumer and producer behaviour",
+            "Market structures",
+            "Labour markets",
+            "Macroeconomic performance"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Evaluating Economic Models and Policies",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Micro and macro policy evaluation",
+            "Global economy",
+            "Trade and development"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/a0pbk0ys/wjec-gce-as-a-economics-specification-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/history/wjec": [
+    {
+      "id": "wjec-2100qs",
+      "name": "History · AS Level",
+      "code": "2100QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Period Study",
+          "weight": "50%",
+          "summary": "Open-ended historical concept questions; choose one of eight period studies.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Depth Study: Part 1",
+          "weight": "50%",
+          "summary": "Evidence questions on sources and interpretations; choose one of eight depth studies.",
+          "minutes": 105,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Period Study",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Period knowledge",
+            "Change and continuity",
+            "Causation and significance"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Depth Study: Part 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Historical evidence",
+            "Source evaluation",
+            "Historical interpretations"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option-dependent codes",
+          "text": "The specific paper code depends on the chosen period/depth topic; see the specification entry-code appendix."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/uwlondvv/wjec-gce-history-spec-from-2015-e.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/history/wjec": [
+    {
+      "id": "wjec-1100qs",
+      "name": "History · A Level",
+      "code": "1100QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Period Study",
+          "weight": "20%",
+          "summary": "Open-ended historical concept questions; choose one of eight period studies.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Depth Study: Part 1",
+          "weight": "20%",
+          "summary": "Evidence questions on sources and interpretations; choose one of eight depth studies.",
+          "minutes": 105,
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Breadth Study",
+          "weight": "20%",
+          "summary": "Essays on historical themes; choose one of ten breadth studies.",
+          "minutes": 105,
+          "marks": 60
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Depth Study: Part 2",
+          "weight": "20%",
+          "summary": "Source question and essay continuing the same depth option as AS Unit 2.",
+          "minutes": 105,
+          "marks": 60
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Historical Interpretations",
+          "weight": "20%",
+          "summary": "3,000–4,000 word essay on a historical problem; cannot duplicate the depth-study content or duration.",
+          "code": "1100U5",
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Period Study",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Period knowledge",
+            "Change and continuity",
+            "Causation and significance"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Depth Study: Part 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Historical evidence",
+            "Source evaluation",
+            "Historical interpretations"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Breadth Study",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Breadth across time",
+            "Comparison",
+            "Significance"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Depth Study: Part 2",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Thorough study of the chosen topic",
+            "Source analysis",
+            "Evidence-based argument"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Historical Interpretations",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Historical debate",
+            "Research and evidence",
+            "Competing interpretations"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Option-dependent codes",
+          "text": "The specific paper code depends on the chosen period/depth topic; see the specification entry-code appendix."
+        },
+        {
+          "label": "Continuation rule",
+          "text": "The A2 depth study continues the exact AS depth option."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/uwlondvv/wjec-gce-history-spec-from-2015-e.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/religious-studies/wjec": [
+    {
+      "id": "wjec-2120qs:christianity",
+      "name": "Religious Studies · AS Level · Christianity",
+      "code": "2120QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Christianity",
+          "weight": "37.5%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UA",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "62.5%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Christianity",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Christianity",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2120qs:islam",
+      "name": "Religious Studies · AS Level · Islam",
+      "code": "2120QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Islam",
+          "weight": "37.5%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UB",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "62.5%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Islam",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Islam",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2120qs:judaism",
+      "name": "Religious Studies · AS Level · Judaism",
+      "code": "2120QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Judaism",
+          "weight": "37.5%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UC",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "62.5%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Judaism",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Judaism",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2120qs:buddhism",
+      "name": "Religious Studies · AS Level · Buddhism",
+      "code": "2120QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Buddhism",
+          "weight": "37.5%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UD",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "62.5%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Buddhism",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Buddhism",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2120qs:hinduism",
+      "name": "Religious Studies · AS Level · Hinduism",
+      "code": "2120QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Hinduism",
+          "weight": "37.5%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UE",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "62.5%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Hinduism",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Hinduism",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-2120qs:sikhism",
+      "name": "Religious Studies · AS Level · Sikhism",
+      "code": "2120QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Sikhism",
+          "weight": "37.5%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UF",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "62.5%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Sikhism",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Sikhism",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/religious-studies/wjec": [
+    {
+      "id": "wjec-1120qs:christianity-religion-study",
+      "name": "Religious Studies · A Level · Christianity · Religion study",
+      "code": "1120QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Christianity",
+          "weight": "15%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UA",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "25%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Study of Religion: Christianity",
+          "weight": "20%",
+          "summary": "Written continuation in the same religion as AS.",
+          "code": "1120UA",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Religion and Ethics",
+          "weight": "20%",
+          "summary": "Written ethics paper.",
+          "code": "1120U4",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Philosophy of Religion",
+          "weight": "20%",
+          "summary": "Written philosophy paper.",
+          "code": "1120U5",
+          "minutes": 90,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Christianity",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Christianity",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Study of Religion: Christianity",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Christianity",
+            "Religious figures and sacred texts",
+            "Historical and social developments",
+            "Practices and identity"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Religion and Ethics",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Ethical thought",
+            "Deontology",
+            "Determinism",
+            "Free will"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Philosophy of Religion",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Challenges to belief",
+            "Religious experience",
+            "Religious language"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        },
+        {
+          "label": "Christianity alternative",
+          "text": "Only learners who studied AS Christianity can replace A2 Unit 3 with Unit 6 New Testament."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1120qs:christianity-new-testament",
+      "name": "Religious Studies · A Level · Christianity · New Testament",
+      "code": "1120QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Christianity",
+          "weight": "15%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UA",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "25%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 4 · Religion and Ethics",
+          "weight": "20%",
+          "summary": "Written ethics paper.",
+          "code": "1120U4",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 5 · Philosophy of Religion",
+          "weight": "20%",
+          "summary": "Written philosophy paper.",
+          "code": "1120U5",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 6 · Textual Studies: New Testament",
+          "weight": "20%",
+          "summary": "Written textual studies replaces Unit 3 only after AS Christianity.",
+          "code": "1120U6",
+          "minutes": 90,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Christianity",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Christianity",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Religion and Ethics",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Ethical thought",
+            "Deontology",
+            "Determinism",
+            "Free will"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Philosophy of Religion",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Challenges to belief",
+            "Religious experience",
+            "Religious language"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Textual Studies: New Testament",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Miracles",
+            "Parables",
+            "New Testament letters",
+            "Apocalyptic writing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        },
+        {
+          "label": "Christianity alternative",
+          "text": "Only learners who studied AS Christianity can replace A2 Unit 3 with Unit 6 New Testament."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1120qs:islam-religion-study",
+      "name": "Religious Studies · A Level · Islam · Religion study",
+      "code": "1120QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Islam",
+          "weight": "15%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UB",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "25%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Study of Religion: Islam",
+          "weight": "20%",
+          "summary": "Written continuation in the same religion as AS.",
+          "code": "1120UB",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Religion and Ethics",
+          "weight": "20%",
+          "summary": "Written ethics paper.",
+          "code": "1120U4",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Philosophy of Religion",
+          "weight": "20%",
+          "summary": "Written philosophy paper.",
+          "code": "1120U5",
+          "minutes": 90,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Islam",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Islam",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Study of Religion: Islam",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Islam",
+            "Religious figures and sacred texts",
+            "Historical and social developments",
+            "Practices and identity"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Religion and Ethics",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Ethical thought",
+            "Deontology",
+            "Determinism",
+            "Free will"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Philosophy of Religion",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Challenges to belief",
+            "Religious experience",
+            "Religious language"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        },
+        {
+          "label": "Christianity alternative",
+          "text": "Only learners who studied AS Christianity can replace A2 Unit 3 with Unit 6 New Testament."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1120qs:judaism-religion-study",
+      "name": "Religious Studies · A Level · Judaism · Religion study",
+      "code": "1120QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Judaism",
+          "weight": "15%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UC",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "25%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Study of Religion: Judaism",
+          "weight": "20%",
+          "summary": "Written continuation in the same religion as AS.",
+          "code": "1120UC",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Religion and Ethics",
+          "weight": "20%",
+          "summary": "Written ethics paper.",
+          "code": "1120U4",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Philosophy of Religion",
+          "weight": "20%",
+          "summary": "Written philosophy paper.",
+          "code": "1120U5",
+          "minutes": 90,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Judaism",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Judaism",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Study of Religion: Judaism",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Judaism",
+            "Religious figures and sacred texts",
+            "Historical and social developments",
+            "Practices and identity"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Religion and Ethics",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Ethical thought",
+            "Deontology",
+            "Determinism",
+            "Free will"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Philosophy of Religion",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Challenges to belief",
+            "Religious experience",
+            "Religious language"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        },
+        {
+          "label": "Christianity alternative",
+          "text": "Only learners who studied AS Christianity can replace A2 Unit 3 with Unit 6 New Testament."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1120qs:buddhism-religion-study",
+      "name": "Religious Studies · A Level · Buddhism · Religion study",
+      "code": "1120QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Buddhism",
+          "weight": "15%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UD",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "25%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Study of Religion: Buddhism",
+          "weight": "20%",
+          "summary": "Written continuation in the same religion as AS.",
+          "code": "1120UD",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Religion and Ethics",
+          "weight": "20%",
+          "summary": "Written ethics paper.",
+          "code": "1120U4",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Philosophy of Religion",
+          "weight": "20%",
+          "summary": "Written philosophy paper.",
+          "code": "1120U5",
+          "minutes": 90,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Buddhism",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Buddhism",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Study of Religion: Buddhism",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Buddhism",
+            "Religious figures and sacred texts",
+            "Historical and social developments",
+            "Practices and identity"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Religion and Ethics",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Ethical thought",
+            "Deontology",
+            "Determinism",
+            "Free will"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Philosophy of Religion",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Challenges to belief",
+            "Religious experience",
+            "Religious language"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        },
+        {
+          "label": "Christianity alternative",
+          "text": "Only learners who studied AS Christianity can replace A2 Unit 3 with Unit 6 New Testament."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1120qs:hinduism-religion-study",
+      "name": "Religious Studies · A Level · Hinduism · Religion study",
+      "code": "1120QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Hinduism",
+          "weight": "15%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UE",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "25%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Study of Religion: Hinduism",
+          "weight": "20%",
+          "summary": "Written continuation in the same religion as AS.",
+          "code": "1120UE",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Religion and Ethics",
+          "weight": "20%",
+          "summary": "Written ethics paper.",
+          "code": "1120U4",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Philosophy of Religion",
+          "weight": "20%",
+          "summary": "Written philosophy paper.",
+          "code": "1120U5",
+          "minutes": 90,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Hinduism",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Hinduism",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Study of Religion: Hinduism",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Hinduism",
+            "Religious figures and sacred texts",
+            "Historical and social developments",
+            "Practices and identity"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Religion and Ethics",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Ethical thought",
+            "Deontology",
+            "Determinism",
+            "Free will"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Philosophy of Religion",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Challenges to belief",
+            "Religious experience",
+            "Religious language"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        },
+        {
+          "label": "Christianity alternative",
+          "text": "Only learners who studied AS Christianity can replace A2 Unit 3 with Unit 6 New Testament."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1120qs:sikhism-religion-study",
+      "name": "Religious Studies · A Level · Sikhism · Religion study",
+      "code": "1120QS",
+      "summary": "The WJEC A Level comprises 5 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Study of Religion: Sikhism",
+          "weight": "15%",
+          "summary": "Written introduction to the selected religion.",
+          "code": "2120UF",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Introduction to Religion and Ethics and the Philosophy of Religion",
+          "weight": "25%",
+          "summary": "Written paper with ethics and philosophy sections.",
+          "code": "2120U2",
+          "minutes": 105,
+          "marks": 120
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Study of Religion: Sikhism",
+          "weight": "20%",
+          "summary": "Written continuation in the same religion as AS.",
+          "code": "1120UF",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Religion and Ethics",
+          "weight": "20%",
+          "summary": "Written ethics paper.",
+          "code": "1120U4",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Philosophy of Religion",
+          "weight": "20%",
+          "summary": "Written philosophy paper.",
+          "code": "1120U5",
+          "minutes": 90,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to the Study of Religion: Sikhism",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Sikhism",
+            "Founders and texts",
+            "Beliefs and practices",
+            "Religious identity"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to Religion and Ethics and the Philosophy of Religion",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Natural law",
+            "Situation ethics",
+            "Utilitarianism",
+            "Arguments for God",
+            "Challenges and religious experience"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Study of Religion: Sikhism",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Sikhism",
+            "Religious figures and sacred texts",
+            "Historical and social developments",
+            "Practices and identity"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Religion and Ethics",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Ethical thought",
+            "Deontology",
+            "Determinism",
+            "Free will"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Philosophy of Religion",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Challenges to belief",
+            "Religious experience",
+            "Religious language"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Religion option",
+          "text": "The religion selected for AS normally continues to A2."
+        },
+        {
+          "label": "Christianity alternative",
+          "text": "Only learners who studied AS Christianity can replace A2 Unit 3 with Unit 6 New Testament."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mwxdr1pj/wjec-gce-religious-studies-spec-from-2016-e.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/welsh-language/wjec": [
+    {
+      "id": "wjec-2000cs",
+      "name": "Welsh Language · AS Level",
+      "code": "2000CS",
+      "summary": "The WJEC AS award comprises 3 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Film, Play and Oracy",
+          "weight": "37.5%",
+          "summary": "Approximately 45-minute group oral on a film and a play.",
+          "code": "2000N1",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Non-examination Assessment",
+          "weight": "25%",
+          "summary": "Two extended written tasks in different formats.",
+          "code": "2000N2",
+          "marks": 40
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Use of Language and Poetry",
+          "weight": "37.5%",
+          "summary": "Written linguistic exercises and a modern-poetry essay.",
+          "code": "2000N3",
+          "minutes": 120,
+          "marks": 65
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Film, Play and Oracy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Film discussion",
+            "Play discussion",
+            "Oracy"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Non-examination Assessment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Writing in a specified format",
+            "Opinion essay or speech"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Use of Language and Poetry",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Welsh language accuracy",
+            "Twentieth- and twenty-first-century poetry"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/jbhnh54j/wjec-gce-welsh-first-language-spec-from-2015-e-09-2022.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/welsh-language/wjec": [
+    {
+      "id": "wjec-1000cs",
+      "name": "Welsh Language · A Level",
+      "code": "1000CS",
+      "summary": "The WJEC A Level comprises 6 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Film, Play and Oracy",
+          "weight": "15%",
+          "summary": "Approximately 45-minute group oral on a film and a play.",
+          "code": "2000N1",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Non-examination Assessment",
+          "weight": "10%",
+          "summary": "Two extended written tasks in different formats.",
+          "code": "2000N2",
+          "marks": 40
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Use of Language and Poetry",
+          "weight": "15%",
+          "summary": "Written linguistic exercises and a modern-poetry essay.",
+          "code": "2000N3",
+          "minutes": 120,
+          "marks": 65
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Novel and Oracy",
+          "weight": "20%",
+          "summary": "Approximately 45-minute group discussion of a novel, with connections to other texts.",
+          "code": "1000N4",
+          "marks": 60
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Medieval Prose and Early and Medieval Poetry",
+          "weight": "20%",
+          "summary": "Written structured responses on prescribed prose and poetry.",
+          "code": "1000N5",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "u6",
+          "label": "Unit 6 · Appreciation of Literature and Welsh Language in Context",
+          "weight": "20%",
+          "summary": "Written appreciation of unfamiliar prose or poetry and a register-aware writing task.",
+          "code": "1000N6",
+          "minutes": 120,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Film, Play and Oracy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Film discussion",
+            "Play discussion",
+            "Oracy"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Non-examination Assessment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Writing in a specified format",
+            "Opinion essay or speech"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Use of Language and Poetry",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Welsh language accuracy",
+            "Twentieth- and twenty-first-century poetry"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Novel and Oracy",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Novel",
+            "Related texts",
+            "Discussion"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Medieval Prose and Early and Medieval Poetry",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Rhyddiaith yr Oesoedd Canol",
+            "Yr Hengerdd a’r Cywyddau"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Appreciation of Literature and Welsh Language in Context",
+          "assessedIn": [
+            "u6"
+          ],
+          "subtopics": [
+            "Literary comparison",
+            "Audience and register",
+            "Contextual writing"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/jbhnh54j/wjec-gce-welsh-first-language-spec-from-2015-e-09-2022.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/welsh-second-language/wjec": [
+    {
+      "id": "wjec-2020qs",
+      "name": "Welsh Second Language · AS Level",
+      "code": "2020QS",
+      "summary": "The WJEC AS award comprises 3 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Film and Oracy",
+          "weight": "37.5%",
+          "summary": "Group film discussion (approx. 20 minutes) and individual response (approx. five minutes).",
+          "code": "2020U1",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Non-examination Assessment",
+          "weight": "25%",
+          "summary": "Three pieces of extended writing, totalling 1,500–2,000 words.",
+          "code": "2020U2",
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Use of Language and Poetry",
+          "weight": "37.5%",
+          "summary": "Written linguistic exercises and three questions on set texts.",
+          "code": "2020U3",
+          "minutes": 120,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Film and Oracy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Film discussion",
+            "Personal speaking response"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Non-examination Assessment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Purpose and register",
+            "Extended writing",
+            "Accuracy"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Use of Language and Poetry",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Use of Welsh",
+            "Prescribed poetry"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4ohbsvel/wjec-gce-welsh-second-language-spec-from-2016-e-1.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/welsh-second-language/wjec": [
+    {
+      "id": "wjec-1020qs",
+      "name": "Welsh Second Language · A Level",
+      "code": "1020QS",
+      "summary": "The WJEC A Level comprises 6 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Film and Oracy",
+          "weight": "15%",
+          "summary": "Group film discussion (approx. 20 minutes) and individual response (approx. five minutes).",
+          "code": "2020U1",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Non-examination Assessment",
+          "weight": "10%",
+          "summary": "Three pieces of extended writing, totalling 1,500–2,000 words.",
+          "code": "2020U2",
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Use of Language and Poetry",
+          "weight": "15%",
+          "summary": "Written linguistic exercises and three questions on set texts.",
+          "code": "2020U3",
+          "minutes": 120,
+          "marks": 120
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Drama and Oracy",
+          "weight": "25%",
+          "summary": "Group Welsh-medium discussion and play discussion (approx. 30 minutes) and individual response (approx. five minutes).",
+          "code": "1020U4",
+          "marks": 75
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Welsh Language in Society and Translanguaging",
+          "weight": "15%",
+          "summary": "Written questions on prescribed text and a Welsh response to an English article.",
+          "code": "1020U5",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u6",
+          "label": "Unit 6 · Use of Language and the Short Story",
+          "weight": "20%",
+          "summary": "Written linguistic exercises, set-text questions and a synoptic question.",
+          "code": "1020U6",
+          "minutes": 120,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Film and Oracy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Film discussion",
+            "Personal speaking response"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Non-examination Assessment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Purpose and register",
+            "Extended writing",
+            "Accuracy"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Use of Language and Poetry",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Use of Welsh",
+            "Prescribed poetry"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Drama and Oracy",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Living through Welsh",
+            "Drama",
+            "Personal response"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Welsh Language in Society and Translanguaging",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Welsh language in society",
+            "Translanguaging"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Use of Language and the Short Story",
+          "assessedIn": [
+            "u6"
+          ],
+          "subtopics": [
+            "Welsh language accuracy",
+            "Prescribed short stories",
+            "Synoptic response"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4ohbsvel/wjec-gce-welsh-second-language-spec-from-2016-e-1.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/health-and-social-care-and-childcare/wjec": [
+    {
+      "id": "wjec-2570qs",
+      "name": "Health and Social Care, and Childcare · AS Level",
+      "code": "2570QS",
+      "summary": "The WJEC AS award comprises 2 units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Promoting Health and Well-being",
+          "weight": "50%",
+          "summary": "Written examination on promoting health and well-being.",
+          "code": "2570U1",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Supporting Health, Well-being and Resilience in Wales",
+          "weight": "50%",
+          "summary": "Approximately 30-hour non-exam assessment.",
+          "code": "2570U2",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Promoting Health and Well-being",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Health and development",
+            "Factors affecting well-being",
+            "Promotion and support"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Supporting Health, Well-being and Resilience in Wales",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Safeguarding and resilience",
+            "Care services in Wales",
+            "Supporting individuals"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/p4ogw3nu/wjec-gce-hsccc-specification-e-03042020.pdf"
+        }
+      ]
+    }
+  ]
+}

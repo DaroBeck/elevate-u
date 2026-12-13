@@ -1,0 +1,1194 @@
+{
+  "level-2/business-and-enterprise-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Business and Enterprise (Technical Award) · Level 1/2",
+      "code": "603/7004/X",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 1260,
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Research and prepare business or enterprise work in response to the NCFE brief. NCFE sets the brief; the centre marks it and NCFE moderates it."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Entrepreneurship, business organisation and stakeholders",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Market research, market types and orientation and marketing mix",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Human resource requirements for business and enterprise",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Operations management",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Business growth",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Sources of enterprise funding and business finance",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "The impact of the external environment on business and enterprise",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Business and enterprise planning",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-business-and-enterprise-127"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/aigfd51i/603-7004-x-qualification-specification-version-1-3.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/child-development-and-care-in-the-early-years-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Child Development and Care in the Early Years (Technical Award) · Level 1/2",
+      "code": "603/7012/9",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 840,
+          "marks": 92,
+          "weight": "50%",
+          "summary": "Apply child development and early years care knowledge to the NCFE synoptic brief. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Child development",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Factors that influence the child’s development",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Care routines, play and activities to support the child",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Early years provision",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Legislation, policies and procedures in the early years",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Expectations of the early years practitioner",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Roles and responsibilities within early years settings",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "The importance of observations in early years childcare",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Planning in early years childcare",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-cache-level-12-technical-award-in-child-development-and-care-in-the-early-y-1613"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/qmqbybjt/603-7012-9-qualification-specification-version-1-3.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/creative-design-and-production-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Creative Design and Production (Technical Award) · Level 1/2",
+      "code": "603/7003/8",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 960,
+          "marks": 96,
+          "weight": "60%",
+          "summary": "Use the NCFE design brief to develop, present and evaluate a solution. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Design and production in context",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design materials and processes",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Design brief and production processes",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Presentation of a design solution",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Review of processes and solution",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Working in the design production industries",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-creative-design-and-production-454"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/f5hbipwr/603-7003-8-qualification-specification-version-1-3.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/engineering-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Engineering (Technical Award) · Level 1/2",
+      "code": "603/7006/3",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 1080,
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Apply engineering drawing, material selection, production planning and practical processing to the NCFE brief. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Engineering disciplines",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Applied science and mathematics in engineering",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Reading engineering drawings",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Properties, characteristics and selection of engineering materials",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Engineering tools, equipment and machines",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Hand-drawn engineering drawings",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Computer-aided design (CAD) engineering drawings",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Production planning techniques",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Applied processing skills and techniques",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-engineering-671"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/zl3p1yj2/603-7006-3-qualification-specification-version-1-4.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/food-and-cookery-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Food and Cookery (Technical Award) · Level 1/2",
+      "code": "603/7014/2",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 990,
+          "marks": 96,
+          "weight": "60%",
+          "summary": "Use planning, cooking, food safety and evaluation skills in the NCFE practical project. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Health and safety relating to food, nutrition and the cooking environment",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Food legislation and food provenance",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Food groups, key nutrients and a balanced diet",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Factors affecting food choice",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Food preparation, cooking skills and techniques",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Recipe amendment, development and evaluation",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Menu and action planning for completed dishes",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-food-and-cookery-973"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/andbi4rh/603-7014-2-qualification-specification-version-1-3.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/graphic-design-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Graphic Design (Technical Award) · Level 1/2",
+      "code": "603/7011/7",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 1050,
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Plan, develop, produce and present graphic design work from the NCFE brief. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Components of graphic design",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Work of graphic designers",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Requirements of a graphic design brief",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Planning, development and experimentation",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Graphic design production",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Display, present and promote graphic design work",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-graphic-design-1723"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/054j2j22/603-7011-7-qualification-specification-version-1-6.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/health-and-fitness-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Health and Fitness (Technical Award) · Level 1/2",
+      "code": "603/7007/5",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 1320,
+          "marks": 88,
+          "weight": "60%",
+          "summary": "Apply fitness analysis, safe planning and evaluation to the NCFE brief. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Structure and function of body systems",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Effects of health and fitness activities on the body",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Health and fitness and the components of fitness",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Principles of training",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Testing and developing components of fitness",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Impact of lifestyle on health and fitness",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Applying health and fitness analysis and setting goals",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Structure of a health and fitness programme and how to prepare safely",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-health-and-fitness-111"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/tlzjkywu/603-7007-5-qualification-specification-version-1-6.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/health-and-social-care-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Health and Social Care (Technical Award) · Level 1/2",
+      "code": "603/7013/0",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 780,
+          "marks": 84,
+          "weight": "50%",
+          "summary": "Apply health and social care values, services and planning to the NCFE brief. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Health and social care provision and services",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Job roles in health and social care and the care values that underpin professional practice",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Legislation, policies and procedures in health and social care",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Human development across the life span",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "The care needs of the individual",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "How health and social care services are accessed",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Partnership working in health and social care",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "The care planning cycle",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-cache-level-12-technical-award-in-health-and-social-care-839"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/fwkb3wvx/603-7013-0-qualification-specification-version-1-5.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/interactive-media-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Interactive Media (Technical Award) · Level 1/2",
+      "code": "603/7005/1",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 1020,
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Plan, produce, present and review an interactive media product for the NCFE brief. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Types of interactive media products and their features",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Interactive media and the audience",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Software and hardware options for interactive media products",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Product proposals and planning for interactive media products",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Developing an interactive media product",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Promotion and presentation of interactive media products",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Review of production processes and final product",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-interactive-media-264"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/jdlbh5wg/603-7005-1-l1-2-tech-award-interactive-media-qualification-specification-version-1-5.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/music-technology-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Music Technology (Technical Award) · Level 1/2",
+      "code": "603/7008/7",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 1020,
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Use music technology to create and record responses to the NCFE brief. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to music technology and the music business",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The digital audio workstation (DAW)",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Musical elements, musical style and music technology",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Sound creation",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Multitrack recording",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-music-technology-142"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/2vslxzr0/603-7008-7-qualification-specification-version-1-4.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/sports-studies-technical-award/ncfe": [
+    {
+      "id": "tech-award",
+      "name": "NCFE Sports Studies (Technical Award) · Level 1/2",
+      "code": "603/7010/5",
+      "summary": "Complete a supervised synoptic project and a terminal written examination.",
+      "assessments": [
+        {
+          "id": "nea",
+          "label": "Non-exam assessment (synoptic project)",
+          "minutes": 1200,
+          "marks": 84,
+          "weight": "60%",
+          "summary": "Apply sports analysis, planning and coaching skills to the NCFE brief. NCFE sets the brief; the centre marks it and NCFE moderates it. An additional two hours is allocated for preparation and research."
+        },
+        {
+          "id": "exam",
+          "label": "Externally assessed written examination",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Terminal written paper set and marked by NCFE, drawing on content across the qualification."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Participation in sport",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Ethics in sport",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Sponsorship, media and marketing in sport",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "The use of technology in sport",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Planning, delivering and reviewing a sports competition",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Sports injuries",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Psychology for sports performance",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Sports leadership and sports coaching",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Skills classification and performance analysis",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Development and delivery of a sports coaching session",
+          "assessedIn": [
+            "nea",
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment order",
+          "text": "The written examination is terminal. Complete the synoptic assignment after all content has been taught."
+        },
+        {
+          "label": "Grading",
+          "text": "Grades span Level 1 Pass, Merit and Distinction and Level 2 Pass, Merit, Distinction and Distinction*. Raw marks shown are before NCFE scaling."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE qualification",
+          "href": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-12-technical-award-in-sports-studies-118"
+        },
+        {
+          "label": "NCFE qualification specification",
+          "href": "https://www.ncfe.org.uk/media/qdajqmhx/603-7010-5-qualification-specification-version-1-4.pdf"
+        }
+      ]
+    }
+  ]
+}

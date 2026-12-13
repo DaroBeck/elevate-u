@@ -1,0 +1,2278 @@
+{
+  "level-2/additional-core-cymraeg/wjec": [
+    {
+      "id": "5042-5042u2",
+      "code": "5042",
+      "name": "Additional Core Cymraeg",
+      "summary": "Two units. First Unit 1 assessment January 2027 and first Unit 2 assessment June 2027.",
+      "assessments": [
+        {
+          "id": "5042u1",
+          "code": "5042U1",
+          "label": "Speaking and Listening: Communication and Interaction",
+          "weight": "50%",
+          "summary": "External oral assessment by video conference.",
+          "marks": 50
+        },
+        {
+          "id": "5042u2",
+          "code": "5042U2",
+          "label": "Reading and Writing: Cymraeg a Fi",
+          "weight": "50%",
+          "summary": "Non-examination assessment.",
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "title": "Speaking and Listening: Communication and Interaction",
+          "assessedIn": [
+            "5042u1"
+          ],
+          "subtopics": [
+            "Paired or group discussion from a stimulus",
+            "Individual discussion of a personal interest"
+          ]
+        },
+        {
+          "title": "Reading and Writing: Cymraeg a Fi",
+          "assessedIn": [
+            "5042u2"
+          ],
+          "subtopics": [
+            "Individual research",
+            "Critical response",
+            "Creative response"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Individual work",
+          "text": "Submit the two Cymraeg a Fi responses, 800–1,000 words in total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/2j3ntdg2/cbac-lefel-2-cymraeg-craidd-ychwanegol-e-071226.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/hospitality-and-catering/wjec": [
+    {
+      "id": "5409-5409u2",
+      "code": "5409",
+      "name": "Hospitality and Catering",
+      "summary": "A WJEC vocational award. Complete the assessment units shown.",
+      "assessments": [
+        {
+          "id": "5409ua or 5409ub",
+          "code": "5409UA or 5409UB",
+          "label": "The Hospitality and Catering Industry",
+          "weight": "40%",
+          "summary": "Written examination.",
+          "minutes": 80,
+          "marks": 80
+        },
+        {
+          "id": "5409u2",
+          "code": "5409U2",
+          "label": "Hospitality and Catering in Action",
+          "weight": "60%",
+          "summary": "Non-examination assessment.",
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Hospitality and Catering Industry",
+          "assessedIn": [
+            "5409ua or 5409ub"
+          ],
+          "subtopics": [
+            "Hospitality providers",
+            "The working environment",
+            "Food safety",
+            "Food-related illness"
+          ]
+        },
+        {
+          "title": "Hospitality and Catering in Action",
+          "assessedIn": [
+            "5409u2"
+          ],
+          "subtopics": [
+            "Nutrition",
+            "Menu planning",
+            "Food preparation and presentation",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/0ukj0vzq/level-12-hospitality-and-catering-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/ict/wjec": [
+    {
+      "id": "5539-5539u2",
+      "code": "5539",
+      "name": "ICT",
+      "summary": "A WJEC vocational award. Complete the assessment units shown.",
+      "assessments": [
+        {
+          "id": "5539u1",
+          "code": "5539U1",
+          "label": "ICT in Society",
+          "weight": "40%",
+          "summary": "On-screen examination.",
+          "minutes": 80,
+          "marks": 80
+        },
+        {
+          "id": "5539u2",
+          "code": "5539U2",
+          "label": "ICT in Context",
+          "weight": "60%",
+          "summary": "Non-examination assessment.",
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "ICT in Society",
+          "assessedIn": [
+            "5539u1"
+          ],
+          "subtopics": [
+            "Hardware and software",
+            "Data",
+            "Networks",
+            "Social, legal and ethical issues"
+          ]
+        },
+        {
+          "title": "ICT in Context",
+          "assessedIn": [
+            "5539u2"
+          ],
+          "subtopics": [
+            "Databases",
+            "Spreadsheets",
+            "Automated documents",
+            "Images and professional outputs"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/n5gaj2ta/wjec_l1-2-vocaward-ict_spec-e-120923.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/engineering/wjec": [
+    {
+      "id": "5799-5799u3",
+      "code": "5799",
+      "name": "Engineering",
+      "summary": "A WJEC vocational award. Complete the assessment units shown.",
+      "assessments": [
+        {
+          "id": "5799u1",
+          "code": "5799U1",
+          "label": "Manufacturing Engineering Products",
+          "weight": "40%",
+          "summary": "Non-examination assessment.",
+          "marks": 80
+        },
+        {
+          "id": "5799u2",
+          "code": "5799U2",
+          "label": "Designing Engineering Products",
+          "weight": "20%",
+          "summary": "Non-examination assessment.",
+          "marks": 40
+        },
+        {
+          "id": "5799u3",
+          "code": "5799U3",
+          "label": "Solving Engineering Problems",
+          "weight": "40%",
+          "summary": "Written examination.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "title": "Manufacturing Engineering Products",
+          "assessedIn": [
+            "5799u1"
+          ],
+          "subtopics": [
+            "Interpret engineering information",
+            "Tools and manufacturing",
+            "Making an engineered product"
+          ]
+        },
+        {
+          "title": "Designing Engineering Products",
+          "assessedIn": [
+            "5799u2"
+          ],
+          "subtopics": [
+            "Evaluate a design",
+            "Develop or improve a design",
+            "Communicate the solution"
+          ]
+        },
+        {
+          "title": "Solving Engineering Problems",
+          "assessedIn": [
+            "5799u3"
+          ],
+          "subtopics": [
+            "Materials and processes",
+            "Design constraints",
+            "Applied problem solving"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/1jybq4vl/wjec_l1-2-vocaward-ta_engineering_spec-e-270625.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/retail-business/wjec": [
+    {
+      "id": "5789-5789u3",
+      "code": "5789",
+      "name": "Retail Business",
+      "summary": "A WJEC vocational award. Complete the assessment units shown.",
+      "assessments": [
+        {
+          "id": "5789u1",
+          "code": "5789U1",
+          "label": "The Business of Retail",
+          "weight": "40%",
+          "summary": "Written examination.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "5789u2",
+          "code": "5789U2",
+          "label": "Customer Service for Retail Business",
+          "weight": "30%",
+          "summary": "Non-examination assessment.",
+          "marks": 60
+        },
+        {
+          "id": "5789u3",
+          "code": "5789U3",
+          "label": "Merchandising and Marketing Retail Products",
+          "weight": "30%",
+          "summary": "Non-examination assessment.",
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Business of Retail",
+          "assessedIn": [
+            "5789u1"
+          ],
+          "subtopics": [
+            "Types of retailer",
+            "Retail operations",
+            "The retail environment"
+          ]
+        },
+        {
+          "title": "Customer Service for Retail Business",
+          "assessedIn": [
+            "5789u2"
+          ],
+          "subtopics": [
+            "Customer needs",
+            "Customer service policies",
+            "Evaluating service"
+          ]
+        },
+        {
+          "title": "Merchandising and Marketing Retail Products",
+          "assessedIn": [
+            "5789u3"
+          ],
+          "subtopics": [
+            "Visual merchandising",
+            "Marketing methods",
+            "Planning and evaluation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/hhifo2gi/wjec_l1-2-vocaward-ta_retail-business_spec-e-110923-1-1.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/sport-and-coaching-principles/wjec": [
+    {
+      "id": "5259-5259u3",
+      "code": "5259",
+      "name": "Sport and Coaching Principles",
+      "summary": "A WJEC vocational award. Complete the assessment units shown.",
+      "assessments": [
+        {
+          "id": "5259u1",
+          "code": "5259U1",
+          "label": "Fitness for Sport",
+          "weight": "40%",
+          "summary": "Written examination.",
+          "minutes": 80,
+          "marks": 80
+        },
+        {
+          "id": "5259u2",
+          "code": "5259U2",
+          "label": "Improving Sporting Performance",
+          "weight": "25%",
+          "summary": "Non-examination assessment.",
+          "marks": 50
+        },
+        {
+          "id": "5259u3",
+          "code": "5259U3",
+          "label": "Coaching Principles",
+          "weight": "35%",
+          "summary": "Non-examination assessment.",
+          "marks": 70
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fitness for Sport",
+          "assessedIn": [
+            "5259u1"
+          ],
+          "subtopics": [
+            "Fitness and training",
+            "Body systems",
+            "Effects of exercise",
+            "Fitness testing"
+          ]
+        },
+        {
+          "title": "Improving Sporting Performance",
+          "assessedIn": [
+            "5259u2"
+          ],
+          "subtopics": [
+            "Factors affecting performance",
+            "Analyse performance",
+            "Plan improvements"
+          ]
+        },
+        {
+          "title": "Coaching Principles",
+          "assessedIn": [
+            "5259u3"
+          ],
+          "subtopics": [
+            "Coaching roles",
+            "Plan a session",
+            "Deliver and evaluate a session"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/zypfuvlj/wjec-l1-2-vocaward-ta-_sport-coaching-principles_spec-e-04-09-2023.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/performing-arts/wjec": [
+    {
+      "id": "5639-5639u3",
+      "code": "5639",
+      "name": "Performing Arts",
+      "summary": "A WJEC vocational award. Complete the assessment units shown.",
+      "assessments": [
+        {
+          "id": "5639u1",
+          "code": "5639U1",
+          "label": "Performing",
+          "weight": "30%",
+          "summary": "Non-examination assessment.",
+          "marks": 60
+        },
+        {
+          "id": "5639u2",
+          "code": "5639U2",
+          "label": "Creating",
+          "weight": "30%",
+          "summary": "Non-examination assessment.",
+          "marks": 60
+        },
+        {
+          "id": "5639u3",
+          "code": "5639U3",
+          "label": "Performing Arts in Practice",
+          "weight": "40%",
+          "summary": "Externally set non-exam assignment.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "title": "Performing",
+          "assessedIn": [
+            "5639u1"
+          ],
+          "subtopics": [
+            "Interpret an existing work",
+            "Rehearse",
+            "Perform and reflect"
+          ]
+        },
+        {
+          "title": "Creating",
+          "assessedIn": [
+            "5639u2"
+          ],
+          "subtopics": [
+            "Develop original ideas",
+            "Create a performance or design",
+            "Evaluate outcomes"
+          ]
+        },
+        {
+          "title": "Performing Arts in Practice",
+          "assessedIn": [
+            "5639u3"
+          ],
+          "subtopics": [
+            "Respond to an external brief",
+            "Plan, develop and present a proposal",
+            "Evaluate"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/dtqhcqd0/wjec_l1-2-vocaward_ta_performing-arts_spec-24-9.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/construction-and-the-built-environment/wjec": [
+    {
+      "id": "e819-e819u2",
+      "code": "E819",
+      "name": "Construction and the Built Environment · Designing the Built Environment",
+      "summary": "One examination and one chosen controlled assessment.",
+      "assessments": [
+        {
+          "id": "e819u1",
+          "code": "E819U1",
+          "label": "Introduction to the Built Environment",
+          "weight": "40%",
+          "summary": "On-screen examination.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "e819u2",
+          "code": "E819U2",
+          "label": "Designing the Built Environment",
+          "weight": "60%",
+          "summary": "Non-examination assessment.",
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to the Built Environment",
+          "assessedIn": [
+            "e819u1"
+          ],
+          "subtopics": [
+            "Sectors and trades",
+            "Construction processes",
+            "Materials",
+            "Safety and sustainability"
+          ]
+        },
+        {
+          "title": "Designing the Built Environment",
+          "assessedIn": [
+            "e819u2"
+          ],
+          "subtopics": [
+            "Plan work",
+            "Develop a solution",
+            "Evaluate the result"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/ogzj1pc0/wjec_l1-2-vocaward-ta_construction-and-the-built-environment_specification-e-02-11-23.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Practical route",
+          "intro": "Choose one alongside Unit 1.",
+          "choices": [
+            {
+              "code": "E819U2",
+              "title": "Designing the Built Environment"
+            },
+            {
+              "code": "E819U3",
+              "title": "Constructing the Built Environment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e819-e819u3",
+      "code": "E819",
+      "name": "Construction and the Built Environment · Constructing the Built Environment",
+      "summary": "One examination and one chosen controlled assessment.",
+      "assessments": [
+        {
+          "id": "e819u1",
+          "code": "E819U1",
+          "label": "Introduction to the Built Environment",
+          "weight": "40%",
+          "summary": "On-screen examination.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "e819u3",
+          "code": "E819U3",
+          "label": "Constructing the Built Environment",
+          "weight": "60%",
+          "summary": "Non-examination assessment.",
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to the Built Environment",
+          "assessedIn": [
+            "e819u1"
+          ],
+          "subtopics": [
+            "Sectors and trades",
+            "Construction processes",
+            "Materials",
+            "Safety and sustainability"
+          ]
+        },
+        {
+          "title": "Constructing the Built Environment",
+          "assessedIn": [
+            "e819u3"
+          ],
+          "subtopics": [
+            "Plan work",
+            "Develop a solution",
+            "Evaluate the result"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/ogzj1pc0/wjec_l1-2-vocaward-ta_construction-and-the-built-environment_specification-e-02-11-23.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Practical route",
+          "intro": "Choose one alongside Unit 1.",
+          "choices": [
+            {
+              "code": "E819U2",
+              "title": "Designing the Built Environment"
+            },
+            {
+              "code": "E819U3",
+              "title": "Constructing the Built Environment"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-2/global-business-communication-french/wjec": [
+    {
+      "id": "5839-5839u4",
+      "code": "5839",
+      "name": "Global Business Communication · French",
+      "summary": "A WJEC vocational award. Complete the assessment units shown.",
+      "assessments": [
+        {
+          "id": "5839u1",
+          "code": "5839U1",
+          "label": "Global Opportunities",
+          "weight": "25%",
+          "summary": "Controlled assessment."
+        },
+        {
+          "id": "5839ua or 5839ub",
+          "code": "5839UA or 5839UB",
+          "label": "Global Travel",
+          "weight": "25%",
+          "summary": "External examination plus spoken task.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "5839u3",
+          "code": "5839U3",
+          "label": "Global Customer Relationships",
+          "weight": "25%",
+          "summary": "Controlled assessment."
+        },
+        {
+          "id": "5839u4",
+          "code": "5839U4",
+          "label": "Global Sales and Marketing",
+          "weight": "25%",
+          "summary": "Controlled assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Global Opportunities",
+          "assessedIn": [
+            "5839u1"
+          ],
+          "subtopics": [
+            "Language skills in the workplace",
+            "Employment and applications"
+          ]
+        },
+        {
+          "title": "Global Travel",
+          "assessedIn": [
+            "5839ua or 5839ub"
+          ],
+          "subtopics": [
+            "Travel plans",
+            "Directions",
+            "Arrangements and problems"
+          ]
+        },
+        {
+          "title": "Global Customer Relationships",
+          "assessedIn": [
+            "5839u3"
+          ],
+          "subtopics": [
+            "Develop customer relations",
+            "Handle enquiries and feedback"
+          ]
+        },
+        {
+          "title": "Global Sales and Marketing",
+          "assessedIn": [
+            "5839u4"
+          ],
+          "subtopics": [
+            "Marketing methods",
+            "Communicate about products",
+            "Sales and promotion"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Language skills",
+          "text": "Use the language for practical business, workplace and travel contexts. Use the official specification and current assessment briefs for entry details."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/55nkaaom/wjec-level-1-2-gbc-french-spec-from-2017-e-07-02-23.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/global-business-communication-german/wjec": [
+    {
+      "id": "5889-5889u4",
+      "code": "5889",
+      "name": "Global Business Communication · German",
+      "summary": "A WJEC vocational award. Complete the assessment units shown.",
+      "assessments": [
+        {
+          "id": "5889u1",
+          "code": "5889U1",
+          "label": "Global Opportunities",
+          "weight": "25%",
+          "summary": "Controlled assessment.",
+          "marks": 50
+        },
+        {
+          "id": "5889u2",
+          "code": "5889U2",
+          "label": "Global Customer Relationships",
+          "weight": "25%",
+          "summary": "Controlled assessment.",
+          "marks": 50
+        },
+        {
+          "id": "5889u3",
+          "code": "5889U3",
+          "label": "Global Marketing and Sales",
+          "weight": "25%",
+          "summary": "Controlled assessment.",
+          "marks": 50
+        },
+        {
+          "id": "5889u4",
+          "code": "5889U4",
+          "label": "Global Travel",
+          "weight": "25%",
+          "summary": "On-screen listening, reading and writing.",
+          "minutes": 90,
+          "marks": 50
+        }
+      ],
+      "topics": [
+        {
+          "title": "Global Opportunities",
+          "assessedIn": [
+            "5889u1"
+          ],
+          "subtopics": [
+            "Language skills in the workplace",
+            "Employment and applications"
+          ]
+        },
+        {
+          "title": "Global Customer Relationships",
+          "assessedIn": [
+            "5889u2"
+          ],
+          "subtopics": [
+            "Develop customer relations",
+            "Handle enquiries and feedback"
+          ]
+        },
+        {
+          "title": "Global Marketing and Sales",
+          "assessedIn": [
+            "5889u3"
+          ],
+          "subtopics": [
+            "Marketing methods",
+            "Communicate about products",
+            "Sales and promotion"
+          ]
+        },
+        {
+          "title": "Global Travel",
+          "assessedIn": [
+            "5889u4"
+          ],
+          "subtopics": [
+            "Travel plans",
+            "Directions",
+            "Arrangements and problems"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Language skills",
+          "text": "Use the language for practical business, workplace and travel contexts. Use the official specification and current assessment briefs for entry details."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/wuhpr0ve/wjec-l1-2-vocational-award-gbc-german-specification-e-221026.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/global-business-communication-spanish/wjec": [
+    {
+      "id": "5899-5899u4",
+      "code": "5899",
+      "name": "Global Business Communication · Spanish",
+      "summary": "A WJEC vocational award. Complete the assessment units shown.",
+      "assessments": [
+        {
+          "id": "5899u1",
+          "code": "5899U1",
+          "label": "Global Opportunities",
+          "weight": "25%",
+          "summary": "Controlled assessment.",
+          "marks": 50
+        },
+        {
+          "id": "5899u2",
+          "code": "5899U2",
+          "label": "Global Customer Relationships",
+          "weight": "25%",
+          "summary": "Controlled assessment.",
+          "marks": 50
+        },
+        {
+          "id": "5899u3",
+          "code": "5899U3",
+          "label": "Global Marketing and Sales",
+          "weight": "25%",
+          "summary": "Controlled assessment.",
+          "marks": 50
+        },
+        {
+          "id": "5899u4",
+          "code": "5899U4",
+          "label": "Global Travel",
+          "weight": "25%",
+          "summary": "On-screen listening, reading and writing.",
+          "minutes": 90,
+          "marks": 50
+        }
+      ],
+      "topics": [
+        {
+          "title": "Global Opportunities",
+          "assessedIn": [
+            "5899u1"
+          ],
+          "subtopics": [
+            "Language skills in the workplace",
+            "Employment and applications"
+          ]
+        },
+        {
+          "title": "Global Customer Relationships",
+          "assessedIn": [
+            "5899u2"
+          ],
+          "subtopics": [
+            "Develop customer relations",
+            "Handle enquiries and feedback"
+          ]
+        },
+        {
+          "title": "Global Marketing and Sales",
+          "assessedIn": [
+            "5899u3"
+          ],
+          "subtopics": [
+            "Marketing methods",
+            "Communicate about products",
+            "Sales and promotion"
+          ]
+        },
+        {
+          "title": "Global Travel",
+          "assessedIn": [
+            "5899u4"
+          ],
+          "subtopics": [
+            "Travel plans",
+            "Directions",
+            "Arrangements and problems"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Language skills",
+          "text": "Use the language for practical business, workplace and travel contexts. Use the official specification and current assessment briefs for entry details."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/tdmfzd2u/wjec-l1-2-vocational-award-gbc-spanish-specification-e-221026.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/event-operations/wjec": [
+    {
+      "id": "5599qa-5599u3",
+      "code": "5599QA",
+      "name": "Event Operations",
+      "summary": "One examination and two centre-assessed units. The unit labels show guided learning hours, not assumed percentage weightings.",
+      "assessments": [
+        {
+          "id": "5599ua or 5599ub",
+          "code": "5599UA or 5599UB",
+          "label": "The Events Industry",
+          "weight": "48 guided hours",
+          "summary": "Written examination.",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "5599u2",
+          "code": "5599U2",
+          "label": "Event Operations",
+          "weight": "36 guided hours",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "5599u3",
+          "code": "5599U3",
+          "label": "Event Planning",
+          "weight": "36 guided hours",
+          "summary": "Non-examination assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Events Industry",
+          "assessedIn": [
+            "5599ua or 5599ub"
+          ],
+          "subtopics": [
+            "Event types",
+            "Purposes",
+            "Stakeholders",
+            "Business and customer needs"
+          ]
+        },
+        {
+          "title": "Event Operations",
+          "assessedIn": [
+            "5599u2"
+          ],
+          "subtopics": [
+            "Work as part of an events team",
+            "Customer service",
+            "Review delivery"
+          ]
+        },
+        {
+          "title": "Event Planning",
+          "assessedIn": [
+            "5599u3"
+          ],
+          "subtopics": [
+            "Plan an event",
+            "Allocate responsibilities and resources",
+            "Evaluate the plan"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/jppldtud/wjec-level-1-2-award-in-event-operations-from-2017-e-190522.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/skills-challenge-certificate/wjec": [
+    {
+      "id": "scc-enterprise-global",
+      "code": "National/Foundation",
+      "name": "Skills Challenge Certificate · Enterprise and Employability and Global Citizenship",
+      "summary": "Complete the Individual Project and two challenges. This certificate plus the required supporting qualifications can contribute to the National/Foundation Welsh Baccalaureate.",
+      "assessments": [
+        {
+          "id": "project",
+          "code": "project",
+          "label": "Individual Project",
+          "weight": "50%",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "enterprise",
+          "code": "enterprise",
+          "label": "Enterprise and Employability Challenge",
+          "weight": "25%",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "global",
+          "code": "global",
+          "label": "Global Citizenship Challenge",
+          "weight": "25%",
+          "summary": "Non-examination assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Individual Project",
+          "assessedIn": [
+            "project"
+          ],
+          "subtopics": [
+            "Research",
+            "Plan and develop a project",
+            "Evaluate and present"
+          ]
+        },
+        {
+          "title": "Enterprise and Employability Challenge",
+          "assessedIn": [
+            "enterprise"
+          ],
+          "subtopics": [
+            "Apply project and transferable skills to a set challenge"
+          ]
+        },
+        {
+          "title": "Global Citizenship Challenge",
+          "assessedIn": [
+            "global"
+          ],
+          "subtopics": [
+            "Plan activity",
+            "Complete it",
+            "Reflect on skills"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/5i2iy3lw/national-foundation-welsh-bacc-spec-e-17-09-2021.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Choose two challenges",
+          "intro": "The project is required.",
+          "choices": [
+            {
+              "code": "enterprise",
+              "title": "Enterprise and Employability"
+            },
+            {
+              "code": "global",
+              "title": "Global Citizenship"
+            },
+            {
+              "code": "community",
+              "title": "Community"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scc-enterprise-community",
+      "code": "National/Foundation",
+      "name": "Skills Challenge Certificate · Enterprise and Employability and Community",
+      "summary": "Complete the Individual Project and two challenges. This certificate plus the required supporting qualifications can contribute to the National/Foundation Welsh Baccalaureate.",
+      "assessments": [
+        {
+          "id": "project",
+          "code": "project",
+          "label": "Individual Project",
+          "weight": "50%",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "enterprise",
+          "code": "enterprise",
+          "label": "Enterprise and Employability Challenge",
+          "weight": "25%",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "community",
+          "code": "community",
+          "label": "Community Challenge",
+          "weight": "25%",
+          "summary": "Non-examination assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Individual Project",
+          "assessedIn": [
+            "project"
+          ],
+          "subtopics": [
+            "Research",
+            "Plan and develop a project",
+            "Evaluate and present"
+          ]
+        },
+        {
+          "title": "Enterprise and Employability Challenge",
+          "assessedIn": [
+            "enterprise"
+          ],
+          "subtopics": [
+            "Apply project and transferable skills to a set challenge"
+          ]
+        },
+        {
+          "title": "Community Challenge",
+          "assessedIn": [
+            "community"
+          ],
+          "subtopics": [
+            "Plan activity",
+            "Complete it",
+            "Reflect on skills"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/5i2iy3lw/national-foundation-welsh-bacc-spec-e-17-09-2021.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Choose two challenges",
+          "intro": "The project is required.",
+          "choices": [
+            {
+              "code": "enterprise",
+              "title": "Enterprise and Employability"
+            },
+            {
+              "code": "global",
+              "title": "Global Citizenship"
+            },
+            {
+              "code": "community",
+              "title": "Community"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scc-global-community",
+      "code": "National/Foundation",
+      "name": "Skills Challenge Certificate · Global Citizenship and Community",
+      "summary": "Complete the Individual Project and two challenges. This certificate plus the required supporting qualifications can contribute to the National/Foundation Welsh Baccalaureate.",
+      "assessments": [
+        {
+          "id": "project",
+          "code": "project",
+          "label": "Individual Project",
+          "weight": "50%",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "global",
+          "code": "global",
+          "label": "Global Citizenship Challenge",
+          "weight": "25%",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "community",
+          "code": "community",
+          "label": "Community Challenge",
+          "weight": "25%",
+          "summary": "Non-examination assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Individual Project",
+          "assessedIn": [
+            "project"
+          ],
+          "subtopics": [
+            "Research",
+            "Plan and develop a project",
+            "Evaluate and present"
+          ]
+        },
+        {
+          "title": "Global Citizenship Challenge",
+          "assessedIn": [
+            "global"
+          ],
+          "subtopics": [
+            "Apply project and transferable skills to a set challenge"
+          ]
+        },
+        {
+          "title": "Community Challenge",
+          "assessedIn": [
+            "community"
+          ],
+          "subtopics": [
+            "Plan activity",
+            "Complete it",
+            "Reflect on skills"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/5i2iy3lw/national-foundation-welsh-bacc-spec-e-17-09-2021.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Choose two challenges",
+          "intro": "The project is required.",
+          "choices": [
+            {
+              "code": "enterprise",
+              "title": "Enterprise and Employability"
+            },
+            {
+              "code": "global",
+              "title": "Global Citizenship"
+            },
+            {
+              "code": "community",
+              "title": "Community"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-3/advanced-skills-baccalaureate-wales/wjec": [
+    {
+      "id": "9503-9503u3",
+      "code": "9503",
+      "name": "Advanced Skills Baccalaureate Wales",
+      "summary": "Three non-examination projects. Published durations are approximate assessment hours, not timed written exams.",
+      "assessments": [
+        {
+          "id": "9503u1",
+          "code": "9503U1",
+          "label": "Global Community Project",
+          "weight": "25%",
+          "summary": "Written examination.",
+          "minutes": 3000,
+          "marks": 72
+        },
+        {
+          "id": "9503u2",
+          "code": "9503U2",
+          "label": "Future Destinations Project",
+          "weight": "25%",
+          "summary": "Written examination.",
+          "minutes": 2400,
+          "marks": 72
+        },
+        {
+          "id": "9503u3",
+          "code": "9503U3",
+          "label": "Individual Project",
+          "weight": "50%",
+          "summary": "Written examination.",
+          "minutes": 4800,
+          "marks": 96
+        }
+      ],
+      "topics": [
+        {
+          "title": "Global Community Project",
+          "assessedIn": [
+            "9503u1"
+          ],
+          "subtopics": [
+            "Sustainable world",
+            "Global issues",
+            "Local action",
+            "Reflection"
+          ]
+        },
+        {
+          "title": "Future Destinations Project",
+          "assessedIn": [
+            "9503u2"
+          ],
+          "subtopics": [
+            "Life and career goals",
+            "Employability",
+            "Planning and evaluation"
+          ]
+        },
+        {
+          "title": "Individual Project",
+          "assessedIn": [
+            "9503u3"
+          ],
+          "subtopics": [
+            "Independent research",
+            "Critical thinking",
+            "Create a project outcome",
+            "Evaluate and present"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Community action",
+          "text": "Complete at least 15 hours of active citizenship for the Global Community Project."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/zjzlvqg2/wjec-level-3-advanced-skills-baccalaureate.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/extended-project/wjec": [
+    {
+      "id": "601/4698/9-epq",
+      "code": "601/4698/9",
+      "name": "WJEC Extended Project Qualification",
+      "summary": "An independent project, with no written exam.",
+      "assessments": [
+        {
+          "id": "epq",
+          "code": "EPQ",
+          "label": "Extended Project",
+          "weight": "100%",
+          "summary": "Non-examination assessment.",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "title": "Extended Project",
+          "assessedIn": [
+            "epq"
+          ],
+          "subtopics": [
+            "Manage a project",
+            "Use resources",
+            "Develop and realise the outcome",
+            "Review and communicate"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Evidence",
+          "text": "Submit project evidence plus delivery of a presentation; the centre assesses and WJEC moderates the project."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/iuphacwi/wjec-level-3-extended-project-spec-e-26-04-23.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/art-and-design/wjec": [
+    {
+      "id": "603/0975/1-6",
+      "code": "603/0975/1",
+      "name": "Foundation Studies in Art and Design",
+      "summary": "Six practical units. All must be passed; only the Unit 6 result determines the overall award grade.",
+      "assessments": [
+        {
+          "id": "1",
+          "code": "1",
+          "label": "Drawing and colour as an investigative process",
+          "weight": "Must pass",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "2",
+          "code": "2",
+          "label": "Exploring materials and making",
+          "weight": "Must pass",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "3",
+          "code": "3",
+          "label": "Developing specialist practice and preparing for progression",
+          "weight": "Must pass",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "4",
+          "code": "4",
+          "label": "Personal development and innovation",
+          "weight": "Must pass",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "5",
+          "code": "5",
+          "label": "Proposing and reviewing a major project",
+          "weight": "Graded, not final award grade",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "6",
+          "code": "6",
+          "label": "Curating and presenting a major project",
+          "weight": "Determines the award grade",
+          "summary": "Non-examination assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Drawing and colour as an investigative process",
+          "assessedIn": [
+            "1"
+          ],
+          "subtopics": [
+            "Drawing and visual investigation"
+          ]
+        },
+        {
+          "title": "Exploring materials and making",
+          "assessedIn": [
+            "2"
+          ],
+          "subtopics": [
+            "Experimentation with media and processes"
+          ]
+        },
+        {
+          "title": "Developing specialist practice and preparing for progression",
+          "assessedIn": [
+            "3"
+          ],
+          "subtopics": [
+            "Context and critical study"
+          ]
+        },
+        {
+          "title": "Personal development and innovation",
+          "assessedIn": [
+            "4"
+          ],
+          "subtopics": [
+            "Experiment and refine a chosen direction"
+          ]
+        },
+        {
+          "title": "Proposing and reviewing a major project",
+          "assessedIn": [
+            "5"
+          ],
+          "subtopics": [
+            "Project proposal",
+            "Planning and review"
+          ]
+        },
+        {
+          "title": "Curating and presenting a major project",
+          "assessedIn": [
+            "6"
+          ],
+          "subtopics": [
+            "Realisation",
+            "Presentation",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "The centre assesses work and WJEC moderates it. No timed written exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/p3mj3wmj/wjec-foundation-diploma-in-art-spec-from-2017-e.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/childcare/wjec": [
+    {
+      "id": "level 3-332",
+      "code": "Level 3",
+      "name": "Children’s Care, Play, Learning and Development: Practice and Theory",
+      "summary": "Combine vocational practice, a written exam, an investigation and a portfolio. The grade combines the uniform marks from Units 330 and 331.",
+      "assessments": [
+        {
+          "id": "practice",
+          "code": "practice",
+          "label": "Practice units and placement",
+          "weight": "Required practice achievement",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "330",
+          "code": "330",
+          "label": "External examination",
+          "weight": "50% of theory grade",
+          "summary": "Written examination.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "331",
+          "code": "331",
+          "label": "Extended investigation",
+          "weight": "50% of theory grade",
+          "summary": "Non-examination assessment."
+        },
+        {
+          "id": "332",
+          "code": "332",
+          "label": "Portfolio",
+          "weight": "Required achievement",
+          "summary": "Non-examination assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Practice units and placement",
+          "assessedIn": [
+            "practice"
+          ],
+          "subtopics": [
+            "Core practice",
+            "Play, learning and development",
+            "Nutrition and hydration",
+            "Responding to illness",
+            "Age-group and specialist units"
+          ]
+        },
+        {
+          "title": "External examination",
+          "assessedIn": [
+            "330"
+          ],
+          "subtopics": [
+            "Child development",
+            "Health and wellbeing",
+            "Practice and safeguarding"
+          ]
+        },
+        {
+          "title": "Extended investigation",
+          "assessedIn": [
+            "331"
+          ],
+          "subtopics": [
+            "Investigate a topic",
+            "Use evidence",
+            "Present and evaluate findings"
+          ]
+        },
+        {
+          "title": "Portfolio",
+          "assessedIn": [
+            "332"
+          ],
+          "subtopics": [
+            "Apply knowledge",
+            "Skills in practice",
+            "Reflective evidence"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practice requirements",
+          "text": "Complete at least 70 practice credits: 44 mandatory credits, at least eight from Optional Group A and the remaining 18 from permitted options. The course requires 700 hours of placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.healthandcarelearning.wales/media/422go2g1/l3-ccpld-practice-and-theory-specification-2026-e-230425.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/sport/wjec": [
+    {
+      "id": "4923qc-options",
+      "code": "4923QC",
+      "name": "Applied Sport · Certificate",
+      "summary": "1 mandatory and 1 optional unit. Each award size uses a specific combination of units.",
+      "assessments": [
+        {
+          "id": "4923u1",
+          "code": "4923U1",
+          "label": "Health and wellbeing",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "options",
+          "code": "options",
+          "label": "Choose 1 optional unit",
+          "weight": "144 UMS across chosen units",
+          "summary": "Each chosen unit is a 100-mark non-exam assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and wellbeing",
+          "assessedIn": [
+            "4923u1"
+          ],
+          "subtopics": [
+            "Health and wellbeing"
+          ]
+        },
+        {
+          "title": "Choose 1 optional unit",
+          "assessedIn": [
+            "options"
+          ],
+          "subtopics": [
+            "Preparation for sport and physical activity",
+            "Sports pedagogy and coaching",
+            "Sports events",
+            "Officiating in sport",
+            "Performance in sport or physical activity",
+            "Performance analysis in sport",
+            "Social influences on participation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/kdhdprs4/wjec-l3-applied-sport-ext-certificate-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Optional units",
+          "intro": "Choose 1 from Units 3–9.",
+          "choices": [
+            {
+              "code": "3",
+              "title": "Preparation for sport and physical activity"
+            },
+            {
+              "code": "4",
+              "title": "Sports pedagogy and coaching"
+            },
+            {
+              "code": "5",
+              "title": "Sports events"
+            },
+            {
+              "code": "6",
+              "title": "Officiating in sport"
+            },
+            {
+              "code": "7",
+              "title": "Performance in sport or physical activity"
+            },
+            {
+              "code": "8",
+              "title": "Performance analysis in sport"
+            },
+            {
+              "code": "9",
+              "title": "Social influences on participation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4923qx-options",
+      "code": "4923QX",
+      "name": "Applied Sport · Extended Certificate",
+      "summary": "2 mandatory and 2 optional units. Each award size uses a specific combination of units.",
+      "assessments": [
+        {
+          "id": "4923u1",
+          "code": "4923U1",
+          "label": "Health and wellbeing",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "4923u2",
+          "code": "4923U2",
+          "label": "Improving sporting performance",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 300,
+          "marks": 80
+        },
+        {
+          "id": "options",
+          "code": "options",
+          "label": "Choose 2 optional units",
+          "weight": "288 UMS across chosen units",
+          "summary": "Each chosen unit is a 100-mark non-exam assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and wellbeing",
+          "assessedIn": [
+            "4923u1"
+          ],
+          "subtopics": [
+            "Health and wellbeing"
+          ]
+        },
+        {
+          "title": "Improving sporting performance",
+          "assessedIn": [
+            "4923u2"
+          ],
+          "subtopics": [
+            "Improving sporting performance"
+          ]
+        },
+        {
+          "title": "Choose 2 optional units",
+          "assessedIn": [
+            "options"
+          ],
+          "subtopics": [
+            "Preparation for sport and physical activity",
+            "Sports pedagogy and coaching",
+            "Sports events",
+            "Officiating in sport",
+            "Performance in sport or physical activity",
+            "Performance analysis in sport",
+            "Social influences on participation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/kdhdprs4/wjec-l3-applied-sport-ext-certificate-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Optional units",
+          "intro": "Choose 2 from Units 3–9.",
+          "choices": [
+            {
+              "code": "3",
+              "title": "Preparation for sport and physical activity"
+            },
+            {
+              "code": "4",
+              "title": "Sports pedagogy and coaching"
+            },
+            {
+              "code": "5",
+              "title": "Sports events"
+            },
+            {
+              "code": "6",
+              "title": "Officiating in sport"
+            },
+            {
+              "code": "7",
+              "title": "Performance in sport or physical activity"
+            },
+            {
+              "code": "8",
+              "title": "Performance analysis in sport"
+            },
+            {
+              "code": "9",
+              "title": "Social influences on participation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4923qf-options",
+      "code": "4923QF",
+      "name": "Applied Sport · Foundation Diploma",
+      "summary": "3 mandatory and 3 optional units. Each award size uses a specific combination of units.",
+      "assessments": [
+        {
+          "id": "4923u1",
+          "code": "4923U1",
+          "label": "Health and wellbeing",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "4923u2",
+          "code": "4923U2",
+          "label": "Improving sporting performance",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 300,
+          "marks": 80
+        },
+        {
+          "id": "4923u10",
+          "code": "4923U10",
+          "label": "Exercise physiology",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "options",
+          "code": "options",
+          "label": "Choose 3 optional units",
+          "weight": "432 UMS across chosen units",
+          "summary": "Each chosen unit is a 100-mark non-exam assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and wellbeing",
+          "assessedIn": [
+            "4923u1"
+          ],
+          "subtopics": [
+            "Health and wellbeing"
+          ]
+        },
+        {
+          "title": "Improving sporting performance",
+          "assessedIn": [
+            "4923u2"
+          ],
+          "subtopics": [
+            "Improving sporting performance"
+          ]
+        },
+        {
+          "title": "Exercise physiology",
+          "assessedIn": [
+            "4923u10"
+          ],
+          "subtopics": [
+            "Exercise physiology"
+          ]
+        },
+        {
+          "title": "Choose 3 optional units",
+          "assessedIn": [
+            "options"
+          ],
+          "subtopics": [
+            "Preparation for sport and physical activity",
+            "Sports pedagogy and coaching",
+            "Sports events",
+            "Officiating in sport",
+            "Performance in sport or physical activity",
+            "Performance analysis in sport",
+            "Social influences on participation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/kdhdprs4/wjec-l3-applied-sport-ext-certificate-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Optional units",
+          "intro": "Choose 3 from Units 3–9.",
+          "choices": [
+            {
+              "code": "3",
+              "title": "Preparation for sport and physical activity"
+            },
+            {
+              "code": "4",
+              "title": "Sports pedagogy and coaching"
+            },
+            {
+              "code": "5",
+              "title": "Sports events"
+            },
+            {
+              "code": "6",
+              "title": "Officiating in sport"
+            },
+            {
+              "code": "7",
+              "title": "Performance in sport or physical activity"
+            },
+            {
+              "code": "8",
+              "title": "Performance analysis in sport"
+            },
+            {
+              "code": "9",
+              "title": "Social influences on participation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4923qd-options",
+      "code": "4923QD",
+      "name": "Applied Sport · Diploma",
+      "summary": "4 mandatory and 4 optional units. Each award size uses a specific combination of units.",
+      "assessments": [
+        {
+          "id": "4923u1",
+          "code": "4923U1",
+          "label": "Health and wellbeing",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "4923u2",
+          "code": "4923U2",
+          "label": "Improving sporting performance",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 300,
+          "marks": 80
+        },
+        {
+          "id": "4923u10",
+          "code": "4923U10",
+          "label": "Exercise physiology",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "4923u11",
+          "code": "4923U11",
+          "label": "Sports psychology",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 300,
+          "marks": 80
+        },
+        {
+          "id": "options",
+          "code": "options",
+          "label": "Choose 4 optional units",
+          "weight": "576 UMS across chosen units",
+          "summary": "Each chosen unit is a 100-mark non-exam assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and wellbeing",
+          "assessedIn": [
+            "4923u1"
+          ],
+          "subtopics": [
+            "Health and wellbeing"
+          ]
+        },
+        {
+          "title": "Improving sporting performance",
+          "assessedIn": [
+            "4923u2"
+          ],
+          "subtopics": [
+            "Improving sporting performance"
+          ]
+        },
+        {
+          "title": "Exercise physiology",
+          "assessedIn": [
+            "4923u10"
+          ],
+          "subtopics": [
+            "Exercise physiology"
+          ]
+        },
+        {
+          "title": "Sports psychology",
+          "assessedIn": [
+            "4923u11"
+          ],
+          "subtopics": [
+            "Sports psychology"
+          ]
+        },
+        {
+          "title": "Choose 4 optional units",
+          "assessedIn": [
+            "options"
+          ],
+          "subtopics": [
+            "Preparation for sport and physical activity",
+            "Sports pedagogy and coaching",
+            "Sports events",
+            "Officiating in sport",
+            "Performance in sport or physical activity",
+            "Performance analysis in sport",
+            "Social influences on participation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/kdhdprs4/wjec-l3-applied-sport-ext-certificate-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Optional units",
+          "intro": "Choose 4 from Units 3–9.",
+          "choices": [
+            {
+              "code": "3",
+              "title": "Preparation for sport and physical activity"
+            },
+            {
+              "code": "4",
+              "title": "Sports pedagogy and coaching"
+            },
+            {
+              "code": "5",
+              "title": "Sports events"
+            },
+            {
+              "code": "6",
+              "title": "Officiating in sport"
+            },
+            {
+              "code": "7",
+              "title": "Performance in sport or physical activity"
+            },
+            {
+              "code": "8",
+              "title": "Performance analysis in sport"
+            },
+            {
+              "code": "9",
+              "title": "Social influences on participation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4923qe-options",
+      "code": "4923QE",
+      "name": "Applied Sport · Extended Diploma",
+      "summary": "5 mandatory and 6 optional units. Each award size uses a specific combination of units.",
+      "assessments": [
+        {
+          "id": "4923u1",
+          "code": "4923U1",
+          "label": "Health and wellbeing",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "4923u2",
+          "code": "4923U2",
+          "label": "Improving sporting performance",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 300,
+          "marks": 80
+        },
+        {
+          "id": "4923u10",
+          "code": "4923U10",
+          "label": "Exercise physiology",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "4923u11",
+          "code": "4923U11",
+          "label": "Sports psychology",
+          "weight": "96 UMS",
+          "summary": "Externally assessed.",
+          "minutes": 300,
+          "marks": 80
+        },
+        {
+          "id": "4923u12",
+          "code": "4923U12",
+          "label": "Investigative research project",
+          "weight": "192 UMS",
+          "summary": "Non-examination assessment.",
+          "minutes": 720,
+          "marks": 120
+        },
+        {
+          "id": "options",
+          "code": "options",
+          "label": "Choose 6 optional units",
+          "weight": "864 UMS across chosen units",
+          "summary": "Each chosen unit is a 100-mark non-exam assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and wellbeing",
+          "assessedIn": [
+            "4923u1"
+          ],
+          "subtopics": [
+            "Health and wellbeing"
+          ]
+        },
+        {
+          "title": "Improving sporting performance",
+          "assessedIn": [
+            "4923u2"
+          ],
+          "subtopics": [
+            "Improving sporting performance"
+          ]
+        },
+        {
+          "title": "Exercise physiology",
+          "assessedIn": [
+            "4923u10"
+          ],
+          "subtopics": [
+            "Exercise physiology"
+          ]
+        },
+        {
+          "title": "Sports psychology",
+          "assessedIn": [
+            "4923u11"
+          ],
+          "subtopics": [
+            "Sports psychology"
+          ]
+        },
+        {
+          "title": "Investigative research project",
+          "assessedIn": [
+            "4923u12"
+          ],
+          "subtopics": [
+            "Investigative research project"
+          ]
+        },
+        {
+          "title": "Choose 6 optional units",
+          "assessedIn": [
+            "options"
+          ],
+          "subtopics": [
+            "Preparation for sport and physical activity",
+            "Sports pedagogy and coaching",
+            "Sports events",
+            "Officiating in sport",
+            "Performance in sport or physical activity",
+            "Performance analysis in sport",
+            "Social influences on participation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "WJEC official specification",
+          "href": "https://www.wjec.co.uk/media/kdhdprs4/wjec-l3-applied-sport-ext-certificate-specification.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Optional units",
+          "intro": "Choose 6 from Units 3–9.",
+          "choices": [
+            {
+              "code": "3",
+              "title": "Preparation for sport and physical activity"
+            },
+            {
+              "code": "4",
+              "title": "Sports pedagogy and coaching"
+            },
+            {
+              "code": "5",
+              "title": "Sports events"
+            },
+            {
+              "code": "6",
+              "title": "Officiating in sport"
+            },
+            {
+              "code": "7",
+              "title": "Performance in sport or physical activity"
+            },
+            {
+              "code": "8",
+              "title": "Performance analysis in sport"
+            },
+            {
+              "code": "9",
+              "title": "Social influences on participation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

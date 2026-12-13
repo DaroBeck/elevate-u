@@ -1,0 +1,1990 @@
+{
+  "as-level/environmental-technology/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Environmental Technology",
+      "code": "0340",
+      "summary": "The Earth’s Capacity to Support Human Activity and Renewable Energy Technologies.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: The Earth’s Capacity to Support Human Activity",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "External written examination on environmental pressures and human activity."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Renewable Energy Technologies",
+          "weight": "50%",
+          "summary": "Internally assessed technical report evaluating renewable energy technologies in a realistic scenario."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Earth’s Capacity to Support Human Activity",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Renewable Energy Technologies",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Reports",
+          "text": "Technical reports are assessed by the centre and moderated externally. Follow the revised 2016 specification, not the former 2013 weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-environmental-technology-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Environmental%20Technology%20%282016%29/GCE%20Environmental%20Technology%20%282016%29-specification-Standard_4.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/environmental-technology/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Environmental Technology",
+      "code": "0340",
+      "summary": "The Earth’s Capacity to Support Human Activity and Renewable Energy Technologies, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: The Earth’s Capacity to Support Human Activity",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "External written examination on environmental pressures and human activity."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Renewable Energy Technologies",
+          "weight": "20%",
+          "summary": "Internally assessed technical report evaluating renewable energy technologies in a realistic scenario."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Building and Managing a Sustainable Future",
+          "minutes": 120,
+          "weight": "30%",
+          "summary": "External written examination."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Environmental Building Performance and Measurement",
+          "weight": "30%",
+          "summary": "Internally assessed technical report on the environmental performance of a local building."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Earth’s Capacity to Support Human Activity",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Renewable Energy Technologies",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Building and Managing a Sustainable Future",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Environmental Building Performance and Measurement",
+          "assessedIn": [
+            "a22"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Reports",
+          "text": "Technical reports are assessed by the centre and moderated externally. Follow the revised 2016 specification, not the former 2013 weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-environmental-technology-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Environmental%20Technology%20%282016%29/GCE%20Environmental%20Technology%20%282016%29-specification-Standard_4.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/sports-science-and-the-active-leisure-industry/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Sports Science and the Active Leisure Industry",
+      "code": "7210",
+      "summary": "Fitness and Training for Sport and The Active Leisure Industry.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Fitness and Training for Sport",
+          "weight": "60%",
+          "summary": "Portfolio on fitness assessment, training, exercise session planning and evaluation and risk assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: The Active Leisure Industry: Health, Fitness and Lifestyle",
+          "minutes": 120,
+          "weight": "40%",
+          "summary": "External examination including compulsory short, extended and stimulus-response questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fitness and Training for Sport",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Fitness testing",
+            "Training methods",
+            "Leading exercise sessions",
+            "First aid and risk"
+          ]
+        },
+        {
+          "title": "The Active Leisure Industry: Health, Fitness and Lifestyle",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-sports-science-and-active-leisure-industry-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Sports%20Science%20and%20the%20Active%20Leisure%20Industry%20%282016%29/GCE%20Sports%20Science%20and%20the%20Active%20Leisure%20Industry%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/sports-science-and-the-active-leisure-industry/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Sports Science and the Active Leisure Industry",
+      "code": "7210",
+      "summary": "Fitness and Training for Sport and The Active Leisure Industry, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Fitness and Training for Sport",
+          "weight": "24%",
+          "summary": "Portfolio on fitness assessment, training, exercise session planning and evaluation and risk assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: The Active Leisure Industry: Health, Fitness and Lifestyle",
+          "minutes": 120,
+          "weight": "16%",
+          "summary": "External examination including compulsory short, extended and stimulus-response questions."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Event Management in the Active Leisure Industry",
+          "weight": "36%",
+          "summary": "Portfolio documenting event planning and evaluation."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: The Application of Science to Sports Performance",
+          "minutes": 120,
+          "weight": "24%",
+          "summary": "External written examination on science in sport."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fitness and Training for Sport",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Fitness testing",
+            "Training methods",
+            "Leading exercise sessions",
+            "First aid and risk"
+          ]
+        },
+        {
+          "title": "The Active Leisure Industry: Health, Fitness and Lifestyle",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Event Management in the Active Leisure Industry",
+          "assessedIn": [
+            "a21"
+          ],
+          "subtopics": [
+            "Feasibility and teamwork",
+            "Event delivery",
+            "Evaluation"
+          ]
+        },
+        {
+          "title": "The Application of Science to Sports Performance",
+          "assessedIn": [
+            "a22"
+          ],
+          "subtopics": [
+            "Respiration and circulation",
+            "Skeletal and muscular systems",
+            "Exercise responses",
+            "Ethics and skill acquisition"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-sports-science-and-active-leisure-industry-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Sports%20Science%20and%20the%20Active%20Leisure%20Industry%20%282016%29/GCE%20Sports%20Science%20and%20the%20Active%20Leisure%20Industry%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/technology-and-design/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Technology and Design",
+      "code": "8900",
+      "summary": "Design and Materials plus a Specialist Area and Product Development.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Design and Materials plus a Specialist Area",
+          "minutes": 120,
+          "weight": "50%",
+          "summary": "Two one-hour written papers with a 20-minute break. Answer all seven core questions and two questions on the selected specialist area."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Product Development",
+          "weight": "50%",
+          "summary": "Internally assessed practical outcome with an accompanying design folder."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Design and Materials plus a Specialist Area",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Product Development",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Coursework",
+          "text": "The centre assesses the practical outcome and design folder for each coursework unit, and CCEA moderates the results."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS 1 specialist area",
+          "intro": "Take Design and Materials and select one specialist paper.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Electronic and Microelectronic Control Systems"
+            },
+            {
+              "code": "2",
+              "title": "Mechanical and Pneumatic Control Systems"
+            },
+            {
+              "code": "3",
+              "title": "Product Design"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-technology-and-design-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Technology%20and%20Design%20%282016%29/GCE%20Technology%20and%20Design%20%282016%29-specification-Standard_1.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/technology-and-design/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Technology and Design",
+      "code": "8900",
+      "summary": "Design and Materials plus a Specialist Area and Product Development, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Design and Materials plus a Specialist Area",
+          "minutes": 120,
+          "weight": "20%",
+          "summary": "Two one-hour written papers with a 20-minute break. Answer all seven core questions and two questions on the selected specialist area."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Product Development",
+          "weight": "20%",
+          "summary": "Internally assessed practical outcome with an accompanying design folder."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Systems and Control or Product Design",
+          "minutes": 120,
+          "weight": "30%",
+          "summary": "External written examination: answer two questions in the chosen specialist section."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Product–System Design and Manufacture",
+          "weight": "30%",
+          "summary": "Internally assessed practical outcome with an accompanying design folder."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Design and Materials plus a Specialist Area",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Product Development",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Systems and Control or Product Design",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Product–System Design and Manufacture",
+          "assessedIn": [
+            "a22"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Coursework",
+          "text": "The centre assesses the practical outcome and design folder for each coursework unit, and CCEA moderates the results."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS 1 specialist area",
+          "intro": "Take Design and Materials and select one specialist paper.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Electronic and Microelectronic Control Systems"
+            },
+            {
+              "code": "2",
+              "title": "Mechanical and Pneumatic Control Systems"
+            },
+            {
+              "code": "3",
+              "title": "Product Design"
+            }
+          ]
+        },
+        {
+          "label": "A2 1 specialist area",
+          "intro": "Answer questions from one specialist section.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Electronic and Microelectronic Control Systems"
+            },
+            {
+              "code": "2",
+              "title": "Mechanical and Pneumatic Control Systems"
+            },
+            {
+              "code": "3",
+              "title": "Product Design"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-technology-and-design-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Technology%20and%20Design%20%282016%29/GCE%20Technology%20and%20Design%20%282016%29-specification-Standard_1.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/art-and-design/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Art and Design",
+      "code": "3510",
+      "summary": "Experimental Portfolio and Personal Response.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Experimental Portfolio",
+          "weight": "50%",
+          "summary": "Explore and record theme-based ideas and experiments in a centre-assessed portfolio."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Personal Response",
+          "minutes": 600,
+          "weight": "50%",
+          "summary": "Develop a personal outcome responding to the theme and complete it in a ten-hour controlled test."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Experimental Portfolio",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Personal Response",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        }
+      ],
+      "options": [
+        {
+          "label": "Art and Design entry",
+          "intro": "Take combined studies or one specialism.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "General Art and Design"
+            },
+            {
+              "code": "2",
+              "title": "Photography and Lens Based Media"
+            },
+            {
+              "code": "3",
+              "title": "Three Dimensional Design"
+            },
+            {
+              "code": "4",
+              "title": "Textiles"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-art-and-design-2016"
+        },
+        {
+          "label": "CCEA specification snapshot",
+          "href": "https://ccea.org.uk/downloads/docs/Support/General/2019/Art%20and%20Design%20Specification%20Snapshot.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/art-and-design/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Art and Design",
+      "code": "3510",
+      "summary": "Experimental Portfolio and Personal Response, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Experimental Portfolio",
+          "weight": "20%",
+          "summary": "Explore and record theme-based ideas and experiments in a centre-assessed portfolio."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Personal Response",
+          "minutes": 600,
+          "weight": "20%",
+          "summary": "Develop a personal outcome responding to the theme and complete it in a ten-hour controlled test."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Personal and Critical Investigation",
+          "weight": "36%",
+          "summary": "Integrate a practical investigation (24% overall) and externally assessed written investigation of 1,000–2,000 words (12% overall)."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Thematic Outcome",
+          "minutes": 900,
+          "weight": "24%",
+          "summary": "Present a thematic outcome completed within 15 hours of controlled assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Experimental Portfolio",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Personal Response",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Personal and Critical Investigation",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Thematic Outcome",
+          "assessedIn": [
+            "a22"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Assessment",
+          "text": "CCEA moderates centre-marked portfolios and outcomes. The A2 written investigation is marked externally."
+        }
+      ],
+      "options": [
+        {
+          "label": "Art and Design entry",
+          "intro": "Take combined studies or one specialism.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "General Art and Design"
+            },
+            {
+              "code": "2",
+              "title": "Photography and Lens Based Media"
+            },
+            {
+              "code": "3",
+              "title": "Three Dimensional Design"
+            },
+            {
+              "code": "4",
+              "title": "Textiles"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-art-and-design-2016"
+        },
+        {
+          "label": "CCEA specification snapshot",
+          "href": "https://ccea.org.uk/downloads/docs/Support/General/2019/Art%20and%20Design%20Specification%20Snapshot.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/religious-studies/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Religious Studies",
+      "code": "4610",
+      "summary": "First selected AS unit and Second selected AS unit.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: First selected AS unit",
+          "minutes": 80,
+          "weight": "50%",
+          "summary": "Choose one of two questions in each of the two sections."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Second selected AS unit",
+          "minutes": 80,
+          "weight": "50%",
+          "summary": "Choose one of two questions in each section. Select an area of study different from your first AS unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "First selected AS unit",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Second selected AS unit",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "AS pairing",
+          "text": "Choose two units from different areas of study."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS unit options",
+          "intro": "Pick two from different areas of study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Textual Studies — An Introduction to the Gospel of Luke"
+            },
+            {
+              "code": "2",
+              "title": "Textual Studies — An Introduction to the Acts of the Apostles"
+            },
+            {
+              "code": "3",
+              "title": "Textual Studies — An Introduction to Themes in the Old Testament"
+            },
+            {
+              "code": "4",
+              "title": "Systematic Study — The Origins and Development of the Early Christian Church to AD 325"
+            },
+            {
+              "code": "5",
+              "title": "Systematic Study — The Celtic Church in Ireland in the Fifth, Sixth and Seventh Centuries"
+            },
+            {
+              "code": "6",
+              "title": "Systematic Study — An Introduction to Islam"
+            },
+            {
+              "code": "7",
+              "title": "Religion and Ethics — Foundations of Ethics with Special Reference to Issues in Medical Ethics"
+            },
+            {
+              "code": "8",
+              "title": "Philosophy of Religion — An Introduction to the Philosophy of Religion"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-religious-studies-2016"
+        },
+        {
+          "label": "CCEA GCE subject guide",
+          "href": "https://ccea.org.uk/downloads/docs/Support/Student%20Guidance/2023/Student%20Guide_6.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/religious-studies/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Religious Studies",
+      "code": "4610",
+      "summary": "First selected AS unit and Second selected AS unit, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: First selected AS unit",
+          "minutes": 80,
+          "weight": "20%",
+          "summary": "Choose one of two questions in each of the two sections."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Second selected AS unit",
+          "minutes": 80,
+          "weight": "20%",
+          "summary": "Choose one of two questions in each section. Select an area of study different from your first AS unit."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: First selected A2 unit",
+          "minutes": 120,
+          "weight": "30%",
+          "summary": "Answer two of three questions in Section A and the compulsory synoptic question in Section B."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Second selected A2 unit",
+          "minutes": 120,
+          "weight": "30%",
+          "summary": "Answer two of three questions in Section A and the compulsory synoptic question in Section B."
+        }
+      ],
+      "topics": [
+        {
+          "title": "First selected AS unit",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Second selected AS unit",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "First selected A2 unit",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Second selected A2 unit",
+          "assessedIn": [
+            "a22"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Pairing rule",
+          "text": "At each stage take two different areas of study. A2 may continue or change your AS areas."
+        },
+        {
+          "label": "AS pairing",
+          "text": "Choose two units from different areas of study."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS unit options",
+          "intro": "Pick two from different areas of study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Textual Studies — An Introduction to the Gospel of Luke"
+            },
+            {
+              "code": "2",
+              "title": "Textual Studies — An Introduction to the Acts of the Apostles"
+            },
+            {
+              "code": "3",
+              "title": "Textual Studies — An Introduction to Themes in the Old Testament"
+            },
+            {
+              "code": "4",
+              "title": "Systematic Study — The Origins and Development of the Early Christian Church to AD 325"
+            },
+            {
+              "code": "5",
+              "title": "Systematic Study — The Celtic Church in Ireland in the Fifth, Sixth and Seventh Centuries"
+            },
+            {
+              "code": "6",
+              "title": "Systematic Study — An Introduction to Islam"
+            },
+            {
+              "code": "7",
+              "title": "Religion and Ethics — Foundations of Ethics with Special Reference to Issues in Medical Ethics"
+            },
+            {
+              "code": "8",
+              "title": "Philosophy of Religion — An Introduction to the Philosophy of Religion"
+            }
+          ]
+        },
+        {
+          "label": "A2 unit options",
+          "intro": "Pick two from different areas of study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Textual Studies — Themes in the Synoptic Gospels"
+            },
+            {
+              "code": "2",
+              "title": "Textual Studies — Themes in Selected Letters of St Paul"
+            },
+            {
+              "code": "3",
+              "title": "Textual Studies — Themes in the Old Testament"
+            },
+            {
+              "code": "4",
+              "title": "Systematic Study — Themes in the Early Church and the Church Today"
+            },
+            {
+              "code": "5",
+              "title": "Systematic Study — Themes in the Celtic Church, Reformation and Post-Reformation Church"
+            },
+            {
+              "code": "6",
+              "title": "Systematic Study — Islam in a Contemporary Context"
+            },
+            {
+              "code": "7",
+              "title": "Religion and Ethics — Global Ethics"
+            },
+            {
+              "code": "8",
+              "title": "Philosophy of Religion — Themes in the Philosophy of Religion"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-religious-studies-2016"
+        },
+        {
+          "label": "CCEA GCE subject guide",
+          "href": "https://ccea.org.uk/downloads/docs/Support/Student%20Guidance/2023/Student%20Guide_6.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/life-and-health-sciences/ccea": [
+    {
+      "id": "single",
+      "name": "CCEA AS Life and Health Sciences · Single Award",
+      "code": "S8001",
+      "summary": "Study interdisciplinary science through written examinations and internally assessed practical work.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Experimental Techniques",
+          "weight": "33.34%",
+          "summary": "Internal assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Human Body Systems",
+          "weight": "33.33%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Aspects of Physical Chemistry in Industrial Processes",
+          "weight": "33.33%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS 1: Experimental Techniques",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "AS 2: Human Body Systems",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "AS 3: Aspects of Physical Chemistry in Industrial Processes",
+          "assessedIn": [
+            "as3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "AS Units 1–3 are compulsory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Life%20and%20Health%20Sciences%20%282016%29/GCE%20Life%20and%20Health%20Sciences%20%282016%29-specification-Standard_0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "name": "CCEA AS Life and Health Sciences · Double Award",
+      "code": "S8002",
+      "summary": "Study interdisciplinary science through written examinations and internally assessed practical work.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Experimental Techniques",
+          "weight": "16.67%",
+          "summary": "Internal assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Human Body Systems",
+          "weight": "16.67%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Aspects of Physical Chemistry in Industrial Processes",
+          "weight": "16.67%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        },
+        {
+          "id": "as4",
+          "label": "AS 4: Brain Science",
+          "weight": "16.66%",
+          "summary": "Internal assessment."
+        },
+        {
+          "id": "as5",
+          "label": "AS 5: Material Science",
+          "weight": "16.67%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        },
+        {
+          "id": "as6",
+          "label": "AS 6: Medicine, Drugs and Clinical Trials",
+          "weight": "16.66%",
+          "summary": "Internal assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS 1: Experimental Techniques",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "AS 2: Human Body Systems",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "AS 3: Aspects of Physical Chemistry in Industrial Processes",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "AS 4: Brain Science",
+          "assessedIn": [
+            "as4"
+          ]
+        },
+        {
+          "title": "AS 5: Material Science",
+          "assessedIn": [
+            "as5"
+          ]
+        },
+        {
+          "title": "AS 6: Medicine, Drugs and Clinical Trials",
+          "assessedIn": [
+            "as6"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "All six AS units are compulsory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Life%20and%20Health%20Sciences%20%282016%29/GCE%20Life%20and%20Health%20Sciences%20%282016%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/life-and-health-sciences/ccea": [
+    {
+      "id": "single",
+      "name": "CCEA A Level Life and Health Sciences · Single Award",
+      "code": "A8011",
+      "summary": "Study interdisciplinary science through written examinations and internally assessed practical work.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Experimental Techniques",
+          "weight": "13.34%",
+          "summary": "Internal assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Human Body Systems",
+          "weight": "13.33%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Aspects of Physical Chemistry in Industrial Processes",
+          "weight": "13.33%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Scientific Method, Investigation, Analysis and Evaluation",
+          "weight": "20%",
+          "marks": 80,
+          "summary": "Internal scientific investigation and evaluation."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Organic Chemistry",
+          "weight": "20%",
+          "minutes": 105,
+          "marks": 100,
+          "summary": "Compulsory written examination."
+        },
+        {
+          "id": "ext1",
+          "label": "First selected A2 written unit",
+          "weight": "20%",
+          "minutes": 105,
+          "marks": 100,
+          "summary": "Take a written examination in one of A2 3–5."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS 1: Experimental Techniques",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "AS 2: Human Body Systems",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "AS 3: Aspects of Physical Chemistry in Industrial Processes",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "A2 1: Scientific Method, Investigation, Analysis and Evaluation",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "A2 2: Organic Chemistry",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "First selected A2 written unit",
+          "assessedIn": [
+            "ext1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "AS Units 1–3 are compulsory."
+        },
+        {
+          "label": "Unit selection",
+          "text": "Take compulsory A2 Units 1 and 2 plus one external option."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 written option",
+          "intro": "Choose one unit.",
+          "choices": [
+            {
+              "code": "A2 3",
+              "title": "Medical Physics"
+            },
+            {
+              "code": "A2 4",
+              "title": "Sound and Light"
+            },
+            {
+              "code": "A2 5",
+              "title": "Genetics, Stem Cell Research and Cloning"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Life%20and%20Health%20Sciences%20%282016%29/GCE%20Life%20and%20Health%20Sciences%20%282016%29-specification-Standard_0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "name": "CCEA A Level Life and Health Sciences · Double Award",
+      "code": "A8012",
+      "summary": "Study interdisciplinary science through written examinations and internally assessed practical work.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Experimental Techniques",
+          "weight": "6.67%",
+          "summary": "Internal assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Human Body Systems",
+          "weight": "6.67%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Aspects of Physical Chemistry in Industrial Processes",
+          "weight": "6.67%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        },
+        {
+          "id": "as4",
+          "label": "AS 4: Brain Science",
+          "weight": "6.66%",
+          "summary": "Internal assessment."
+        },
+        {
+          "id": "as5",
+          "label": "AS 5: Material Science",
+          "weight": "6.67%",
+          "minutes": 90,
+          "marks": 75,
+          "summary": "External written examination."
+        },
+        {
+          "id": "as6",
+          "label": "AS 6: Medicine, Drugs and Clinical Trials",
+          "weight": "6.66%",
+          "summary": "Internal assessment."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Scientific Method, Investigation, Analysis and Evaluation",
+          "weight": "10%",
+          "marks": 80,
+          "summary": "Internal scientific investigation and evaluation."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Organic Chemistry",
+          "weight": "10%",
+          "minutes": 105,
+          "marks": 100,
+          "summary": "Compulsory written examination."
+        },
+        {
+          "id": "ext1",
+          "label": "First selected A2 written unit",
+          "weight": "10%",
+          "minutes": 105,
+          "marks": 100,
+          "summary": "Take a written examination in one of A2 3–5."
+        },
+        {
+          "id": "ext2",
+          "label": "Second selected A2 written unit",
+          "weight": "10%",
+          "minutes": 105,
+          "marks": 100,
+          "summary": "Take a written examination in a different unit from A2 3–5."
+        },
+        {
+          "id": "int1",
+          "label": "First selected A2 internal unit",
+          "weight": "10%",
+          "marks": 80,
+          "summary": "Internally assessed unit from A2 6–10."
+        },
+        {
+          "id": "int2",
+          "label": "Second selected A2 internal unit",
+          "weight": "10%",
+          "marks": 80,
+          "summary": "A different internally assessed unit from A2 6–10."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS 1: Experimental Techniques",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "AS 2: Human Body Systems",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "AS 3: Aspects of Physical Chemistry in Industrial Processes",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "AS 4: Brain Science",
+          "assessedIn": [
+            "as4"
+          ]
+        },
+        {
+          "title": "AS 5: Material Science",
+          "assessedIn": [
+            "as5"
+          ]
+        },
+        {
+          "title": "AS 6: Medicine, Drugs and Clinical Trials",
+          "assessedIn": [
+            "as6"
+          ]
+        },
+        {
+          "title": "A2 1: Scientific Method, Investigation, Analysis and Evaluation",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "A2 2: Organic Chemistry",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "First selected A2 written unit",
+          "assessedIn": [
+            "ext1"
+          ]
+        },
+        {
+          "title": "Second selected A2 written unit",
+          "assessedIn": [
+            "ext2"
+          ]
+        },
+        {
+          "title": "First selected A2 internal unit",
+          "assessedIn": [
+            "int1"
+          ]
+        },
+        {
+          "title": "Second selected A2 internal unit",
+          "assessedIn": [
+            "int2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "All six AS units are compulsory."
+        },
+        {
+          "label": "Unit selection",
+          "text": "Take compulsory A2 Units 1 and 2, two external options and two internal options."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 written option",
+          "intro": "Choose two different units.",
+          "choices": [
+            {
+              "code": "A2 3",
+              "title": "Medical Physics"
+            },
+            {
+              "code": "A2 4",
+              "title": "Sound and Light"
+            },
+            {
+              "code": "A2 5",
+              "title": "Genetics, Stem Cell Research and Cloning"
+            }
+          ]
+        },
+        {
+          "label": "A2 internal options",
+          "intro": "Choose two different units.",
+          "choices": [
+            {
+              "code": "A2 6",
+              "title": "Microbiology"
+            },
+            {
+              "code": "A2 7",
+              "title": "Oral Health and Dentistry"
+            },
+            {
+              "code": "A2 8",
+              "title": "Histology and Pathology"
+            },
+            {
+              "code": "A2 9",
+              "title": "Analytical Chemistry Techniques"
+            },
+            {
+              "code": "A2 10",
+              "title": "Enabling Technology"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-life-and-health-sciences-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Life%20and%20Health%20Sciences%20%282016%29/GCE%20Life%20and%20Health%20Sciences%20%282016%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/health-and-social-care/ccea": [
+    {
+      "id": "single",
+      "name": "CCEA AS Health and Social Care · Single Award",
+      "code": "0003",
+      "summary": "Study health, social care and early years through written examinations and internally assessed work.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Promoting Quality Care",
+          "weight": "25%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Communication in Health, Social Care and Early Years Settings",
+          "weight": "25%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Health and Well-Being",
+          "weight": "50%",
+          "minutes": 120,
+          "summary": "Compulsory written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS 1: Promoting Quality Care",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "AS 2: Communication in Health, Social Care and Early Years Settings",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "AS 3: Health and Well-Being",
+          "assessedIn": [
+            "as3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "External examinations contribute 50% of the award. The other 50% comes from internally assessed work."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-health-and-social-care-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Health%20and%20Social%20Care%20%282016%29/GCE%20Health%20and%20Social%20Care%20%282016%29-specification-Standard_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "name": "CCEA AS Health and Social Care · Double Award",
+      "code": "0003",
+      "summary": "Study health, social care and early years through written examinations and internally assessed work.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Promoting Quality Care",
+          "weight": "12.5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Communication in Health, Social Care and Early Years Settings",
+          "weight": "12.5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Health and Well-Being",
+          "weight": "25%",
+          "minutes": 120,
+          "summary": "Compulsory written examination."
+        },
+        {
+          "id": "as4",
+          "label": "AS 4: Safeguarding Children",
+          "weight": "12.5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as6",
+          "label": "AS 6: Holistic Therapies",
+          "weight": "12.5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "asopt",
+          "label": "AS external option",
+          "weight": "25%",
+          "minutes": 120,
+          "summary": "Take AS 5 or AS 7."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS 1: Promoting Quality Care",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "AS 2: Communication in Health, Social Care and Early Years Settings",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "AS 3: Health and Well-Being",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "AS 4: Safeguarding Children",
+          "assessedIn": [
+            "as4"
+          ]
+        },
+        {
+          "title": "AS 6: Holistic Therapies",
+          "assessedIn": [
+            "as6"
+          ]
+        },
+        {
+          "title": "AS external option",
+          "assessedIn": [
+            "asopt"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "External examinations contribute 50% of the award. The other 50% comes from internally assessed work."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS external option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "AS 5",
+              "title": "Adult Service Users"
+            },
+            {
+              "code": "AS 7",
+              "title": "Understanding the Physiology of Health and Illness"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-health-and-social-care-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Health%20and%20Social%20Care%20%282016%29/GCE%20Health%20and%20Social%20Care%20%282016%29-specification-Standard_3.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/health-and-social-care/ccea": [
+    {
+      "id": "single",
+      "name": "CCEA A Level Health and Social Care · Single Award",
+      "code": "A9808",
+      "summary": "Study health, social care and early years through written examinations and internally assessed work.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Promoting Quality Care",
+          "weight": "10%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Communication in Health, Social Care and Early Years Settings",
+          "weight": "10%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Health and Well-Being",
+          "weight": "20%",
+          "minutes": 120,
+          "summary": "Compulsory written examination."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Providing Services",
+          "weight": "30%",
+          "minutes": 120,
+          "summary": "Compulsory written examination with pre-release materials issued eight weeks beforehand."
+        },
+        {
+          "id": "int1",
+          "label": "First selected A2 internal unit",
+          "weight": "15%",
+          "summary": "Choose one from A2 1, 2, 4 or 5."
+        },
+        {
+          "id": "int2",
+          "label": "Second selected A2 internal unit",
+          "weight": "15%",
+          "summary": "Choose a different unit from A2 1, 2, 4 or 5."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS 1: Promoting Quality Care",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "AS 2: Communication in Health, Social Care and Early Years Settings",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "AS 3: Health and Well-Being",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "A2 3: Providing Services",
+          "assessedIn": [
+            "a23"
+          ]
+        },
+        {
+          "title": "First selected A2 internal unit",
+          "assessedIn": [
+            "int1"
+          ]
+        },
+        {
+          "title": "Second selected A2 internal unit",
+          "assessedIn": [
+            "int2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "External examinations contribute 50% of the award. The other 50% comes from internally assessed work."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 internal options",
+          "intro": "Choose two different units.",
+          "choices": [
+            {
+              "code": "A2 1",
+              "title": "Applied Research"
+            },
+            {
+              "code": "A2 2",
+              "title": "Body Systems and Physiological Disorders"
+            },
+            {
+              "code": "A2 4",
+              "title": "Public Health and Health Promotion"
+            },
+            {
+              "code": "A2 5",
+              "title": "Supporting the Family"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-health-and-social-care-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Health%20and%20Social%20Care%20%282016%29/GCE%20Health%20and%20Social%20Care%20%282016%29-specification-Standard_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "name": "CCEA A Level Health and Social Care · Double Award",
+      "code": "A9814",
+      "summary": "Study health, social care and early years through written examinations and internally assessed work.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Promoting Quality Care",
+          "weight": "5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Communication in Health, Social Care and Early Years Settings",
+          "weight": "5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Health and Well-Being",
+          "weight": "10%",
+          "minutes": 120,
+          "summary": "Compulsory written examination."
+        },
+        {
+          "id": "as4",
+          "label": "AS 4: Safeguarding Children",
+          "weight": "5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "as6",
+          "label": "AS 6: Holistic Therapies",
+          "weight": "5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "asopt",
+          "label": "AS external option",
+          "weight": "10%",
+          "minutes": 120,
+          "summary": "Take AS 5 or AS 7."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Applied Research",
+          "weight": "7.5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Body Systems and Physiological Disorders",
+          "weight": "7.5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Providing Services",
+          "weight": "15%",
+          "minutes": 120,
+          "summary": "Compulsory written examination using pre-release material issued eight weeks beforehand."
+        },
+        {
+          "id": "a24",
+          "label": "A2 4: Public Health and Health Promotion",
+          "weight": "7.5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "a25",
+          "label": "A2 5: Supporting the Family",
+          "weight": "7.5%",
+          "summary": "Compulsory internal assessment."
+        },
+        {
+          "id": "a2opt",
+          "label": "A2 external option",
+          "weight": "15%",
+          "minutes": 120,
+          "summary": "Take A2 6 or A2 7."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS 1: Promoting Quality Care",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "AS 2: Communication in Health, Social Care and Early Years Settings",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "AS 3: Health and Well-Being",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "AS 4: Safeguarding Children",
+          "assessedIn": [
+            "as4"
+          ]
+        },
+        {
+          "title": "AS 6: Holistic Therapies",
+          "assessedIn": [
+            "as6"
+          ]
+        },
+        {
+          "title": "AS external option",
+          "assessedIn": [
+            "asopt"
+          ]
+        },
+        {
+          "title": "A2 1: Applied Research",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "A2 2: Body Systems and Physiological Disorders",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "A2 3: Providing Services",
+          "assessedIn": [
+            "a23"
+          ]
+        },
+        {
+          "title": "A2 4: Public Health and Health Promotion",
+          "assessedIn": [
+            "a24"
+          ]
+        },
+        {
+          "title": "A2 5: Supporting the Family",
+          "assessedIn": [
+            "a25"
+          ]
+        },
+        {
+          "title": "A2 external option",
+          "assessedIn": [
+            "a2opt"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "External examinations contribute 50% of the award. The other 50% comes from internally assessed work."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS external option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "AS 5",
+              "title": "Adult Service Users"
+            },
+            {
+              "code": "AS 7",
+              "title": "Understanding the Physiology of Health and Illness"
+            }
+          ]
+        },
+        {
+          "label": "A2 external option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A2 6",
+              "title": "Understanding Human Behaviour"
+            },
+            {
+              "code": "A2 7",
+              "title": "Human Nutrition and Health"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-health-and-social-care-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Health%20and%20Social%20Care%20%282016%29/GCE%20Health%20and%20Social%20Care%20%282016%29-specification-Standard_3.pdf"
+        }
+      ]
+    }
+  ]
+}

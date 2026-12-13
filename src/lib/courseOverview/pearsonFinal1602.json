@@ -1,0 +1,5177 @@
+{
+  "gcse/chinese/edexcel": [
+    {
+      "id": "1cn0",
+      "name": "Chinese",
+      "code": "1CN0",
+      "summary": "Develop listening, speaking, reading and writing skills in Chinese.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Listening and understanding",
+          "code": "1CN0/1F or 1H",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "35 minutes Foundation or 45 minutes Higher, including five minutes of reading time."
+        },
+        {
+          "id": "a1",
+          "label": "Speaking",
+          "code": "1CN0/2MF, 2MH, 2CF or 2CH",
+          "marks": 70,
+          "weight": "25%",
+          "summary": "Role play, picture-based questions and conversation. Foundation 7–9 minutes or Higher 10–12 minutes, plus 12 minutes of preparation."
+        },
+        {
+          "id": "a2",
+          "label": "Reading and understanding",
+          "code": "1CN0/3F or 3H",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Comprehension and translation into English. Foundation 50 minutes or Higher 65 minutes."
+        },
+        {
+          "id": "a3",
+          "label": "Writing",
+          "code": "1CN0/4F or 4H",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Written tasks and translation from English. Foundation 80 minutes or Higher 85 minutes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Tier",
+          "text": "Take all four papers at the same tier. Dictionaries are not permitted."
+        },
+        {
+          "label": "Speaking option",
+          "text": "Choose Mandarin or Cantonese for speaking."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Chinese/2017/specification-and-sample-assessments/specification-gcse2017-l12-chinese-issue5.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/italian/edexcel": [
+    {
+      "id": "1in0",
+      "name": "Italian",
+      "code": "1IN0",
+      "summary": "Develop listening, speaking, reading and writing skills in Italian.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Listening and understanding",
+          "code": "1IN0/1F or 1H",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "35 minutes Foundation or 45 minutes Higher, including five minutes of reading time."
+        },
+        {
+          "id": "a1",
+          "label": "Speaking",
+          "code": "1IN0/2F or 2H",
+          "marks": 70,
+          "weight": "25%",
+          "summary": "Role play, picture-based questions and conversation. Foundation 7–9 minutes or Higher 10–12 minutes, plus 12 minutes of preparation."
+        },
+        {
+          "id": "a2",
+          "label": "Reading and understanding",
+          "code": "1IN0/3F or 3H",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Comprehension and translation into English. Foundation 45 minutes or Higher 60 minutes."
+        },
+        {
+          "id": "a3",
+          "label": "Writing",
+          "code": "1IN0/4F or 4H",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Written tasks and translation from English. Foundation 75 minutes or Higher 80 minutes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Tier",
+          "text": "Take all four papers at the same tier. Dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Italian/2017/specification-and-sample-assessments/specification-gcse2017-l12-italian-issue5.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/portuguese/edexcel": [
+    {
+      "id": "1pg0",
+      "name": "Portuguese",
+      "code": "1PG0",
+      "summary": "Develop listening, speaking, reading and writing skills in Portuguese.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Listening and understanding",
+          "code": "1PG0/1F or 1H",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "35 minutes Foundation or 45 minutes Higher, including five minutes of reading time."
+        },
+        {
+          "id": "a1",
+          "label": "Speaking",
+          "code": "1PG0/2F or 2H",
+          "marks": 70,
+          "weight": "25%",
+          "summary": "Role play, picture-based questions and conversation. Foundation 7–9 minutes or Higher 10–12 minutes, plus 12 minutes of preparation."
+        },
+        {
+          "id": "a2",
+          "label": "Reading and understanding",
+          "code": "1PG0/3F or 3H",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Comprehension and translation into English. Foundation 45 minutes or Higher 60 minutes."
+        },
+        {
+          "id": "a3",
+          "label": "Writing",
+          "code": "1PG0/4F or 4H",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Written tasks and translation from English. Foundation 75 minutes or Higher 80 minutes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Tier",
+          "text": "Take all four papers at the same tier. Dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Portuguese/2018/Specification-and-sample-assessments/specification-gcse2017-l12-portuguese-iss4.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/urdu/edexcel": [
+    {
+      "id": "1ur0",
+      "name": "Urdu",
+      "code": "1UR0",
+      "summary": "Develop listening, speaking, reading and writing skills in Urdu.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Listening and understanding",
+          "code": "1UR0/1F or 1H",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "35 minutes Foundation or 45 minutes Higher, including five minutes of reading time."
+        },
+        {
+          "id": "a1",
+          "label": "Speaking",
+          "code": "1UR0/2F or 2H",
+          "marks": 70,
+          "weight": "25%",
+          "summary": "Role play, picture-based questions and conversation. Foundation 7–9 minutes or Higher 10–12 minutes, plus 12 minutes of preparation."
+        },
+        {
+          "id": "a2",
+          "label": "Reading and understanding",
+          "code": "1UR0/3F or 3H",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Comprehension and translation into English. Foundation 50 minutes or Higher 65 minutes."
+        },
+        {
+          "id": "a3",
+          "label": "Writing",
+          "code": "1UR0/4F or 4H",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Written tasks and translation from English. Foundation 80 minutes or Higher 85 minutes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Local area, holiday and travel",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "School",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Future aspirations, study and work",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "International and global dimension",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Tier",
+          "text": "Take all four papers at the same tier. Dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Urdu/2017/specification-and-sample-assessments/specification-gcse2017-l12-urdu-issue5.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/hebrew-biblical/edexcel": [
+    {
+      "id": "1bh0",
+      "name": "Biblical Hebrew",
+      "code": "1BH0",
+      "summary": "Read Biblical Hebrew and interpret passages from the Hebrew Bible.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Language",
+          "code": "1BH0/01",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer comprehension and grammar questions and translate unseen passages."
+        },
+        {
+          "id": "a1",
+          "label": "Literature",
+          "code": "1BH0/02",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Answer questions on the prescribed texts, with a source booklet."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading unseen passages",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Vocabulary and grammar",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Translation into English",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Two prescribed texts",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Literary analysis and interpretation",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Translation from the set texts",
+          "assessedIn": [
+            "a1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Two untiered written papers; no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/biblical-hebrew/2018/Specification%20and%20Sample%20Assessment%20Material/specification-gcse-l1-l2-in-biblical-hebrew1.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/physical-education/edexcel": [
+    {
+      "id": "1pe0",
+      "name": "Physical Education",
+      "code": "1PE0",
+      "summary": "Study performance, health and training, demonstrate practical skills and evaluate an exercise programme.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Fitness and Body Systems",
+          "code": "1PE0/01",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "36%",
+          "summary": "Written questions on body systems and how training affects performance."
+        },
+        {
+          "id": "a1",
+          "label": "Health and Performance",
+          "code": "1PE0/02",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "24%",
+          "summary": "Written questions on physical activity, performance and participation."
+        },
+        {
+          "id": "a2",
+          "label": "Practical Performance",
+          "code": "1PE0/03",
+          "marks": 105,
+          "weight": "30%",
+          "summary": "Perform in three approved activities, each worth 35 marks."
+        },
+        {
+          "id": "a3",
+          "label": "Personal Exercise Programme",
+          "code": "1PE0/04",
+          "marks": 20,
+          "weight": "10%",
+          "summary": "Plan, carry out and evaluate a personal exercise programme."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Applied anatomy and physiology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Movement analysis",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Physical training",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Use of data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Health, fitness and well-being",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sport psychology",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Socio-cultural influences",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Use of data",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Skills in isolation",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Application in competitive or formal performance",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Analysis and planning",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Carrying out and monitoring training",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Evaluation",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical activities",
+          "text": "Include one individual and one team activity. The third may be from either category. Practical performance and the exercise programme are centre marked and Pearson moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2016/Specification%20and%20sample%20assessments/gcse-pe-specification-issue-6.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/geography/edexcel-a": [
+    {
+      "id": "1ga0",
+      "name": "Geography A",
+      "code": "1GA0",
+      "summary": "Study the physical and human environment and apply fieldwork to UK geographical challenges.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "The Physical Environment",
+          "code": "1GA0/01",
+          "minutes": 105,
+          "marks": 94,
+          "weight": "37.5%",
+          "summary": "Three sections, including UK landscapes and selected landscape types."
+        },
+        {
+          "id": "a1",
+          "label": "The Human Environment",
+          "code": "1GA0/02",
+          "minutes": 90,
+          "marks": 94,
+          "weight": "37.5%",
+          "summary": "Three sections, including an optional resource-management strand."
+        },
+        {
+          "id": "a2",
+          "label": "Geographical Investigations: Fieldwork and UK Challenges",
+          "code": "1GA0/03",
+          "minutes": 90,
+          "marks": 64,
+          "weight": "25%",
+          "summary": "Questions on physical and human fieldwork and a UK geographical challenge."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Changing landscapes of the UK",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Weather hazards and climate change",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Ecosystems, biodiversity and management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Changing cities",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Global development",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Resource management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Physical fieldwork",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Human fieldwork",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "UK challenges",
+          "assessedIn": [
+            "a2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Undertake physical and human fieldwork. Both are assessed in the written papers."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2016/specification-and-sample-assessments/gcse-2016-l12-geography-a-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/geography/edexcel-b": [
+    {
+      "id": "1gb0",
+      "name": "Geography B",
+      "code": "1GB0",
+      "summary": "Explore major global and UK issues and use evidence to make geographical decisions.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Global Geographical Issues",
+          "code": "1GB0/01",
+          "minutes": 90,
+          "marks": 94,
+          "weight": "37.5%",
+          "summary": "Three sections on global geographical issues."
+        },
+        {
+          "id": "a1",
+          "label": "UK Geographical Issues",
+          "code": "1GB0/02",
+          "minutes": 105,
+          "marks": 94,
+          "weight": "37.5%",
+          "summary": "Study UK landscapes, a UK city and two fieldwork investigations."
+        },
+        {
+          "id": "a2",
+          "label": "People and Environment Issues: Making Geographical Decisions",
+          "code": "1GB0/03",
+          "minutes": 90,
+          "marks": 64,
+          "weight": "25%",
+          "summary": "Use a resource booklet on people and the environment and make a justified geographical decision."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Hazardous Earth",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Development dynamics",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Challenges of an urbanising world",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "UK physical landscapes",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "UK human landscapes",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Physical and human fieldwork",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "People and the biosphere",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Forests under threat",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Consuming energy resources",
+          "assessedIn": [
+            "a2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Complete one physical and one human fieldwork investigation linked to the UK landscapes topics."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/specification-and-sample-assessments/gcse-2016-l12-geography-b-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/extended-mathematics/edexcel": [
+    {
+      "id": "7m20",
+      "name": "Level 2 Extended Mathematics Certificate",
+      "code": "7M20",
+      "summary": "Extend GCSE mathematics and practise proof, modelling and problem-solving.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Non-calculator",
+          "code": "7M20/01",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Use exact methods without a calculator."
+        },
+        {
+          "id": "a1",
+          "label": "Calculator",
+          "code": "7M20/02",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Use a calculator where helpful."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Number",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Algebra",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Ratio, proportion and rates of change",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Geometry",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Probability",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Number",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Algebra",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Ratio, proportion and rates of change",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Geometry",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Probability",
+          "assessedIn": [
+            "a1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entries",
+          "text": "Take both papers in the same May/June series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/level-2-extended-maths-certificate/specification-and-sample-assessments/level-2-extended-mathematics-certificate-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/functional-skills-english/edexcel": [
+    {
+      "id": "603-4290-0",
+      "name": "Level 2 Functional Skills English",
+      "code": "603/4290/0",
+      "summary": "Use English effectively in work, study and everyday settings.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Speaking, Listening and Communicating",
+          "minutes": 25,
+          "weight": "Pass required",
+          "summary": "A presentation and questions followed by a formal group discussion. Pass/fail; no numerical marks."
+        },
+        {
+          "id": "a1",
+          "label": "Reading",
+          "minutes": 75,
+          "marks": 35,
+          "weight": "Pass required",
+          "summary": "Answer questions on a range of texts."
+        },
+        {
+          "id": "a2",
+          "label": "Writing",
+          "minutes": 60,
+          "marks": 36,
+          "weight": "Pass required",
+          "summary": "Two writing tasks. Spelling, punctuation and grammar contribute to the marks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Presentation",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Answering questions",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Formal discussion",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Information and viewpoints",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Purpose, audience and register",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Comparing texts",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Writing for different purposes and audiences",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Organisation and register",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Spelling, punctuation and grammar",
+          "assessedIn": [
+            "a2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Pass requirements",
+          "text": "All three components must be passed. Speaking is assessed by the centre; Reading and Writing are externally assessed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/Functional-skills/English/2019/specification-and-sample-assessments/pearson-edexcel-functional-skills-in-english-spec-l1-l2.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/functional-skills-mathematics/edexcel": [
+    {
+      "id": "603-4268-7",
+      "name": "Level 2 Functional Skills Mathematics",
+      "code": "603/4268/7",
+      "summary": "Apply mathematics to practical situations and use evidence to solve problems.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Non-calculator section",
+          "minutes": 25,
+          "marks": 16,
+          "weight": "25%",
+          "summary": "One section of the Level 2 assessment."
+        },
+        {
+          "id": "a1",
+          "label": "Calculator section",
+          "minutes": 90,
+          "marks": 48,
+          "weight": "75%",
+          "summary": "Use a calculator for practical and mathematical problems."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Number and the number system",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Measures, shape and space",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Handling information and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Number and the number system",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Measures, shape and space",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Handling information and data",
+          "assessedIn": [
+            "a1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "The two sections form one externally assessed test, offered on paper or onscreen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/Functional-skills/Mathematics/2019/specification-and-sample-assessments/pearson-edexcel-functional-skills-in-maths-spec-l1-l2.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/higher-project/edexcel": [
+    {
+      "id": "p201",
+      "name": "Level 2 Higher Project",
+      "code": "P201",
+      "summary": "Plan, research, create and evaluate an independent project.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Project",
+          "code": "P201",
+          "marks": 40,
+          "weight": "100%",
+          "summary": "Submit a completed outcome and evidence of planning, research, review and presentation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Manage the project",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Use resources",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop and realise an outcome",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Review and present",
+          "assessedIn": [
+            "a0"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Coursework is assessed by your centre and moderated by Pearson. Outcomes may be written or creative/practical."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/Project-Qualification/Level-1-and-Level-2/2010/Specification/level-2-higher-project-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/extended-project/edexcel": [
+    {
+      "id": "zpj30",
+      "name": "Level 3 Extended Project Qualification",
+      "code": "ZPJ30",
+      "summary": "Research an approved question or brief independently and communicate what you learned.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Extended Project",
+          "code": "P301–P304",
+          "marks": 54,
+          "weight": "100%",
+          "summary": "A single chosen project, assessed through evidence of planning, research, development, presentation and evaluation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Manage the project",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Use resources",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop and realise an outcome",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Review and present",
+          "assessedIn": [
+            "a0"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Select one project type. Complete the project, activity log and presentation. Your centre marks the work and Pearson moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/Project-Qualification/Level-3/2010/Specification/project-specification-level-3.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Project type",
+          "intro": "Choose one project unit.",
+          "choices": [
+            {
+              "code": "P301",
+              "title": "Dissertation"
+            },
+            {
+              "code": "P302",
+              "title": "Investigation / Field Study"
+            },
+            {
+              "code": "P303",
+              "title": "Performance"
+            },
+            {
+              "code": "P304",
+              "title": "Artefact"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-accounting/edexcel": [
+    {
+      "id": "610-0007-9-1",
+      "name": "Accounting · Assistant Accountant",
+      "code": "610/0007/9",
+      "summary": "Complete the shared Core and the Assistant Accountant specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 750,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Assistant Accountant occupational project",
+          "minutes": 1045,
+          "marks": 258,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business environment",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Careers",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional services",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Fundamentals of accounting",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Technology and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Regulation",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Security and risk",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Fundamentals of law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Further financial accounting",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Applied accounting and professional skills",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Assistant Accountant occupational project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/specification-and-sample-assessment-materials/acc-specification-2026.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-finance/edexcel": [
+    {
+      "id": "610-0008-x-1",
+      "name": "Finance · Retail and Commercial Banking Analyst",
+      "code": "610/0008/X",
+      "summary": "Complete the shared Core and the Retail and Commercial Banking Analyst specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 870,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Retail and Commercial Banking Analyst project",
+          "minutes": 805,
+          "marks": 206,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business environment",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Careers",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional services",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Fundamentals of accounting",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Technology and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Regulation",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Security and risk",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Fundamentals of law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Financial services sector",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Applied finance and professional skills",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Retail and Commercial Banking Analyst project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/fin-specification-2025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-0008-x-2",
+      "name": "Finance · Investment Banking and Asset and Wealth Management Analyst",
+      "code": "610/0008/X",
+      "summary": "Complete the shared Core and the Investment Banking and Asset and Wealth Management Analyst specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 870,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Investment Banking and Asset and Wealth Management Analyst project",
+          "minutes": 805,
+          "marks": 206,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business environment",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Careers",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional services",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Fundamentals of accounting",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Technology and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Regulation",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Security and risk",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Fundamentals of law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Financial services sector",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Applied finance and professional skills",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Investment Banking and Asset and Wealth Management Analyst project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/fin-specification-2025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-0008-x-3",
+      "name": "Finance · Insurance Practitioner",
+      "code": "610/0008/X",
+      "summary": "Complete the shared Core and the Insurance Practitioner specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 870,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Insurance Practitioner project",
+          "minutes": 865,
+          "marks": 221,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business environment",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Careers",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional services",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Fundamentals of accounting",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Technology and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Regulation",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Security and risk",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Fundamentals of law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Financial services sector",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Applied finance and professional skills",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Insurance Practitioner project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/fin-specification-2025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-0008-x-4",
+      "name": "Finance · Financial Compliance / Risk Analyst",
+      "code": "610/0008/X",
+      "summary": "Complete the shared Core and the Financial Compliance / Risk Analyst specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 870,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Financial Compliance / Risk Analyst project",
+          "minutes": 780,
+          "marks": 200,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business environment",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Careers",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional services",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Fundamentals of accounting",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Technology and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Regulation",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Security and risk",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Fundamentals of law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Financial services sector",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Applied finance and professional skills",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Financial Compliance / Risk Analyst project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/fin-specification-2025.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-legal-services/edexcel": [
+    {
+      "id": "610-2226-3-1",
+      "name": "Legal Services · Business, Finance and Employment",
+      "code": "610/2226/3",
+      "summary": "Complete the shared Core and the Business, Finance and Employment specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Business Principles for Legal Services",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Application of Law",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 840,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Business, Finance and Employment project",
+          "minutes": 990,
+          "marks": 183,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business environment",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Careers",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional services",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Fundamentals of accounting",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Technology and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Regulation",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Security and risk",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Fundamentals of law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Legal services sector",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Applied legal services and professional skills",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Business, Finance and Employment project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/legal-services/2023/specification-and-sample-assessment-materials/leg-specification-2025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-2226-3-2",
+      "name": "Legal Services · Crime, Criminal Justice and Social Welfare",
+      "code": "610/2226/3",
+      "summary": "Complete the shared Core and the Crime, Criminal Justice and Social Welfare specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Business Principles for Legal Services",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Application of Law",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 840,
+          "marks": 90,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Crime, Criminal Justice and Social Welfare project",
+          "minutes": 990,
+          "marks": 189,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business environment",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Careers",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional services",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Fundamentals of accounting",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Technology and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Regulation",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Security and risk",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Fundamentals of law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Legal services sector",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Applied legal services and professional skills",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Crime, Criminal Justice and Social Welfare project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/legal-services/2023/specification-and-sample-assessment-materials/leg-specification-2025.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-marketing/edexcel": [
+    {
+      "id": "610-5125-1-1",
+      "name": "Marketing · Marketing",
+      "code": "610/5125/1",
+      "summary": "Complete the shared Core and the Marketing specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Business Principles",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "30% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Principles of Marketing, Sales and Procurement",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "30% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 600,
+          "marks": 108,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Marketing occupational project",
+          "minutes": 1470,
+          "marks": 165,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business environment",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional practice and regulation",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Technology and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Marketing principles",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sales",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Procurement",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Applying marketing skills to an employer brief",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Marketing occupational project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/marketing/specification-and-sample-assessments/t-level-marketing-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-design-surveying-and-planning-for-construction/edexcel": [
+    {
+      "id": "610-5310-7-1",
+      "name": "Design, Surveying and Planning for Construction · Surveying and Design for Construction and the Built Environment",
+      "code": "610/5310/7",
+      "summary": "Complete the shared Core and the Surveying and Design for Construction and the Built Environment specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Science and Building Technology",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Construction Industry and Sustainability",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 930,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Surveying and Design project",
+          "minutes": 1800,
+          "marks": 180,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Information and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Digital technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Construction mathematics",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Design",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Construction industry",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Commercial business",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Project management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and planning for a construction brief",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Surveying and Design project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-specification-gen2-v1-2.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-5310-7-2",
+      "name": "Design, Surveying and Planning for Construction · Civil Engineering",
+      "code": "610/5310/7",
+      "summary": "Complete the shared Core and the Civil Engineering specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Science and Building Technology",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Construction Industry and Sustainability",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 930,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Civil Engineering project",
+          "minutes": 1500,
+          "marks": 180,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Information and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Digital technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Construction mathematics",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Design",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Construction industry",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Commercial business",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Project management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and planning for a construction brief",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Civil Engineering project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-specification-gen2-v1-2.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-5310-7-3",
+      "name": "Design, Surveying and Planning for Construction · Building Services Design",
+      "code": "610/5310/7",
+      "summary": "Complete the shared Core and the Building Services Design specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Science and Building Technology",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Construction Industry and Sustainability",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 930,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Building Services Design project",
+          "minutes": 1240,
+          "marks": 180,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Information and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Digital technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Construction mathematics",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Design",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Construction industry",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Commercial business",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Project management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and planning for a construction brief",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Building Services Design project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-specification-gen2-v1-2.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-5310-7-4",
+      "name": "Design, Surveying and Planning for Construction · Project Delivery for Construction and the Built Environment",
+      "code": "610/5310/7",
+      "summary": "Complete the shared Core and the Project Delivery for Construction and the Built Environment specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Science and Building Technology",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Construction Industry and Sustainability",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 930,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Project Delivery project",
+          "minutes": 1170,
+          "marks": 230,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Information and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Digital technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Construction mathematics",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Design",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Construction industry",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Commercial business",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Project management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and planning for a construction brief",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Project Delivery project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-specification-gen2-v1-2.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-design-surveying-and-planning-for-construction-legacy-cohort/edexcel": [
+    {
+      "id": "603-5830-0-1",
+      "name": "Design, Surveying and Planning for Construction (legacy cohort) · Surveying and Design for Construction and the Built Environment",
+      "code": "603/5830/0",
+      "summary": "Complete the shared Core and the Surveying and Design for Construction and the Built Environment specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Science and Building Technology",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Construction Industry and Sustainability",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 930,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Surveying and Design project",
+          "minutes": 1800,
+          "marks": 180,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Information and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Digital technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Construction mathematics",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Design",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Construction industry",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Commercial business",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Project management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and planning for a construction brief",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Surveying and Design project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        },
+        {
+          "label": "Legacy cohort",
+          "text": "Use the 2024 legacy specification only if your centre entered you on 603/5830/0."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/t-level-tq-in-design-surveying-and-planning-for-construction-spec-2024.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-5830-0-2",
+      "name": "Design, Surveying and Planning for Construction (legacy cohort) · Civil Engineering",
+      "code": "603/5830/0",
+      "summary": "Complete the shared Core and the Civil Engineering specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Science and Building Technology",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Construction Industry and Sustainability",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 930,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Civil Engineering project",
+          "minutes": 1500,
+          "marks": 180,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Information and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Digital technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Construction mathematics",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Design",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Construction industry",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Commercial business",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Project management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and planning for a construction brief",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Civil Engineering project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        },
+        {
+          "label": "Legacy cohort",
+          "text": "Use the 2024 legacy specification only if your centre entered you on 603/5830/0."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/t-level-tq-in-design-surveying-and-planning-for-construction-spec-2024.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-5830-0-3",
+      "name": "Design, Surveying and Planning for Construction (legacy cohort) · Building Services Design",
+      "code": "603/5830/0",
+      "summary": "Complete the shared Core and the Building Services Design specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Science and Building Technology",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Construction Industry and Sustainability",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 930,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Building Services Design project",
+          "minutes": 1240,
+          "marks": 180,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Information and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Digital technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Construction mathematics",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Design",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Construction industry",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Commercial business",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Project management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and planning for a construction brief",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Building Services Design project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        },
+        {
+          "label": "Legacy cohort",
+          "text": "Use the 2024 legacy specification only if your centre entered you on 603/5830/0."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/t-level-tq-in-design-surveying-and-planning-for-construction-spec-2024.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-5830-0-4",
+      "name": "Design, Surveying and Planning for Construction (legacy cohort) · Hazardous Materials Analysis and Surveying",
+      "code": "603/5830/0",
+      "summary": "Complete the shared Core and the Hazardous Materials Analysis and Surveying specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Science and Building Technology",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Construction Industry and Sustainability",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Employer-set project",
+          "minutes": 930,
+          "marks": 100,
+          "weight": "33⅓% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a3",
+          "label": "Hazardous Materials Analysis and Surveying project",
+          "minutes": 930,
+          "marks": 180,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Information and data",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Digital technology",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Construction mathematics",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Design",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Construction industry",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Commercial business",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Project management",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Law",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and planning for a construction brief",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Hazardous Materials Analysis and Surveying project",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        },
+        {
+          "label": "Legacy cohort",
+          "text": "Use the 2024 legacy specification only if your centre entered you on 603/5830/0."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/t-level-tq-in-design-surveying-and-planning-for-construction-spec-2024.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-media-broadcast-and-production/edexcel": [
+    {
+      "id": "610-4092-7-1",
+      "name": "Media, Broadcast and Production · Creative Media Technician",
+      "code": "610/4092/7",
+      "summary": "Complete the shared Core and the Creative Media Technician specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core examination",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "60% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Employer-set project",
+          "minutes": 990,
+          "marks": 132,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a2",
+          "label": "Creative Media Technician project",
+          "minutes": 1740,
+          "marks": 210,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative economy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Working in creative industries",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Culture and audiences",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Legislation, professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional development",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop a response to a creative industry brief",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Creative Media Technician project",
+          "assessedIn": [
+            "a2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 30% and the occupational specialism is 70% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/media-broadcast-and-production/2024/specification-and-sample-assessment-materials/tlev-tech-media-2025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-4092-7-2",
+      "name": "Media, Broadcast and Production · Events and Venues Technician",
+      "code": "610/4092/7",
+      "summary": "Complete the shared Core and the Events and Venues Technician specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core examination",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "60% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Employer-set project",
+          "minutes": 990,
+          "marks": 132,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a2",
+          "label": "Events and Venues Technician project",
+          "minutes": 930,
+          "marks": 186,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative economy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Working in creative industries",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Culture and audiences",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Legislation, professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional development",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop a response to a creative industry brief",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Events and Venues Technician project",
+          "assessedIn": [
+            "a2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 30% and the occupational specialism is 70% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/media-broadcast-and-production/2024/specification-and-sample-assessment-materials/tlev-tech-media-2025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-4092-7-3",
+      "name": "Media, Broadcast and Production · Content Creation and Production",
+      "code": "610/4092/7",
+      "summary": "Complete the shared Core and the Content Creation and Production specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core examination",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "60% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Employer-set project",
+          "minutes": 990,
+          "marks": 132,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a2",
+          "label": "Content Creation and Production project",
+          "minutes": 2130,
+          "marks": 240,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative economy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Working in creative industries",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Culture and audiences",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Legislation, professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional development",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop a response to a creative industry brief",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Content Creation and Production project",
+          "assessedIn": [
+            "a2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 30% and the occupational specialism is 70% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/media-broadcast-and-production/2024/specification-and-sample-assessment-materials/tlev-tech-media-2025.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-craft-and-design/edexcel": [
+    {
+      "id": "610-4091-5-1",
+      "name": "Craft and Design · Ceramics Maker",
+      "code": "610/4091/5",
+      "summary": "Complete the shared Core and the Ceramics Maker specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core examination",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "60% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Employer-set project",
+          "minutes": 1170,
+          "marks": 132,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a2",
+          "label": "Design and make project",
+          "minutes": 3950,
+          "marks": 189,
+          "weight": "68% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        },
+        {
+          "id": "a3",
+          "label": "Skills assessment",
+          "minutes": 1260,
+          "marks": 87,
+          "weight": "32% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative economy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Working in creative industries",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Culture and audiences",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Legislation, professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional development",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop a response to a creative industry brief",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and make project",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Skills assessment",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 30% and the occupational specialism is 70% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/craft-and-design/2024/specification-and-sample-assessment-materials/tlev-craft-des-spec.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-4091-5-2",
+      "name": "Craft and Design · Textiles and Fashion Maker",
+      "code": "610/4091/5",
+      "summary": "Complete the shared Core and the Textiles and Fashion Maker specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core examination",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "60% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Employer-set project",
+          "minutes": 1170,
+          "marks": 132,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a2",
+          "label": "Design and make project",
+          "minutes": 4430,
+          "marks": 192,
+          "weight": "74% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        },
+        {
+          "id": "a3",
+          "label": "Skills assessment",
+          "minutes": 1260,
+          "marks": 66,
+          "weight": "26% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative economy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Working in creative industries",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Culture and audiences",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Legislation, professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional development",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop a response to a creative industry brief",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and make project",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Skills assessment",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 30% and the occupational specialism is 70% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/craft-and-design/2024/specification-and-sample-assessment-materials/tlev-craft-des-spec.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-4091-5-3",
+      "name": "Craft and Design · Jewellery Maker",
+      "code": "610/4091/5",
+      "summary": "Complete the shared Core and the Jewellery Maker specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core examination",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "60% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Employer-set project",
+          "minutes": 1170,
+          "marks": 132,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a2",
+          "label": "Design and make project",
+          "minutes": 4010,
+          "marks": 186,
+          "weight": "71% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        },
+        {
+          "id": "a3",
+          "label": "Skills assessment",
+          "minutes": 1230,
+          "marks": 75,
+          "weight": "29% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative economy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Working in creative industries",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Culture and audiences",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Legislation, professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional development",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop a response to a creative industry brief",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and make project",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Skills assessment",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 30% and the occupational specialism is 70% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/craft-and-design/2024/specification-and-sample-assessment-materials/tlev-craft-des-spec.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-4091-5-4",
+      "name": "Craft and Design · Furniture Maker (Maker)",
+      "code": "610/4091/5",
+      "summary": "Complete the shared Core and the Furniture Maker (Maker) specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core examination",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "60% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Employer-set project",
+          "minutes": 1170,
+          "marks": 132,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a2",
+          "label": "Design and make project",
+          "minutes": 4190,
+          "marks": 192,
+          "weight": "78% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        },
+        {
+          "id": "a3",
+          "label": "Skills assessment",
+          "minutes": 1170,
+          "marks": 81,
+          "weight": "22% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative economy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Working in creative industries",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Culture and audiences",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Legislation, professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional development",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop a response to a creative industry brief",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and make project",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Skills assessment",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 30% and the occupational specialism is 70% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/craft-and-design/2024/specification-and-sample-assessment-materials/tlev-craft-des-spec.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-4091-5-5",
+      "name": "Craft and Design · Furniture Maker (Upholsterer)",
+      "code": "610/4091/5",
+      "summary": "Complete the shared Core and the Furniture Maker (Upholsterer) specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core examination",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "60% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Employer-set project",
+          "minutes": 1170,
+          "marks": 132,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a2",
+          "label": "Design and make project",
+          "minutes": 4190,
+          "marks": 192,
+          "weight": "68% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        },
+        {
+          "id": "a3",
+          "label": "Skills assessment",
+          "minutes": 1350,
+          "marks": 90,
+          "weight": "32% of specialism",
+          "summary": "Complete the Pearson-set specialism task. The centre assesses it and Pearson moderates it."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative economy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Working in creative industries",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Culture and audiences",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Legislation, professionalism, ethics and inclusion",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Research and project management",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Professional development",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Develop a response to a creative industry brief",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Design and make project",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Skills assessment",
+          "assessedIn": [
+            "a3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 30% and the occupational specialism is 70% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/craft-and-design/2024/specification-and-sample-assessment-materials/tlev-craft-des-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-science/edexcel": [
+    {
+      "id": "610-7439-1-1",
+      "name": "Science · Laboratory Sciences",
+      "code": "610/7439/1",
+      "summary": "Complete the shared Core and the Laboratory Sciences specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core Chemistry",
+          "minutes": 80,
+          "marks": 55,
+          "weight": "18.3% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Core Biology",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "23.4% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Core Physics",
+          "minutes": 80,
+          "marks": 55,
+          "weight": "18.3% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a3",
+          "label": "Employer-set project",
+          "minutes": 870,
+          "marks": 108,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a4",
+          "label": "Laboratory Sciences project",
+          "minutes": 1320,
+          "marks": 180,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Materials and chemical properties",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Reaction rates and energy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Acids, bases and chemical change",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Chemical analysis",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Formulae and equations",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science sector",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Cells and tissues",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Biological molecules and enzymes",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "DNA and RNA",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Cell cycle",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Exchange and transport",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Ecosystems",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Cellular respiration",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Pathogens and immunology",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Science sector",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Particles and radiation",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Electricity",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Magnetism and electromagnetism",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Waves",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Gas laws",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Science sector",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Literature analysis",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Planning",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Practical scientific work",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Reporting and evaluation",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Laboratory Sciences project",
+          "assessedIn": [
+            "a4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/science/2026/specification-and-sample-assessment-materials/t-level-science-spec.pdf"
+        }
+      ]
+    },
+    {
+      "id": "610-7439-1-2",
+      "name": "Science · Food Sciences",
+      "code": "610/7439/1",
+      "summary": "Complete the shared Core and the Food Sciences specialism.",
+      "assessments": [
+        {
+          "id": "a0",
+          "label": "Core Chemistry",
+          "minutes": 80,
+          "marks": 55,
+          "weight": "18.3% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a1",
+          "label": "Core Biology",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "23.4% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a2",
+          "label": "Core Physics",
+          "minutes": 80,
+          "marks": 55,
+          "weight": "18.3% of Core",
+          "summary": "Externally assessed written examination."
+        },
+        {
+          "id": "a3",
+          "label": "Employer-set project",
+          "minutes": 870,
+          "marks": 108,
+          "weight": "40% of Core",
+          "summary": "Apply core knowledge and skills to a supervised employer-set brief."
+        },
+        {
+          "id": "a4",
+          "label": "Food Sciences project",
+          "minutes": 1470,
+          "marks": 298,
+          "weight": "100% of specialism",
+          "summary": "Complete the required tasks in a practical or applied project for this specialism."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Materials and chemical properties",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Reaction rates and energy",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Acids, bases and chemical change",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Chemical analysis",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Formulae and equations",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Science sector",
+          "assessedIn": [
+            "a0"
+          ]
+        },
+        {
+          "title": "Cells and tissues",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Biological molecules and enzymes",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "DNA and RNA",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Cell cycle",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Exchange and transport",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Ecosystems",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Cellular respiration",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Pathogens and immunology",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Science sector",
+          "assessedIn": [
+            "a1"
+          ]
+        },
+        {
+          "title": "Particles and radiation",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Electricity",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Magnetism and electromagnetism",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Waves",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Gas laws",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Science sector",
+          "assessedIn": [
+            "a2"
+          ]
+        },
+        {
+          "title": "Literature analysis",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Planning",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Practical scientific work",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Reporting and evaluation",
+          "assessedIn": [
+            "a3"
+          ]
+        },
+        {
+          "title": "Food Sciences project",
+          "assessedIn": [
+            "a4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement alongside the technical qualification."
+        },
+        {
+          "label": "Grading",
+          "text": "The Core is 50% and the occupational specialism is 50% of the technical qualification. They are graded separately."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/TLevels/science/2026/specification-and-sample-assessment-materials/t-level-science-spec.pdf"
+        }
+      ]
+    }
+  ]
+}

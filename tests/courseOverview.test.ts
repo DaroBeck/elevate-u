@@ -216,3 +216,15 @@ test("vocational, regional and domestic course overview options remain distinct"
   assert.ok(getCourseOverview("a-level", "english-literature", "ccea")?.[0].assessments.length);
   assert.ok(getCourseOverview("as-level", "english-language", "ocr")?.[0].assessments.length);
 });
+
+test("final overview tranches keep award formats and occupational pathways separate", () => {
+  const build = getCourseOverview("level-2", "construction-and-the-built-environment", "wjec")!;
+  assert.equal(build.length, 2);
+  assert.ok(build.every(v => v.code === "E819" && v.assessments[0].code === "E819U1"));
+  const animal = getCourseOverview("level-3", "t-level-animal-care-and-management", "city-and-guilds")!;
+  assert.deepEqual(animal.map(v => v.assessments.length), [5, 6]);
+  assert.ok(animal.every(v => v.code === "610/4158/0"));
+  assert.ok(getCourseOverview("level-2", "business-administration-cambridge-technicals", "ocr")?.length);
+  assert.ok(getCourseOverview("a-level", "computer-science", "eduqas")?.length);
+  assert.ok(getCourseOverview("as-level", "health-and-social-care", "ccea")?.length);
+});

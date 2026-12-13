@@ -1,0 +1,3917 @@
+{
+  "level-3/t-level-design-and-development-for-engineering-and-manufacturing/city-and-guilds": [
+    {
+      "id": "cg-8714-321-1",
+      "name": "Mechanical Engineering",
+      "code": "610/0516/2",
+      "summary": "Design and Development for Engineering and Manufacturing. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1110,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Mechanical Engineering",
+          "code": "8714-321",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 2040,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Mechanical Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/centre_documents/dd-t-level-technical-qualification-specification-v15-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8714-322-1",
+      "name": "Electrical and Electronic Engineering",
+      "code": "610/0516/2",
+      "summary": "Design and Development for Engineering and Manufacturing. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1110,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Electrical and Electronic Engineering",
+          "code": "8714-322",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 2040,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Electrical and Electronic Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/centre_documents/dd-t-level-technical-qualification-specification-v15-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8714-323-1",
+      "name": "Control and Instrumentation Engineering",
+      "code": "610/0516/2",
+      "summary": "Design and Development for Engineering and Manufacturing. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1110,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Control and Instrumentation Engineering",
+          "code": "8714-323",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 2040,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Control and Instrumentation Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/centre_documents/dd-t-level-technical-qualification-specification-v15-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8714-324-1",
+      "name": "Structural Engineering",
+      "code": "610/0516/2",
+      "summary": "Design and Development for Engineering and Manufacturing. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1110,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Structural Engineering",
+          "code": "8714-324",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 2040,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Structural Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/centre_documents/dd-t-level-technical-qualification-specification-v15-pdf.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-engineering-manufacturing-processing-and-control/city-and-guilds": [
+    {
+      "id": "cg-specialism 1-1",
+      "name": "Fitting and Assembly",
+      "code": "610/0971/4",
+      "summary": "Engineering, Manufacturing, Processing and Control. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 930,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Fitting and Assembly",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1515,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Fitting and Assembly",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8713/centre_documents/mpc-t-level-technical-qualification-specification-v1,-d-,6-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-specialism 2-1",
+      "name": "Machining and Toolmaking",
+      "code": "610/0971/4",
+      "summary": "Engineering, Manufacturing, Processing and Control. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 930,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Machining and Toolmaking",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1515,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Machining and Toolmaking",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8713/centre_documents/mpc-t-level-technical-qualification-specification-v1,-d-,6-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-specialism 3-1",
+      "name": "Composites Manufacturing",
+      "code": "610/0971/4",
+      "summary": "Engineering, Manufacturing, Processing and Control. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 930,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Composites Manufacturing",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1455,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Composites Manufacturing",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8713/centre_documents/mpc-t-level-technical-qualification-specification-v1,-d-,6-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-specialism 4-1",
+      "name": "Fabrication and Welding",
+      "code": "610/0971/4",
+      "summary": "Engineering, Manufacturing, Processing and Control. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 930,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Fabrication and Welding",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1575,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Fabrication and Welding",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8713/centre_documents/mpc-t-level-technical-qualification-specification-v1,-d-,6-pdf.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-maintenance-installation-and-repair-for-engineering-and-manufacturing/city-and-guilds": [
+    {
+      "id": "cg-specialism 1-1",
+      "name": "Mechanical",
+      "code": "610/0692/0",
+      "summary": "Maintenance, Installation and Repair for Engineering and Manufacturing. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 750,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Mechanical",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1320,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Mechanical",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8712/centre_documents/mir-t-level-technical-qualification-specification-v1-5-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-specialism 2-1",
+      "name": "Mechatronic",
+      "code": "610/0692/0",
+      "summary": "Maintenance, Installation and Repair for Engineering and Manufacturing. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 750,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Mechatronic",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1320,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Mechatronic",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8712/centre_documents/mir-t-level-technical-qualification-specification-v1-5-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-specialism 3-1",
+      "name": "Electrical and Electronic",
+      "code": "610/0692/0",
+      "summary": "Maintenance, Installation and Repair for Engineering and Manufacturing. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 750,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Electrical and Electronic",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1320,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Electrical and Electronic",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8712/centre_documents/mir-t-level-technical-qualification-specification-v1-5-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-specialism 4-1",
+      "name": "Control and Instrumentation",
+      "code": "610/0692/0",
+      "summary": "Maintenance, Installation and Repair for Engineering and Manufacturing. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 750,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Control and Instrumentation",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1320,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Control and Instrumentation",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8712/centre_documents/mir-t-level-technical-qualification-specification-v1-5-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-specialism 5-1",
+      "name": "Light and Electric Vehicles",
+      "code": "610/0692/0",
+      "summary": "Maintenance, Installation and Repair for Engineering and Manufacturing. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 750,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Light and Electric Vehicles",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1320,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working within the engineering and manufacturing sectors",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Professional responsibilities, safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Engineering materials and manufacturing processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Mathematical and scientific principles",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design, communication, systems and quality",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Light and Electric Vehicles",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8712/centre_documents/mir-t-level-technical-qualification-specification-v1-5-pdf.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-management-and-administration/city-and-guilds": [
+    {
+      "id": "cg-8715-311-1",
+      "name": "Business Improvement",
+      "code": "610/0111/5",
+      "summary": "Management and Administration. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8715-031",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8715-032",
+          "weight": "30% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8715-033",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1500,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Business Improvement",
+          "code": "8715-311",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1920,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business context and organisations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "People management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Quality and compliance",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business processes and projects",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Change management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Business Improvement",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/centre_documents/t-level-technical-qualification-in-management-and-administration-specification-v1-5-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8715-312-1",
+      "name": "Team Leadership and Management",
+      "code": "610/0111/5",
+      "summary": "Management and Administration. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8715-031",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8715-032",
+          "weight": "30% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8715-033",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1500,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Team Leadership and Management",
+          "code": "8715-312",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1920,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business context and organisations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "People management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Quality and compliance",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business processes and projects",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Change management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Team Leadership and Management",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/centre_documents/t-level-technical-qualification-in-management-and-administration-specification-v1-5-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8715-313-1",
+      "name": "Business Support",
+      "code": "610/0111/5",
+      "summary": "Management and Administration. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8715-031",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8715-032",
+          "weight": "30% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8715-033",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1500,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Business Support",
+          "code": "8715-313",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1920,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business context and organisations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "People management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Quality and compliance",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business processes and projects",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Change management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Business Support",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/centre_documents/t-level-technical-qualification-in-management-and-administration-specification-v1-5-pdf.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-onsite-construction-legacy-cohort/city-and-guilds": [
+    {
+      "id": "cg-8711-305-1",
+      "name": "Legacy cohort · Bricklaying",
+      "code": "603/6917/6",
+      "summary": "Onsite Construction. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8711-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8711-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8711-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Bricklaying",
+          "code": "8711-305",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1440,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Bricklaying",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds specification for learners already registered on this qualification, not the replacement for new starts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/construction_and_the_built_environment/construction/8711/centre-documents/8711-technical-qualification-in-onsite-construction-specification-v1-7-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8711-306-1",
+      "name": "Legacy cohort · Carpentry and Joinery",
+      "code": "603/6917/6",
+      "summary": "Onsite Construction. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8711-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8711-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8711-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Carpentry and Joinery",
+          "code": "8711-306",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1620,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Carpentry and Joinery",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds specification for learners already registered on this qualification, not the replacement for new starts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/construction_and_the_built_environment/construction/8711/centre-documents/8711-technical-qualification-in-onsite-construction-specification-v1-7-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8711-307-1",
+      "name": "Legacy cohort · Painting and Decorating",
+      "code": "603/6917/6",
+      "summary": "Onsite Construction. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8711-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8711-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8711-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Painting and Decorating",
+          "code": "8711-307",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1620,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Painting and Decorating",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds specification for learners already registered on this qualification, not the replacement for new starts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/construction_and_the_built_environment/construction/8711/centre-documents/8711-technical-qualification-in-onsite-construction-specification-v1-7-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8711-308-1",
+      "name": "Legacy cohort · Plastering",
+      "code": "603/6917/6",
+      "summary": "Onsite Construction. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8711-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8711-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8711-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Plastering",
+          "code": "8711-308",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1560,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Plastering",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds specification for learners already registered on this qualification, not the replacement for new starts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/construction_and_the_built_environment/construction/8711/centre-documents/8711-technical-qualification-in-onsite-construction-specification-v1-7-pdf.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-building-services-engineering-for-construction-legacy-cohort/city-and-guilds": [
+    {
+      "id": "cg-8710-353-1",
+      "name": "Legacy cohort · Electrotechnical Engineering",
+      "code": "603/6911/5",
+      "summary": "Building Services Engineering for Construction. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8710-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8710-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8710-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Electrotechnical Engineering",
+          "code": "8710-353",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1440,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Electrotechnical Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds qualification for its registered cohorts; the replacement is a different specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/8710/centre-documents/8710-technical-qualification-in-bse-for-construction-specification--v1-7-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8710-352-1",
+      "name": "Legacy cohort · Electrical and Electronic Equipment",
+      "code": "603/6911/5",
+      "summary": "Building Services Engineering for Construction. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8710-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8710-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8710-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Electrical and Electronic Equipment",
+          "code": "8710-352",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 960,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Electrical and Electronic Equipment",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds qualification for its registered cohorts; the replacement is a different specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/8710/centre-documents/8710-technical-qualification-in-bse-for-construction-specification--v1-7-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8710-357-1",
+      "name": "Legacy cohort · Protection Systems Engineering",
+      "code": "603/6911/5",
+      "summary": "Building Services Engineering for Construction. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8710-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8710-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8710-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Protection Systems Engineering",
+          "code": "8710-357",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 900,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Protection Systems Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds qualification for its registered cohorts; the replacement is a different specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/8710/centre-documents/8710-technical-qualification-in-bse-for-construction-specification--v1-7-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8710-354-1",
+      "name": "Legacy cohort · Gas Engineering",
+      "code": "603/6911/5",
+      "summary": "Building Services Engineering for Construction. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8710-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8710-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8710-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Gas Engineering",
+          "code": "8710-354",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1440,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Gas Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds qualification for its registered cohorts; the replacement is a different specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/8710/centre-documents/8710-technical-qualification-in-bse-for-construction-specification--v1-7-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8710-356-2",
+      "name": "Legacy cohort · Plumbing and Heating Engineering",
+      "code": "603/6911/5",
+      "summary": "Building Services Engineering for Construction. Two core papers, an employer-set project and the selected occupational specialism. Both assignments in the paired pathway are required.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8710-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8710-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8710-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Plumbing Engineering",
+          "code": "8710-356",
+          "weight": "Required specialism assessment",
+          "summary": "Complete both assessments in the pair.",
+          "minutes": 1260,
+          "marks": 90
+        },
+        {
+          "id": "os-2",
+          "label": "Heating Engineering",
+          "code": "8710-355",
+          "weight": "Required specialism assessment",
+          "summary": "Complete both assessments in the pair.",
+          "minutes": 1200,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Plumbing Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        },
+        {
+          "title": "Heating Engineering",
+          "assessedIn": [
+            "os-2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds qualification for its registered cohorts; the replacement is a different specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/8710/centre-documents/8710-technical-qualification-in-bse-for-construction-specification--v1-7-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8710-359-2",
+      "name": "Legacy cohort · Heating Engineering and Ventilation",
+      "code": "603/6911/5",
+      "summary": "Building Services Engineering for Construction. Two core papers, an employer-set project and the selected occupational specialism. Both assignments in the paired pathway are required.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8710-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8710-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8710-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Ventilation",
+          "code": "8710-359",
+          "weight": "Required specialism assessment",
+          "summary": "Complete both assessments in the pair.",
+          "minutes": 1200,
+          "marks": 90
+        },
+        {
+          "id": "os-2",
+          "label": "Heating Engineering",
+          "code": "8710-355",
+          "weight": "Required specialism assessment",
+          "summary": "Complete both assessments in the pair.",
+          "minutes": 1200,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Ventilation",
+          "assessedIn": [
+            "os-1"
+          ]
+        },
+        {
+          "title": "Heating Engineering",
+          "assessedIn": [
+            "os-2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds qualification for its registered cohorts; the replacement is a different specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/8710/centre-documents/8710-technical-qualification-in-bse-for-construction-specification--v1-7-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8710-351-2",
+      "name": "Legacy cohort · Air Conditioning and Refrigeration Engineering",
+      "code": "603/6911/5",
+      "summary": "Building Services Engineering for Construction. Two core papers, an employer-set project and the selected occupational specialism. Both assignments in the paired pathway are required.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8710-031",
+          "weight": "35% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8710-032",
+          "weight": "35% of Core",
+          "summary": "External written assessment. Use the specification for the paper-wise core blueprint.",
+          "minutes": 150,
+          "marks": 110
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8710-033",
+          "weight": "30% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 100
+        },
+        {
+          "id": "os-1",
+          "label": "Air Conditioning Engineering",
+          "code": "8710-351",
+          "weight": "Required specialism assessment",
+          "summary": "Complete both assessments in the pair.",
+          "minutes": 1680,
+          "marks": 90
+        },
+        {
+          "id": "os-2",
+          "label": "Refrigeration Engineering",
+          "code": "8710-358",
+          "weight": "Required specialism assessment",
+          "summary": "Complete both assessments in the pair.",
+          "minutes": 1680,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "Construction industry and building technology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, safety and environmental responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Design and measurement",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sustainability and building science",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Project delivery and teamwork",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Air Conditioning Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        },
+        {
+          "title": "Refrigeration Engineering",
+          "assessedIn": [
+            "os-2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        },
+        {
+          "label": "Cohort or pathway",
+          "text": "Legacy City & Guilds qualification for its registered cohorts; the replacement is a different specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/building_services_engineering/electrical_installation/8710/centre-documents/8710-technical-qualification-in-bse-for-construction-specification--v1-7-pdf.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-agriculture-land-management-and-production/city-and-guilds": [
+    {
+      "id": "cg-8717-400-1",
+      "name": "Crop Production",
+      "code": "610/2933/6",
+      "summary": "Agriculture, Land Management and Production. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-031",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-035",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Crop Production",
+          "code": "8717-400",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 2130,
+          "marks": 138
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business practice and biosecurity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Soils, habitats and environmental management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Crop Production",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-in-agriculture-land-management-and-production-level-3-specification-v3,-d-,4-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8717-401-1",
+      "name": "Floristry",
+      "code": "610/2933/6",
+      "summary": "Agriculture, Land Management and Production. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-034",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-038",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Floristry",
+          "code": "8717-401",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 1710,
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business practice and biosecurity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Soils, habitats and environmental management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Floristry",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-in-agriculture-land-management-and-production-level-3-specification-v3,-d-,4-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8717-402-1",
+      "name": "Land-based Engineering",
+      "code": "610/2933/6",
+      "summary": "Agriculture, Land Management and Production. Two core papers, an employer-set project and the selected occupational specialism. The assignment has a verified duration range of 24–30 hours.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-032",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-036",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Land-based Engineering",
+          "code": "8717-402",
+          "weight": "100% of specialism",
+          "summary": "The assignment has a verified duration range of 24–30 hours.",
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business practice and biosecurity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Soils, habitats and environmental management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Land-based Engineering",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-in-agriculture-land-management-and-production-level-3-specification-v3,-d-,4-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8717-403-1",
+      "name": "Livestock Production · 2023 cohort",
+      "code": "610/2933/6",
+      "summary": "Agriculture, Land Management and Production. Two core papers, an employer-set project and the selected occupational specialism. Use only for the September 2023 cohort.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-033",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-037",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Livestock Production · 2023 cohort",
+          "code": "8717-403",
+          "weight": "100% of specialism",
+          "summary": "Use only for the September 2023 cohort.",
+          "minutes": 2340,
+          "marks": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business practice and biosecurity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Soils, habitats and environmental management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Livestock Production · 2023 cohort",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-in-agriculture-land-management-and-production-level-3-specification-v3,-d-,4-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8717-413-1",
+      "name": "Livestock Production · from 2024",
+      "code": "610/2933/6",
+      "summary": "Agriculture, Land Management and Production. Two core papers, an employer-set project and the selected occupational specialism. For cohorts starting September 2024 onward.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-033",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-037",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Livestock Production · from 2024",
+          "code": "8717-413",
+          "weight": "100% of specialism",
+          "summary": "For cohorts starting September 2024 onward.",
+          "minutes": 1740,
+          "marks": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business practice and biosecurity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Soils, habitats and environmental management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Livestock Production · from 2024",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-in-agriculture-land-management-and-production-level-3-specification-v3,-d-,4-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8717-404-1",
+      "name": "Ornamental and Environmental Horticulture and Landscaping",
+      "code": "610/2933/6",
+      "summary": "Agriculture, Land Management and Production. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-031",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-035",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Ornamental and Environmental Horticulture and Landscaping",
+          "code": "8717-404",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 2910,
+          "marks": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business practice and biosecurity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Soils, habitats and environmental management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Ornamental and Environmental Horticulture and Landscaping",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-in-agriculture-land-management-and-production-level-3-specification-v3,-d-,4-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8717-405-1",
+      "name": "Tree and Woodland Management: Arboriculture",
+      "code": "610/2933/6",
+      "summary": "Agriculture, Land Management and Production. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-031",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-035",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Tree and Woodland Management: Arboriculture",
+          "code": "8717-405",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 2130,
+          "marks": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business practice and biosecurity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Soils, habitats and environmental management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Tree and Woodland Management: Arboriculture",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-in-agriculture-land-management-and-production-level-3-specification-v3,-d-,4-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8717-406-1",
+      "name": "Tree and Woodland Management: Forestry",
+      "code": "610/2933/6",
+      "summary": "Agriculture, Land Management and Production. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-031",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-035",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Tree and Woodland Management: Forestry",
+          "code": "8717-406",
+          "weight": "100% of specialism",
+          "summary": "Externally set occupational practical work or written assessment.",
+          "minutes": 2220,
+          "marks": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health and safety and sustainability",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business practice and biosecurity",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Soils, habitats and environmental management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Tree and Woodland Management: Forestry",
+          "assessedIn": [
+            "os-1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-in-agriculture-land-management-and-production-level-3-specification-v3,-d-,4-pdf.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-animal-care-and-management/city-and-guilds": [
+    {
+      "id": "cg-8717-407-2",
+      "name": "Animal Management and Behaviour",
+      "code": "610/4158/0",
+      "summary": "Animal Care and Management. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-040",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-042",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Synoptic assignment",
+          "code": "8717-407",
+          "weight": "75% of specialism",
+          "summary": "Externally set and externally moderated.",
+          "minutes": 1680,
+          "marks": 75
+        },
+        {
+          "id": "os-2",
+          "label": "Research project",
+          "code": "8717-408",
+          "weight": "25% of specialism",
+          "summary": "Externally marked.",
+          "minutes": 850,
+          "marks": 36
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based and animal care industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, welfare and safety",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business, sustainability and professional responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Scientific principles and animal management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Synoptic assignment",
+          "assessedIn": [
+            "os-1"
+          ]
+        },
+        {
+          "title": "Research project",
+          "assessedIn": [
+            "os-2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-animal-care-and-management-level-3-specification-v1%2C-d-%2C6-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cg-8717-409-3",
+      "name": "Animal Management and Science",
+      "code": "610/4158/0",
+      "summary": "Animal Care and Management. Two core papers, an employer-set project and the selected occupational specialism. ",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core paper 1",
+          "code": "8717-030",
+          "weight": "30% of Core",
+          "summary": "External written assessment of common core knowledge.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Core paper 2",
+          "code": "8717-041",
+          "weight": "30% of Core",
+          "summary": "External written assessment. This paper is matched to the selected core pathway.",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "code": "8717-042",
+          "weight": "40% of Core",
+          "summary": "Apply the core knowledge and skills to an employer-informed brief.",
+          "minutes": 1020,
+          "marks": 90
+        },
+        {
+          "id": "os-1",
+          "label": "Synoptic assignment",
+          "code": "8717-409",
+          "weight": "40% of specialism",
+          "summary": "Takes 27–31 hours and is externally moderated.",
+          "marks": 78
+        },
+        {
+          "id": "os-2",
+          "label": "Research project",
+          "code": "8717-410",
+          "weight": "25% of specialism",
+          "summary": "Externally marked.",
+          "minutes": 910,
+          "marks": 36
+        },
+        {
+          "id": "os-3",
+          "label": "Science knowledge test",
+          "code": "8717-411",
+          "weight": "35% of specialism",
+          "summary": "External written assessment.",
+          "minutes": 120,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in the land-based and animal care industries",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Health, welfare and safety",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Business, sustainability and professional responsibilities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Scientific principles and animal management",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Applying the common core in a work-related scenario",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Synoptic assignment",
+          "assessedIn": [
+            "os-1"
+          ]
+        },
+        {
+          "title": "Research project",
+          "assessedIn": [
+            "os-2"
+          ]
+        },
+        {
+          "title": "Science knowledge test",
+          "assessedIn": [
+            "os-3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "T Level award",
+          "text": "The core and occupational specialism are assessed and graded separately. The full T Level also requires a substantial industry placement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "City & Guilds technical qualification specification",
+          "href": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/centre-documents/t-level-technical-qualification-animal-care-and-management-level-3-specification-v1%2C-d-%2C6-pdf.pdf"
+        }
+      ]
+    }
+  ]
+}

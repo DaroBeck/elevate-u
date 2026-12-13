@@ -1,0 +1,2071 @@
+{
+  "level-3/t-level-digital-business-services-legacy-cohort/ncfe": [
+    {
+      "id": "603-6902-4-data-technician",
+      "name": "Legacy cohort · Data Technician",
+      "code": "603/6902/4",
+      "summary": "NCFE Digital Business Services technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "35% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 106
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "35% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 106
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 900,
+          "marks": 80
+        },
+        {
+          "id": "os",
+          "label": "Data Technician",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Four assessed tasks; the raw mark total is for the full occupational specialism.",
+          "minutes": 1740,
+          "marks": 164
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business context and culture",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Digital environments",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Diversity and inclusion",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Learning and development",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Planning",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Data and digital analysis",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Tools and testing",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Law, regulation and security",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Data Technician",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/brvbyunn/603-6902-4-qualification-specification_.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-digital-support-services-legacy-cohort/ncfe": [
+    {
+      "id": "603-6901-2-digital-infrastructure",
+      "name": "Legacy cohort · Digital Infrastructure",
+      "code": "603/6901/2",
+      "summary": "NCFE Digital Support Services technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 106
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "41% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 131
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "25% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 730,
+          "marks": 76
+        },
+        {
+          "id": "os",
+          "label": "Digital Infrastructure",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Three assignments. Published weights within the specialism: 35%, 35% and 30%.",
+          "minutes": 1470,
+          "marks": 185
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business context and culture",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Digital environments",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Diversity and inclusion",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Learning and development",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Planning",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Data and digital analysis",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Tools and testing",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Law, regulation and security",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Digital Support Services pathway content",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Digital Infrastructure",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/efwh0xmq/603-6901-2-qualification-specification-_.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-6901-2-network-cabling",
+      "name": "Legacy cohort · Network Cabling",
+      "code": "603/6901/2",
+      "summary": "NCFE Digital Support Services technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 106
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "41% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 131
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "25% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 730,
+          "marks": 76
+        },
+        {
+          "id": "os",
+          "label": "Network Cabling",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Three assignments.",
+          "minutes": 1860,
+          "marks": 165
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business context and culture",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Digital environments",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Diversity and inclusion",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Learning and development",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Planning",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Data and digital analysis",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Tools and testing",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Law, regulation and security",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Digital Support Services pathway content",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Network Cabling",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/efwh0xmq/603-6901-2-qualification-specification-_.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-6901-2-digital-support",
+      "name": "Legacy cohort · Digital Support",
+      "code": "603/6901/2",
+      "summary": "NCFE Digital Support Services technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 106
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "41% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 131
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "25% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 730,
+          "marks": 76
+        },
+        {
+          "id": "os",
+          "label": "Digital Support",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Three assignments.",
+          "minutes": 2040,
+          "marks": 133
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business context and culture",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Digital environments",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Diversity and inclusion",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Learning and development",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Planning",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Data and digital analysis",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Tools and testing",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Law, regulation and security",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Digital Support Services pathway content",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Digital Support",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/efwh0xmq/603-6901-2-qualification-specification-_.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-6901-2-cyber-security",
+      "name": "Legacy cohort · Cyber Security",
+      "code": "603/6901/2",
+      "summary": "NCFE Digital Support Services technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 106
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "41% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 131
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "25% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 730,
+          "marks": 76
+        },
+        {
+          "id": "os",
+          "label": "Cyber Security",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Three assignments covering defensive practice and risk management.",
+          "minutes": 1650,
+          "marks": 180
+        }
+      ],
+      "topics": [
+        {
+          "title": "Business context and culture",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Digital environments",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Diversity and inclusion",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Learning and development",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Planning",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Data and digital analysis",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Tools and testing",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Law, regulation and security",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Digital Support Services pathway content",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Cyber Security",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/efwh0xmq/603-6901-2-qualification-specification-_.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-education-and-early-years-legacy-cohort/ncfe": [
+    {
+      "id": "603-5829-4-early-years-educator",
+      "name": "Legacy cohort · Early Years Educator",
+      "code": "603/5829/4",
+      "summary": "NCFE Education and Early Years technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "35% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 102
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "35% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 102
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 720,
+          "marks": 90
+        },
+        {
+          "id": "os",
+          "label": "Early Years Educator",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Three assignments. Total assessment time is 25 hours 45 minutes to 29 hours 45 minutes.",
+          "marks": 360
+        }
+      ],
+      "topics": [
+        {
+          "title": "Wider context",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Supporting education",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Safeguarding, health and wellbeing",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Behaviour",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Families and carers",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Working with others",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Child development",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Observation and assessment",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Reflective practice",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Equality and diversity",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Special educational needs and disability",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "English as an additional language",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Early Years Educator",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/gdteldbv/603-5829-4-qualification-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-5829-4-assisting-teaching",
+      "name": "Legacy cohort · Assisting Teaching",
+      "code": "603/5829/4",
+      "summary": "NCFE Education and Early Years technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "35% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 102
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "35% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 120,
+          "marks": 102
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 720,
+          "marks": 90
+        },
+        {
+          "id": "os",
+          "label": "Assisting Teaching",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Three assignments. Total assessment time is 14 hours 30 minutes to 16 hours 30 minutes.",
+          "marks": 358
+        }
+      ],
+      "topics": [
+        {
+          "title": "Wider context",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Supporting education",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Safeguarding, health and wellbeing",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Behaviour",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Families and carers",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Working with others",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Child development",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Observation and assessment",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Reflective practice",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Equality and diversity",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Special educational needs and disability",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "English as an additional language",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Assisting Teaching",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/gdteldbv/603-5829-4-qualification-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-health-legacy-cohort/ncfe": [
+    {
+      "id": "603-7066-X-dental-nursing",
+      "name": "Legacy cohort · Dental Nursing",
+      "code": "603/7066/X",
+      "summary": "NCFE Health technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 116
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 118
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 870,
+          "marks": 100
+        },
+        {
+          "id": "os",
+          "label": "Dental Nursing",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. The stated time includes the bridging module; the e-portfolio is required for placement but does not count towards the specialism grade.",
+          "minutes": 2520,
+          "marks": 449
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in healthcare",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Managing personal information and data",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Infection prevention and control",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Person-centred care, wellbeing and safeguarding",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Core biological and scientific concepts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Further health science",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Mathematical skills in health contexts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Dental Nursing",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/ayyax2ur/603-7066-x-qualification-specification-v6-0-withdrawn.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-7066-X-supporting-the-adult-nursing-team",
+      "name": "Legacy cohort · Supporting the Adult Nursing Team",
+      "code": "603/7066/X",
+      "summary": "NCFE Health technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 116
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 118
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 870,
+          "marks": 100
+        },
+        {
+          "id": "os",
+          "label": "Supporting the Adult Nursing Team",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Case study, shared and pathway practical activities, and professional discussion. Assessment time varies by pathway: 7 hours 45 minutes to 9 hours 15 minutes plus preparation.",
+          "marks": 312
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in healthcare",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Managing personal information and data",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Infection prevention and control",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Person-centred care, wellbeing and safeguarding",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Core biological and scientific concepts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Further health science",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Mathematical skills in health contexts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Supporting the Adult Nursing Team",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/ayyax2ur/603-7066-x-qualification-specification-v6-0-withdrawn.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-7066-X-supporting-the-midwifery-team",
+      "name": "Legacy cohort · Supporting the Midwifery Team",
+      "code": "603/7066/X",
+      "summary": "NCFE Health technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 116
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 118
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 870,
+          "marks": 100
+        },
+        {
+          "id": "os",
+          "label": "Supporting the Midwifery Team",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Case study, shared and pathway practical activities, and professional discussion. Assessment time varies by pathway: 7 hours 45 minutes to 9 hours 15 minutes plus preparation.",
+          "marks": 312
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in healthcare",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Managing personal information and data",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Infection prevention and control",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Person-centred care, wellbeing and safeguarding",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Core biological and scientific concepts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Further health science",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Mathematical skills in health contexts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Supporting the Midwifery Team",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/ayyax2ur/603-7066-x-qualification-specification-v6-0-withdrawn.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-7066-X-supporting-the-mental-health-team",
+      "name": "Legacy cohort · Supporting the Mental Health Team",
+      "code": "603/7066/X",
+      "summary": "NCFE Health technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 116
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 118
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 870,
+          "marks": 100
+        },
+        {
+          "id": "os",
+          "label": "Supporting the Mental Health Team",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Case study, shared and pathway practical activities, and professional discussion. Assessment time varies by pathway: 7 hours 45 minutes to 9 hours 15 minutes plus preparation.",
+          "marks": 312
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in healthcare",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Managing personal information and data",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Infection prevention and control",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Person-centred care, wellbeing and safeguarding",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Core biological and scientific concepts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Further health science",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Mathematical skills in health contexts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Supporting the Mental Health Team",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/ayyax2ur/603-7066-x-qualification-specification-v6-0-withdrawn.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-7066-X-supporting-the-care-of-children-and-young-people",
+      "name": "Legacy cohort · Supporting the Care of Children and Young People",
+      "code": "603/7066/X",
+      "summary": "NCFE Health technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 116
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 118
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 870,
+          "marks": 100
+        },
+        {
+          "id": "os",
+          "label": "Supporting the Care of Children and Young People",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Case study, shared and pathway practical activities, and professional discussion. Assessment time varies by pathway: 7 hours 45 minutes to 9 hours 15 minutes plus preparation.",
+          "marks": 312
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in healthcare",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Managing personal information and data",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Infection prevention and control",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Person-centred care, wellbeing and safeguarding",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Core biological and scientific concepts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Further health science",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Mathematical skills in health contexts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Supporting the Care of Children and Young People",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/ayyax2ur/603-7066-x-qualification-specification-v6-0-withdrawn.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-7066-X-supporting-the-therapy-teams",
+      "name": "Legacy cohort · Supporting the Therapy Teams",
+      "code": "603/7066/X",
+      "summary": "NCFE Health technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 116
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 118
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 870,
+          "marks": 100
+        },
+        {
+          "id": "os",
+          "label": "Supporting the Therapy Teams",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Case study, shared and pathway practical activities, and professional discussion. Assessment time varies by pathway: 7 hours 45 minutes to 9 hours 15 minutes plus preparation.",
+          "marks": 312
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in healthcare",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Managing personal information and data",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Infection prevention and control",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Person-centred care, wellbeing and safeguarding",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Core biological and scientific concepts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Further health science",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Mathematical skills in health contexts",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Supporting the Therapy Teams",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/ayyax2ur/603-7066-x-qualification-specification-v6-0-withdrawn.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-healthcare-science-legacy-cohort/ncfe": [
+    {
+      "id": "603-7083-X-optical-care-services",
+      "name": "Legacy cohort · Optical Care Services",
+      "code": "603/7083/X",
+      "summary": "NCFE Healthcare Science technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 122
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 112
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 1065,
+          "marks": 96
+        },
+        {
+          "id": "os",
+          "label": "Optical Care Services",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. The occupation assignment total includes the assessment sequence in the NCFE specification.",
+          "minutes": 280,
+          "marks": 311
+        }
+      ],
+      "topics": [
+        {
+          "title": "Roles and responsibilities in healthcare science",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Personal and patient safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Information and confidentiality",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Professional and regulatory frameworks",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Biology, chemistry and physics in healthcare science",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Core scientific skills",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Optical Care Services",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/s2oc0k2c/603-7083-x-qualification-specification-v6-0-withdrawn.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-7083-X-assisting-with-healthcare-science",
+      "name": "Legacy cohort · Assisting with Healthcare Science",
+      "code": "603/7083/X",
+      "summary": "NCFE Healthcare Science technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 122
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 112
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 1065,
+          "marks": 96
+        },
+        {
+          "id": "os",
+          "label": "Assisting with Healthcare Science",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Four assignments across scientific working practices and applied healthcare science.",
+          "minutes": 385,
+          "marks": 351
+        }
+      ],
+      "topics": [
+        {
+          "title": "Roles and responsibilities in healthcare science",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Personal and patient safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Information and confidentiality",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Professional and regulatory frameworks",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Biology, chemistry and physics in healthcare science",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Core scientific skills",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Assisting with Healthcare Science",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/s2oc0k2c/603-7083-x-qualification-specification-v6-0-withdrawn.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-science-legacy-cohort/ncfe": [
+    {
+      "id": "603-6989-9-laboratory-sciences",
+      "name": "Legacy cohort · Laboratory Sciences",
+      "code": "603/6989/9",
+      "summary": "NCFE Science technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 112
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 119
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 1080,
+          "marks": 147
+        },
+        {
+          "id": "os",
+          "label": "Laboratory Sciences",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. Three assignments, weighted 25%, 50% and 25% within the specialism.",
+          "minutes": 960,
+          "marks": 213
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in science",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Ethics, personal information and data",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Good scientific and clinical practice",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Biological, chemical and physical principles",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Practical and mathematical skills",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Laboratory Sciences",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/ynwa4j1k/603-6989-9-qualification-specification-v5-0-withdrawn.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-6989-9-food-sciences",
+      "name": "Legacy cohort · Food Sciences",
+      "code": "603/6989/9",
+      "summary": "NCFE Science technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 112
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 119
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 1080,
+          "marks": 147
+        },
+        {
+          "id": "os",
+          "label": "Food Sciences",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. A 23-hour synoptic assignment using the published occupation assessment scheme.",
+          "minutes": 1380,
+          "marks": 310
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in science",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Ethics, personal information and data",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Good scientific and clinical practice",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Biological, chemical and physical principles",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Practical and mathematical skills",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Food Sciences",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/ynwa4j1k/603-6989-9-qualification-specification-v5-0-withdrawn.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-6989-9-metrology-sciences",
+      "name": "Legacy cohort · Metrology Sciences",
+      "code": "603/6989/9",
+      "summary": "NCFE Science technical qualification for learners already registered on this legacy specification. It is not the reformed qualification for new starts.",
+      "assessments": [
+        {
+          "id": "a",
+          "label": "Core examination · Paper A",
+          "weight": "34% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 112
+        },
+        {
+          "id": "b",
+          "label": "Core examination · Paper B",
+          "weight": "36% of Core",
+          "summary": "Externally assessed written paper.",
+          "minutes": 150,
+          "marks": 119
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "weight": "30% of Core",
+          "summary": "Externally assessed application of the core in an employer-related scenario.",
+          "minutes": 1080,
+          "marks": 147
+        },
+        {
+          "id": "os",
+          "label": "Metrology Sciences",
+          "weight": "100% of specialism",
+          "summary": "The chosen occupational specialism is assessed through synoptic assignments. A 16-hour synoptic assignment using the published occupation assessment scheme.",
+          "minutes": 960,
+          "marks": 234
+        }
+      ],
+      "topics": [
+        {
+          "title": "Working in science",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Ethics, personal information and data",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Good scientific and clinical practice",
+          "assessedIn": [
+            "a"
+          ]
+        },
+        {
+          "title": "Biological, chemical and physical principles",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Practical and mathematical skills",
+          "assessedIn": [
+            "b"
+          ]
+        },
+        {
+          "title": "Apply core skills and knowledge to an employer brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Metrology Sciences",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Industry placement and grades",
+          "text": "The core and occupational specialism are separately graded. The T Level also requires an industry placement; do not combine the raw marks as a single exam total."
+        }
+      ],
+      "sources": [
+        {
+          "label": "NCFE official legacy qualification specification",
+          "href": "https://www.ncfe.org.uk/media/ynwa4j1k/603-6989-9-qualification-specification-v5-0-withdrawn.pdf"
+        }
+      ]
+    }
+  ]
+}

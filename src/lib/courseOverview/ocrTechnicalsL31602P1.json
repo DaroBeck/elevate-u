@@ -1,0 +1,2410 @@
+{
+  "level-3/applied-science-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05879",
+      "name": "OCR Level 3 Cambridge Technical Certificate in Applied Science",
+      "code": "05879",
+      "summary": "This 180-GLH qualification is assessed through external assessments.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Science fundamentals",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Laboratory techniques",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Science fundamentals",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Laboratory techniques",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0394/3 · 180 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19): last funded new starts were 31 July 2025. Existing learners may still be completing; this funding date is not an OCR registration or certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 2 mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        },
+        {
+          "label": "Practical work",
+          "text": "Follow the handbook’s laboratory and practical-evidence requirements for your pathway; your centre can confirm the investigations and records you must submit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/260246-centre-handbook.pdf#page=8"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/applied-science/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05847",
+      "name": "OCR Level 3 Cambridge Technical Extended Certificate in Applied Science",
+      "code": "05847",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Science fundamentals",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Laboratory techniques",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Control of hazards in the laboratory",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Microbiology",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-21",
+          "label": "Unit 21 · Product testing techniques",
+          "code": "21",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Science fundamentals",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Laboratory techniques",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "06",
+          "title": "Control of hazards in the laboratory",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "18",
+          "title": "Microbiology",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "21",
+          "title": "Product testing techniques",
+          "assessedIn": [
+            "unit-21"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7458/4 · 360 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19): last funded new starts were 31 July 2025. Existing learners may still be completing; this funding date is not an OCR registration or certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 5 mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        },
+        {
+          "label": "Practical work",
+          "text": "Follow the handbook’s laboratory and practical-evidence requirements for your pathway; your centre can confirm the investigations and records you must submit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/260246-centre-handbook.pdf#page=11"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/applied-science/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05848",
+      "name": "OCR Level 3 Cambridge Technical Foundation Diploma in Applied Science",
+      "code": "05848",
+      "summary": "This 540-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Science fundamentals",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Laboratory techniques",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Scientific analysis and reporting",
+          "code": "03",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Human physiology",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Genetics",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Control of hazards in the laboratory",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Human nutrition",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Food Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Testing consumer products",
+          "code": "10",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Food Science, Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Environmental surveying",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Environmental management",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Waste management",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Food technology",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Food Science. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Science fundamentals",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Laboratory techniques",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Scientific analysis and reporting",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Human physiology",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory in Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "05",
+          "title": "Genetics",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Control of hazards in the laboratory",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "07",
+          "title": "Human nutrition",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Food Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "10",
+          "title": "Testing consumer products",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Mandatory in Food Science, Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "13",
+          "title": "Environmental surveying",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "14",
+          "title": "Environmental management",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "16",
+          "title": "Waste management",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "17",
+          "title": "Food technology",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Mandatory in Food Science. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7460/2 · 540 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19): last funded new starts were 31 July 2025. Existing learners may still be completing; this funding date is not an OCR registration or certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 7 mandatory units. The selection of centre-assessed units will depend on the chosen pathway. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Human Science · Mandatory units: 01, 02, 03, 04, 05, 06, 10."
+            },
+            {
+              "text": "Environmental Science · Mandatory units: 01, 02, 03, 06, 13, 14, 16."
+            },
+            {
+              "text": "Food Science · Mandatory units: 01, 02, 03, 06, 07, 10, 17."
+            }
+          ]
+        },
+        {
+          "label": "Synoptic practical units",
+          "text": "Human Science and Food Science use Unit 10 (Testing Consumer Products) as the main synoptic unit. Environmental Science uses Unit 14 (Environmental Management)."
+        },
+        {
+          "label": "Practical work",
+          "text": "Follow the handbook’s laboratory and practical-evidence requirements for your pathway; your centre can confirm the investigations and records you must submit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/260246-centre-handbook.pdf#page=15"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/applied-science/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Human Science"
+            },
+            {
+              "code": "2",
+              "title": "Environmental Science"
+            },
+            {
+              "code": "3",
+              "title": "Food Science"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05849",
+      "name": "OCR Level 3 Cambridge Technical Diploma in Applied Science",
+      "code": "05849",
+      "summary": "This 720-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Science fundamentals",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Laboratory techniques",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Scientific analysis and reporting",
+          "code": "03",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Human physiology",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Genetics",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Control of hazards in the laboratory",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Human nutrition",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Cell biology",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Testing consumer products",
+          "code": "10",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Food Science, Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Drug development",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Environmental surveying",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Environmental management",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Sustainability and renewable energy",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Waste management",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Food technology",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Food Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Microbiology",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · Crop production and soil science",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · Conservation of biodiversity",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Science fundamentals",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Laboratory techniques",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Scientific analysis and reporting",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Human physiology",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "05",
+          "title": "Genetics",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Control of hazards in the laboratory",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "07",
+          "title": "Human nutrition",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "08",
+          "title": "Cell biology",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Testing consumer products",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Mandatory in Food Science, Human Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "11",
+          "title": "Drug development",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Environmental surveying",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "14",
+          "title": "Environmental management",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Mandatory in Environmental Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "15",
+          "title": "Sustainability and renewable energy",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Waste management",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Food technology",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Mandatory in Food Science. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "18",
+          "title": "Microbiology",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "Crop production and soil science",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "Conservation of biodiversity",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7461/4 · 720 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19): funded for September 2027 starts; OCR expects funding to end after 31 July 2028. This is not a final certification date."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 10 units consisting of 6 mandatory units and a minimum of 4 optional units from within a specific pathway. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Human Science · Mandatory units: 01, 02, 03, 05, 06, 10."
+            },
+            {
+              "text": "Human Science · Optional units (240 GLH needed): 04, 07, 08, 11, 18."
+            },
+            {
+              "text": "Environmental Science · Mandatory units: 01, 02, 03, 06, 13, 14."
+            },
+            {
+              "text": "Environmental Science · Optional units (240 GLH needed): 15, 16, 18, 19, 20."
+            },
+            {
+              "text": "Food Science · Mandatory units: 01, 02, 03, 06, 10, 17."
+            },
+            {
+              "text": "Food Science · Optional units (240 GLH needed): 04, 07, 16, 18, 19."
+            }
+          ]
+        },
+        {
+          "label": "Synoptic practical units",
+          "text": "Human Science and Food Science use Unit 10 (Testing Consumer Products) as the main synoptic unit. Environmental Science uses Unit 14 (Environmental Management)."
+        },
+        {
+          "label": "Practical work",
+          "text": "Follow the handbook’s laboratory and practical-evidence requirements for your pathway; your centre can confirm the investigations and records you must submit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/260246-centre-handbook.pdf#page=19"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/applied-science/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Human Science"
+            },
+            {
+              "code": "2",
+              "title": "Environmental Science"
+            },
+            {
+              "code": "3",
+              "title": "Food Science"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05874",
+      "name": "OCR Level 3 Cambridge Technical Extended Diploma in Applied Science",
+      "code": "05874",
+      "summary": "This 1080-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Science fundamentals",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Laboratory techniques",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Scientific analysis and reporting",
+          "code": "03",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Human physiology",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Genetics",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Control of hazards in the laboratory",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Human nutrition",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Cell biology",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Drug development",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Environmental surveying",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Environmental management",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Sustainability and renewable energy",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Waste management",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Food technology",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Microbiology",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · Crop production and soil science",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · Conservation of biodiversity",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Global scientific information",
+          "code": "22",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-23",
+          "label": "Unit 23 · Scientific research techniques",
+          "code": "23",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Science fundamentals",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Laboratory techniques",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Scientific analysis and reporting",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Human physiology",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Genetics",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "06",
+          "title": "Control of hazards in the laboratory",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "07",
+          "title": "Human nutrition",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "08",
+          "title": "Cell biology",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "11",
+          "title": "Drug development",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Environmental surveying",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "14",
+          "title": "Environmental management",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "15",
+          "title": "Sustainability and renewable energy",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Waste management",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "17",
+          "title": "Food technology",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "18",
+          "title": "Microbiology",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "Crop production and soil science",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "Conservation of biodiversity",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "22",
+          "title": "Global scientific information",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "23",
+          "title": "Scientific research techniques",
+          "assessedIn": [
+            "unit-23"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0695/6 · 1080 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19): last funded new starts were 31 July 2025. Existing learners may still be completing; this funding date is not an OCR registration or certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 15 units consisting of 13 mandatory units and a minimum of 2 optional units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (120 GLH needed): 11, 15, 17, 18, 19, 20."
+            }
+          ]
+        },
+        {
+          "label": "Practical work",
+          "text": "Follow the handbook’s laboratory and practical-evidence requirements for your pathway; your centre can confirm the investigations and records you must submit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/260246-centre-handbook.pdf#page=23"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/applied-science/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    }
+  ],
+  "level-3/business-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05834",
+      "name": "OCR Level 3 Cambridge Technical Certificate in Business",
+      "code": "05834",
+      "summary": "This 180-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · The business environment",
+          "code": "01",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Working in business",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Available as a choice; follow the rules for your pathway.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Business decisions",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Available as a choice; follow the rules for your pathway.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Customers and communication",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Marketing and market research",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Introduction to human resources",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Accounting concepts",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Principles of project management",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "The business environment",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Working in business",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "03",
+          "title": "Business decisions",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "04",
+          "title": "Customers and communication",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "05",
+          "title": "Marketing and market research",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "08",
+          "title": "Introduction to human resources",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "Accounting concepts",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Principles of project management",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7698/2 · 180 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 funded; 2026/27 funded; 2027/28 funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 2 units consisting of 1 mandatory units and 1 optional unit. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (60 GLH needed): 02, 03, 04, 05, 08, 11, 16."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258757-centre-handbook-certificates.pdf#page=8"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05835",
+      "name": "OCR Level 3 Cambridge Technical Extended Certificate in Business",
+      "code": "05835",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · The business environment",
+          "code": "01",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Working in business",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Business decisions",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Available as a choice; follow the rules for your pathway.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Customers and communication",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Marketing and market research",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Introduction to human resources",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Accounting concepts",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Principles of project management",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Responsible business practices",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · International business",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · Business events",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-21",
+          "label": "Unit 21 · Being entrepreneurial – evaluating viable opportunities",
+          "code": "21",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "The business environment",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Working in business",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Business decisions",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "04",
+          "title": "Customers and communication",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Marketing and market research",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "08",
+          "title": "Introduction to human resources",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "Accounting concepts",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Principles of project management",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Responsible business practices",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "International business",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "Business events",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "21",
+          "title": "Being entrepreneurial – evaluating viable opportunities",
+          "assessedIn": [
+            "unit-21"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7699/4 · 360 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 funded; 2026/27 funded; 2027/28 funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 5 units consisting of 3 mandatory units and 2 optional units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (120 GLH needed): 03, 05, 08, 11, 16, 17, 19, 20, 21."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258757-centre-handbook-certificates.pdf#page=11"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05836",
+      "name": "OCR Level 3 Cambridge Technical Foundation Diploma in Business",
+      "code": "05836",
+      "summary": "This 540-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · The business environment",
+          "code": "01",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Working in business",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Business decisions",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Customers and communication",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Accounting concepts",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Principles of project management",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Responsible business practices",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · Business events",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "The business environment",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Working in business",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Business decisions",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Customers and communication",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "11",
+          "title": "Accounting concepts",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "16",
+          "title": "Principles of project management",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "17",
+          "title": "Responsible business practices",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "20",
+          "title": "Business events",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7700/7 · 540 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 funded; 2026/27 funded; 2027/28 funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 8 mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258758-centre-handbook-diplomas.pdf#page=8"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05837",
+      "name": "OCR Level 3 Cambridge Technical Diploma in Business",
+      "code": "05837",
+      "summary": "This 720-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · The business environment",
+          "code": "01",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Working in business",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Business decisions",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Customers and communication",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Marketing and market research",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Marketing. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Marketing strategy",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Marketing. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Marketing campaign",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Marketing. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Accounting concepts",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Accounting. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Financial accounting",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Accounting. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Management accounting",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Accounting. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Change management",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Principles of project management",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Delivering a business project",
+          "code": "22",
+          "weight": "120 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "The business environment",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Working in business",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Business decisions",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Customers and communication",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Marketing and market research",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Marketing. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Marketing strategy",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory in Marketing. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "07",
+          "title": "Marketing campaign",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Marketing. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "11",
+          "title": "Accounting concepts",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Mandatory in Accounting. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "12",
+          "title": "Financial accounting",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Mandatory in Accounting. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "13",
+          "title": "Management accounting",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Mandatory in Accounting. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "15",
+          "title": "Change management",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "16",
+          "title": "Principles of project management",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "22",
+          "title": "Delivering a business project",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7701/9 · 720 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 funded; 2026/27 funded; 2027/28 funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 10 units consisting of 7 mandatory units and 3 further units form a specialist pathway. The choice of units will depend on the specialist pathway selected. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Marketing · Mandatory units: 01, 02, 03, 04, 05, 06, 07, 15, 16, 22."
+            },
+            {
+              "text": "Accounting · Mandatory units: 01, 02, 03, 04, 11, 12, 13, 15, 16, 22."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258758-centre-handbook-diplomas.pdf#page=11"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Marketing"
+            },
+            {
+              "code": "2",
+              "title": "Accounting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05878",
+      "name": "OCR Level 3 Cambridge Technical Extended Diploma in Business",
+      "code": "05878",
+      "summary": "This 1080-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · The business environment",
+          "code": "01",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Working in business",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Business decisions",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Customers and communication",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Marketing and market research",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Marketing campaign",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Human resources",
+          "code": "09",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Economics for business",
+          "code": "10",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 90
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Accounting concepts",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Financial accounting",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Management accounting",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Resource management",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Change management",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Principles of project management",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Responsible business practices",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Business operations",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · International business",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Delivering a business project",
+          "code": "22",
+          "weight": "120 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "The business environment",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Working in business",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Business decisions",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Customers and communication",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Marketing and market research",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "07",
+          "title": "Marketing campaign",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Human resources",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "10",
+          "title": "Economics for business",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "11",
+          "title": "Accounting concepts",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "12",
+          "title": "Financial accounting",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Management accounting",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "Resource management",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "15",
+          "title": "Change management",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "16",
+          "title": "Principles of project management",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "17",
+          "title": "Responsible business practices",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "18",
+          "title": "Business operations",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "International business",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "22",
+          "title": "Delivering a business project",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0299/9 · 1080 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 funded; 2026/27 funded; 2027/28 not funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 15 units consisting of 13 mandatory units and a minimum of 2 optional units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (120 GLH needed): 07, 12, 13, 14, 18."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258758-centre-handbook-diplomas.pdf#page=15"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3439 @@
+{
+  "level-2/drawing/ual": [
+    {
+      "id": "500-7908-6",
+      "name": "UAL Level 2 Award in Drawing",
+      "code": "500/7908/6",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Drawing Materials and Methods",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drawing and Measurement",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Drawing and Light",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Drawing and Writing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Drawing and Communication",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Drawing and Research",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Drawing and Mapping",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Drawing and Reproduction",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Drawings, Surfaces and Textures",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Drawing into 3 Dimensions",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete Unit 2 and one Group B unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/488642/L2_Award_and_Certificate_in_Drawing-Accessible.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "Drawing and Measurement"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Drawing Materials and Methods"
+            },
+            {
+              "code": "3",
+              "title": "Drawing and Light"
+            },
+            {
+              "code": "4",
+              "title": "Drawing and Writing"
+            },
+            {
+              "code": "5",
+              "title": "Drawing and Communication"
+            },
+            {
+              "code": "6",
+              "title": "Drawing and Research"
+            },
+            {
+              "code": "7",
+              "title": "Drawing and Mapping"
+            },
+            {
+              "code": "8",
+              "title": "Drawing and Reproduction"
+            },
+            {
+              "code": "9",
+              "title": "Drawings, Surfaces and Textures"
+            },
+            {
+              "code": "10",
+              "title": "Drawing into 3 Dimensions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "500-7992-X",
+      "name": "UAL Level 2 Certificate in Drawing",
+      "code": "500/7992/X",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Drawing Materials and Methods",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drawing and Measurement",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Drawing and Light",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Drawing and Writing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Drawing and Communication",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Drawing and Research",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Drawing and Mapping",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Drawing and Reproduction",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Drawings, Surfaces and Textures",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Drawing into 3 Dimensions",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete Unit 2 and at least three different Group B units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/488642/L2_Award_and_Certificate_in_Drawing-Accessible.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "Drawing and Measurement"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose at least three.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Drawing Materials and Methods"
+            },
+            {
+              "code": "3",
+              "title": "Drawing and Light"
+            },
+            {
+              "code": "4",
+              "title": "Drawing and Writing"
+            },
+            {
+              "code": "5",
+              "title": "Drawing and Communication"
+            },
+            {
+              "code": "6",
+              "title": "Drawing and Research"
+            },
+            {
+              "code": "7",
+              "title": "Drawing and Mapping"
+            },
+            {
+              "code": "8",
+              "title": "Drawing and Reproduction"
+            },
+            {
+              "code": "9",
+              "title": "Drawings, Surfaces and Textures"
+            },
+            {
+              "code": "10",
+              "title": "Drawing into 3 Dimensions"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-2/photography/ual": [
+    {
+      "id": "500-9675-8",
+      "name": "UAL Level 2 Award in Photography",
+      "code": "500/9675/8",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Camera: Film or Digital",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The Photographic Project",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Lighting in Photography",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Digital Imaging and Printing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Process Film and Print",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete Unit 1 and one Group B unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0041/488849/L2_Award-and-Certificate_In_Photography-Accessible.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "The Camera: Film or Digital"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "The Photographic Project"
+            },
+            {
+              "code": "3",
+              "title": "Lighting in Photography"
+            },
+            {
+              "code": "4",
+              "title": "Digital Imaging and Printing"
+            },
+            {
+              "code": "5",
+              "title": "Process Film and Print"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "500-9671-0",
+      "name": "UAL Level 2 Certificate in Photography",
+      "code": "500/9671/0",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Camera: Film or Digital",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The Photographic Project",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Lighting in Photography",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Digital Imaging and Printing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Process Film and Print",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete Unit 1 and at least three different Group B units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0041/488849/L2_Award-and-Certificate_In_Photography-Accessible.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "The Camera: Film or Digital"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose at least three.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "The Photographic Project"
+            },
+            {
+              "code": "3",
+              "title": "Lighting in Photography"
+            },
+            {
+              "code": "4",
+              "title": "Digital Imaging and Printing"
+            },
+            {
+              "code": "5",
+              "title": "Process Film and Print"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-2/printmaking/ual": [
+    {
+      "id": "500-9672-2",
+      "name": "UAL Level 2 Award in Printmaking",
+      "code": "500/9672/2",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Intaglio Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Relief Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Lithographic Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Screen Printing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Experimental Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete Unit 1 and one Group B unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0026/490157/UAL-Level-2-Award-in-Printmaking.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Principles of Printmaking"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "Intaglio Printmaking"
+            },
+            {
+              "code": "3",
+              "title": "Relief Printmaking"
+            },
+            {
+              "code": "4",
+              "title": "Lithographic Printmaking"
+            },
+            {
+              "code": "5",
+              "title": "Screen Printing"
+            },
+            {
+              "code": "6",
+              "title": "Experimental Printmaking"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-2/applied-drawing/ual": [
+    {
+      "id": "603-2758-3",
+      "name": "UAL Level 2 Certificate in Applied Drawing",
+      "code": "603/2758/3",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Drawing portfolio",
+          "weight": "50%",
+          "summary": "Centre sets and assesses work for vocational drawing skills; UAL moderates."
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Drawing in response to a brief",
+          "weight": "50%",
+          "summary": "The centre sets and assesses a response-to-brief portfolio, and UAL moderates."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Developing drawing skills for vocational practice",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Applying drawing skills in response to a brief",
+          "assessedIn": [
+            "u2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Evidence",
+          "text": "Submit evidence for both assessed units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/196891/Web-version-Level-2-Certificate-in-Applied-Drawing-specification-v8.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/art-and-design/ual": [
+    {
+      "id": "600-3738-6",
+      "name": "UAL Level 2 Award in Art and Design",
+      "code": "600/3738/6",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Centre-assessed unit work",
+          "weight": "Pass / Fail",
+          "summary": "Both units are separately assessed and verified by the centre. See the official specification for external moderation and quality assurance."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Materials, processes and technical skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Contextual research",
+          "assessedIn": [
+            "other"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass both mandatory units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/624866/UAL-Level-2-Award-and-Diploma-in-Art-and-Design-2026-v1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "600-3807-X",
+      "name": "UAL Level 2 Diploma in Art and Design",
+      "code": "600/3807/X",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 8 · Developing and producing a personal project",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Materials, processes and technical skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Contextual research",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Drawing skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Communication skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Solving 2D creative problems",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Solving 3D creative problems",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Solving time-based creative problems",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Developing and producing a personal project",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 8 required units. Unit 8 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/624866/UAL-Level-2-Award-and-Diploma-in-Art-and-Design-2026-v1.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/creative-media-production-and-technology/ual": [
+    {
+      "id": "601-3804-X",
+      "name": "UAL Level 2 Award in Creative Media Production and Technology",
+      "code": "601/3804/X",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Centre-assessed unit work",
+          "weight": "Pass / Fail",
+          "summary": "Both units are separately assessed and verified by the centre. See the official specification for external moderation and quality assurance."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Creative media methods and skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Creative media production techniques",
+          "assessedIn": [
+            "other"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass both mandatory units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0031/488542/Level-2-Award_and_Diploma_in_Creative_Media_Production_and_Technology-Reduced-Accessible.pdf"
+        }
+      ]
+    },
+    {
+      "id": "601-3927-4",
+      "name": "UAL Level 2 Diploma in Creative Media Production and Technology",
+      "code": "601/3927/4",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 8 · Personal project and presentation",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Creative media methods and skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Creative media production techniques",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Understanding an audience",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Contextual research",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Audio production and technology",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Visual production and technology",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Interactive media production and technology",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Personal project and presentation",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 8 required units. Unit 8 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0031/488542/Level-2-Award_and_Diploma_in_Creative_Media_Production_and_Technology-Reduced-Accessible.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/fashion-business-and-retail/ual": [
+    {
+      "id": "601-6481-5",
+      "name": "UAL Level 2 Award in Fashion Business and Retail",
+      "code": "601/6481/5",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Centre-assessed unit work",
+          "weight": "Pass / Fail",
+          "summary": "Both units are separately assessed and verified by the centre. See the official specification for external moderation and quality assurance."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Fashion retail",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Contextual research for fashion retail",
+          "assessedIn": [
+            "other"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass both mandatory units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0021/624630/UAL-Level-2-Award-and-Diploma-in-Fashion-Business-and-Retail-v2.pdf"
+        }
+      ]
+    },
+    {
+      "id": "601-6482-7",
+      "name": "UAL Level 2 Diploma in Fashion Business and Retail",
+      "code": "601/6482/7",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 8 · Personal fashion retail project and presentation",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Fashion retail",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Contextual research for fashion retail",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Communication for fashion retail",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Production and operations",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Buying and selling",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Business and marketing",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Visual merchandising",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Personal fashion retail project and presentation",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 8 required units. Unit 8 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0021/624630/UAL-Level-2-Award-and-Diploma-in-Fashion-Business-and-Retail-v2.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/music-performance-and-production/ual": [
+    {
+      "id": "601-6464-5",
+      "name": "UAL Level 2 Award in Music Performance and Production",
+      "code": "601/6464/5",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Centre-assessed unit work",
+          "weight": "Pass / Fail",
+          "summary": "Both units are separately assessed and verified by the centre. See the official specification for external moderation and quality assurance."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to music performance",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to music production",
+          "assessedIn": [
+            "other"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass both mandatory units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0030/625368/UAL-Level-2-Award-and-Diploma-in-Music-Performance-and-Production-v4.2.pdf"
+        }
+      ]
+    },
+    {
+      "id": "601-6465-7",
+      "name": "UAL Level 2 Diploma in Music Performance and Production",
+      "code": "601/6465/7",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 8 · Music performance and production project",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to music performance",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to music production",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Listening skills for music",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Exploring music composition",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Contextual research for music",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Music performance skills and practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Music production skills and practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Music performance and production project",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 8 required units. Unit 8 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0030/625368/UAL-Level-2-Award-and-Diploma-in-Music-Performance-and-Production-v4.2.pdf"
+        }
+      ]
+    }
+  ],
+  "level-2/performing-and-production-arts/ual": [
+    {
+      "id": "601-1819-2",
+      "name": "UAL Level 2 Award in Performing and Production Arts",
+      "code": "601/1819/2",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Centre-assessed unit work",
+          "weight": "Pass / Fail",
+          "summary": "Both units are separately assessed and verified by the centre. See the official specification for external moderation and quality assurance."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to performance",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to production",
+          "assessedIn": [
+            "other"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass both mandatory units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/488545/L2_Award_and_Diploma_in_Performing_and_Production_Arts-Reduced-Accessible.pdf"
+        }
+      ]
+    },
+    {
+      "id": "601-1824-6",
+      "name": "UAL Level 2 Diploma in Performing and Production Arts",
+      "code": "601/1824/6",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 9 · Producing and performing to an audience",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Introduction to performance",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Introduction to production",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Communicating with an audience",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Staging a performance",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Contextual research",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Performance skills and practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Production skills and practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Personal project and presentation",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Producing and performing to an audience",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 9 required units. Unit 9 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/488545/L2_Award_and_Diploma_in_Performing_and_Production_Arts-Reduced-Accessible.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/drawing/ual": [
+    {
+      "id": "500-7975-X",
+      "name": "UAL Level 3 Award in Drawing",
+      "code": "500/7975/X",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Drawing Materials and Methods",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drawing and Measurement",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Drawing and Light",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Drawing and Writing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Drawing and Communication",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Drawing and Research",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Drawing and Mapping",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Drawing and Reproduction",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Drawings, Surfaces and Textures",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Drawing into 3 Dimensions",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete one Group A unit and one Group B unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0036/489375/UAL-Level-3-Award-and-Certificate-in-Drawing-v3.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "Drawing and Measurement"
+            },
+            {
+              "code": "6",
+              "title": "Drawing and Research"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Drawing Materials and Methods"
+            },
+            {
+              "code": "2",
+              "title": "Drawing and Measurement"
+            },
+            {
+              "code": "3",
+              "title": "Drawing and Light"
+            },
+            {
+              "code": "4",
+              "title": "Drawing and Writing"
+            },
+            {
+              "code": "5",
+              "title": "Drawing and Communication"
+            },
+            {
+              "code": "6",
+              "title": "Drawing and Research"
+            },
+            {
+              "code": "7",
+              "title": "Drawing and Mapping"
+            },
+            {
+              "code": "8",
+              "title": "Drawing and Reproduction"
+            },
+            {
+              "code": "9",
+              "title": "Drawings, Surfaces and Textures"
+            },
+            {
+              "code": "10",
+              "title": "Drawing into 3 Dimensions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "500-7976-1",
+      "name": "UAL Level 3 Certificate in Drawing",
+      "code": "500/7976/1",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Drawing Materials and Methods",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drawing and Measurement",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Drawing and Light",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Drawing and Writing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Drawing and Communication",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Drawing and Research",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Drawing and Mapping",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Drawing and Reproduction",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Drawings, Surfaces and Textures",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Drawing into 3 Dimensions",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete one Group A unit and at least three different Group B units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0036/489375/UAL-Level-3-Award-and-Certificate-in-Drawing-v3.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "Drawing and Measurement"
+            },
+            {
+              "code": "6",
+              "title": "Drawing and Research"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose at least three.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Drawing Materials and Methods"
+            },
+            {
+              "code": "2",
+              "title": "Drawing and Measurement"
+            },
+            {
+              "code": "3",
+              "title": "Drawing and Light"
+            },
+            {
+              "code": "4",
+              "title": "Drawing and Writing"
+            },
+            {
+              "code": "5",
+              "title": "Drawing and Communication"
+            },
+            {
+              "code": "6",
+              "title": "Drawing and Research"
+            },
+            {
+              "code": "7",
+              "title": "Drawing and Mapping"
+            },
+            {
+              "code": "8",
+              "title": "Drawing and Reproduction"
+            },
+            {
+              "code": "9",
+              "title": "Drawings, Surfaces and Textures"
+            },
+            {
+              "code": "10",
+              "title": "Drawing into 3 Dimensions"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-3/photography/ual": [
+    {
+      "id": "500-9898-6",
+      "name": "UAL Level 3 Award in Photography",
+      "code": "500/9898/6",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Camera: Film or Digital",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The Photographic Project",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Lighting in Photography",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Digital Imaging and Printing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Process Film and Print",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete Unit 1 and one Group B unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0029/489404/UAL-Level-3-Award-and-Certificate-in-Photography.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "The Camera: Film or Digital"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "The Photographic Project"
+            },
+            {
+              "code": "3",
+              "title": "Lighting in Photography"
+            },
+            {
+              "code": "4",
+              "title": "Digital Imaging and Printing"
+            },
+            {
+              "code": "5",
+              "title": "Process Film and Print"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "500-9503-1",
+      "name": "UAL Level 3 Certificate in Photography",
+      "code": "500/9503/1",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Camera: Film or Digital",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "The Photographic Project",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Lighting in Photography",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Digital Imaging and Printing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Process Film and Print",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete Unit 1 and at least three different Group B units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0029/489404/UAL-Level-3-Award-and-Certificate-in-Photography.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "The Camera: Film or Digital"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose at least three.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "The Photographic Project"
+            },
+            {
+              "code": "3",
+              "title": "Lighting in Photography"
+            },
+            {
+              "code": "4",
+              "title": "Digital Imaging and Printing"
+            },
+            {
+              "code": "5",
+              "title": "Process Film and Print"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-3/printmaking/ual": [
+    {
+      "id": "501-0680-6",
+      "name": "UAL Level 3 Award in Printmaking",
+      "code": "501/0680/6",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "work",
+          "label": "Centre-assessed work",
+          "weight": "Pass / Fail",
+          "summary": "Staff assess practical work against the stated unit criteria. UAL quality-assures assessment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Intaglio Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Relief Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Lithographic Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Screen Printing",
+          "assessedIn": [
+            "work"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Experimental Printmaking",
+          "assessedIn": [
+            "work"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit selection",
+          "text": "Complete Unit 1 and one Group B unit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/490489/UAL-Level-3-Award-in-Printmaking.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Group A",
+          "intro": "Required selection.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Principles of Printmaking"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "Intaglio Printmaking"
+            },
+            {
+              "code": "3",
+              "title": "Relief Printmaking"
+            },
+            {
+              "code": "4",
+              "title": "Lithographic Printmaking"
+            },
+            {
+              "code": "5",
+              "title": "Screen Printing"
+            },
+            {
+              "code": "6",
+              "title": "Experimental Printmaking"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-3/art-and-design-diploma-legacy-cohorts/ual": [
+    {
+      "id": "600-2827-0",
+      "name": "UAL Level 3 Diploma in Art and Design (existing cohorts)",
+      "code": "600/2827/0",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 8 · Developing an art and design project",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Visual language",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Research skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Materials, processes and technical skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Integrated 2D problem solving",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Integrated 3D problem solving",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Integrated time-based problem solving",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Developing an art and design project",
+          "assessedIn": [
+            "project"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Opportunities for progression",
+          "assessedIn": [
+            "other"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 9 required units. Unit 8 determines the final grade for this qualification."
+        },
+        {
+          "label": "Existing cohorts only",
+          "text": "Outgoing specification retained for existing learners; this is not the separate Applied General qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0030/488541/L3_Diploma_and_Extended_Diploma_in_Art_-and-_Design-Reduced-Accessible.pdf"
+        }
+      ]
+    },
+    {
+      "id": "600-2826-9",
+      "name": "UAL Level 3 Extended Diploma in Art and Design (existing cohorts)",
+      "code": "600/2826/9",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 13 · Project proposal and realisation in art and design",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Visual language",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Research skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Materials, processes and technical skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Integrated 2D problem solving",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Integrated 3D problem solving",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Integrated time-based problem solving",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Developing an art and design project",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Opportunities for progression",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Characteristics and contexts in art and design",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Preparation for progression",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Engaging with an audience",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "13",
+          "title": "Project proposal and realisation in art and design",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 13 required units. Unit 13 determines the final grade for this qualification."
+        },
+        {
+          "label": "Existing cohorts only",
+          "text": "Outgoing specification retained for existing learners; this is not the separate Applied General qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0030/488541/L3_Diploma_and_Extended_Diploma_in_Art_-and-_Design-Reduced-Accessible.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/creative-media-production-and-technology/ual": [
+    {
+      "id": "601-3986-9",
+      "name": "UAL Level 3 Diploma in Creative Media Production and Technology",
+      "code": "601/3986/9",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 8 · Developing a creative media production project",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Media processes and technical skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and research skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Professional practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Investigating audio production and technology",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Investigating visual production and technology",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Investigating interactive production and technology",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Developing a creative media production project",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 8 required units. Unit 8 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/488543/L3_Diploma_and_Extended_Diploma_in_Creative_Media_Production-_-and-_Technology-Reduced-Accessible.pdf"
+        }
+      ]
+    },
+    {
+      "id": "601-3987-0",
+      "name": "UAL Level 3 Extended Diploma in Creative Media Production and Technology",
+      "code": "601/3987/0",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units. Unit 8 is also externally moderated but does not determine the final Extended Diploma grade."
+        },
+        {
+          "id": "project",
+          "label": "Unit 13 · Extended project in creative media production",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Media processes and technical skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Design and research skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Professional practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Investigating audio production and technology",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Investigating visual production and technology",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Investigating interactive production and technology",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Developing a creative media production project",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Characteristics and contexts in creative media production",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Engaging with an audience",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Preparing for progression",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Specialist study in creative media production",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "13",
+          "title": "Extended project in creative media production",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 13 required units. Unit 13 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/488543/L3_Diploma_and_Extended_Diploma_in_Creative_Media_Production-_-and-_Technology-Reduced-Accessible.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/creative-practice-art-design-and-communication/ual": [
+    {
+      "id": "603-5302-8",
+      "name": "UAL Level 3 Diploma in Creative Practice: Art, Design and Communication",
+      "code": "603/5302/8",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 3 · Responding to a Set Brief",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Creative Process",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Developing Creative Practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Responding to a Set Brief",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 3 required units. Unit 3 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0024/630834/UAL-Level-3-Diploma-and-Extended-Diploma-in-Creative-Practice-v6.1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-5303-X",
+      "name": "UAL Level 3 Extended Diploma in Creative Practice: Art, Design and Communication",
+      "code": "603/5303/X",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units. Unit 3 is also externally moderated but does not determine the final Extended Diploma grade."
+        },
+        {
+          "id": "project",
+          "label": "Unit 6 · Specialist Creative Outcome",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "The Creative Process",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Developing Creative Practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Responding to a Set Brief",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Researching a Specialist Industry Practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Specialist Technical Skills Development",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Specialist Creative Outcome",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 6 required units. Unit 6 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0024/630834/UAL-Level-3-Diploma-and-Extended-Diploma-in-Creative-Practice-v6.1.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/fashion-business-and-retail/ual": [
+    {
+      "id": "601-6483-9",
+      "name": "UAL Level 3 Diploma in Fashion Business and Retail",
+      "code": "601/6483/9",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 8 · Collaborative fashion retail project",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of fashion business and retail",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Communication for fashion business and retail",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Fashion production and supply chain",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Fashion buying and merchandising",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Fashion management and marketing",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Visual merchandising",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Collaborative fashion retail project",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 8 required units. Unit 8 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0018/621504/UAL-Level-3-Diploma-and-Extended-Diploma-in-Fashion-Business-and-Retail-2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "601-6484-0",
+      "name": "UAL Level 3 Extended Diploma in Fashion Business and Retail",
+      "code": "601/6484/0",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "proposal",
+          "label": "Unit 12 · Project proposal in fashion business and retail",
+          "weight": "40%",
+          "summary": "Project proposal evidence assessed against the unit grading criteria."
+        },
+        {
+          "id": "project",
+          "label": "Unit 13 · Extended project in fashion business and retail",
+          "weight": "60%",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of fashion business and retail",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Communication for fashion business and retail",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Fashion production and supply chain",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Fashion buying and merchandising",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Fashion management and marketing",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Visual merchandising",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Collaborative fashion retail project",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Specialist study and preparation for progression",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Fashion retail environments",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Fashion futures and sustainability",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Project proposal in fashion business and retail",
+          "assessedIn": [
+            "proposal"
+          ]
+        },
+        {
+          "number": "13",
+          "title": "Extended project in fashion business and retail",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 13 required units. The qualification grade combines Unit 12 (40%) and Unit 13 (60%)."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0018/621504/UAL-Level-3-Diploma-and-Extended-Diploma-in-Fashion-Business-and-Retail-2026.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/music-performance-and-production/ual": [
+    {
+      "id": "601-6472-4",
+      "name": "UAL Level 3 Diploma in Music Performance and Production",
+      "code": "601/6472/4",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 8 · Collaborative music performance and production project",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of music performance and production",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Critical listening and music composition",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Music industry and professional practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Music production in context",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Music performance in context",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Preparation for specialist study",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Collaborative music performance and production project",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 8 required units. Unit 8 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0031/625369/UAL-Level-3-Diploma-and-Extended-Diploma-in-Music-Performance-and-Production-v3.2.pdf"
+        }
+      ]
+    },
+    {
+      "id": "601-6475-X",
+      "name": "UAL Level 3 Extended Diploma in Music Performance and Production",
+      "code": "601/6475/X",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "proposal",
+          "label": "Unit 12 · Project proposal for extended project",
+          "weight": "40%",
+          "summary": "Project proposal evidence assessed against the unit grading criteria."
+        },
+        {
+          "id": "project",
+          "label": "Unit 13 · Extended project in music performance and production",
+          "weight": "60%",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of music performance and production",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Critical listening and music composition",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Music industry and professional practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Music production in context",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Music performance in context",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Preparation for specialist study",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Collaborative music performance and production project",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Developing music performance and production skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Exploration of specialist study",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Preparing for progression",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Project proposal for extended project",
+          "assessedIn": [
+            "proposal"
+          ]
+        },
+        {
+          "number": "13",
+          "title": "Extended project in music performance and production",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 13 required units. The qualification grade combines Unit 12 (40%) and Unit 13 (60%)."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0031/625369/UAL-Level-3-Diploma-and-Extended-Diploma-in-Music-Performance-and-Production-v3.2.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/performing-and-production-arts/ual": [
+    {
+      "id": "601-1780-1",
+      "name": "UAL Level 3 Diploma in Performing and Production Arts",
+      "code": "601/1780/1",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 8 · Collaborative performance project",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of performance",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Engaging with an audience",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Introduction to professional practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Production skills and context",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Performance skills and context",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Preparation for specialist study",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Collaborative performance project",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 8 required units. Unit 8 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0043/488599/L3_Diploma_and_Extended_Diploma_In_Performing_and_Production_Arts-Accessible.pdf"
+        }
+      ]
+    },
+    {
+      "id": "601-1790-4",
+      "name": "UAL Level 3 Extended Diploma in Performing and Production Arts",
+      "code": "601/1790/4",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units. Unit 8 is also externally moderated but does not determine the final Extended Diploma grade."
+        },
+        {
+          "id": "project",
+          "label": "Unit 12 · Extended project",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of performance",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Engaging with an audience",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Introduction to professional practice",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Critical and contextual awareness",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Production skills and context",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Performance skills and context",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Preparation for specialist study",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Collaborative performance project",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Developing performance and production skills",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "10",
+          "title": "Preparing for progression",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "11",
+          "title": "Exploration of specialist study and context",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "12",
+          "title": "Extended project",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 12 required units. Unit 12 determines the final grade for this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0043/488599/L3_Diploma_and_Extended_Diploma_In_Performing_and_Production_Arts-Accessible.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/foundation-diploma-in-art-and-design/ual": [
+    {
+      "id": "603-3138-0",
+      "name": "UAL Level 3 Foundation Diploma in Art and Design",
+      "code": "603/3138/0",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "other",
+          "label": "Other required units",
+          "weight": "Pass required",
+          "summary": "Centre-assessed evidence for all other required units."
+        },
+        {
+          "id": "project",
+          "label": "Unit 3 · Consolidating Practice (Level 4)",
+          "weight": "100% of final grade",
+          "summary": "Centre-assessed and externally moderated by UAL."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Diagnostic Investigation into Creative Practice (Level 3)",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Developing Specialist Practice (Level 3)",
+          "assessedIn": [
+            "other"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Consolidating Practice (Level 4)",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Pass all 3 required units. Unit 3 determines the final grade for this qualification."
+        },
+        {
+          "label": "Qualification level",
+          "text": "This is the Level 3 Foundation Diploma. Unit 3 is a required Level 4 unit within it; it is not a separate Level 4 award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0034/485854/UAL-Levels-3-Foundation-Diploma-in-Art-and-Design-specification-v4.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/art-and-design-applied-general/ual": [
+    {
+      "id": "603-1457-6",
+      "name": "UAL Level 3 Applied General Diploma in Art and Design",
+      "code": "603/1457/6",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "external",
+          "label": "Unit 1 · Diagnostic Investigation in Art and Design",
+          "weight": "100%",
+          "summary": "An external assessment set and marked by UAL at the end of Unit 1.",
+          "marks": 96
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Diagnostic Investigation in Art and Design",
+          "assessedIn": [
+            "external"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Complete the mandatory external assessment. This is not the outgoing Art and Design Diploma."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/492827/Specification-v2.2-UAL-Level-3-Applied-General-Diploma-and-Extended-Diploma-in-Art-and-Design.pdf"
+        }
+      ]
+    },
+    {
+      "id": "603-1459-X",
+      "name": "UAL Level 3 Applied General Extended Diploma in Art and Design",
+      "code": "603/1459/X",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "external",
+          "label": "Unit 1 · Diagnostic Investigation in Art and Design",
+          "weight": "50%",
+          "summary": "An external assessment set and marked by UAL at the end of Unit 1.",
+          "marks": 96
+        },
+        {
+          "id": "project",
+          "label": "Unit 2 · Specialist Practice in Art and Design",
+          "weight": "50%",
+          "summary": "Centre-marked specialist project externally moderated by UAL.",
+          "marks": 96
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Diagnostic Investigation in Art and Design",
+          "assessedIn": [
+            "external"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Specialist Practice in Art and Design",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Completion",
+          "text": "Complete both mandatory units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0032/492827/Specification-v2.2-UAL-Level-3-Applied-General-Diploma-and-Extended-Diploma-in-Art-and-Design.pdf"
+        }
+      ]
+    }
+  ],
+  "level-3/extended-project/ual": [
+    {
+      "id": "610-0915-5",
+      "name": "UAL Level 3 Extended Project Qualification",
+      "code": "610/0915/5",
+      "summary": "Assessment and required units for this UAL qualification.",
+      "assessments": [
+        {
+          "id": "project",
+          "label": "Extended Project",
+          "weight": "100%",
+          "summary": "One individual project assessed by the centre and moderated by UAL.",
+          "marks": 50
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "AO1 Manage (20%)",
+          "assessedIn": [
+            "project"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "AO2 Use resources (20%)",
+          "assessedIn": [
+            "project"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "AO3 Develop and realise (40%)",
+          "assessedIn": [
+            "project"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "AO4 Review (20%)",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Required evidence",
+          "text": "Keep a project log and deliver a presentation covering outcomes, conclusions and evaluation."
+        }
+      ],
+      "sources": [
+        {
+          "label": "UAL Awarding Body specification",
+          "href": "https://www.arts.ac.uk/__data/assets/pdf_file/0027/609903/UAL-Level-3-Extended-Project-Qualification-V2-2.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Project outcome",
+          "intro": "Select one format.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Investigation or research project with a report of about 1,000 words"
+            },
+            {
+              "code": "2",
+              "title": "Dissertation of about 5,000 words"
+            },
+            {
+              "code": "3",
+              "title": "Artefact with a written evaluation of about 1,000 words"
+            },
+            {
+              "code": "4",
+              "title": "Performance with a written evaluation of about 1,000 words"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

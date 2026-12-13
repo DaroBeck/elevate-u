@@ -1,3 +1,18 @@
+import ncfeLegacy1602 from "./ncfeLegacy1602.json";
+import ocrTechnicalsL31602P4 from "./ocrTechnicalsL31602P4.json";
+import ocrTechnicalsL31602P3 from "./ocrTechnicalsL31602P3.json";
+import ocrTechnicalsL31602P2 from "./ocrTechnicalsL31602P2.json";
+import ocrTechnicalsL31602P1 from "./ocrTechnicalsL31602P1.json";
+import ocrTechnicalsL21602 from "./ocrTechnicalsL21602.json";
+import pearsonFinal1602 from "./pearsonFinal1602.json";
+import ualArts1602 from "./ualArts1602.json";
+import eduqasFinal1602 from "./eduqasFinal1602.json";
+import ncfeL21602 from "./ncfeL21602.json";
+import cceaFinal1602 from "./cceaFinal1602.json";
+import cityGuilds1602 from "./cityGuilds1602.json";
+import wjecVocational1602 from "./wjecVocational1602.json";
+import wjecAcademic1602P2 from "./wjecAcademic1602P2.json";
+import wjecAcademic1602P1 from "./wjecAcademic1602P1.json";
 import wjecGcse1548 from "./wjec-gcse1548.json";
 import eduqas1548 from "./eduqas1548.json";
 import pearsonIal1548 from "./pearson-ial1548.json";
@@ -88,6 +103,21 @@ import ialAndOxford1450Final from "./ial-and-oxford-1450-final.json";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
+  ...ncfeLegacy1602,
+  ...ocrTechnicalsL31602P4,
+  ...ocrTechnicalsL31602P3,
+  ...ocrTechnicalsL31602P2,
+  ...ocrTechnicalsL31602P1,
+  ...ocrTechnicalsL21602,
+  ...pearsonFinal1602,
+  ...ualArts1602,
+  ...eduqasFinal1602,
+  ...ncfeL21602,
+  ...cceaFinal1602,
+  ...cityGuilds1602,
+  ...wjecVocational1602,
+  ...wjecAcademic1602P2,
+  ...wjecAcademic1602P1,
   ...wjecGcse1548,
   ...eduqas1548,
   ...pearsonIal1548,

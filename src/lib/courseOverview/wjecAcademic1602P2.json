@@ -1,0 +1,1671 @@
+{
+  "a-level/health-and-social-care-and-childcare/wjec": [
+    {
+      "id": "wjec-1570qs:childcare",
+      "name": "Health and Social Care, and Childcare · A Level · Childcare",
+      "code": "1570QS",
+      "summary": "The WJEC A Level comprises 4 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Promoting Health and Well-being",
+          "weight": "20%",
+          "summary": "Written examination on promoting health and well-being.",
+          "code": "2570U1",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Supporting Health, Well-being and Resilience in Wales",
+          "weight": "20%",
+          "summary": "Approximately 30-hour non-exam assessment.",
+          "code": "2570U2",
+          "marks": 100
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Theoretical Perspectives of Children and Young People’s Development",
+          "weight": "30%",
+          "summary": "Written examination including a pre-released context.",
+          "code": "1570U3",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Supporting Children’s Development, Health, Well-being and Resilience",
+          "weight": "30%",
+          "summary": "Approximately 40-hour childcare non-exam assessment.",
+          "code": "1570U4",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Promoting Health and Well-being",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Health and development",
+            "Factors affecting well-being",
+            "Promotion and support"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Supporting Health, Well-being and Resilience in Wales",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Safeguarding and resilience",
+            "Care services in Wales",
+            "Supporting individuals"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Theoretical Perspectives of Children and Young People’s Development",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Development theories",
+            "Children and families",
+            "Applying theories"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Supporting Children’s Development, Health, Well-being and Resilience",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Childcare practice",
+            "Needs, safeguarding and support",
+            "Resources and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Pathway",
+          "text": "Choose childcare (Units 3 and 4) or adult health and social care (Units 5 and 6); the pathways cannot be mixed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/p4ogw3nu/wjec-gce-hsccc-specification-e-03042020.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-1570qs:adult-health-and-social-care",
+      "name": "Health and Social Care, and Childcare · A Level · Adult Health and Social Care",
+      "code": "1570QS",
+      "summary": "The WJEC A Level comprises 4 units; AS units count for 40% and A2 units for 60%.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Promoting Health and Well-being",
+          "weight": "20%",
+          "summary": "Written examination on promoting health and well-being.",
+          "code": "2570U1",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Supporting Health, Well-being and Resilience in Wales",
+          "weight": "20%",
+          "summary": "Approximately 30-hour non-exam assessment.",
+          "code": "2570U2",
+          "marks": 100
+        },
+        {
+          "id": "u3",
+          "label": "Unit 5 · Theoretical Perspectives of Adult Behaviour",
+          "weight": "30%",
+          "summary": "Written examination including a pre-released context.",
+          "code": "1570U5",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 6 · Supporting Adults to Maintain Health, Well-being and Resilience",
+          "weight": "30%",
+          "summary": "Approximately 40-hour adult health and social care non-exam assessment.",
+          "code": "1570U6",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Promoting Health and Well-being",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Health and development",
+            "Factors affecting well-being",
+            "Promotion and support"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Supporting Health, Well-being and Resilience in Wales",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Safeguarding and resilience",
+            "Care services in Wales",
+            "Supporting individuals"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Theoretical Perspectives of Adult Behaviour",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Adult behaviour and development",
+            "Theoretical perspectives",
+            "Application to adult care"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Supporting Adults to Maintain Health, Well-being and Resilience",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Adult care and support needs",
+            "Safeguarding",
+            "Care settings and resources"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Pathway",
+          "text": "Choose childcare (Units 3 and 4) or adult health and social care (Units 5 and 6); the pathways cannot be mixed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/p4ogw3nu/wjec-gce-hsccc-specification-e-03042020.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/electronics/wjec": [
+    {
+      "id": "wjec-designated-eduqas-c490qs-c490p1",
+      "code": "C490P1",
+      "name": "WJEC Eduqas · Wales designation · GCSE Electronics · written assessment",
+      "summary": "Two exams plus an extended design and realisation task.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Discovering Electronics",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Questions address basic electronic systems and circuits."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Application of Electronics",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Questions address analogue, digital and control applications."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Extended System Design and Realisation",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Design, build, test and evaluate a system; record the development."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Electronic systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Circuit concepts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Resistive components",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Switching circuits",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Diodes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Combinational logic",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Operational amplifiers",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Timing circuits",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Sequential systems",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Interfacing digital and analogue systems",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Control circuits",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "System design, making, testing and evaluation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry code",
+          "text": "The specification distinguishes written C490P1 and on-screen C490P2 entry options. Follow your centre’s entry format."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        },
+        {
+          "label": "Assessment format",
+          "text": "The written and on-screen assessment entry options have the same content, timings and weights."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/q4cdbdby/eduqas-gcse-electronics-spec-from-2017-e.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/tj5b22cc/eduqas-gcse-electronics-spec-from-2017-e.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    },
+    {
+      "id": "wjec-designated-eduqas-c490qs-c490p2",
+      "code": "C490P2",
+      "name": "WJEC Eduqas · Wales designation · GCSE Electronics · on-screen assessment",
+      "summary": "Two exams plus an extended design and realisation task.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Discovering Electronics",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Questions address basic electronic systems and circuits."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Application of Electronics",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Questions address analogue, digital and control applications."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Extended System Design and Realisation",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Design, build, test and evaluate a system; record the development."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Electronic systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Circuit concepts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Resistive components",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Switching circuits",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Diodes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Combinational logic",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Operational amplifiers",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Timing circuits",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Sequential systems",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Interfacing digital and analogue systems",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Control circuits",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "System design, making, testing and evaluation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry code",
+          "text": "The specification distinguishes written C490P1 and on-screen C490P2 entry options. Follow your centre’s entry format."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        },
+        {
+          "label": "Assessment format",
+          "text": "The written and on-screen assessment entry options have the same content, timings and weights."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/q4cdbdby/eduqas-gcse-electronics-spec-from-2017-e.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/tj5b22cc/eduqas-gcse-electronics-spec-from-2017-e.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "gcse/film-studies/wjec": [
+    {
+      "id": "wjec-designated-eduqas-c670qs",
+      "code": "C670QS",
+      "name": "WJEC Eduqas · Wales designation · GCSE Film Studies",
+      "summary": "Two written exams and a practical production with an evaluative analysis.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Key Developments in US Film",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Compare a pair of US films, examine developments in film technology and study an independent US film."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Global Film: Narrative, Representation and Film Style",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Answer questions on three global films studied through the prescribed areas."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Production",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Create a film extract or screenplay-based production and write an evaluative analysis."
+        }
+      ],
+      "topics": [
+        {
+          "title": "US film comparison",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Film and technology history",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Independent US film",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Global film narrative",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Representation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Film style",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Production and evaluation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Film choices and production",
+          "text": "Use the board’s prescribed film lists. Follow the current production brief and requirements for your chosen format."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/jgyj50ut/eduqas-gcse-film-studies-spec-from-2017-e-01.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/oblk51zi/eduqas-gcse-film-studies-spec-from-2017-e-01.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "gcse/geology/wjec": [
+    {
+      "id": "wjec-designated-eduqas-c480p2",
+      "code": "C480P2",
+      "name": "WJEC Eduqas · Wales designation · GCSE Geology",
+      "summary": "An on-screen principles exam and a written investigative paper.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Geological Principles",
+          "minutes": 75,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "On-screen questions on geological principles and their application."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Investigative Geology",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Written data and stimulus response drawing on investigative skills."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Rock cycle and Earth materials",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth processes and structures",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Time, fossil records and Earth history",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological resources and hazards",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological observation, fieldwork and interpretation",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Complete required practical and fieldwork experience; your centre confirms fieldwork to the board."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/zhun0mwl/eduqas-gcse-geology-spec.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/5bcdmd54/eduqas-gcse-geology-spec-from-2017-e.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "gcse/latin/wjec": [
+    {
+      "id": "wjec-designated-eduqas-c990pa",
+      "code": "C990PA",
+      "name": "WJEC Eduqas · Wales designation · GCSE Latin · Latin Literature (Narratives)",
+      "summary": "Sit the language and thematic literature papers, then the option shown.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Latin Language",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Latin comprehension and translation; then translate into Latin or answer on syntax and accidence."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Latin Literature and Sources (Themes)",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Respond to literature and ancient sources for one prescribed theme. Open book."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Latin Literature (Narratives)",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Choose one of two prescribed literary narratives. This is open book."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Latin comprehension, translation and grammar",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Themed prose, verse and ancient sources",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Latin Literature (Narratives)",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescriptions",
+          "text": "Check the correct set-text and source booklet for your examination series."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/1onbd1yb/eduqas-gcse-latin-spec-from-2016-e-170925.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/ewcndpwa/eduqas-gcse-latin-spec-from-2016-e-101224.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    },
+    {
+      "id": "wjec-designated-eduqas-c990pb",
+      "code": "C990PB",
+      "name": "WJEC Eduqas · Wales designation · GCSE Latin · Roman Civilisation",
+      "summary": "Sit the language and thematic literature papers, then the option shown.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Latin Language",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Latin comprehension and translation; then translate into Latin or answer on syntax and accidence."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Latin Literature and Sources (Themes)",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Respond to literature and ancient sources for one prescribed theme. Open book."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Roman Civilisation",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Choose one of two prescribed Roman civilisation topics."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Latin comprehension, translation and grammar",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Themed prose, verse and ancient sources",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Roman Civilisation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescriptions",
+          "text": "Check the correct set-text and source booklet for your examination series."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/1onbd1yb/eduqas-gcse-latin-spec-from-2016-e-170925.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/ewcndpwa/eduqas-gcse-latin-spec-from-2016-e-101224.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "gcse/sociology/wjec": [
+    {
+      "id": "wjec-designated-current",
+      "name": "WJEC Eduqas · Wales designation · GCSE Sociology",
+      "code": "C200QS",
+      "summary": "Understanding Social Processes; Understanding Social Structures.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Understanding Social Processes",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Compulsory short, structured and extended answers."
+        },
+        {
+          "id": "u2",
+          "label": "Understanding Social Structures",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Compulsory short, structured and extended answers."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding Social Processes",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Cultural transmission",
+            "Families",
+            "Education",
+            "Research methods"
+          ]
+        },
+        {
+          "title": "Understanding Social Structures",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Stratification",
+            "Crime and deviance",
+            "Applied sociological enquiry"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment requirements",
+          "text": "Both written papers are compulsory. Extended responses can bring together different parts of the specification."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Board qualification",
+          "href": "https://www.eduqas.co.uk/qualifications/sociology-gcse/"
+        },
+        {
+          "label": "Board specification",
+          "href": "https://www.eduqas.co.uk/media/jk2duibm/eduqas-gcse-sociology-spec-from-2017-eng.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/ysbbv1j4/eduqas-gcse-sociology-spec-from-2017-e.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "as-level/electronics/wjec": [
+    {
+      "id": "wjec-designated-eduqas-b490qs",
+      "code": "B490QS",
+      "name": "WJEC Eduqas · Wales designation · AS Level Electronics",
+      "summary": "One written examination and three supervised design and realisation tasks.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Principles of Electronics",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "80%",
+          "summary": "Short and extended responses, including practical contexts."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · System Design and Realisation Tasks",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Design a digital system, test an analogue circuit and programme a microcontroller."
+        }
+      ],
+      "topics": [
+        {
+          "title": "System synthesis",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "DC circuits",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Input and output sub-systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Energy and power",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Semiconductors",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Logic systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Operational amplifiers",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Timing circuits",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Sequential logic",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Microcontrollers",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Digital system design",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Analogue circuit investigation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Programmable microcontroller system",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Non-exam assessment",
+          "text": "Three tasks count towards the qualification. Follow the supervision, evidence and independence rules."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/r5af5yrr/eduqas-as-electronics-spec-from-2017-e_.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/e5gfkk4q/eduqas-as-electronics-spec-from-2017-e_.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "as-level/film-studies/wjec": [
+    {
+      "id": "wjec-designated-eduqas-b670qs",
+      "code": "B670QS",
+      "name": "WJEC Eduqas · Wales designation · AS Level Film Studies",
+      "summary": "Two film-study examinations and a production with a written evaluation.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · American Film",
+          "minutes": 90,
+          "weight": "35%",
+          "summary": "Compare Hollywood films from two periods and analyse one contemporary independent US film."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · European Film",
+          "minutes": 90,
+          "weight": "35%",
+          "summary": "Study two recent British films and one non-English-language European film."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Production",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "A film extract or screenplay with photographed storyboard, plus a 1,000–1,250 word evaluative analysis."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Classic and later Hollywood",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Contemporary American independent film",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "British film",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Non-English-language European film",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Narrative production and evaluative analysis",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework options",
+          "text": "Either a 2½–3½ minute film extract or a 1,200–1,400 word screenplay extract with a digitally photographed storyboard."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/gg2bzmkg/eduqas-as-film-studies-spec-from-2017-e-101126.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/q3ohswvs/eduqas-as-film-studies-spec-from-2017-e-2804.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "as-level/geology/wjec": [
+    {
+      "id": "wjec-designated-eduqas-b480qs",
+      "code": "B480QS",
+      "name": "WJEC Eduqas · Wales designation · AS Level Geology",
+      "summary": "Two written exams. One is an investigation using a simplified geological map.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Geological Enquiries",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Interpret rocks, minerals, fossils, a map and a cross-section alongside short and extended responses."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Foundation Geology",
+          "minutes": 90,
+          "marks": 90,
+          "weight": "60%",
+          "summary": "Use photographs, maps, diagrams and graphs across AS geology."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Geological specimens and field observations",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological maps and cross-sections",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth materials",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Plate tectonics and processes",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth history and fossils",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological resources and hazards",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Complete the required practical activities to prepare for exam questions. There is no separate AS practical endorsement."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/3tjbcruy/eduqas-as-geology-spec.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/yb2cuzvj/eduqas-as-geology-spec.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "a-level/geology/wjec": [
+    {
+      "id": "wjec-designated-eduqas-a480qs",
+      "code": "A480QS",
+      "name": "WJEC Eduqas · Wales designation · A Level Geology",
+      "summary": "Three written exams plus a separately reported practical endorsement.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Geological Investigations",
+          "minutes": 135,
+          "weight": "35%",
+          "summary": "Stimulus questions and interpretation of specimens, photographs, geological maps and cross-sections."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Geological Principles and Processes",
+          "minutes": 105,
+          "weight": "30%",
+          "summary": "Six stimulus-response questions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Geological Applications",
+          "minutes": 120,
+          "weight": "35%",
+          "summary": "Geohazards, geological-map applications and one option."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Minerals, rocks and fossils",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Geological maps and cross-sections",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Earth materials and rock-forming processes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological time and stratigraphy",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth structure and plate tectonics",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Evolution of life",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geohazards",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Geological mapping",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Selected applied topic",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical Endorsement",
+          "text": "Hands-on competence is reported separately and does not change the examination grade. Written papers can still assess practical knowledge."
+        },
+        {
+          "label": "Designated qualification in Wales",
+          "text": "This is the same WJEC Eduqas qualification designated by Qualifications Wales for use by centres in Wales; it is not a separate Made-for-Wales specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/pspckbud/eduqas-a-level-geology-spec.pdf"
+        },
+        {
+          "label": "Official WJEC Wales qualification specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/ph0lnqb2/eduqas-a-level-geology-spec.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Applied geology",
+          "intro": "Choose one for Component 3.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Quaternary Geology"
+            },
+            {
+              "code": "B",
+              "title": "Geological Evolution of Britain"
+            },
+            {
+              "code": "C",
+              "title": "Geology of the Lithosphere"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/electronics/wjec": [
+    {
+      "id": "wjec-electronics-a490qs",
+      "name": "Electronics · WJEC Eduqas · Wales designation",
+      "code": "A490QS",
+      "summary": "This linear WJEC Eduqas qualification is designated for centres in Wales. AS is a separate qualification and does not count towards this A Level.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 1 · Principles of Electronics",
+          "weight": "40%",
+          "summary": "Written examination applying fundamental electronic principles.",
+          "minutes": 165,
+          "marks": 140
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Application of Electronics",
+          "weight": "40%",
+          "summary": "Written examination applying electronics to more extensive systems.",
+          "minutes": 165,
+          "marks": 140
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Extended System Design and Realisation Tasks",
+          "weight": "20%",
+          "summary": "NEA: microcontroller system (20 marks) and substantial analogue/digital system development (50 marks).",
+          "marks": 70
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Component 1 · Principles of Electronics",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Circuit analysis",
+            "Signal and logic fundamentals",
+            "Analogue and digital subsystems"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Component 2 · Application of Electronics",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "System applications",
+            "Control and timing",
+            "Communications and electronic interfaces"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Component 3 · Extended System Design and Realisation Tasks",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Microcontroller design",
+            "Analogue and digital design",
+            "Building, testing and evaluating"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/wizpkj3q/eduqas-a-level-electronics-spec-from-2017-e.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "a-level/film-studies/wjec": [
+    {
+      "id": "wjec-film-studies-a670qs",
+      "name": "Film Studies · WJEC Eduqas · Wales designation",
+      "code": "A670QS",
+      "summary": "This linear WJEC Eduqas qualification is designated for centres in Wales. Check the exact exam-year set-film list; AS is separate and does not count towards this A Level.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Component 1 · Varieties of Film and Filmmaking",
+          "weight": "35%",
+          "summary": "Three 40-mark sections on Hollywood, American and British films.",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Global Filmmaking Perspectives",
+          "weight": "35%",
+          "summary": "Global films (40 marks) and three 20-mark sections.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Production",
+          "weight": "30%",
+          "summary": "Either a 4–5 minute short film or a 1,600–1,800 word screenplay with photographed storyboard, plus a 1,600–1,800 word evaluative analysis.",
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Component 1 · Varieties of Film and Filmmaking",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Hollywood 1930–1990 comparison",
+            "American film since 2012",
+            "British film since 1995"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Component 2 · Global Filmmaking Perspectives",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Global film",
+            "Documentary",
+            "Silent cinema",
+            "Experimental film 1960–2001"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Component 3 · Production",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Short film or screenplay and storyboard",
+            "Production decisions",
+            "Evaluative analysis"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/nlbh02jc/eduqas-a-level-film-studies-spec-from-2017-e-280426.pdf"
+        },
+        {
+          "label": "Official Wales designation list",
+          "href": "https://www.wjec.co.uk/ed/home/administration/entries/"
+        }
+      ]
+    }
+  ],
+  "gcse/physical-education/wjec": [
+    {
+      "id": "wjec-physical-education-3550qs",
+      "name": "Physical Education · 2016 legacy",
+      "code": "3550QS",
+      "summary": "Summer 2027 is the final full assessment. A January 2028 examination resit is offered subject to demand. Year 10 from September 2026 uses the separate Physical Education and Health qualification.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Unit 1 · Introduction to Physical Education",
+          "weight": "50%",
+          "summary": "Short and extended questions, using audio-visual stimuli and other sources.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Unit 2 · The Active Participant in Physical Education",
+          "weight": "50%",
+          "summary": "Practical assessment in three activities; one individual sport, one team sport and one other. A personal fitness programme is linked to the major activity.",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Introduction to Physical Education",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Health and fitness",
+            "Exercise physiology",
+            "Movement analysis",
+            "Sport psychology",
+            "Social and cultural influences"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · The Active Participant in Physical Education",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Individual and team performance",
+            "Major activity",
+            "Planning and evaluating a fitness programme"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/0p0o3nqu/wjec-gcse-physical-education-spec-from-2016-e.pdf"
+        },
+        {
+          "label": "Official WJEC legacy qualification page and final assessment dates",
+          "href": "https://www.wjec.co.uk/qualifications/physical-education-gcse-legacy/"
+        }
+      ]
+    }
+  ],
+  "gcse/welsh-literature/wjec": [
+    {
+      "id": "wjec-welsh-literature-3010cs",
+      "name": "Welsh Literature · 2015 legacy",
+      "code": "3010CS",
+      "summary": "Summer 2026 was the final full assessment, with an examination resit in January 2027 subject to demand. New Year 10 cohorts use the separate Cymraeg Language and Literature awards.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Unit 1 · Poetry",
+          "weight": "25%",
+          "summary": "Compare one prescribed poem with an unfamiliar poem.",
+          "minutes": 75,
+          "marks": 40
+        },
+        {
+          "id": "p2",
+          "label": "Unit 2 · Novel",
+          "weight": "25%",
+          "summary": "Structured written questions on prescribed prose.",
+          "minutes": 75,
+          "marks": 40
+        },
+        {
+          "id": "p3",
+          "label": "Unit 3 · Visual Literature",
+          "weight": "25%",
+          "summary": "Oral examination, approximately 20 minutes per group of three.",
+          "marks": 40
+        },
+        {
+          "id": "p4",
+          "label": "Unit 4 · Written Tasks",
+          "weight": "25%",
+          "summary": "Non-examination assessment: short-story appreciation and a creative interpretation of drama.",
+          "marks": 50
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Poetry",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Set poetry",
+            "Unseen poetry",
+            "Comparison"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Novel",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Prescribed novel",
+            "Character and themes",
+            "Close reading"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Visual Literature",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Visual literature",
+            "Group discussion",
+            "Analysis and interpretation"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Written Tasks",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Short stories",
+            "Appreciation of prose",
+            "Drama and creative interpretation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/nawo2ern/wjec-gcse-welsh-literature-spec-from-2015-e-10-05-2023.pdf"
+        },
+        {
+          "label": "Official WJEC qualification page and final assessment dates",
+          "href": "https://www.wjec.co.uk/qualifications/welsh-literature-gcse/"
+        }
+      ]
+    }
+  ]
+}

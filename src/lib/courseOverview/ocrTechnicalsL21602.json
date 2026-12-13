@@ -1,0 +1,2754 @@
+{
+  "level-2/business-administration-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05893",
+      "name": "OCR Level 2 Cambridge Technical Award in Business Administration",
+      "code": "05893",
+      "summary": "This 90-GLH qualification is assessed through centre-assessed units moderated by OCR.",
+      "assessments": [
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Use social media for business purposes",
+          "code": "03",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Provide administrative support",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Follow administrative practices and create procedures",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Communicate in a business environment",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Support the organisation of an event",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "03",
+          "title": "Use social media for business purposes",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "04",
+          "title": "Provide administrative support",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "05",
+          "title": "Follow administrative practices and create procedures",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "06",
+          "title": "Communicate in a business environment",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "07",
+          "title": "Support the organisation of an event",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/3277/3 · 90 guided learning hours · first registration 01/09/2018."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 2 optional units. There are no mandatory units in this qualification. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (90 GLH needed): 03, 04, 05, 06, 07."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/426933-centre-handbook.pdf#page=7"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05891",
+      "name": "OCR Level 2 Cambridge Technical Certificate in Business Administration",
+      "code": "05891",
+      "summary": "This 180-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Principles of working in business administration",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Understand the role of an administrator",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 60,
+          "marks": 45
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Use social media for business purposes",
+          "code": "03",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Provide administrative support",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Follow administrative practices and create procedures",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Communicate in a business environment",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Support the organisation of an event",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Principles of working in business administration",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Understand the role of an administrator",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Use social media for business purposes",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Provide administrative support",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "05",
+          "title": "Follow administrative practices and create procedures",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "06",
+          "title": "Communicate in a business environment",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "07",
+          "title": "Support the organisation of an event",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/3278/5 · 180 guided learning hours · first registration 01/09/2018."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 4 units - 3 mandatory units and 1 optional unit. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (60 GLH needed): 04, 05, 06, 07."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/426933-centre-handbook.pdf#page=10"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05892",
+      "name": "OCR Level 2 Cambridge Technical Diploma in Business Administration",
+      "code": "05892",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Principles of working in business administration",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Understand the role of an administrator",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 60,
+          "marks": 45
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Use social media for business purposes",
+          "code": "03",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Provide administrative support",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Follow administrative practices and create procedures",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Communicate in a business environment",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Support the organisation of an event",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Principles of working in business administration",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Understand the role of an administrator",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Use social media for business purposes",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Provide administrative support",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Follow administrative practices and create procedures",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "06",
+          "title": "Communicate in a business environment",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "07",
+          "title": "Support the organisation of an event",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/3279/7 · 360 guided learning hours · first registration 01/09/2018."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 7 mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/426933-centre-handbook.pdf#page=13"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    }
+  ],
+  "level-2/digital-media-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05897",
+      "name": "OCR Level 2 Cambridge Technical Award in Digital Media",
+      "code": "05897",
+      "summary": "This 90-GLH qualification is assessed through centre-assessed units moderated by OCR.",
+      "assessments": [
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Digital media industry - products and audiences",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Moving image industry - products and audiences",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Pitching advertising concepts",
+          "code": "09",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Developing digital media portfolios",
+          "code": "10",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "03",
+          "title": "Digital media industry - products and audiences",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "06",
+          "title": "Moving image industry - products and audiences",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Pitching advertising concepts",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Developing digital media portfolios",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/3084/3 · 90 guided learning hours · first registration 01/09/2018."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve at least 2 optional units (90 GLH). Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (90 GLH needed): 03, 06, 09, 10."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/466661-centre-handbook.pdf#page=7"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/digital-media/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05898",
+      "name": "OCR Level 2 Cambridge Technical Certificate in Digital Media",
+      "code": "05898",
+      "summary": "This 180-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Digital media and emerging technologies",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Principles of concept design and pre-production",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "OCR-set, externally assessed portfolio: ten-week assessment window using pre-release material. Mandatory for this qualification size.",
+          "marks": 50
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Digital media industry - products and audiences",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Moving image industry - products and audiences",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Digital media and emerging technologies",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Principles of concept design and pre-production",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Digital media industry - products and audiences",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "06",
+          "title": "Moving image industry - products and audiences",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/3086/7 · 180 guided learning hours · first registration 01/09/2018."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 3 units consisting of mandatory units 1 and 2, and 1 optional unit. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (60 GLH needed): 03, 06."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/466661-centre-handbook.pdf#page=10"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/digital-media/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05899",
+      "name": "OCR Level 2 Cambridge Technical Diploma in Digital Media",
+      "code": "05899",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Digital media and emerging technologies",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Principles of concept design and pre-production",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "OCR-set, externally assessed portfolio: ten-week assessment window using pre-release material. Mandatory for this qualification size.",
+          "marks": 50
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Digital media industry - products and audiences",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Digital media content enhancement",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Creating digital media products",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Moving image industry - products and audiences",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Moving image and audio content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Using special and visual effects for moving image content",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Moving image and audio content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Creating moving image products",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Moving image and audio content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Pitching advertising concepts",
+          "code": "09",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Developing digital media portfolios",
+          "code": "10",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Digital media and emerging technologies",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Principles of concept design and pre-production",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Digital media industry - products and audiences",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory in Digital content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "04",
+          "title": "Digital media content enhancement",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory in Digital content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "05",
+          "title": "Creating digital media products",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Digital content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Moving image industry - products and audiences",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory in Moving image and audio content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "07",
+          "title": "Using special and visual effects for moving image content",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Moving image and audio content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "08",
+          "title": "Creating moving image products",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Mandatory in Moving image and audio content for media products. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "09",
+          "title": "Pitching advertising concepts",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "10",
+          "title": "Developing digital media portfolios",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/3087/9 · 360 guided learning hours · first registration 01/09/2018."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 7 mandatory units from one pathway. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Digital content for media products · Mandatory units: 01, 02, 03, 04, 05, 09, 10."
+            },
+            {
+              "text": "Moving image and audio content for media products · Mandatory units: 01, 02, 06, 07, 08, 09, 10."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/466661-centre-handbook.pdf#page=13"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/digital-media/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Digital content for media products"
+            },
+            {
+              "code": "2",
+              "title": "Moving image and audio content for media products"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-2/engineering-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05887",
+      "name": "OCR Level 2 Cambridge Technical Certificate in Engineering",
+      "code": "05887",
+      "summary": "This 180-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Fundamentals of mechanical, electrical/electronic and fluid power engineering",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Application of engineering principles",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 50,
+          "marks": 45
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Mechanical engineering – machine operations",
+          "code": "03",
+          "weight": "90 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Fundamentals of mechanical, electrical/electronic and fluid power engineering",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Application of engineering principles",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Mechanical engineering – machine operations",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0422/4 · 180 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 3 mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/324808-centre-handbook.pdf#page=7"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/engineering/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05888",
+      "name": "OCR Level 2 Cambridge Technical Diploma in Engineering",
+      "code": "05888",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Fundamentals of mechanical, electrical/electronic and fluid power engineering",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Application of engineering principles",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 50,
+          "marks": 45
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Mechanical engineering – machine operations",
+          "code": "03",
+          "weight": "90 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Electrical, electronic engineering – operations and application",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Engineering systems control – operations and application",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Develop and present engineering 2D and 3D design solutions",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Design Engineering. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Product manufacture and fabrication",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Production Engineering. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Optimise and maintain performance in engineering systems",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Systems Engineering. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Fundamentals of mechanical, electrical/electronic and fluid power engineering",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Application of engineering principles",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Mechanical engineering – machine operations",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Electrical, electronic engineering – operations and application",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Engineering systems control – operations and application",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "06",
+          "title": "Develop and present engineering 2D and 3D design solutions",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory in Design Engineering. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "07",
+          "title": "Product manufacture and fabrication",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Production Engineering. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "08",
+          "title": "Optimise and maintain performance in engineering systems",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Mandatory in Systems Engineering. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0423/6 · 360 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 6 units consisting of 5 mandatory units and 1 core pathway unit from a choice of 3 pathways. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Design Engineering · Mandatory units: 01, 02, 03, 04, 05, 06."
+            },
+            {
+              "text": "Production Engineering · Mandatory units: 01, 02, 03, 04, 05, 07."
+            },
+            {
+              "text": "Systems Engineering · Mandatory units: 01, 02, 03, 04, 05, 08."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/324808-centre-handbook.pdf#page=9"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/engineering/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Design Engineering"
+            },
+            {
+              "code": "2",
+              "title": "Production Engineering"
+            },
+            {
+              "code": "3",
+              "title": "Systems Engineering"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05900",
+      "name": "OCR Level 2 Cambridge Technical Award in Mechanical Engineering – Machine Operations",
+      "code": "05900",
+      "summary": "This 90-GLH move-down award recognises achievement in Unit 3 of Level 2 Engineering.",
+      "assessments": [
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Mechanical engineering – machine operations",
+          "code": "03",
+          "weight": "90 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "03",
+          "title": "Mechanical engineering – machine operations",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Move-down certification only",
+          "text": "OCR lists this 90-GLH England-only award as a move-down route (code 5900D) from the Engineering Certificate or Diploma. It is not a standalone course registration. Certification was available from 02/09/2019."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "The qualification comprises one unit. Learners must achieve at least a pass in Unit 3. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/324808-centre-handbook.pdf#page=12"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/engineering/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    }
+  ],
+  "level-2/health-and-social-care-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05890",
+      "name": "OCR Level 2 Cambridge Technical Award in Supporting Health, Social Care and Childcare Services",
+      "code": "05890",
+      "summary": "This 90-GLH qualification is assessed through centre-assessed units moderated by OCR.",
+      "assessments": [
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Working in a person-centred way",
+          "code": "03",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Safeguarding",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "03",
+          "title": "Working in a person-centred way",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Safeguarding",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/1480/1 · 90 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 only for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 2 mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/324625-centre-handbook.pdf#page=7"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05880",
+      "name": "OCR Level 2 Cambridge Technical Certificate in Health and Social Care",
+      "code": "05880",
+      "summary": "This 180-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Principles of working in health, social care and childcare",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Health and safety in practice",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Working in a person-centred way",
+          "code": "03",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Safeguarding",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Principles of working in health, social care and childcare",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Health and safety in practice",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Working in a person-centred way",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Safeguarding",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0386/4 · 180 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 4 mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/324625-centre-handbook.pdf#page=10"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05881",
+      "name": "OCR Level 2 Cambridge Technical Diploma in Health and Social Care",
+      "code": "05881",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Principles of working in health, social care and childcare",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Health and safety in practice",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Working in a person-centred way",
+          "code": "03",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Safeguarding",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Working in adult health and social care environments",
+          "code": "05",
+          "weight": "90 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Adult Care Assistant. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Working with individuals in adult health and social care environments",
+          "code": "06",
+          "weight": "90 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Adult Care Assistant. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Working in childcare environments",
+          "code": "07",
+          "weight": "90 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Child Care Assistant. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Working with children in a childcare environment",
+          "code": "08",
+          "weight": "90 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Child Care Assistant. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Principles of working in health, social care and childcare",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Health and safety in practice",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Working in a person-centred way",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Safeguarding",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Working in adult health and social care environments",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Adult Care Assistant. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Working with individuals in adult health and social care environments",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory in Adult Care Assistant. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "07",
+          "title": "Working in childcare environments",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Child Care Assistant. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "08",
+          "title": "Working with children in a childcare environment",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Mandatory in Child Care Assistant. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0388/8 · 360 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": " Learners must achieve a total of 6 units consisting of 4 mandatory units and the remaining 2 units from the chosen pathway. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Adult Care Assistant · Mandatory units: 01, 02, 03, 04, 05, 06."
+            },
+            {
+              "text": "Child Care Assistant · Mandatory units: 01, 02, 03, 04, 07, 08."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/324625-centre-handbook.pdf#page=13"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Adult Care Assistant"
+            },
+            {
+              "code": "2",
+              "title": "Child Care Assistant"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-2/information-technology-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05882",
+      "name": "OCR Level 2 Cambridge Technical Award in Digital Business Technologies",
+      "code": "05882",
+      "summary": "This 90-GLH qualification is assessed through centre-assessed units moderated by OCR.",
+      "assessments": [
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Using emerging technologies",
+          "code": "08",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Supporting IT functions",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · IT software installation and upgrade",
+          "code": "10",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · IT hardware installation and upgrade",
+          "code": "11",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Creating a computer network",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Creating websites",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Creating mobile applications for business",
+          "code": "14",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Games creation",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Using social media channels for business",
+          "code": "16",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Using data analysis software",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Creating visual business products",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "08",
+          "title": "Using emerging technologies",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Supporting IT functions",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "IT software installation and upgrade",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "IT hardware installation and upgrade",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "12",
+          "title": "Creating a computer network",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Creating websites",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "Creating mobile applications for business",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "15",
+          "title": "Games creation",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Using social media channels for business",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Using data analysis software",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "18",
+          "title": "Creating visual business products",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0369/4 · 90 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 only for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 2 or 3 units from a choice of internally assessed units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units: 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/324475-centre-handbook.pdf#page=7"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05883",
+      "name": "OCR Level 2 Cambridge Technical Certificate in IT",
+      "code": "05883",
+      "summary": "This 180-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Essentials of IT",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Essentials of cyber security",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 60,
+          "marks": 45
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Using emerging technologies",
+          "code": "08",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Using social media channels for business",
+          "code": "16",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Using data analysis software",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Essentials of IT",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Essentials of cyber security",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "08",
+          "title": "Using emerging technologies",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Using social media channels for business",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Using data analysis software",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0371/2 · 180 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 4 units consisting of 3 mandatory units and the remaining 1 unit from optional units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units: 08, 16."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/324475-centre-handbook.pdf#page=10"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05884",
+      "name": "OCR Level 2 Cambridge Technical Diploma in IT",
+      "code": "05884",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Essentials of IT",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Essentials of cyber security",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 60,
+          "marks": 45
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Building IT systems",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in IT Technical Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Creating programming solutions for business",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Software Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Creating business solutions",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Business Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Participating in a project",
+          "code": "06",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Pitching the product",
+          "code": "07",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Using emerging technologies",
+          "code": "08",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Supporting IT functions",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in IT Technical Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · IT software installation and upgrade",
+          "code": "10",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · IT hardware installation and upgrade",
+          "code": "11",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Creating a computer network",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in IT Technical Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Creating websites",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Software Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Creating mobile applications for business",
+          "code": "14",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Software Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Games creation",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Software Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Using social media channels for business",
+          "code": "16",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Business Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Using data analysis software",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Business Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Creating visual business products",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Business Practitioner. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Essentials of IT",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Essentials of cyber security",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Building IT systems",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory in IT Technical Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "04",
+          "title": "Creating programming solutions for business",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory in Digital Software Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "05",
+          "title": "Creating business solutions",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Digital Business Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Participating in a project",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "07",
+          "title": "Pitching the product",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "08",
+          "title": "Using emerging technologies",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Supporting IT functions",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Mandatory in IT Technical Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "10",
+          "title": "IT software installation and upgrade",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "IT hardware installation and upgrade",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "12",
+          "title": "Creating a computer network",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Mandatory in IT Technical Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "13",
+          "title": "Creating websites",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Mandatory in Digital Software Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "14",
+          "title": "Creating mobile applications for business",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Mandatory in Digital Software Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "15",
+          "title": "Games creation",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Mandatory in Digital Software Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "16",
+          "title": "Using social media channels for business",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Mandatory in Digital Business Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "17",
+          "title": "Using data analysis software",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Mandatory in Digital Business Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "18",
+          "title": "Creating visual business products",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Mandatory in Digital Business Practitioner. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0373/6 · 360 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 8 units. A specialist pathway must be chosen. Two units are mandatory across all pathways. The remaining units are made up of pathway mandatory and pathway optional units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "IT Technical Practitioner · Mandatory units: 01, 02, 03, 09, 12."
+            },
+            {
+              "text": "IT Technical Practitioner · Optional units: 06, 08, 10, 11."
+            },
+            {
+              "text": "Digital Software Practitioner · Mandatory units: 01, 02, 04, 13, 14, 15."
+            },
+            {
+              "text": "Digital Software Practitioner · Optional units: 06, 07, 08."
+            },
+            {
+              "text": "Digital Business Practitioner · Mandatory units: 01, 02, 05, 16, 17, 18."
+            },
+            {
+              "text": "Digital Business Practitioner · Optional units: 06, 07, 08."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/324475-centre-handbook.pdf#page=13"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "IT Technical Practitioner"
+            },
+            {
+              "code": "2",
+              "title": "Digital Software Practitioner"
+            },
+            {
+              "code": "3",
+              "title": "Digital Business Practitioner"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-2/sport-and-physical-activity-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05889",
+      "name": "OCR Level 2 Cambridge Technical Award in Sport and Physical Activity",
+      "code": "05889",
+      "summary": "This 90-GLH qualification is assessed through centre-assessed units moderated by OCR.",
+      "assessments": [
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Inclusivity, equality and diversity in delivering sport and physical activity",
+          "code": "03",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Leading sport and physical activity sessions",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "03",
+          "title": "Inclusivity, equality and diversity in delivering sport and physical activity",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Leading sport and physical activity sessions",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/1923/9 · 90 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 2 mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/332819-centre-handbook.pdf#page=7"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/sport-and-physical-activity/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05885",
+      "name": "OCR Level 2 Cambridge Technical Certificate in Sport and Physical Activity",
+      "code": "05885",
+      "summary": "This 180-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Physical activity, health and wellbeing",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Physical preparation and readiness for sport and physical activity",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 60,
+          "marks": 40
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Inclusivity, equality and diversity in delivering sport and physical activity",
+          "code": "03",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Leading sport and physical activity sessions",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Physical activity, health and wellbeing",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Physical preparation and readiness for sport and physical activity",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Inclusivity, equality and diversity in delivering sport and physical activity",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Leading sport and physical activity sessions",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0520/4 · 180 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 4 mandatory units (180 GLH). Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/332819-centre-handbook.pdf#page=10"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/sport-and-physical-activity/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05886",
+      "name": "OCR Level 2 Cambridge Technical Diploma in Sport and Physical Activity",
+      "code": "05886",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Physical activity, health and wellbeing",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 45,
+          "marks": 40
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Physical preparation and readiness for sport and physical activity",
+          "code": "02",
+          "weight": "30 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 60,
+          "marks": 40
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Inclusivity, equality and diversity in delivering sport and physical activity",
+          "code": "03",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Leading sport and physical activity sessions",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Customer service in sport and physical activity",
+          "code": "05",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Components and principles of fitness training for sport and physical activity",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Assistant Fitness Instructor, Assistant Sports Coach. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Practical sport",
+          "code": "07",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Assistant Sports Coach. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Assisting sports coaching",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Assistant Sports Coach. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Fitness induction and testing",
+          "code": "09",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Assistant Fitness Instructor. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Using fitness equipment",
+          "code": "10",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Assistant Fitness Instructor. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Assisting in the delivery of exercise and fitness sessions",
+          "code": "11",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Assistant Fitness Instructor. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Assist in the maintenance and cleaning of an active leisure facility",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Leisure Assistant. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Supporting the delivery of sports and physical activity events",
+          "code": "13",
+          "weight": "90 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Leisure Assistant. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Physical activity, health and wellbeing",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Physical preparation and readiness for sport and physical activity",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Inclusivity, equality and diversity in delivering sport and physical activity",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Leading sport and physical activity sessions",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Customer service in sport and physical activity",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "06",
+          "title": "Components and principles of fitness training for sport and physical activity",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory in Assistant Fitness Instructor, Assistant Sports Coach. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "07",
+          "title": "Practical sport",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Assistant Sports Coach. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "08",
+          "title": "Assisting sports coaching",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Mandatory in Assistant Sports Coach. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "09",
+          "title": "Fitness induction and testing",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Mandatory in Assistant Fitness Instructor. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "10",
+          "title": "Using fitness equipment",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Mandatory in Assistant Fitness Instructor. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "11",
+          "title": "Assisting in the delivery of exercise and fitness sessions",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Mandatory in Assistant Fitness Instructor. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "12",
+          "title": "Assist in the maintenance and cleaning of an active leisure facility",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Mandatory in Leisure Assistant. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "13",
+          "title": "Supporting the delivery of sports and physical activity events",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Mandatory in Leisure Assistant. Eligibility elsewhere depends on the pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0521/6 · 360 guided learning hours · first registration 01/09/2017."
+        },
+        {
+          "label": "Board availability and funding",
+          "text": "OCR’s England funding guide shows this size funded for 16–19 and 19+ for 2026/27 and 2027/28. OCR’s Level 2 suite review date is 31 December 2027; it is not a withdrawal or certification deadline."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 8 mandatory units for the Assistant Sports Coach pathway, 7 mandatory units for the Leisure Assistant pathway or 9 mandatory units for the Assistant Fitness Instructor pathway. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Assistant Sports Coach · Mandatory units: 01, 02, 03, 05, 06, 07, 08, 04."
+            },
+            {
+              "text": "Assistant Fitness Instructor · Mandatory units: 01, 02, 03, 05, 06, 09, 10, 11, 04."
+            },
+            {
+              "text": "Leisure Assistant · Mandatory units: 01, 02, 03, 05, 12, 13, 04."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/332819-centre-handbook.pdf#page=13"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/sport-and-physical-activity/units/"
+        },
+        {
+          "label": "OCR Level 2 England funding guide",
+          "href": "https://www.ocr.org.uk/Images/757234-level-2-qualification-funding-guide.pdf"
+        },
+        {
+          "label": "OCR Level 2 review date",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Assistant Sports Coach"
+            },
+            {
+              "code": "2",
+              "title": "Assistant Fitness Instructor"
+            },
+            {
+              "code": "3",
+              "title": "Leisure Assistant"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

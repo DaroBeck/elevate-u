@@ -1,0 +1,3565 @@
+{
+  "level-3/health-and-social-care-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05830",
+      "name": "OCR Level 3 Cambridge Technical Certificate in Health and Social Care",
+      "code": "05830",
+      "summary": "This 180-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Building positive relationships in health and social care",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Equality, diversity and rights in health and social care",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Health, safety and security in health and social care",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Building positive relationships in health and social care",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Equality, diversity and rights in health and social care",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Health, safety and security in health and social care",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7059/1 · 180 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 not funded; 2026/27 not funded; 2027/28 not funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "To achieve this qualification, learners must complete a total of 3 mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/344850-centre-handbook-certificates.pdf#page=8"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05831",
+      "name": "OCR Level 3 Cambridge Technical Extended Certificate in Health and Social Care",
+      "code": "05831",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Building positive relationships in health and social care",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Equality, diversity and rights in health and social care",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Health, safety and security in health and social care",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Anatomy and physiology for health and social care",
+          "code": "04",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Infection control",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Supporting people with learning disabilities",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Nutrition for health",
+          "code": "10",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Sexual health, reproduction and early development stages",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · The impact of long-term physiological conditions",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "OCR-set assignment assessed by the centre and externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Supporting people with dementia",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Supporting people with mental health conditions",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Psychology for health and social care",
+          "code": "22",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-23",
+          "label": "Unit 23 · Sociology for health and social care",
+          "code": "23",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-24",
+          "label": "Unit 24 · Public health",
+          "code": "24",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Building positive relationships in health and social care",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Equality, diversity and rights in health and social care",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Health, safety and security in health and social care",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Anatomy and physiology for health and social care",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Infection control",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Supporting people with learning disabilities",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Nutrition for health",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Sexual health, reproduction and early development stages",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "The impact of long-term physiological conditions",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Supporting people with dementia",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Supporting people with mental health conditions",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "22",
+          "title": "Psychology for health and social care",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "23",
+          "title": "Sociology for health and social care",
+          "assessedIn": [
+            "unit-23"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "24",
+          "title": "Public health",
+          "assessedIn": [
+            "unit-24"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7060/8 · 360 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 not funded; 2026/27 not funded; 2027/28 not funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "To achieve this qualification, learners must complete a minimum of 360 GLH. They must achieve the four mandatory units totalling 270 GLH and optional units totalling a minimum of 90 GLH. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (minimum of 90 GLH): 05, 09, 10, 13, 14, 16, 17, 22, 23, 24."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/344850-centre-handbook-certificates.pdf#page=11"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05832",
+      "name": "OCR Level 3 Cambridge Technical Foundation Diploma in Health and Social Care",
+      "code": "05832",
+      "summary": "This 540-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Building positive relationships in health and social care",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Equality, diversity and rights in health and social care",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Health, safety and security in health and social care",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Anatomy and physiology for health and social care",
+          "code": "04",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Infection control",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Safeguarding",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Supporting people with learning disabilities",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Nutrition for health",
+          "code": "10",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Sexual health, reproduction and early development stages",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · The impact of long-term physiological conditions",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "OCR-set assignment assessed by the centre and externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Supporting people with dementia",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Supporting people with mental health conditions",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Caring for older people",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · Principles of youth work practice",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-21",
+          "label": "Unit 21 · Looked after children and young people",
+          "code": "21",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Psychology for health and social care",
+          "code": "22",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-23",
+          "label": "Unit 23 · Sociology for health and social care",
+          "code": "23",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-24",
+          "label": "Unit 24 · Public health",
+          "code": "24",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Building positive relationships in health and social care",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Equality, diversity and rights in health and social care",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Health, safety and security in health and social care",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Anatomy and physiology for health and social care",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Infection control",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "07",
+          "title": "Safeguarding",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "09",
+          "title": "Supporting people with learning disabilities",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Nutrition for health",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Sexual health, reproduction and early development stages",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "The impact of long-term physiological conditions",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "16",
+          "title": "Supporting people with dementia",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Supporting people with mental health conditions",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "18",
+          "title": "Caring for older people",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "Principles of youth work practice",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "21",
+          "title": "Looked after children and young people",
+          "assessedIn": [
+            "unit-21"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "22",
+          "title": "Psychology for health and social care",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "23",
+          "title": "Sociology for health and social care",
+          "assessedIn": [
+            "unit-23"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "24",
+          "title": "Public health",
+          "assessedIn": [
+            "unit-24"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7061/X · 540 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 not funded; 2026/27 not funded; 2027/28 not funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "To achieve this qualification, learners must achieve a total of 9 or 10 units consisting of 7 mandatory units and 2 or 3 optional units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (minimum of 90 GLH): 09, 10, 13, 16, 17, 18, 20, 21, 22, 23, 24."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/344851-centre-handbook-diplomas.pdf#page=8"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05833",
+      "name": "OCR Level 3 Cambridge Technical Diploma in Health and Social Care",
+      "code": "05833",
+      "summary": "This 720-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Building positive relationships in health and social care",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Equality, diversity and rights in health and social care",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Health, safety and security in health and social care",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Anatomy and physiology for health and social care",
+          "code": "04",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Infection control",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Personalisation and a person-centred approach to care",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Safeguarding",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Creativity and activity for children and young people",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Supporting people with learning disabilities",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Nutrition for health",
+          "code": "10",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Career planning for health and social care",
+          "code": "11",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Promote positive behaviour",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "OCR-set assignment assessed by the centre and externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Sexual health, reproduction and early development stages",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · The impact of long-term physiological conditions",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "OCR-set assignment assessed by the centre and externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Promoting health and wellbeing",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Supporting people with dementia",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Supporting people with mental health conditions",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Caring for older people",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · Creativity and activity for adults",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · Principles of youth work practice",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-21",
+          "label": "Unit 21 · Looked after children and young people",
+          "code": "21",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Psychology for health and social care",
+          "code": "22",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-23",
+          "label": "Unit 23 · Sociology for health and social care",
+          "code": "23",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-24",
+          "label": "Unit 24 · Public health",
+          "code": "24",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Building positive relationships in health and social care",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Equality, diversity and rights in health and social care",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Health, safety and security in health and social care",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Anatomy and physiology for health and social care",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Infection control",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "06",
+          "title": "Personalisation and a person-centred approach to care",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "07",
+          "title": "Safeguarding",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "08",
+          "title": "Creativity and activity for children and young people",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Supporting people with learning disabilities",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Nutrition for health",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "Career planning for health and social care",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "12",
+          "title": "Promote positive behaviour",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Sexual health, reproduction and early development stages",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "The impact of long-term physiological conditions",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "15",
+          "title": "Promoting health and wellbeing",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Supporting people with dementia",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Supporting people with mental health conditions",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "18",
+          "title": "Caring for older people",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "Creativity and activity for adults",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "Principles of youth work practice",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "21",
+          "title": "Looked after children and young people",
+          "assessedIn": [
+            "unit-21"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "22",
+          "title": "Psychology for health and social care",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "23",
+          "title": "Sociology for health and social care",
+          "assessedIn": [
+            "unit-23"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "24",
+          "title": "Public health",
+          "assessedIn": [
+            "unit-24"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7062/1 · 720 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 funded; 2026/27 funded; 2027/28 funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "To achieve this qualification, learners must complete a total of 12 or 13 units consisting of 7 mandatory units and a minimum of 1 core optional unit and the remaining units from the core/optional units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Core units (minimum of 60 GLH): 12, 14."
+            },
+            {
+              "text": "Optional units (150 - 210 GLH needed): 08, 09, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/344851-centre-handbook-diplomas.pdf#page=11"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05871",
+      "name": "OCR Level 3 Cambridge Technical Extended Diploma in Health and Social Care",
+      "code": "05871",
+      "summary": "This 1080-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Building positive relationships in health and social care",
+          "code": "01",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Equality, diversity and rights in health and social care",
+          "code": "02",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Health, safety and security in health and social care",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Anatomy and physiology for health and social care",
+          "code": "04",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 120,
+          "marks": 100
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Infection control",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Personalisation and a person-centred approach to care",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Safeguarding",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Creativity and activity for children and young people",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Supporting people with learning disabilities",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Nutrition for health",
+          "code": "10",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Career planning for health and social care",
+          "code": "11",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Promote positive behaviour",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "OCR-set assignment assessed by the centre and externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Sexual health, reproduction and early development stages",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · The impact of long-term physiological conditions",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "OCR-set assignment assessed by the centre and externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Promoting health and wellbeing",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Supporting people with dementia",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Supporting people with mental health conditions",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Caring for older people",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · Creativity and activity for adults",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · Principles of youth work practice",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-21",
+          "label": "Unit 21 · Looked after children and young people",
+          "code": "21",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Psychology for health and social care",
+          "code": "22",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-23",
+          "label": "Unit 23 · Sociology for health and social care",
+          "code": "23",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-24",
+          "label": "Unit 24 · Public health",
+          "code": "24",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-25",
+          "label": "Unit 25 · Research methods in health, social care and childcare",
+          "code": "25",
+          "weight": "120 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Building positive relationships in health and social care",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Equality, diversity and rights in health and social care",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Health, safety and security in health and social care",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Anatomy and physiology for health and social care",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "05",
+          "title": "Infection control",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "06",
+          "title": "Personalisation and a person-centred approach to care",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "07",
+          "title": "Safeguarding",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "08",
+          "title": "Creativity and activity for children and young people",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Supporting people with learning disabilities",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Nutrition for health",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "Career planning for health and social care",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "12",
+          "title": "Promote positive behaviour",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "13",
+          "title": "Sexual health, reproduction and early development stages",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "The impact of long-term physiological conditions",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "15",
+          "title": "Promoting health and wellbeing",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Supporting people with dementia",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Supporting people with mental health conditions",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "18",
+          "title": "Caring for older people",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "Creativity and activity for adults",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "Principles of youth work practice",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "21",
+          "title": "Looked after children and young people",
+          "assessedIn": [
+            "unit-21"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "22",
+          "title": "Psychology for health and social care",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "23",
+          "title": "Sociology for health and social care",
+          "assessedIn": [
+            "unit-23"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "24",
+          "title": "Public health",
+          "assessedIn": [
+            "unit-24"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "25",
+          "title": "Research methods in health, social care and childcare",
+          "assessedIn": [
+            "unit-25"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0381/5 · 1080 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 funded; 2026/27 funded; 2027/28 funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 17 or 18 units consisting of 10 mandatory units and the remaining units from the optional units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (minimum of 390 GLH): 08, 09, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/344851-centre-handbook-diplomas.pdf#page=15"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/health-and-social-care/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    }
+  ],
+  "level-3/information-technology-cambridge-technicals/ocr": [
+    {
+      "id": "ocr-ct-05838",
+      "name": "OCR Level 3 Cambridge Technical Certificate in IT",
+      "code": "05838",
+      "summary": "This 180-GLH qualification is assessed through external assessments.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Fundamentals of IT",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Global information",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Fundamentals of IT",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Global information",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7097/9 · 180 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 not funded; 2026/27 not funded; 2027/28 not funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of two mandatory units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258714-centre-handbook-certificates.pdf#page=8"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05839",
+      "name": "OCR Level 3 Cambridge Technical Extended Certificate in IT",
+      "code": "05839",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Fundamentals of IT",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Global information",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Cyber security",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 60,
+          "marks": 60
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Project management",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Product development",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Systems analysis and design",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Internet of Everything",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Fundamentals of IT",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Global information",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Cyber security",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "08",
+          "title": "Project management",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Product development",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "Systems analysis and design",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Internet of Everything",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7098/0 · 360 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 not funded; 2026/27 not funded; 2027/28 not funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of five units consisting of three mandatory units and two optional units. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Optional units (120 GLH needed): 08, 09, 11, 17."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258714-centre-handbook-certificates.pdf#page=10"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05840",
+      "name": "OCR Level 3 Cambridge Technical Introductory Diploma in IT",
+      "code": "05840",
+      "summary": "This 360-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Fundamentals of IT",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Global information",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Cyber security",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Available as a choice; follow the rules for your pathway.",
+          "minutes": 60,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Computer networks",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in IT Infrastructure Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Virtual and augmented reality",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Emerging Digital Technology Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Application design",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Application Developer. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Data analysis and design",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Data Analyst. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Project management",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Product development",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Business computing",
+          "code": "10",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Systems analysis and design",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Mobile technology",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Social media and digital marketing",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Software engineering for business",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Games design and prototyping",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Developing a Smarter Planet",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Internet of Everything",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Computer systems - hardware",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · Computer systems - software",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · IT technical support",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-21",
+          "label": "Unit 21 · Web design and prototyping",
+          "code": "21",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Big data analytics",
+          "code": "22",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Fundamentals of IT",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Global information",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Cyber security",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "04",
+          "title": "Computer networks",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory in IT Infrastructure Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "05",
+          "title": "Virtual and augmented reality",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Emerging Digital Technology Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Application design",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory in Application Developer. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "07",
+          "title": "Data analysis and design",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Data Analyst. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "08",
+          "title": "Project management",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Product development",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Business computing",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "Systems analysis and design",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "12",
+          "title": "Mobile technology",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Social media and digital marketing",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "Software engineering for business",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "15",
+          "title": "Games design and prototyping",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Developing a Smarter Planet",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Internet of Everything",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "18",
+          "title": "Computer systems - hardware",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "Computer systems - software",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "IT technical support",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "21",
+          "title": "Web design and prototyping",
+          "assessedIn": [
+            "unit-21"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "22",
+          "title": "Big data analytics",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7099/2 · 360 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 not funded; 2026/27 not funded; 2027/28 not funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 5 units consisting of 2 mandatory examined units and 3 further units. The choice of units will depend on the specialist pathway selected. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "IT Infrastructure Technician · Mandatory units: 01, 02, 04."
+            },
+            {
+              "text": "IT Infrastructure Technician · Optional units: 03, 08, 09, 11, 12, 16, 17, 18, 19, 20."
+            },
+            {
+              "text": "Data Analyst · Mandatory units: 01, 02, 07."
+            },
+            {
+              "text": "Data Analyst · Optional units: 03, 08, 09, 10, 11, 13, 14, 17, 22."
+            },
+            {
+              "text": "Emerging Digital Technology Practitioner · Mandatory units: 01, 02, 05."
+            },
+            {
+              "text": "Emerging Digital Technology Practitioner · Optional units: 03, 08, 09, 11, 12, 13, 16, 17, 18, 19, 22."
+            },
+            {
+              "text": "Application Developer · Mandatory units: 01, 02, 06."
+            },
+            {
+              "text": "Application Developer · Optional units: 03, 08, 09, 12, 13, 14, 15, 17, 21, 22."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258715-centre-handbook-diplomas.pdf#page=8"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "IT Infrastructure Technician"
+            },
+            {
+              "code": "2",
+              "title": "Data Analyst"
+            },
+            {
+              "code": "3",
+              "title": "Emerging Digital Technology Practitioner"
+            },
+            {
+              "code": "4",
+              "title": "Application Developer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05841",
+      "name": "OCR Level 3 Cambridge Technical Foundation Diploma in IT",
+      "code": "05841",
+      "summary": "This 540-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Fundamentals of IT",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Global information",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Cyber security",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Available as a choice; follow the rules for your pathway.",
+          "minutes": 60,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Computer networks",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in IT Infrastructure Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Virtual and augmented reality",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Emerging Digital Technology Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Application design",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Application Developer. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Data analysis and design",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Data Analyst. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Project management",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Product development",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Business computing",
+          "code": "10",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Systems analysis and design",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Mobile technology",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Social media and digital marketing",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Software engineering for business",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Games design and prototyping",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Developing a Smarter Planet",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Internet of Everything",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Computer systems - hardware",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · Computer systems - software",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · IT technical support",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-21",
+          "label": "Unit 21 · Web design and prototyping",
+          "code": "21",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Big data analytics",
+          "code": "22",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Fundamentals of IT",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Global information",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Cyber security",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "04",
+          "title": "Computer networks",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory in IT Infrastructure Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "05",
+          "title": "Virtual and augmented reality",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Emerging Digital Technology Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Application design",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory in Application Developer. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "07",
+          "title": "Data analysis and design",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Data Analyst. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "08",
+          "title": "Project management",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Product development",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Business computing",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "Systems analysis and design",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "12",
+          "title": "Mobile technology",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Social media and digital marketing",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "Software engineering for business",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "15",
+          "title": "Games design and prototyping",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Developing a Smarter Planet",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Internet of Everything",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "18",
+          "title": "Computer systems - hardware",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "Computer systems - software",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "IT technical support",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "21",
+          "title": "Web design and prototyping",
+          "assessedIn": [
+            "unit-21"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "22",
+          "title": "Big data analytics",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7100/5 · 540 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 not funded; 2026/27 not funded; 2027/28 not funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 8 units consisting of 2 mandatory examined units and 6 further units. The choice of units will depend on the specialist pathway selected. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "IT Infrastructure Technician · Mandatory units: 01, 02, 04."
+            },
+            {
+              "text": "IT Infrastructure Technician · Optional units: 03, 08, 09, 11, 12, 16, 17, 18, 19, 20."
+            },
+            {
+              "text": "Emerging Digital Technology Practitioner · Mandatory units: 01, 02, 05."
+            },
+            {
+              "text": "Emerging Digital Technology Practitioner · Optional units: 03, 08, 09, 11, 12, 13, 16, 17, 18, 19, 22."
+            },
+            {
+              "text": "Data Analyst · Mandatory units: 01, 02, 07."
+            },
+            {
+              "text": "Data Analyst · Optional units: 03, 08, 09, 10, 11, 13, 14, 17, 22."
+            },
+            {
+              "text": "Application Developer · Mandatory units: 01, 02, 06."
+            },
+            {
+              "text": "Application Developer · Optional units: 03, 08, 09, 12, 13, 14, 15, 17, 21, 22."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258715-centre-handbook-diplomas.pdf#page=12"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "IT Infrastructure Technician"
+            },
+            {
+              "code": "2",
+              "title": "Emerging Digital Technology Practitioner"
+            },
+            {
+              "code": "3",
+              "title": "Data Analyst"
+            },
+            {
+              "code": "4",
+              "title": "Application Developer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05842",
+      "name": "OCR Level 3 Cambridge Technical Diploma in IT",
+      "code": "05842",
+      "summary": "This 720-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Fundamentals of IT",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Global information",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Cyber security",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 60,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Computer networks",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in IT Infrastructure Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Virtual and augmented reality",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Emerging Digital Technology Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Application design",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Application Developer. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Data analysis and design",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Data Analyst. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Project management",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Product development",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Business computing",
+          "code": "10",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Systems analysis and design",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Mobile technology",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Social media and digital marketing",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Software engineering for business",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Games design and prototyping",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Developing a Smarter Planet",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Internet of Everything",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Computer systems - hardware",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · Computer systems - software",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · IT technical support",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-21",
+          "label": "Unit 21 · Web design and prototyping",
+          "code": "21",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Big data analytics",
+          "code": "22",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Fundamentals of IT",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Global information",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Cyber security",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Computer networks",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory in IT Infrastructure Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "05",
+          "title": "Virtual and augmented reality",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Emerging Digital Technology Practitioner. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Application design",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory in Application Developer. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "07",
+          "title": "Data analysis and design",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Data Analyst. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "08",
+          "title": "Project management",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Product development",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Business computing",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "Systems analysis and design",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "12",
+          "title": "Mobile technology",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Social media and digital marketing",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "Software engineering for business",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "15",
+          "title": "Games design and prototyping",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Developing a Smarter Planet",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Internet of Everything",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "18",
+          "title": "Computer systems - hardware",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "Computer systems - software",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "IT technical support",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "21",
+          "title": "Web design and prototyping",
+          "assessedIn": [
+            "unit-21"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "22",
+          "title": "Big data analytics",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "601/7101/7 · 720 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 funded; 2026/27 funded; 2027/28 funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 11 units consisting of 3 mandatory examined units and 8 further units. The choice of units will depend on the specialist pathway selected. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "IT Infrastructure Technician · Mandatory units: 01, 02, 03, 04."
+            },
+            {
+              "text": "IT Infrastructure Technician · Optional units: 08, 09, 11, 12, 16, 17, 18, 19, 20."
+            },
+            {
+              "text": "Emerging Digital Technology Practitioner · Mandatory units: 01, 02, 03, 05."
+            },
+            {
+              "text": "Emerging Digital Technology Practitioner · Optional units: 08, 09, 11, 12, 13, 16, 17, 18, 19, 22."
+            },
+            {
+              "text": "Data Analyst · Mandatory units: 01, 02, 03, 07."
+            },
+            {
+              "text": "Data Analyst · Optional units: 08, 09, 10, 11, 13, 14, 17, 22."
+            },
+            {
+              "text": "Application Developer · Mandatory units: 01, 02, 03, 06."
+            },
+            {
+              "text": "Application Developer · Optional units: 08, 09, 12, 13, 14, 15, 17, 21, 22."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258715-centre-handbook-diplomas.pdf#page=16"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "IT Infrastructure Technician"
+            },
+            {
+              "code": "2",
+              "title": "Emerging Digital Technology Practitioner"
+            },
+            {
+              "code": "3",
+              "title": "Data Analyst"
+            },
+            {
+              "code": "4",
+              "title": "Application Developer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-ct-05877",
+      "name": "OCR Level 3 Cambridge Technical Extended Diploma in IT",
+      "code": "05877",
+      "summary": "This 1080-GLH qualification is assessed through externally assessed and centre-assessed units.",
+      "assessments": [
+        {
+          "id": "unit-01",
+          "label": "Unit 01 · Fundamentals of IT",
+          "code": "01",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-02",
+          "label": "Unit 02 · Global information",
+          "code": "02",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "unit-03",
+          "label": "Unit 03 · Cyber security",
+          "code": "03",
+          "weight": "60 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 60,
+          "marks": 60
+        },
+        {
+          "id": "unit-04",
+          "label": "Unit 04 · Computer networks",
+          "code": "04",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-05",
+          "label": "Unit 05 · Virtual and augmented reality",
+          "code": "05",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Digital Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-06",
+          "label": "Unit 06 · Application design",
+          "code": "06",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Application Data Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-07",
+          "label": "Unit 07 · Data analysis and design",
+          "code": "07",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory in Application Data Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "id": "unit-08",
+          "label": "Unit 08 · Project management",
+          "code": "08",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-09",
+          "label": "Unit 09 · Product development",
+          "code": "09",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-10",
+          "label": "Unit 10 · Business computing",
+          "code": "10",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-11",
+          "label": "Unit 11 · Systems analysis and design",
+          "code": "11",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-12",
+          "label": "Unit 12 · Mobile technology",
+          "code": "12",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-13",
+          "label": "Unit 13 · Social media and digital marketing",
+          "code": "13",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-14",
+          "label": "Unit 14 · Software engineering for business",
+          "code": "14",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-15",
+          "label": "Unit 15 · Games design and prototyping",
+          "code": "15",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-16",
+          "label": "Unit 16 · Developing a Smarter Planet",
+          "code": "16",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-17",
+          "label": "Unit 17 · Internet of Everything",
+          "code": "17",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-18",
+          "label": "Unit 18 · Computer systems - hardware",
+          "code": "18",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-19",
+          "label": "Unit 19 · Computer systems - software",
+          "code": "19",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-20",
+          "label": "Unit 20 · IT technical support",
+          "code": "20",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-21",
+          "label": "Unit 21 · Web design and prototyping",
+          "code": "21",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-22",
+          "label": "Unit 22 · Big data analytics",
+          "code": "22",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-23",
+          "label": "Unit 23 · Cognitive computing",
+          "code": "23",
+          "weight": "30 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "id": "unit-24",
+          "label": "Unit 24 · Enterprise computing",
+          "code": "24",
+          "weight": "60 GLH",
+          "summary": "Centre-assessed work, externally moderated by OCR. Mandatory for this qualification size."
+        },
+        {
+          "id": "unit-cc",
+          "label": "Unit CC · Cloud technology",
+          "code": "CC",
+          "weight": "90 GLH",
+          "summary": "External examination set and marked by OCR. Mandatory for this qualification size.",
+          "minutes": 90,
+          "marks": 70
+        }
+      ],
+      "topics": [
+        {
+          "number": "01",
+          "title": "Fundamentals of IT",
+          "assessedIn": [
+            "unit-01"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "02",
+          "title": "Global information",
+          "assessedIn": [
+            "unit-02"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "03",
+          "title": "Cyber security",
+          "assessedIn": [
+            "unit-03"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "04",
+          "title": "Computer networks",
+          "assessedIn": [
+            "unit-04"
+          ],
+          "note": "Mandatory in Digital Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "05",
+          "title": "Virtual and augmented reality",
+          "assessedIn": [
+            "unit-05"
+          ],
+          "note": "Mandatory in Digital Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "06",
+          "title": "Application design",
+          "assessedIn": [
+            "unit-06"
+          ],
+          "note": "Mandatory in Application Data Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "07",
+          "title": "Data analysis and design",
+          "assessedIn": [
+            "unit-07"
+          ],
+          "note": "Mandatory in Application Data Technician. Eligibility elsewhere depends on the pathway."
+        },
+        {
+          "number": "08",
+          "title": "Project management",
+          "assessedIn": [
+            "unit-08"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "09",
+          "title": "Product development",
+          "assessedIn": [
+            "unit-09"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "10",
+          "title": "Business computing",
+          "assessedIn": [
+            "unit-10"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "11",
+          "title": "Systems analysis and design",
+          "assessedIn": [
+            "unit-11"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "12",
+          "title": "Mobile technology",
+          "assessedIn": [
+            "unit-12"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "13",
+          "title": "Social media and digital marketing",
+          "assessedIn": [
+            "unit-13"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "14",
+          "title": "Software engineering for business",
+          "assessedIn": [
+            "unit-14"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "15",
+          "title": "Games design and prototyping",
+          "assessedIn": [
+            "unit-15"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "16",
+          "title": "Developing a Smarter Planet",
+          "assessedIn": [
+            "unit-16"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "17",
+          "title": "Internet of Everything",
+          "assessedIn": [
+            "unit-17"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "18",
+          "title": "Computer systems - hardware",
+          "assessedIn": [
+            "unit-18"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "19",
+          "title": "Computer systems - software",
+          "assessedIn": [
+            "unit-19"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "20",
+          "title": "IT technical support",
+          "assessedIn": [
+            "unit-20"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "21",
+          "title": "Web design and prototyping",
+          "assessedIn": [
+            "unit-21"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "22",
+          "title": "Big data analytics",
+          "assessedIn": [
+            "unit-22"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "23",
+          "title": "Cognitive computing",
+          "assessedIn": [
+            "unit-23"
+          ],
+          "note": "Available as a choice; follow the rules for your pathway."
+        },
+        {
+          "number": "24",
+          "title": "Enterprise computing",
+          "assessedIn": [
+            "unit-24"
+          ],
+          "note": "Mandatory for this qualification size."
+        },
+        {
+          "number": "CC",
+          "title": "Cloud technology",
+          "assessedIn": [
+            "unit-cc"
+          ],
+          "note": "Mandatory for this qualification size."
+        }
+      ],
+      "topicNote": "Each assessment maps to its own unit. The list includes allowed options across pathways, not assessments every learner must take. Check the handbook for restrictions or substitutions.",
+      "requirements": [
+        {
+          "label": "Qualification identity",
+          "text": "603/0309/8 · 1080 guided learning hours · first registration 01/09/2016."
+        },
+        {
+          "label": "New-cohort funding",
+          "text": "England (16–19) new starts: 2025/26 funded; 2026/27 funded; 2027/28 not funded. This funding position is not an OCR registration or final certification deadline."
+        },
+        {
+          "label": "Board availability",
+          "text": "OCR extended this suite to allow first teaching in September 2027. The review date is 31 December 2027, not a final certification date. The typical Wales designation for eligible qualifications allows a final start by 31 December 2027 and certification by 31 December 2029; confirm your exact centre and qualification approval."
+        },
+        {
+          "label": "Combination rules",
+          "text": "Learners must achieve a total of 17 units consisting of four mandatory examined units and 13 further units. The choice of units will depend on the specialist pathway selected. Only your registered combination counts; guided learning hours (GLH) indicate size, not a percentage weighting.",
+          "items": [
+            {
+              "text": "Digital Technician · Mandatory units: 01, 02, 03, 04, 05, 24, CC."
+            },
+            {
+              "text": "Digital Technician · Optional units (minimum of 570 GLH): 08, 09, 11, 12, 13, 16, 17, 18, 19, 20, 22, 23."
+            },
+            {
+              "text": "Application Data Technician · Mandatory units: 01, 02, 03, 06, 07, 24, CC."
+            },
+            {
+              "text": "Application Data Technician · Optional units (minimum of 570 GLH): 08, 09, 10, 11, 12, 13, 14, 15, 17, 21, 22, 23."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OCR centre handbook · qualification size, assessment and rules of combination",
+          "href": "https://www.ocr.org.uk/Images/258715-centre-handbook-diplomas.pdf#page=21"
+        },
+        {
+          "label": "OCR unit specifications and pathway chooser",
+          "href": "https://www.ocr.org.uk/qualifications/cambridge-technicals/information-technology/units/"
+        },
+        {
+          "label": "OCR England funding table by qualification size",
+          "href": "https://www.ocr.org.uk/Images/729118-level-3-cambridge-technicals-and-aaq-funding-guide-for-england.pdf"
+        },
+        {
+          "label": "OCR 23 November 2026 suite extension and Wales dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-technicals-2016-extended-765118/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Specialist pathways",
+          "intro": "Choose one route offered by your centre and follow that route’s handbook rules. The options below are OCR’s published pathway names.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Digital Technician"
+            },
+            {
+              "code": "2",
+              "title": "Application Data Technician"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

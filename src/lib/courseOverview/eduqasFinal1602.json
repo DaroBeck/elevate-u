@@ -1,0 +1,4302 @@
+{
+  "as-level/art-and-design/eduqas": [
+    {
+      "id": "eduqas-b650qs",
+      "name": "Eduqas AS Level Art & Design · Art, Craft and Design",
+      "code": "B650QS",
+      "summary": "One portfolio-based assessment using the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Creative Enquiry",
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Submit an extended exploratory portfolio and outcomes combining critical, practical and theoretical work."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Art, Craft and Design",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/aewd1o5u/eduqas-as-art-and-design-spec-from-2015.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-b651qs",
+      "name": "Eduqas AS Level Art & Design · Fine Art",
+      "code": "B651QS",
+      "summary": "One portfolio-based assessment using the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Creative Enquiry",
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Submit an extended exploratory portfolio and outcomes combining critical, practical and theoretical work."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fine Art",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/aewd1o5u/eduqas-as-art-and-design-spec-from-2015.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-b652qs",
+      "name": "Eduqas AS Level Art & Design · Critical and Contextual Studies",
+      "code": "B652QS",
+      "summary": "One portfolio-based assessment using the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Creative Enquiry",
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Submit an extended exploratory portfolio and outcomes combining critical, practical and theoretical work."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Critical and Contextual Studies",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/aewd1o5u/eduqas-as-art-and-design-spec-from-2015.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-b653qs",
+      "name": "Eduqas AS Level Art & Design · Textile Design",
+      "code": "B653QS",
+      "summary": "One portfolio-based assessment using the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Creative Enquiry",
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Submit an extended exploratory portfolio and outcomes combining critical, practical and theoretical work."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Textile Design",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/aewd1o5u/eduqas-as-art-and-design-spec-from-2015.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-b654qs",
+      "name": "Eduqas AS Level Art & Design · Graphic Communication",
+      "code": "B654QS",
+      "summary": "One portfolio-based assessment using the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Creative Enquiry",
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Submit an extended exploratory portfolio and outcomes combining critical, practical and theoretical work."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Graphic Communication",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/aewd1o5u/eduqas-as-art-and-design-spec-from-2015.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-b655qs",
+      "name": "Eduqas AS Level Art & Design · Three-Dimensional Design",
+      "code": "B655QS",
+      "summary": "One portfolio-based assessment using the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Creative Enquiry",
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Submit an extended exploratory portfolio and outcomes combining critical, practical and theoretical work."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Three-Dimensional Design",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/aewd1o5u/eduqas-as-art-and-design-spec-from-2015.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-b656qs",
+      "name": "Eduqas AS Level Art & Design · Photography",
+      "code": "B656QS",
+      "summary": "One portfolio-based assessment using the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Creative Enquiry",
+          "marks": 100,
+          "weight": "100%",
+          "summary": "Submit an extended exploratory portfolio and outcomes combining critical, practical and theoretical work."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Photography",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/aewd1o5u/eduqas-as-art-and-design-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/design-and-technology/eduqas": [
+    {
+      "id": "eduqas-b601qs",
+      "name": "Eduqas AS Level Design & Technology · Fashion and Textiles",
+      "code": "B601QS",
+      "summary": "Choose the same endorsement for the written and practical components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Design and Technology in the 21st Century",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Apply technical, designing and making principles in your chosen endorsement."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Design and Make Task",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Investigate a design opportunity, make a prototype and evaluate outcomes. Approximately 40 hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core technical principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Designing and making principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Specialist materials and processes: Fashion and Textiles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Identifying a need",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing, making, testing and evaluating a prototype",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the official assessment brief and coursework rules for Fashion and Textiles. The endorsement applies to both components."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/up1dayoj/eduqas-as-d-t-spec-from-2017-e-220319.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-b602qs",
+      "name": "Eduqas AS Level Design & Technology · Product Design",
+      "code": "B602QS",
+      "summary": "Choose the same endorsement for the written and practical components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Design and Technology in the 21st Century",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Apply technical, designing and making principles in your chosen endorsement."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Design and Make Task",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Investigate a design opportunity, make a prototype and evaluate outcomes. Approximately 40 hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core technical principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Designing and making principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Specialist materials and processes: Product Design",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Identifying a need",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing, making, testing and evaluating a prototype",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the official assessment brief and coursework rules for Product Design. The endorsement applies to both components."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/up1dayoj/eduqas-as-d-t-spec-from-2017-e-220319.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/art-and-design/eduqas": [
+    {
+      "id": "eduqas-a650qs",
+      "name": "Eduqas A Level Art & Design · Art, Craft and Design",
+      "code": "A650QS",
+      "summary": "Both coursework components use common assessment objectives for the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Make a sustained project/portfolio with practical and theoretical work, outcomes and at least 1,000 written words."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 900,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Prepare from a set starting point, then resolve your ideas in 15 supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Art, Craft and Design",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/a3ndenvr/eduqas-a-level-art-and-design-spec-from-2015-e-090119.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-a651qs",
+      "name": "Eduqas A Level Art & Design · Fine Art",
+      "code": "A651QS",
+      "summary": "Both coursework components use common assessment objectives for the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Make a sustained project/portfolio with practical and theoretical work, outcomes and at least 1,000 written words."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 900,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Prepare from a set starting point, then resolve your ideas in 15 supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fine Art",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/a3ndenvr/eduqas-a-level-art-and-design-spec-from-2015-e-090119.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-a652qs",
+      "name": "Eduqas A Level Art & Design · Critical and Contextual Studies",
+      "code": "A652QS",
+      "summary": "Both coursework components use common assessment objectives for the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Make a sustained project/portfolio with practical and theoretical work, outcomes and at least 1,000 written words."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 900,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Prepare from a set starting point, then resolve your ideas in 15 supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Critical and Contextual Studies",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/a3ndenvr/eduqas-a-level-art-and-design-spec-from-2015-e-090119.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-a653qs",
+      "name": "Eduqas A Level Art & Design · Textile Design",
+      "code": "A653QS",
+      "summary": "Both coursework components use common assessment objectives for the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Make a sustained project/portfolio with practical and theoretical work, outcomes and at least 1,000 written words."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 900,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Prepare from a set starting point, then resolve your ideas in 15 supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Textile Design",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/a3ndenvr/eduqas-a-level-art-and-design-spec-from-2015-e-090119.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-a654qs",
+      "name": "Eduqas A Level Art & Design · Graphic Communication",
+      "code": "A654QS",
+      "summary": "Both coursework components use common assessment objectives for the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Make a sustained project/portfolio with practical and theoretical work, outcomes and at least 1,000 written words."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 900,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Prepare from a set starting point, then resolve your ideas in 15 supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Graphic Communication",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/a3ndenvr/eduqas-a-level-art-and-design-spec-from-2015-e-090119.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-a655qs",
+      "name": "Eduqas A Level Art & Design · Three-Dimensional Design",
+      "code": "A655QS",
+      "summary": "Both coursework components use common assessment objectives for the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Make a sustained project/portfolio with practical and theoretical work, outcomes and at least 1,000 written words."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 900,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Prepare from a set starting point, then resolve your ideas in 15 supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Three-Dimensional Design",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/a3ndenvr/eduqas-a-level-art-and-design-spec-from-2015-e-090119.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-a656qs",
+      "name": "Eduqas A Level Art & Design · Photography",
+      "code": "A656QS",
+      "summary": "Both coursework components use common assessment objectives for the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Personal Investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Make a sustained project/portfolio with practical and theoretical work, outcomes and at least 1,000 written words."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 900,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Prepare from a set starting point, then resolve your ideas in 15 supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Photography",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing ideas through investigation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Exploring media and refining work",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Recording and evaluating",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Presenting a personal response",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Centre assessment",
+          "text": "Your centre assesses the work and the board moderates it. Follow the chosen title’s requirements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/a3ndenvr/eduqas-a-level-art-and-design-spec-from-2015-e-090119.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/design-and-technology/eduqas": [
+    {
+      "id": "eduqas-a601qs",
+      "name": "Eduqas A Level Design & Technology · Fashion and Textiles",
+      "code": "A601QS",
+      "summary": "Choose the same endorsement for the written and practical components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Design and Technology in the 21st Century",
+          "minutes": 180,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Apply technical, designing and making principles in your chosen endorsement."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Design and Make Project",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Investigate a design opportunity, make a prototype and evaluate outcomes. Approximately 80 hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core technical principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Designing and making principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Specialist materials and processes: Fashion and Textiles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Identifying a need",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing, making, testing and evaluating a prototype",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the official assessment brief and coursework rules for Fashion and Textiles. The endorsement applies to both components."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/kclpvixc/a-level-design-and-technology-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-a602qs",
+      "name": "Eduqas A Level Design & Technology · Product Design",
+      "code": "A602QS",
+      "summary": "Choose the same endorsement for the written and practical components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Design and Technology in the 21st Century",
+          "minutes": 180,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Apply technical, designing and making principles in your chosen endorsement."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Design and Make Project",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Investigate a design opportunity, make a prototype and evaluate outcomes. Approximately 80 hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core technical principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Designing and making principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Specialist materials and processes: Product Design",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Identifying a need",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Developing, making, testing and evaluating a prototype",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Endorsement",
+          "text": "Follow the official assessment brief and coursework rules for Product Design. The endorsement applies to both components."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/kclpvixc/a-level-design-and-technology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/drama-and-theatre/eduqas": [
+    {
+      "id": "eduqas-b690qs",
+      "name": "Eduqas AS Level Drama & Theatre",
+      "code": "B690QS",
+      "summary": "One centre-assessed performance workshop and one written exam.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Performance Workshop",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Realise two extracts in different contexts, one reinterpreted using practitioner or company methods. Submit logs for both, and evaluate the reinterpretation."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Text in Context",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Answer on a prescribed play, using the set-text list for the correct series."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Performance/design of extracts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Practitioner-inspired reinterpretation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Logs and evaluation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Prescribed play, contexts and interpretation as theatre",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Performance role",
+          "text": "Choose acting or design and realise both pieces. The centre assesses the work; Eduqas moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/4fyb0ikx/eduqas-as-drama-spec-from-2016-e-270826.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/drama-and-theatre/eduqas": [
+    {
+      "id": "eduqas-a690qs",
+      "name": "Eduqas A Level Drama & Theatre",
+      "code": "A690QS",
+      "summary": "Two practical assessments which together count for 60%, plus a written exam.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Theatre Workshop",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Develop and realise a reinterpretation of a published extract; submit a creative log."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Text in Action",
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Realise one devised piece and one contrasting scripted extract for a visiting examiner, then submit a process and evaluation report."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Text in Performance",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Answer on your Section A and B set works and the required Section C text/extract."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Practitioner techniques and reinterpretation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Creative log and realisation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Devised work and contrasting script",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Process and evaluation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Prescribed texts in performance",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Reading and responding to a pre-released extract",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Performance role",
+          "text": "Choose acting or design. Component 2 uses a different practitioner or company from Component 1; design there also requires a presentation."
+        },
+        {
+          "label": "Set texts from 2027",
+          "text": "Check the Section A and B lists for your series. The 2027 edition names The Book of Dust – La Belle Sauvage for Section C; the selected extract is released in March."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/wuldiact/eduqas-a-level-drama-spec-from-2016-e-27082.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-language-and-literature/eduqas": [
+    {
+      "id": "eduqas-b710qs",
+      "name": "Eduqas AS Level English Language and Literature",
+      "code": "B710QS",
+      "summary": "Two written papers combining linguistic and literary analysis. No coursework.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Comparative Analysis and Creative Writing",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Compare anthology poetry with an unseen text; complete two creative tasks and a commentary."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Drama and Non-literary Texts",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Write on prescribed post-1900 drama and a prescribed non-literary text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pre-1914 poetry and unseen comparison",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Spoken language",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Creative writing and commentary",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Post-1900 drama",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Non-literary text study",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Text access",
+          "text": "Component 1 poetry comparison is closed book. Component 2 is open book using clean copies of the prescribed editions."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/hgrigfg5/eduqas-as-english-lang-and-lit-spec-from-2015-e.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language-and-literature/eduqas": [
+    {
+      "id": "eduqas-a710qs",
+      "name": "Eduqas A Level English Language and Literature",
+      "code": "A710QS",
+      "summary": "Three written papers and a coursework genre-study folder.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Poetry and Prose",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "30%",
+          "summary": "Analyse prescribed anthology poetry and prose. Open book with clean copies."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Drama",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "30%",
+          "summary": "Answer on the prescribed drama texts. Closed book."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Non-Literary Texts",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Compare unseen spoken non-literary texts, then analyse written non-literary texts."
+        },
+        {
+          "id": "c4",
+          "label": "Component 4 · Critical and Creative Genre Study",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Submit a 3,200–3,500 word portfolio including genre study, original writing and commentary."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Anthology poetry",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Prescribed prose",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Prescribed drama",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Dramatic techniques and contexts",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Comparative spoken and written non-literary texts",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Genre study and wider reading",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Original writing and analytical commentary",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework",
+          "text": "Use a genre and prescribed text listed in the specification together with related wider reading. Your centre assesses the folder and Eduqas moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ffqmxpr5/eduqas-a-english-lang-and-lit-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language/eduqas": [
+    {
+      "id": "eduqas-a700qs",
+      "name": "Eduqas A Level English Language",
+      "code": "A700QS",
+      "summary": "Three exam papers plus an independent language investigation.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Language Concepts and Issues",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "30%",
+          "summary": "Analyse spoken-language transcripts and answer a language-issues question."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Language Change Over Time",
+          "minutes": 135,
+          "marks": 120,
+          "weight": "30%",
+          "summary": "Compare unseen texts across time, then examine English in the twenty-first century."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Creative and Critical Use of Language",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Make two original responses and comment critically on one of them."
+        },
+        {
+          "id": "c4",
+          "label": "Component 4 · Language and Identity",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Complete an independent 2,500–3,500 word investigation folder."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Spoken-language analysis",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Standard and non-standard English",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Language and power",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Language and situation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Language acquisition",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Language history and change",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Contemporary and digital language",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Original writing and critical commentary",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Language and identity",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Data collection and linguistic research",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Independent investigation",
+          "text": "Select an approved language-and-identity aspect and base your investigation on collected data."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/fxefxsd5/wjec-eduqas-a-level-english-language-specification-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/computer-science/eduqas": [
+    {
+      "id": "eduqas-a500qs",
+      "name": "Eduqas A Level Computer Science",
+      "code": "A500QS",
+      "summary": "Two written papers and a substantial independent programming project.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Programming and System Development",
+          "minutes": 165,
+          "weight": "40%",
+          "summary": "Answer questions on programming, methods, algorithms, logic and the effects of computing."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Computer Architecture, Data, Communication and Applications",
+          "minutes": 165,
+          "weight": "40%",
+          "summary": "Answer questions on hardware, communication, data and software applications."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Programmed Solution to a Problem",
+          "weight": "20%",
+          "summary": "Discuss, design, prototype, implement, test and evaluate an original programmed solution to a problem of your choice."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Programming paradigms and methodologies",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Data structures and algorithms",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Logic",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Impact of computer science on society",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Architecture, hardware and software",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Data representation and organisation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Networks and communications",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Software applications",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Algorithms",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Research and system design",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Programming, testing and evaluation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Project",
+          "text": "Choose a problem with enough scope for original programming. Submit evidence of the process and your independent work."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/zhpapwjj/eduqas-a-level-computer-science-spec-from-2015-e-24-01-2020.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/electronics/eduqas": [
+    {
+      "id": "eduqas-a490qs",
+      "name": "Eduqas A Level Electronics",
+      "code": "A490QS",
+      "summary": "Two written exams and two extended design and realisation tasks.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Principles of Electronics",
+          "minutes": 165,
+          "marks": 140,
+          "weight": "40%",
+          "summary": "Short, structured and extended questions, including practical contexts."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Application of Electronics",
+          "minutes": 165,
+          "marks": 140,
+          "weight": "40%",
+          "summary": "Apply electronic principles to circuits and systems."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Extended System Design and Realisation Tasks",
+          "marks": 70,
+          "weight": "20%",
+          "summary": "Develop a microcontroller solution and a larger system including analogue and digital subsystems."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Semiconductors",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Logic systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Operational amplifiers",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Signal conversion",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "AC circuits and passive filters",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Communications, wireless and instrumentation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Timing and sequential systems",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Microcontrollers",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Digital and optical communications",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Mains supplies and switching",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Audio systems",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Microcontroller project",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Analogue and digital system development",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Tasks",
+          "text": "The microcontroller task is 20 raw marks, and the substantial system task is 50. Both contribute to the same NEA component."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/iuphdsc3/eduqas-a-level-electronics-spec-from-2017-e.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/film-studies/eduqas": [
+    {
+      "id": "eduqas-a670qs",
+      "name": "Eduqas A Level Film Studies",
+      "code": "A670QS",
+      "summary": "Two written exams plus a production and a written evaluation.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Varieties of Film and Filmmaking",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "35%",
+          "summary": "Compare Hollywood periods and study mainstream and independent American and recent British films."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Global Filmmaking Perspectives",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "35%",
+          "summary": "Answer on global, documentary, silent and experimental film."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Production",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Produce a short film or screenplay and storyboard, then write an evaluative analysis."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Classical and New Hollywood",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Mainstream and independent American film",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Modern British film",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Global film in and outside Europe",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Documentary",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Silent cinema",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Experimental film",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Short-film or screenplay production",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Evaluative analysis",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Production options",
+          "text": "A 4–5 minute film or 1,600–1,800 word screenplay with a photographed storyboard. The evaluative analysis is 1,600–1,800 words."
+        },
+        {
+          "label": "Set films",
+          "text": "Use the prescribed versions and date ranges specified by the official board for your series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/2vzaeag1/eduqas-a-level-film-studies-spec-from-2017-e-101126.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/media-studies/eduqas": [
+    {
+      "id": "eduqas-a680qs",
+      "name": "Eduqas A Level Media Studies",
+      "code": "A680QS",
+      "summary": "Two written exams and an individual cross-media production.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Media Products, Industries and Audiences",
+          "minutes": 135,
+          "marks": 90,
+          "weight": "35%",
+          "summary": "Analyse language and representation, then apply understanding of industries and audiences."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Media Forms and Products in Depth",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "35%",
+          "summary": "Depth study of television, magazines and online media."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Cross-Media Production",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Create linked media products individually to an official brief."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Media language and representations",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Media industry and audience frameworks",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Social, cultural, political and economic contexts",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Television in the global age",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Mainstream and alternative magazines",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Media in the online age",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Cross-media production",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Applying the theoretical framework to a target audience",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework brief",
+          "text": "Follow the brief for your own assessment series. The centre assesses the production and Eduqas moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/kprhs5jd/a-level-media-studies-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/music/eduqas": [
+    {
+      "id": "eduqas-a660pa",
+      "name": "Eduqas A Level Music · Performing emphasis",
+      "code": "A660PA",
+      "summary": "Choose one complete pathway. The appraising component is common to both.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Performing",
+          "marks": 108,
+          "weight": "35%",
+          "summary": "10–12 minutes, at least three pieces including at least one solo."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Composing",
+          "marks": 72,
+          "weight": "25%",
+          "summary": "4–6 minutes: two compositions, one from a Western Classical Tradition brief and one free."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Appraising",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Approximately 135 minutes. Analyse prepared and unfamiliar music from three areas."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Solo and/or ensemble performing",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Composition to a set brief",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Independent composition",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Western Classical Tradition and the symphony",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Rock and Pop, Musical Theatre or Jazz",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Twentieth or twenty-first-century music",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set-work transition",
+          "text": "The set works change from the 2028 exams. Use the 2027 or 2028 list for your exact examination year."
+        },
+        {
+          "label": "Pathway rules",
+          "text": "The performing and composing choices must be paired: Option A with A, or Option B with B. A visiting examiner assesses performing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/i00jzys1/eduqas-a-level-music-spec-from-2016-e-010726.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Additional area of study",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Rock and Pop"
+            },
+            {
+              "code": "B",
+              "title": "Musical Theatre"
+            },
+            {
+              "code": "C",
+              "title": "Jazz"
+            }
+          ]
+        },
+        {
+          "label": "Modern area of study",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Into the Twentieth Century"
+            },
+            {
+              "code": "B",
+              "title": "Into the Twenty-first Century"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eduqas-a660pb",
+      "name": "Eduqas A Level Music · Composing emphasis",
+      "code": "A660PB",
+      "summary": "Choose one complete pathway. The appraising component is common to both.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Performing",
+          "marks": 72,
+          "weight": "25%",
+          "summary": "6–8 minutes, at least two pieces, solo or ensemble."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Composing",
+          "marks": 108,
+          "weight": "35%",
+          "summary": "8–10 minutes: three compositions, one from a Western Classical Tradition brief, one in a different area and one free."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Appraising",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Approximately 135 minutes. Analyse prepared and unfamiliar music from three areas."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Solo and/or ensemble performing",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Composition to a set brief",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Independent composition",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Western Classical Tradition and the symphony",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Rock and Pop, Musical Theatre or Jazz",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Twentieth or twenty-first-century music",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set-work transition",
+          "text": "The set works change from the 2028 exams. Use the 2027 or 2028 list for your exact examination year."
+        },
+        {
+          "label": "Pathway rules",
+          "text": "The performing and composing choices must be paired: Option A with A, or Option B with B. A visiting examiner assesses performing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/i00jzys1/eduqas-a-level-music-spec-from-2016-e-010726.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Additional area of study",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Rock and Pop"
+            },
+            {
+              "code": "B",
+              "title": "Musical Theatre"
+            },
+            {
+              "code": "C",
+              "title": "Jazz"
+            }
+          ]
+        },
+        {
+          "label": "Modern area of study",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Into the Twentieth Century"
+            },
+            {
+              "code": "B",
+              "title": "Into the Twenty-first Century"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/music/eduqas": [
+    {
+      "id": "eduqas-b660qs",
+      "name": "Eduqas AS Level Music",
+      "code": "B660QS",
+      "summary": "Performance and composition are each worth 30%; appraising is 40%.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Performing",
+          "marks": 72,
+          "weight": "30%",
+          "summary": "A 6–8 minute programme of at least two pieces, solo or ensemble."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Composing",
+          "marks": 72,
+          "weight": "30%",
+          "summary": "Two compositions lasting 4½–7 minutes in total, one brief-led and one free."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Appraising",
+          "minutes": 90,
+          "marks": 88,
+          "weight": "40%",
+          "summary": "Approximately 90 minutes including listening and appraisal across two areas."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Performance technique and interpretation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Western Classical Tradition brief",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Free composition",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Western Classical Tradition and the symphony",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Rock and Pop, Musical Theatre or Jazz",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set-work transition",
+          "text": "The set works change from the 2028 exams. Use the 2027 or 2028 list for your exact examination year."
+        },
+        {
+          "label": "Performance assessment",
+          "text": "A visiting examiner assesses performing. The composition brief is released in the first week of September in the year of entry."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ainhulbr/eduqas-as-music-spec-from-2016-e-231126.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Additional area of study",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Rock and Pop"
+            },
+            {
+              "code": "B",
+              "title": "Musical Theatre"
+            },
+            {
+              "code": "C",
+              "title": "Jazz"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-3/t-level-building-services-engineering-for-construction/eduqas": [
+    {
+      "id": "eduqas-610-5780-0-2025-electrotechnical",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Electrotechnical engineering (September 2025 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2025. Complete the assessed Core, electrotechnical engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "os",
+          "label": "Electrotechnical engineering",
+          "minutes": 1440,
+          "marks": 90,
+          "weight": "100% of specialism",
+          "summary": "Externally set assignment, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Electrical-system installation, commissioning, maintenance and decommissioning",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2025. Complete the standalone occupational specialism shown above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/e0ap4bpa/eduqas-t-level-in-building-services-engineering-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2025-protection",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Protection systems engineering (September 2025 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2025. Complete the assessed Core, protection systems engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "os",
+          "label": "Protection systems engineering",
+          "minutes": 900,
+          "marks": 90,
+          "weight": "100% of specialism",
+          "summary": "Externally set assignment, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Installing, commissioning and maintaining protection systems",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2025. Complete the standalone occupational specialism shown above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/e0ap4bpa/eduqas-t-level-in-building-services-engineering-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2025-gas",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Gas engineering (September 2025 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2025. Complete the assessed Core, gas engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "os",
+          "label": "Gas engineering",
+          "minutes": 1440,
+          "marks": 90,
+          "weight": "100% of specialism",
+          "summary": "Externally set assignment, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Installing, commissioning and maintaining gas systems and appliances",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2025. Complete the standalone occupational specialism shown above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/e0ap4bpa/eduqas-t-level-in-building-services-engineering-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2025-plumbing",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Plumbing and heating engineering (September 2025 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2025. Complete the assessed Core, plumbing and heating engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "os",
+          "label": "Plumbing and heating engineering",
+          "minutes": 2100,
+          "marks": 90,
+          "weight": "100% of specialism",
+          "summary": "Externally set assignment, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Installing, commissioning and maintaining plumbing and heating systems",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2025. Complete the standalone occupational specialism shown above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/e0ap4bpa/eduqas-t-level-in-building-services-engineering-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2025-aircon-refrig",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Air conditioning and refrigeration engineering (September 2025 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2025. Complete the assessed Core, air conditioning and refrigeration engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "ac",
+          "label": "Air conditioning engineering assignment",
+          "minutes": 1680,
+          "marks": 90,
+          "weight": "100% of air-conditioning specialism",
+          "summary": "An externally set assignment with external moderation."
+        },
+        {
+          "id": "r",
+          "label": "Refrigeration engineering assignment",
+          "minutes": 1680,
+          "marks": 90,
+          "weight": "100% of refrigeration specialism",
+          "summary": "An externally set assignment with external moderation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Air-conditioning system assessment",
+          "assessedIn": [
+            "ac"
+          ]
+        },
+        {
+          "title": "Refrigeration system assessment",
+          "assessedIn": [
+            "r"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2025. Both the air conditioning and refrigeration assignments must be passed for the combined specialism."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/e0ap4bpa/eduqas-t-level-in-building-services-engineering-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2026-electrotechnical",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Electrotechnical engineering (September 2026 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2026. Complete the assessed Core, electrotechnical engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "os",
+          "label": "Electrotechnical engineering",
+          "minutes": 1440,
+          "marks": 90,
+          "weight": "100% of specialism",
+          "summary": "Externally set assignment, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Electrical-system installation, commissioning, maintenance and decommissioning",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2026. Complete the standalone occupational specialism shown above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/44mjv5a1/wjec-eduqas-t-level-in-bse-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2026-protection",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Protection systems engineering (September 2026 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2026. Complete the assessed Core, protection systems engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "os",
+          "label": "Protection systems engineering",
+          "minutes": 900,
+          "marks": 90,
+          "weight": "100% of specialism",
+          "summary": "Externally set assignment, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Installing, commissioning and maintaining protection systems",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2026. Complete the standalone occupational specialism shown above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/44mjv5a1/wjec-eduqas-t-level-in-bse-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2026-gas",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Gas engineering (September 2026 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2026. Complete the assessed Core, gas engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "os",
+          "label": "Gas engineering",
+          "minutes": 1440,
+          "marks": 90,
+          "weight": "100% of specialism",
+          "summary": "Externally set assignment, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Installing, commissioning and maintaining gas systems and appliances",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2026. Complete the standalone occupational specialism shown above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/44mjv5a1/wjec-eduqas-t-level-in-bse-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2026-plumbing",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Plumbing and heating engineering (September 2026 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2026. Complete the assessed Core, plumbing and heating engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "os",
+          "label": "Plumbing and heating engineering",
+          "minutes": 2100,
+          "marks": 90,
+          "weight": "100% of specialism",
+          "summary": "Externally set assignment, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Installing, commissioning and maintaining plumbing and heating systems",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2026. Complete the standalone occupational specialism shown above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/44mjv5a1/wjec-eduqas-t-level-in-bse-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2026-lowcarbon",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Low carbon heating engineering (September 2026 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2026. Complete the assessed Core, low carbon heating engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "os",
+          "label": "Low carbon heating engineering",
+          "minutes": 2280,
+          "marks": 90,
+          "weight": "100% of specialism",
+          "summary": "Externally set assignment, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Installation, commissioning, maintenance and decommissioning of low-carbon heating systems",
+          "assessedIn": [
+            "os"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2026. Complete the standalone occupational specialism shown above."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/44mjv5a1/wjec-eduqas-t-level-in-bse-for-construction-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-610-5780-0-2026-aircon-refrig",
+      "name": "Eduqas Level 3 T Level Building Services Engineering for Construction · Air conditioning and refrigeration engineering (September 2026 start)",
+      "code": "610/5780/0",
+      "summary": "Specification for teaching from September 2026. Complete the assessed Core, air conditioning and refrigeration engineering and the industry placement.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Core Paper 1",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the construction context and technology, health and safety and building materials."
+        },
+        {
+          "id": "p2",
+          "label": "Core Paper 2",
+          "minutes": 150,
+          "marks": 110,
+          "weight": "35% of Core",
+          "summary": "Externally marked questions on the applied and technical core, including construction science and building services engineering."
+        },
+        {
+          "id": "esp",
+          "label": "Employer-set project",
+          "minutes": 1020,
+          "marks": 100,
+          "weight": "30% of Core",
+          "summary": "Apply core skills in a response to a set industry brief, externally assessed by Eduqas."
+        },
+        {
+          "id": "ac",
+          "label": "Air conditioning engineering assignment",
+          "minutes": 1680,
+          "marks": 90,
+          "weight": "100% of air-conditioning specialism",
+          "summary": "An externally set assignment with external moderation."
+        },
+        {
+          "id": "r",
+          "label": "Refrigeration engineering assignment",
+          "minutes": 1680,
+          "marks": 90,
+          "weight": "100% of refrigeration specialism",
+          "summary": "An externally set assignment with external moderation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction design principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction and built-environment industry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainability",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Building technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Tools, equipment and materials",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Construction science",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Measurement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Construction information and data",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Relationship management",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Digital construction technology",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Commercial and business principles",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Building services engineering",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Maintenance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Planning and research",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Applying technical skills to a brief",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Communicating and evaluating a proposed solution",
+          "assessedIn": [
+            "esp"
+          ]
+        },
+        {
+          "title": "Air-conditioning system assessment",
+          "assessedIn": [
+            "ac"
+          ]
+        },
+        {
+          "title": "Refrigeration system assessment",
+          "assessedIn": [
+            "r"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Core and specialism grading",
+          "text": "The core and occupational specialism each account for 50% in the T Level grading scheme. The core is graded A*–E and the occupational specialism is graded Pass, Merit or Distinction. The core assessment weights shown are shares of the core, not the entire T Level."
+        },
+        {
+          "label": "Industry placement",
+          "text": "Complete the required industry placement in addition to passing the technical qualification components."
+        },
+        {
+          "label": "Cohort and pathway",
+          "text": "This uses the edition for teaching from September 2026. Both the air conditioning and refrigeration assignments must be passed for the combined specialism."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/44mjv5a1/wjec-eduqas-t-level-in-bse-for-construction-specification.pdf"
+        }
+      ]
+    }
+  ]
+}
