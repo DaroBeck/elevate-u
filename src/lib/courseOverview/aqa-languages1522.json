@@ -1,0 +1,2537 @@
+{
+  "gcse/bengali/aqa": [
+    {
+      "id": "aqa-8638-foundation",
+      "code": "8638",
+      "name": "AQA GCSE Bengali · Foundation",
+      "summary": "Four equally weighted assessments, all taken at Foundation tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 35
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "7–9 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Bengali, plus translation into English.",
+          "minutes": 45
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write four sentences prompted by a photo, a short passage of about 40 words and a structured task of about 90 words, plus translation from English.",
+          "minutes": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/834b519a47ec60ac3f6073f55304def837b931bd.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/bengali/gcse/bengali-8638/specification/specification-at-a-glance"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8638-higher",
+      "code": "8638",
+      "name": "AQA GCSE Bengali · Higher",
+      "summary": "Four equally weighted assessments, all taken at Higher tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 45
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "10–12 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Bengali, plus translation into English.",
+          "minutes": 60
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Structured and open-ended tasks of approximately 90 and 150 words, plus translation from English.",
+          "minutes": 75
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/834b519a47ec60ac3f6073f55304def837b931bd.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/bengali/gcse/bengali-8638/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "gcse/chinese/aqa": [
+    {
+      "id": "aqa-8673-foundation",
+      "code": "8673",
+      "name": "AQA GCSE Chinese (Spoken Mandarin) · Foundation",
+      "summary": "Four equally weighted assessments, all taken at Foundation tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 35
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "7–9 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English, plus translation into English.",
+          "minutes": 45
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write four sentences prompted by a photo, a short passage of about 30 characters and a structured task of about 75 characters, plus translation from English.",
+          "minutes": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/3562342c4c031787b276e5949de34ae611a95c4d.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/chinese-mandarin/gcse/chinese-mandarin-8673/specification/specification-at-a-glance"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8673-higher",
+      "code": "8673",
+      "name": "AQA GCSE Chinese (Spoken Mandarin) · Higher",
+      "summary": "Four equally weighted assessments, all taken at Higher tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 45
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "10–12 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English, plus translation into English.",
+          "minutes": 60
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Structured and open-ended writing (approximately 75 and 125 characters) plus translation from English.",
+          "minutes": 75
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/3562342c4c031787b276e5949de34ae611a95c4d.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/chinese-mandarin/gcse/chinese-mandarin-8673/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "gcse/hebrew-modern/aqa": [
+    {
+      "id": "aqa-8678-foundation",
+      "code": "8678",
+      "name": "AQA GCSE Modern Hebrew · Foundation",
+      "summary": "Four equally weighted assessments, all taken at Foundation tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 35
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "7–9 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Modern Hebrew, plus translation into English.",
+          "minutes": 45
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write four sentences prompted by a photo, a short passage of about 40 words and a structured task of about 90 words, plus translation from English.",
+          "minutes": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/c71a5efa7e19e58d6343fba10c6c1db0eaea38e6.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/hebrew-modern/gcse/hebrew-modern-8678/specification/specification-at-a-glance"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8678-higher",
+      "code": "8678",
+      "name": "AQA GCSE Modern Hebrew · Higher",
+      "summary": "Four equally weighted assessments, all taken at Higher tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 45
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "10–12 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Modern Hebrew, plus translation into English.",
+          "minutes": 60
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Structured and open-ended tasks of approximately 90 and 150 words, plus translation from English.",
+          "minutes": 75
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/c71a5efa7e19e58d6343fba10c6c1db0eaea38e6.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/hebrew-modern/gcse/hebrew-modern-8678/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "gcse/italian/aqa": [
+    {
+      "id": "aqa-8633-foundation",
+      "code": "8633",
+      "name": "AQA GCSE Italian · Foundation",
+      "summary": "Four equally weighted assessments, all taken at Foundation tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 35
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "7–9 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Italian, plus translation into English.",
+          "minutes": 45
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write four sentences prompted by a photo, a short passage of about 40 words and a structured task of about 90 words, plus translation from English.",
+          "minutes": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/68b659972663182086ff0a66773116c76a5ec6a7.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/italian/gcse/italian-8633/specification/specification-at-a-glance"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8633-higher",
+      "code": "8633",
+      "name": "AQA GCSE Italian · Higher",
+      "summary": "Four equally weighted assessments, all taken at Higher tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 45
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "10–12 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Italian, plus translation into English.",
+          "minutes": 60
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Structured and open-ended tasks of approximately 90 and 150 words, plus translation from English.",
+          "minutes": 75
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/68b659972663182086ff0a66773116c76a5ec6a7.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/italian/gcse/italian-8633/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "gcse/panjabi/aqa": [
+    {
+      "id": "aqa-8683-foundation",
+      "code": "8683",
+      "name": "AQA GCSE Panjabi · Foundation",
+      "summary": "Four equally weighted assessments, all taken at Foundation tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 35
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "7–9 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Panjabi, plus translation into English.",
+          "minutes": 45
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write four sentences prompted by a photo, a short passage of about 40 words and a structured task of about 90 words, plus translation from English.",
+          "minutes": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/a0ad201bbeed4ee63dd22af656209be9b4e7edc0.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/panjabi/gcse/panjabi-8683/specification/specification-at-a-glance"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8683-higher",
+      "code": "8683",
+      "name": "AQA GCSE Panjabi · Higher",
+      "summary": "Four equally weighted assessments, all taken at Higher tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 45
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "10–12 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Panjabi, plus translation into English.",
+          "minutes": 60
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Structured and open-ended tasks of approximately 90 and 150 words, plus translation from English.",
+          "minutes": 75
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/a0ad201bbeed4ee63dd22af656209be9b4e7edc0.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/panjabi/gcse/panjabi-8683/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "gcse/polish/aqa": [
+    {
+      "id": "aqa-8688-foundation",
+      "code": "8688",
+      "name": "AQA GCSE Polish · Foundation",
+      "summary": "Four equally weighted assessments, all taken at Foundation tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 35
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "7–9 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Polish, plus translation into English.",
+          "minutes": 45
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write four sentences prompted by a photo, a short passage of about 40 words and a structured task of about 90 words, plus translation from English.",
+          "minutes": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/9b119a2a70c844b834a823a2b6a040c451deeb82.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/polish/gcse/polish-8688/specification/specification-at-a-glance"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8688-higher",
+      "code": "8688",
+      "name": "AQA GCSE Polish · Higher",
+      "summary": "Four equally weighted assessments, all taken at Higher tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 45
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "10–12 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Polish, plus translation into English.",
+          "minutes": 60
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Structured and open-ended tasks of approximately 90 and 150 words, plus translation from English.",
+          "minutes": 75
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/9b119a2a70c844b834a823a2b6a040c451deeb82.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/polish/gcse/polish-8688/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "gcse/urdu/aqa": [
+    {
+      "id": "aqa-8648-foundation",
+      "code": "8648",
+      "name": "AQA GCSE Urdu · Foundation",
+      "summary": "Four equally weighted assessments, all taken at Foundation tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 35
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "7–9 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Urdu, plus translation into English.",
+          "minutes": 45
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write four sentences prompted by a photo, a short passage of about 40 words and a structured task of about 90 words, plus translation from English.",
+          "minutes": 60
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/bb5d99753401d0e1c08dd1749da041ed16dd556f.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/urdu/gcse/urdu-8648/specification/specification-at-a-glance"
+        }
+      ]
+    },
+    {
+      "id": "aqa-8648-higher",
+      "code": "8648",
+      "name": "AQA GCSE Urdu · Higher",
+      "summary": "Four equally weighted assessments, all taken at Higher tier. The speaking assessment uses a role-play, photo card and general conversation.",
+      "assessments": [
+        {
+          "id": "listening",
+          "label": "Paper 1: Listening",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Understand and respond to recorded spoken language. Includes five minutes of initial reading time.",
+          "minutes": 45
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 2: Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "10–12 minutes plus preparation. Role-play and photo card are 15 marks each; general conversation is 30 marks."
+        },
+        {
+          "id": "reading",
+          "label": "Paper 3: Reading",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Comprehension questions in English and Urdu, plus translation into English.",
+          "minutes": 60
+        },
+        {
+          "id": "writing",
+          "label": "Paper 4: Writing",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Structured and open-ended tasks of approximately 90 and 150 words, plus translation from English.",
+          "minutes": 75
+        }
+      ],
+      "topics": [
+        {
+          "title": "Identity and culture",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Me, family and friends",
+            "Technology in everyday life",
+            "Free-time activities",
+            "Customs and festivals"
+          ]
+        },
+        {
+          "title": "Local, national, international and global areas of interest",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "Home, town, neighbourhood and region",
+            "Social issues",
+            "Global issues",
+            "Travel and tourism"
+          ]
+        },
+        {
+          "title": "Current and future study and employment",
+          "assessedIn": [
+            "listening",
+            "speaking",
+            "reading",
+            "writing"
+          ],
+          "subtopics": [
+            "My studies",
+            "Life at school or college",
+            "Education post-16",
+            "Jobs, career choices and ambitions"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Same-tier entry",
+          "text": "Take all four assessments at the same tier and in the same exam series. The four raw totals are scaled to carry equal overall weight."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/bb5d99753401d0e1c08dd1749da041ed16dd556f.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/urdu/gcse/urdu-8648/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "as-level/french/aqa": [
+    {
+      "id": "aqa-7651",
+      "code": "7651",
+      "name": "AQA AS French",
+      "summary": "Two written exams and one oral assessment on the social and artistic themes. No individual research project at AS.",
+      "assessments": [
+        {
+          "id": "comprehension",
+          "label": "Paper 1: Listening, reading and writing",
+          "marks": 90,
+          "weight": "45%",
+          "summary": "Listening 35 marks, reading 45, and translation into English 10.",
+          "minutes": 105
+        },
+        {
+          "id": "writing",
+          "label": "Paper 2: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Translate into French (15 marks) and answer one question on your set book or film (35 marks).",
+          "minutes": 90
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 3: Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "12–14 minutes plus 15 minutes of preparation. Discuss two stimulus cards, one from each of the two AS themes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "French-speaking society: current trends",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Artistic culture in the French-speaking world",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "comprehension",
+            "writing"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "writing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set work",
+          "text": "Study one prescribed text or one prescribed film. You cannot use the text or film during the written exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/61ca49218462166b14ab184d1bc38d4c3faf13d3.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/french/as-level/french-7651/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "a-level/french/aqa": [
+    {
+      "id": "aqa-7652",
+      "code": "7652",
+      "name": "AQA A Level French",
+      "summary": "Two written exams and a speaking assessment. The speaking paper combines a stimulus discussion with an individual research project.",
+      "assessments": [
+        {
+          "id": "comprehension",
+          "label": "Paper 1: Listening, reading and writing",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Listening 30 marks, reading 50, translation into English 10, and translation into the target language 10.",
+          "minutes": 150
+        },
+        {
+          "id": "writing",
+          "label": "Paper 2: Writing",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Two critical essays on the prescribed works, 40 marks each.",
+          "minutes": 120
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 3: Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "21–23 minutes including five minutes of preparation. Discuss a stimulus card (25 marks), then present and discuss your individual research project (35 marks)."
+        }
+      ],
+      "topics": [
+        {
+          "title": "French-speaking society: current trends",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Artistic culture in the French-speaking world",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "French-speaking society: current issues",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Political life in the French-speaking world",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "comprehension"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "writing"
+          ]
+        },
+        {
+          "title": "Individual research project",
+          "assessedIn": [
+            "speaking"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works",
+          "text": "Choose two prescribed works: two literary texts, or one literary text and one film. You cannot choose two films."
+        },
+        {
+          "label": "Individual research",
+          "text": "Select a question or topic related to a country or community where the language is spoken. Your research is assessed through presentation and discussion, not a separately submitted written essay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/3878aa8e0add736eacb76a8f1530b3af7cff44a4.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/french/a-level/french-7652/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "as-level/german/aqa": [
+    {
+      "id": "aqa-7661",
+      "code": "7661",
+      "name": "AQA AS German",
+      "summary": "Two written exams and one oral assessment on the social and artistic themes. No individual research project at AS.",
+      "assessments": [
+        {
+          "id": "comprehension",
+          "label": "Paper 1: Listening, reading and writing",
+          "marks": 90,
+          "weight": "45%",
+          "summary": "Listening 35 marks, reading 45, and translation into English 10.",
+          "minutes": 105
+        },
+        {
+          "id": "writing",
+          "label": "Paper 2: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Translate into German (15 marks) and answer one question on your set book or film (35 marks).",
+          "minutes": 90
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 3: Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "12–14 minutes plus 15 minutes of preparation. Discuss two stimulus cards, one from each of the two AS themes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Aspects of German-speaking society",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Artistic culture in the German-speaking world",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "comprehension",
+            "writing"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "writing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set work",
+          "text": "Study one prescribed text or one prescribed film. You cannot use the text or film during the written exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/a7e3bf8df0610eb1613c1d416bbefb126cc589e4.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/german/as-level/german-7661/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "a-level/german/aqa": [
+    {
+      "id": "aqa-7662",
+      "code": "7662",
+      "name": "AQA A Level German",
+      "summary": "Two written exams and a speaking assessment. The speaking paper combines a stimulus discussion with an individual research project.",
+      "assessments": [
+        {
+          "id": "comprehension",
+          "label": "Paper 1: Listening, reading and writing",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Listening 30 marks, reading 50, translation into English 10, and translation into the target language 10.",
+          "minutes": 150
+        },
+        {
+          "id": "writing",
+          "label": "Paper 2: Writing",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Two critical essays on the prescribed works, 40 marks each.",
+          "minutes": 120
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 3: Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "21–23 minutes including five minutes of preparation. Discuss a stimulus card (25 marks), then present and discuss your individual research project (35 marks)."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Aspects of German-speaking society",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Artistic culture in the German-speaking world",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Multiculturalism in German-speaking society",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Political life in the German-speaking world",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "comprehension"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "writing"
+          ]
+        },
+        {
+          "title": "Individual research project",
+          "assessedIn": [
+            "speaking"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works",
+          "text": "Choose two prescribed works: two literary texts, or one literary text and one film. You cannot choose two films."
+        },
+        {
+          "label": "Individual research",
+          "text": "Select a question or topic related to a country or community where the language is spoken. Your research is assessed through presentation and discussion, not a separately submitted written essay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/57d751e331344da7d6b8e655406b32b775754510.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/german/a-level/german-7662/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "as-level/spanish/aqa": [
+    {
+      "id": "aqa-7691",
+      "code": "7691",
+      "name": "AQA AS Spanish",
+      "summary": "Two written exams and one oral assessment on the social and artistic themes. No individual research project at AS.",
+      "assessments": [
+        {
+          "id": "comprehension",
+          "label": "Paper 1: Listening, reading and writing",
+          "marks": 90,
+          "weight": "45%",
+          "summary": "Listening 35 marks, reading 45, and translation into English 10.",
+          "minutes": 105
+        },
+        {
+          "id": "writing",
+          "label": "Paper 2: Writing",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Translate into Spanish (15 marks) and answer one question on your set book or film (35 marks).",
+          "minutes": 90
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 3: Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "12–14 minutes plus 15 minutes of preparation. Discuss two stimulus cards, one from each of the two AS themes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Aspects of Hispanic society",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Artistic culture in the Hispanic world",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "comprehension",
+            "writing"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "writing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set work",
+          "text": "Study one prescribed text or one prescribed film. You cannot use the text or film during the written exam."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/ddb3c1b5aac6ae9485cd6ab6e3573e9b1d86a78f.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/spanish/as-level/spanish-7691/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "a-level/spanish/aqa": [
+    {
+      "id": "aqa-7692",
+      "code": "7692",
+      "name": "AQA A Level Spanish",
+      "summary": "Two written exams and a speaking assessment. The speaking paper combines a stimulus discussion with an individual research project.",
+      "assessments": [
+        {
+          "id": "comprehension",
+          "label": "Paper 1: Listening, reading and writing",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Listening 30 marks, reading 50, translation into English 10, and translation into the target language 10.",
+          "minutes": 150
+        },
+        {
+          "id": "writing",
+          "label": "Paper 2: Writing",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Two critical essays on the prescribed works, 40 marks each.",
+          "minutes": 120
+        },
+        {
+          "id": "speaking",
+          "label": "Paper 3: Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "21–23 minutes including five minutes of preparation. Discuss a stimulus card (25 marks), then present and discuss your individual research project (35 marks)."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Aspects of Hispanic society",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Artistic culture in the Hispanic world",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Multiculturalism in Hispanic society",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Political life in the Hispanic world",
+          "assessedIn": [
+            "comprehension",
+            "speaking"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "comprehension"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "writing"
+          ]
+        },
+        {
+          "title": "Individual research project",
+          "assessedIn": [
+            "speaking"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works",
+          "text": "Choose two prescribed works: two literary texts, or one literary text and one film. You cannot choose two films."
+        },
+        {
+          "label": "Individual research",
+          "text": "Select a question or topic related to a country or community where the language is spoken. Your research is assessed through presentation and discussion, not a separately submitted written essay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/c1b8eaf58a50021be17cfb03aabf28dcb808cc41.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/spanish/a-level/spanish-7692/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "a-level/bengali/aqa": [
+    {
+      "id": "aqa-7637",
+      "code": "7637",
+      "name": "AQA A Level Bengali",
+      "summary": "Three written exams and no separate speaking assessment. The individual research project is assessed through an essay on Paper 1.",
+      "assessments": [
+        {
+          "id": "reading",
+          "label": "Paper 1: Reading and writing",
+          "marks": 85,
+          "weight": "42.5%",
+          "summary": "Reading 35 marks, translation into English 10 and the essay on your individual research project 40.",
+          "minutes": 150
+        },
+        {
+          "id": "works",
+          "label": "Paper 2: Writing",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Two critical essays on prescribed works, 40 marks each.",
+          "minutes": 120
+        },
+        {
+          "id": "listening",
+          "label": "Paper 3: Listening, reading and writing",
+          "marks": 75,
+          "weight": "37.5%",
+          "summary": "Listening 35 marks, translation into Bengali 10, and one multi-skill essay using a listening passage and written source 30.",
+          "minutes": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Society: past and current trends",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Youth culture",
+            "Evolution of the digital world"
+          ]
+        },
+        {
+          "title": "Society: past and current issues",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Social diversity and mobility",
+            "Impact of migration"
+          ]
+        },
+        {
+          "title": "Artistic culture",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Bengali festivals and traditions",
+            "Bengali cultural life"
+          ]
+        },
+        {
+          "title": "Political life",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Bengali politics",
+            "Politics and young people"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "works"
+          ]
+        },
+        {
+          "title": "Individual research project",
+          "assessedIn": [
+            "reading"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works",
+          "text": "Study two prescribed texts or one prescribed text and one film."
+        },
+        {
+          "label": "Individual research",
+          "text": "Identify a research question within one of the four permitted research sub-themes. Paper 1 assesses your research through an essay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/8a6fa6bcab96b3f28e710c2545f7eec30bb6b4f1.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/bengali/a-level/bengali-7637/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "a-level/hebrew-modern/aqa": [
+    {
+      "id": "aqa-7672",
+      "code": "7672",
+      "name": "AQA A Level Modern Hebrew",
+      "summary": "Three written exams and no separate speaking assessment. The individual research project is assessed through an essay on Paper 1.",
+      "assessments": [
+        {
+          "id": "reading",
+          "label": "Paper 1: Reading and writing",
+          "marks": 85,
+          "weight": "42.5%",
+          "summary": "Reading 35 marks, translation into English 10 and the essay on your individual research project 40.",
+          "minutes": 150
+        },
+        {
+          "id": "works",
+          "label": "Paper 2: Writing",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Two critical essays on prescribed works, 40 marks each.",
+          "minutes": 120
+        },
+        {
+          "id": "listening",
+          "label": "Paper 3: Listening, reading and writing",
+          "marks": 75,
+          "weight": "37.5%",
+          "summary": "Listening 35 marks, translation into Modern Hebrew 10, and one multi-skill essay using a listening passage and written source 30.",
+          "minutes": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Society: past and current trends",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Past and current trends"
+          ]
+        },
+        {
+          "title": "Society: past and current issues",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Past and current issues"
+          ]
+        },
+        {
+          "title": "Artistic culture",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Israeli festivals and traditions",
+            "Israeli art and architecture"
+          ]
+        },
+        {
+          "title": "Political life",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Democracy in Israel",
+            "Israeli politics and young people"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "works"
+          ]
+        },
+        {
+          "title": "Individual research project",
+          "assessedIn": [
+            "reading"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works",
+          "text": "Study two prescribed texts or one prescribed text and one film."
+        },
+        {
+          "label": "Individual research",
+          "text": "Identify a research question within one of the four permitted research sub-themes. Paper 1 assesses your research through an essay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/f9f5b39fd31fb719b420890adf0cf354e36b9ded.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/hebrew-modern/a-level/hebrew-modern-7672/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "a-level/panjabi/aqa": [
+    {
+      "id": "aqa-7682",
+      "code": "7682",
+      "name": "AQA A Level Panjabi",
+      "summary": "Three written exams and no separate speaking assessment. The individual research project is assessed through an essay on Paper 1.",
+      "assessments": [
+        {
+          "id": "reading",
+          "label": "Paper 1: Reading and writing",
+          "marks": 85,
+          "weight": "42.5%",
+          "summary": "Reading 35 marks, translation into English 10 and the essay on your individual research project 40.",
+          "minutes": 150
+        },
+        {
+          "id": "works",
+          "label": "Paper 2: Writing",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Two critical essays on prescribed works, 40 marks each.",
+          "minutes": 120
+        },
+        {
+          "id": "listening",
+          "label": "Paper 3: Listening, reading and writing",
+          "marks": 75,
+          "weight": "37.5%",
+          "summary": "Listening 35 marks, translation into Panjabi 10, and one multi-skill essay using a listening passage and written source 30.",
+          "minutes": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Society: past and current trends",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Youth culture",
+            "Evolution of the digital world"
+          ]
+        },
+        {
+          "title": "Society: past and current issues",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Educational diversity and social mobility",
+            "Impact of migration on the Punjab"
+          ]
+        },
+        {
+          "title": "Artistic culture",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Festivals and traditions",
+            "Cultural life in the Punjab"
+          ]
+        },
+        {
+          "title": "Political life",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Politics in the Punjab",
+            "Politics and young people"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "works"
+          ]
+        },
+        {
+          "title": "Individual research project",
+          "assessedIn": [
+            "reading"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works",
+          "text": "Study two prescribed texts or one prescribed text and one film."
+        },
+        {
+          "label": "Individual research",
+          "text": "Identify a research question within one of the four permitted research sub-themes. Paper 1 assesses your research through an essay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/128e972ee805005626dd54f13e2c6068db3ecd99.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/panjabi/a-level/panjabi-7682/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "a-level/polish/aqa": [
+    {
+      "id": "aqa-7687",
+      "code": "7687",
+      "name": "AQA A Level Polish",
+      "summary": "Three written exams and no separate speaking assessment. The individual research project is assessed through an essay on Paper 1.",
+      "assessments": [
+        {
+          "id": "reading",
+          "label": "Paper 1: Reading and writing",
+          "marks": 85,
+          "weight": "42.5%",
+          "summary": "Reading 35 marks, translation into English 10 and the essay on your individual research project 40.",
+          "minutes": 150
+        },
+        {
+          "id": "works",
+          "label": "Paper 2: Writing",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Two critical essays on prescribed works, 40 marks each.",
+          "minutes": 120
+        },
+        {
+          "id": "listening",
+          "label": "Paper 3: Listening, reading and writing",
+          "marks": 75,
+          "weight": "37.5%",
+          "summary": "Listening 35 marks, translation into Polish 10, and one multi-skill essay using a listening passage and written source 30.",
+          "minutes": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Society: past and current trends",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "The Polish family",
+            "Evolution of the digital world in Poland"
+          ]
+        },
+        {
+          "title": "Society: past and current issues",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Social diversity and mobility",
+            "Impact of emigration on Polish society"
+          ]
+        },
+        {
+          "title": "Artistic culture",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Festivals and traditions",
+            "Polish cultural life"
+          ]
+        },
+        {
+          "title": "Political life",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ],
+          "subtopics": [
+            "Poland and the EU",
+            "Polish politics and young people"
+          ]
+        },
+        {
+          "title": "Prescribed literature or film",
+          "assessedIn": [
+            "works"
+          ]
+        },
+        {
+          "title": "Individual research project",
+          "assessedIn": [
+            "reading"
+          ]
+        },
+        {
+          "title": "Grammar and translation",
+          "assessedIn": [
+            "reading",
+            "listening"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works",
+          "text": "Study two prescribed texts or one prescribed text and one film."
+        },
+        {
+          "label": "Individual research",
+          "text": "Identify a research question within one of the four permitted research sub-themes. Paper 1 assesses your research through an essay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/c1cdcec2d2567f1f06b486793823a7593af95891.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/polish/a-level/polish-7687/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ],
+  "a-level/hebrew-biblical/aqa": [
+    {
+      "id": "aqa-7677",
+      "code": "7677",
+      "name": "AQA A Level Biblical Hebrew",
+      "summary": "Three written exams: unseen Hebrew language and composition, set prose, and set poetry. There is no listening or speaking assessment.",
+      "assessments": [
+        {
+          "id": "language",
+          "label": "Paper 1: Translation, comprehension and composition",
+          "marks": 150,
+          "weight": "50%",
+          "summary": "Unseen prose translation, comprehension and pointing (50 marks); unseen poetry translation and comprehension (50); translation into pointed Biblical Hebrew (50).",
+          "minutes": 180
+        },
+        {
+          "id": "prose",
+          "label": "Paper 2: Prose literature",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Two prescribed prose works, including comprehension, translation and literary analysis, plus an extended response involving background reading in English.",
+          "minutes": 120
+        },
+        {
+          "id": "poetry",
+          "label": "Paper 3: Poetry",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Two prescribed poetry works, including comprehension, translation and literary analysis, plus an extended response involving background reading in English.",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "title": "Unseen prose, grammar and pointing",
+          "assessedIn": [
+            "language"
+          ]
+        },
+        {
+          "title": "Unseen poetry and comprehension",
+          "assessedIn": [
+            "language"
+          ]
+        },
+        {
+          "title": "Composition into pointed Biblical Hebrew",
+          "assessedIn": [
+            "language"
+          ]
+        },
+        {
+          "title": "I Samuel 1–7, excluding 2:1–10; II Kings 9–13",
+          "assessedIn": [
+            "prose"
+          ]
+        },
+        {
+          "title": "Jeremiah 13–18; Psalms 50–59",
+          "assessedIn": [
+            "poetry"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescribed works and permitted resources",
+          "text": "Study all four set texts and the specified additional passages in translation. Do not take a dictionary into the language assessment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "AQA full specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/51f9a31eea286103bee554149ede5f16a4145ec1.pdf"
+        },
+        {
+          "label": "AQA specification at a glance",
+          "href": "https://www.aqa.org.uk/subjects/hebrew-%28biblical%29/a-level/hebrew-%28biblical%29-7677/specification/specification-at-a-glance"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4500 @@
+{
+  "as-level/accounting/cambridge": [
+    {
+      "id": "9706",
+      "code": "9706",
+      "name": "Cambridge International AS Accounting",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 60,
+          "marks": 30,
+          "weight": "28%",
+          "summary": "30 compulsory multiple-choice questions."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Fundamentals of Accounting",
+          "minutes": 105,
+          "marks": 90,
+          "weight": "72%",
+          "summary": "Structured questions on AS content."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS financial accounting",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "AS cost and management accounting",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/697417-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/accounting/cambridge": [
+    {
+      "id": "9706",
+      "code": "9706",
+      "name": "Cambridge International A Level Accounting",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 60,
+          "marks": 30,
+          "weight": "14%",
+          "summary": "30 compulsory multiple-choice questions."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Fundamentals of Accounting",
+          "minutes": 105,
+          "marks": 90,
+          "weight": "36%",
+          "summary": "Structured questions on AS content."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · Financial Accounting",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "30%",
+          "summary": "A Level financial accounting."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · Cost and Management Accounting",
+          "minutes": 60,
+          "marks": 50,
+          "weight": "20%",
+          "summary": "A Level cost and management accounting."
+        }
+      ],
+      "topics": [
+        {
+          "title": "AS financial accounting",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "AS cost and management accounting",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Preparation of financial statements",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Regulatory and ethical considerations",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Business acquisition and merger",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Computerised accounting systems",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Analysis and communication of accounting information",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Activity-based costing",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Standard costing",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Budgeting and budgetary control",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Investment appraisal",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/697417-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/information-technology/cambridge": [
+    {
+      "id": "9626",
+      "code": "9626",
+      "name": "Cambridge International AS Information Technology",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Theory",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "50%",
+          "summary": "Written questions on sections 1–11."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Practical",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Tasks from sections 8–11 apply knowledge from sections 1–7."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Data processing and information",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Hardware and software",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Monitoring and control",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Algorithms and flowcharts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "eSecurity",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Digital divide",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Expert systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Spreadsheets",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Modelling",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Database and file concepts",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Video and audio editing",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "The practical exams use software and source files. Advanced tasks can draw on knowledge from the full syllabus."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/662482-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/information-technology/cambridge": [
+    {
+      "id": "9626",
+      "code": "9626",
+      "name": "Cambridge International A Level Information Technology",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Theory",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "25%",
+          "summary": "Written questions on sections 1–11."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Practical",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "25%",
+          "summary": "Tasks from sections 8–11 apply knowledge from sections 1–7."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · Advanced Theory",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "25%",
+          "summary": "Written questions on sections 12–21."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · Advanced Practical",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "25%",
+          "summary": "Tasks from sections 17–21; may draw on sections 8–10 and prior theory."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Data processing and information",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Hardware and software",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Monitoring and control",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Algorithms and flowcharts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "eSecurity",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Digital divide",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Expert systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Spreadsheets",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Modelling",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Database and file concepts",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Video and audio editing",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "IT in society",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "New and emerging technologies",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Communications technology",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Project management",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "System life cycle",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Data analysis and visualisation",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "title": "Mail merge",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "title": "Graphics creation",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "title": "Animation",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "title": "Programming for the web",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "The practical exams use software and source files. Advanced tasks can draw on knowledge from the full syllabus."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/662482-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/computer-science/cambridge": [
+    {
+      "id": "9618",
+      "code": "9618",
+      "name": "Cambridge International AS Computer Science",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Theory Fundamentals",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Sections 1–8; answer all questions."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Fundamental Problem-solving and Programming Skills",
+          "minutes": 120,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Sections 9–12. Written, not an on-screen practical exam."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Information representation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Communication",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Hardware",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Processor fundamentals",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "System software",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Security, privacy and data integrity",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Ethics and ownership",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Databases",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Algorithm design and problem-solving",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Data types and structures",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Programming",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Software development",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Only Paper 4 is the on-screen programming practical. See the official syllabus for approved programming languages and submission rules."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/computer-science/cambridge": [
+    {
+      "id": "9618",
+      "code": "9618",
+      "name": "Cambridge International A Level Computer Science",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Theory Fundamentals",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Sections 1–8; answer all questions."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Fundamental Problem-solving and Programming Skills",
+          "minutes": 120,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Sections 9–12. Written, not an on-screen practical exam."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · Advanced Theory",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Sections 13–20; assumes AS knowledge."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · Practical",
+          "minutes": 150,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Computer-based tasks applying sections 19–20."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Information representation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Communication",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Hardware",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Processor fundamentals",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "System software",
+          "assessedIn": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "title": "Security, privacy and data integrity",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Ethics and ownership",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Databases",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Algorithm design and problem-solving",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Data types and structures",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Programming",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Software development",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Data representation",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Communication and internet technologies",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Hardware and virtual machines",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Security",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Artificial intelligence",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Computational thinking and problem-solving",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "title": "Further programming",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Only Paper 4 is the on-screen programming practical. See the official syllabus for approved programming languages and submission rules."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/media-studies/cambridge": [
+    {
+      "id": "9607",
+      "code": "9607",
+      "name": "Cambridge International AS Media Studies",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Foundation Portfolio",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Plan, produce and evaluate a media product."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Media Texts and Contexts",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Two sections, on media texts and media contexts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Research and planning",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Media production",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Creative critical reflection",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Media texts",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Media contexts",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721382-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/media-studies/cambridge": [
+    {
+      "id": "9607",
+      "code": "9607",
+      "name": "Cambridge International A Level Media Studies",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Foundation Portfolio",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Plan, produce and evaluate a media product."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Media Texts and Contexts",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Two sections, on media texts and media contexts."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Advanced Portfolio",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Produce and reflect on an advanced media campaign or package."
+        },
+        {
+          "id": "c4",
+          "label": "Component 4 · Critical Perspectives",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Media debates and media ecology."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Research and planning",
+          "assessedIn": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "title": "Media production",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Creative critical reflection",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Media texts",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Media contexts",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Advanced media production",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Critical reflection",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Media debates",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Media ecology",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721382-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/global-perspectives-and-research/cambridge": [
+    {
+      "id": "9239",
+      "code": "9239",
+      "name": "Cambridge International AS Global Perspectives & Research",
+      "summary": "Take all 3 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Written Exam",
+          "minutes": 90,
+          "marks": 45,
+          "weight": "36%",
+          "summary": "Analyse and evaluate arguments and evidence from supplied sources."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Essay",
+          "marks": 40,
+          "weight": "32%",
+          "summary": "Independent essay on a global issue."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Team Project",
+          "marks": 40,
+          "weight": "32%",
+          "summary": "Presentation (30 marks) and reflective paper (10 marks)."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Analysis and evaluation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Comparison of arguments",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Independent research",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Different perspectives",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Evidence-based argument",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Team research",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Presentation",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Individual reflection",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Schools choose global topics as contexts for research, analysis and evaluation; there is no fixed content list."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/697359-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/global-perspectives-and-research/cambridge": [
+    {
+      "id": "9239",
+      "code": "9239",
+      "name": "Cambridge International A Level Global Perspectives & Research",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Written Exam",
+          "minutes": 90,
+          "marks": 45,
+          "weight": "18%",
+          "summary": "Analyse and evaluate arguments and evidence from supplied sources."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Essay",
+          "marks": 40,
+          "weight": "16%",
+          "summary": "Independent essay on a global issue."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Team Project",
+          "marks": 40,
+          "weight": "16%",
+          "summary": "Presentation (30 marks) and reflective paper (10 marks)."
+        },
+        {
+          "id": "c4",
+          "label": "Component 4 · Cambridge Research Report",
+          "marks": 85,
+          "weight": "50%",
+          "summary": "Research report (75 marks) and research log (10 marks)."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Analysis and evaluation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Comparison of arguments",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Independent research",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Different perspectives",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Evidence-based argument",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Team research",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Presentation",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Individual reflection",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Research methodology",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Independent inquiry",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Research log",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Schools choose global topics as contexts for research, analysis and evaluation; there is no fixed content list."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/697359-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/travel-and-tourism/cambridge": [
+    {
+      "id": "9395",
+      "code": "9395",
+      "name": "Cambridge International AS Travel & Tourism",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Themes and Concepts",
+          "minutes": 120,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Written paper on the travel and tourism industry, its customers and impacts."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Planning and Managing a Travel and Tourism Event",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Team event with individually assessed evidence and evaluation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Changing nature of travel and tourism",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Destinations",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Tourism trends",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Customer service",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Teamwork",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Event choice",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Business planning",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Running the event",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Evaluation and recommendations",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721364-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/travel-and-tourism/cambridge": [
+    {
+      "id": "9395",
+      "code": "9395",
+      "name": "Cambridge International A Level Travel & Tourism",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Themes and Concepts",
+          "minutes": 120,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Written paper on the travel and tourism industry, its customers and impacts."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Planning and Managing a Travel and Tourism Event",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Team event with individually assessed evidence and evaluation."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · Destination Marketing",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Written applied questions on tourism destinations."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · Destination Development and Management",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Written applied questions about managing tourism destinations."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Changing nature of travel and tourism",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Destinations",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Tourism trends",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Customer service",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Teamwork",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Event choice",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Business planning",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Running the event",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Evaluation and recommendations",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Market research and analysis",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Destination brands",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Brand communication, challenges and monitoring",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Destination management organisations",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Development and management",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Impacts of tourism",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721364-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/art-and-design/cambridge": [
+    {
+      "id": "9479",
+      "code": "9479",
+      "name": "Cambridge International AS Art & Design",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Coursework",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Develop a personal project and submit supporting work and an outcome."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 900,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Preparatory work with a supervised 15-hour test."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Investigating sources",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Experimenting with media",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Developing ideas",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Final outcome",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Working to a set theme",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Preparatory study",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Supervised outcome",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/729788-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/art-and-design/cambridge": [
+    {
+      "id": "9479",
+      "code": "9479",
+      "name": "Cambridge International A Level Art & Design",
+      "summary": "Take all 3 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Coursework",
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Develop a personal project and submit supporting work and an outcome."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 900,
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Preparatory work with a supervised 15-hour test."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Personal Investigation",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Art or design investigation supported by written analysis."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Investigating sources",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Experimenting with media",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Developing ideas",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Final outcome",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Working to a set theme",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Preparatory study",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Supervised outcome",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Independent research",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Practical investigation",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Written analysis",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/729788-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/digital-media-and-design/cambridge": [
+    {
+      "id": "9481",
+      "code": "9481",
+      "name": "Cambridge International AS Digital Media & Design",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Portfolio",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Work from a digital design brief and show development and outcome."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 600,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Preparatory work followed by a supervised 10-hour test."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative process",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Portfolio and outcomes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Interpreting a design brief",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Preparatory development and outcome",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "label": "Areas of study",
+          "intro": "Choose one or more areas suitable for your work.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Digital photography"
+            },
+            {
+              "code": "2",
+              "title": "Moving image"
+            },
+            {
+              "code": "3",
+              "title": "Games design and mobile and multimedia applications"
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/693608-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/digital-media-and-design/cambridge": [
+    {
+      "id": "9481",
+      "code": "9481",
+      "name": "Cambridge International A Level Digital Media & Design",
+      "summary": "Take all 3 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Portfolio",
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Work from a digital design brief and show development and outcome."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 600,
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Preparatory work followed by a supervised 10-hour test."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Personal Investigation",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Develop a personal theme and support the outcome with written analysis."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Creative process",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Portfolio and outcomes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Interpreting a design brief",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Preparatory development and outcome",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Personal investigation",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Design research and outcomes",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "label": "Areas of study",
+          "intro": "Choose one or more areas suitable for your work.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Digital photography"
+            },
+            {
+              "code": "2",
+              "title": "Moving image"
+            },
+            {
+              "code": "3",
+              "title": "Games design and mobile and multimedia applications"
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/693608-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/environmental-management/cambridge": [
+    {
+      "id": "8291",
+      "code": "8291",
+      "name": "Cambridge International AS Environmental Management",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Principles of Environmental Management",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Structured questions and a choice of extended response."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Management in Context",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Apply investigative and data-handling skills to environmental material."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to environmental management",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Environmental research and data collection",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Human population",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Ecosystems and biodiversity",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Resources",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Water supplies",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Atmosphere",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Climate change",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Investigative skills",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Environmental contexts and data",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/664522-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/thinking-skills/cambridge": [
+    {
+      "id": "9694",
+      "code": "9694",
+      "name": "Cambridge International AS Thinking Skills",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Problem Solving",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Solve quantitative and logical problems."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Critical Thinking",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Analyse arguments and evaluate evidence."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Problem solving",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Working with data",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Critical thinking",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Reasoning and evidence",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/697412-2026-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/thinking-skills/cambridge": [
+    {
+      "id": "9694",
+      "code": "9694",
+      "name": "Cambridge International A Level Thinking Skills",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Problem Solving",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Solve quantitative and logical problems."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Critical Thinking",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Analyse arguments and evaluate evidence."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · Problem Analysis and Solution",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Extended problems that require a reasoned solution."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · Applied Reasoning",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Evaluate arguments and develop reasoning."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Problem solving",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Working with data",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Critical thinking",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Reasoning and evidence",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Problem analysis",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Decision-making",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Applied reasoning",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Evaluating and constructing arguments",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/697412-2026-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/biblical-studies/cambridge": [
+    {
+      "id": "9484",
+      "code": "9484",
+      "name": "Cambridge International AS Biblical Studies",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · The Four Gospels",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Interpret prescribed Gospel texts."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · The Development of Christianity",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Assess early Christianity through prescribed New Testament texts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Person of Jesus",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Teaching and role of Jesus",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Gospel interpretation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Early Christian communities",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Church and mission",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Paul and early Christianity",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721366-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/biblical-studies/cambridge": [
+    {
+      "id": "9484",
+      "code": "9484",
+      "name": "Cambridge International A Level Biblical Studies",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · The Four Gospels",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Interpret prescribed Gospel texts."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · The Development of Christianity",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Assess early Christianity through prescribed New Testament texts."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · Prophets of the Old Testament",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Prescribed Israelite prophecy and historical contexts."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · Christian Understandings of God, Life and the Universe",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Evaluate theological responses to prescribed issues."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Person of Jesus",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Teaching and role of Jesus",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Gospel interpretation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Early Christian communities",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Church and mission",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Paul and early Christianity",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Nature of Israelite prophecy",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Prophets and monarchy",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "National destruction and reconstruction",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Origins and responsibilities",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Death and salvation",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Evil and suffering",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721366-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/islamic-studies/cambridge": [
+    {
+      "id": "9488",
+      "code": "9488",
+      "name": "Cambridge International AS Islamic Studies",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Islamic Beliefs and Practices",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Questions on prescribed sources, beliefs and practice."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Islamic Law and Its Application",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Questions on jurisprudence and schools of thought."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Qur’an and Sunnah",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "The Prophet’s life",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Islamic beliefs, practices and ceremonies",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Islamic jurisprudence and its sources",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Worship and family law",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Finance and employment",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Diversity of schools of thought",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721377-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/islamic-studies/cambridge": [
+    {
+      "id": "9488",
+      "code": "9488",
+      "name": "Cambridge International A Level Islamic Studies",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Islamic Beliefs and Practices",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Questions on prescribed sources, beliefs and practice."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Islamic Law and Its Application",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Questions on jurisprudence and schools of thought."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · Heritage of Islam",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Questions on Islamic history and cultural traditions."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · Islam in the Modern World",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Questions on contemporary issues."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Qur’an and Sunnah",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "The Prophet’s life",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Islamic beliefs, practices and ceremonies",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Islamic jurisprudence and its sources",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Worship and family law",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Finance and employment",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Diversity of schools of thought",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "The Umayyads and Abbasids",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Literature and philosophy",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Architecture and design",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Women in Islam",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Islam and pluralism",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Leadership of Muslims",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721377-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/classical-studies/cambridge": [
+    {
+      "id": "9274",
+      "code": "9274",
+      "name": "Cambridge International AS Classical Studies",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Greek Civilisation",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Study one topic."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Roman Civilisation",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Study one topic."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Alexander the Great",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Aristophanes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Themes in Greek vase painting",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Augustus",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Virgil’s Aeneid",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Architecture of the Roman city",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 1 · Greek Civilisation",
+          "intro": "Choose one study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Alexander the Great"
+            },
+            {
+              "code": "2",
+              "title": "Aristophanes"
+            },
+            {
+              "code": "3",
+              "title": "Themes in Greek vase painting"
+            }
+          ]
+        },
+        {
+          "label": "Paper 2 · Roman Civilisation",
+          "intro": "Choose one study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Augustus"
+            },
+            {
+              "code": "2",
+              "title": "Virgil’s Aeneid"
+            },
+            {
+              "code": "3",
+              "title": "Architecture of the Roman city"
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Study all sources in English; no knowledge of Classical Greek or Latin is required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/664534-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/classical-studies/cambridge": [
+    {
+      "id": "9274",
+      "code": "9274",
+      "name": "Cambridge International A Level Classical Studies",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Greek Civilisation",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Study one topic."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Roman Civilisation",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Study one topic."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · Classical History",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Study one topic."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · Greek Literature",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Study one topic."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Alexander the Great",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Aristophanes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Themes in Greek vase painting",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Augustus",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Virgil’s Aeneid",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Architecture of the Roman city",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Athens and Sparta",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Emperors and Subjects",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Greek tragedy",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Homeric epic",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 1 · Greek Civilisation",
+          "intro": "Choose one study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Alexander the Great"
+            },
+            {
+              "code": "2",
+              "title": "Aristophanes"
+            },
+            {
+              "code": "3",
+              "title": "Themes in Greek vase painting"
+            }
+          ]
+        },
+        {
+          "label": "Paper 2 · Roman Civilisation",
+          "intro": "Choose one study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Augustus"
+            },
+            {
+              "code": "2",
+              "title": "Virgil’s Aeneid"
+            },
+            {
+              "code": "3",
+              "title": "Architecture of the Roman city"
+            }
+          ]
+        },
+        {
+          "label": "Paper 3 · Classical History",
+          "intro": "Choose one study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Athens and Sparta"
+            },
+            {
+              "code": "2",
+              "title": "Emperors and Subjects"
+            }
+          ]
+        },
+        {
+          "label": "Paper 4 · Greek Literature",
+          "intro": "Choose one study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Greek tragedy"
+            },
+            {
+              "code": "2",
+              "title": "Homeric epic"
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Study all sources in English; no knowledge of Classical Greek or Latin is required."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/664534-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/marine-science/cambridge": [
+    {
+      "id": "9693",
+      "code": "9693",
+      "name": "Cambridge International AS Marine Science",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · AS Theory",
+          "minutes": 105,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Structured and extended questions on AS subject content."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · AS Data-handling and Investigative Skills",
+          "minutes": 105,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Written assessment of data and investigation skills in marine science."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Water",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth processes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Interactions in marine ecosystems",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Classification and biodiversity",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Examples of marine ecosystems",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "AS investigative skills",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/664553-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/marine-science/cambridge": [
+    {
+      "id": "9693",
+      "code": "9693",
+      "name": "Cambridge International A Level Marine Science",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · AS Theory",
+          "minutes": 105,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Structured and extended questions on AS subject content."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · AS Data-handling and Investigative Skills",
+          "minutes": 105,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Written assessment of data and investigation skills in marine science."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · A Level Theory",
+          "minutes": 105,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Structured and extended questions on A Level content, applying AS learning where relevant."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · A Level Data-handling and Investigative Skills",
+          "minutes": 105,
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Written assessment of advanced data and investigation skills."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Water",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth processes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Interactions in marine ecosystems",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Classification and biodiversity",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Examples of marine ecosystems",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "AS investigative skills",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Physiology of marine organisms",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "title": "Energy",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "title": "Fisheries for the future",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "title": "Human impacts on marine ecosystems",
+          "assessedIn": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "title": "Advanced investigative skills",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/664553-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/music/cambridge": [
+    {
+      "id": "9483",
+      "code": "9483",
+      "name": "Cambridge International AS Music",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Listening",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "60%",
+          "summary": "Listening and written analysis, including prescribed set works."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Practical Music",
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Performance and two contrasting compositions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening and analysis",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Set works and wider listening",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Performance",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Composition",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721445-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/music/cambridge": [
+    {
+      "id": "9483",
+      "code": "9483",
+      "name": "Cambridge International A Level Music",
+      "summary": "Take Paper 1 and Component 2, then any two of Components 3, 4 and 5.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Listening",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "30%",
+          "summary": "Listening and written analysis, including prescribed set works."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Practical Music",
+          "marks": 100,
+          "weight": "20%",
+          "summary": "Performance and two contrasting compositions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Extended Performance",
+          "marks": 100,
+          "weight": "25% if chosen",
+          "summary": "Optional extended performance coursework."
+        },
+        {
+          "id": "c4",
+          "label": "Component 4 · Extended Composition",
+          "marks": 100,
+          "weight": "25% if chosen",
+          "summary": "Optional extended composition coursework."
+        },
+        {
+          "id": "c5",
+          "label": "Component 5 · Investigating Music",
+          "marks": 100,
+          "weight": "25% if chosen",
+          "summary": "Optional research-based music investigation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening and analysis",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Set works and wider listening",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Performance",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Composition",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Extended performance",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Extended composition",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Investigating music",
+          "assessedIn": [
+            "c5"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "label": "A Level options",
+          "intro": "Choose any two.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Extended Performance"
+            },
+            {
+              "code": "2",
+              "title": "Extended Composition"
+            },
+            {
+              "code": "3",
+              "title": "Investigating Music"
+            }
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721445-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-general-paper/cambridge": [
+    {
+      "id": "8021",
+      "code": "8021",
+      "name": "Cambridge International AS English General Paper",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Essay",
+          "minutes": 75,
+          "marks": 30,
+          "weight": "50%",
+          "summary": "Write one essay on a selected issue."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Comprehension",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer questions on supplied material; contexts need not match preparation topics."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Economic, historical, moral, political and social issues",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Science and technology",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Literature, language, arts and crafts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Reading comprehension",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Argument and evidence",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Interpretation and evaluation",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/664519-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-literature/cambridge": [
+    {
+      "id": "9695",
+      "code": "9695",
+      "name": "Cambridge International AS Literature in English",
+      "summary": "Take both listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Drama and Poetry",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "One answer on drama and one on poetry."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Prose and Unseen",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "One set prose answer and one unseen answer."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Set drama",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Set poetry",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Set prose",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Unseen literary analysis",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Use the set-text list for your exact exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721410-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-literature/cambridge": [
+    {
+      "id": "9695",
+      "code": "9695",
+      "name": "Cambridge International A Level Literature in English",
+      "summary": "Take all 4 listed components.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Paper 1 · Drama and Poetry",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "One answer on drama and one on poetry."
+        },
+        {
+          "id": "c2",
+          "label": "Paper 2 · Prose and Unseen",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "One set prose answer and one unseen answer."
+        },
+        {
+          "id": "c3",
+          "label": "Paper 3 · Shakespeare and Drama",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "One Shakespeare answer and one other drama answer."
+        },
+        {
+          "id": "c4",
+          "label": "Paper 4 · Pre- and Post-1900 Poetry and Prose",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "One answer from each period; include both poetry and prose."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Set drama",
+          "assessedIn": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "title": "Set poetry",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Set prose",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Unseen literary analysis",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Shakespeare",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Pre-1900 poetry and prose",
+          "assessedIn": [
+            "c4"
+          ]
+        },
+        {
+          "title": "Post-1900 poetry and prose",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Use the set-text list for your exact exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/721410-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/history/cambridge": [
+    {
+      "id": "9489",
+      "code": "9489",
+      "name": "Cambridge International AS History",
+      "summary": "2 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Historical Sources",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "40%",
+          "summary": "Analyse historical sources on the prescribed topic for your exam year."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Outline Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "60%",
+          "summary": "Answer outline study questions. Check the topics listed for your year."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Modern Europe, 1774–1924",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "The USA, 1820–1941",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "International history, 1870–1939",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "AS content rotates annually between Papers 1 and 2: use the syllabus for your specific exam year. A topic set for Paper 1 is not examined on Paper 2 that year."
+        }
+      ],
+      "options": [
+        {
+          "label": "Papers 1 and 2",
+          "intro": "Choose one regional course option.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Modern Europe, 1774–1924"
+            },
+            {
+              "code": "2",
+              "title": "The USA, 1820–1941"
+            },
+            {
+              "code": "3",
+              "title": "International history, 1870–1939"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/718292-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/history/cambridge": [
+    {
+      "id": "9489",
+      "code": "9489",
+      "name": "Cambridge International A Level History",
+      "summary": "4 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Historical Sources",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Analyse historical sources on the prescribed topic for your exam year."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Outline Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Answer outline study questions. Check the topics listed for your year."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Historical Interpretations",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Examine a historian’s interpretation of the prescribed topic."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Depth Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Write about the prescribed depth study."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Modern Europe, 1774–1924",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "The USA, 1820–1941",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "International history, 1870–1939",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Origins of the First World War",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "The Holocaust",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Origins and development of the Cold War",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "European history, 1919–41",
+          "assessedIn": [
+            "p4"
+          ]
+        },
+        {
+          "title": "The USA, 1945–93",
+          "assessedIn": [
+            "p4"
+          ]
+        },
+        {
+          "title": "International history, 1909–94",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "AS content rotates annually between Papers 1 and 2: use the syllabus for your specific exam year. A topic set for Paper 1 is not examined on Paper 2 that year."
+        }
+      ],
+      "options": [
+        {
+          "label": "Papers 1 and 2",
+          "intro": "Choose one regional course option.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Modern Europe, 1774–1924"
+            },
+            {
+              "code": "2",
+              "title": "The USA, 1820–1941"
+            },
+            {
+              "code": "3",
+              "title": "International history, 1870–1939"
+            }
+          ]
+        },
+        {
+          "label": "Paper 3",
+          "intro": "Choose one interpretation topic.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Origins of the First World War"
+            },
+            {
+              "code": "2",
+              "title": "The Holocaust"
+            },
+            {
+              "code": "3",
+              "title": "Origins and development of the Cold War"
+            }
+          ]
+        },
+        {
+          "label": "Paper 4",
+          "intro": "Choose one regional depth study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "European history, 1919–41"
+            },
+            {
+              "code": "2",
+              "title": "The USA, 1945–93"
+            },
+            {
+              "code": "3",
+              "title": "International history, 1909–94"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/718292-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/european-history/cambridge": [
+    {
+      "id": "9981",
+      "code": "9981",
+      "name": "Cambridge International AS European History",
+      "summary": "2 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Historical Sources",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "40%",
+          "summary": "Analyse historical sources on the prescribed topic for your exam year."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Outline Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "60%",
+          "summary": "Answer outline study questions. Check the topics listed for your year."
+        }
+      ],
+      "topics": [
+        {
+          "title": "France, 1774–1814",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Liberalism and nationalism in Germany, 1815–71",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Russia from autocracy to revolution, 1881–1924",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "AS content rotates annually between Papers 1 and 2: use the syllabus for your specific exam year. A topic set for Paper 1 is not examined on Paper 2 that year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/718219-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/european-history/cambridge": [
+    {
+      "id": "9981",
+      "code": "9981",
+      "name": "Cambridge International A Level European History",
+      "summary": "4 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Historical Sources",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Analyse historical sources on the prescribed topic for your exam year."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Outline Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Answer outline study questions. Check the topics listed for your year."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Historical Interpretations",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Examine a historian’s interpretation of the prescribed topic."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Depth Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Write about the prescribed depth study."
+        }
+      ],
+      "topics": [
+        {
+          "title": "France, 1774–1814",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Liberalism and nationalism in Germany, 1815–71",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Russia from autocracy to revolution, 1881–1924",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Origins of the First World War",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Mussolini’s Italy, 1919–41",
+          "assessedIn": [
+            "p4"
+          ]
+        },
+        {
+          "title": "Stalin’s Russia, 1924–41",
+          "assessedIn": [
+            "p4"
+          ]
+        },
+        {
+          "title": "Hitler’s Germany, 1929–41",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "AS content rotates annually between Papers 1 and 2: use the syllabus for your specific exam year. A topic set for Paper 1 is not examined on Paper 2 that year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/718219-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/international-history/cambridge": [
+    {
+      "id": "9982",
+      "code": "9982",
+      "name": "Cambridge International AS International History",
+      "summary": "2 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Historical Sources",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "40%",
+          "summary": "Analyse historical sources on the prescribed topic for your exam year."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Outline Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "60%",
+          "summary": "Answer outline study questions. Check the topics listed for your year."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Imperialism and emerging world powers, c.1870–1918",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Conflict and cooperation, 1919–29",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Rise of extremism and the road to war, 1929–39",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "AS content rotates annually between Papers 1 and 2: use the syllabus for your specific exam year. A topic set for Paper 1 is not examined on Paper 2 that year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/718222-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/international-history/cambridge": [
+    {
+      "id": "9982",
+      "code": "9982",
+      "name": "Cambridge International A Level International History",
+      "summary": "4 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Historical Sources",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Analyse historical sources on the prescribed topic for your exam year."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Outline Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Answer outline study questions. Check the topics listed for your year."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Historical Interpretations",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Examine a historian’s interpretation of the prescribed topic."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Depth Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Write about the prescribed depth study."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Imperialism and emerging world powers, c.1870–1918",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Conflict and cooperation, 1919–29",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Rise of extremism and the road to war, 1929–39",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "The Holocaust",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "The Soviet Empire in Eastern Europe, 1953–91",
+          "assessedIn": [
+            "p4"
+          ]
+        },
+        {
+          "title": "The end of minority rule in South Africa and Zimbabwe, 1948–94",
+          "assessedIn": [
+            "p4"
+          ]
+        },
+        {
+          "title": "Independence in Malaysia and Indonesia, 1909–67",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "AS content rotates annually between Papers 1 and 2: use the syllabus for your specific exam year. A topic set for Paper 1 is not examined on Paper 2 that year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/718222-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/us-history-to-1877/cambridge": [
+    {
+      "id": "8101",
+      "code": "8101",
+      "name": "Cambridge International AS US History to 1877",
+      "summary": "2 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Historical Sources",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "40%",
+          "summary": "Analyse sources on the fixed prescribed topic."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Outline Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "60%",
+          "summary": "Answer outline study questions. Check the topics listed for your year."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The American Civil War and Reconstruction, 1846–77",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Indigenous societies, European colonization and the Atlantic world",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "The American Revolution and emergence of a new nation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "A changing new nation",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "The impacts of expansion",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Complete both papers for this AS-only qualification. The prescribed source topic is fixed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/718215-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/us-history-since-1877/cambridge": [
+    {
+      "id": "8102",
+      "code": "8102",
+      "name": "Cambridge International AS US History since 1877",
+      "summary": "2 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Historical Sources",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "40%",
+          "summary": "Analyse sources on the fixed prescribed topic."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Outline Study",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "60%",
+          "summary": "Answer outline study questions. Check the topics listed for your year."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Gilded Age and Progressive Era",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "American imperialism, the First World War and the 1920s",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "The Great Depression, the Second World War and the early Cold War",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "US developments in the 1960s and 1970s",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "The modern US, 1980–2008",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Complete both papers for this AS-only qualification. The prescribed source topic is fixed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/718217-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/design-and-technology/cambridge": [
+    {
+      "id": "9705",
+      "code": "9705",
+      "name": "Cambridge International AS Design & Technology",
+      "summary": "2 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · AS Written Paper",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Design principles, materials and technology."
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Product Analysis and Improvement Project",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Apply AS-level skills in coursework to analyse and improve a product."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Design process and principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Communication",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Design and technology in society",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainable design",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Aesthetics and ergonomics",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Materials and components",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Materials processing",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Energy and control systems",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Product analysis and improvement",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "The design coursework is assessed by the centre and moderated by Cambridge. The full A Level includes both the AS and A Level projects."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/675267-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/hinduism/cambridge": [
+    {
+      "id": "9487",
+      "code": "9487",
+      "name": "Cambridge International AS Hinduism",
+      "summary": "2 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Concepts in Hinduism",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Questions on duty, life and liberation."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Development of Hinduism",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Questions on Hindu writings and ultimate reality."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Dharma and Dharmic living",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Life and liberation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Origins and development of Hinduism",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Nature of ultimate reality",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Both AS papers are compulsory. Full A Level also requires Papers 3 and 4."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/757378-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/design-and-technology/cambridge": [
+    {
+      "id": "9705",
+      "code": "9705",
+      "name": "Cambridge International A Level Design & Technology",
+      "summary": "4 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · AS Written Paper",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Design principles, materials and technology."
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Product Analysis and Improvement Project",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Apply AS-level skills in coursework to analyse and improve a product."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · A Level Written Paper",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Advanced content drawing on knowledge from the AS course."
+        },
+        {
+          "id": "p4",
+          "label": "Component 4 · Design, Realisation and Manufacturing Project",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Design and develop a product through an extended coursework project."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Design process and principles",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Communication",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Design and technology in society",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Sustainable design",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Health and safety",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Aesthetics and ergonomics",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Materials and components",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Materials processing",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Energy and control systems",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Technology",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Product analysis and improvement",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Industrial practices",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Business and commercial practices",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Quantity production",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Materials processing in industry",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Quality systems",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Digital technology",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Design, realisation and manufacture",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "The design coursework is assessed by the centre and moderated by Cambridge. The full A Level includes both the AS and A Level projects."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/675267-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/hinduism/cambridge": [
+    {
+      "id": "9487",
+      "code": "9487",
+      "name": "Cambridge International A Level Hinduism",
+      "summary": "4 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Concepts in Hinduism",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Questions on duty, life and liberation."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Development of Hinduism",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Questions on Hindu writings and ultimate reality."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Hinduism: Philosophy and Religion",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Philosophical schools and the nature of Hinduism."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Hinduism in Contemporary Society",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Contemporary Hinduism and ethical debate."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Dharma and Dharmic living",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Life and liberation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Origins and development of Hinduism",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Nature of ultimate reality",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Hindu Darshanas",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Nature of Hinduism",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Contemporary Hinduism",
+          "assessedIn": [
+            "p4"
+          ]
+        },
+        {
+          "title": "Ethical debates in Hinduism",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Both AS papers are compulsory. Full A Level also requires Papers 3 and 4."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge International syllabus PDF",
+          "href": "https://www.cambridgeinternational.org/Images/757378-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-language-and-literature/cambridge": [
+    {
+      "id": "8695",
+      "code": "8695",
+      "name": "Cambridge International AS Language and Literature in English",
+      "summary": "2 assessed components for this syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Write and analyse language for contrasting purposes."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Drama, Poetry and Prose",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Literary analysis of prescribed texts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Writing for purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Language choices and effects",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Drama",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Poetry",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Prose",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course and assessment requirements",
+          "text": "Use Cambridge’s prescribed texts for the exam year. This is an AS-only qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027–2028 syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721351-2027-2028-syllabus.pdf"
+        },
+        {
+          "label": "Cambridge 2027–2028 syllabus update",
+          "href": "https://www.cambridgeinternational.org/Images/766482-2027-2028-syllabus-update.pdf"
+        }
+      ]
+    }
+  ]
+}

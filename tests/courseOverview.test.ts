@@ -174,3 +174,18 @@ test("Pearson sixth-form courses distinguish level, specification and optional r
   const chinese = getCourseOverview("a-level", "chinese", "edexcel")![0];
   assert.deepEqual(chinese.options![0].choices.map(o => o.code), ["9CN0/03M", "9CN0/03C"]);
 });
+
+test("AQA coursework and Cambridge International route choices retain board-specific requirements", () => {
+  const fashion = getCourseOverview("a-level", "design-and-technology-fashion-and-textiles", "aqa")![0];
+  assert.equal(fashion.code, "7562");
+  assert.deepEqual(fashion.assessments.map(a => a.weight), ["30%", "20%", "50%"]);
+  assert.equal(getCourseOverview("a-level", "art-and-design", "aqa")!.length, 6);
+  const applied = getCourseOverview("level-3", "applied-general-science", "aqa")!;
+  assert.match(applied.find(v => v.code === "1777")!.summary, /closed to new entrants/);
+  assert.match(applied.find(v => v.code === "1776")!.name, /withdrawn/);
+  assert.equal(getCourseOverview("as-level", "information-technology", "cambridge")![0].assessments.length, 2);
+  assert.equal(getCourseOverview("a-level", "information-technology", "cambridge")![0].assessments.length, 4);
+  const early = getCourseOverview("as-level", "us-history-to-1877", "cambridge")![0];
+  const modern = getCourseOverview("as-level", "us-history-since-1877", "cambridge")![0];
+  assert.notEqual(early.code, modern.code);
+});

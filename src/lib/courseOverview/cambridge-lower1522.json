@@ -1,0 +1,4220 @@
+{
+  "igcse/information-and-communication-technology/cambridge": [
+    {
+      "id": "cambridge-0417",
+      "name": "Cambridge IGCSE Information and Communication Technology (A*–G)",
+      "code": "0417",
+      "summary": "For exams 2026–28. One theory paper and two practical tests; all tasks are compulsory.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Questions can draw on all 21 syllabus sections."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Documents, Databases and Presentations",
+          "minutes": 135,
+          "marks": 70,
+          "weight": "30%",
+          "summary": "Application skills from sections 17–19 plus usable skills from 11–16."
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Spreadsheets and Website Authoring",
+          "minutes": 135,
+          "marks": 70,
+          "weight": "30%",
+          "summary": "Application skills from sections 20–21 plus usable skills from 11–16."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Types and components of computer systems",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "1"
+        },
+        {
+          "title": "Input and output devices",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "2"
+        },
+        {
+          "title": "Storage devices and media",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "3"
+        },
+        {
+          "title": "Networks and the effects of using them",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "4"
+        },
+        {
+          "title": "The effects of using IT",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "5"
+        },
+        {
+          "title": "ICT applications",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "6"
+        },
+        {
+          "title": "The systems life cycle",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "7"
+        },
+        {
+          "title": "Safety and security",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "8"
+        },
+        {
+          "title": "Audience",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "9"
+        },
+        {
+          "title": "Communication",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "10"
+        },
+        {
+          "title": "File management",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "11"
+        },
+        {
+          "title": "Images",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "12"
+        },
+        {
+          "title": "Layout",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "13"
+        },
+        {
+          "title": "Styles",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "14"
+        },
+        {
+          "title": "Proofing",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "15"
+        },
+        {
+          "title": "Graphs and charts",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "16"
+        },
+        {
+          "title": "Document production",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "17"
+        },
+        {
+          "title": "Databases",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "18"
+        },
+        {
+          "title": "Presentations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "19"
+        },
+        {
+          "title": "Spreadsheets",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "20"
+        },
+        {
+          "title": "Website authoring",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "21"
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical computer tests",
+          "text": "Both tests require the centre’s approved software and equipment arrangements; this is not a coursework portfolio."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697139-2026-2028-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0983",
+      "name": "Cambridge IGCSE Information and Communication Technology (9–1)",
+      "code": "0983",
+      "summary": "For exams 2026–28. One theory paper and two practical tests; all tasks are compulsory.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Questions can draw on all 21 syllabus sections."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Documents, Databases and Presentations",
+          "minutes": 135,
+          "marks": 70,
+          "weight": "30%",
+          "summary": "Application skills from sections 17–19 plus usable skills from 11–16."
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Spreadsheets and Website Authoring",
+          "minutes": 135,
+          "marks": 70,
+          "weight": "30%",
+          "summary": "Application skills from sections 20–21 plus usable skills from 11–16."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Types and components of computer systems",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "1"
+        },
+        {
+          "title": "Input and output devices",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "2"
+        },
+        {
+          "title": "Storage devices and media",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "3"
+        },
+        {
+          "title": "Networks and the effects of using them",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "4"
+        },
+        {
+          "title": "The effects of using IT",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "5"
+        },
+        {
+          "title": "ICT applications",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "6"
+        },
+        {
+          "title": "The systems life cycle",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "7"
+        },
+        {
+          "title": "Safety and security",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "8"
+        },
+        {
+          "title": "Audience",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "9"
+        },
+        {
+          "title": "Communication",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "10"
+        },
+        {
+          "title": "File management",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "11"
+        },
+        {
+          "title": "Images",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "12"
+        },
+        {
+          "title": "Layout",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "13"
+        },
+        {
+          "title": "Styles",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "14"
+        },
+        {
+          "title": "Proofing",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "15"
+        },
+        {
+          "title": "Graphs and charts",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "number": "16"
+        },
+        {
+          "title": "Document production",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "17"
+        },
+        {
+          "title": "Databases",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "18"
+        },
+        {
+          "title": "Presentations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "19"
+        },
+        {
+          "title": "Spreadsheets",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "20"
+        },
+        {
+          "title": "Website authoring",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "21"
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical computer tests",
+          "text": "Both tests require the centre’s approved software and equipment arrangements; this is not a coursework portfolio."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697246-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/english-as-an-additional-language/cambridge": [
+    {
+      "id": "cambridge-0472",
+      "name": "Cambridge IGCSE English as an Additional Language (A*–G)",
+      "code": "0472",
+      "summary": "For exams 2026–28. Listening, reading, speaking and writing each contribute 25%. This is not English as a Second Language.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "minutes": 50,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 50 minutes; listen to recordings and answer selection and matching questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Read a range of texts and answer matching, selection and short-answer questions."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Speaking",
+          "minutes": 10,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 10 minutes; one role-play and two topic conversations."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Writing",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Form completion, directed writing and an email, letter, article or blog task."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Everyday activities",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "A"
+        },
+        {
+          "title": "Personal and social life",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "B"
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "C"
+        },
+        {
+          "title": "The world of work",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "D"
+        },
+        {
+          "title": "The international world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "E"
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking",
+          "text": "The centre assesses the oral test; Cambridge moderates it. Speaking counts towards this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697158-2026-2028-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0772",
+      "name": "Cambridge IGCSE English as an Additional Language (9–1)",
+      "code": "0772",
+      "summary": "For exams 2026–28. Listening, reading, speaking and writing each contribute 25%. This is not English as a Second Language.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "minutes": 50,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 50 minutes; listen to recordings and answer selection and matching questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Read a range of texts and answer matching, selection and short-answer questions."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Speaking",
+          "minutes": 10,
+          "marks": 40,
+          "weight": "25%",
+          "summary": "Approximately 10 minutes; one role-play and two topic conversations."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Writing",
+          "minutes": 60,
+          "marks": 45,
+          "weight": "25%",
+          "summary": "Form completion, directed writing and an email, letter, article or blog task."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Everyday activities",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "A"
+        },
+        {
+          "title": "Personal and social life",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "B"
+        },
+        {
+          "title": "The world around us",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "C"
+        },
+        {
+          "title": "The world of work",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "D"
+        },
+        {
+          "title": "The international world",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "number": "E"
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking",
+          "text": "The centre assesses the oral test; Cambridge moderates it. Speaking counts towards this qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697231-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/latin/cambridge": [
+    {
+      "id": "cambridge-0480",
+      "name": "Cambridge IGCSE Latin",
+      "code": "0480",
+      "summary": "For exams 2026–28. Equal weight for language and prescribed literature, despite different raw marks.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Language",
+          "minutes": 90,
+          "marks": 160,
+          "weight": "50%",
+          "summary": "Unseen Latin prose translation, comprehension and derivation of English words from Latin."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Literature",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Set-text questions assess understanding, translation, metre and literary appreciation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Unseen Latin prose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Latin vocabulary, grammar and English derivations",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed Latin literature and scansion",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use the prescribed list for your examination year. The syllabus includes the set-text and vocabulary lists."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697172-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/food-and-nutrition/cambridge": [
+    {
+      "id": "cambridge-0648",
+      "name": "Cambridge IGCSE Food & Nutrition",
+      "code": "0648",
+      "summary": "For exams 2026–28. Two equally weighted components: a theory exam and a centre-assessed practical test.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Short, structured and extended food and nutrition questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Practical Test",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "A 90-minute planning session in addition to the 150-minute practical test."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Nutritional terms",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "1"
+        },
+        {
+          "title": "Nutritive value of food",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "2"
+        },
+        {
+          "title": "Digestion and absorption",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "3"
+        },
+        {
+          "title": "Meal planning and dietary guidelines",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "4"
+        },
+        {
+          "title": "Composition and value of the main foods in the diet",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "5"
+        },
+        {
+          "title": "Cooking of food",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "6"
+        },
+        {
+          "title": "Convenience foods",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "7"
+        },
+        {
+          "title": "Basic proportions and methods of making",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "8"
+        },
+        {
+          "title": "Raising agents",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "9"
+        },
+        {
+          "title": "Food spoilage and hygiene",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "10"
+        },
+        {
+          "title": "Food preservation",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "11"
+        },
+        {
+          "title": "Kitchen planning",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "12"
+        },
+        {
+          "title": "Kitchen equipment",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "13"
+        },
+        {
+          "title": "Kitchen safety and first aid",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "14"
+        },
+        {
+          "title": "Applying the specification in a practical cooking task",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical assessment",
+          "text": "The centre allocates the practical task, supervises preparation sheets and assesses the practical; Cambridge moderates marks."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697228-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/food-and-nutrition/cambridge": [
+    {
+      "id": "cambridge-6065",
+      "name": "Cambridge O Level Food & Nutrition",
+      "code": "6065",
+      "summary": "For exams 2026–28. Two equally weighted components: a theory exam and a centre-assessed practical test.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Short, structured and extended food and nutrition questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Practical Test",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "A 90-minute planning session in addition to the 150-minute practical test."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Nutritional terms",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "1"
+        },
+        {
+          "title": "Nutritive value of food",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "2"
+        },
+        {
+          "title": "Digestion and absorption",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "3"
+        },
+        {
+          "title": "Meal planning and dietary guidelines",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "4"
+        },
+        {
+          "title": "Composition and value of the main foods in the diet",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "5"
+        },
+        {
+          "title": "Cooking of food",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "6"
+        },
+        {
+          "title": "Convenience foods",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "7"
+        },
+        {
+          "title": "Basic proportions and methods of making",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "8"
+        },
+        {
+          "title": "Raising agents",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "9"
+        },
+        {
+          "title": "Food spoilage and hygiene",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "10"
+        },
+        {
+          "title": "Food preservation",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "11"
+        },
+        {
+          "title": "Kitchen planning",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "12"
+        },
+        {
+          "title": "Kitchen equipment",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "13"
+        },
+        {
+          "title": "Kitchen safety and first aid",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "14"
+        },
+        {
+          "title": "Applying the specification in a practical cooking task",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical assessment",
+          "text": "The centre allocates the practical task, supervises preparation sheets and assesses the practical; Cambridge moderates marks."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697336-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/design-and-technology/cambridge": [
+    {
+      "id": "cambridge-0445",
+      "name": "Cambridge IGCSE Design & Technology",
+      "code": "0445",
+      "summary": "For exams in 2027. Take common Product Design and the project, plus one of the three specialist papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Product Design",
+          "minutes": 75,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Written and drawing questions on the common content; answer one question."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Project",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "School-based design-and-make project, assessed by the centre and moderated by Cambridge."
+        },
+        {
+          "id": "option",
+          "label": "Paper 3, 4 or 5 · Specialist paper",
+          "minutes": 60,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Choose Resistant Materials, Systems & Control or Graphic Products; compulsory Section A and one question in Section B."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Product design",
+          "assessedIn": [
+            "p1",
+            "c2",
+            "option"
+          ]
+        },
+        {
+          "title": "Resistant Materials",
+          "assessedIn": [
+            "option"
+          ]
+        },
+        {
+          "title": "Systems & Control",
+          "assessedIn": [
+            "option"
+          ]
+        },
+        {
+          "title": "Graphic Products",
+          "assessedIn": [
+            "option"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Project",
+          "text": "Submit the product and design evidence following the centre’s instructions."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721302-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/combined-science/cambridge": [
+    {
+      "id": "cambridge-5129",
+      "name": "Cambridge O Level Combined Science",
+      "code": "5129",
+      "summary": "For exams 2026–28. All students study biology, chemistry and physics and sit the same three papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "40 four-option questions."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Theory",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Short-answer and structured science questions."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Experimental Skills and Investigations",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Written paper testing experimental skills and investigations."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biology",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Cells",
+            "Enzymes",
+            "Plant nutrition and transport",
+            "Human nutrition",
+            "Human gas exchange",
+            "Respiration",
+            "Transport in humans",
+            "Drugs and their effects",
+            "Coordination and control",
+            "Development of organisms and continuity of life",
+            "Biotechnology and genetic modification",
+            "Relationships of organisms with one another and with the environment"
+          ]
+        },
+        {
+          "title": "Chemistry",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "States of matter",
+            "Atoms, elements and compounds",
+            "Stoichiometry",
+            "Chemical energetics",
+            "Chemical reactions",
+            "Acids, bases and salts",
+            "The Periodic Table",
+            "Metals",
+            "Chemistry of the environment",
+            "Organic chemistry"
+          ]
+        },
+        {
+          "title": "Physics",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Motion, forces and energy",
+            "Thermal physics",
+            "Waves",
+            "Electricity",
+            "Nuclear physics"
+          ]
+        },
+        {
+          "title": "Experimental skills and investigations",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical learning",
+          "text": "Carry out practical work while studying. The qualification’s practical assessment is a single written paper, not a choice of practical routes."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697332-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/music/cambridge": [
+    {
+      "id": "cambridge-0410",
+      "name": "Cambridge IGCSE Music",
+      "code": "0410",
+      "summary": "For exams 2026–28. A listening exam sits alongside centre-assessed performing and composing coursework.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Listening",
+          "minutes": 75,
+          "marks": 70,
+          "weight": "40%",
+          "summary": "Approximately 75 minutes; respond to recordings across the listening requirements."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Performing",
+          "marks": 50,
+          "weight": "30%",
+          "summary": "Solo performing and performing with others."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Composing",
+          "marks": 50,
+          "weight": "30%",
+          "summary": "Submit two contrasting compositions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Baroque music",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "1"
+        },
+        {
+          "title": "Classical music",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "2"
+        },
+        {
+          "title": "Romantic music",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "3"
+        },
+        {
+          "title": "Music and words",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "4"
+        },
+        {
+          "title": "Music for dance",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "5"
+        },
+        {
+          "title": "Music for small ensemble",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "6"
+        },
+        {
+          "title": "Music for stage and screen",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "7"
+        },
+        {
+          "title": "Solo and ensemble performance",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Musical composition",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework",
+          "text": "The centre assesses the performances and compositions and sends evidence for external moderation."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/694052-2026-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/physical-education/cambridge": [
+    {
+      "id": "cambridge-0413",
+      "name": "Cambridge IGCSE Physical Education (A*–G)",
+      "code": "0413",
+      "summary": "For exams 2027–28. One theory exam and a practical coursework component are each worth half.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "minutes": 105,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Compulsory short and structured questions."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Coursework",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Four practical activities drawn from at least two activity categories."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Anatomy and physiology",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "1"
+        },
+        {
+          "title": "Health, fitness and training",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "2"
+        },
+        {
+          "title": "Skill acquisition and psychology",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "3"
+        },
+        {
+          "title": "Social, cultural and ethical influences",
+          "assessedIn": [
+            "p1"
+          ],
+          "number": "4"
+        },
+        {
+          "title": "Practical physical activity performance",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical activities",
+          "text": "The centre assesses the activities. Cambridge moderates the work. Use the activity list for the examination year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721298-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/mathematics-international/cambridge": [
+    {
+      "id": "cambridge-0607-core",
+      "name": "Cambridge IGCSE International Mathematics · Core",
+      "code": "0607",
+      "summary": "For exams 2025–27. This is the Core pathway for International Mathematics, not the separate Mathematics syllabus.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Non-calculator",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Structured and unstructured questions without a calculator."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Calculator",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Structured and unstructured questions; graphic display calculator required."
+        },
+        {
+          "id": "p5",
+          "label": "Paper 5 · Investigation",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "One mathematical investigation. Graphic display calculator required."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Number",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "1"
+        },
+        {
+          "title": "Algebra",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "2"
+        },
+        {
+          "title": "Functions",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "3"
+        },
+        {
+          "title": "Coordinate geometry",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "4"
+        },
+        {
+          "title": "Geometry",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "5"
+        },
+        {
+          "title": "Mensuration",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "6"
+        },
+        {
+          "title": "Trigonometry",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "7"
+        },
+        {
+          "title": "Transformations and vectors",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "8"
+        },
+        {
+          "title": "Probability",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "9"
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "number": "10"
+        },
+        {
+          "title": "Investigation methods",
+          "assessedIn": [
+            "p5"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Calculator",
+          "text": "A graphic display calculator is required in the calculator and investigation papers; none allowed in the non-calculator paper."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/662472-2025-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0607-extended",
+      "name": "Cambridge IGCSE International Mathematics · Extended",
+      "code": "0607",
+      "summary": "For exams 2025–27. This is the Extended pathway for International Mathematics, not the separate Mathematics syllabus.",
+      "assessments": [
+        {
+          "id": "p2",
+          "label": "Paper 2 · Non-calculator",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "40%",
+          "summary": "Structured and unstructured questions without a calculator."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Calculator",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "40%",
+          "summary": "Structured and unstructured questions; graphic display calculator required."
+        },
+        {
+          "id": "p6",
+          "label": "Paper 6 · Investigation and Modelling",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "20%",
+          "summary": "An investigation and a modelling section. Graphic display calculator required."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Number",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "1"
+        },
+        {
+          "title": "Algebra",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "2"
+        },
+        {
+          "title": "Functions",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "3"
+        },
+        {
+          "title": "Coordinate geometry",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "4"
+        },
+        {
+          "title": "Geometry",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "5"
+        },
+        {
+          "title": "Mensuration",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "6"
+        },
+        {
+          "title": "Trigonometry",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "7"
+        },
+        {
+          "title": "Transformations and vectors",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "8"
+        },
+        {
+          "title": "Probability",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "9"
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "p2",
+            "p4"
+          ],
+          "number": "10"
+        },
+        {
+          "title": "Investigation and mathematical modelling",
+          "assessedIn": [
+            "p6"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Calculator",
+          "text": "A graphic display calculator is required in the calculator and investigation papers; none allowed in the non-calculator paper."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/662472-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/combined-double-science/cambridge": [
+    {
+      "id": "cambridge-0653-core",
+      "name": "Cambridge IGCSE Combined Science · Single Award · Core",
+      "code": "0653",
+      "summary": "For exams 2025–27. Study all three sciences and take the two papers for your tier plus one practical assessment.",
+      "assessments": [
+        {
+          "id": "mc",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 45,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "40 four-option questions. Core content only."
+        },
+        {
+          "id": "th",
+          "label": "Paper 3 · Theory",
+          "minutes": 75,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Short-answer and structured questions. Core content only."
+        },
+        {
+          "id": "pr",
+          "label": "Paper 5 or 6 · Practical assessment",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Paper 5: 75-minute Practical Test; Paper 6: 60-minute written Alternative to Practical."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biology",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "B1 Characteristics of living organisms",
+            "B2 Cells",
+            "B3 Movement into and out of cells",
+            "B4 Biological molecules",
+            "B5 Enzymes",
+            "B6 Plant nutrition",
+            "B7 Human nutrition",
+            "B8 Transport in plants",
+            "B9 Transport in animals",
+            "B10 Diseases and immunity",
+            "B11 Gas exchange in humans",
+            "B12 Respiration",
+            "B13 Drugs",
+            "B14 Reproduction",
+            "B15 Organisms and their environment",
+            "B16 Human influences on ecosystems"
+          ]
+        },
+        {
+          "title": "Chemistry",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "C1 States of matter",
+            "C2 Atoms, elements and compounds",
+            "C3 Stoichiometry",
+            "C4 Electrochemistry",
+            "C5 Chemical energetics",
+            "C6 Chemical reactions",
+            "C7 Acids, bases and salts",
+            "C8 The Periodic Table",
+            "C9 Metals",
+            "C10 Chemistry of the environment",
+            "C11 Organic chemistry",
+            "C12 Experimental techniques and chemical analysis"
+          ]
+        },
+        {
+          "title": "Physics",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "P1 Motion, forces and energy",
+            "P2 Thermal physics",
+            "P3 Waves",
+            "P4 Electricity",
+            "P5 Space physics"
+          ]
+        },
+        {
+          "title": "Experimental skills and investigations",
+          "assessedIn": [
+            "pr"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical route",
+          "text": "The centre enters you for Paper 5 or 6, not both. Both pathways still require practical science experience in lessons."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/662474-2025-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0653-extended",
+      "name": "Cambridge IGCSE Combined Science · Single Award · Extended",
+      "code": "0653",
+      "summary": "For exams 2025–27. Study all three sciences and take the two papers for your tier plus one practical assessment.",
+      "assessments": [
+        {
+          "id": "mc",
+          "label": "Paper 2 · Multiple Choice",
+          "minutes": 45,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "40 four-option questions. Core and Supplement content."
+        },
+        {
+          "id": "th",
+          "label": "Paper 4 · Theory",
+          "minutes": 75,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Short-answer and structured questions. Core and Supplement content."
+        },
+        {
+          "id": "pr",
+          "label": "Paper 5 or 6 · Practical assessment",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Paper 5: 75-minute Practical Test; Paper 6: 60-minute written Alternative to Practical."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biology",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "B1 Characteristics of living organisms",
+            "B2 Cells",
+            "B3 Movement into and out of cells",
+            "B4 Biological molecules",
+            "B5 Enzymes",
+            "B6 Plant nutrition",
+            "B7 Human nutrition",
+            "B8 Transport in plants",
+            "B9 Transport in animals",
+            "B10 Diseases and immunity",
+            "B11 Gas exchange in humans",
+            "B12 Respiration",
+            "B13 Drugs",
+            "B14 Reproduction",
+            "B15 Organisms and their environment",
+            "B16 Human influences on ecosystems"
+          ]
+        },
+        {
+          "title": "Chemistry",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "C1 States of matter",
+            "C2 Atoms, elements and compounds",
+            "C3 Stoichiometry",
+            "C4 Electrochemistry",
+            "C5 Chemical energetics",
+            "C6 Chemical reactions",
+            "C7 Acids, bases and salts",
+            "C8 The Periodic Table",
+            "C9 Metals",
+            "C10 Chemistry of the environment",
+            "C11 Organic chemistry",
+            "C12 Experimental techniques and chemical analysis"
+          ]
+        },
+        {
+          "title": "Physics",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "P1 Motion, forces and energy",
+            "P2 Thermal physics",
+            "P3 Waves",
+            "P4 Electricity",
+            "P5 Space physics"
+          ]
+        },
+        {
+          "title": "Experimental skills and investigations",
+          "assessedIn": [
+            "pr"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical route",
+          "text": "The centre enters you for Paper 5 or 6, not both. Both pathways still require practical science experience in lessons."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/662474-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/co-ordinated-sciences/cambridge": [
+    {
+      "id": "cambridge-0654-core",
+      "name": "Cambridge IGCSE Co-ordinated Sciences · Double Award (A*–G) · Core",
+      "code": "0654",
+      "summary": "For exams 2025–27. Study all three sciences and take the two papers for your tier plus one practical assessment.",
+      "assessments": [
+        {
+          "id": "mc",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 45,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "40 four-option questions. Core content only."
+        },
+        {
+          "id": "th",
+          "label": "Paper 3 · Theory",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Short-answer and structured questions. Core content only."
+        },
+        {
+          "id": "pr",
+          "label": "Paper 5 or 6 · Practical assessment",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Paper 5: 120-minute Practical Test; Paper 6: 90-minute written Alternative to Practical."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biology",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "B1 Characteristics of living organisms",
+            "B2 Cells",
+            "B3 Movement into and out of cells",
+            "B4 Biological molecules",
+            "B5 Enzymes",
+            "B6 Plant nutrition",
+            "B7 Human nutrition",
+            "B8 Transport in plants",
+            "B9 Transport in animals",
+            "B10 Diseases and immunity",
+            "B11 Gas exchange in humans",
+            "B12 Respiration",
+            "B13 Coordination and response",
+            "B14 Drugs",
+            "B15 Reproduction",
+            "B16 Inheritance",
+            "B17 Variation and selection",
+            "B18 Organisms and their environment",
+            "B19 Human influences on ecosystems"
+          ]
+        },
+        {
+          "title": "Chemistry",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "C1 States of matter",
+            "C2 Atoms, elements and compounds",
+            "C3 Stoichiometry",
+            "C4 Electrochemistry",
+            "C5 Chemical energetics",
+            "C6 Chemical reactions",
+            "C7 Acids, bases and salts",
+            "C8 The Periodic Table",
+            "C9 Metals",
+            "C10 Chemistry of the environment",
+            "C11 Organic chemistry",
+            "C12 Experimental techniques and chemical analysis"
+          ]
+        },
+        {
+          "title": "Physics",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "P1 Motion, forces and energy",
+            "P2 Thermal physics",
+            "P3 Waves",
+            "P4 Electricity and magnetism",
+            "P5 Nuclear physics",
+            "P6 Space physics"
+          ]
+        },
+        {
+          "title": "Experimental skills and investigations",
+          "assessedIn": [
+            "pr"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical route",
+          "text": "The centre enters you for Paper 5 or 6, not both. Both pathways still require practical science experience in lessons."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664572-2025-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0654-extended",
+      "name": "Cambridge IGCSE Co-ordinated Sciences · Double Award (A*–G) · Extended",
+      "code": "0654",
+      "summary": "For exams 2025–27. Study all three sciences and take the two papers for your tier plus one practical assessment.",
+      "assessments": [
+        {
+          "id": "mc",
+          "label": "Paper 2 · Multiple Choice",
+          "minutes": 45,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "40 four-option questions. Core and Supplement content."
+        },
+        {
+          "id": "th",
+          "label": "Paper 4 · Theory",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Short-answer and structured questions. Core and Supplement content."
+        },
+        {
+          "id": "pr",
+          "label": "Paper 5 or 6 · Practical assessment",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Paper 5: 120-minute Practical Test; Paper 6: 90-minute written Alternative to Practical."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biology",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "B1 Characteristics of living organisms",
+            "B2 Cells",
+            "B3 Movement into and out of cells",
+            "B4 Biological molecules",
+            "B5 Enzymes",
+            "B6 Plant nutrition",
+            "B7 Human nutrition",
+            "B8 Transport in plants",
+            "B9 Transport in animals",
+            "B10 Diseases and immunity",
+            "B11 Gas exchange in humans",
+            "B12 Respiration",
+            "B13 Coordination and response",
+            "B14 Drugs",
+            "B15 Reproduction",
+            "B16 Inheritance",
+            "B17 Variation and selection",
+            "B18 Organisms and their environment",
+            "B19 Human influences on ecosystems"
+          ]
+        },
+        {
+          "title": "Chemistry",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "C1 States of matter",
+            "C2 Atoms, elements and compounds",
+            "C3 Stoichiometry",
+            "C4 Electrochemistry",
+            "C5 Chemical energetics",
+            "C6 Chemical reactions",
+            "C7 Acids, bases and salts",
+            "C8 The Periodic Table",
+            "C9 Metals",
+            "C10 Chemistry of the environment",
+            "C11 Organic chemistry",
+            "C12 Experimental techniques and chemical analysis"
+          ]
+        },
+        {
+          "title": "Physics",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "P1 Motion, forces and energy",
+            "P2 Thermal physics",
+            "P3 Waves",
+            "P4 Electricity and magnetism",
+            "P5 Nuclear physics",
+            "P6 Space physics"
+          ]
+        },
+        {
+          "title": "Experimental skills and investigations",
+          "assessedIn": [
+            "pr"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical route",
+          "text": "The centre enters you for Paper 5 or 6, not both. Both pathways still require practical science experience in lessons."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664572-2025-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0973-core",
+      "name": "Cambridge IGCSE Co-ordinated Sciences · Double Award (9–1) · Core",
+      "code": "0973",
+      "summary": "For exams 2025–27. Study all three sciences and take the two papers for your tier plus one practical assessment.",
+      "assessments": [
+        {
+          "id": "mc",
+          "label": "Paper 1 · Multiple Choice",
+          "minutes": 45,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "40 four-option questions. Core content only."
+        },
+        {
+          "id": "th",
+          "label": "Paper 3 · Theory",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Short-answer and structured questions. Core content only."
+        },
+        {
+          "id": "pr",
+          "label": "Paper 5 or 6 · Practical assessment",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Paper 5: 120-minute Practical Test; Paper 6: 90-minute written Alternative to Practical."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biology",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "B1 Characteristics of living organisms",
+            "B2 Cells",
+            "B3 Movement into and out of cells",
+            "B4 Biological molecules",
+            "B5 Enzymes",
+            "B6 Plant nutrition",
+            "B7 Human nutrition",
+            "B8 Transport in plants",
+            "B9 Transport in animals",
+            "B10 Diseases and immunity",
+            "B11 Gas exchange in humans",
+            "B12 Respiration",
+            "B13 Coordination and response",
+            "B14 Drugs",
+            "B15 Reproduction",
+            "B16 Inheritance",
+            "B17 Variation and selection",
+            "B18 Organisms and their environment",
+            "B19 Human influences on ecosystems"
+          ]
+        },
+        {
+          "title": "Chemistry",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "C1 States of matter",
+            "C2 Atoms, elements and compounds",
+            "C3 Stoichiometry",
+            "C4 Electrochemistry",
+            "C5 Chemical energetics",
+            "C6 Chemical reactions",
+            "C7 Acids, bases and salts",
+            "C8 The Periodic Table",
+            "C9 Metals",
+            "C10 Chemistry of the environment",
+            "C11 Organic chemistry",
+            "C12 Experimental techniques and chemical analysis"
+          ]
+        },
+        {
+          "title": "Physics",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "P1 Motion, forces and energy",
+            "P2 Thermal physics",
+            "P3 Waves",
+            "P4 Electricity and magnetism",
+            "P5 Nuclear physics",
+            "P6 Space physics"
+          ]
+        },
+        {
+          "title": "Experimental skills and investigations",
+          "assessedIn": [
+            "pr"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical route",
+          "text": "The centre enters you for Paper 5 or 6, not both. Both pathways still require practical science experience in lessons."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664570-2025-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0973-extended",
+      "name": "Cambridge IGCSE Co-ordinated Sciences · Double Award (9–1) · Extended",
+      "code": "0973",
+      "summary": "For exams 2025–27. Study all three sciences and take the two papers for your tier plus one practical assessment.",
+      "assessments": [
+        {
+          "id": "mc",
+          "label": "Paper 2 · Multiple Choice",
+          "minutes": 45,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "40 four-option questions. Core and Supplement content."
+        },
+        {
+          "id": "th",
+          "label": "Paper 4 · Theory",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Short-answer and structured questions. Core and Supplement content."
+        },
+        {
+          "id": "pr",
+          "label": "Paper 5 or 6 · Practical assessment",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Paper 5: 120-minute Practical Test; Paper 6: 90-minute written Alternative to Practical."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biology",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "B1 Characteristics of living organisms",
+            "B2 Cells",
+            "B3 Movement into and out of cells",
+            "B4 Biological molecules",
+            "B5 Enzymes",
+            "B6 Plant nutrition",
+            "B7 Human nutrition",
+            "B8 Transport in plants",
+            "B9 Transport in animals",
+            "B10 Diseases and immunity",
+            "B11 Gas exchange in humans",
+            "B12 Respiration",
+            "B13 Coordination and response",
+            "B14 Drugs",
+            "B15 Reproduction",
+            "B16 Inheritance",
+            "B17 Variation and selection",
+            "B18 Organisms and their environment",
+            "B19 Human influences on ecosystems"
+          ]
+        },
+        {
+          "title": "Chemistry",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "C1 States of matter",
+            "C2 Atoms, elements and compounds",
+            "C3 Stoichiometry",
+            "C4 Electrochemistry",
+            "C5 Chemical energetics",
+            "C6 Chemical reactions",
+            "C7 Acids, bases and salts",
+            "C8 The Periodic Table",
+            "C9 Metals",
+            "C10 Chemistry of the environment",
+            "C11 Organic chemistry",
+            "C12 Experimental techniques and chemical analysis"
+          ]
+        },
+        {
+          "title": "Physics",
+          "assessedIn": [
+            "mc",
+            "th"
+          ],
+          "subtopics": [
+            "P1 Motion, forces and energy",
+            "P2 Thermal physics",
+            "P3 Waves",
+            "P4 Electricity and magnetism",
+            "P5 Nuclear physics",
+            "P6 Space physics"
+          ]
+        },
+        {
+          "title": "Experimental skills and investigations",
+          "assessedIn": [
+            "pr"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical route",
+          "text": "The centre enters you for Paper 5 or 6, not both. Both pathways still require practical science experience in lessons."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664570-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/art-and-design/cambridge": [
+    {
+      "id": "cambridge-0400",
+      "name": "Cambridge IGCSE Art & Design (A*–G)",
+      "code": "0400",
+      "summary": "For exams in 2027. Two equally weighted, externally assessed components: coursework and an externally set assignment.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Coursework",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Research and develop a project, with coursework studies and a final outcome."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 480,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Prepare supporting studies for one Cambridge starting point and produce the final outcome in eight supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Painting and related media",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Graphic communication",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Three-dimensional design",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Textiles and fashion",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Photography",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Media choices",
+          "text": "Use one or more areas of study; the two components can use different media."
+        },
+        {
+          "label": "Submission",
+          "text": "Follow the centre’s digital submission guidance and the official instructions for its examination series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/729776-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0989",
+      "name": "Cambridge IGCSE Art & Design (9–1)",
+      "code": "0989",
+      "summary": "For exams in 2027. Two equally weighted, externally assessed components: coursework and an externally set assignment.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Coursework",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Research and develop a project, with coursework studies and a final outcome."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 480,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Prepare supporting studies for one Cambridge starting point and produce the final outcome in eight supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Painting and related media",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Graphic communication",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Three-dimensional design",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Textiles and fashion",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Photography",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Media choices",
+          "text": "Use one or more areas of study; the two components can use different media."
+        },
+        {
+          "label": "Submission",
+          "text": "Follow the centre’s digital submission guidance and the official instructions for its examination series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/729780-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/art-and-design/cambridge": [
+    {
+      "id": "cambridge-6090",
+      "name": "Cambridge O Level Art & Design",
+      "code": "6090",
+      "summary": "For exams in 2027. Two equally weighted, externally assessed components: coursework and an externally set assignment.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Coursework",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Research and develop a project, with coursework studies and a final outcome."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 480,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Prepare supporting studies for one Cambridge starting point and produce the final outcome in eight supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Painting and related media",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Graphic communication",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Three-dimensional design",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Textiles and fashion",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Photography",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Media choices",
+          "text": "Use one or more areas of study; the two components can use different media."
+        },
+        {
+          "label": "Submission",
+          "text": "Follow the centre’s digital submission guidance and the official instructions for its examination series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/729783-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/drama/cambridge": [
+    {
+      "id": "cambridge-0411",
+      "name": "Cambridge IGCSE Drama (A*–G)",
+      "code": "0411",
+      "summary": "For exams 2025–27. A written examination (40%) and three practical performances (60%).",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Written examination",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Answer questions on practical approaches to drama, including pre-release work."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Coursework",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Perform an individual play extract, a group play extract, and a group-devised original piece."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Acting, directing and designing published plays",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Devising and evaluating original drama",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Staging and design",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Communicating to an audience in solo and group performance",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Pre-release material",
+          "text": "The exam reproduces pre-release material; candidates may not bring prepared material into the examination."
+        },
+        {
+          "label": "Coursework",
+          "text": "The centre assesses the pieces and submits evidence to Cambridge for moderation."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664602-2025-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0994",
+      "name": "Cambridge IGCSE Drama (9–1)",
+      "code": "0994",
+      "summary": "For exams 2025–27. A written examination (40%) and three practical performances (60%).",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Written examination",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Answer questions on practical approaches to drama, including pre-release work."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Coursework",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Perform an individual play extract, a group play extract, and a group-devised original piece."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Acting, directing and designing published plays",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Devising and evaluating original drama",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Staging and design",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Communicating to an audience in solo and group performance",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Pre-release material",
+          "text": "The exam reproduces pre-release material; candidates may not bring prepared material into the examination."
+        },
+        {
+          "label": "Coursework",
+          "text": "The centre assesses the pieces and submits evidence to Cambridge for moderation."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721668-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/english-literature-in-english/cambridge": [
+    {
+      "id": "cambridge-0475-exam",
+      "name": "Cambridge IGCSE Literature in English (A*–G) · Two written papers",
+      "code": "0475",
+      "summary": "For exams in 2027. This pathway is one complete set of components.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Poetry and Prose",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer one question on poetry and one on prose."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Drama",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer two questions on two prescribed plays."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed prose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed drama",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use the exact 2027 prescribed text list in the official syllabus and confirm which selections your centre teaches."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721333-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0475-unseen",
+      "name": "Cambridge IGCSE Literature in English (A*–G) · Unseen option",
+      "code": "0475",
+      "summary": "For exams in 2027. This pathway is one complete set of components.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Poetry and Prose",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer one question on poetry and one on prose."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Drama (Open Text)",
+          "minutes": 45,
+          "marks": 25,
+          "weight": "25%",
+          "summary": "Answer one question on a prescribed play."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Unseen",
+          "minutes": 75,
+          "marks": 25,
+          "weight": "25%",
+          "summary": "Write a critical commentary on an unseen text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed prose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed drama",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Unseen literary analysis",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use the exact 2027 prescribed text list in the official syllabus and confirm which selections your centre teaches."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721333-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0475-coursework",
+      "name": "Cambridge IGCSE Literature in English (A*–G) · Coursework option",
+      "code": "0475",
+      "summary": "For exams in 2027. This pathway is one complete set of components.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Poetry and Prose",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer one question on poetry and one on prose."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Drama (Open Text)",
+          "minutes": 45,
+          "marks": 25,
+          "weight": "25%",
+          "summary": "Answer one question on a prescribed play."
+        },
+        {
+          "id": "c5",
+          "label": "Component 5 · Coursework",
+          "marks": 25,
+          "weight": "25%",
+          "summary": "Portfolio of two assignments on different texts, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed prose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed drama",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Coursework literary response",
+          "assessedIn": [
+            "c5"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use the exact 2027 prescribed text list in the official syllabus and confirm which selections your centre teaches."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721333-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0992-exam",
+      "name": "Cambridge IGCSE Literature in English (9–1) · Two written papers",
+      "code": "0992",
+      "summary": "For exams in 2027. This pathway is one complete set of components.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Poetry and Prose",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer one question on poetry and one on prose."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Drama",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer two questions on two prescribed plays."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed prose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed drama",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use the exact 2027 prescribed text list in the official syllabus and confirm which selections your centre teaches."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721390-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0992-unseen",
+      "name": "Cambridge IGCSE Literature in English (9–1) · Unseen option",
+      "code": "0992",
+      "summary": "For exams in 2027. This pathway is one complete set of components.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Poetry and Prose",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer one question on poetry and one on prose."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Drama (Open Text)",
+          "minutes": 45,
+          "marks": 25,
+          "weight": "25%",
+          "summary": "Answer one question on a prescribed play."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Unseen",
+          "minutes": 75,
+          "marks": 25,
+          "weight": "25%",
+          "summary": "Write a critical commentary on an unseen text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed prose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed drama",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Unseen literary analysis",
+          "assessedIn": [
+            "p4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use the exact 2027 prescribed text list in the official syllabus and confirm which selections your centre teaches."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721390-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0992-coursework",
+      "name": "Cambridge IGCSE Literature in English (9–1) · Coursework option",
+      "code": "0992",
+      "summary": "For exams in 2027. This pathway is one complete set of components.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Poetry and Prose",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer one question on poetry and one on prose."
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Drama (Open Text)",
+          "minutes": 45,
+          "marks": 25,
+          "weight": "25%",
+          "summary": "Answer one question on a prescribed play."
+        },
+        {
+          "id": "c5",
+          "label": "Component 5 · Coursework",
+          "marks": 25,
+          "weight": "25%",
+          "summary": "Portfolio of two assignments on different texts, assessed by the centre and externally moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed prose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed drama",
+          "assessedIn": [
+            "p3"
+          ]
+        },
+        {
+          "title": "Coursework literary response",
+          "assessedIn": [
+            "c5"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use the exact 2027 prescribed text list in the official syllabus and confirm which selections your centre teaches."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721390-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/literature-in-english/cambridge": [
+    {
+      "id": "cambridge-2010",
+      "name": "Cambridge O Level Literature in English",
+      "code": "2010",
+      "summary": "For exams in 2027. Take both written papers; there is no coursework option.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Poetry and Prose",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer one question on poetry and one on prose."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Drama",
+          "minutes": 90,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Answer two questions on two prescribed plays."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed prose",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed drama",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use the exact 2027 prescribed text list in the official syllabus and confirm which selections your centre teaches."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721418-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/history/cambridge": [
+    {
+      "id": "cambridge-0470-exam",
+      "name": "Cambridge IGCSE History (A*–G) · Written route",
+      "code": "0470",
+      "summary": "For exams 2027–28. Choose one core option and at least one depth study.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Structured Questions",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Two structured questions on your core option and one on your depth study."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Document Questions",
+          "minutes": 105,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Answer using sources on a prescribed core topic, which changes by series."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Alternative to Coursework",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "One two-part structured response on a depth study."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core option: nineteenth-century development of nation-states",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "A",
+          "subtopics": [
+            "Revolutions of 1848",
+            "Unification of Italy",
+            "Unification of Germany",
+            "The US Civil War and its consequences",
+            "Growth and impact of nineteenth-century imperialism",
+            "Causes of the First World War"
+          ]
+        },
+        {
+          "title": "Core option: twentieth-century international relations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "B",
+          "subtopics": [
+            "Treaty of Versailles",
+            "League of Nations",
+            "Hitler’s foreign policy and the outbreak of war in Europe",
+            "Origins of the Cold War",
+            "US containment of communism",
+            "Soviet control in Eastern Europe, 1948–c.1989"
+          ]
+        },
+        {
+          "title": "Depth studies",
+          "assessedIn": [
+            "p1",
+            "p4"
+          ],
+          "subtopics": [
+            "The First World War, 1914–18",
+            "Germany, 1918–45",
+            "Russia, 1905–41",
+            "The United States, 1919–41",
+            "The Second World War in Europe and the Asia–Pacific, 1939–c.1945"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Series-specific topic",
+          "text": "Check the syllabus table for which Paper 2 topic is required for your exact examination session."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721327-2027-2028-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0470-coursework",
+      "name": "Cambridge IGCSE History (A*–G) · Coursework route",
+      "code": "0470",
+      "summary": "For exams 2027–28. Choose one core option and at least one depth study.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Structured Questions",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Two structured questions on your core option and one on your depth study."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Document Questions",
+          "minutes": 105,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Answer using sources on a prescribed core topic, which changes by series."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Coursework",
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Submit one extended piece of writing on a depth study; centre assessed, Cambridge moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core option: nineteenth-century development of nation-states",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "A",
+          "subtopics": [
+            "Revolutions of 1848",
+            "Unification of Italy",
+            "Unification of Germany",
+            "The US Civil War and its consequences",
+            "Growth and impact of nineteenth-century imperialism",
+            "Causes of the First World War"
+          ]
+        },
+        {
+          "title": "Core option: twentieth-century international relations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "B",
+          "subtopics": [
+            "Treaty of Versailles",
+            "League of Nations",
+            "Hitler’s foreign policy and the outbreak of war in Europe",
+            "Origins of the Cold War",
+            "US containment of communism",
+            "Soviet control in Eastern Europe, 1948–c.1989"
+          ]
+        },
+        {
+          "title": "Depth studies",
+          "assessedIn": [
+            "p1",
+            "c3"
+          ],
+          "subtopics": [
+            "The First World War, 1914–18",
+            "Germany, 1918–45",
+            "Russia, 1905–41",
+            "The United States, 1919–41",
+            "The Second World War in Europe and the Asia–Pacific, 1939–c.1945"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Series-specific topic",
+          "text": "Check the syllabus table for which Paper 2 topic is required for your exact examination session."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721327-2027-2028-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0977-exam",
+      "name": "Cambridge IGCSE History (9–1) · Written route",
+      "code": "0977",
+      "summary": "For exams 2027–28. Choose one core option and at least one depth study.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Structured Questions",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Two structured questions on your core option and one on your depth study."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Document Questions",
+          "minutes": 105,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Answer using sources on a prescribed core topic, which changes by series."
+        },
+        {
+          "id": "p4",
+          "label": "Paper 4 · Alternative to Coursework",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "One two-part structured response on a depth study."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core option: nineteenth-century development of nation-states",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "A",
+          "subtopics": [
+            "Revolutions of 1848",
+            "Unification of Italy",
+            "Unification of Germany",
+            "The US Civil War and its consequences",
+            "Growth and impact of nineteenth-century imperialism",
+            "Causes of the First World War"
+          ]
+        },
+        {
+          "title": "Core option: twentieth-century international relations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "B",
+          "subtopics": [
+            "Treaty of Versailles",
+            "League of Nations",
+            "Hitler’s foreign policy and the outbreak of war in Europe",
+            "Origins of the Cold War",
+            "US containment of communism",
+            "Soviet control in Eastern Europe, 1948–c.1989"
+          ]
+        },
+        {
+          "title": "Depth studies",
+          "assessedIn": [
+            "p1",
+            "p4"
+          ],
+          "subtopics": [
+            "The First World War, 1914–18",
+            "Germany, 1918–45",
+            "Russia, 1905–41",
+            "The United States, 1919–41",
+            "The Second World War in Europe and the Asia–Pacific, 1939–c.1945"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Series-specific topic",
+          "text": "Check the syllabus table for which Paper 2 topic is required for your exact examination session."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721357-2027-2028-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-0977-coursework",
+      "name": "Cambridge IGCSE History (9–1) · Coursework route",
+      "code": "0977",
+      "summary": "For exams 2027–28. Choose one core option and at least one depth study.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Structured Questions",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Two structured questions on your core option and one on your depth study."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Document Questions",
+          "minutes": 105,
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Answer using sources on a prescribed core topic, which changes by series."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Coursework",
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Submit one extended piece of writing on a depth study; centre assessed, Cambridge moderated."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core option: nineteenth-century development of nation-states",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "A",
+          "subtopics": [
+            "Revolutions of 1848",
+            "Unification of Italy",
+            "Unification of Germany",
+            "The US Civil War and its consequences",
+            "Growth and impact of nineteenth-century imperialism",
+            "Causes of the First World War"
+          ]
+        },
+        {
+          "title": "Core option: twentieth-century international relations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "B",
+          "subtopics": [
+            "Treaty of Versailles",
+            "League of Nations",
+            "Hitler’s foreign policy and the outbreak of war in Europe",
+            "Origins of the Cold War",
+            "US containment of communism",
+            "Soviet control in Eastern Europe, 1948–c.1989"
+          ]
+        },
+        {
+          "title": "Depth studies",
+          "assessedIn": [
+            "p1",
+            "c3"
+          ],
+          "subtopics": [
+            "The First World War, 1914–18",
+            "Germany, 1918–45",
+            "Russia, 1905–41",
+            "The United States, 1919–41",
+            "The Second World War in Europe and the Asia–Pacific, 1939–c.1945"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Series-specific topic",
+          "text": "Check the syllabus table for which Paper 2 topic is required for your exact examination session."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721357-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/history/cambridge": [
+    {
+      "id": "cambridge-2147",
+      "name": "Cambridge O Level History",
+      "code": "2147",
+      "summary": "For exams 2027–28. Choose one core option and at least one depth study.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Structured Questions",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "55%",
+          "summary": "Two structured questions on your core option and one on your depth study."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Document Questions",
+          "minutes": 105,
+          "marks": 40,
+          "weight": "45%",
+          "summary": "Answer using sources on a prescribed core topic, which changes by series."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core option: nineteenth-century development of nation-states",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "A",
+          "subtopics": [
+            "Revolutions of 1848",
+            "Unification of Italy",
+            "Unification of Germany",
+            "The US Civil War and its consequences",
+            "Growth and impact of nineteenth-century imperialism",
+            "Causes of the First World War"
+          ]
+        },
+        {
+          "title": "Core option: twentieth-century international relations",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "number": "B",
+          "subtopics": [
+            "Treaty of Versailles",
+            "League of Nations",
+            "Hitler’s foreign policy and the outbreak of war in Europe",
+            "Origins of the Cold War",
+            "US containment of communism",
+            "Soviet control in Eastern Europe, 1948–c.1989"
+          ]
+        },
+        {
+          "title": "Depth studies",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "The First World War, 1914–18",
+            "Germany, 1918–45",
+            "Russia, 1905–41",
+            "The United States, 1919–41",
+            "The Second World War in Europe and the Asia–Pacific, 1939–c.1945"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Series-specific topic",
+          "text": "Check the syllabus table for which Paper 2 topic is required for your exact examination session."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721455-2027-2028-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/sanskrit/cambridge": [
+    {
+      "id": "cambridge-0499",
+      "name": "Cambridge IGCSE Sanskrit",
+      "code": "0499",
+      "summary": "For exams 2026–27. Take both equally weighted written papers.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Language",
+          "minutes": 90,
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Demonstrate vocabulary, grammar and translation skills from and into Sanskrit."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Literature and Epic Civilisation",
+          "minutes": 90,
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Respond to prescribed Sanskrit literature and study of epic civilisation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Devanagari and standard transliteration",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Sanskrit vocabulary, grammar and translation",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Prescribed prose and verse",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Culture and civilisation in Sanskrit epics",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescribed texts",
+          "text": "Use the set texts listed for the correct year. This examination is not the same as O Level Sanskrit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/711319-2026-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "o-level/sanskrit/cambridge": [
+    {
+      "id": "cambridge-3216",
+      "name": "Cambridge O Level Sanskrit",
+      "code": "3216",
+      "summary": "For exams in 2027. Two compulsory written papers with four questions each and no coursework.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Translation and Set Texts",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Translation and questions on prescribed texts and Sanskrit language."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Set-text translation and Panini Grammar",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Unseen prose, Bhagavad Gita translation, Hitopadesa comprehension and grammar."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Translation and prescribed texts",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Bhagavad Gita and Hitopadesa",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Māheśvara and Uccāraṇa sūtras and Panini grammar",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "Use the exact O Level syllabus for your centre and examination year; regional availability may apply."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/763681-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/french-first-language/cambridge": [
+    {
+      "id": "cambridge-0501",
+      "name": "Cambridge IGCSE First Language French",
+      "code": "0501",
+      "summary": "For exams 2027–29. Two compulsory written papers, equally weighted.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Directed Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Read texts, respond to questions and write for a specified purpose based on the material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Develop and organise original composition responses in the target language."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading for meaning and interpreting language choices",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directed writing for a purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Original composition and control of written expression",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both papers are compulsory; this syllabus is not the foreign-language course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721371-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/german-first-language/cambridge": [
+    {
+      "id": "cambridge-0505",
+      "name": "Cambridge IGCSE First Language German",
+      "code": "0505",
+      "summary": "For exams 2027–29. Two compulsory written papers, equally weighted.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Directed Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Read texts, respond to questions and write for a specified purpose based on the material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Develop and organise original composition responses in the target language."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading for meaning and interpreting language choices",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directed writing for a purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Original composition and control of written expression",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both papers are compulsory; this syllabus is not the foreign-language course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/721335-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/portuguese-first-language/cambridge": [
+    {
+      "id": "cambridge-0504",
+      "name": "Cambridge IGCSE First Language Portuguese",
+      "code": "0504",
+      "summary": "For exams 2025–27. Two compulsory written papers, equally weighted.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Directed Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Read texts, respond to questions and write for a specified purpose based on the material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Develop and organise original composition responses in the target language."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading for meaning and interpreting language choices",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directed writing for a purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Original composition and control of written expression",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both papers are compulsory; this syllabus is not the foreign-language course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/663168-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/malay-first-language/cambridge": [
+    {
+      "id": "cambridge-0696",
+      "name": "Cambridge IGCSE First Language Malay",
+      "code": "0696",
+      "summary": "For exams 2025–27. Two compulsory written papers, equally weighted.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Directed Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Read texts, respond to questions and write for a specified purpose based on the material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Composition",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Develop and organise original composition responses in the target language."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading for meaning and interpreting language choices",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directed writing for a purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Original composition and control of written expression",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both papers are compulsory; this syllabus is not the foreign-language course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664645-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/arabic-first-language/cambridge": [
+    {
+      "id": "cambridge-0508",
+      "name": "Cambridge IGCSE First Language Arabic",
+      "code": "0508",
+      "summary": "For exams 2027–29. Two compulsory written papers, equally weighted.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Directed Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Read texts, respond to questions and write for a specified purpose based on the material."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Develop and organise original composition responses in the target language."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading for meaning and interpreting language choices",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directed writing for a purpose and audience",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Original composition and control of written expression",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "Both papers are compulsory; this syllabus is not the foreign-language course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/719278-2027-2029-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/spanish-first-language/cambridge": [
+    {
+      "id": "cambridge-0502",
+      "name": "Cambridge IGCSE First Language Spanish",
+      "code": "0502",
+      "summary": "For exams 2025–27. Two equally weighted written papers; an optional speaking/listening endorsement stays separate from the grade.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Read Spanish texts and demonstrate comprehension and the ability to work with material from the texts."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Directed Writing and Composition",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Write a directed response and an original composition."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading, interpretation and use of source texts",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Directed writing and composition",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Optional oral endorsement",
+          "text": "Component 3 is about 10–12 minutes, marked out of 40, and reported separately. It does not affect the grade from Papers 1–2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664614-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/chinese-first-language/cambridge": [
+    {
+      "id": "cambridge-0509",
+      "name": "Cambridge IGCSE First Language Chinese",
+      "code": "0509",
+      "summary": "For exams 2026–27. Two written papers; both contribute equally.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading, Directed Writing and Classical Chinese",
+          "minutes": 135,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Modern reading and directed writing alongside a classical Chinese section."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Writing",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Write original compositions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Modern Chinese reading and directed writing",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Classical Chinese",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Composition and expression",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment route",
+          "text": "There is no speaking component in this First Language syllabus."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697185-2026-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/chinese-second-language/cambridge": [
+    {
+      "id": "cambridge-0523",
+      "name": "Cambridge IGCSE Chinese as a Second Language",
+      "code": "0523",
+      "summary": "For exams 2026–27. All three components contribute towards the grade.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Writing",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "60%",
+          "summary": "Comprehension, information extraction and functional and extended writing."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Listening",
+          "marks": 30,
+          "weight": "20%",
+          "summary": "Approximately 35–45 minutes; understand four sets of recorded material in Mandarin."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Speaking",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Approximately 10–13 minutes; assessed in Mandarin Chinese."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and writing for different purposes",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "title": "Understanding spoken Mandarin",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Communicating facts, ideas and opinions orally",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Script and oral language",
+          "text": "Reading passages and questions are printed in traditional and simplified characters, and answers can use either script. Speaking is assessed in Mandarin."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/697191-2026-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ],
+  "igcse/bahasa-indonesia/cambridge": [
+    {
+      "id": "cambridge-0538",
+      "name": "Cambridge IGCSE Bahasa Indonesia",
+      "code": "0538",
+      "summary": "For exams 2025–27. Two written exams and a compulsory oral component.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Reading and Understanding",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "35%",
+          "summary": "Read a range of Bahasa Indonesia texts, selecting and interpreting relevant evidence."
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Reading and Writing",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "45%",
+          "summary": "Use texts and prompts to develop written responses for specific purposes."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Speaking",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Approximately 9–11 minutes; develop spoken responses."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and interpretation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Writing for a purpose and audience",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "title": "Spoken expression",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Speaking",
+          "text": "The speaking component counts towards the overall qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Cambridge syllabus",
+          "href": "https://www.cambridgeinternational.org/Images/664631-2025-2027-syllabus.pdf"
+        }
+      ]
+    }
+  ]
+}

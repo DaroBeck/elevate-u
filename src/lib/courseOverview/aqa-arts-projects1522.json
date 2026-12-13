@@ -1,0 +1,1853 @@
+{
+  "gcse/citizenship-studies/aqa": [
+    {
+      "id": "aqa-8100",
+      "name": "GCSE Citizenship Studies",
+      "code": "8100",
+      "summary": "Two compulsory written exams. You carry out citizenship action before the exam and answer questions about it in Paper 1.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1: Active citizenship and politics",
+          "weight": "50%",
+          "summary": "Citizenship action, including your own investigation, and politics and participation.",
+          "code": "8100/1",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2: Life in modern Britain and rights",
+          "weight": "50%",
+          "summary": "Life in modern Britain and rights and responsibilities.",
+          "code": "8100/2",
+          "minutes": 105,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Citizenship skills, processes and methods",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ],
+          "subtopics": [
+            "Using evidence and evaluating sources",
+            "Forming and communicating an argument"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Life in modern Britain",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Identity and diversity",
+            "The media and free press",
+            "Britain and the wider world"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Rights and responsibilities",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "The legal system",
+            "Criminal and civil law",
+            "Human rights",
+            "International law"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Politics and participation",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "The constitution",
+            "Elections",
+            "Government and Parliament",
+            "Local democracy",
+            "How citizens influence decisions"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Active citizenship",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "The action of others",
+            "Planning, taking and evaluating your own citizenship action"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Investigation",
+          "text": "Choose an issue, investigate it and take informed citizenship action. The exam assesses your investigation; it is not submitted as a separate coursework mark."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/5c5ca86f585715a081ef61014bf6caf2303ea222.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/art-and-design/aqa": [
+    {
+      "id": "aqa-7201",
+      "name": "A Level Art, Craft and Design",
+      "code": "7201",
+      "summary": "Two practical components: a personal investigation and an externally set assignment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal investigation",
+          "weight": "60%",
+          "summary": "Develop a practical investigation of your own theme, issue or concept, supported by written work.",
+          "code": "7201/C",
+          "marks": 96
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "weight": "40%",
+          "summary": "Choose a stimulus, prepare your work and develop a final response in 15 hours of supervised time.",
+          "code": "7201/X",
+          "minutes": 900,
+          "marks": 96
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Develop ideas through sustained investigation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Explore and refine media, techniques and processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Record observations, ideas and insights",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Present a personal and meaningful response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written investigation",
+          "text": "The supporting written material for Component 1 is 1,000–3,000 words of continuous prose."
+        },
+        {
+          "label": "Assessment",
+          "text": "The centre marks both components and AQA moderates them."
+        },
+        {
+          "label": "Areas of study",
+          "text": "Use at least two of the endorsed areas in the personal investigation. For the assignment use one or more."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/80577b7e4e6f566866e5ac421ce9cf8f9b444dff.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Entry titles",
+          "intro": "Your study and assessment are organised by the selected title.",
+          "choices": [
+            {
+              "code": "7201",
+              "title": "Art, Craft and Design"
+            },
+            {
+              "code": "7202",
+              "title": "Fine Art"
+            },
+            {
+              "code": "7203",
+              "title": "Graphic Communication"
+            },
+            {
+              "code": "7204",
+              "title": "Textile Design"
+            },
+            {
+              "code": "7205",
+              "title": "Three-dimensional Design"
+            },
+            {
+              "code": "7206",
+              "title": "Photography"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aqa-7202",
+      "name": "A Level Fine Art",
+      "code": "7202",
+      "summary": "Two practical components: a personal investigation and an externally set assignment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal investigation",
+          "weight": "60%",
+          "summary": "Develop a practical investigation of your own theme, issue or concept, supported by written work.",
+          "code": "7202/C",
+          "marks": 96
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "weight": "40%",
+          "summary": "Choose a stimulus, prepare your work and develop a final response in 15 hours of supervised time.",
+          "code": "7202/X",
+          "minutes": 900,
+          "marks": 96
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Develop ideas through sustained investigation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Explore and refine media, techniques and processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Record observations, ideas and insights",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Present a personal and meaningful response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written investigation",
+          "text": "The supporting written material for Component 1 is 1,000–3,000 words of continuous prose."
+        },
+        {
+          "label": "Assessment",
+          "text": "The centre marks both components and AQA moderates them."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/80577b7e4e6f566866e5ac421ce9cf8f9b444dff.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Entry titles",
+          "intro": "Your study and assessment are organised by the selected title.",
+          "choices": [
+            {
+              "code": "7201",
+              "title": "Art, Craft and Design"
+            },
+            {
+              "code": "7202",
+              "title": "Fine Art"
+            },
+            {
+              "code": "7203",
+              "title": "Graphic Communication"
+            },
+            {
+              "code": "7204",
+              "title": "Textile Design"
+            },
+            {
+              "code": "7205",
+              "title": "Three-dimensional Design"
+            },
+            {
+              "code": "7206",
+              "title": "Photography"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aqa-7203",
+      "name": "A Level Graphic Communication",
+      "code": "7203",
+      "summary": "Two practical components: a personal investigation and an externally set assignment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal investigation",
+          "weight": "60%",
+          "summary": "Develop a practical investigation of your own theme, issue or concept, supported by written work.",
+          "code": "7203/C",
+          "marks": 96
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "weight": "40%",
+          "summary": "Choose a stimulus, prepare your work and develop a final response in 15 hours of supervised time.",
+          "code": "7203/X",
+          "minutes": 900,
+          "marks": 96
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Develop ideas through sustained investigation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Explore and refine media, techniques and processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Record observations, ideas and insights",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Present a personal and meaningful response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written investigation",
+          "text": "The supporting written material for Component 1 is 1,000–3,000 words of continuous prose."
+        },
+        {
+          "label": "Assessment",
+          "text": "The centre marks both components and AQA moderates them."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/80577b7e4e6f566866e5ac421ce9cf8f9b444dff.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Entry titles",
+          "intro": "Your study and assessment are organised by the selected title.",
+          "choices": [
+            {
+              "code": "7201",
+              "title": "Art, Craft and Design"
+            },
+            {
+              "code": "7202",
+              "title": "Fine Art"
+            },
+            {
+              "code": "7203",
+              "title": "Graphic Communication"
+            },
+            {
+              "code": "7204",
+              "title": "Textile Design"
+            },
+            {
+              "code": "7205",
+              "title": "Three-dimensional Design"
+            },
+            {
+              "code": "7206",
+              "title": "Photography"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aqa-7204",
+      "name": "A Level Textile Design",
+      "code": "7204",
+      "summary": "Two practical components: a personal investigation and an externally set assignment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal investigation",
+          "weight": "60%",
+          "summary": "Develop a practical investigation of your own theme, issue or concept, supported by written work.",
+          "code": "7204/C",
+          "marks": 96
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "weight": "40%",
+          "summary": "Choose a stimulus, prepare your work and develop a final response in 15 hours of supervised time.",
+          "code": "7204/X",
+          "minutes": 900,
+          "marks": 96
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Develop ideas through sustained investigation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Explore and refine media, techniques and processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Record observations, ideas and insights",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Present a personal and meaningful response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written investigation",
+          "text": "The supporting written material for Component 1 is 1,000–3,000 words of continuous prose."
+        },
+        {
+          "label": "Assessment",
+          "text": "The centre marks both components and AQA moderates them."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/80577b7e4e6f566866e5ac421ce9cf8f9b444dff.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Entry titles",
+          "intro": "Your study and assessment are organised by the selected title.",
+          "choices": [
+            {
+              "code": "7201",
+              "title": "Art, Craft and Design"
+            },
+            {
+              "code": "7202",
+              "title": "Fine Art"
+            },
+            {
+              "code": "7203",
+              "title": "Graphic Communication"
+            },
+            {
+              "code": "7204",
+              "title": "Textile Design"
+            },
+            {
+              "code": "7205",
+              "title": "Three-dimensional Design"
+            },
+            {
+              "code": "7206",
+              "title": "Photography"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aqa-7205",
+      "name": "A Level Three-dimensional Design",
+      "code": "7205",
+      "summary": "Two practical components: a personal investigation and an externally set assignment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal investigation",
+          "weight": "60%",
+          "summary": "Develop a practical investigation of your own theme, issue or concept, supported by written work.",
+          "code": "7205/C",
+          "marks": 96
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "weight": "40%",
+          "summary": "Choose a stimulus, prepare your work and develop a final response in 15 hours of supervised time.",
+          "code": "7205/X",
+          "minutes": 900,
+          "marks": 96
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Develop ideas through sustained investigation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Explore and refine media, techniques and processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Record observations, ideas and insights",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Present a personal and meaningful response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written investigation",
+          "text": "The supporting written material for Component 1 is 1,000–3,000 words of continuous prose."
+        },
+        {
+          "label": "Assessment",
+          "text": "The centre marks both components and AQA moderates them."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/80577b7e4e6f566866e5ac421ce9cf8f9b444dff.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Entry titles",
+          "intro": "Your study and assessment are organised by the selected title.",
+          "choices": [
+            {
+              "code": "7201",
+              "title": "Art, Craft and Design"
+            },
+            {
+              "code": "7202",
+              "title": "Fine Art"
+            },
+            {
+              "code": "7203",
+              "title": "Graphic Communication"
+            },
+            {
+              "code": "7204",
+              "title": "Textile Design"
+            },
+            {
+              "code": "7205",
+              "title": "Three-dimensional Design"
+            },
+            {
+              "code": "7206",
+              "title": "Photography"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aqa-7206",
+      "name": "A Level Photography",
+      "code": "7206",
+      "summary": "Two practical components: a personal investigation and an externally set assignment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Personal investigation",
+          "weight": "60%",
+          "summary": "Develop a practical investigation of your own theme, issue or concept, supported by written work.",
+          "code": "7206/C",
+          "marks": 96
+        },
+        {
+          "id": "p2",
+          "label": "Externally set assignment",
+          "weight": "40%",
+          "summary": "Choose a stimulus, prepare your work and develop a final response in 15 hours of supervised time.",
+          "code": "7206/X",
+          "minutes": 900,
+          "marks": 96
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Develop ideas through sustained investigation",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Explore and refine media, techniques and processes",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Record observations, ideas and insights",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Present a personal and meaningful response",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Written investigation",
+          "text": "The supporting written material for Component 1 is 1,000–3,000 words of continuous prose."
+        },
+        {
+          "label": "Assessment",
+          "text": "The centre marks both components and AQA moderates them."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/80577b7e4e6f566866e5ac421ce9cf8f9b444dff.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Entry titles",
+          "intro": "Your study and assessment are organised by the selected title.",
+          "choices": [
+            {
+              "code": "7201",
+              "title": "Art, Craft and Design"
+            },
+            {
+              "code": "7202",
+              "title": "Fine Art"
+            },
+            {
+              "code": "7203",
+              "title": "Graphic Communication"
+            },
+            {
+              "code": "7204",
+              "title": "Textile Design"
+            },
+            {
+              "code": "7205",
+              "title": "Three-dimensional Design"
+            },
+            {
+              "code": "7206",
+              "title": "Photography"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/dance/aqa": [
+    {
+      "id": "aqa-7237",
+      "name": "A Level Dance",
+      "code": "7237",
+      "summary": "One written exam and one externally marked practical assessment.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Performance and choreography",
+          "weight": "50%",
+          "summary": "Solo performance linked to a practitioner, a quartet performance and group choreography.",
+          "code": "7237/C",
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Critical engagement",
+          "weight": "50%",
+          "summary": "Analyse Rooster and Rambert, plus one optional set work and its area of study.",
+          "code": "7237/W",
+          "minutes": 150,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Solo and quartet performance",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Technical and expressive skills",
+            "Practitioner style",
+            "Safe practice"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Group choreography",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Develop a response to an AQA task",
+            "Structure and manipulate movement for three to five dancers"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Compulsory study: Rooster and Rambert Dance Company (1966–2002)",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Choreographic style and context",
+            "Contribution of practitioners",
+            "Critical appreciation"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Optional appreciation of dance",
+          "assessedIn": [
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Perform a solo of at least two minutes and a quartet of three to four minutes. Choreograph a group work of three to four minutes."
+        },
+        {
+          "label": "Assessment",
+          "text": "An AQA assessor normally visits the centre from March to May."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/96022d6cdc508c1d7290b98ee9d10f04126dea67.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Optional work and area",
+          "intro": "Choose one pair for the written exam.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Giselle: Romantic ballet"
+            },
+            {
+              "code": "2",
+              "title": "Appalachian Spring: origins of American modern dance, 1900–1945"
+            },
+            {
+              "code": "3",
+              "title": "Singin’ in the Rain: American jazz dance, 1940–1975"
+            },
+            {
+              "code": "4",
+              "title": "Sutra: independent contemporary dance in Britain from 2000"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/design-and-technology/aqa": [
+    {
+      "id": "aqa-7552",
+      "name": "A Level Design and Technology: Product Design",
+      "code": "7552",
+      "summary": "Two written exams plus an independent design-and-make project.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1: Technical principles",
+          "weight": "30%",
+          "summary": "Short and extended questions on technical knowledge.",
+          "code": "7552/1",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2: Designing and making principles",
+          "weight": "20%",
+          "summary": "Product analysis using visual material (30 marks) and commercial manufacture (50 marks).",
+          "code": "7552/2",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "p3",
+          "label": "Design and make project (NEA)",
+          "weight": "50%",
+          "summary": "Produce a prototype and design portfolio for a context you investigate.",
+          "code": "7552/C",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Technical principles",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Materials and performance",
+            "Forming, addition and redistribution",
+            "Enhancement and finishes",
+            "Digital manufacture",
+            "Product development",
+            "Intellectual property",
+            "Sustainability and end of life",
+            "Enterprise and design communication"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Designing and making principles",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Design methods and theory",
+            "Social and technological influence",
+            "Evaluation",
+            "Manufacture and quality",
+            "Responsible design",
+            "Standards"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Independent design and make project",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Investigate",
+            "Develop",
+            "Realise",
+            "Evaluate"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Project",
+          "text": "Identify a design opportunity and complete a substantial project. The centre marks the project and AQA moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/04bdff216c2025e10cdce371578ac885ad55fff7.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/design-and-technology-fashion-and-textiles/aqa": [
+    {
+      "id": "aqa-7562",
+      "name": "A Level Design and Technology: Fashion and Textiles",
+      "code": "7562",
+      "summary": "Two written exams plus an independent design-and-make project.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1: Technical principles",
+          "weight": "30%",
+          "summary": "Short and extended questions on technical knowledge.",
+          "code": "7562/1",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2: Designing and making principles",
+          "weight": "20%",
+          "summary": "Product analysis using visual material (30 marks) and commercial manufacture (50 marks).",
+          "code": "7562/2",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "p3",
+          "label": "Design and make project (NEA)",
+          "weight": "50%",
+          "summary": "Produce a prototype and design portfolio for a context you investigate.",
+          "code": "7562/C",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Technical principles",
+          "assessedIn": [
+            "p1",
+            "p3"
+          ],
+          "subtopics": [
+            "Fibres, yarns and fabrics",
+            "Material properties",
+            "Joining, findings and fastenings",
+            "Finishing and enhancement",
+            "Textile manufacture",
+            "Digital manufacture",
+            "Intellectual property",
+            "Maintenance and disposal",
+            "Enterprise and design communication"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Designing and making principles",
+          "assessedIn": [
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Design methods and theory",
+            "Social and technological influence",
+            "Evaluation",
+            "Manufacture and quality",
+            "Responsible design",
+            "Standards"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Independent design and make project",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Investigate",
+            "Develop",
+            "Realise",
+            "Evaluate"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Project",
+          "text": "Identify a design opportunity and complete a substantial project. The centre marks the project and AQA moderates it."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/120b5f69ad2cb04972997d11efd03b71644f91bd.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/drama-and-theatre/aqa": [
+    {
+      "id": "aqa-7262",
+      "name": "A Level Drama and Theatre",
+      "code": "7262",
+      "summary": "One open-book written exam plus two practical components.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Drama and theatre",
+          "weight": "40%",
+          "summary": "Study one play from List A, one from List B and analyse a live production.",
+          "code": "7262/W",
+          "minutes": 180,
+          "marks": 80
+        },
+        {
+          "id": "p2",
+          "label": "Creating original drama",
+          "weight": "30%",
+          "summary": "Devise a piece using a prescribed practitioner. Working notebook: 40 marks; performance: 20.",
+          "code": "7262/C",
+          "marks": 60
+        },
+        {
+          "id": "p3",
+          "label": "Making theatre",
+          "weight": "30%",
+          "summary": "Explore three extracts from different plays, perform the third, and submit a reflective report.",
+          "code": "7262/P",
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Drama and theatre",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Set plays in context",
+            "Interpreting extracts",
+            "Live theatre evaluation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Creating original drama",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Practitioner methods",
+            "Devising process",
+            "Performance, design or direction"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Making theatre",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Three contrasting extracts",
+            "Practitioner application",
+            "Reflective analysis"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Choices",
+          "text": "Choose one text from each prescribed exam list. In each practical component, you can specialise in performance, direction or an approved design discipline."
+        },
+        {
+          "label": "Practitioners",
+          "text": "Use a different prescribed practitioner for each practical component. Check the specification’s prohibited play combinations for Component 3."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/b02cdf376c5c8f762d00d57c84eebbc1cad5c370.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/media-studies/aqa": [
+    {
+      "id": "aqa-7572",
+      "name": "A Level Media Studies",
+      "code": "7572",
+      "summary": "Two written papers plus a cross-media production.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Media One",
+          "weight": "35%",
+          "summary": "Advertising and music video for language and representation; radio, newspapers and film for industries and audiences. Film is industries only.",
+          "code": "7572/1",
+          "minutes": 120,
+          "marks": 84
+        },
+        {
+          "id": "p2",
+          "label": "Media Two",
+          "weight": "35%",
+          "summary": "In-depth analysis of television, magazines, and online, social and participatory media and video games.",
+          "code": "7572/2",
+          "minutes": 120,
+          "marks": 84
+        },
+        {
+          "id": "p3",
+          "label": "Cross-media production (NEA)",
+          "weight": "30%",
+          "summary": "Create a cross-media production for one of the six annual briefs.",
+          "code": "7572/C",
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Media language",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Media forms and conventions",
+            "Meanings and narrative",
+            "Genre and intertextuality"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Media representation",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "How representations are constructed",
+            "Identity",
+            "Stereotypes and ideology"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Media industries",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Ownership",
+            "Production and distribution",
+            "Regulation",
+            "Technology"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Media audiences",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Targeting and consumption",
+            "Audience response",
+            "Digital participation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Close Study Products",
+          "text": "Use the products on AQA’s list for your examination year."
+        },
+        {
+          "label": "Coursework",
+          "text": "Choose one annual AQA brief, create products in two media forms and submit a statement of intent."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/e71ca4ac90ef4059808c4616240d13bc04721a36.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/music/aqa": [
+    {
+      "id": "aqa-7272",
+      "name": "A Level Music",
+      "code": "7272",
+      "summary": "One listening and written paper plus assessed performance and composition.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Appraising music",
+          "weight": "40%",
+          "summary": "Listening, analysis and an essay.",
+          "code": "7272/W",
+          "minutes": 150,
+          "marks": 120
+        },
+        {
+          "id": "p2",
+          "label": "Performance",
+          "weight": "35%",
+          "summary": "At least ten minutes total, through solo or ensemble playing/singing or music production.",
+          "code": "7272/P",
+          "marks": 50
+        },
+        {
+          "id": "p3",
+          "label": "Composition",
+          "weight": "25%",
+          "summary": "One composition to a brief and one free composition, at least four and a half minutes combined.",
+          "code": "7272/C",
+          "marks": 50
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Western classical tradition 1650–1910",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Baroque solo concerto",
+            "Mozart operas",
+            "Romantic piano music"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Pop music",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Music for media",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Music for theatre",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Jazz",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Contemporary traditional music",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Art music since 1910",
+          "assessedIn": [
+            "p1"
+          ]
+        },
+        {
+          "number": "8",
+          "title": "Performance",
+          "assessedIn": [
+            "p2"
+          ]
+        },
+        {
+          "number": "9",
+          "title": "Composition",
+          "assessedIn": [
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Optional areas",
+          "text": "Study the compulsory Western classical area and two optional areas. See the specification for which set works and contextual material are assessed in each section."
+        },
+        {
+          "label": "Assessment",
+          "text": "Performance and composition are externally marked by AQA."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/afcda97beb73e3c1a510b0d57418ecee0990b458.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Appraising options",
+          "intro": "Choose two.",
+          "choices": [
+            {
+              "code": "2",
+              "title": "Pop music"
+            },
+            {
+              "code": "3",
+              "title": "Music for media"
+            },
+            {
+              "code": "4",
+              "title": "Music for theatre"
+            },
+            {
+              "code": "5",
+              "title": "Jazz"
+            },
+            {
+              "code": "6",
+              "title": "Contemporary traditional music"
+            },
+            {
+              "code": "7",
+              "title": "Art music since 1910"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-2/higher-project/aqa": [
+    {
+      "id": "aqa-7992",
+      "name": "Level 2 Higher Project Qualification",
+      "code": "7992",
+      "summary": "An independent project with a production log and live presentation. There are no written exams.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Independent project portfolio",
+          "weight": "100%",
+          "summary": "Submit the production log, final product and presentation evidence. The centre marks the portfolio and AQA moderates it."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Manage the project",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Define the question or brief",
+            "Plan work",
+            "Review progress"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Use resources",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Select and evaluate sources",
+            "Keep records of reading and research"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Develop and realise",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Put plans into practice",
+            "Solve problems",
+            "Create the final product"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Review and present",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Evaluate decisions, outcomes and your learning",
+            "Present to a non-specialist audience"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Submission",
+          "text": "A research-report-only project is normally around 2,000 words. An artefact must include an accompanying research-based written report of at least 500 words."
+        },
+        {
+          "label": "Presentation",
+          "text": "Deliver a live presentation to a non-specialist audience and include a record in the production log."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/aa79fc9323112197d90a6e7ae2da417b8d994fbf.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Project outcome",
+          "intro": "Agree the scope with your supervisor.",
+          "choices": [
+            {
+              "code": "Report",
+              "title": "Research-based report"
+            },
+            {
+              "code": "Artefact",
+              "title": "Artefact with supporting research report"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-3/extended-project/aqa": [
+    {
+      "id": "aqa-7993",
+      "name": "Level 3 Extended Project Qualification",
+      "code": "7993",
+      "summary": "An independent project with a production log and live presentation. There are no written exams.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Independent project portfolio",
+          "weight": "100%",
+          "summary": "Submit the production log, final product and presentation evidence. The centre marks the portfolio and AQA moderates it."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Manage the project",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Define the question or brief",
+            "Plan work",
+            "Review progress"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Use resources",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Select and evaluate sources",
+            "Keep records of reading and research"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Develop and realise",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Put plans into practice",
+            "Solve problems",
+            "Create the final product"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Review and present",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Evaluate decisions, outcomes and your learning",
+            "Present to a non-specialist audience"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Submission",
+          "text": "A research-report-only project is normally around 5,000 words. An artefact must include an accompanying research-based written report of at least 1,000 words."
+        },
+        {
+          "label": "Presentation",
+          "text": "Deliver a live presentation to a non-specialist audience and include a record in the production log."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/2d84b7b8d90045fe06651a74b989acd3806b7345.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Project outcome",
+          "intro": "Agree the scope with your supervisor.",
+          "choices": [
+            {
+              "code": "Report",
+              "title": "Research-based report"
+            },
+            {
+              "code": "Artefact",
+              "title": "Artefact with supporting research report"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "level-3/applied-general-science/aqa": [
+    {
+      "id": "aqa-1776",
+      "name": "Applied Science: Certificate (withdrawn)",
+      "code": "1776",
+      "summary": "Historical specification: two written exams and one assessed portfolio. Assessment has ended.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Key concepts in science",
+          "weight": "33⅓%",
+          "summary": "Core concepts in biology, chemistry and physics.",
+          "code": "ASC1",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "p2",
+          "label": "Applied experimental techniques",
+          "weight": "33⅓%",
+          "summary": "Centre-assessed portfolio demonstrating experimental and analytical skills.",
+          "code": "ASC2"
+        },
+        {
+          "id": "p3",
+          "label": "Science in the modern world",
+          "weight": "33⅓%",
+          "summary": "External assessment using pre-release material.",
+          "code": "ASC3",
+          "minutes": 90,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Key concepts in science",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Biology",
+            "Chemistry",
+            "Physics"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Applied experimental techniques",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Practical methods",
+            "Data handling",
+            "Evaluating evidence"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Science in the modern world",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Contemporary science",
+            "Communicating evidence",
+            "Evaluating claims"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "Final exams were in summer 2025 and the final resits were in June 2026. No new entries or resits."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/46f90469f23230b676ca4d3fd1f3d855d20c53af.pdf"
+        },
+        {
+          "label": "AQA 2026–27 entries and withdrawal dates",
+          "href": "https://www.aqa.org.uk/files/1f5153a0-07a9-4208-9494-9503b6e6a856/f11a9eb363ae5c9d219ae78f23032c288fc36630.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "aqa-1777",
+      "name": "Applied Science: Extended Certificate (resits only)",
+      "code": "1777",
+      "summary": "Three written exams and three assessed portfolios. This award is closed to new entrants; eligible prior award holders may resit in 2027.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Key concepts in science",
+          "weight": "16⅔%",
+          "summary": "Core concepts in biology, chemistry and physics.",
+          "code": "ASC1",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "p2",
+          "label": "Applied experimental techniques",
+          "weight": "16⅔%",
+          "summary": "Centre-assessed portfolio demonstrating experimental and analytical skills.",
+          "code": "ASC2"
+        },
+        {
+          "id": "p3",
+          "label": "Science in the modern world",
+          "weight": "16⅔%",
+          "summary": "External assessment using pre-release material.",
+          "code": "ASC3",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "p4",
+          "label": "The human body",
+          "weight": "16⅔%",
+          "summary": "External examination on systems, health and the application of biological knowledge.",
+          "code": "ASC4",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "p5",
+          "label": "Investigating science",
+          "weight": "16⅔%",
+          "summary": "Plan and carry out an investigation and evaluate your findings.",
+          "code": "ASC5"
+        },
+        {
+          "id": "p6",
+          "label": "Specialist portfolio",
+          "weight": "16⅔%",
+          "summary": "One of Microbiology, Medical Physics or Organic Chemistry."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Key concepts in science",
+          "assessedIn": [
+            "p1"
+          ],
+          "subtopics": [
+            "Biology",
+            "Chemistry",
+            "Physics"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Applied experimental techniques",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Practical methods",
+            "Data handling",
+            "Evaluating evidence"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Science in the modern world",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Contemporary science",
+            "Communicating evidence",
+            "Evaluating claims"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "The human body",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Human body systems",
+            "Health and biological applications"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Investigating science",
+          "assessedIn": [
+            "p5"
+          ],
+          "subtopics": [
+            "Planning",
+            "Conducting an investigation",
+            "Recording and evaluating"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Specialist portfolio",
+          "assessedIn": [
+            "p6"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "Only learners who already claimed this award in June 2026 or earlier can improve it by resitting in January or June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official AQA specification",
+          "href": "https://cdn.sanity.io/files/p28bar15/green/46f90469f23230b676ca4d3fd1f3d855d20c53af.pdf"
+        },
+        {
+          "label": "AQA 2026–27 entries and withdrawal dates",
+          "href": "https://www.aqa.org.uk/files/1f5153a0-07a9-4208-9494-9503b6e6a856/f11a9eb363ae5c9d219ae78f23032c288fc36630.pdf#page=12"
+        }
+      ],
+      "options": [
+        {
+          "label": "Unit 6",
+          "intro": "Choose one specialist portfolio.",
+          "choices": [
+            {
+              "code": "ASC6A",
+              "title": "Microbiology"
+            },
+            {
+              "code": "ASC6B",
+              "title": "Medical Physics"
+            },
+            {
+              "code": "ASC6C",
+              "title": "Organic Chemistry"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
