@@ -1,0 +1,3298 @@
+{
+  "as-level/english-language/ocr": [
+    {
+      "id": "ocr-h070",
+      "name": "AS English Language · final assessment 2027",
+      "code": "H070",
+      "summary": "Two equally weighted exams; no investigation coursework at AS.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Exploring language",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Analyse language features in context, then compare and contrast texts.",
+          "minutes": 90,
+          "code": "H070/01"
+        },
+        {
+          "id": "two",
+          "label": "Exploring contexts",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Write about a topical language issue and analyse language in context.",
+          "minutes": 90,
+          "code": "H070/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Language features and textual comparison",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Language in context and topical language debates",
+          "assessedIn": [
+            "two"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/english-language-h070-h470-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171199-specification-accredited-as-level-gce-english-language-h070.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language/ocr": [
+    {
+      "id": "ocr-h470",
+      "name": "A Level English Language",
+      "code": "H470",
+      "summary": "Two written exams and an independent language investigation with an academic poster.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Exploring language",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Language under the microscope, writing about a topical language issue, and comparing and contrasting texts.",
+          "minutes": 150,
+          "code": "H470/01"
+        },
+        {
+          "id": "two",
+          "label": "Dimensions of linguistic variation",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Child language acquisition, language in the media, and language change.",
+          "minutes": 150,
+          "code": "H470/02"
+        },
+        {
+          "id": "nea",
+          "label": "Independent language research",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Carry out a language investigation and present your research in an academic poster.",
+          "code": "H470/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Linguistic analysis of authentic texts, topical debate, comparison",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Child language acquisition, language in the media, and change",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Independent investigation and academic poster",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/english-language-h070-h470-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171195-specification-accredited-a-level-gce-english-language-h470.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-language-and-literature/ocr": [
+    {
+      "id": "ocr-h074",
+      "name": "AS English Language and Literature (EMC) · final assessment 2027",
+      "code": "H074",
+      "summary": "Two closed-text exams combining linguistic and literary approaches.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Non-fiction written and spoken texts",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Read from the OCR/EMC non-fiction anthology and produce non-fiction writing.",
+          "minutes": 90,
+          "code": "H074/01"
+        },
+        {
+          "id": "two",
+          "label": "The language of literary texts",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Analyse an extract from one set prose text in the context of the whole work, and one set collection of 15 poems.",
+          "minutes": 90,
+          "code": "H074/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Spoken and written non-fiction; writing non-fiction",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Language of prose and poetry",
+          "assessedIn": [
+            "two"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/english-language-and-literature-emc-h074-h474-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171203-specification-accredited-as-level-gce-english-language-and-literature-h074.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language-and-literature/ocr": [
+    {
+      "id": "ocr-h474",
+      "name": "A Level English Language and Literature (EMC)",
+      "code": "H474",
+      "summary": "Three written exams and two non-fiction coursework tasks.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Exploring non-fiction and spoken texts",
+          "marks": 32,
+          "weight": "16%",
+          "summary": "Closed text. The OCR/EMC anthology of 20 spoken and written non-fiction texts.",
+          "minutes": 60,
+          "code": "H474/01"
+        },
+        {
+          "id": "two",
+          "label": "The language of poetry and plays",
+          "marks": 64,
+          "weight": "32%",
+          "summary": "Closed text. One set poetry collection of 15 poems and one set drama text.",
+          "minutes": 120,
+          "code": "H474/02"
+        },
+        {
+          "id": "three",
+          "label": "Reading as a writer, writing as a reader",
+          "marks": 64,
+          "weight": "32%",
+          "summary": "Open text. One set prose fiction text and original creative writing in the narrative genre.",
+          "minutes": 120,
+          "code": "H474/03"
+        },
+        {
+          "id": "nea",
+          "label": "Independent study: analysing and producing texts",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "A comparative non-fiction essay and original non-fiction writing.",
+          "code": "H474/04"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Non-fiction and spoken language",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Stylistic analysis of poetry and drama",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Narrative and original prose writing",
+          "assessedIn": [
+            "three"
+          ]
+        },
+        {
+          "title": "Non-fiction comparative analysis and production",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework choices",
+          "text": "Compare a prescribed non-fiction text and a text of your own choice. At least one must be post-2000. The second task is original non-fiction writing."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/english-language-and-literature-emc-h074-h474-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171202-specification-accredited-a-level-gce-english-language-and-literature-h474.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-literature/ocr": [
+    {
+      "id": "ocr-h072",
+      "name": "AS English Literature",
+      "code": "H072",
+      "summary": "Two closed-text papers. Study at least four works spanning prose, poetry and drama.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Shakespeare and poetry pre-1900",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "One Shakespeare play and one pre-1900 poetry text.",
+          "minutes": 90,
+          "code": "H072/01"
+        },
+        {
+          "id": "two",
+          "label": "Drama and prose post-1900",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "One post-1900 play and one post-1900 prose text.",
+          "minutes": 105,
+          "code": "H072/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Shakespeare and pre-1900 poetry",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Post-1900 drama and prose",
+          "assessedIn": [
+            "two"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Use OCR’s prescribed list for your assessment year. No separate coursework at AS."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/english-literature-h072-h472-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171201-specification-accredited-as-level-gce-level-english-literature-h072.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-literature/ocr": [
+    {
+      "id": "ocr-h472",
+      "name": "A Level English Literature",
+      "code": "H472",
+      "summary": "Two closed-text papers and post-1900 literature coursework.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Drama and poetry pre-1900",
+          "marks": 60,
+          "weight": "40%",
+          "summary": "One Shakespeare play and comparison of one pre-1900 drama text with one pre-1900 poetry text.",
+          "minutes": 150,
+          "code": "H472/01"
+        },
+        {
+          "id": "two",
+          "label": "Comparative and contextual study",
+          "marks": 60,
+          "weight": "40%",
+          "summary": "One topic area, with close reading of an unseen passage and comparative study of at least two texts.",
+          "minutes": 150,
+          "code": "H472/02"
+        },
+        {
+          "id": "nea",
+          "label": "Literature post-1900",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Close reading or re-creative writing with commentary, plus a comparative essay.",
+          "code": "H472/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Shakespeare, pre-1900 drama and poetry",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Comparative and contextual study",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Post-1900 prose, drama and poetry",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework texts",
+          "text": "Study three texts, one prose, one poetry and one drama. All must be first published or performed after 1900 and at least one after 2000; no works in translation."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/english-literature-h072-h472-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/171200-specification-accredited-a-level-gce-english-literature-h472.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Paper 2 · Topic area",
+          "intro": "Choose one. At least one of your two studied works must be a core set text.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "American Literature 1880–1940"
+            },
+            {
+              "code": "2",
+              "title": "The Gothic"
+            },
+            {
+              "code": "3",
+              "title": "Dystopia"
+            },
+            {
+              "code": "4",
+              "title": "Women in Literature"
+            },
+            {
+              "code": "5",
+              "title": "The Immigrant Experience"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/media-studies/ocr": [
+    {
+      "id": "ocr-h009",
+      "name": "AS Media Studies · final assessment 2027",
+      "code": "H009",
+      "summary": "One written exam and a production brief, using the revised specification first taught in 2023.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Media today",
+          "marks": 70,
+          "weight": "70%",
+          "summary": "Media framework, long-form drama, newspapers and online news.",
+          "minutes": 120,
+          "code": "H009/01"
+        },
+        {
+          "id": "nea",
+          "label": "Creating media",
+          "marks": 30,
+          "weight": "30%",
+          "summary": "Create a media product to a prescribed brief and for its intended audience.",
+          "code": "H009/02 or 03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Media language, representation, industries and audiences",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Long-form television drama",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "News and online/social/participatory media",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Creating media for an audience",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/media-studies-h009-h409-from-2023/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/687702-specification-as-level-media-studies-h009.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/media-studies/ocr": [
+    {
+      "id": "ocr-h409",
+      "name": "A Level Media Studies",
+      "code": "H409",
+      "summary": "Two equally weighted exams and cross-media production, using the specification first taught in 2023.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Media messages",
+          "marks": 70,
+          "weight": "35%",
+          "summary": "UK news, its online counterparts, and media language and representation across advertising, magazines and music videos.",
+          "minutes": 120,
+          "code": "H409/01"
+        },
+        {
+          "id": "two",
+          "label": "Evolving media",
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Film, game and radio industries and audiences; one English-language and one European non-English-language long-form television drama.",
+          "minutes": 120,
+          "code": "H409/02"
+        },
+        {
+          "id": "nea",
+          "label": "Making media",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Create cross-media work for an intended audience in response to an OCR brief.",
+          "code": "H409/03 or 04"
+        }
+      ],
+      "topics": [
+        {
+          "title": "News and online media",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Media language and representation",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Media industries and audiences",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Long-form television drama",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Cross-media production",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Production brief",
+          "text": "Use the brief set for your assessment year if entering or retaking the non-exam assessment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/media-studies-h009-h409-from-2023/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/687703-specification-accredited-a-level-gce-media-studies-h409.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/film-studies/ocr": [
+    {
+      "id": "ocr-h010",
+      "name": "AS Film Studies · final assessment 2027",
+      "code": "H010",
+      "summary": "One written examination and practical production coursework.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Elements of film",
+          "marks": 105,
+          "weight": "70%",
+          "summary": "US film form 1930–1990, comparative study of US independent and non-US English-language set films, and a close study of European non-English-language film.",
+          "minutes": 120,
+          "code": "H010/01"
+        },
+        {
+          "id": "nea",
+          "label": "Understanding British film",
+          "marks": 45,
+          "weight": "30%",
+          "summary": "Make a film extract or screenplay with a digitally photographed storyboard, and evaluate the production.",
+          "code": "H010/02 or 03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "US film history, comparative context and European non-English-language film",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "British film production and evaluation",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/film-studies-h010-h410-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/316668-specification-accredited-as-level-gce-film-studies-h010.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Comparative study theme",
+          "intro": "Choose one set thematic category for Section B.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Family and home"
+            },
+            {
+              "code": "2",
+              "title": "Outsiders"
+            },
+            {
+              "code": "3",
+              "title": "Conflict"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/film-studies/ocr": [
+    {
+      "id": "ocr-h410",
+      "name": "A Level Film Studies",
+      "code": "H410",
+      "summary": "Two written examinations and a short film or screenplay production.",
+      "assessments": [
+        {
+          "id": "one",
+          "label": "Film history",
+          "marks": 105,
+          "weight": "35%",
+          "summary": "At least three US set films across three periods, plus European film movements and experimental surrealist film.",
+          "minutes": 120,
+          "code": "H410/01"
+        },
+        {
+          "id": "two",
+          "label": "Critical approaches to film",
+          "marks": 105,
+          "weight": "35%",
+          "summary": "Comparisons and close study across modern British and US fiction, documentary and independent and international cinema.",
+          "minutes": 120,
+          "code": "H410/02"
+        },
+        {
+          "id": "nea",
+          "label": "Making short film",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Produce a short film or screenplay with digitally photographed storyboard. Evaluate it in relation to the set short British fiction films.",
+          "code": "H410/03 or 04"
+        }
+      ],
+      "topics": [
+        {
+          "title": "US cinema from the silent era to 1990 and European film movements",
+          "assessedIn": [
+            "one"
+          ]
+        },
+        {
+          "title": "Narrative, genre, representations, spectatorship and ideology",
+          "assessedIn": [
+            "two"
+          ]
+        },
+        {
+          "title": "Short film production and evaluation",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/film-studies-h010-h410-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/316666-specification-accredited-a-level-gce-film-studies-h410.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Film history · European movements",
+          "intro": "Choose one alongside required experimental European surrealist film.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "German expressionism"
+            },
+            {
+              "code": "2",
+              "title": "French new wave"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/ancient-history/ocr": [
+    {
+      "id": "ocr-h007",
+      "name": "AS Ancient History",
+      "code": "H007",
+      "summary": "Two written papers based on Greek and Roman historical sources.",
+      "assessments": [
+        {
+          "id": "greek",
+          "label": "Greek history",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Relations between Greek states and non-Greek states, especially Athens, Sparta and Persia, 492–404 BC.",
+          "minutes": 90,
+          "code": "H007/01"
+        },
+        {
+          "id": "roman",
+          "label": "Roman history",
+          "marks": 60,
+          "weight": "50%",
+          "summary": "The Julio-Claudian Principate, from Augustus to Nero.",
+          "minutes": 90,
+          "code": "H007/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Greek interstate relations, 492–404 BC",
+          "assessedIn": [
+            "greek"
+          ]
+        },
+        {
+          "title": "Rome’s first five emperors",
+          "assessedIn": [
+            "roman"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/ancient-history-h007-h407-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/313558-specification-accredited-as-level-ancient-history-h007.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/ancient-history/ocr": [
+    {
+      "id": "ocr-h407",
+      "name": "A Level Ancient History",
+      "code": "H407",
+      "summary": "Two written papers based on Greek and Roman historical sources. Each A Level paper includes a period and a depth study.",
+      "assessments": [
+        {
+          "id": "greek",
+          "label": "Greek history",
+          "marks": 98,
+          "weight": "50%",
+          "summary": "Relations between Greek states and non-Greek states, especially Athens, Sparta and Persia, 492–404 BC. Plus one Greek depth study.",
+          "minutes": 150
+        },
+        {
+          "id": "roman",
+          "label": "Roman history",
+          "marks": 98,
+          "weight": "50%",
+          "summary": "The Julio-Claudian Principate, from Augustus to Nero. Plus one Roman depth study.",
+          "minutes": 150
+        }
+      ],
+      "topics": [
+        {
+          "title": "Greek interstate relations, 492–404 BC",
+          "assessedIn": [
+            "greek"
+          ]
+        },
+        {
+          "title": "Rome’s first five emperors",
+          "assessedIn": [
+            "roman"
+          ]
+        },
+        {
+          "title": "Chosen Greek depth study",
+          "assessedIn": [
+            "greek"
+          ]
+        },
+        {
+          "title": "Chosen Roman depth study",
+          "assessedIn": [
+            "roman"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/ancient-history-h007-h407-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/313570-specification-accredited-a-level-ancient-history-h407.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Greek history · depth study",
+          "intro": "Choose one alongside the Greek period study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Sparta: politics and society, 478–404 BC"
+            },
+            {
+              "code": "2",
+              "title": "Athens: politics and culture, c.460–399 BC"
+            },
+            {
+              "code": "3",
+              "title": "Rise of Macedon, 359–323 BC"
+            }
+          ]
+        },
+        {
+          "label": "Roman history · depth study",
+          "intro": "Choose one alongside the Roman period study.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Breakdown of the Late Republic, 88–31 BC"
+            },
+            {
+              "code": "2",
+              "title": "The Flavians, AD 68–96"
+            },
+            {
+              "code": "3",
+              "title": "Ruling Roman Britain, AD 43–c.128"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/classical-civilisation/ocr": [
+    {
+      "id": "ocr-h008",
+      "name": "AS Classical Civilisation",
+      "code": "H008",
+      "summary": "A compulsory epic literature component and selectable culture options.",
+      "assessments": [
+        {
+          "id": "hero",
+          "label": "The world of the hero",
+          "marks": 65,
+          "weight": "50%",
+          "summary": "Study either Homer’s Iliad or Odyssey.",
+          "minutes": 90,
+          "code": "H008/11"
+        },
+        {
+          "id": "arts",
+          "label": "Culture and the arts",
+          "marks": 65,
+          "weight": "50%",
+          "summary": "One chosen study relating to classical art or culture.",
+          "minutes": 90,
+          "code": "H008/21 or 22"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Homeric epic",
+          "assessedIn": [
+            "hero"
+          ]
+        },
+        {
+          "title": "Chosen culture and arts study",
+          "assessedIn": [
+            "arts"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/classical-civilisation-h008-h408-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/315110-specification-accredited-as-level-classical-civilisation-h008.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Culture and the arts",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "21",
+              "title": "Greek theatre"
+            },
+            {
+              "code": "22",
+              "title": "Imperial image"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/classical-civilisation/ocr": [
+    {
+      "id": "ocr-h408",
+      "name": "A Level Classical Civilisation",
+      "code": "H408",
+      "summary": "A compulsory epic literature component and selectable culture and ideas options.",
+      "assessments": [
+        {
+          "id": "hero",
+          "label": "The world of the hero",
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Study either Homer’s Iliad or Odyssey and Virgil’s Aeneid.",
+          "minutes": 150,
+          "code": "H408/11"
+        },
+        {
+          "id": "arts",
+          "label": "Culture and the arts",
+          "marks": 75,
+          "weight": "30%",
+          "summary": "One chosen study relating to classical art or culture.",
+          "minutes": 105,
+          "code": "H408/21–24"
+        },
+        {
+          "id": "ideas",
+          "label": "Beliefs and ideas",
+          "marks": 75,
+          "weight": "30%",
+          "summary": "One chosen study in classical thought and its literary, visual or material evidence.",
+          "minutes": 105,
+          "code": "H408/31–34"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Homeric epic and Virgil",
+          "assessedIn": [
+            "hero"
+          ]
+        },
+        {
+          "title": "Chosen culture and arts study",
+          "assessedIn": [
+            "arts"
+          ]
+        },
+        {
+          "title": "Chosen beliefs and ideas study",
+          "assessedIn": [
+            "ideas"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/classical-civilisation-h008-h408-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/315133-specification-accredited-a-level-classical-civilisation-h408.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Culture and the arts",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "21",
+              "title": "Greek theatre"
+            },
+            {
+              "code": "22",
+              "title": "Imperial image"
+            },
+            {
+              "code": "23",
+              "title": "Invention of the barbarian"
+            },
+            {
+              "code": "24",
+              "title": "Greek art"
+            }
+          ]
+        },
+        {
+          "label": "Beliefs and ideas",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "31",
+              "title": "Greek religion"
+            },
+            {
+              "code": "32",
+              "title": "Love and relationships"
+            },
+            {
+              "code": "33",
+              "title": "Politics of the Late Republic"
+            },
+            {
+              "code": "34",
+              "title": "Democracy and the Athenians"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/history/ocr": [
+    {
+      "id": "ocr-h105",
+      "name": "AS History A · final assessment 2027",
+      "code": "H105",
+      "summary": "Two source-based written components. Study one British and one non-British topic, with no banned pairings.",
+      "assessments": [
+        {
+          "id": "brit",
+          "label": "British period study and enquiry",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Select one British topic; use sources and knowledge to examine the historical enquiry.",
+          "minutes": 90
+        },
+        {
+          "id": "world",
+          "label": "Non-British period study",
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Select one non-British topic; apply knowledge and judgement.",
+          "minutes": 90
+        }
+      ],
+      "topics": [
+        {
+          "title": "British history and source enquiry",
+          "assessedIn": [
+            "brit"
+          ]
+        },
+        {
+          "title": "Non-British period study",
+          "assessedIn": [
+            "world"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/history-a-h105-h505-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170209-specification-accredited-as-level-gce-history-a-h105.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ],
+      "options": [
+        {
+          "label": "British topics",
+          "intro": "Choose one current AS option.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "England 1485—1558: the early Tudors"
+            },
+            {
+              "code": "2",
+              "title": "England 1547—1603: the later Tudors"
+            },
+            {
+              "code": "3",
+              "title": "The early Stuarts and the origins of the Civil War 1603—1660"
+            },
+            {
+              "code": "4",
+              "title": "Britain 1930—1997"
+            }
+          ]
+        },
+        {
+          "label": "Non-British topics",
+          "intro": "Choose one current AS option.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "The French Revolution and the rule of Napoleon 1774—1815"
+            },
+            {
+              "code": "2",
+              "title": "Russia 1894—1941"
+            },
+            {
+              "code": "3",
+              "title": "Democracy and dictatorships in Germany 1919—1963"
+            },
+            {
+              "code": "4",
+              "title": "The Cold War in Asia 1945—1993"
+            },
+            {
+              "code": "5",
+              "title": "The Cold War in Europe 1941—1995"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/history/ocr": [
+    {
+      "id": "ocr-h505",
+      "name": "A Level History A",
+      "code": "H505",
+      "summary": "Three examined topics and an independent topic-based essay.",
+      "assessments": [
+        {
+          "id": "brit",
+          "label": "British period study and enquiry",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "One British period study and a source-based enquiry.",
+          "minutes": 90
+        },
+        {
+          "id": "world",
+          "label": "Non-British period study",
+          "marks": 30,
+          "weight": "15%",
+          "summary": "One non-British period study.",
+          "minutes": 60
+        },
+        {
+          "id": "theme",
+          "label": "Thematic study and historical interpretations",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "One long-term thematic study, with depth studies focusing on historical interpretations.",
+          "minutes": 150
+        },
+        {
+          "id": "nea",
+          "label": "Topic-based essay",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "A 3,000–4,000-word essay on a historically focused question of your own choice.",
+          "code": "Y100"
+        }
+      ],
+      "topics": [
+        {
+          "title": "British period study and enquiry",
+          "assessedIn": [
+            "brit"
+          ]
+        },
+        {
+          "title": "Non-British period studies",
+          "assessedIn": [
+            "world"
+          ]
+        },
+        {
+          "title": "Thematic change, continuity and interpretations",
+          "assessedIn": [
+            "theme"
+          ]
+        },
+        {
+          "title": "Independent historical research",
+          "assessedIn": [
+            "nea"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Chronological range",
+          "text": "Select one option from each examined group covering at least 200 years overall. Complete the independent essay in addition."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/history-a-h105-h505-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170128-specification-accredited-a-level-gce-history-a-h505.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "British topics",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Alfred and the making of England 871—1016"
+            },
+            {
+              "code": "2",
+              "title": "Anglo-Saxon England and the Norman Conquest 1035—1107"
+            },
+            {
+              "code": "3",
+              "title": "England 1199—1272"
+            },
+            {
+              "code": "4",
+              "title": "England 1377—1455"
+            },
+            {
+              "code": "5",
+              "title": "England 1445—1509: Lancastrians, Yorkists and Henry VII"
+            },
+            {
+              "code": "6",
+              "title": "England 1485—1558: the early Tudors"
+            },
+            {
+              "code": "7",
+              "title": "England 1547—1603: the late Tudors"
+            },
+            {
+              "code": "8",
+              "title": "The early Stuarts and the origins of the Civil War 1603—1660"
+            },
+            {
+              "code": "9",
+              "title": "The making of Georgian Britain 1678 — c. 1760"
+            },
+            {
+              "code": "10",
+              "title": "From Pitt to Peel: Britain 1783—1853"
+            },
+            {
+              "code": "11",
+              "title": "Liberals, Conservatives and the rise of Labour 1846—1918"
+            },
+            {
+              "code": "12",
+              "title": "Britain 1900—1951"
+            },
+            {
+              "code": "13",
+              "title": "Britain 1930—1997"
+            }
+          ]
+        },
+        {
+          "label": "Non-British topics",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "The rise of Islam c. 550 — 750"
+            },
+            {
+              "code": "2",
+              "title": "Charlemagne 768—814"
+            },
+            {
+              "code": "3",
+              "title": "The Crusades and the crusader states 1095—1192"
+            },
+            {
+              "code": "4",
+              "title": "Genghis Khan and the explosion from the Steppes c. 1167 — 1405"
+            },
+            {
+              "code": "5",
+              "title": "Exploration, Encounters and Empire 1445—1570"
+            },
+            {
+              "code": "6",
+              "title": "Spain 1469—1556"
+            },
+            {
+              "code": "7",
+              "title": "The German Reformation and the rule of Charles V 1500—1559"
+            },
+            {
+              "code": "8",
+              "title": "Philip II 1556—1598"
+            },
+            {
+              "code": "9",
+              "title": "African kingdoms c. 1400 — c. 1800: four case studies"
+            },
+            {
+              "code": "10",
+              "title": "Russia 1645—1741"
+            },
+            {
+              "code": "11",
+              "title": "The rise and decline of the Mughal Empire in India 1526—1739"
+            },
+            {
+              "code": "12",
+              "title": "The American Revolution 1740—1796"
+            },
+            {
+              "code": "13",
+              "title": "The French Revolution and the rule of Napoleon 1774—1815"
+            },
+            {
+              "code": "14",
+              "title": "France 1814—1870"
+            },
+            {
+              "code": "15",
+              "title": "Italy and unification 1789—1896"
+            },
+            {
+              "code": "16",
+              "title": "The USA in the 19th Century: Westward expansion and Civil War 1803 — c. 1890"
+            },
+            {
+              "code": "17",
+              "title": "Japan 1853—1937"
+            },
+            {
+              "code": "18",
+              "title": "International relations 1890—1941"
+            },
+            {
+              "code": "19",
+              "title": "Russia 1894—1941"
+            },
+            {
+              "code": "20",
+              "title": "Italy 1896—1943"
+            },
+            {
+              "code": "21",
+              "title": "Democracy and dictatorships in Germany 1919—1963"
+            },
+            {
+              "code": "22",
+              "title": "The Cold War in Asia 1945—1993"
+            },
+            {
+              "code": "23",
+              "title": "The Cold War in Europe 1941—1995"
+            },
+            {
+              "code": "24",
+              "title": "Apartheid and reconciliation: South African politics 1948—1999"
+            }
+          ]
+        },
+        {
+          "label": "Thematic topics",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "The early Anglo-Saxons c. 400 — 800"
+            },
+            {
+              "code": "2",
+              "title": "The Viking age c. 790 — 1066"
+            },
+            {
+              "code": "3",
+              "title": "English government and the Church 1066—1216"
+            },
+            {
+              "code": "4",
+              "title": "The Church and medieval heresy c. 1100 — 1437"
+            },
+            {
+              "code": "5",
+              "title": "The Renaissance c. 1400 — c. 1600"
+            },
+            {
+              "code": "6",
+              "title": "Rebellion and disorder under the Tudors 1485—1603"
+            },
+            {
+              "code": "7",
+              "title": "Tudor foreign policy 1485—1603"
+            },
+            {
+              "code": "8",
+              "title": "The Catholic Reformation 1492—1610"
+            },
+            {
+              "code": "9",
+              "title": "The ascendancy of the Ottoman Empire 1453—1606"
+            },
+            {
+              "code": "10",
+              "title": "The development of the nation state: France 1498—1610"
+            },
+            {
+              "code": "11",
+              "title": "The origins and growth of the British Empire 1558—1783"
+            },
+            {
+              "code": "12",
+              "title": "Popular culture and the witchcraze of the 16th and 17th centuries"
+            },
+            {
+              "code": "13",
+              "title": "The ascendancy of France 1610—1715"
+            },
+            {
+              "code": "14",
+              "title": "The challenge of German nationalism 1789—1919"
+            },
+            {
+              "code": "15",
+              "title": "The changing nature of warfare 1792—1945"
+            },
+            {
+              "code": "16",
+              "title": "Britain and Ireland 1791—1921"
+            },
+            {
+              "code": "17",
+              "title": "China and its rulers 1839—1989"
+            },
+            {
+              "code": "18",
+              "title": "Russia and its rulers 1855—1964"
+            },
+            {
+              "code": "19",
+              "title": "Civil Rights in the USA 1865—1992"
+            },
+            {
+              "code": "20",
+              "title": "From colonialism to independence: The British Empire 1857—1965"
+            },
+            {
+              "code": "21",
+              "title": "The Middle East 1908—2011: Ottomans to Arab Spring"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/art-and-design/ocr": [
+    {
+      "id": "ocr-h200",
+      "name": "AS Art and Design: Art, craft and design",
+      "code": "H200",
+      "summary": "One centre-assessed portfolio moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 80,
+          "weight": "100%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives.",
+          "code": "H200/01"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Art, craft and design portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/763211-download-as-level-specification-final-assessment-june-2027.pdf"
+        },
+        {
+          "label": "Cambridge OCR later-cohort AS specification",
+          "href": "https://www.ocr.org.uk/Images/170211-specification-accredited-as-level-gce-art-and-design-h200-h206.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h201",
+      "name": "AS Art and Design: Fine art",
+      "code": "H201",
+      "summary": "One centre-assessed portfolio moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 80,
+          "weight": "100%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives.",
+          "code": "H201/01"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fine art portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/763211-download-as-level-specification-final-assessment-june-2027.pdf"
+        },
+        {
+          "label": "Cambridge OCR later-cohort AS specification",
+          "href": "https://www.ocr.org.uk/Images/170211-specification-accredited-as-level-gce-art-and-design-h200-h206.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h202",
+      "name": "AS Art and Design: Graphic communication",
+      "code": "H202",
+      "summary": "One centre-assessed portfolio moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 80,
+          "weight": "100%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives.",
+          "code": "H202/01"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Graphic communication portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/763211-download-as-level-specification-final-assessment-june-2027.pdf"
+        },
+        {
+          "label": "Cambridge OCR later-cohort AS specification",
+          "href": "https://www.ocr.org.uk/Images/170211-specification-accredited-as-level-gce-art-and-design-h200-h206.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h203",
+      "name": "AS Art and Design: Photography",
+      "code": "H203",
+      "summary": "One centre-assessed portfolio moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 80,
+          "weight": "100%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives.",
+          "code": "H203/01"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Photography portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/763211-download-as-level-specification-final-assessment-june-2027.pdf"
+        },
+        {
+          "label": "Cambridge OCR later-cohort AS specification",
+          "href": "https://www.ocr.org.uk/Images/170211-specification-accredited-as-level-gce-art-and-design-h200-h206.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h204",
+      "name": "AS Art and Design: Textile design",
+      "code": "H204",
+      "summary": "One centre-assessed portfolio moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 80,
+          "weight": "100%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives.",
+          "code": "H204/01"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Textile design portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/763211-download-as-level-specification-final-assessment-june-2027.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h205",
+      "name": "AS Art and Design: Three-dimensional design",
+      "code": "H205",
+      "summary": "One centre-assessed portfolio moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 80,
+          "weight": "100%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives.",
+          "code": "H205/01"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Three-dimensional design portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/763211-download-as-level-specification-final-assessment-june-2027.pdf"
+        },
+        {
+          "label": "Cambridge OCR later-cohort AS specification",
+          "href": "https://www.ocr.org.uk/Images/170211-specification-accredited-as-level-gce-art-and-design-h200-h206.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h206",
+      "name": "AS Art and Design: Critical and contextual studies",
+      "code": "H206",
+      "summary": "One centre-assessed portfolio moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 80,
+          "weight": "100%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives.",
+          "code": "H206/01"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Critical and contextual studies portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/763211-download-as-level-specification-final-assessment-june-2027.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/art-and-design/ocr": [
+    {
+      "id": "ocr-h600",
+      "name": "A Level Art and Design: Art, craft and design",
+      "code": "H600",
+      "summary": "A personal investigation and an externally set creative task, both moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives. Include a contextual related study of at least 1,000 words.",
+          "code": "H600/01"
+        },
+        {
+          "id": "task",
+          "label": "Externally set task",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose a theme from OCR’s assignment, prepare a response and complete 15 hours of supervised work.",
+          "minutes": 900,
+          "code": "H600/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Art, craft and design portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        },
+        {
+          "title": "Externally set creative response",
+          "assessedIn": [
+            "task"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170210-specification-accredited-a-level-gce-art-and-design-h600-h606.pdf"
+        },
+        {
+          "label": "Cambridge OCR A Level specification for June 2027 cohort",
+          "href": "https://www.ocr.org.uk/Images/763212-download-a-level-specification-final-assessment-june-2027.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h601",
+      "name": "A Level Art and Design: Fine art",
+      "code": "H601",
+      "summary": "A personal investigation and an externally set creative task, both moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives. Include a contextual related study of at least 1,000 words.",
+          "code": "H601/01"
+        },
+        {
+          "id": "task",
+          "label": "Externally set task",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose a theme from OCR’s assignment, prepare a response and complete 15 hours of supervised work.",
+          "minutes": 900,
+          "code": "H601/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fine art portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        },
+        {
+          "title": "Externally set creative response",
+          "assessedIn": [
+            "task"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170210-specification-accredited-a-level-gce-art-and-design-h600-h606.pdf"
+        },
+        {
+          "label": "Cambridge OCR A Level specification for June 2027 cohort",
+          "href": "https://www.ocr.org.uk/Images/763212-download-a-level-specification-final-assessment-june-2027.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h602",
+      "name": "A Level Art and Design: Graphic communication",
+      "code": "H602",
+      "summary": "A personal investigation and an externally set creative task, both moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives. Include a contextual related study of at least 1,000 words.",
+          "code": "H602/01"
+        },
+        {
+          "id": "task",
+          "label": "Externally set task",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose a theme from OCR’s assignment, prepare a response and complete 15 hours of supervised work.",
+          "minutes": 900,
+          "code": "H602/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Graphic communication portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        },
+        {
+          "title": "Externally set creative response",
+          "assessedIn": [
+            "task"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170210-specification-accredited-a-level-gce-art-and-design-h600-h606.pdf"
+        },
+        {
+          "label": "Cambridge OCR A Level specification for June 2027 cohort",
+          "href": "https://www.ocr.org.uk/Images/763212-download-a-level-specification-final-assessment-june-2027.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h603",
+      "name": "A Level Art and Design: Photography",
+      "code": "H603",
+      "summary": "A personal investigation and an externally set creative task, both moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives. Include a contextual related study of at least 1,000 words.",
+          "code": "H603/01"
+        },
+        {
+          "id": "task",
+          "label": "Externally set task",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose a theme from OCR’s assignment, prepare a response and complete 15 hours of supervised work.",
+          "minutes": 900,
+          "code": "H603/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Photography portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        },
+        {
+          "title": "Externally set creative response",
+          "assessedIn": [
+            "task"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170210-specification-accredited-a-level-gce-art-and-design-h600-h606.pdf"
+        },
+        {
+          "label": "Cambridge OCR A Level specification for June 2027 cohort",
+          "href": "https://www.ocr.org.uk/Images/763212-download-a-level-specification-final-assessment-june-2027.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h604",
+      "name": "A Level Art and Design: Textile design",
+      "code": "H604",
+      "summary": "A personal investigation and an externally set creative task, both moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives. Include a contextual related study of at least 1,000 words.",
+          "code": "H604/01"
+        },
+        {
+          "id": "task",
+          "label": "Externally set task",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose a theme from OCR’s assignment, prepare a response and complete 15 hours of supervised work.",
+          "minutes": 900,
+          "code": "H604/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Textile design portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        },
+        {
+          "title": "Externally set creative response",
+          "assessedIn": [
+            "task"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170210-specification-accredited-a-level-gce-art-and-design-h600-h606.pdf"
+        },
+        {
+          "label": "Cambridge OCR A Level specification for June 2027 cohort",
+          "href": "https://www.ocr.org.uk/Images/763212-download-a-level-specification-final-assessment-june-2027.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h605",
+      "name": "A Level Art and Design: Three-dimensional design",
+      "code": "H605",
+      "summary": "A personal investigation and an externally set creative task, both moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives. Include a contextual related study of at least 1,000 words.",
+          "code": "H605/01"
+        },
+        {
+          "id": "task",
+          "label": "Externally set task",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose a theme from OCR’s assignment, prepare a response and complete 15 hours of supervised work.",
+          "minutes": 900,
+          "code": "H605/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Three-dimensional design portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        },
+        {
+          "title": "Externally set creative response",
+          "assessedIn": [
+            "task"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170210-specification-accredited-a-level-gce-art-and-design-h600-h606.pdf"
+        },
+        {
+          "label": "Cambridge OCR A Level specification for June 2027 cohort",
+          "href": "https://www.ocr.org.uk/Images/763212-download-a-level-specification-final-assessment-june-2027.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h606",
+      "name": "A Level Art and Design: Critical and contextual studies",
+      "code": "H606",
+      "summary": "A personal investigation and an externally set creative task, both moderated by OCR.",
+      "assessments": [
+        {
+          "id": "portfolio",
+          "label": "Personal investigation",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A practical portfolio showing a personal response and all four assessment objectives. Include a contextual related study of at least 1,000 words.",
+          "code": "H606/01"
+        },
+        {
+          "id": "task",
+          "label": "Externally set task",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose a theme from OCR’s assignment, prepare a response and complete 15 hours of supervised work.",
+          "minutes": 900,
+          "code": "H606/02"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Critical and contextual studies portfolio and contextual enquiry",
+          "assessedIn": [
+            "portfolio"
+          ]
+        },
+        {
+          "title": "Externally set creative response",
+          "assessedIn": [
+            "task"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2028."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/art-and-design-h200-h600-from-2015/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/170210-specification-accredited-a-level-gce-art-and-design-h600-h606.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        },
+        {
+          "label": "Cambridge OCR A Level specification for June 2027 cohort",
+          "href": "https://www.ocr.org.uk/Images/763212-download-a-level-specification-final-assessment-june-2027.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/design-and-technology/ocr": [
+    {
+      "id": "ocr-h004",
+      "name": "AS Design and Technology: Design Engineering",
+      "code": "H004",
+      "summary": "An endorsed design and technology route with written assessment and a separately marked iterative design project.",
+      "assessments": [
+        {
+          "id": "principles",
+          "label": "Principles of Design Engineering",
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Engineered and electronic products and systems; technical principles, product analysis and applied maths.",
+          "minutes": 105,
+          "code": "H004/01"
+        },
+        {
+          "id": "project",
+          "label": "Product development",
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Approximately 45 hours developing improvements to an existing product.",
+          "code": "H004/02 or 03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Engineered and electronic products and systems",
+          "assessedIn": [
+            "principles"
+          ]
+        },
+        {
+          "title": "Design requirements, materials, manufacturing and evaluating solutions",
+          "assessedIn": [
+            "principles",
+            "project"
+          ]
+        },
+        {
+          "title": "Iterative design: explore, create and evaluate",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/design-and-technology-h004-h006-h404-h406-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/304562-specification-accredited-as-level-gce-design-and-technology-h004-h006.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h005",
+      "name": "AS Design and Technology: Fashion and Textiles",
+      "code": "H005",
+      "summary": "An endorsed design and technology route with written assessment and a separately marked iterative design project.",
+      "assessments": [
+        {
+          "id": "principles",
+          "label": "Principles of Fashion and Textiles",
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Fashion products, fibres, textiles and their processes; technical principles, product analysis and applied maths.",
+          "minutes": 105,
+          "code": "H005/01"
+        },
+        {
+          "id": "project",
+          "label": "Product development",
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Approximately 45 hours developing improvements to an existing product.",
+          "code": "H005/02 or 03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fashion products, fibres, textiles and their processes",
+          "assessedIn": [
+            "principles"
+          ]
+        },
+        {
+          "title": "Design requirements, materials, manufacturing and evaluating solutions",
+          "assessedIn": [
+            "principles",
+            "project"
+          ]
+        },
+        {
+          "title": "Iterative design: explore, create and evaluate",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/design-and-technology-h004-h006-h404-h406-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/304562-specification-accredited-as-level-gce-design-and-technology-h004-h006.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h006",
+      "name": "AS Design and Technology: Product Design",
+      "code": "H006",
+      "summary": "An endorsed design and technology route with written assessment and a separately marked iterative design project.",
+      "assessments": [
+        {
+          "id": "principles",
+          "label": "Principles of Product Design",
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Consumer products, materials and manufacturing; technical principles, product analysis and applied maths.",
+          "minutes": 105,
+          "code": "H006/01"
+        },
+        {
+          "id": "project",
+          "label": "Product development",
+          "marks": 90,
+          "weight": "50%",
+          "summary": "Approximately 45 hours developing improvements to an existing product.",
+          "code": "H006/02 or 03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Consumer products, materials and manufacturing",
+          "assessedIn": [
+            "principles"
+          ]
+        },
+        {
+          "title": "Design requirements, materials, manufacturing and evaluating solutions",
+          "assessedIn": [
+            "principles",
+            "project"
+          ]
+        },
+        {
+          "title": "Iterative design: explore, create and evaluate",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/design-and-technology-h004-h006-h404-h406-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/304562-specification-accredited-as-level-gce-design-and-technology-h004-h006.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/design-and-technology/ocr": [
+    {
+      "id": "ocr-h404",
+      "name": "A Level Design and Technology: Design Engineering",
+      "code": "H404",
+      "summary": "An endorsed design and technology route with written assessment and a separately marked iterative design project.",
+      "assessments": [
+        {
+          "id": "principles",
+          "label": "Principles of Design Engineering",
+          "marks": 80,
+          "weight": "26.7%",
+          "summary": "Engineered and electronic products and systems; technical principles, product analysis and applied maths.",
+          "minutes": 90,
+          "code": "H404/01"
+        },
+        {
+          "id": "problems",
+          "label": "Problem solving in Design Engineering",
+          "marks": 70,
+          "weight": "23.3%",
+          "summary": "Apply design and manufacturing knowledge to given problems and evaluate possible solutions.",
+          "minutes": 105,
+          "code": "H404/02"
+        },
+        {
+          "id": "project",
+          "label": "Iterative design project",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Approximately 65 hours on a context you choose, with a chronological portfolio recording design, making and evaluation. The 100 raw marks are scaled to 150.",
+          "code": "H404/03 or 04"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Engineered and electronic products and systems",
+          "assessedIn": [
+            "principles",
+            "problems"
+          ]
+        },
+        {
+          "title": "Design requirements, materials, manufacturing and evaluating solutions",
+          "assessedIn": [
+            "principles",
+            "problems",
+            "project"
+          ]
+        },
+        {
+          "title": "Iterative design: explore, create and evaluate",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/design-and-technology-h004-h006-h404-h406-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/304609-specification-accredited-a-level-gce-design-and-technology-h404-h406.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h405",
+      "name": "A Level Design and Technology: Fashion and Textiles",
+      "code": "H405",
+      "summary": "An endorsed design and technology route with written assessment and a separately marked iterative design project.",
+      "assessments": [
+        {
+          "id": "principles",
+          "label": "Principles of Fashion and Textiles",
+          "marks": 80,
+          "weight": "26.7%",
+          "summary": "Fashion products, fibres, textiles and their processes; technical principles, product analysis and applied maths.",
+          "minutes": 90,
+          "code": "H405/01"
+        },
+        {
+          "id": "problems",
+          "label": "Problem solving in Fashion and Textiles",
+          "marks": 70,
+          "weight": "23.3%",
+          "summary": "Apply design and manufacturing knowledge to given problems and evaluate possible solutions.",
+          "minutes": 105,
+          "code": "H405/02"
+        },
+        {
+          "id": "project",
+          "label": "Iterative design project",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Approximately 65 hours on a context you choose, with a chronological portfolio recording design, making and evaluation. The 100 raw marks are scaled to 150.",
+          "code": "H405/03 or 04"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fashion products, fibres, textiles and their processes",
+          "assessedIn": [
+            "principles",
+            "problems"
+          ]
+        },
+        {
+          "title": "Design requirements, materials, manufacturing and evaluating solutions",
+          "assessedIn": [
+            "principles",
+            "problems",
+            "project"
+          ]
+        },
+        {
+          "title": "Iterative design: explore, create and evaluate",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2028."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/design-and-technology-h004-h006-h404-h406-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/304609-specification-accredited-a-level-gce-design-and-technology-h404-h406.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    },
+    {
+      "id": "ocr-h406",
+      "name": "A Level Design and Technology: Product Design",
+      "code": "H406",
+      "summary": "An endorsed design and technology route with written assessment and a separately marked iterative design project.",
+      "assessments": [
+        {
+          "id": "principles",
+          "label": "Principles of Product Design",
+          "marks": 80,
+          "weight": "26.7%",
+          "summary": "Consumer products, materials and manufacturing; technical principles, product analysis and applied maths.",
+          "minutes": 90,
+          "code": "H406/01"
+        },
+        {
+          "id": "problems",
+          "label": "Problem solving in Product Design",
+          "marks": 70,
+          "weight": "23.3%",
+          "summary": "Apply design and manufacturing knowledge to given problems and evaluate possible solutions.",
+          "minutes": 105,
+          "code": "H406/02"
+        },
+        {
+          "id": "project",
+          "label": "Iterative design project",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Approximately 65 hours on a context you choose, with a chronological portfolio recording design, making and evaluation. The 100 raw marks are scaled to 150.",
+          "code": "H406/03 or 04"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Consumer products, materials and manufacturing",
+          "assessedIn": [
+            "principles",
+            "problems"
+          ]
+        },
+        {
+          "title": "Design requirements, materials, manufacturing and evaluating solutions",
+          "assessedIn": [
+            "principles",
+            "problems",
+            "project"
+          ]
+        },
+        {
+          "title": "Iterative design: explore, create and evaluate",
+          "assessedIn": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/design-and-technology-h004-h006-h404-h406-from-2017/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/304609-specification-accredited-a-level-gce-design-and-technology-h404-h406.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/drama-and-theatre/ocr": [
+    {
+      "id": "ocr-h059",
+      "name": "AS Drama and Theatre · final assessment 2027",
+      "code": "H059",
+      "summary": "One theatre production assessment and one written paper.",
+      "assessments": [
+        {
+          "id": "practical",
+          "label": "Process to performance",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Develop, record, evaluate and realise a performance as a performer or a designer.",
+          "code": "H059/01–04"
+        },
+        {
+          "id": "exam",
+          "label": "Exploring performance",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Practically explore two texts on a theme, and analyse and evaluate live theatre.",
+          "minutes": 135,
+          "code": "H059/05"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Performance or design in practice",
+          "assessedIn": [
+            "practical"
+          ]
+        },
+        {
+          "title": "Interpretation of two texts and live theatre evaluation",
+          "assessedIn": [
+            "exam"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        },
+        {
+          "label": "Practical role",
+          "text": "Choose performance or lighting, sound, set or costume design."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/drama-and-theatre-h059-h459-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/242649-specification-accredited-as-level-gce-drama-and-theatre-h059.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/drama-and-theatre/ocr": [
+    {
+      "id": "ocr-h459",
+      "name": "A Level Drama and Theatre · final assessment 2028",
+      "code": "H459",
+      "summary": "Two practical components and two written assessments.",
+      "assessments": [
+        {
+          "id": "devised",
+          "label": "Practitioners in practice",
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Explore two practitioners and a text extract, and develop devised work for an audience.",
+          "code": "H459/11–14"
+        },
+        {
+          "id": "script",
+          "label": "Exploring and performing texts",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Explore a complete text and perform or design part of it for a live audience.",
+          "code": "H459/21 or 22"
+        },
+        {
+          "id": "analysis",
+          "label": "Analysing performance",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Explore two texts on a theme and analyse and evaluate live theatre.",
+          "minutes": 135,
+          "code": "H459/31"
+        },
+        {
+          "id": "direction",
+          "label": "Deconstructing texts for performance",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Interpret and direct one prescribed text for an audience. Use the set text list for your examination year.",
+          "minutes": 105
+        }
+      ],
+      "topics": [
+        {
+          "title": "Practitioners, research and devised work",
+          "assessedIn": [
+            "devised"
+          ]
+        },
+        {
+          "title": "Practical performance text",
+          "assessedIn": [
+            "script"
+          ]
+        },
+        {
+          "title": "Performance interpretation and live theatre evaluation",
+          "assessedIn": [
+            "analysis"
+          ]
+        },
+        {
+          "title": "Directing and practically exploring a set text",
+          "assessedIn": [
+            "direction"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2028."
+        },
+        {
+          "label": "Practical role",
+          "text": "Keep the same performer or designer role in both practical components."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/drama-and-theatre-h059-h459-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/242650-specification-accredited-a-level-gce-drama-and-theatre-h459.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        },
+        {
+          "label": "OCR set text changes for 2027",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/alevel-drama-texts-730385/"
+        }
+      ]
+    }
+  ],
+  "as-level/music/ocr": [
+    {
+      "id": "ocr-h143",
+      "name": "AS Music · final assessment 2027",
+      "code": "H143",
+      "summary": "Performing, composing and one listening and appraising exam.",
+      "assessments": [
+        {
+          "id": "perform",
+          "label": "Performing",
+          "marks": 75,
+          "weight": "30%",
+          "summary": "At least six minutes with two contrasting pieces.",
+          "code": "H143/01"
+        },
+        {
+          "id": "compose",
+          "label": "Composing",
+          "marks": 75,
+          "weight": "30%",
+          "summary": "Two compositions of at least four minutes and 30 seconds in total. One work responds to an OCR brief and the other to a self-set brief.",
+          "code": "H143/02"
+        },
+        {
+          "id": "listen",
+          "label": "Listening and appraising",
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Written examination including aural extracts. Two compulsory areas and at least two further areas.",
+          "minutes": 150,
+          "code": "H143/03"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Solo performance and expressive interpretation",
+          "assessedIn": [
+            "perform"
+          ]
+        },
+        {
+          "title": "Set and free composition",
+          "assessedIn": [
+            "compose"
+          ]
+        },
+        {
+          "title": "Instrumental music of Haydn, Mozart and Beethoven",
+          "assessedIn": [
+            "listen"
+          ]
+        },
+        {
+          "title": "Popular song: blues, jazz, swing and big band",
+          "assessedIn": [
+            "listen"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/music-h143-h543-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/219391-specification-accredited-as-level-gce-music-h143.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Listening and appraising · optional areas",
+          "intro": "Select at least two, alongside compulsory areas 1 and 2.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Developments in instrumental jazz"
+            },
+            {
+              "code": "2",
+              "title": "Religious music of the Baroque"
+            },
+            {
+              "code": "3",
+              "title": "Programme music 1820–1910"
+            },
+            {
+              "code": "4",
+              "title": "Innovations in music since 1900"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/music/ocr": [
+    {
+      "id": "ocr-h543-a",
+      "name": "A Level Music: composition emphasis · final assessment 2028",
+      "code": "H543",
+      "summary": "Performing, composing and one listening and appraising exam.",
+      "assessments": [
+        {
+          "id": "perform",
+          "label": "Performing",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "At least six minutes with two contrasting pieces.",
+          "code": "H543/01"
+        },
+        {
+          "id": "compose",
+          "label": "Composing",
+          "marks": 105,
+          "weight": "35%",
+          "summary": "Two compositions and three short technical exercises together lasting at least eight minutes. One work responds to an OCR brief and the other to a self-set brief.",
+          "code": "H543/03"
+        },
+        {
+          "id": "listen",
+          "label": "Listening and appraising",
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Written examination including aural extracts. Two compulsory areas and at least two further areas.",
+          "minutes": 150,
+          "code": "H543/05"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Solo performance and expressive interpretation",
+          "assessedIn": [
+            "perform"
+          ]
+        },
+        {
+          "title": "Set and free composition",
+          "assessedIn": [
+            "compose"
+          ]
+        },
+        {
+          "title": "Instrumental music of Haydn, Mozart and Beethoven",
+          "assessedIn": [
+            "listen"
+          ]
+        },
+        {
+          "title": "Popular song: blues, jazz, swing and big band",
+          "assessedIn": [
+            "listen"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2028."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/music-h143-h543-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/219397-specification-accredited-a-level-gce-music-h543.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Listening and appraising · optional areas",
+          "intro": "Select at least two, alongside compulsory areas 1 and 2.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Developments in instrumental jazz"
+            },
+            {
+              "code": "2",
+              "title": "Religious music of the Baroque"
+            },
+            {
+              "code": "3",
+              "title": "Programme music 1820–1910"
+            },
+            {
+              "code": "4",
+              "title": "Innovations in music since 1900"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocr-h543-b",
+      "name": "A Level Music: performance emphasis · final assessment 2028",
+      "code": "H543",
+      "summary": "Performing, composing and one listening and appraising exam.",
+      "assessments": [
+        {
+          "id": "perform",
+          "label": "Performing",
+          "marks": 105,
+          "weight": "35%",
+          "summary": "At least ten minutes and three contrasting pieces, with free choice and focused study.",
+          "code": "H543/02"
+        },
+        {
+          "id": "compose",
+          "label": "Composing",
+          "marks": 75,
+          "weight": "25%",
+          "summary": "Two compositions totalling at least four minutes. One work responds to an OCR brief and the other to a self-set brief.",
+          "code": "H543/04"
+        },
+        {
+          "id": "listen",
+          "label": "Listening and appraising",
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Written examination including aural extracts. Two compulsory areas and at least two further areas.",
+          "minutes": 150,
+          "code": "H543/05"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Solo performance and expressive interpretation",
+          "assessedIn": [
+            "perform"
+          ]
+        },
+        {
+          "title": "Set and free composition",
+          "assessedIn": [
+            "compose"
+          ]
+        },
+        {
+          "title": "Instrumental music of Haydn, Mozart and Beethoven",
+          "assessedIn": [
+            "listen"
+          ]
+        },
+        {
+          "title": "Popular song: blues, jazz, swing and big band",
+          "assessedIn": [
+            "listen"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2028."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/music-h143-h543-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/219397-specification-accredited-a-level-gce-music-h543.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ],
+      "options": [
+        {
+          "label": "Listening and appraising · optional areas",
+          "intro": "Select at least two, alongside compulsory areas 1 and 2.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Developments in instrumental jazz"
+            },
+            {
+              "code": "2",
+              "title": "Religious music of the Baroque"
+            },
+            {
+              "code": "3",
+              "title": "Programme music 1820–1910"
+            },
+            {
+              "code": "4",
+              "title": "Innovations in music since 1900"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/physical-education/ocr": [
+    {
+      "id": "ocr-h155",
+      "name": "AS Physical Education · final assessment 2027",
+      "code": "H155",
+      "summary": "Written theory exams and two non-exam components for practical performance and analysis.",
+      "assessments": [
+        {
+          "id": "phys",
+          "label": "Physiological factors affecting performance",
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Anatomy and physiology, exercise physiology and biomechanics.",
+          "minutes": 75,
+          "code": "H155/01"
+        },
+        {
+          "id": "psych",
+          "label": "Psychological and socio-cultural themes",
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Skill acquisition, sports psychology and sport and society.",
+          "minutes": 75,
+          "code": "H155/02"
+        },
+        {
+          "id": "practical",
+          "label": "Practical performance",
+          "marks": 30,
+          "weight": "15%",
+          "summary": "Perform or coach one approved physical activity.",
+          "code": "H155/04"
+        },
+        {
+          "id": "eapi",
+          "label": "Evaluating and analysing performance for improvement",
+          "marks": 30,
+          "weight": "15%",
+          "summary": "Observe a peer and give an oral analysis and evaluation to improve performance.",
+          "code": "H155/05"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Applied anatomy and physiology, exercise physiology, biomechanics",
+          "assessedIn": [
+            "phys"
+          ]
+        },
+        {
+          "title": "Skill acquisition and sports psychology",
+          "assessedIn": [
+            "psych"
+          ]
+        },
+        {
+          "title": "Sport and society",
+          "assessedIn": [
+            "psych"
+          ]
+        },
+        {
+          "title": "Performance or coaching",
+          "assessedIn": [
+            "practical"
+          ]
+        },
+        {
+          "title": "Oral analysis and evaluation",
+          "assessedIn": [
+            "eapi"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Final assessment",
+          "text": "Cambridge OCR has confirmed the last assessment opportunity is June 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/physical-education-h155-h555-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/234832-specification-accredited-as-level-gce-physical-education-h155.pdf"
+        },
+        {
+          "label": "Cambridge OCR final assessment dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/qual-withdrawals-757190/"
+        }
+      ]
+    }
+  ],
+  "a-level/physical-education/ocr": [
+    {
+      "id": "ocr-h555",
+      "name": "A Level Physical Education",
+      "code": "H555",
+      "summary": "Written theory exams and two non-exam components for practical performance and analysis.",
+      "assessments": [
+        {
+          "id": "phys",
+          "label": "Physiological factors affecting performance",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Anatomy and physiology, exercise physiology and biomechanics.",
+          "minutes": 120,
+          "code": "H555/01"
+        },
+        {
+          "id": "psych",
+          "label": "Psychological factors affecting performance",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Skill acquisition, sports psychology.",
+          "minutes": 60,
+          "code": "H555/02"
+        },
+        {
+          "id": "soc",
+          "label": "Socio-cultural issues in physical activity and sport",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Sport and society and contemporary issues in physical activity and sport.",
+          "minutes": 60,
+          "code": "H555/03"
+        },
+        {
+          "id": "practical",
+          "label": "Practical performance",
+          "marks": 30,
+          "weight": "15%",
+          "summary": "Perform or coach one approved physical activity.",
+          "code": "H555/05"
+        },
+        {
+          "id": "eapi",
+          "label": "Evaluating and analysing performance for improvement",
+          "marks": 30,
+          "weight": "15%",
+          "summary": "Observe a peer and give an oral analysis and evaluation to improve performance.",
+          "code": "H555/06"
+        }
+      ],
+      "topics": [
+        {
+          "title": "Applied anatomy and physiology, exercise physiology, biomechanics",
+          "assessedIn": [
+            "phys"
+          ]
+        },
+        {
+          "title": "Skill acquisition and sports psychology",
+          "assessedIn": [
+            "psych"
+          ]
+        },
+        {
+          "title": "Sport and society and contemporary issues",
+          "assessedIn": [
+            "soc"
+          ]
+        },
+        {
+          "title": "Performance or coaching",
+          "assessedIn": [
+            "practical"
+          ]
+        },
+        {
+          "title": "Oral analysis and evaluation",
+          "assessedIn": [
+            "eapi"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Cambridge OCR specification at a glance",
+          "href": "https://www.ocr.org.uk/qualifications/as-and-a-level/physical-education-h155-h555-from-2016/specification-at-a-glance/"
+        },
+        {
+          "label": "Cambridge OCR full specification",
+          "href": "https://www.ocr.org.uk/Images/234833-specification-accredited-a-level-gce-physical-education-h555.pdf"
+        }
+      ]
+    }
+  ]
+}

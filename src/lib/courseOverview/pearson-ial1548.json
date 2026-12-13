@@ -1,0 +1,1756 @@
+{
+  "as-level/french/edexcel-ial": [
+    {
+      "id": "xfr01",
+      "name": "International AS Level French",
+      "code": "XFR01",
+      "summary": "Take the 2 International AS units for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Spoken Expression and Response",
+          "code": "WFR01/01",
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Respond to a stimulus and discuss its wider theme in an 8–10-minute oral exam after 15 minutes of preparation."
+        },
+        {
+          "id": "u2",
+          "label": "Understanding and Written Response",
+          "code": "WFR02/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "70%",
+          "summary": "Listening, reading and grammar followed by an email or article."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Spoken Expression and Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XFR01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "The two speaking units are externally assessed. For Unit 4, choose one prescribed French topic, text or film."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/french/2016/specification-and-sample-assessments/ial-french-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/french/edexcel-ial": [
+    {
+      "id": "yfr01",
+      "name": "International A Level French",
+      "code": "YFR01",
+      "summary": "Complete all 4 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Spoken Expression and Response",
+          "code": "WFR01/01",
+          "marks": 40,
+          "weight": "15%",
+          "summary": "Respond to a stimulus and discuss its wider theme in an 8–10-minute oral exam after 15 minutes of preparation."
+        },
+        {
+          "id": "u2",
+          "label": "Understanding and Written Response",
+          "code": "WFR02/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "35%",
+          "summary": "Listening, reading and grammar followed by an email or article."
+        },
+        {
+          "id": "u3",
+          "label": "Understanding and Spoken Response",
+          "code": "WFR03/01",
+          "marks": 40,
+          "weight": "15%",
+          "summary": "An 11–13-minute oral exam: present and defend a chosen issue and discuss at least two other issues."
+        },
+        {
+          "id": "u4",
+          "label": "Research, Understanding and Written Response",
+          "code": "WFR04/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "35%",
+          "summary": "Listening, reading and grammar plus a researched response on a prescribed topic, literary text or film."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Spoken Expression and Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Understanding and Spoken Response",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment",
+            "Technology, society and ethics across the French-speaking world"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Research, Understanding and Written Response",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment",
+            "Technology, society and ethics across the French-speaking world",
+            "Prescribed topics, texts and films"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YFR01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "The two speaking units are externally assessed. For Unit 4, choose one prescribed French topic, text or film."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/french/2016/specification-and-sample-assessments/ial-french-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/german/edexcel-ial": [
+    {
+      "id": "xgn01",
+      "name": "International AS Level German",
+      "code": "XGN01",
+      "summary": "Take the 2 International AS units for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Spoken Expression and Response",
+          "code": "WGN01/01",
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Respond to a stimulus and discuss its wider theme in an 8–10-minute oral exam after 15 minutes of preparation."
+        },
+        {
+          "id": "u2",
+          "label": "Understanding and Written Response",
+          "code": "WGN02/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "70%",
+          "summary": "Listening, reading and grammar followed by an email or article."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Spoken Expression and Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XGN01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "The two speaking units are externally assessed. For Unit 4, choose one prescribed German topic, text or film."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/german/2016/specification-and-sample-assessments/ial-german-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/german/edexcel-ial": [
+    {
+      "id": "ygn01",
+      "name": "International A Level German",
+      "code": "YGN01",
+      "summary": "Complete all 4 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Spoken Expression and Response",
+          "code": "WGN01/01",
+          "marks": 40,
+          "weight": "15%",
+          "summary": "Respond to a stimulus and discuss its wider theme in an 8–10-minute oral exam after 15 minutes of preparation."
+        },
+        {
+          "id": "u2",
+          "label": "Understanding and Written Response",
+          "code": "WGN02/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "35%",
+          "summary": "Listening, reading and grammar followed by an email or article."
+        },
+        {
+          "id": "u3",
+          "label": "Understanding and Spoken Response",
+          "code": "WGN03/01",
+          "marks": 40,
+          "weight": "15%",
+          "summary": "An 11–13-minute oral exam: present and defend a chosen issue and discuss at least two other issues."
+        },
+        {
+          "id": "u4",
+          "label": "Research, Understanding and Written Response",
+          "code": "WGN04/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "35%",
+          "summary": "Listening, reading and grammar plus a researched response on a prescribed topic, literary text or film."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Spoken Expression and Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Understanding and Spoken Response",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment",
+            "Technology, society and ethics across the German-speaking world"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Research, Understanding and Written Response",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment",
+            "Technology, society and ethics across the German-speaking world",
+            "Prescribed topics, texts and films"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YGN01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "The two speaking units are externally assessed. For Unit 4, choose one prescribed German topic, text or film."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/german/2016/specification-and-sample-assessments/ial-german-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/spanish/edexcel-ial": [
+    {
+      "id": "xsp01",
+      "name": "International AS Level Spanish",
+      "code": "XSP01",
+      "summary": "Take the 2 International AS units for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Spoken Expression and Response",
+          "code": "WSP01/01",
+          "marks": 40,
+          "weight": "30%",
+          "summary": "Respond to a stimulus and discuss its wider theme in an 8–10-minute oral exam after 15 minutes of preparation."
+        },
+        {
+          "id": "u2",
+          "label": "Understanding and Written Response",
+          "code": "WSP02/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "70%",
+          "summary": "Listening, reading and grammar followed by an email or article."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Spoken Expression and Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XSP01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "The two speaking units are externally assessed. For Unit 4, choose one prescribed Spanish topic, text or film."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/spanish/2016/specification-and-sample-assessments/ial-spanish-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/spanish/edexcel-ial": [
+    {
+      "id": "ysp01",
+      "name": "International A Level Spanish",
+      "code": "YSP01",
+      "summary": "Complete all 4 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Spoken Expression and Response",
+          "code": "WSP01/01",
+          "marks": 40,
+          "weight": "15%",
+          "summary": "Respond to a stimulus and discuss its wider theme in an 8–10-minute oral exam after 15 minutes of preparation."
+        },
+        {
+          "id": "u2",
+          "label": "Understanding and Written Response",
+          "code": "WSP02/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "35%",
+          "summary": "Listening, reading and grammar followed by an email or article."
+        },
+        {
+          "id": "u3",
+          "label": "Understanding and Spoken Response",
+          "code": "WSP03/01",
+          "marks": 40,
+          "weight": "15%",
+          "summary": "An 11–13-minute oral exam: present and defend a chosen issue and discuss at least two other issues."
+        },
+        {
+          "id": "u4",
+          "label": "Research, Understanding and Written Response",
+          "code": "WSP04/01",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "35%",
+          "summary": "Listening, reading and grammar plus a researched response on a prescribed topic, literary text or film."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Spoken Expression and Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Understanding and Spoken Response",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment",
+            "Technology, society and ethics across the Spanish-speaking world"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Research, Understanding and Written Response",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Youth matters",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment",
+            "Technology, society and ethics across the Spanish-speaking world",
+            "Prescribed topics, texts and films"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YSP01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "The two speaking units are externally assessed. For Unit 4, choose one prescribed Spanish topic, text or film."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/spanish/2016/specification-and-sample-assessments/ial-spanish-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/arabic/edexcel-ial": [
+    {
+      "id": "xaa01",
+      "name": "International AS Level Arabic",
+      "code": "XAA01",
+      "summary": "Take the 1 International AS unit for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Understanding and Written Response",
+          "code": "WAA01/01",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "100%",
+          "summary": "Reading comprehension, grammar and a written essay."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth culture and concerns",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XAA01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "Written exams only; no separate speaking or listening component."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/arabic/2016/specification-and-sample-assessments/ial-arabic-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/arabic/edexcel-ial": [
+    {
+      "id": "yaa01",
+      "name": "International A Level Arabic",
+      "code": "YAA01",
+      "summary": "Complete all 2 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Understanding and Written Response",
+          "code": "WAA01/01",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Reading comprehension, grammar and a written essay."
+        },
+        {
+          "id": "u2",
+          "label": "Writing and Research",
+          "code": "WAA02/01",
+          "minutes": 180,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Translate into the target language, write creatively or discursively and answer an essay question on one prescribed topic, text or film."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth culture and concerns",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Writing and Research",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Translation",
+            "Creative or discursive writing",
+            "Research into a prescribed topic, text or film"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YAA01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "Written exams only; no separate speaking or listening component."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/arabic/2016/specification-and-sample-assessments/ial-arabic-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/greek/edexcel-ial": [
+    {
+      "id": "xgk01",
+      "name": "International AS Level Greek",
+      "code": "XGK01",
+      "summary": "Take the 1 International AS unit for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Understanding and Written Response",
+          "code": "WGK01/01",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "100%",
+          "summary": "Reading comprehension, grammar and a written essay."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth culture and concerns",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XGK01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "Written exams only; no separate speaking or listening component."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/greek/2016/specification-and-sample-assessments/ial-greek-specification-issue-4.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/greek/edexcel-ial": [
+    {
+      "id": "ygk01",
+      "name": "International A Level Greek",
+      "code": "YGK01",
+      "summary": "Complete all 2 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Understanding and Written Response",
+          "code": "WGK01/01",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Reading comprehension, grammar and a written essay."
+        },
+        {
+          "id": "u2",
+          "label": "Writing and Research",
+          "code": "WGK02/01",
+          "minutes": 180,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Translate into the target language, write creatively or discursively and answer an essay question on one prescribed topic, text or film."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Understanding and Written Response",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Youth culture and concerns",
+            "Lifestyle, health and fitness",
+            "Environment and travel",
+            "Education and employment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Writing and Research",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Translation",
+            "Creative or discursive writing",
+            "Research into a prescribed topic, text or film"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YGK01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "Written exams only; no separate speaking or listening component."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/greek/2016/specification-and-sample-assessments/ial-greek-specification-issue-4.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-language/edexcel-ial": [
+    {
+      "id": "xen01",
+      "name": "International AS Level English Language",
+      "code": "XEN01",
+      "summary": "Take the 2 International AS units for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Language: Context and Identity",
+          "code": "WEN01/01",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Compare how two unseen texts construct identity, then write for a specified audience."
+        },
+        {
+          "id": "u2",
+          "label": "Language in Transition",
+          "code": "WEN02/01",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Analyse an unseen spoken transcript and discuss language in transition."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Language: Context and Identity",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Language and identity",
+            "Context and register",
+            "Comparison of unseen texts",
+            "Writing for an audience"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Language in Transition",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Contact with other languages",
+            "Pidgins and creoles",
+            "Development of English outside the British Isles"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XEN01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "For Unit 4, research one topic and its designated subtopic in advance. The research informs the written examination and is not separately assessed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/english-language/2015/specification-and-sample-assessments/9781446954027-ial-englang-iss3.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-language/edexcel-ial": [
+    {
+      "id": "yen01",
+      "name": "International A Level English Language",
+      "code": "YEN01",
+      "summary": "Complete all 4 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Language: Context and Identity",
+          "code": "WEN01/01",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Compare how two unseen texts construct identity, then write for a specified audience."
+        },
+        {
+          "id": "u2",
+          "label": "Language in Transition",
+          "code": "WEN02/01",
+          "minutes": 105,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Analyse an unseen spoken transcript and discuss language in transition."
+        },
+        {
+          "id": "u3",
+          "label": "Crafting Language",
+          "code": "WEN03/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Create a text inspired by unseen material and explain the language choices in a commentary."
+        },
+        {
+          "id": "u4",
+          "label": "Investigating Language",
+          "code": "WEN04/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Choose one topic, analyse unseen material and evaluate a researched subtopic. "
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Language: Context and Identity",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Language and identity",
+            "Context and register",
+            "Comparison of unseen texts",
+            "Writing for an audience"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Language in Transition",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Contact with other languages",
+            "Pidgins and creoles",
+            "Development of English outside the British Isles"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Crafting Language",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Genre and style models",
+            "Purpose, audience and context",
+            "Writing and reflective commentary"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Investigating Language",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Contemporary Global English",
+            "Children’s language development",
+            "Language and power",
+            "Language and technology"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YEN01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "For Unit 4, research one topic and its designated subtopic in advance. The research informs the written examination and is not separately assessed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/english-language/2015/specification-and-sample-assessments/9781446954027-ial-englang-iss3.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Unit 4 investigation",
+          "intro": "Choose one research area.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Contemporary Global English"
+            },
+            {
+              "code": "2",
+              "title": "Children’s language development"
+            },
+            {
+              "code": "3",
+              "title": "Language and power"
+            },
+            {
+              "code": "4",
+              "title": "Language and technology"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/english-literature/edexcel-ial": [
+    {
+      "id": "xet01",
+      "name": "International AS Level English Literature",
+      "code": "XET01",
+      "summary": "Take the 2 International AS units for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Post-2000 Poetry and Prose",
+          "code": "WET01/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "One comparative anthology poetry essay and one essay on a prescribed modern novel."
+        },
+        {
+          "id": "u2",
+          "label": "Drama",
+          "code": "WET02/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Write two essays, one on each of the chosen plays."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Post-2000 Poetry and Prose",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Prescribed post-2000 poetry",
+            "One post-2000 prose fiction text"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drama",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "One pre-1900 drama text",
+            "One post-1900 drama text"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XET01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "All four units are open-book. Use the set-text lists and rules on copies in the specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/english-literature/2015/specification-and-sample-assessments/9781446954058-ial-englit-iss6-9-spec-240521pm.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-literature/edexcel-ial": [
+    {
+      "id": "yet01",
+      "name": "International A Level English Literature",
+      "code": "YET01",
+      "summary": "Complete all 4 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Post-2000 Poetry and Prose",
+          "code": "WET01/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "One comparative anthology poetry essay and one essay on a prescribed modern novel."
+        },
+        {
+          "id": "u2",
+          "label": "Drama",
+          "code": "WET02/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write two essays, one on each of the chosen plays."
+        },
+        {
+          "id": "u3",
+          "label": "Poetry and Prose",
+          "code": "WET03/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "One unseen poem essay and one comparative essay on two chosen prose texts."
+        },
+        {
+          "id": "u4",
+          "label": "Shakespeare and Pre-1900 Poetry",
+          "code": "WET04/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Write one Shakespeare essay and one essay on poems from the chosen movement."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Post-2000 Poetry and Prose",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Prescribed post-2000 poetry",
+            "One post-2000 prose fiction text"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Drama",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "One pre-1900 drama text",
+            "One post-1900 drama text"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Poetry and Prose",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Unseen post-1900 poetry",
+            "Two prose texts from one prescribed theme"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Shakespeare and Pre-1900 Poetry",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "One Shakespeare play",
+            "One pre-1900 poetry collection"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YET01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "All four units are open-book. Use the set-text lists and rules on copies in the specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/english-literature/2015/specification-and-sample-assessments/9781446954058-ial-englit-iss6-9-spec-240521pm.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/geography/edexcel-ial": [
+    {
+      "id": "xge01",
+      "name": "International AS Level Geography",
+      "code": "XGE01",
+      "summary": "Take the 2 International AS units for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Global Challenges",
+          "code": "WGE01/01",
+          "minutes": 105,
+          "marks": 90,
+          "weight": "60%",
+          "summary": "Use geographical knowledge, sources and data to explain global risks and interconnections."
+        },
+        {
+          "id": "u2",
+          "label": "Geographical Investigations",
+          "code": "WGE02/01",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Answer questions on both topics, applying fieldwork, research and geographical enquiry."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Global Challenges",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "World at Risk",
+            "Going Global"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Geographical Investigations",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Crowded Coasts",
+            "Urban Problems, Planning and Regeneration"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XGE01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "Fieldwork and investigation underpin Unit 2 and are examined in writing. Unit 4 is assessed by examination rather than submitted coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Geography/2016/specification-and-sample-assessments/ial-geography-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/geography/edexcel-ial": [
+    {
+      "id": "yge01",
+      "name": "International A Level Geography",
+      "code": "YGE01",
+      "summary": "Complete all 4 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Global Challenges",
+          "code": "WGE01/01",
+          "minutes": 105,
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Use geographical knowledge, sources and data to explain global risks and interconnections."
+        },
+        {
+          "id": "u2",
+          "label": "Geographical Investigations",
+          "code": "WGE02/01",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Answer questions on both topics, applying fieldwork, research and geographical enquiry."
+        },
+        {
+          "id": "u3",
+          "label": "Contested Planet",
+          "code": "WGE03/01",
+          "minutes": 120,
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Answer on two compulsory topics and choose one topic in each optional pair."
+        },
+        {
+          "id": "u4",
+          "label": "Researching Geography",
+          "code": "WGE04/01",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Research an option and answer one examination question relating to it."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Global Challenges",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "World at Risk",
+            "Going Global"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Geographical Investigations",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Crowded Coasts",
+            "Urban Problems, Planning and Regeneration"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Contested Planet",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Atmosphere and Weather Systems",
+            "Biodiversity Under Threat",
+            "Energy Security OR Water Conflicts",
+            "Superpower Geographies OR Bridging the Development Gap"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Researching Geography",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Tectonic Activity and Hazards",
+            "Feeding the World’s People",
+            "Cultural Diversity: People and Landscapes",
+            "Human Health and Disease"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YGE01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "Fieldwork and investigation underpin Unit 2 and are examined in writing. Unit 4 is assessed by examination rather than submitted coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Geography/2016/specification-and-sample-assessments/ial-geography-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/history/edexcel-ial": [
+    {
+      "id": "xhi01",
+      "name": "International AS Level History",
+      "code": "XHI01",
+      "summary": "Take the 2 International AS units for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Depth Study with Interpretations",
+          "code": "WHI01/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Study one of four options and answer two essays, considering historical interpretations."
+        },
+        {
+          "id": "u2",
+          "label": "Breadth Study with Source Evaluation",
+          "code": "WHI02/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "50%",
+          "summary": "Choose one option. Analyse two sources and write one essay."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Depth Study with Interpretations",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "France in Revolution, 1774–99",
+            "Russia in Revolution, 1881–1917",
+            "Germany, 1918–45",
+            "Britain, 1964–90"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Breadth Study with Source Evaluation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "India: Raj to Partition, 1857–1948",
+            "China, 1900–76",
+            "Russia: Lenin to Yeltsin, 1917–91",
+            "South Africa, 1948–2014"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XHI01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "Choose one topic per unit. Do not combine Russia in Revolution in Unit 1 with Russia from Lenin to Yeltsin in Unit 2, or Germany 1918–45 in Unit 1 with Germany 1870–1990 in Unit 3. Check remaining combination restrictions in the specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/history/2015/specification-and-sample-assessments/IAL-History-Specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/history/edexcel-ial": [
+    {
+      "id": "yhi01",
+      "name": "International A Level History",
+      "code": "YHI01",
+      "summary": "Complete all 4 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Depth Study with Interpretations",
+          "code": "WHI01/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Study one of four options and answer two essays, considering historical interpretations."
+        },
+        {
+          "id": "u2",
+          "label": "Breadth Study with Source Evaluation",
+          "code": "WHI02/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Choose one option. Analyse two sources and write one essay."
+        },
+        {
+          "id": "u3",
+          "label": "Thematic Study with Source Evaluation",
+          "code": "WHI03/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Choose one option. Write a compulsory source-based essay and one thematic essay."
+        },
+        {
+          "id": "u4",
+          "label": "International Study with Historical Interpretations",
+          "code": "WHI04/01",
+          "minutes": 120,
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Choose one option. Evaluate contrasting interpretations and write one essay."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Depth Study with Interpretations",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "France in Revolution, 1774–99",
+            "Russia in Revolution, 1881–1917",
+            "Germany, 1918–45",
+            "Britain, 1964–90"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Breadth Study with Source Evaluation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "India: Raj to Partition, 1857–1948",
+            "China, 1900–76",
+            "Russia: Lenin to Yeltsin, 1917–91",
+            "South Africa, 1948–2014"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Thematic Study with Source Evaluation",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "USA: Independence to Civil War, 1763–1865",
+            "British experience of warfare, 1803–1945",
+            "Germany: United, Divided and Reunited, 1870–1990",
+            "US civil rights and race relations, 1865–2009"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "International Study with Historical Interpretations",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Making of Modern Europe, 1805–71",
+            "The World in Crisis, 1879–1945",
+            "Superpower Relations, 1943–90",
+            "Cold War and Hot War in Asia, 1945–90"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YHI01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "Choose one topic per unit. Do not combine Russia in Revolution in Unit 1 with Russia from Lenin to Yeltsin in Unit 2, or Germany 1918–45 in Unit 1 with Germany 1870–1990 in Unit 3. Check remaining combination restrictions in the specification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/history/2015/specification-and-sample-assessments/IAL-History-Specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/computer-science/edexcel-ial": [
+    {
+      "id": "xcp01",
+      "name": "International AS Level Computer Science",
+      "code": "XCP01",
+      "summary": "Take the 2 International AS units for the standalone qualification.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Principles of Computer Science",
+          "code": "WCP01/01 or WCP01/01C",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Theory examination available on paper or onscreen."
+        },
+        {
+          "id": "u2",
+          "label": "Practical Programming and Problem-Solving",
+          "code": "WCP01/02",
+          "minutes": 180,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Practical programming exam using an approved environment."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of Computer Science",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Computer systems",
+            "Data representation",
+            "Networks and encryption",
+            "Structuring data",
+            "Problem-solving",
+            "Enabling technologies"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Practical Programming and Problem-Solving",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Programming",
+            "Organising and handling data",
+            "Best practice",
+            "Computational thinking and algorithms"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code XCP01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "First teaching September 2026; first examination June 2027. Units 2 and 4 are timed practical exams, not coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/computer-science/edexcel-ial": [
+    {
+      "id": "ycp01",
+      "name": "International A Level Computer Science",
+      "code": "YCP01",
+      "summary": "Complete all 4 units, including the International AS units.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Principles of Computer Science",
+          "code": "WCP01/01 or WCP01/01C",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Theory examination available on paper or onscreen."
+        },
+        {
+          "id": "u2",
+          "label": "Practical Programming and Problem-Solving",
+          "code": "WCP01/02",
+          "minutes": 180,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Practical programming exam using an approved environment."
+        },
+        {
+          "id": "u3",
+          "label": "Advanced Principles of Computer Science",
+          "code": "WCP01/03 or WCP01/03C",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Advanced theory examination on paper or onscreen."
+        },
+        {
+          "id": "u4",
+          "label": "Advanced Practical Programming and Problem-Solving",
+          "code": "WCP01/04",
+          "minutes": 180,
+          "marks": 80,
+          "weight": "25%",
+          "summary": "Advanced practical tasks that test program design and problem-solving."
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Principles of Computer Science",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Computer systems",
+            "Data representation",
+            "Networks and encryption",
+            "Structuring data",
+            "Problem-solving",
+            "Enabling technologies"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Practical Programming and Problem-Solving",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Programming",
+            "Organising and handling data",
+            "Best practice",
+            "Computational thinking and algorithms"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Advanced Principles of Computer Science",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Computer systems and data",
+            "Networks and cybersecurity",
+            "Programming languages",
+            "Structuring data",
+            "Problem-solving",
+            "Emerging technologies and impacts"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Advanced Practical Programming and Problem-Solving",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Programming",
+            "Representing and handling data",
+            "Best practice",
+            "Additional programming paradigms",
+            "Algorithms"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Modular entry",
+          "text": "You earn a result for each unit. Your centre enters the cash-in code YCP01 to award the overall qualification."
+        },
+        {
+          "label": "Assessment requirements",
+          "text": "First teaching September 2026; first examination June 2027. Units 2 and 4 are timed practical exams, not coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Pearson Edexcel specification",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf"
+        }
+      ]
+    }
+  ]
+}

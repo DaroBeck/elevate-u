@@ -204,3 +204,15 @@ test("international and devolved-nation overviews keep specifications and entrie
   assert.ok(getCourseOverview("as-level", "physics", "ccea")?.[0].assessments.length);
   assert.ok(getCourseOverview("a-level", "physics", "wjec")?.[0].assessments.length);
 });
+
+test("vocational, regional and domestic course overview options remain distinct", () => {
+  const imedia = getCourseOverview("level-2", "creative-imedia", "ocr")!;
+  assert.equal(imedia.length, 5);
+  assert.ok(imedia.every(v => v.assessments.length === 3 && v.assessments.at(-1)?.weight === "35%"));
+  const engineering = getCourseOverview("level-3", "engineering", "ocr")!;
+  assert.ok(engineering.some(v => v.code === "H027" && v.assessments.length === 2));
+  assert.ok(engineering.some(v => v.code === "H127" && v.assessments.length === 5));
+  assert.ok(getCourseOverview("a-level", "design-and-textiles", "cambridge")?.[0].assessments.length);
+  assert.ok(getCourseOverview("a-level", "english-literature", "ccea")?.[0].assessments.length);
+  assert.ok(getCourseOverview("as-level", "english-language", "ocr")?.[0].assessments.length);
+});

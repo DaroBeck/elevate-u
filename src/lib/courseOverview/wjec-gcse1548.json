@@ -1,0 +1,4023 @@
+{
+  "gcse/biology/wjec": [
+    {
+      "id": "wjec-3400qs-science-enquiry-2026",
+      "name": "Biology · Year 10 from 2026",
+      "code": "3400QS",
+      "summary": "The separate science qualification remains available with a revised Unit 3 for learners starting Year 10 in September 2026.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Cells, Organ Systems and Ecosystems",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3400U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Variation, Homeostasis and Micro-organisms",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3400U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Scientific Enquiry",
+          "weight": "10%",
+          "summary": "One enquiry from a choice of two. The untiered assessment combines a 60-minute practical task and a 60-minute written task; it is externally marked.",
+          "marks": 28,
+          "code": "3400U3",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Cells, Organ Systems and Ecosystems",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Cells and movement across cell membranes",
+            "Respiration and enzymes",
+            "Digestion and the circulatory system",
+            "Plants and photosynthesis",
+            "Ecosystems and human impact"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Variation, Homeostasis and Micro-organisms",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Reproduction and inheritance",
+            "Variation and evolution",
+            "Response and regulation",
+            "Micro-organisms and disease"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Scientific Enquiry",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Practical measurement and recording (6 marks)",
+            "Written scientific enquiry task (22 marks)"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award of the new Scientific Enquiry unit is 2028. For the January–February 2027 practical assessment, use the outgoing specification."
+        },
+        {
+          "label": "Tiering",
+          "text": "Written units are available at Foundation and Higher tiers; the practical is untiered."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/m1lm4qb5/wjec-gcse-biology-from-2016-spec.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3400qs-2016-specification-outgoing-cohort",
+      "name": "Biology · 2016 specification · outgoing cohort",
+      "code": "3400QS",
+      "summary": "2016 specification · outgoing cohort WJEC GCSE in Biology.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Cells, Organ Systems and Ecosystems",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3400U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Variation, Homeostasis and Micro-organisms",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3400U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Practical Assessment",
+          "weight": "10%",
+          "summary": "Externally assessed practical work carried out in the centre.",
+          "marks": 30,
+          "code": "3400U3"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Cells, Organ Systems and Ecosystems",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Cells and movement across cell membranes",
+            "Respiration and enzymes",
+            "Digestion and the circulatory system",
+            "Plants and photosynthesis",
+            "Ecosystems and human impact"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Variation, Homeostasis and Micro-organisms",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Reproduction and inheritance",
+            "Variation and evolution",
+            "Response and regulation",
+            "Micro-organisms and disease"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Practical Assessment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Practical observation and data collection",
+            "Analysis and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Use this version for the outgoing practical assessment. Learners starting Year 10 from September 2026 use WJEC’s revised Unit 3 instead."
+        },
+        {
+          "label": "Tiering",
+          "text": "Written units are available at Foundation and Higher tiers; the practical is untiered."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/aaslc0sm/wjec-gcse-biology-spec-from-2016-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/chemistry/wjec": [
+    {
+      "id": "wjec-3410qs-science-enquiry-2026",
+      "name": "Chemistry · Year 10 from 2026",
+      "code": "3410QS",
+      "summary": "The separate science qualification remains available with a revised Unit 3 for learners starting Year 10 in September 2026.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Chemical Substances, Reactions and Essential Resources",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3410U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Chemical Bonding, Application of Chemical Reactions and Organic Chemistry",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3410U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Scientific Enquiry",
+          "weight": "10%",
+          "summary": "One enquiry from a choice of two. The untiered assessment combines a 60-minute practical task and a 60-minute written task; it is externally marked.",
+          "marks": 28,
+          "code": "3410U3",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Chemical Substances, Reactions and Essential Resources",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Atoms, elements and compounds",
+            "Periodic table",
+            "Water",
+            "Earth and atmosphere",
+            "Chemical reactions"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Chemical Bonding, Application of Chemical Reactions and Organic Chemistry",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Bonding and properties",
+            "Acids, bases and salts",
+            "Metals and reactivity",
+            "Energy in reactions and rates",
+            "Organic chemistry"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Scientific Enquiry",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Practical measurement and recording (6 marks)",
+            "Written scientific enquiry task (22 marks)"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award of the new Scientific Enquiry unit is 2028. For the January–February 2027 practical assessment, use the outgoing specification."
+        },
+        {
+          "label": "Tiering",
+          "text": "Written units are available at Foundation and Higher tiers; the practical is untiered."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/akxk1j4u/wjec-gcse-chemistry-spec-from-2016.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3410qs-2016-specification-outgoing-cohort",
+      "name": "Chemistry · 2016 specification · outgoing cohort",
+      "code": "3410QS",
+      "summary": "2016 specification · outgoing cohort WJEC GCSE in Chemistry.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Chemical Substances, Reactions and Essential Resources",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3410U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Chemical Bonding, Application of Chemical Reactions and Organic Chemistry",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3410U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Practical Assessment",
+          "weight": "10%",
+          "summary": "Externally assessed practical work carried out in the centre.",
+          "marks": 30,
+          "code": "3410U3"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Chemical Substances, Reactions and Essential Resources",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Atoms, elements and compounds",
+            "Periodic table",
+            "Water",
+            "Earth and atmosphere",
+            "Chemical reactions"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Chemical Bonding, Application of Chemical Reactions and Organic Chemistry",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Bonding and properties",
+            "Acids, bases and salts",
+            "Metals and reactivity",
+            "Energy in reactions and rates",
+            "Organic chemistry"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Practical Assessment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Practical observation and data collection",
+            "Analysis and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Use this version for the outgoing practical assessment. Learners starting Year 10 from September 2026 use WJEC’s revised Unit 3 instead."
+        },
+        {
+          "label": "Tiering",
+          "text": "Written units are available at Foundation and Higher tiers; the practical is untiered."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/jsin2au2/wjec-gcse-chemistry-spec-from-2016.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/physics/wjec": [
+    {
+      "id": "wjec-3420qs-science-enquiry-2026",
+      "name": "Physics · Year 10 from 2026",
+      "code": "3420QS",
+      "summary": "The separate science qualification remains available with a revised Unit 3 for learners starting Year 10 in September 2026.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Electricity, Energy and Waves",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3420U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Forces, Space and Radioactivity",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3420U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Scientific Enquiry",
+          "weight": "10%",
+          "summary": "One enquiry from a choice of two. The untiered assessment combines a 60-minute practical task and a 60-minute written task; it is externally marked.",
+          "marks": 28,
+          "code": "3420U3",
+          "minutes": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Electricity, Energy and Waves",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Circuits",
+            "Electricity generation and supply",
+            "Energy transfers",
+            "Waves and the electromagnetic spectrum"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Forces, Space and Radioactivity",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Motion and forces",
+            "Stars and space",
+            "Nuclear structure and radioactivity"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Scientific Enquiry",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Practical measurement and recording (6 marks)",
+            "Written scientific enquiry task (22 marks)"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award of the new Scientific Enquiry unit is 2028. For the January–February 2027 practical assessment, use the outgoing specification."
+        },
+        {
+          "label": "Tiering",
+          "text": "Written units are available at Foundation and Higher tiers; the practical is untiered."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/5hxbdcwn/wjec-gcse-physics-spec-from-2016.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3420qs-2016-specification-outgoing-cohort",
+      "name": "Physics · 2016 specification · outgoing cohort",
+      "code": "3420QS",
+      "summary": "2016 specification · outgoing cohort WJEC GCSE in Physics.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Electricity, Energy and Waves",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3420U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Forces, Space and Radioactivity",
+          "weight": "45%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 105,
+          "marks": 80,
+          "code": "3420U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Practical Assessment",
+          "weight": "10%",
+          "summary": "Externally assessed practical work carried out in the centre.",
+          "marks": 30,
+          "code": "3420U3"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Electricity, Energy and Waves",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Circuits",
+            "Electricity generation and supply",
+            "Energy transfers",
+            "Waves and the electromagnetic spectrum"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Forces, Space and Radioactivity",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Motion and forces",
+            "Stars and space",
+            "Nuclear structure and radioactivity"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Practical Assessment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Practical observation and data collection",
+            "Analysis and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Use this version for the outgoing practical assessment. Learners starting Year 10 from September 2026 use WJEC’s revised Unit 3 instead."
+        },
+        {
+          "label": "Tiering",
+          "text": "Written units are available at Foundation and Higher tiers; the practical is untiered."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/0drne4lc/wjec-gcse-physics-spec-from-2016.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/combined-science/wjec": [
+    {
+      "id": "wjec-3430qd-2016-specification-outgoing-cohort",
+      "name": "Combined Science · 2016 specification · outgoing cohort",
+      "code": "3430QD",
+      "summary": "2016 specification · outgoing cohort WJEC GCSE in Combined Science.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Biology 1",
+          "weight": "15%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 75,
+          "marks": 60,
+          "code": "3430U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Chemistry 1",
+          "weight": "15%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 75,
+          "marks": 60,
+          "code": "3430U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Physics 1",
+          "weight": "15%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 75,
+          "marks": 60,
+          "code": "3430U3"
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Biology 2",
+          "weight": "15%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 75,
+          "marks": 60,
+          "code": "3430U4"
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Chemistry 2",
+          "weight": "15%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 75,
+          "marks": 60,
+          "code": "3430U5"
+        },
+        {
+          "id": "u6",
+          "label": "Unit 6 · Physics 2",
+          "weight": "15%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 75,
+          "marks": 60,
+          "code": "3430U6"
+        },
+        {
+          "id": "u7",
+          "label": "Unit 7 · Practical Assessment",
+          "weight": "10%",
+          "summary": "Externally assessed practical work completed in the centre.",
+          "marks": 60,
+          "code": "3430U7"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Biology 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Cells and biological processes",
+            "Human organ systems",
+            "Plants and ecosystems"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Chemistry 1",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Atomic structure and the periodic table",
+            "Chemical substances and reactions",
+            "Essential resources"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Physics 1",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Electricity generation and circuits",
+            "Energy",
+            "Waves"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Biology 2",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Reproduction and inheritance",
+            "Variation and evolution",
+            "Homeostasis and microorganisms"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Unit 5 · Chemistry 2",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Bonding and structure",
+            "Acids, metals and reactions",
+            "Organic chemistry"
+          ]
+        },
+        {
+          "number": "6",
+          "title": "Unit 6 · Physics 2",
+          "assessedIn": [
+            "u6"
+          ],
+          "subtopics": [
+            "Motion and forces",
+            "Space",
+            "Nuclear physics"
+          ]
+        },
+        {
+          "number": "7",
+          "title": "Unit 7 · Practical Assessment",
+          "assessedIn": [
+            "u7"
+          ],
+          "subtopics": [
+            "Experimental technique",
+            "Data and analysis",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "For learners following the outgoing 2016 specification. WJEC lists Summer 2027 as the last full assessment and a January 2028 resit for eligible learners."
+        },
+        {
+          "label": "Replacement for new starters",
+          "text": "Year 10 from September 2026 should use the separate GCSE The Sciences (Double Award) route."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/lknfmp5c/wjec-gcse-science-double-award-spec-from-2016.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/applied-science-single-award/wjec": [
+    {
+      "id": "wjec-3440qs-2016-specification-outgoing-cohort",
+      "name": "Applied Science (Single Award) · 2016 specification · outgoing cohort",
+      "code": "3440QS",
+      "summary": "2016 specification · outgoing cohort WJEC GCSE in Applied Science (Single Award).",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Science in the Modern World",
+          "weight": "40%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 90,
+          "marks": 75,
+          "code": "3440U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Science to Support Our Lifestyles",
+          "weight": "30%",
+          "summary": "Written paper offered at Foundation and Higher tier.",
+          "minutes": 90,
+          "marks": 75,
+          "code": "3440U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Task Based Assessment",
+          "weight": "20%",
+          "summary": "Tiered applied task carried out at the centre and externally marked.",
+          "marks": 60,
+          "code": "3440U3"
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Practical Assessment",
+          "weight": "10%",
+          "summary": "Externally marked practical assessment undertaken in the centre.",
+          "marks": 30,
+          "code": "3440U4"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Science in the Modern World",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Scientific applications",
+            "Materials and resources",
+            "Energy and the environment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Science to Support Our Lifestyles",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Nutrition and fitness",
+            "Health and disease",
+            "Applications of science to everyday life"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Task Based Assessment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Scientific planning and processing",
+            "Extracting and interpreting information",
+            "Reaching a conclusion"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Practical Assessment",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Practical procedures",
+            "Data analysis and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "For learners following the outgoing 2016 specification. WJEC lists Summer 2027 as the last full assessment and a January 2028 resit for eligible learners."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/a4ebfry4/wjec-gcse-applied-science-single-spec-from-2016.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/mathematics/wjec": [
+    {
+      "id": "wjec-3300pf-2015-legacy-foundation",
+      "name": "Mathematics · 2015 legacy · Foundation",
+      "code": "3300PF",
+      "summary": "2015 legacy · Foundation WJEC GCSE in Mathematics.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Non-calculator",
+          "weight": "50%",
+          "summary": "Written paper with calculators prohibited.",
+          "minutes": 90,
+          "marks": 65
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Calculator-allowed",
+          "weight": "50%",
+          "summary": "Written paper with calculators allowed.",
+          "minutes": 90,
+          "marks": 65
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Non-calculator",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Number",
+            "Algebra",
+            "Geometry and measures",
+            "Probability and statistics"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Calculator-allowed",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Number",
+            "Algebra",
+            "Geometry and measures",
+            "Probability and statistics"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Summer 2026 was the final full assessment; resits were listed for November 2026 and June 2027, subject to demand. New cohorts use the separate Mathematics and Numeracy Double Award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/u3rbzz1p/wjec-gcse-maths-spec-from-2015-r-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3300pn-2015-legacy-intermediate",
+      "name": "Mathematics · 2015 legacy · Intermediate",
+      "code": "3300PN",
+      "summary": "2015 legacy · Intermediate WJEC GCSE in Mathematics.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Non-calculator",
+          "weight": "50%",
+          "summary": "Written paper with calculators prohibited.",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Calculator-allowed",
+          "weight": "50%",
+          "summary": "Written paper with calculators allowed.",
+          "minutes": 105,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Non-calculator",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Number",
+            "Algebra",
+            "Geometry and measures",
+            "Probability and statistics"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Calculator-allowed",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Number",
+            "Algebra",
+            "Geometry and measures",
+            "Probability and statistics"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Summer 2026 was the final full assessment; resits were listed for November 2026 and June 2027, subject to demand. New cohorts use the separate Mathematics and Numeracy Double Award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/u3rbzz1p/wjec-gcse-maths-spec-from-2015-r-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3300ph-2015-legacy-higher",
+      "name": "Mathematics · 2015 legacy · Higher",
+      "code": "3300PH",
+      "summary": "2015 legacy · Higher WJEC GCSE in Mathematics.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Non-calculator",
+          "weight": "50%",
+          "summary": "Written paper with calculators prohibited.",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Calculator-allowed",
+          "weight": "50%",
+          "summary": "Written paper with calculators allowed.",
+          "minutes": 105,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Non-calculator",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Number",
+            "Algebra",
+            "Geometry and measures",
+            "Probability and statistics"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Calculator-allowed",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Number",
+            "Algebra",
+            "Geometry and measures",
+            "Probability and statistics"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Summer 2026 was the final full assessment; resits were listed for November 2026 and June 2027, subject to demand. New cohorts use the separate Mathematics and Numeracy Double Award."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/u3rbzz1p/wjec-gcse-maths-spec-from-2015-r-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/german/wjec": [
+    {
+      "id": "wjec-3850qs-made-for-wales-teaching-from-2025",
+      "name": "German · Made-for-Wales · teaching from 2025",
+      "code": "3850QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in German.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Oracy",
+          "weight": "30%",
+          "summary": "Teacher-conducted speaking assessment: 7–10 minutes plus 10 minutes of preparation.",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Reading and Writing",
+          "weight": "15%",
+          "summary": "Non-examination assessment producing a written response in German.",
+          "minutes": 60,
+          "marks": 45
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Listening",
+          "weight": "20%",
+          "summary": "Listening comprehension with fixed and written responses.",
+          "minutes": 45,
+          "marks": 45
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Reading and Writing",
+          "weight": "35%",
+          "summary": "Written paper using reading, translation and writing tasks.",
+          "minutes": 90,
+          "marks": 70
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Oracy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Reading aloud and role play",
+            "Presentation and discussion",
+            "Conversation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Reading and Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Reading a stimulus",
+            "Communicating in writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Listening",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Understanding spoken German",
+            "Extracting specific information"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Reading and Writing",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Reading comprehension",
+            "Translation into Welsh or English",
+            "Writing from familiar stimulus"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award in summer 2027."
+        },
+        {
+          "label": "Assessment rules",
+          "text": "Linear and untiered. Dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/p42po4bh/wjec-gcse-german-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/welsh-second-language/wjec": [
+    {
+      "id": "wjec-3020qs-2017-legacy",
+      "name": "Welsh Second Language · 2017 legacy",
+      "code": "3020QS",
+      "summary": "2017 legacy WJEC GCSE in Welsh Second Language.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Oracy Response to Visual Stimulus",
+          "weight": "25%",
+          "summary": "Pair or small-group non-exam assessment using a visual clip.",
+          "marks": 50
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Communicating with Other People",
+          "weight": "25%",
+          "summary": "Pair or small-group non-exam assessment.",
+          "marks": 50
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Narrative, Specific and Instructional",
+          "weight": "25%",
+          "summary": "Written assessment of reading and writing.",
+          "minutes": 90,
+          "marks": 100
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Descriptive, Creative and Imaginative",
+          "weight": "25%",
+          "summary": "Written assessment of reading and writing.",
+          "minutes": 90,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Oracy Response to Visual Stimulus",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Listening comprehension",
+            "Discussion in Welsh"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Communicating with Other People",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Listening and responding",
+            "Conversation and interaction"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Narrative, Specific and Instructional",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Narrative and instructional language",
+            "Reading for specific information",
+            "Written responses"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Descriptive, Creative and Imaginative",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Descriptive language",
+            "Creative and imaginative writing",
+            "Reading for meaning"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Use this route for the outgoing Welsh Second Language specification, not the new Core Cymraeg qualification."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/h03dhvqm/wjec-gcse-welsh-second-lang-spec-2017-e-15-11-2021.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/english-literature/wjec": [
+    {
+      "id": "wjec-3720qs-2015-legacy-unit-2a",
+      "name": "English Literature · 2015 legacy · Unit 2a",
+      "code": "3720QS",
+      "summary": "2015 legacy · Unit 2a WJEC GCSE in English Literature.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Prose and Contemporary Poetry",
+          "weight": "35%",
+          "summary": "Extract and whole-text questions on prose from a different culture, plus comparative unseen poetry.",
+          "marks": 50
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2a · Literary heritage drama and contemporary prose",
+          "weight": "40%",
+          "summary": "Extract analysis and whole-text response for each selected text.",
+          "minutes": 120,
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Shakespeare and Welsh Writing in English",
+          "weight": "25%",
+          "summary": "Two non-exam assessments: Shakespeare thematic essay and Welsh poetry response.",
+          "marks": 48
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Prose and Contemporary Poetry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Different-culture prose",
+            "Comparing contemporary unseen poems"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2a · Literary heritage drama and contemporary prose",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Drama",
+            "Prose",
+            "Close reading and analysis"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Shakespeare and Welsh Writing in English",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Shakespeare",
+            "Thematic anthology of Welsh writing in English"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "This is the outgoing standalone English Literature GCSE. New Year 10 learners use the separate English Language and Literature awards."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/ivcp2wsr/wjec_gcse_english_literature_-_specification_-for_teaching_from_2015_-_wales_only.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3720qs-2015-legacy-unit-2b",
+      "name": "English Literature · 2015 legacy · Unit 2b",
+      "code": "3720QS",
+      "summary": "2015 legacy · Unit 2b WJEC GCSE in English Literature.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Prose and Contemporary Poetry",
+          "weight": "35%",
+          "summary": "Extract and whole-text questions on prose from a different culture, plus comparative unseen poetry.",
+          "marks": 50
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2b · Contemporary drama and literary heritage prose",
+          "weight": "40%",
+          "summary": "Extract analysis and whole-text response for each selected text.",
+          "minutes": 120,
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Shakespeare and Welsh Writing in English",
+          "weight": "25%",
+          "summary": "Two non-exam assessments: Shakespeare thematic essay and Welsh poetry response.",
+          "marks": 48
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Prose and Contemporary Poetry",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Different-culture prose",
+            "Comparing contemporary unseen poems"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2b · Contemporary drama and literary heritage prose",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Drama",
+            "Prose",
+            "Close reading and analysis"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Shakespeare and Welsh Writing in English",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Shakespeare",
+            "Thematic anthology of Welsh writing in English"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "This is the outgoing standalone English Literature GCSE. New Year 10 learners use the separate English Language and Literature awards."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/ivcp2wsr/wjec_gcse_english_literature_-_specification_-for_teaching_from_2015_-_wales_only.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/applied-science-double-award/wjec": [
+    {
+      "id": "wjec-3445qd-2016-specification-outgoing-cohort",
+      "name": "Applied Science (Double Award) · 2016 specification · outgoing cohort",
+      "code": "3445QD",
+      "summary": "2016 specification · outgoing cohort WJEC GCSE in Applied Science (Double Award).",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Energy, Resources and the Environment",
+          "weight": "22.5%",
+          "summary": "Tiered written exam.",
+          "minutes": 90,
+          "marks": 75,
+          "code": "3445U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Space, Health and Life",
+          "weight": "22.5%",
+          "summary": "Tiered written exam.",
+          "minutes": 90,
+          "marks": 75,
+          "code": "3445U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Food, Materials and Processes",
+          "weight": "25%",
+          "summary": "Tiered written exam.",
+          "minutes": 90,
+          "marks": 75,
+          "code": "3445U3"
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Task Based Assessment",
+          "weight": "20%",
+          "summary": "Centre-based, externally marked applied task.",
+          "marks": 60,
+          "code": "3445U4"
+        },
+        {
+          "id": "u5",
+          "label": "Unit 5 · Practical Assessment",
+          "weight": "10%",
+          "summary": "Centre-based practical assessment externally marked by WJEC.",
+          "marks": 60,
+          "code": "3445U5"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Energy, Resources and the Environment",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Energy transfers and generation",
+            "Resources",
+            "Environmental effects"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Space, Health and Life",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Earth and space",
+            "Living systems",
+            "Health and disease"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Food, Materials and Processes",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Food production and nutrition",
+            "Materials and chemical processes",
+            "Scientific applications"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Task Based Assessment",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Investigation and planning",
+            "Data analysis",
+            "Risk assessment"
+          ]
+        },
+        {
+          "number": "5",
+          "title": "Unit 5 · Practical Assessment",
+          "assessedIn": [
+            "u5"
+          ],
+          "subtopics": [
+            "Collecting results",
+            "Analysing and evaluating results"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "For learners following the outgoing 2016 specification. WJEC lists Summer 2027 as the last full assessment and a January 2028 resit for eligible learners."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/uy1haob5/wjec-gcse-applied-science-double-spec-from-2016.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/built-environment/wjec": [
+    {
+      "id": "wjec-3509qs-current-designing-the-built-environment",
+      "name": "Built Environment · Current · Designing the Built Environment",
+      "code": "3509QS",
+      "summary": "Current · Designing the Built Environment WJEC GCSE in Built Environment.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Built Environment",
+          "weight": "35%",
+          "summary": "On-screen externally assessed examination.",
+          "minutes": 90,
+          "marks": 70,
+          "code": "3509U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Creating the Built Environment",
+          "weight": "40%",
+          "summary": "NEA of approximately 25 hours in the chosen pathway.",
+          "marks": 80,
+          "code": "3509UA"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Exploring the Built Environment",
+          "weight": "25%",
+          "summary": "NEA of approximately 15 hours.",
+          "marks": 50,
+          "code": "3509U3"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Introduction to the Built Environment",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Built environment and industries",
+            "Materials and structures",
+            "Health, safety and sustainability"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Creating the Built Environment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Designing the Built Environment",
+            "Planning and practical evidence",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Exploring the Built Environment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Investigation and evidence",
+            "Built environment in use",
+            "Analysis and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit 2 choice",
+          "text": "The design and construction pathways are alternatives. Only one is taken."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/cjlos3v5/wjec-gcse-built-environment-specification-e-20-10-2021.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3509qs-current-constructing-the-built-environment",
+      "name": "Built Environment · Current · Constructing the Built Environment",
+      "code": "3509QS",
+      "summary": "Current · Constructing the Built Environment WJEC GCSE in Built Environment.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Built Environment",
+          "weight": "35%",
+          "summary": "On-screen externally assessed examination.",
+          "minutes": 90,
+          "marks": 70,
+          "code": "3509U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Creating the Built Environment",
+          "weight": "40%",
+          "summary": "NEA of approximately 25 hours in the chosen pathway.",
+          "marks": 80,
+          "code": "3509UB"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Exploring the Built Environment",
+          "weight": "25%",
+          "summary": "NEA of approximately 15 hours.",
+          "marks": 50,
+          "code": "3509U3"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Introduction to the Built Environment",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Built environment and industries",
+            "Materials and structures",
+            "Health, safety and sustainability"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Creating the Built Environment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Constructing the Built Environment",
+            "Planning and practical evidence",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Exploring the Built Environment",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Investigation and evidence",
+            "Built environment in use",
+            "Analysis and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Unit 2 choice",
+          "text": "The design and construction pathways are alternatives. Only one is taken."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/cjlos3v5/wjec-gcse-built-environment-specification-e-20-10-2021.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/art-and-design/wjec": [
+    {
+      "id": "wjec-3610qs-made-for-wales-teaching-from-2025-art-craft-and-design",
+      "name": "Art and Design · Made-for-Wales · teaching from 2025 · Art, Craft and Design",
+      "code": "3610QS",
+      "summary": "Made-for-Wales · teaching from 2025 · Art, Craft and Design WJEC GCSE in Art and Design.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Portfolio",
+          "weight": "60%",
+          "summary": "Centre-assessed portfolio, externally moderated.",
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Externally Set Assignment",
+          "weight": "40%",
+          "summary": "Assignment set by WJEC, assessed by the centre and externally moderated.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Portfolio",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Contextual investigation",
+            "Experimentation",
+            "Recording and development",
+            "Personal outcomes"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Externally Set Assignment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Choice of stimulus",
+            "Preparatory exploration",
+            "Personal response and outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. Both units are non-examination assessment; complete the portfolio before the externally set assignment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/enppshe1/wjec-gcse-art-and-design-specification-e-160.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3611qs-made-for-wales-teaching-from-2025-fine-art",
+      "name": "Art and Design · Made-for-Wales · teaching from 2025 · Fine Art",
+      "code": "3611QS",
+      "summary": "Made-for-Wales · teaching from 2025 · Fine Art WJEC GCSE in Art and Design.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Portfolio",
+          "weight": "60%",
+          "summary": "Centre-assessed portfolio, externally moderated.",
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Externally Set Assignment",
+          "weight": "40%",
+          "summary": "Assignment set by WJEC, assessed by the centre and externally moderated.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Portfolio",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Contextual investigation",
+            "Experimentation",
+            "Recording and development",
+            "Personal outcomes"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Externally Set Assignment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Choice of stimulus",
+            "Preparatory exploration",
+            "Personal response and outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. Both units are non-examination assessment; complete the portfolio before the externally set assignment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/enppshe1/wjec-gcse-art-and-design-specification-e-160.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3613qs-made-for-wales-teaching-from-2025-graphic-communication",
+      "name": "Art and Design · Made-for-Wales · teaching from 2025 · Graphic Communication",
+      "code": "3613QS",
+      "summary": "Made-for-Wales · teaching from 2025 · Graphic Communication WJEC GCSE in Art and Design.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Portfolio",
+          "weight": "60%",
+          "summary": "Centre-assessed portfolio, externally moderated.",
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Externally Set Assignment",
+          "weight": "40%",
+          "summary": "Assignment set by WJEC, assessed by the centre and externally moderated.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Portfolio",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Contextual investigation",
+            "Experimentation",
+            "Recording and development",
+            "Personal outcomes"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Externally Set Assignment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Choice of stimulus",
+            "Preparatory exploration",
+            "Personal response and outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. Both units are non-examination assessment; complete the portfolio before the externally set assignment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/enppshe1/wjec-gcse-art-and-design-specification-e-160.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3612qs-made-for-wales-teaching-from-2025-textile-design",
+      "name": "Art and Design · Made-for-Wales · teaching from 2025 · Textile Design",
+      "code": "3612QS",
+      "summary": "Made-for-Wales · teaching from 2025 · Textile Design WJEC GCSE in Art and Design.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Portfolio",
+          "weight": "60%",
+          "summary": "Centre-assessed portfolio, externally moderated.",
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Externally Set Assignment",
+          "weight": "40%",
+          "summary": "Assignment set by WJEC, assessed by the centre and externally moderated.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Portfolio",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Contextual investigation",
+            "Experimentation",
+            "Recording and development",
+            "Personal outcomes"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Externally Set Assignment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Choice of stimulus",
+            "Preparatory exploration",
+            "Personal response and outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. Both units are non-examination assessment; complete the portfolio before the externally set assignment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/enppshe1/wjec-gcse-art-and-design-specification-e-160.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3614qs-made-for-wales-teaching-from-2025-three-dimensional-design",
+      "name": "Art and Design · Made-for-Wales · teaching from 2025 · Three-dimensional Design",
+      "code": "3614QS",
+      "summary": "Made-for-Wales · teaching from 2025 · Three-dimensional Design WJEC GCSE in Art and Design.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Portfolio",
+          "weight": "60%",
+          "summary": "Centre-assessed portfolio, externally moderated.",
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Externally Set Assignment",
+          "weight": "40%",
+          "summary": "Assignment set by WJEC, assessed by the centre and externally moderated.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Portfolio",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Contextual investigation",
+            "Experimentation",
+            "Recording and development",
+            "Personal outcomes"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Externally Set Assignment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Choice of stimulus",
+            "Preparatory exploration",
+            "Personal response and outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. Both units are non-examination assessment; complete the portfolio before the externally set assignment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/enppshe1/wjec-gcse-art-and-design-specification-e-160.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3615qs-made-for-wales-teaching-from-2025-photography",
+      "name": "Art and Design · Made-for-Wales · teaching from 2025 · Photography",
+      "code": "3615QS",
+      "summary": "Made-for-Wales · teaching from 2025 · Photography WJEC GCSE in Art and Design.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Portfolio",
+          "weight": "60%",
+          "summary": "Centre-assessed portfolio, externally moderated.",
+          "marks": 120
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Externally Set Assignment",
+          "weight": "40%",
+          "summary": "Assignment set by WJEC, assessed by the centre and externally moderated.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Portfolio",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Contextual investigation",
+            "Experimentation",
+            "Recording and development",
+            "Personal outcomes"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Externally Set Assignment",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Choice of stimulus",
+            "Preparatory exploration",
+            "Personal response and outcome"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. Both units are non-examination assessment; complete the portfolio before the externally set assignment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/enppshe1/wjec-gcse-art-and-design-specification-e-160.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/business/wjec": [
+    {
+      "id": "wjec-3160qs-made-for-wales-teaching-from-2025",
+      "name": "Business · Made-for-Wales · teaching from 2025",
+      "code": "3160QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in Business.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Introduction to the Business World",
+          "weight": "30%",
+          "summary": "Written questions on business concepts and applied scenarios.",
+          "minutes": 75,
+          "marks": 60,
+          "code": "3160U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Key Business Considerations",
+          "weight": "15%",
+          "summary": "Set and marked by WJEC; brief covers two designated themes.",
+          "minutes": 300,
+          "marks": 48,
+          "code": "3160U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Business Strategies for Success",
+          "weight": "30%",
+          "summary": "Written questions on making and evaluating business decisions.",
+          "minutes": 75,
+          "marks": 60,
+          "code": "3160U3"
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Business Creation",
+          "weight": "25%",
+          "summary": "WJEC-set synoptic business creation project assessed by the centre and moderated by WJEC.",
+          "minutes": 480,
+          "marks": 60,
+          "code": "3160U4"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Introduction to the Business World",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Enterprise and ownership",
+            "Business aims",
+            "Stakeholders",
+            "The wider business environment"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Key Business Considerations",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Research and analysis",
+            "Applied business decision-making"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Business Strategies for Success",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Marketing",
+            "Finance",
+            "Operations",
+            "People and strategy"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Business Creation",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Business concept and plan",
+            "Research and feasibility",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. Unitised, untiered; Units 1–3 are available from 2026 and Unit 4 from 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/2sffavyl/wjec-gcse-business-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/computer-science/wjec": [
+    {
+      "id": "wjec-3460qs-made-for-wales-teaching-from-2025",
+      "name": "Computer Science · Made-for-Wales · teaching from 2025",
+      "code": "3460QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in Computer Science.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Understanding Computer Science",
+          "weight": "50%",
+          "summary": "Digital examination with objective, short and extended responses.",
+          "minutes": 90,
+          "marks": 80,
+          "code": "3460U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Computer Programming",
+          "weight": "50%",
+          "summary": "On-screen programming exam based on a WJEC pre-released scenario.",
+          "minutes": 120,
+          "marks": 80,
+          "code": "3460U2"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Understanding Computer Science",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Data representation",
+            "Computer systems and networks",
+            "Algorithms and logic",
+            "Cyber security",
+            "Impacts of computing"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Computer Programming",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Algorithm design",
+            "Implementation",
+            "Testing and refinement"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First full award Summer 2027. No coursework unit in this specification; both units are exams."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/13im5was/wjec-gcse-computer-science-specification-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/digital-technology/wjec": [
+    {
+      "id": "wjec-3490qs-made-for-wales-teaching-from-2026",
+      "name": "Digital Technology · Made-for-Wales · teaching from 2026",
+      "code": "3490QS",
+      "summary": "Made-for-Wales · teaching from 2026 WJEC GCSE in Digital Technology.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · The Digital World",
+          "weight": "40%",
+          "summary": "Digital examination with objective, short and longer responses.",
+          "minutes": 90,
+          "marks": 80,
+          "code": "3490U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Digital Practices",
+          "weight": "40%",
+          "summary": "Centre-marked NEA based on a WJEC client brief, with moderation.",
+          "minutes": 1200,
+          "marks": 80,
+          "code": "3490U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Communicating in the Digital World",
+          "weight": "20%",
+          "summary": "Centre-marked NEA based on a separate WJEC client brief, with moderation.",
+          "minutes": 600,
+          "marks": 60,
+          "code": "3490U3"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · The Digital World",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Digital systems and technologies",
+            "Data and information",
+            "Effects of digital technology",
+            "Safe and responsible use"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Digital Practices",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Explore and interpret data",
+            "Plan and create digital products",
+            "Evaluate products"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Communicating in the Digital World",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Digital communication",
+            "Create assets for an audience",
+            "Test and evaluate"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Use the Made-for-Wales specification, not the earlier course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/hulec4tj/wjec-gcse-digital-technology-specification-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/design-and-technology/wjec": [
+    {
+      "id": "wjec-3481qs-made-for-wales-teaching-from-2026-engineering-design",
+      "name": "Design and Technology · Made-for-Wales · teaching from 2026 · Engineering Design",
+      "code": "3481QS",
+      "summary": "Made-for-Wales · teaching from 2026 · Engineering Design WJEC GCSE in Design and Technology.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Design and Technology in the 21st Century",
+          "weight": "30%",
+          "summary": "Digital exam of common core and selected pathway material.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design Project",
+          "weight": "70%",
+          "summary": "Centre-assessed and externally moderated project in the same pathway as the digital exam.",
+          "minutes": 2400,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Design and Technology in the 21st Century",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Design principles and sustainability",
+            "Technical core",
+            "Materials and manufacture",
+            "Mechanical and electronic applications"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Design Project",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Identify a design opportunity",
+            "Explore and prototype",
+            "Make and evaluate"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Pick the same endorsed pathway for both units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.cbac.co.uk/media/ih3n24ej/wjec-gcse-design-and-technology-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3482qs-made-for-wales-teaching-from-2026-fashion-and-textiles",
+      "name": "Design and Technology · Made-for-Wales · teaching from 2026 · Fashion and Textiles",
+      "code": "3482QS",
+      "summary": "Made-for-Wales · teaching from 2026 · Fashion and Textiles WJEC GCSE in Design and Technology.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Design and Technology in the 21st Century",
+          "weight": "30%",
+          "summary": "Digital exam of common core and selected pathway material.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design Project",
+          "weight": "70%",
+          "summary": "Centre-assessed and externally moderated project in the same pathway as the digital exam.",
+          "minutes": 2400,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Design and Technology in the 21st Century",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Design principles and sustainability",
+            "Technical core",
+            "Fabrics and fibres",
+            "Garment design and manufacture"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Design Project",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Identify a design opportunity",
+            "Explore and prototype",
+            "Make and evaluate"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Pick the same endorsed pathway for both units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.cbac.co.uk/media/ih3n24ej/wjec-gcse-design-and-technology-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3483qs-made-for-wales-teaching-from-2026-product-design",
+      "name": "Design and Technology · Made-for-Wales · teaching from 2026 · Product Design",
+      "code": "3483QS",
+      "summary": "Made-for-Wales · teaching from 2026 · Product Design WJEC GCSE in Design and Technology.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Design and Technology in the 21st Century",
+          "weight": "30%",
+          "summary": "Digital exam of common core and selected pathway material.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Design Project",
+          "weight": "70%",
+          "summary": "Centre-assessed and externally moderated project in the same pathway as the digital exam.",
+          "minutes": 2400,
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Design and Technology in the 21st Century",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Design principles and sustainability",
+            "Technical core",
+            "Materials and processes",
+            "Product design and manufacture"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Design Project",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Identify a design opportunity",
+            "Explore and prototype",
+            "Make and evaluate"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Pick the same endorsed pathway for both units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.cbac.co.uk/media/ih3n24ej/wjec-gcse-design-and-technology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/dance/wjec": [
+    {
+      "id": "wjec-3910qs-made-for-wales-teaching-from-2026",
+      "name": "Dance · Made-for-Wales · teaching from 2026",
+      "code": "3910QS",
+      "summary": "Made-for-Wales · teaching from 2026 WJEC GCSE in Dance.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Choreography",
+          "weight": "40%",
+          "summary": "Centre-assessed choreography plus a reflective log, based on annual WJEC stimuli.",
+          "marks": 96
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Performance",
+          "weight": "30%",
+          "summary": "Centre-assessed performance of two repertoire pieces in different genres or styles.",
+          "marks": 72
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Dance Appreciation",
+          "weight": "30%",
+          "summary": "Digital exam on set and unseen works.",
+          "minutes": 105,
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Choreography",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Choreographic intent and structure",
+            "Solo or small-group choreography",
+            "Reflection and refinement"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Performance",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Solo performance",
+            "Second solo or small-group performance",
+            "Technique and expressive skills"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Dance Appreciation",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Analysis and interpretation",
+            "Features of dance works",
+            "Context and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Linear and untiered. The two performance pieces cannot be extracts from the centre’s chosen Unit 3 set works."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/kthlbju4/wjec-gcse-dance-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/drama/wjec": [
+    {
+      "id": "wjec-3620qs-made-for-wales-teaching-from-2025",
+      "name": "Drama · Made-for-Wales · teaching from 2025",
+      "code": "3620QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in Drama.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Devising Theatre",
+          "weight": "40%",
+          "summary": "Acting or design response to an annual WJEC stimulus. Centre assessed and externally moderated.",
+          "marks": 96
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Performance from a Text",
+          "weight": "30%",
+          "summary": "Practical non-exam assessment of scripted theatre.",
+          "marks": 72
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Interpreting Theatre",
+          "weight": "30%",
+          "summary": "On-screen examination on set and unseen texts.",
+          "minutes": 120,
+          "marks": 72
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Devising Theatre",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Devised performance or design",
+            "Refinement",
+            "Reflective log"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Performance from a Text",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Acting or design choices",
+            "Interpreting a published text",
+            "Performance skills"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Interpreting Theatre",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Interpreting set text",
+            "Staging decisions",
+            "Unseen texts"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Current untiered linear qualification; first award Summer 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/owslmy2o/wjec-gcse-drama-specification-e-161126.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3690qs-2016-legacy",
+      "name": "Drama · 2016 legacy",
+      "code": "3690QS",
+      "summary": "2016 legacy WJEC GCSE in Drama.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Devising Theatre",
+          "weight": "40%",
+          "summary": "Devised performance or design, supporting evidence and evaluation; centre marked and externally moderated.",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Performing Theatre",
+          "weight": "20%",
+          "summary": "Externally assessed scripted performance or design from two extracts.",
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Interpreting Theatre",
+          "weight": "40%",
+          "summary": "Written paper on a set text and a live theatre response.",
+          "minutes": 90,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Devising Theatre",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Stimulus and chosen practitioner or genre",
+            "Devising and performance or design",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Performing Theatre",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Interpretation of text",
+            "Performance or design",
+            "Artistic intentions"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Interpreting Theatre",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Set text and staging",
+            "Analysis and evaluation of live theatre"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "This is the outgoing 2016 GCSE Drama specification. For Year 10 from 2025 choose the new Made-for-Wales route variant."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/n0bae522/wjec-gcse-drama-spec-from-2016-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/food-preparation-and-nutrition/wjec": [
+    {
+      "id": "wjec-3580qs-made-for-wales-teaching-from-2025",
+      "name": "Food Preparation and Nutrition · Made-for-Wales · teaching from 2025",
+      "code": "3580QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in Food Preparation and Nutrition.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Principles of Food and Nutrition",
+          "weight": "40%",
+          "summary": "Digital examination of food science, health and nutrition.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Food Investigation",
+          "weight": "20%",
+          "summary": "Eight-hour NEA investigating the behaviour of food ingredients.",
+          "minutes": 480,
+          "marks": 40
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Food and Nutrition in Action",
+          "weight": "40%",
+          "summary": "Twelve-hour NEA on researching, planning, making and evaluating dishes.",
+          "minutes": 720,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Principles of Food and Nutrition",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Nutrition",
+            "Food science",
+            "Food safety",
+            "Food choice and sustainability"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Food Investigation",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Hypothesis and planning",
+            "Practical experiments",
+            "Analysis and conclusion"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Food and Nutrition in Action",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Research and planning",
+            "Practical food preparation",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. This specification splits the food investigation and cooking work into two separately assessed units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/kz4d5q2l/wjec-gcse-food-and-nutrition-specification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-c00/0779/4-2016-legacy",
+      "name": "Food Preparation and Nutrition · 2016 legacy",
+      "code": "C00/0779/4",
+      "summary": "2016 legacy WJEC GCSE in Food Preparation and Nutrition.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Principles of Food and Nutrition",
+          "weight": "40%",
+          "summary": "Written examination of food, nutrition and practical knowledge.",
+          "minutes": 90,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Food and Nutrition in Action",
+          "weight": "60%",
+          "summary": "Internally assessed and externally moderated food investigation and practical food preparation.",
+          "marks": 120
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Principles of Food and Nutrition",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Nutrition and health",
+            "Food commodities and science",
+            "Food safety",
+            "Food provenance and choice"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Food and Nutrition in Action",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Food investigation",
+            "Planning and preparing dishes",
+            "Practical cooking",
+            "Review and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "This is the outgoing legacy specification. Check which food and nutrition course your centre entered."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/frjcwjfo/wjec-gcse-food-and-nutrition-spec-from-2016-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/french/wjec": [
+    {
+      "id": "wjec-3830qs-made-for-wales-teaching-from-2025",
+      "name": "French · Made-for-Wales · teaching from 2025",
+      "code": "3830QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in French.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Oracy",
+          "weight": "30%",
+          "summary": "Teacher-conducted speaking assessment: 7–10 minutes plus 10 minutes of preparation.",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Reading and Writing",
+          "weight": "15%",
+          "summary": "NEA producing a written response in French.",
+          "minutes": 60,
+          "marks": 45
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Listening",
+          "weight": "20%",
+          "summary": "Listening comprehension with fixed and written responses.",
+          "minutes": 45,
+          "marks": 45
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Reading and Writing",
+          "weight": "35%",
+          "summary": "Written paper using reading, translation and writing tasks.",
+          "minutes": 90,
+          "marks": 70
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Oracy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Reading aloud and role play",
+            "Presentation and discussion",
+            "Conversation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Reading and Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Reading a stimulus",
+            "Communicating in writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Listening",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Understanding spoken language",
+            "Extracting specific information"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Reading and Writing",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Reading comprehension",
+            "Translation into Welsh or English",
+            "Writing from familiar stimulus"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. Linear and untiered; dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/widdqmnc/wjec-gcse-french-specification-v3.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/spanish/wjec": [
+    {
+      "id": "wjec-3840qs-made-for-wales-teaching-from-2025",
+      "name": "Spanish · Made-for-Wales · teaching from 2025",
+      "code": "3840QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in Spanish.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Oracy",
+          "weight": "30%",
+          "summary": "Teacher-conducted speaking assessment: 7–10 minutes plus 10 minutes of preparation.",
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Reading and Writing",
+          "weight": "15%",
+          "summary": "NEA producing a written response in Spanish.",
+          "minutes": 60,
+          "marks": 45
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Listening",
+          "weight": "20%",
+          "summary": "Listening comprehension with fixed and written responses.",
+          "minutes": 45,
+          "marks": 45
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Reading and Writing",
+          "weight": "35%",
+          "summary": "Written paper using reading, translation and writing tasks.",
+          "minutes": 90,
+          "marks": 70
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Oracy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Reading aloud and role play",
+            "Presentation and discussion",
+            "Conversation"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Reading and Writing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Reading a stimulus",
+            "Communicating in writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Listening",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Understanding spoken language",
+            "Extracting specific information"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Reading and Writing",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Reading comprehension",
+            "Translation into Welsh or English",
+            "Writing from familiar stimulus"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2027. Linear and untiered; dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/2hdl23fd/wjec-gcse-spanish-specification-30726.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/geography/wjec": [
+    {
+      "id": "wjec-3140qs-made-for-wales-teaching-from-2025",
+      "name": "Geography · Made-for-Wales · teaching from 2025",
+      "code": "3140QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in Geography.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Our Physical and Human World",
+          "weight": "30%",
+          "summary": "Written questions on physical and human processes and applied situations.",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Developing Fieldwork Skills",
+          "weight": "25%",
+          "summary": "WJEC-set and WJEC-marked NEA; seven hours excluding time spent carrying out the fieldwork.",
+          "minutes": 420,
+          "marks": 90
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Our Dynamic and Diverse World",
+          "weight": "30%",
+          "summary": "Written assessment of evolving physical and human environments.",
+          "minutes": 90,
+          "marks": 90
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Sustainable Solutions",
+          "weight": "15%",
+          "summary": "NEA: three hours for research and three for assessment.",
+          "minutes": 360,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Our Physical and Human World",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Physical and human processes",
+            "Geographical patterns",
+            "Applied contexts"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Developing Fieldwork Skills",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Collecting primary data",
+            "Analysing geographical fieldwork",
+            "Evaluation"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Our Dynamic and Diverse World",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Physical and human change",
+            "Case studies and data interpretation"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Sustainable Solutions",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Sustainable decision-making",
+            "Options and evidence",
+            "Justification"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "The Made-for-Wales course includes two written exams and two non-examination units."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/1xvjoe4v/wjec-gcse-geography-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/media-studies/wjec": [
+    {
+      "id": "wjec-3680qs-2017-specification",
+      "name": "Media Studies · 2017 specification",
+      "code": "3680QS",
+      "summary": "2017 specification WJEC GCSE in Media Studies.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Exploring the Media",
+          "weight": "30%",
+          "summary": "Written questions on representation and media audiences.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Understanding Television and Film",
+          "weight": "30%",
+          "summary": "Written questions on television in Wales and the film industry.",
+          "minutes": 90,
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Creating Media",
+          "weight": "40%",
+          "summary": "Non-examination assessment producing and evaluating a media product to a brief.",
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Exploring the Media",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Advertising",
+            "Video games",
+            "Newspapers",
+            "Music"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Understanding Television and Film",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Wales on television",
+            "Television genres and representations",
+            "Film marketing and industry"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Creating Media",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Media production",
+            "Research and planning",
+            "Evaluation"
+          ]
+        }
+      ],
+      "requirements": [],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/pr5gmg5c/wjec-gcse-media-studies-spec-for-2017-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/music/wjec": [
+    {
+      "id": "wjec-3630qs-made-for-wales-teaching-from-2025",
+      "name": "Music · Made-for-Wales · teaching from 2025",
+      "code": "3630QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in Music.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Performing",
+          "weight": "32.5%",
+          "summary": "Centre-assessed performance work with external moderation.",
+          "marks": 78
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Composing",
+          "weight": "32.5%",
+          "summary": "Centre-assessed composition with external moderation.",
+          "marks": 78
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Appraising",
+          "weight": "35%",
+          "summary": "Digital-only examination on selected set works and unseen extracts.",
+          "minutes": 90,
+          "marks": 84
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Performing",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Solo and ensemble playing or singing",
+            "Technical control",
+            "Musical expression"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Composing",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Developing musical ideas",
+            "Structure and technique",
+            "Composing to a brief"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Appraising",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Listening and analysis",
+            "Selected set works",
+            "Unseen music"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Linear and untiered; first full award Summer 2027."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/i1hbzidi/wjec-gcse-music-specification-e-181126.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/religious-studies/wjec": [
+    {
+      "id": "wjec-3150qs-made-for-wales-teaching-from-2025",
+      "name": "Religious Studies · Made-for-Wales · teaching from 2025",
+      "code": "3150QS",
+      "summary": "Made-for-Wales · teaching from 2025 WJEC GCSE in Religious Studies.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Religious and Non-religious Beliefs, Teachings and Practices",
+          "weight": "30%",
+          "summary": "Written paper addressing religious and non-religious worldviews.",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Religion and Relationships",
+          "weight": "20%",
+          "summary": "Non-exam assessment on a WJEC task.",
+          "minutes": 360,
+          "marks": 60
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Roles, Rights and Responsibilities",
+          "weight": "30%",
+          "summary": "Written paper on religion, rights and civic responsibilities.",
+          "minutes": 75,
+          "marks": 60
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · Religion and Human Rights",
+          "weight": "20%",
+          "summary": "Non-exam assessment on a WJEC task.",
+          "minutes": 360,
+          "marks": 60
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Religious and Non-religious Beliefs, Teachings and Practices",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Beliefs",
+            "Teachings",
+            "Practices",
+            "Non-religious perspectives"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Religion and Relationships",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Relationships",
+            "Religion and ethics",
+            "Research and reasoning"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Roles, Rights and Responsibilities",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Roles in society",
+            "Rights and duties",
+            "Religious and non-religious responses"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · Religion and Human Rights",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Human rights",
+            "Religion and belief",
+            "Evidence and evaluation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Made-for-Wales GCSE with two written papers and two non-examination assessments."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/iiobkkix/wjec-gcse-religious-studies-specification-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/history/wjec": [
+    {
+      "id": "wjec-3130qs-made-for-wales-teaching-from-2026",
+      "name": "History · Made-for-Wales · teaching from 2026",
+      "code": "3130QS",
+      "summary": "Made-for-Wales · teaching from 2026 WJEC GCSE in History.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · In-depth Study on Welsh History",
+          "weight": "30%",
+          "summary": "Written exam on one specified Welsh option.",
+          "minutes": 60,
+          "marks": 60
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · In-depth Study on European and/or World History",
+          "weight": "20%",
+          "summary": "On-screen non-examination assessment on one European or world topic.",
+          "minutes": 180,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Period in World History",
+          "weight": "30%",
+          "summary": "Written paper on one period of world history.",
+          "minutes": 60,
+          "marks": 60
+        },
+        {
+          "id": "u4",
+          "label": "Unit 4 · A Changing Society",
+          "weight": "20%",
+          "summary": "Historical enquiry on themed events spanning approximately 75–100 years in Great Britain and/or Ireland.",
+          "minutes": 255,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · In-depth Study on Welsh History",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Historical knowledge and explanation",
+            "Welsh history",
+            "Historical evidence"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · In-depth Study on European and/or World History",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Historical interpretation",
+            "Sources and evidence",
+            "Depth study"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Period in World History",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Chronology and change",
+            "Historical context",
+            "Period-specific evidence"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Unit 4 · A Changing Society",
+          "assessedIn": [
+            "u4"
+          ],
+          "subtopics": [
+            "Research and enquiry",
+            "Change over time",
+            "Evidence-based explanation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First teaching September 2026; first award Summer 2028."
+        },
+        {
+          "label": "Choosing periods",
+          "text": "Across Units 1–3, study one medieval, one early modern and one modern option. Unit 4 may revisit a period, but not an overlapping topic."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/vxehgxuj/wjec-gcse-history-specification-e-051126.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/english-language/wjec": [
+    {
+      "id": "wjec-3700qs-2015-legacy",
+      "name": "English Language · 2015 legacy",
+      "code": "3700QS",
+      "summary": "2015 legacy WJEC GCSE in English Language.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Oracy",
+          "weight": "20%",
+          "summary": "Centre-assessed individual researched presentation and group discussion.",
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Reading and Writing: Description, Narration and Exposition",
+          "weight": "40%",
+          "summary": "Reading and editing (40 marks), extended writing and proofreading (40 marks).",
+          "minutes": 120,
+          "marks": 80
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Reading and Writing: Argumentation, Persuasion and Instructional",
+          "weight": "40%",
+          "summary": "Reading and writing tasks using argument, persuasion and instruction.",
+          "minutes": 120,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Oracy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Speaking and listening",
+            "Individual presentation",
+            "Group discussion"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Reading and Writing: Description, Narration and Exposition",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Description",
+            "Narration",
+            "Exposition",
+            "Editing and extended writing"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Reading and Writing: Argumentation, Persuasion and Instructional",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Argumentation",
+            "Persuasion",
+            "Instructional writing",
+            "Reading continuous and non-continuous texts"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Standalone legacy award. Summer 2026 was the final full assessment, with resits scheduled for November 2026 and June 2027 subject to demand."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/krviytuc/wjec-gcse-english-language-specification-2015-24-10-14-branded.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/welsh-language/wjec": [
+    {
+      "id": "wjec-3000cs-2015-legacy",
+      "name": "Welsh Language · 2015 legacy",
+      "code": "3000CS",
+      "summary": "2015 legacy WJEC GCSE in Welsh Language.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Oracy",
+          "weight": "30%",
+          "summary": "Centre-assessed presentation and discussion.",
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Reading and Writing: Description, Narration and Exposition",
+          "weight": "35%",
+          "summary": "Written assessment of reading (30 marks) and writing (40 marks).",
+          "minutes": 120,
+          "marks": 70
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Reading and Writing: Argumentation, Persuasion and Instructional",
+          "weight": "35%",
+          "summary": "Written assessment of reading (30 marks) and writing (40 marks).",
+          "minutes": 120,
+          "marks": 70
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Oracy",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Individual researched presentation",
+            "Group response and interaction"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Reading and Writing: Description, Narration and Exposition",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Descriptive texts",
+            "Narration",
+            "Exposition",
+            "Extended writing and proofreading"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Reading and Writing: Argumentation, Persuasion and Instructional",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Argumentation",
+            "Persuasion",
+            "Instruction",
+            "Comprehension and extended writing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Outgoing standalone GCSE in Welsh Language. The separate Cymraeg Language and Literature route covers new cohorts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/mvkeqncx/wjec-gcse-welsh-language-spec-from-2015-e-20-03-23.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/mathematics-numeracy/wjec": [
+    {
+      "id": "wjec-3310pf-2015-legacy-foundation",
+      "name": "Mathematics Numeracy · 2015 legacy · Foundation",
+      "code": "3310PF",
+      "summary": "2015 legacy · Foundation WJEC GCSE in Mathematics Numeracy.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Non-calculator",
+          "weight": "50%",
+          "summary": "Written paper: apply numeracy in realistic contexts, without a calculator.",
+          "minutes": 90,
+          "marks": 65
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Calculator-allowed",
+          "weight": "50%",
+          "summary": "Written paper: apply numeracy in realistic contexts, with a calculator.",
+          "minutes": 90,
+          "marks": 65
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Non-calculator",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Number and finance",
+            "Measures and geometry",
+            "Handling data",
+            "Problem solving"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Calculator-allowed",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Number and finance",
+            "Measures and geometry",
+            "Handling data",
+            "Problem solving"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Summer 2026 was the final full assessment. January and June 2027 resits are subject to demand. The separate Mathematics and Numeracy Double Award is for new cohorts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4wjg3krk/wjec-gcse-maths-numeracy-spec-from-2015-r-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3310pn-2015-legacy-intermediate",
+      "name": "Mathematics Numeracy · 2015 legacy · Intermediate",
+      "code": "3310PN",
+      "summary": "2015 legacy · Intermediate WJEC GCSE in Mathematics Numeracy.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Non-calculator",
+          "weight": "50%",
+          "summary": "Written paper: apply numeracy in realistic contexts, without a calculator.",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Calculator-allowed",
+          "weight": "50%",
+          "summary": "Written paper: apply numeracy in realistic contexts, with a calculator.",
+          "minutes": 105,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Non-calculator",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Number and finance",
+            "Measures and geometry",
+            "Handling data",
+            "Problem solving"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Calculator-allowed",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Number and finance",
+            "Measures and geometry",
+            "Handling data",
+            "Problem solving"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Summer 2026 was the final full assessment. January and June 2027 resits are subject to demand. The separate Mathematics and Numeracy Double Award is for new cohorts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4wjg3krk/wjec-gcse-maths-numeracy-spec-from-2015-r-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wjec-3310ph-2015-legacy-higher",
+      "name": "Mathematics Numeracy · 2015 legacy · Higher",
+      "code": "3310PH",
+      "summary": "2015 legacy · Higher WJEC GCSE in Mathematics Numeracy.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Non-calculator",
+          "weight": "50%",
+          "summary": "Written paper: apply numeracy in realistic contexts, without a calculator.",
+          "minutes": 105,
+          "marks": 80
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Calculator-allowed",
+          "weight": "50%",
+          "summary": "Written paper: apply numeracy in realistic contexts, with a calculator.",
+          "minutes": 105,
+          "marks": 80
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Non-calculator",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Number and finance",
+            "Measures and geometry",
+            "Handling data",
+            "Problem solving"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Calculator-allowed",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Number and finance",
+            "Measures and geometry",
+            "Handling data",
+            "Problem solving"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "Summer 2026 was the final full assessment. January and June 2027 resits are subject to demand. The separate Mathematics and Numeracy Double Award is for new cohorts."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/4wjg3krk/wjec-gcse-maths-numeracy-spec-from-2015-r-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/health-and-social-care-and-children-s-care-play-learning-and-development/wjec": [
+    {
+      "id": "wjec-3900qs-made-for-wales-teaching-from-2026",
+      "name": "Health and Social Care and Children's Care, Play, Learning and Development · Made-for-Wales · teaching from 2026",
+      "code": "3900QS",
+      "summary": "Made-for-Wales · teaching from 2026 WJEC GCSE in Health and Social Care and Children's Care, Play, Learning and Development.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Unit 1 · Health and Social Care, and Childcare in Wales in the 21st Century",
+          "weight": "40%",
+          "summary": "Written exam on health, social care and childcare in Wales.",
+          "minutes": 90,
+          "marks": 80,
+          "code": "3900U1"
+        },
+        {
+          "id": "u2",
+          "label": "Unit 2 · Adult Health and Social Care",
+          "weight": "30%",
+          "summary": "Centre-marked NEA based on a WJEC case study and assessed tasks.",
+          "minutes": 720,
+          "marks": 60,
+          "code": "3900U2"
+        },
+        {
+          "id": "u3",
+          "label": "Unit 3 · Childcare",
+          "weight": "30%",
+          "summary": "Centre-marked NEA based on a WJEC case study and assessed tasks.",
+          "minutes": 720,
+          "marks": 60,
+          "code": "3900U3"
+        }
+      ],
+      "topics": [
+        {
+          "number": "1",
+          "title": "Unit 1 · Health and Social Care, and Childcare in Wales in the 21st Century",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Development and wellbeing",
+            "Welsh health and care services",
+            "Principles and values of care"
+          ]
+        },
+        {
+          "number": "2",
+          "title": "Unit 2 · Adult Health and Social Care",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Adult care needs",
+            "Person-centred care",
+            "Planning and evaluating support"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Unit 3 · Childcare",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Child development and wellbeing",
+            "Play and learning",
+            "Meeting childcare needs"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Check your specification",
+          "text": "First award Summer 2028. Both non-examination assessments are externally moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official WJEC specification (PDF)",
+          "href": "https://www.wjec.co.uk/media/1vwfivwb/wjec-gcse-health-and-social-care-and-childcare-specification-e.pdf"
+        }
+      ]
+    }
+  ]
+}

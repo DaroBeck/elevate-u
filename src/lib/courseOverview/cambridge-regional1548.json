@@ -1,0 +1,1064 @@
+{
+  "a-level/hindi/cambridge": [
+    {
+      "id": "9687",
+      "name": "International A Level Hindi",
+      "code": "9687",
+      "summary": "4 assessed components, using the official 2027 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "weight": "35%",
+          "summary": "Two related passages: vocabulary, grammar, comprehension and a response drawing on both texts.",
+          "minutes": 105,
+          "marks": 70
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "weight": "20%",
+          "summary": "Choose one question on a published topic and write 250–400 words.",
+          "minutes": 90,
+          "marks": 40
+        },
+        {
+          "id": "p4",
+          "label": "Component 4 · Texts",
+          "weight": "35%",
+          "summary": "Answer three questions on three different set texts, choosing at least one from each section.",
+          "minutes": 150,
+          "marks": 75
+        },
+        {
+          "id": "p5",
+          "label": "Component 5 · Prose",
+          "weight": "10%",
+          "summary": "Translate a short English passage into Hindi.",
+          "minutes": 45,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and language topic areas",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution",
+            "Human relationships and family",
+            "Generation gap and young people",
+            "Daily life and urban and rural life",
+            "Media and cultural heritage",
+            "Education, work and employment",
+            "Food and drink",
+            "Philosophy and belief",
+            "Sport and leisure",
+            "War and peace",
+            "Social and economic development",
+            "Technology and innovation",
+            "Environment and conservation",
+            "Equality of opportunity",
+            "Contemporary life in the countries where the language is spoken"
+          ]
+        },
+        {
+          "title": "2027 set essay topics",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution"
+          ]
+        },
+        {
+          "title": "2027 set texts",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Section 1: passage-based or essay response",
+            "Section 2: literary essay",
+            "Use the official syllabus for the exact set texts and editions."
+          ]
+        },
+        {
+          "title": "Prose translation",
+          "assessedIn": [
+            "p5"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Exam conditions",
+          "text": "The assessments are in Hindi. Dictionaries are not permitted."
+        },
+        {
+          "label": "Set-text rules",
+          "text": "Set texts cannot be brought into the examination room. Use the list for your exam year."
+        },
+        {
+          "label": "Same-session entry",
+          "text": "Take all four papers in one examination series. Cambridge does not allow staged assessment or AS marks to be carried forward for this syllabus."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 9687",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=46#module-160924"
+        }
+      ]
+    }
+  ],
+  "a-level/marathi/cambridge": [
+    {
+      "id": "9688",
+      "name": "International A Level Marathi",
+      "code": "9688",
+      "summary": "4 assessed components, using the official 2027 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "weight": "35%",
+          "summary": "Two related passages: vocabulary, grammar, comprehension and a response drawing on both texts.",
+          "minutes": 105,
+          "marks": 70
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "weight": "20%",
+          "summary": "Choose one question on a published topic and write 250–400 words.",
+          "minutes": 90,
+          "marks": 40
+        },
+        {
+          "id": "p4",
+          "label": "Component 4 · Texts",
+          "weight": "35%",
+          "summary": "Answer three questions on three different set texts, choosing at least one from each section.",
+          "minutes": 150,
+          "marks": 75
+        },
+        {
+          "id": "p5",
+          "label": "Component 5 · Prose",
+          "weight": "10%",
+          "summary": "Translate a short English passage into Marathi.",
+          "minutes": 45,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and language topic areas",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution",
+            "Human relationships and family",
+            "Generation gap and young people",
+            "Daily life and urban and rural life",
+            "Media and cultural heritage",
+            "Education, work and employment",
+            "Food and drink",
+            "Philosophy and belief",
+            "Sport and leisure",
+            "War and peace",
+            "Social and economic development",
+            "Technology and innovation",
+            "Environment and conservation",
+            "Equality of opportunity",
+            "Contemporary life in the countries where the language is spoken"
+          ]
+        },
+        {
+          "title": "2027 set essay topics",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution"
+          ]
+        },
+        {
+          "title": "2027 set texts",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Section 1: passage-based or essay response",
+            "Section 2: literary essay",
+            "Use the official syllabus for the exact set texts and editions."
+          ]
+        },
+        {
+          "title": "Prose translation",
+          "assessedIn": [
+            "p5"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Exam conditions",
+          "text": "The assessments are in Marathi. Dictionaries are not permitted."
+        },
+        {
+          "label": "Set-text rules",
+          "text": "Set texts cannot be brought into the examination room. Use the list for your exam year."
+        },
+        {
+          "label": "Same-session entry",
+          "text": "Take all four papers in one examination series. Cambridge does not allow staged assessment or AS marks to be carried forward for this syllabus."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 9688",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=47#module-164938"
+        }
+      ]
+    }
+  ],
+  "a-level/telugu/cambridge": [
+    {
+      "id": "9690",
+      "name": "International A Level Telugu",
+      "code": "9690",
+      "summary": "4 assessed components, using the official 2027 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "weight": "35%",
+          "summary": "Two related passages: vocabulary, grammar, comprehension and a response drawing on both texts.",
+          "minutes": 105,
+          "marks": 70
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "weight": "20%",
+          "summary": "Choose one question on a published topic and write 250–400 words.",
+          "minutes": 90,
+          "marks": 40
+        },
+        {
+          "id": "p4",
+          "label": "Component 4 · Texts",
+          "weight": "35%",
+          "summary": "Answer three questions on three different set texts, choosing at least one from each section.",
+          "minutes": 150,
+          "marks": 75
+        },
+        {
+          "id": "p5",
+          "label": "Component 5 · Prose",
+          "weight": "10%",
+          "summary": "Translate a short English passage into Telugu.",
+          "minutes": 45,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and language topic areas",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution",
+            "Human relationships and family",
+            "Generation gap and young people",
+            "Daily life and urban and rural life",
+            "Media and cultural heritage",
+            "Education, work and employment",
+            "Food and drink",
+            "Philosophy and belief",
+            "Sport and leisure",
+            "War and peace",
+            "Social and economic development",
+            "Technology and innovation",
+            "Environment and conservation",
+            "Equality of opportunity",
+            "Contemporary life in the countries where the language is spoken"
+          ]
+        },
+        {
+          "title": "2027 set essay topics",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution"
+          ]
+        },
+        {
+          "title": "2027 set texts",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Section 1: passage-based or essay response",
+            "Section 2: literary essay",
+            "Use the official syllabus for the exact set texts and editions."
+          ]
+        },
+        {
+          "title": "Prose translation",
+          "assessedIn": [
+            "p5"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Exam conditions",
+          "text": "The assessments are in Telugu. Dictionaries are not permitted."
+        },
+        {
+          "label": "Set-text rules",
+          "text": "Set texts cannot be brought into the examination room. Use the list for your exam year."
+        },
+        {
+          "label": "Same-session entry",
+          "text": "Take all four papers in one examination series. Cambridge does not allow staged assessment or AS marks to be carried forward for this syllabus."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 9690",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=48#module-160926"
+        }
+      ]
+    }
+  ],
+  "as-level/hindi-literature/cambridge": [
+    {
+      "id": "8675",
+      "name": "International AS Hindi Literature",
+      "code": "8675",
+      "summary": "1 assessed component, using the official 2027 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p4",
+          "label": "Component 4 · Texts",
+          "weight": "100%",
+          "summary": "Answer three questions on three different set texts, choosing at least one from each section.",
+          "minutes": 150,
+          "marks": 75
+        }
+      ],
+      "topics": [
+        {
+          "title": "2027 set texts",
+          "assessedIn": [
+            "p4"
+          ],
+          "subtopics": [
+            "Section 1: passage-based or essay response",
+            "Section 2: literary essay",
+            "Use the official syllabus for the exact set texts and editions."
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Exam conditions",
+          "text": "The assessments are in Hindi. Dictionaries are not permitted."
+        },
+        {
+          "label": "Set-text rules",
+          "text": "Set texts cannot be brought into the examination room. Use the list for your exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 8675",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=34#module-160919"
+        }
+      ]
+    }
+  ],
+  "as-level/hindi/cambridge": [
+    {
+      "id": "8687",
+      "name": "International AS Hindi Language",
+      "code": "8687",
+      "summary": "2 assessed components, using the official 2027 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "weight": "70%",
+          "summary": "Two related passages: vocabulary, grammar, comprehension and a response drawing on both texts.",
+          "minutes": 105,
+          "marks": 70
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "weight": "30%",
+          "summary": "Choose one question on a published topic and write 250–400 words.",
+          "minutes": 90,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and language topic areas",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution",
+            "Human relationships and family",
+            "Generation gap and young people",
+            "Daily life and urban and rural life",
+            "Media and cultural heritage",
+            "Education, work and employment",
+            "Food and drink",
+            "Philosophy and belief",
+            "Sport and leisure",
+            "War and peace",
+            "Social and economic development",
+            "Technology and innovation",
+            "Environment and conservation",
+            "Equality of opportunity",
+            "Contemporary life in the countries where the language is spoken"
+          ]
+        },
+        {
+          "title": "2027 set essay topics",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Exam conditions",
+          "text": "The assessments are in Hindi. Dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 8687",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=37#module-160920"
+        }
+      ]
+    }
+  ],
+  "as-level/marathi/cambridge": [
+    {
+      "id": "8688",
+      "name": "International AS Marathi Language",
+      "code": "8688",
+      "summary": "2 assessed components, using the official 2027 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "weight": "70%",
+          "summary": "Two related passages: vocabulary, grammar, comprehension and a response drawing on both texts.",
+          "minutes": 105,
+          "marks": 70
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "weight": "30%",
+          "summary": "Choose one question on a published topic and write 250–400 words.",
+          "minutes": 90,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and language topic areas",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution",
+            "Human relationships and family",
+            "Generation gap and young people",
+            "Daily life and urban and rural life",
+            "Media and cultural heritage",
+            "Education, work and employment",
+            "Food and drink",
+            "Philosophy and belief",
+            "Sport and leisure",
+            "War and peace",
+            "Social and economic development",
+            "Technology and innovation",
+            "Environment and conservation",
+            "Equality of opportunity",
+            "Contemporary life in the countries where the language is spoken"
+          ]
+        },
+        {
+          "title": "2027 set essay topics",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Exam conditions",
+          "text": "The assessments are in Marathi. Dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 8688",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38616#module-160921"
+        }
+      ]
+    }
+  ],
+  "as-level/tamil/cambridge": [
+    {
+      "id": "8689",
+      "name": "International AS Tamil Language",
+      "code": "8689",
+      "summary": "2 assessed components, using the official 2027 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "weight": "70%",
+          "summary": "Two related passages: vocabulary, grammar, comprehension and a response drawing on both texts.",
+          "minutes": 105,
+          "marks": 70
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "weight": "30%",
+          "summary": "Choose one question on a published topic and write 250–400 words.",
+          "minutes": 90,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and language topic areas",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution",
+            "Human relationships and family",
+            "Generation gap and young people",
+            "Daily life and urban and rural life",
+            "Media and cultural heritage",
+            "Education, work and employment",
+            "Food and drink",
+            "Philosophy and belief",
+            "Sport and leisure",
+            "War and peace",
+            "Social and economic development",
+            "Technology and innovation",
+            "Environment and conservation",
+            "Equality of opportunity",
+            "Contemporary life in the countries where the language is spoken"
+          ]
+        },
+        {
+          "title": "2027 set essay topics",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Exam conditions",
+          "text": "The assessments are in Tamil. Dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 8689",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=39#module-163698"
+        }
+      ]
+    }
+  ],
+  "as-level/telugu/cambridge": [
+    {
+      "id": "8690",
+      "name": "International AS Telugu Language",
+      "code": "8690",
+      "summary": "2 assessed components, using the official 2027 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "weight": "70%",
+          "summary": "Two related passages: vocabulary, grammar, comprehension and a response drawing on both texts.",
+          "minutes": 105,
+          "marks": 70
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "weight": "30%",
+          "summary": "Choose one question on a published topic and write 250–400 words.",
+          "minutes": 90,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and language topic areas",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution",
+            "Human relationships and family",
+            "Generation gap and young people",
+            "Daily life and urban and rural life",
+            "Media and cultural heritage",
+            "Education, work and employment",
+            "Food and drink",
+            "Philosophy and belief",
+            "Sport and leisure",
+            "War and peace",
+            "Social and economic development",
+            "Technology and innovation",
+            "Environment and conservation",
+            "Equality of opportunity",
+            "Contemporary life in the countries where the language is spoken"
+          ]
+        },
+        {
+          "title": "2027 set essay topics",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Exam conditions",
+          "text": "The assessments are in Telugu. Dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 8690",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38618#module-160922"
+        }
+      ]
+    }
+  ],
+  "as-level/urdu/cambridge": [
+    {
+      "id": "8686",
+      "name": "International AS Urdu Language",
+      "code": "8686",
+      "summary": "2 assessed components, using the official 2027 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p2",
+          "label": "Component 2 · Reading and Writing",
+          "weight": "70%",
+          "summary": "Two related passages: vocabulary, grammar, comprehension and a response drawing on both texts.",
+          "minutes": 105,
+          "marks": 70
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Essay",
+          "weight": "30%",
+          "summary": "Choose one question on a published topic and write 250–400 words.",
+          "minutes": 90,
+          "marks": 40
+        }
+      ],
+      "topics": [
+        {
+          "title": "Reading and language topic areas",
+          "assessedIn": [
+            "p2"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution",
+            "Human relationships and family",
+            "Generation gap and young people",
+            "Daily life and urban and rural life",
+            "Media and cultural heritage",
+            "Education, work and employment",
+            "Food and drink",
+            "Philosophy and belief",
+            "Sport and leisure",
+            "War and peace",
+            "Social and economic development",
+            "Technology and innovation",
+            "Environment and conservation",
+            "Equality of opportunity",
+            "Contemporary life in the countries where the language is spoken"
+          ]
+        },
+        {
+          "title": "2027 set essay topics",
+          "assessedIn": [
+            "p3"
+          ],
+          "subtopics": [
+            "Law and order",
+            "Health and fitness",
+            "Travel and tourism",
+            "Scientific and medical advances",
+            "Pollution"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Exam conditions",
+          "text": "The assessments are in Urdu. Dictionaries are not permitted."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 8686",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=36#module-161271"
+        }
+      ]
+    }
+  ],
+  "a-level/design-and-textiles/cambridge": [
+    {
+      "id": "9631",
+      "name": "International A Level Design & Textiles",
+      "code": "9631",
+      "summary": "3 assessed components, using the official 2026–2028 syllabus for centres in Mauritius.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "weight": "Approximately ⅓",
+          "summary": "Answer all four structured questions in Section A and one of two in Section B.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p2",
+          "label": "Component 2 · Practical task",
+          "weight": "Approximately ⅓",
+          "summary": "Plan, prepare and make a garment under practical assessment conditions.",
+          "minutes": 420,
+          "marks": 100
+        },
+        {
+          "id": "p3",
+          "label": "Component 3 · Coursework",
+          "weight": "Approximately ⅓",
+          "summary": "Design and create two items, with supporting evidence for both in one folder.",
+          "marks": 100
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fibres and fabrics",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Fibres",
+            "Fibre performance",
+            "Yarns",
+            "Fabrics and their performance",
+            "Finishing and care"
+          ]
+        },
+        {
+          "title": "Design",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Fashion",
+            "Design development",
+            "Specifications"
+          ]
+        },
+        {
+          "title": "Production of textile items",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Production methods and CAM",
+            "Health and safety",
+            "Components and fastenings",
+            "Pattern making",
+            "Garment construction"
+          ]
+        },
+        {
+          "title": "Dyeing, surface decoration and embellishment techniques",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Colour application",
+            "Decoration and embellishment"
+          ]
+        },
+        {
+          "title": "Environmental awareness",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Mauritius. This overview uses the 2026–2028 syllabus."
+        },
+        {
+          "label": "Entry and coursework",
+          "text": "There is no AS component or private entry. The theory paper, practical task and coursework are externally assessed."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2026–2028 syllabus · 9631",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=39440#module-160959"
+        }
+      ]
+    }
+  ],
+  "a-level/food-studies/cambridge": [
+    {
+      "id": "9336",
+      "name": "International A Level Food Studies",
+      "code": "9336",
+      "summary": "3 assessed components, using the official 2027 syllabus for centres in Brunei and Mauritius.",
+      "assessments": [
+        {
+          "id": "p1",
+          "label": "Paper 1 · Theory",
+          "weight": "50%",
+          "summary": "Answer two questions on food and nutrition science and two on applying food science to handling and preparation.",
+          "minutes": 180
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2 · Practical Test",
+          "weight": "40%",
+          "summary": "Choose one of three tests; the cooking test lasts 150 minutes, plus 30 minutes of preparation and a separate 150-minute planning session.",
+          "minutes": 150,
+          "marks": 100
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3 · Coursework Investigation",
+          "weight": "10%",
+          "summary": "Produce a personal investigation combining theory and practical application of nutrition."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Composition and functions of nutrients",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "subtopics": [
+            "Proteins, carbohydrates and lipids",
+            "Digestion, absorption and assimilation",
+            "Vitamins, minerals and water"
+          ]
+        },
+        {
+          "title": "Nutritional needs",
+          "assessedIn": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        {
+          "title": "Food commodities",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Meals for the family",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "The kitchen",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        },
+        {
+          "title": "Preparation and cooking of food",
+          "assessedIn": [
+            "p1",
+            "p2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Availability",
+          "text": "November entry for centres in Brunei and Mauritius. This overview uses the 2027 syllabus."
+        },
+        {
+          "label": "Coursework",
+          "text": "Start near the end of the first year and complete in the second. The report has a 4,500-word maximum, with specified supporting material excluded from the count."
+        },
+        {
+          "label": "Entry",
+          "text": "All three components are compulsory; private entry is unavailable."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cambridge 2027 syllabus · 9336",
+          "href": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4107&section=9#module-165635"
+        }
+      ]
+    }
+  ]
+}

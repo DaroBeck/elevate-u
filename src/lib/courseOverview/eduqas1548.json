@@ -1,0 +1,5128 @@
+{
+  "a-level/physics/eduqas": [
+    {
+      "id": "eduqas-a420qs",
+      "code": "A420QS",
+      "name": "Eduqas A Level Physics",
+      "summary": "Three written exams and a separately reported practical endorsement.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Newtonian Physics",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "31.25%",
+          "summary": "Short and extended questions, including practical contexts, plus one comprehension question."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Electricity and the Universe",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "31.25%",
+          "summary": "Short and extended problems, including practical contexts."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Light, Nuclei and Options",
+          "minutes": 135,
+          "marks": 120,
+          "weight": "37.5%",
+          "summary": "Answer the common questions and one 20-mark option."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Basic physics",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Kinematics",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Dynamics",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Energy concepts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Circular motion",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Vibrations",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Kinetic theory",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Thermal physics",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Conduction",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Resistance and DC circuits",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Capacitance",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Solids under stress",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Electrostatic and gravitational fields",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Stellar radiation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Orbits and the wider universe",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "The nature and properties of waves",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Refraction",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Photons and lasers",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Nuclear decay, structure and energy",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Magnetic fields",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Electromagnetic induction",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Selected option",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical Endorsement",
+          "text": "Hands-on competence is reported separately and does not change the examination grade. Written papers can still assess practical knowledge."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/1gjjlldz/eduqas-a-level-physics-spec-from-2015-e-0110.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Component 3 optional study",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Alternating currents"
+            },
+            {
+              "code": "B",
+              "title": "Medical physics"
+            },
+            {
+              "code": "C",
+              "title": "Physics of sports"
+            },
+            {
+              "code": "D",
+              "title": "Energy and the environment"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/geography/eduqas": [
+    {
+      "id": "eduqas-a110qs",
+      "code": "A110QS",
+      "name": "Eduqas A Level Geography",
+      "summary": "Three written exams plus an independent fieldwork investigation.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Changing Landscapes and Changing Places",
+          "minutes": 105,
+          "weight": "20.5%",
+          "summary": "Complete the chosen coastal or glaciated landscape and the compulsory Changing Places section."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Global Systems and Global Governance",
+          "minutes": 120,
+          "weight": "27.5%",
+          "summary": "Water and carbon cycles, migration, oceans and a synoptic 21st-century challenge."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Contemporary Themes in Geography",
+          "minutes": 135,
+          "weight": "32%",
+          "summary": "Answer the Tectonic Hazards question and two essays from the optional themes."
+        },
+        {
+          "id": "c4",
+          "label": "Component 4 · Independent Investigation",
+          "weight": "20%",
+          "summary": "Complete a 3,000–4,000 word independent investigation drawing on field data and secondary information."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Coastal or glaciated landscapes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Changing places",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Water and carbon cycles",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Global population migration",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Governance of the oceans",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "21st-century challenges",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Tectonic hazards",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Selected contemporary themes",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Fieldwork methods and independent geographical enquiry",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Complete at least four days of fieldwork. The non-exam investigation must be independent and supported by field and secondary data."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/amlgn541/eduqas-a-level-geography-spec-from-2016-e-09.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Changing landscapes",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Coastal landscapes"
+            },
+            {
+              "code": "B",
+              "title": "Glaciated landscapes"
+            }
+          ]
+        },
+        {
+          "label": "Contemporary themes",
+          "intro": "Choose two.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Ecosystems"
+            },
+            {
+              "code": "B",
+              "title": "Economic Growth and Challenge (India, China or development in an African context)"
+            },
+            {
+              "code": "C",
+              "title": "Energy Challenges and Dilemmas"
+            },
+            {
+              "code": "D",
+              "title": "Weather and Climate"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/geology/eduqas": [
+    {
+      "id": "eduqas-a480qs",
+      "code": "A480QS",
+      "name": "Eduqas A Level Geology",
+      "summary": "Three written exams plus a separately reported practical endorsement.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Geological Investigations",
+          "minutes": 135,
+          "weight": "35%",
+          "summary": "Stimulus questions and interpretation of specimens, photographs, geological maps and cross-sections."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Geological Principles and Processes",
+          "minutes": 105,
+          "weight": "30%",
+          "summary": "Six stimulus-response questions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Geological Applications",
+          "minutes": 120,
+          "weight": "35%",
+          "summary": "Geohazards, geological-map applications and one option."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Minerals, rocks and fossils",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Geological maps and cross-sections",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Earth materials and rock-forming processes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological time and stratigraphy",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth structure and plate tectonics",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Evolution of life",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geohazards",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Geological mapping",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Selected applied topic",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical Endorsement",
+          "text": "Hands-on competence is reported separately and does not change the examination grade. Written papers can still assess practical knowledge."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/pspckbud/eduqas-a-level-geology-spec.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Applied geology",
+          "intro": "Choose one for Component 3.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Quaternary Geology"
+            },
+            {
+              "code": "B",
+              "title": "Geological Evolution of Britain"
+            },
+            {
+              "code": "C",
+              "title": "Geology of the Lithosphere"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/law/eduqas": [
+    {
+      "id": "eduqas-a150qs",
+      "code": "A150QS",
+      "name": "Eduqas A Level Law",
+      "summary": "Three written papers. Choose substantive law areas for scenario and essay questions.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Nature of Law and the English Legal System",
+          "minutes": 90,
+          "weight": "25%",
+          "summary": "Answer short, scenario and essay questions on law-making, the legal system and the nature of law."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Substantive Law in Practice",
+          "minutes": 135,
+          "weight": "37.5%",
+          "summary": "Answer scenario questions from three different substantive-law sections."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Perspectives of Substantive Law",
+          "minutes": 135,
+          "weight": "37.5%",
+          "summary": "Answer an essay from each of three different substantive-law sections."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Law-making",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "English legal system",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Nature of law",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Contract",
+          "assessedIn": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Tort",
+          "assessedIn": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Criminal law",
+          "assessedIn": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Human rights law",
+          "assessedIn": [
+            "c2",
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "The components are all written. No coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/sredngqq/eduqas-a-level-law-spec-from-2017-e-27-01-2020.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Substantive law",
+          "intro": "Answer from three distinct sections in each substantive-law component.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Contract law"
+            },
+            {
+              "code": "B",
+              "title": "Tort law"
+            },
+            {
+              "code": "C",
+              "title": "Criminal law"
+            },
+            {
+              "code": "D",
+              "title": "Human rights law"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/physical-education/eduqas": [
+    {
+      "id": "eduqas-a550qs",
+      "code": "A550QS",
+      "name": "Eduqas A Level Physical Education",
+      "summary": "Two written papers covering the whole course and one performance assessment.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Exploring Concepts in Physical Education",
+          "minutes": 120,
+          "weight": "35%",
+          "summary": "Contextualised multiple choice, data, short and extended responses."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Evaluating Physical Education",
+          "minutes": 120,
+          "weight": "35%",
+          "summary": "Data-response and written evaluation across all subject content."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Improving Personal Performance",
+          "marks": 90,
+          "weight": "30%",
+          "summary": "Perform one activity as a performer or coach and analyse and evaluate personal performance."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Exercise physiology and performance analysis",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Movement analysis and biomechanics",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Skill acquisition",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Sport psychology",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Sport and society",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Practical performance or coaching",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Personal performance analysis and evaluation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Performance",
+          "text": "Your centre assesses the practical and analytical work; choose one approved activity as performer or coach."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/avjhdg4g/eduqas-a-level-physical-education-spec-from-2016-e-07-08-2020.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/psychology/eduqas": [
+    {
+      "id": "eduqas-a290qs",
+      "code": "A290QS",
+      "name": "Eduqas A Level Psychology",
+      "summary": "Three equally weighted written exams. Two investigations are carried out before the research methods exam.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Past to Present",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "33.33%",
+          "summary": "Answer compulsory questions on five approaches, classic research and contemporary debates."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Investigating Behaviour",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "33.33%",
+          "summary": "Answer on research principles, your two prior investigations and research methods applied to unfamiliar material."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Implications in the Real World",
+          "minutes": 135,
+          "marks": 100,
+          "weight": "33.34%",
+          "summary": "Choose three application questions and one synoptic controversies question."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biological approach",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Psychodynamic approach",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Behaviourist approach",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Cognitive approach",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Positive approach",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Classic research and debates",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Research methods",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Social and developmental research",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Personal investigations",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Analysis of unfamiliar research",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Applications to behaviours",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Psychological controversies",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Weighting",
+          "text": "The board specifies exactly one third for each component; displayed percentages are rounded."
+        },
+        {
+          "label": "Investigations",
+          "text": "Carry out two prescribed investigative activities in preparation for Component 2. They are assessed by the exam, not a separate coursework mark."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/dl5o1p5d/a-level-psychology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-literature/eduqas": [
+    {
+      "id": "eduqas-a720qs",
+      "code": "A720QS",
+      "name": "Eduqas A Level English Literature",
+      "summary": "Three written papers and a comparative prose coursework assignment.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Poetry",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "30%",
+          "summary": "Evaluate one pre-1900 poet and a pair of post-1900 poetry texts. Clean copies only."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Drama",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "30%",
+          "summary": "Respond to a prescribed Shakespeare play and compare two plays, one pre-1900 and one post-1900. Closed book."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Unseen Texts",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Analyse one unseen prose extract and one unseen poem or poetry extract."
+        },
+        {
+          "id": "c4",
+          "label": "Component 4 · Prose Study",
+          "marks": 80,
+          "weight": "20%",
+          "summary": "A 2,500–3,500 word assignment on two prose texts, one pre-2000 and one post-2000."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pre-1900 poetry",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Paired post-1900 poetry",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Shakespeare",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Paired pre-1900 and post-1900 drama",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Unseen prose by prescribed period",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Unseen poetry",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Comparative prose study",
+          "assessedIn": [
+            "c4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Books and prescribed texts",
+          "text": "The poetry exam uses clean copies; drama is closed book. Use the set-text list and confirm the texts taught at your centre."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/gkxh25ep/eduqas-a-level-english-lit-spec-from-2015-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/art-and-design/eduqas": [
+    {
+      "id": "eduqas-c650qs",
+      "code": "C650QS",
+      "name": "Eduqas GCSE Art and Design · Art, Craft and Design",
+      "summary": "A portfolio and an externally set assignment, in the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Portfolio",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A sustained practical portfolio using internally set and learner-developed starting points."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 600,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose one board starting point, prepare studies and produce a final response in ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Art, Craft and Design media and techniques",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Creative investigation, development and personal outcomes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry title",
+          "text": "Your centre enters the title you are studying; the assessment framework is common, but the portfolio must meet the requirements of that title."
+        },
+        {
+          "label": "Assessment",
+          "text": "Both components are assessed by the centre and externally moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ozvlit0g/eduqas-gcse-art-and-design-spec-from-2016-27-01-2020.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-c651qs",
+      "code": "C651QS",
+      "name": "Eduqas GCSE Art and Design · Fine Art",
+      "summary": "A portfolio and an externally set assignment, in the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Portfolio",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A sustained practical portfolio using internally set and learner-developed starting points."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 600,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose one board starting point, prepare studies and produce a final response in ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Fine Art media and techniques",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Creative investigation, development and personal outcomes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry title",
+          "text": "Your centre enters the title you are studying; the assessment framework is common, but the portfolio must meet the requirements of that title."
+        },
+        {
+          "label": "Assessment",
+          "text": "Both components are assessed by the centre and externally moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ozvlit0g/eduqas-gcse-art-and-design-spec-from-2016-27-01-2020.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-c652qs",
+      "code": "C652QS",
+      "name": "Eduqas GCSE Art and Design · Critical and Contextual Studies",
+      "summary": "A portfolio and an externally set assignment, in the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Portfolio",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A sustained practical portfolio using internally set and learner-developed starting points."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 600,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose one board starting point, prepare studies and produce a final response in ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Critical and Contextual Studies media and techniques",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Creative investigation, development and personal outcomes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry title",
+          "text": "Your centre enters the title you are studying; the assessment framework is common, but the portfolio must meet the requirements of that title."
+        },
+        {
+          "label": "Assessment",
+          "text": "Both components are assessed by the centre and externally moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ozvlit0g/eduqas-gcse-art-and-design-spec-from-2016-27-01-2020.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-c653qs",
+      "code": "C653QS",
+      "name": "Eduqas GCSE Art and Design · Textile Design",
+      "summary": "A portfolio and an externally set assignment, in the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Portfolio",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A sustained practical portfolio using internally set and learner-developed starting points."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 600,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose one board starting point, prepare studies and produce a final response in ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Textile Design media and techniques",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Creative investigation, development and personal outcomes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry title",
+          "text": "Your centre enters the title you are studying; the assessment framework is common, but the portfolio must meet the requirements of that title."
+        },
+        {
+          "label": "Assessment",
+          "text": "Both components are assessed by the centre and externally moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ozvlit0g/eduqas-gcse-art-and-design-spec-from-2016-27-01-2020.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-c654qs",
+      "code": "C654QS",
+      "name": "Eduqas GCSE Art and Design · Graphic Communication",
+      "summary": "A portfolio and an externally set assignment, in the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Portfolio",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A sustained practical portfolio using internally set and learner-developed starting points."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 600,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose one board starting point, prepare studies and produce a final response in ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Graphic Communication media and techniques",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Creative investigation, development and personal outcomes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry title",
+          "text": "Your centre enters the title you are studying; the assessment framework is common, but the portfolio must meet the requirements of that title."
+        },
+        {
+          "label": "Assessment",
+          "text": "Both components are assessed by the centre and externally moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ozvlit0g/eduqas-gcse-art-and-design-spec-from-2016-27-01-2020.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-c655qs",
+      "code": "C655QS",
+      "name": "Eduqas GCSE Art and Design · Three-Dimensional Design",
+      "summary": "A portfolio and an externally set assignment, in the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Portfolio",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A sustained practical portfolio using internally set and learner-developed starting points."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 600,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose one board starting point, prepare studies and produce a final response in ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Three-Dimensional Design media and techniques",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Creative investigation, development and personal outcomes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry title",
+          "text": "Your centre enters the title you are studying; the assessment framework is common, but the portfolio must meet the requirements of that title."
+        },
+        {
+          "label": "Assessment",
+          "text": "Both components are assessed by the centre and externally moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ozvlit0g/eduqas-gcse-art-and-design-spec-from-2016-27-01-2020.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-c656qs",
+      "code": "C656QS",
+      "name": "Eduqas GCSE Art and Design · Photography",
+      "summary": "A portfolio and an externally set assignment, in the selected title.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Portfolio",
+          "marks": 120,
+          "weight": "60%",
+          "summary": "A sustained practical portfolio using internally set and learner-developed starting points."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Externally Set Assignment",
+          "minutes": 600,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose one board starting point, prepare studies and produce a final response in ten supervised hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Photography media and techniques",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Creative investigation, development and personal outcomes",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry title",
+          "text": "Your centre enters the title you are studying; the assessment framework is common, but the portfolio must meet the requirements of that title."
+        },
+        {
+          "label": "Assessment",
+          "text": "Both components are assessed by the centre and externally moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ozvlit0g/eduqas-gcse-art-and-design-spec-from-2016-27-01-2020.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/design-and-technology/eduqas": [
+    {
+      "id": "eduqas-c600qs",
+      "code": "C600QS",
+      "name": "Eduqas GCSE Design & Technology",
+      "summary": "Equal weighting for one exam and a sustained design-and-make task.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Design and Technology in the 21st Century",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Short and extended questions on technical principles and designing and making."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Design and Make Task",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Approximately 35 hours of non-exam assessment based on a contextual challenge."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Technical principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Materials and technologies",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Designing and making principles",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Investigating a context",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Designing and making prototypes",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Testing, analysing and evaluating",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework",
+          "text": "Choose an official contextual challenge, investigate it and develop and evaluate a prototype."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/25tlhhbw/gcse-design-and-technology-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/geology/eduqas": [
+    {
+      "id": "eduqas-c480p2",
+      "code": "C480P2",
+      "name": "Eduqas GCSE Geology",
+      "summary": "An on-screen principles exam and a written investigative paper.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Geological Principles",
+          "minutes": 75,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "On-screen questions on geological principles and their application."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Investigative Geology",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Written data and stimulus response drawing on investigative skills."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Rock cycle and Earth materials",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth processes and structures",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Time, fossil records and Earth history",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological resources and hazards",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological observation, fieldwork and interpretation",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Complete required practical and fieldwork experience; your centre confirms fieldwork to the board."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/zhun0mwl/eduqas-gcse-geology-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/electronics/eduqas": [
+    {
+      "id": "eduqas-c490qs",
+      "code": "C490QS",
+      "name": "Eduqas GCSE Electronics",
+      "summary": "Two exams plus an extended design and realisation task.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Discovering Electronics",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Questions address basic electronic systems and circuits."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Application of Electronics",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Questions address analogue, digital and control applications."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Extended System Design and Realisation",
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Design, build, test and evaluate a system; record the development."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Electronic systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Circuit concepts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Resistive components",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Switching circuits",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Diodes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Combinational logic",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Operational amplifiers",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Timing circuits",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Sequential systems",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Interfacing digital and analogue systems",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Control circuits",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "System design, making, testing and evaluation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry code",
+          "text": "The specification distinguishes written C490P1 and on-screen C490P2 entry options. Follow your centre’s entry format."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/q4cdbdby/eduqas-gcse-electronics-spec-from-2017-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/film-studies/eduqas": [
+    {
+      "id": "eduqas-c670qs",
+      "code": "C670QS",
+      "name": "Eduqas GCSE Film Studies",
+      "summary": "Two written exams and a practical production with an evaluative analysis.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Key Developments in US Film",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Compare a pair of US films, examine developments in film technology and study an independent US film."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Global Film: Narrative, Representation and Film Style",
+          "minutes": 90,
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Answer questions on three global films studied through the prescribed areas."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Production",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Create a film extract or screenplay-based production and write an evaluative analysis."
+        }
+      ],
+      "topics": [
+        {
+          "title": "US film comparison",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Film and technology history",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Independent US film",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Global film narrative",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Representation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Film style",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Production and evaluation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Film choices and production",
+          "text": "Use the board’s prescribed film lists. Follow the current production brief and requirements for your chosen format."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/jgyj50ut/eduqas-gcse-film-studies-spec-from-2017-e-01.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/physical-education/eduqas": [
+    {
+      "id": "eduqas-c550qs",
+      "code": "C550QS",
+      "name": "Eduqas GCSE Physical Education",
+      "summary": "One theory exam and a practical and analytical assessment.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Introduction to Physical Education",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Written questions covering the full theory content."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · The Active Participant in Physical Education",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Perform in three activities and complete a written analysis and evaluation for one."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Health, training and exercise",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Applied anatomy and physiology",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Movement analysis",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Sport psychology and skill",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Social and cultural influences",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Practical performance",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Analysis and evaluation of personal performance",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Activities",
+          "text": "Choose three activities, including at least one individual and one team sport; the centre assesses the practical work."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ukinjoyx/eduqas-gcse-physical-education-spec-from-2016-e-02-10-20.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/biology/eduqas": [
+    {
+      "id": "eduqas-a400qs",
+      "code": "A400QS",
+      "name": "Eduqas A Level Biology",
+      "summary": "Three equally weighted written components plus a separate Practical Endorsement.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Energy for Life",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "33.33%",
+          "summary": "Complete compulsory questions on energy-focused content and core concepts."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Continuity of Life",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "33.33%",
+          "summary": "Complete compulsory questions on genetics, reproduction and evolution, with core concepts."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Requirements for Life",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "33.34%",
+          "summary": "Answer the compulsory section and one 20-mark option."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biological compounds",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Cell structure and organisation",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Membranes and transport",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Enzymes",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Nucleic acids",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "ATP",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Photosynthesis",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Respiration",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Microbiology",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Populations and ecosystems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Human impact",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Evolutionary relationships",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Copying genetic information",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Human and plant reproduction",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Inheritance",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Variation and evolution",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Applications of genetics",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Gas exchange",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Transport",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Nutrition",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Homeostasis and the kidney",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Nervous system",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Selected specialist option",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical Endorsement",
+          "text": "Practical competence is reported separately; the exam grade comes from the written papers. The exams also assess practical skills and understanding."
+        },
+        {
+          "label": "Weighting",
+          "text": "Each paper is exactly one third; displayed percentages are rounded."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/2ltc54x1/eduqas-a-level-biology-spec-from-2015-e-0110.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Component 3 option",
+          "intro": "Study one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Immunology and Disease"
+            },
+            {
+              "code": "B",
+              "title": "Human Musculoskeletal Anatomy"
+            },
+            {
+              "code": "C",
+              "title": "Neurobiology and Behaviour"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/chemistry/eduqas": [
+    {
+      "id": "eduqas-a410qs",
+      "code": "A410QS",
+      "name": "Eduqas A Level Chemistry",
+      "summary": "Three written components plus a separate practical endorsement.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Physical and Inorganic Chemistry",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Short, structured and extended questions on core concepts and physical/inorganic chemistry."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Organic Chemistry and Analysis",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Short, structured and extended questions on core and organic/analytical chemistry."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Chemistry in Practice",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Apply knowledge of chemistry across the specification in a practical context."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Core principles, structure and chemical change",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Electrochemistry",
+          "assessedIn": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "title": "Periodicity",
+          "assessedIn": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "title": "Kinetics",
+          "assessedIn": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "title": "Energy changes",
+          "assessedIn": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "title": "Equilibria",
+          "assessedIn": [
+            "c1",
+            "c3"
+          ]
+        },
+        {
+          "title": "Higher organic concepts",
+          "assessedIn": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Oxygen and nitrogen compounds",
+          "assessedIn": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Organic synthesis and analysis",
+          "assessedIn": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Practical methods, data and evaluation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical Endorsement",
+          "text": "Practical competence is reported separately; the exam grade comes from the written papers. The exams also assess practical skills and understanding."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/jeonnzfj/eduqas-a-level-chemistry-spec-from-2015-e-01.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/chemistry/eduqas": [
+    {
+      "id": "eduqas-b410qs",
+      "code": "B410QS",
+      "name": "Eduqas AS Level Chemistry",
+      "summary": "Two equally weighted written papers.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · The Language of Chemistry, Structure of Matter and Simple Reactions",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Short questions followed by structured and extended responses."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Energy, Rate and Chemistry of Carbon Compounds",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Short, structured and extended questions on energy, rates and organic chemistry."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Formulae and equations",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Atomic structure",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Chemical calculations",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Bonding and solids",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "The periodic table",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Simple equilibria and acids and bases",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Thermochemistry",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Rates",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Wider impact of chemistry",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Organic compounds",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Hydrocarbons",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Halogenoalkanes",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Alcohols and acids",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Instrumental analysis",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Complete the required practical activities to prepare for exam questions. There is no separate AS practical endorsement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/qmtlsg25/eduqas-as-chemistry-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/physics/eduqas": [
+    {
+      "id": "eduqas-b420qs",
+      "code": "B420QS",
+      "name": "Eduqas AS Level Physics",
+      "summary": "Two equally weighted written papers.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Motion, Energy and Matter",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Short- and extended-answer questions, some in practical contexts."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Electricity and Light",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Short- and extended-answer questions, some in practical contexts."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Basic physics",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Kinematics",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Dynamics",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Energy",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Solids under stress",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Stellar radiation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Particles and nuclear structure",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Electrical conduction",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Resistance",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "DC circuits",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Waves",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Refraction",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Photons",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Lasers",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Complete the required practical activities to prepare for exam questions. There is no separate AS practical endorsement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/0qdjqv2n/eduqas-as-physics-spec-from-2015-e-241024.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/business/eduqas": [
+    {
+      "id": "eduqas-b510qs",
+      "code": "B510QS",
+      "name": "Eduqas AS Level Business",
+      "summary": "Two written papers. The longer paper can draw on all AS content.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Business Opportunities",
+          "minutes": 60,
+          "marks": 50,
+          "weight": "40%",
+          "summary": "Structured questions about enterprise, start-ups and small and medium-sized organisations and their markets."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Business Functions",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "60%",
+          "summary": "Answer compulsory data responses and one essay from a choice of three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Enterprise and business plans",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Markets and market research",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Business structures and location",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Marketing",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Finance",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "People",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Operations management",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both components are written; no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/5rpns23u/eduqas-as-business-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/computer-science/eduqas": [
+    {
+      "id": "eduqas-b500qs",
+      "code": "B500QS",
+      "name": "Eduqas AS Level Computer Science",
+      "summary": "A theory exam and an on-screen practical computing exam.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Fundamentals of Computer Science",
+          "minutes": 120,
+          "weight": "70%",
+          "summary": "Investigates computer systems, data, algorithms, logic and wider effects of computing."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Practical Programming to Solve Problems",
+          "minutes": 135,
+          "weight": "30%",
+          "summary": "Complete practical programming tasks on-screen."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Architecture and communication",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Data representation and structures",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Software and applications",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Programs, algorithms and logic",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Computing and society",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Problem-solving and programming methodology",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Implementation, testing and evaluation",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Programming languages",
+          "text": "The specification permits Visual Basic.NET, Python or Java in the practical assessment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/wc2fgbyp/eduqas-as-computer-science-spec-from-2015-e-090119.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/geology/eduqas": [
+    {
+      "id": "eduqas-b480qs",
+      "code": "B480QS",
+      "name": "Eduqas AS Level Geology",
+      "summary": "Two written exams. One is an investigation using a simplified geological map.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Geological Enquiries",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Interpret rocks, minerals, fossils, a map and a cross-section alongside short and extended responses."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Foundation Geology",
+          "minutes": 90,
+          "marks": 90,
+          "weight": "60%",
+          "summary": "Use photographs, maps, diagrams and graphs across AS geology."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Geological specimens and field observations",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological maps and cross-sections",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth materials",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Plate tectonics and processes",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Earth history and fossils",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Geological resources and hazards",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Complete the required practical activities to prepare for exam questions. There is no separate AS practical endorsement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/3tjbcruy/eduqas-as-geology-spec.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/geography/eduqas": [
+    {
+      "id": "eduqas-b110qs",
+      "code": "B110QS",
+      "name": "Eduqas AS Level Geography",
+      "summary": "Two written exams, with fieldwork investigated and examined in the second paper.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Changing Landscapes",
+          "minutes": 135,
+          "marks": 120,
+          "weight": "60%",
+          "summary": "Chosen coast or glacier questions, compulsory Tectonic Hazards and a synoptic challenge."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Changing Places",
+          "minutes": 75,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Changing Places and structured questions on fieldwork and your own investigation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Coastal or glaciated landscapes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Tectonic hazards",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "21st-century challenges",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Changing places",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Physical and human fieldwork investigation",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Fieldwork",
+          "text": "Complete at least two days across physical and human geography. Fieldwork is tested in the written exam, not submitted for coursework credit."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/m3nd0zzw/as-geography-spec-from-2016-eduqas.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Landscape choice",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Coastal Landscapes"
+            },
+            {
+              "code": "B",
+              "title": "Glaciated Landscapes"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/law/eduqas": [
+    {
+      "id": "eduqas-b150qs",
+      "code": "B150QS",
+      "name": "Eduqas AS Level Law",
+      "summary": "Two equally weighted written examinations.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · The Nature of Law and the English Legal System",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Short, scenario and essay questions on the nature and making of law and the English legal system."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Understanding Substantive Law",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "50%",
+          "summary": "Answer one question in private law and one in public law."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The nature of law",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "English legal system",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Law-making",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Private law: contract or tort",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Public law: criminal law or human rights",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Substantive choices",
+          "text": "For private law choose contract or tort; for public law choose criminal or human rights law."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/1ykonx5g/as-law-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/physical-education/eduqas": [
+    {
+      "id": "eduqas-b550qs",
+      "code": "B550QS",
+      "name": "Eduqas AS Level Physical Education",
+      "summary": "A theory exam plus a practical assessment in one approved activity.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Exploring Physical Education",
+          "minutes": 105,
+          "marks": 70,
+          "weight": "70%",
+          "summary": "Multiple-choice, data, short and extended questions across AS content."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Improving Personal Performance in Physical Education",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "One activity as performer or coach, plus personal performance analysis and evaluation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Exercise physiology",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Movement analysis",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Acquiring skills",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Sport psychology",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Sport and society",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Practical performance or coaching",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Personal analysis and evaluation",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Performance evidence",
+          "text": "The centre assesses the activity and your analysis and evaluation; this is not a paper sat in the exam hall."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/on5nqjef/eduqas-as-physical-education-spec-from-2016-e-10-08-2020.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/mathematics/eduqas": [
+    {
+      "id": "eduqas-c300pf",
+      "code": "C300PF",
+      "name": "Eduqas GCSE Mathematics · Foundation",
+      "summary": "Sit two equally weighted papers at the same tier.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Non-calculator",
+          "minutes": 135,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Short and extended questions drawn across the specification. No calculator."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Calculator",
+          "minutes": 135,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Short and extended questions drawn across the specification. A calculator is allowed."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Number",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Algebra",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Ratio, proportion and rates of change",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geometry and measures",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Probability",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Tier selection",
+          "text": "You cannot mix Foundation and Higher papers. Your centre enters both components at the same tier."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/cosjcbs1/eduqas-gcse-maths-spec-from-2015-e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-c300ph",
+      "code": "C300PH",
+      "name": "Eduqas GCSE Mathematics · Higher",
+      "summary": "Sit two equally weighted papers at the same tier.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Non-calculator",
+          "minutes": 135,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Short and extended questions drawn across the specification. No calculator."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Calculator",
+          "minutes": 135,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Short and extended questions drawn across the specification. A calculator is allowed."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Number",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Algebra",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Ratio, proportion and rates of change",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Geometry and measures",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Probability",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Tier selection",
+          "text": "You cannot mix Foundation and Higher papers. Your centre enters both components at the same tier."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/cosjcbs1/eduqas-gcse-maths-spec-from-2015-e.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/history/eduqas": [
+    {
+      "id": "eduqas-c100qs",
+      "code": "C100QS",
+      "name": "Eduqas GCSE History",
+      "summary": "Two equally weighted components, delivered as four separate written papers.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Studies in Depth",
+          "minutes": 120,
+          "marks": 106,
+          "weight": "50%",
+          "summary": "Two one-hour papers: one British and one non-British study from different historical eras."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Studies in Breadth",
+          "minutes": 120,
+          "marks": 104,
+          "weight": "50%",
+          "summary": "A 45-minute Period Study and a 75-minute Thematic Study, including study of a historical site."
+        }
+      ],
+      "topics": [
+        {
+          "title": "British and non-British depth studies",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Historical sources and interpretations",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Period study",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Thematic study across eras",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Historic environment",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Entry rules",
+          "text": "The two depth studies must be from different eras. The historical site requirement belongs to the thematic study; consult the prescribed site for your exam year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/qhsb4fdj/eduqas-gcse-history-spec-from-2016-e-160725.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "British depth study",
+          "intro": "Study one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Conflict and Upheaval: England 1337–1381"
+            },
+            {
+              "code": "B",
+              "title": "Elizabethan Age 1558–1603"
+            },
+            {
+              "code": "C",
+              "title": "Empire, Reform and War: Britain 1890–1918"
+            },
+            {
+              "code": "D",
+              "title": "Austerity, Affluence and Discontent: Britain 1951–1979"
+            }
+          ]
+        },
+        {
+          "label": "Non-British depth study",
+          "intro": "Study one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "The Crusades c.1095–1149"
+            },
+            {
+              "code": "B",
+              "title": "Voyages of Discovery and Conquest of the Americas 1492–1522"
+            },
+            {
+              "code": "C",
+              "title": "Germany in Transition 1919–1939"
+            },
+            {
+              "code": "D",
+              "title": "USA: A Nation of Contrasts 1910–1929"
+            }
+          ]
+        },
+        {
+          "label": "Period study",
+          "intro": "Study one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Development of the USA 1929–2000"
+            },
+            {
+              "code": "B",
+              "title": "Development of Germany 1919–1991"
+            },
+            {
+              "code": "C",
+              "title": "Development of the USSR 1924–1991"
+            },
+            {
+              "code": "D",
+              "title": "Development of the UK 1919–1990"
+            }
+          ]
+        },
+        {
+          "label": "Thematic study",
+          "intro": "Study one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Crime and Punishment"
+            },
+            {
+              "code": "B",
+              "title": "Health and Medicine"
+            },
+            {
+              "code": "C",
+              "title": "Warfare"
+            },
+            {
+              "code": "D",
+              "title": "Entertainment and Leisure"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gcse/latin/eduqas": [
+    {
+      "id": "eduqas-c990pa",
+      "code": "C990PA",
+      "name": "Eduqas GCSE Latin · Latin Literature (Narratives)",
+      "summary": "Sit the language and thematic literature papers, then the option shown.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Latin Language",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Latin comprehension and translation; then translate into Latin or answer on syntax and accidence."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Latin Literature and Sources (Themes)",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Respond to literature and ancient sources for one prescribed theme. Open book."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Latin Literature (Narratives)",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Choose one of two prescribed literary narratives. This is open book."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Latin comprehension, translation and grammar",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Themed prose, verse and ancient sources",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Latin Literature (Narratives)",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescriptions",
+          "text": "Check the correct set-text and source booklet for your examination series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/1onbd1yb/eduqas-gcse-latin-spec-from-2016-e-170925.pdf"
+        }
+      ]
+    },
+    {
+      "id": "eduqas-c990pb",
+      "code": "C990PB",
+      "name": "Eduqas GCSE Latin · Roman Civilisation",
+      "summary": "Sit the language and thematic literature papers, then the option shown.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Latin Language",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Latin comprehension and translation; then translate into Latin or answer on syntax and accidence."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Latin Literature and Sources (Themes)",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Respond to literature and ancient sources for one prescribed theme. Open book."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Roman Civilisation",
+          "minutes": 60,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Choose one of two prescribed Roman civilisation topics."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Latin comprehension, translation and grammar",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Themed prose, verse and ancient sources",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Roman Civilisation",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Prescriptions",
+          "text": "Check the correct set-text and source booklet for your examination series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/1onbd1yb/eduqas-gcse-latin-spec-from-2016-e-170925.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/sociology/eduqas": [
+    {
+      "id": "eduqas-b200qs",
+      "code": "B200QS",
+      "name": "Eduqas AS Level Sociology",
+      "summary": "Study theoretical ideas, research methods and the specified option choices.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Socialisation and Culture",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "70%",
+          "summary": "Answer a compulsory concepts question and selected family/youth and education/media/religion topics."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Methods of Sociological Enquiry",
+          "minutes": 75,
+          "marks": 50,
+          "weight": "30%",
+          "summary": "Evaluate sociological research presented as stimulus material."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Cultural transmission, socialisation and identity",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Families and households or youth cultures",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Education, media or religion",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Methods of sociological enquiry",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Working with research evidence",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Written papers only; no assessed coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/2gwb2snd/wjec-eduqas-as-sociology-specification-260115-100119.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Socialisation option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Families and Households"
+            },
+            {
+              "code": "B",
+              "title": "Youth Cultures"
+            }
+          ]
+        },
+        {
+          "label": "Cultural institutions",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Education"
+            },
+            {
+              "code": "B",
+              "title": "Media"
+            },
+            {
+              "code": "C",
+              "title": "Religion"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/sociology/eduqas": [
+    {
+      "id": "eduqas-a200qs",
+      "code": "A200QS",
+      "name": "Eduqas A Level Sociology",
+      "summary": "Study theoretical ideas, research methods and the specified option choices.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Socialisation and Culture",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Answer a compulsory concepts question and selected family/youth and education/media/religion topics."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Methods of Sociological Enquiry",
+          "minutes": 105,
+          "weight": "20%",
+          "summary": "Evaluate sociological research presented as stimulus material. Design and justify research."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Power and Stratification",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "40%",
+          "summary": "Social differentiation and stratification, then a choice of an applied power topic."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Cultural transmission, socialisation and identity",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Families and households or youth cultures",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Education, media or religion",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Methods of sociological enquiry",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Working with research evidence",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Social stratification and differentiation",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Power and the chosen applied topic",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Written papers only; no assessed coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/heonctwb/eduqas-a-level-sociology-spec-from-2015-e-290119.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Socialisation option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Families and Households"
+            },
+            {
+              "code": "B",
+              "title": "Youth Cultures"
+            }
+          ]
+        },
+        {
+          "label": "Cultural institutions",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Education"
+            },
+            {
+              "code": "B",
+              "title": "Media"
+            },
+            {
+              "code": "C",
+              "title": "Religion"
+            }
+          ]
+        },
+        {
+          "label": "Power and stratification option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Crime and Deviance"
+            },
+            {
+              "code": "B",
+              "title": "Health and Disability"
+            },
+            {
+              "code": "C",
+              "title": "Politics"
+            },
+            {
+              "code": "D",
+              "title": "World Sociology"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/psychology/eduqas": [
+    {
+      "id": "eduqas-b290qs",
+      "code": "B290QS",
+      "name": "Eduqas AS Level Psychology",
+      "summary": "Two equal written exams. No separate personal investigation coursework.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Psychology: Past to Present",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Compulsory questions on five approaches, classic evidence and a contemporary debate."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Psychology: Investigating Behaviour",
+          "minutes": 105,
+          "marks": 80,
+          "weight": "50%",
+          "summary": "Compulsory research methods questions and questions on an unseen research scenario."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biological, psychodynamic, behaviourist, cognitive and positive approaches",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Classic psychological evidence and debates",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Research principles and design",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Social and developmental research",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Analysis of unfamiliar investigations",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Take both papers. Unlike the A Level specification, this AS component does not ask you to report on your own two investigative activities."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/d2dj2vpv/eduqas-as-psychology-spec-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-language/eduqas": [
+    {
+      "id": "eduqas-b700qs",
+      "code": "B700QS",
+      "name": "Eduqas AS Level English Language",
+      "summary": "Two equally weighted written papers.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Analysis of Texts in Context",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Analyse unseen transcriptions of spoken media and unseen written texts."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Using Language",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Analyse a data corpus and write a creative piece with critical commentary."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Spoken media language",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Unseen written language analysis",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Investigating language data",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Creative writing",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Critical commentary",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Written papers only; no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/0umj31a4/eduqas-as-english-lang-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/electronics/eduqas": [
+    {
+      "id": "eduqas-b490qs",
+      "code": "B490QS",
+      "name": "Eduqas AS Level Electronics",
+      "summary": "One written examination and three supervised design and realisation tasks.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Principles of Electronics",
+          "minutes": 150,
+          "marks": 120,
+          "weight": "80%",
+          "summary": "Short and extended responses, including practical contexts."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · System Design and Realisation Tasks",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Design a digital system, test an analogue circuit and programme a microcontroller."
+        }
+      ],
+      "topics": [
+        {
+          "title": "System synthesis",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "DC circuits",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Input and output sub-systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Energy and power",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Semiconductors",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Logic systems",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Operational amplifiers",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Timing circuits",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Sequential logic",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Microcontrollers",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Digital system design",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Analogue circuit investigation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Programmable microcontroller system",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Non-exam assessment",
+          "text": "Three tasks count towards the qualification. Follow the supervision, evidence and independence rules."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/r5af5yrr/eduqas-as-electronics-spec-from-2017-e_.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/film-studies/eduqas": [
+    {
+      "id": "eduqas-b670qs",
+      "code": "B670QS",
+      "name": "Eduqas AS Level Film Studies",
+      "summary": "Two film-study examinations and a production with a written evaluation.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · American Film",
+          "minutes": 90,
+          "weight": "35%",
+          "summary": "Compare Hollywood films from two periods and analyse one contemporary independent US film."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · European Film",
+          "minutes": 90,
+          "weight": "35%",
+          "summary": "Study two recent British films and one non-English-language European film."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Production",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "A film extract or screenplay with photographed storyboard, plus a 1,000–1,250 word evaluative analysis."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Classic and later Hollywood",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Contemporary American independent film",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "British film",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Non-English-language European film",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Narrative production and evaluative analysis",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Coursework options",
+          "text": "Either a 2½–3½ minute film extract or a 1,200–1,400 word screenplay extract with a digitally photographed storyboard."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/gg2bzmkg/eduqas-as-film-studies-spec-from-2017-e-101126.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/media-studies/eduqas": [
+    {
+      "id": "eduqas-b680qs",
+      "code": "B680QS",
+      "name": "Eduqas AS Level Media Studies",
+      "summary": "Two written papers and an individual production responding to a board brief.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Investigating the Media",
+          "minutes": 105,
+          "marks": 60,
+          "weight": "35%",
+          "summary": "Analyse media language and representation, then media industries and audiences."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Investigating Media Forms and Products",
+          "minutes": 120,
+          "marks": 60,
+          "weight": "35%",
+          "summary": "Answer questions on television, magazines and online media."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Media Production",
+          "weight": "30%",
+          "summary": "Produce one individual media product in response to a set brief."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Media language and representation",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Media industries and audiences",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Media contexts",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Television",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Magazines",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Online media",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Production for a brief and target audience",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set products and brief",
+          "text": "Study the official set products and use the brief for the correct examination series."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ukxft3fd/as-media-studies-specification.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/french/eduqas": [
+    {
+      "id": "eduqas-b800pa-b800pb",
+      "code": "B800PA / B800PB",
+      "name": "Eduqas AS Level French",
+      "summary": "Speaking, listening/reading/translation, and closed-book writing about prescribed works.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "12–14 minutes after 15 minutes of preparation: discuss two picture stimulus cards."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Listening, Reading and Translation",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Complete listening and reading tasks and translate in both directions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Critical Response in Writing",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Write one essay on a prescribed literary work or film."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Being a young person in French-speaking society",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Understanding the French-speaking world",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Listening, reading and translation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Study of prescribed works",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works and exam rules",
+          "text": "Use the board set-work list for the correct series. The writing exam is closed book; dictionaries are not permitted."
+        },
+        {
+          "label": "Speaking",
+          "text": "The oral assessment counts towards the main grade. Follow the centre’s speaking arrangements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/coyoyzqe/eduqas_as_level_french_specification_from_2016_2019_2020.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/french/eduqas": [
+    {
+      "id": "eduqas-a800qs",
+      "code": "A800QS",
+      "name": "Eduqas A Level French",
+      "summary": "Speaking, listening/reading/translation, and closed-book writing about prescribed works.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "21–23 minutes including 5 minutes preparation: present and discuss independent research, then discuss a stimulus card."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Listening, Reading and Translation",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Complete listening and reading tasks and translate in both directions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Critical and Analytical Response in Writing",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Write two essays: one on a literary text and one on another literary work or film."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Being a young person in French-speaking society",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Understanding the French-speaking world",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Diversity and difference",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "France 1940–1950: the Occupation and post-war years",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Listening, reading and translation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Study of prescribed works",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Independent research",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works and exam rules",
+          "text": "Use the board set-work list for the correct series. The writing exam is closed book; dictionaries are not permitted."
+        },
+        {
+          "label": "Speaking",
+          "text": "The oral assessment counts towards the main grade. Follow the centre’s speaking arrangements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/pb5dz24v/eduqas-a-level-french-spec-from-2016-r.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/german/eduqas": [
+    {
+      "id": "eduqas-b820pa-b820pb",
+      "code": "B820PA / B820PB",
+      "name": "Eduqas AS Level German",
+      "summary": "Speaking, listening/reading/translation, and closed-book writing about prescribed works.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "12–14 minutes after 15 minutes of preparation: discuss two picture stimulus cards."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Listening, Reading and Translation",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Complete listening and reading tasks and translate in both directions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Critical Response in Writing",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Write one essay on a prescribed literary work or film."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Being a young person in German-speaking society",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Understanding the German-speaking world",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Listening, reading and translation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Study of prescribed works",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works and exam rules",
+          "text": "Use the board set-work list for the correct series. The writing exam is closed book; dictionaries are not permitted."
+        },
+        {
+          "label": "Speaking",
+          "text": "The oral assessment counts towards the main grade. Follow the centre’s speaking arrangements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/04dhjdif/eduqas_german_as_level_specification_from_2016_2019_2020.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/german/eduqas": [
+    {
+      "id": "eduqas-a820qs",
+      "code": "A820QS",
+      "name": "Eduqas A Level German",
+      "summary": "Speaking, listening/reading/translation, and closed-book writing about prescribed works.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "21–23 minutes including 5 minutes preparation: present and discuss independent research, then discuss a stimulus card."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Listening, Reading and Translation",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Complete listening and reading tasks and translate in both directions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Critical and Analytical Response in Writing",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Write two essays: one on a literary text and one on another literary work or film."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Being a young person in German-speaking society",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Understanding the German-speaking world",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Diversity and difference",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "The making of modern Germany: 1989 onwards",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Listening, reading and translation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Study of prescribed works",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Independent research",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works and exam rules",
+          "text": "Use the board set-work list for the correct series. The writing exam is closed book; dictionaries are not permitted."
+        },
+        {
+          "label": "Speaking",
+          "text": "The oral assessment counts towards the main grade. Follow the centre’s speaking arrangements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/zf1klbxf/eduqas-a-level-german-spec-from-2016-r.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/spanish/eduqas": [
+    {
+      "id": "eduqas-b810pa-b810pb",
+      "code": "B810PA / B810PB",
+      "name": "Eduqas AS Level Spanish",
+      "summary": "Speaking, listening/reading/translation, and closed-book writing about prescribed works.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "12–14 minutes after 15 minutes of preparation: discuss two picture stimulus cards."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Listening, Reading and Translation",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Complete listening and reading tasks and translate in both directions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Critical Response in Writing",
+          "minutes": 75,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Write one essay on a prescribed literary work or film."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Being a young person in Spanish-speaking society",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Understanding the Spanish-speaking world",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Listening, reading and translation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Study of prescribed works",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works and exam rules",
+          "text": "Use the board set-work list for the correct series. The writing exam is closed book; dictionaries are not permitted."
+        },
+        {
+          "label": "Speaking",
+          "text": "The oral assessment counts towards the main grade. Follow the centre’s speaking arrangements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/02ibu3ul/eduqas_as_level_spanish_specification_from_2016_2019_2020.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/spanish/eduqas": [
+    {
+      "id": "eduqas-a810qs",
+      "code": "A810QS",
+      "name": "Eduqas A Level Spanish",
+      "summary": "Speaking, listening/reading/translation, and closed-book writing about prescribed works.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Speaking",
+          "marks": 60,
+          "weight": "30%",
+          "summary": "21–23 minutes including 5 minutes preparation: present and discuss independent research, then discuss a stimulus card."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Listening, Reading and Translation",
+          "minutes": 150,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Complete listening and reading tasks and translate in both directions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Critical and Analytical Response in Writing",
+          "minutes": 120,
+          "marks": 40,
+          "weight": "20%",
+          "summary": "Write two essays: one on a literary text and one on another literary work or film."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Being a young person in Spanish-speaking society",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Understanding the Spanish-speaking world",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Diversity and difference",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "The two Spains: 1936 onwards",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Listening, reading and translation",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Study of prescribed works",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Independent research",
+          "assessedIn": [
+            "c1"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set works and exam rules",
+          "text": "Use the board set-work list for the correct series. The writing exam is closed book; dictionaries are not permitted."
+        },
+        {
+          "label": "Speaking",
+          "text": "The oral assessment counts towards the main grade. Follow the centre’s speaking arrangements."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/alshgmtg/eduqas-a-level-spanish-spec-from-2016-r.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/religious-studies/eduqas": [
+    {
+      "id": "eduqas-b120pa-pf",
+      "code": "B120PA–PF",
+      "name": "Eduqas AS Level Religious Studies",
+      "summary": "Three equally weighted written papers, with one chosen religion.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · An Introduction to the Study of Religion",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "33.33%",
+          "summary": "Answer one Section A and one Section B question on the chosen religion."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · An Introduction to Philosophy of Religion",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "33.33%",
+          "summary": "Answer one Section A and one Section B question."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · An Introduction to Religion and Ethics",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "33.34%",
+          "summary": "Answer one Section A and one Section B question."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Religious figures and sacred texts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Concepts and religious life",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Practices and identity",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Inductive arguments for God",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Deductive arguments for God",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Evil and suffering",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Religious experience",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Ethical thought",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Aquinas and Natural Law",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Fletcher and Situation Ethics",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Utilitarianism",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Weighting",
+          "text": "Each paper is exactly a third; the displayed percentages are rounded. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/lmzb2qsb/eduqas-as-religious-studies-spec-from-2016-e-1-10-20.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Component 1 religion",
+          "intro": "Choose one for the written religion study.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Christianity"
+            },
+            {
+              "code": "B",
+              "title": "Islam"
+            },
+            {
+              "code": "C",
+              "title": "Judaism"
+            },
+            {
+              "code": "D",
+              "title": "Buddhism"
+            },
+            {
+              "code": "E",
+              "title": "Hinduism"
+            },
+            {
+              "code": "F",
+              "title": "Sikhism"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a-level/religious-studies/eduqas": [
+    {
+      "id": "eduqas-a120pa-pf",
+      "code": "A120PA–PF",
+      "name": "Eduqas A Level Religious Studies",
+      "summary": "Three equally weighted written papers, with one chosen religion.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · A Study of Religion",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "33.33%",
+          "summary": "Answer one Section A and one Section B question on the chosen religion."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Philosophy of Religion",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "33.33%",
+          "summary": "Answer one Section A and one Section B question."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Religion and Ethics",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "33.34%",
+          "summary": "Answer one Section A and one Section B question."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Religious figures and sacred texts",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Concepts and religious life",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Practices and identity",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Historical and social developments in religious thought",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Arguments for God",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Challenges to religion",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Religious experience",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Religious language",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Ethical thought",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Deontological and teleological ethics",
+          "assessedIn": [
+            "c3"
+          ]
+        },
+        {
+          "title": "Determinism and free will",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Weighting",
+          "text": "Each paper is exactly a third; the displayed percentages are rounded. There is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/3jplmlqa/eduqas-a-level-religious-studies-spec.pdf"
+        }
+      ],
+      "options": [
+        {
+          "label": "Component 1 religion",
+          "intro": "Choose one for the written religion study.",
+          "choices": [
+            {
+              "code": "A",
+              "title": "Christianity"
+            },
+            {
+              "code": "B",
+              "title": "Islam"
+            },
+            {
+              "code": "C",
+              "title": "Judaism"
+            },
+            {
+              "code": "D",
+              "title": "Buddhism"
+            },
+            {
+              "code": "E",
+              "title": "Hinduism"
+            },
+            {
+              "code": "F",
+              "title": "Sikhism"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "as-level/biology/eduqas": [
+    {
+      "id": "eduqas-b400qs",
+      "code": "B400QS",
+      "name": "Eduqas AS Level Biology",
+      "summary": "Two equally weighted written papers.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Basic Biochemistry and Cell Organisation",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Compulsory structured questions on biochemistry, cells and copying genetic information."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Biodiversity and Physiology of Body Systems",
+          "minutes": 90,
+          "marks": 75,
+          "weight": "50%",
+          "summary": "Compulsory questions on diversity, evolution and adaptations of body systems."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Biological compounds",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Cell structure and organisation",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Membranes and transport",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Enzymes",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Nucleic acids",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Copying genetic information",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Evolutionary relationships and biodiversity",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Gas exchange",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Transport",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Nutrition and digestion",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Practical work",
+          "text": "Practical activities prepare you for exam questions; there is no separately reported AS Practical Endorsement."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/ueyjqzdg/eduqas-as-biology-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-literature/eduqas": [
+    {
+      "id": "eduqas-b720qs",
+      "code": "B720QS",
+      "name": "Eduqas AS Level English Literature",
+      "summary": "Two written examinations on prose, poetry and drama.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Prose",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "One pre-1900 and one post-1900 prescribed prose-fiction text. Both sections are closed book."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Poetry and Drama",
+          "minutes": 120,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "One prescribed poetry text with a clean copy and one prescribed drama text assessed closed book."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Pre-1900 prose fiction",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Post-1900 prose fiction",
+          "assessedIn": [
+            "c1"
+          ]
+        },
+        {
+          "title": "Prescribed poetry",
+          "assessedIn": [
+            "c2"
+          ]
+        },
+        {
+          "title": "Prescribed drama",
+          "assessedIn": [
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Set texts",
+          "text": "Follow the prescribed lists and centre selections. An unannotated copy is permitted only in the poetry section."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/w4mbv3ut/eduqas-as-english-lit-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/business/eduqas": [
+    {
+      "id": "eduqas-a510qs",
+      "code": "A510QS",
+      "name": "Eduqas A Level Business",
+      "summary": "Three written exams, each worth one third.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Business Opportunities and Functions",
+          "minutes": 135,
+          "marks": 80,
+          "weight": "33.33%",
+          "summary": "Compulsory short answer and data response questions."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Business Analysis and Strategy",
+          "minutes": 135,
+          "marks": 80,
+          "weight": "33.33%",
+          "summary": "Compulsory data response and structured business analysis and strategy questions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Business in a Changing World",
+          "minutes": 135,
+          "marks": 80,
+          "weight": "33.34%",
+          "summary": "Compulsory case study and one synoptic essay from a choice of three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Enterprise and business opportunities",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Marketing",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Finance",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "People",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Operations",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Business analytical techniques",
+          "assessedIn": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Business strategy",
+          "assessedIn": [
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "External change, competitiveness and business in wider society",
+          "assessedIn": [
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Weighting",
+          "text": "Exact weights are one third per paper; display decimals are rounded."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/h4mljngz/eduqas-a-business-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/economics/eduqas": [
+    {
+      "id": "eduqas-a520qs",
+      "code": "A520QS",
+      "name": "Eduqas A Level Economics",
+      "summary": "Three written assessments. All three broad areas can appear in any paper.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Economic Principles",
+          "minutes": 90,
+          "marks": 60,
+          "weight": "30%",
+          "summary": "Compulsory multiple choice and structured questions."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Exploring Economic Behaviour",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "30%",
+          "summary": "Compulsory data-response questions."
+        },
+        {
+          "id": "c3",
+          "label": "Component 3 · Evaluating Economic Models and Policies",
+          "minutes": 150,
+          "marks": 90,
+          "weight": "40%",
+          "summary": "Write one essay from a choice of two in each of three separate topic sections."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Microeconomics",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Macroeconomics",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "title": "Trade and development",
+          "assessedIn": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "No coursework; material from the broad areas is assessed synoptically."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/odmjnwaa/eduqas-a-economics-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/economics/eduqas": [
+    {
+      "id": "eduqas-b520qs",
+      "code": "B520QS",
+      "name": "Eduqas AS Level Economics",
+      "summary": "Two written assessments covering the AS course.",
+      "assessments": [
+        {
+          "id": "c1",
+          "label": "Component 1 · Introduction to Economic Principles",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "40%",
+          "summary": "Compulsory short-answer and structured questions."
+        },
+        {
+          "id": "c2",
+          "label": "Component 2 · Economics in Action",
+          "minutes": 120,
+          "marks": 80,
+          "weight": "60%",
+          "summary": "Compulsory data-response questions across AS content."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Microeconomics",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "title": "Macroeconomics",
+          "assessedIn": [
+            "c1",
+            "c2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Assessment",
+          "text": "Both papers are compulsory; there is no coursework."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Official Eduqas specification",
+          "href": "https://www.eduqas.co.uk/media/fnrnc3e4/eduqas-as-economics-spec-from-2015.pdf"
+        }
+      ]
+    }
+  ]
+}

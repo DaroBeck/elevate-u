@@ -1,0 +1,4551 @@
+{
+  "gcse/business-and-communications-systems/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Business and Communications Systems",
+      "code": "8240",
+      "summary": "Software Applications for Business; The Business Environment; Developing Digital Solutions.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Software Applications for Business",
+          "minutes": 120,
+          "weight": "40%",
+          "summary": "Computer-based examination using a range of software applications."
+        },
+        {
+          "id": "u2",
+          "label": "The Business Environment",
+          "minutes": 60,
+          "weight": "35%",
+          "summary": "Written examination with structured questions."
+        },
+        {
+          "id": "u3",
+          "label": "Developing Digital Solutions",
+          "weight": "25%",
+          "summary": "Manage and develop a digital solution to a business problem in controlled assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Software Applications for Business",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "The Business Environment",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Developing Digital Solutions",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-business-communication-systems-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Business%20and%20Communication%20Systems%20%282017%29/GCSE%20Business%20and%20Communication%20Systems%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/health-and-social-care/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Health and Social Care",
+      "code": "0003",
+      "summary": "Personal Development, Health and Well-Being; Working in the Health, Social Care and Early Years Sectors.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Personal Development, Health and Well-Being",
+          "minutes": 90,
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Three compulsory questions with short and extended answers."
+        },
+        {
+          "id": "u2",
+          "label": "Working in the Health, Social Care and Early Years Sectors",
+          "marks": 100,
+          "weight": "50%",
+          "summary": "Complete a controlled task marked by your centre and moderated by CCEA."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Personal Development, Health and Well-Being",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Working in the Health, Social Care and Early Years Sectors",
+          "assessedIn": [
+            "u2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "CCEA releases the controlled assessment task on 1 November of the award academic year. At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-health-and-social-care-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Health%20and%20Social%20Care%20%282017%29/GCSE%20Health%20and%20Social%20Care%20%282017%29-specification-Standard_1.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/construction-and-the-built-environment/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Construction and the Built Environment",
+      "code": "0006",
+      "summary": "Introduction to the Built Environment; Sustainable Construction; The Construction Craft Project; Computer Aided Design in Construction.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Introduction to the Built Environment",
+          "minutes": 60,
+          "weight": "20%",
+          "summary": "Written examination."
+        },
+        {
+          "id": "u2",
+          "label": "Sustainable Construction",
+          "minutes": 90,
+          "weight": "30%",
+          "summary": "Written examination including questions on pre-released material."
+        },
+        {
+          "id": "u3",
+          "label": "The Construction Craft Project",
+          "weight": "25%",
+          "summary": "Practical controlled assessment moderated by a CCEA visit."
+        },
+        {
+          "id": "u4",
+          "label": "Computer Aided Design in Construction",
+          "weight": "25%",
+          "summary": "Centre-marked and externally moderated controlled assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to the Built Environment",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Sustainable Construction",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "The Construction Craft Project",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Computer Aided Design in Construction",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-construction-and-built-environment-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Construction%20and%20the%20Built%20Environment%20%282017%29/GCSE%20Construction%20and%20the%20Built%20Environment%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/home-economics-child-development/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Home Economics: Child Development",
+      "code": "3330",
+      "summary": "Parenthood, Pregnancy and the Newborn Baby; The Development of the Child (0–5 Years); Investigation Task.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Parenthood, Pregnancy and the Newborn Baby",
+          "minutes": 75,
+          "marks": 75,
+          "weight": "30%",
+          "summary": "Written paper with multiple-choice, short, structured and extended writing questions."
+        },
+        {
+          "id": "u2",
+          "label": "The Development of the Child (0–5 Years)",
+          "minutes": 75,
+          "marks": 75,
+          "weight": "30%",
+          "summary": "Written paper with multiple-choice, short, structured and extended writing questions."
+        },
+        {
+          "id": "u3",
+          "label": "Investigation Task",
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Choose one of two controlled tasks and report research, planning, an outcome and evaluation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Parenthood, Pregnancy and the Newborn Baby",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "The Development of the Child (0–5 Years)",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Investigation Task",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "At least 40% of the assessment weighting must be taken at the end of the course. The task title is issued on 1 September of the award academic year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-home-economics-child-development-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Home%20Economics%3A%20Child%20Development%20%282017%29/GCSE%20Home%20Economics%3A%20Child%20Development%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/home-economics-food-and-nutrition/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Home Economics: Food and Nutrition",
+      "code": "3310",
+      "summary": "Food and Nutrition; Practical Food and Nutrition.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Food and Nutrition",
+          "minutes": 120,
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Written paper mixing multiple-choice, short, structured and extended writing questions."
+        },
+        {
+          "id": "u2",
+          "label": "Practical Food and Nutrition",
+          "marks": 120,
+          "weight": "50%",
+          "summary": "Controlled assessment covering research, justification, planning, practical activity and evaluation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Food and Nutrition",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Practical Food and Nutrition",
+          "assessedIn": [
+            "u2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Both components are taken together. CCEA releases the task title on 1 September of the award academic year."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-home-economics-food-and-nutrition-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Home%20Economics%3A%20Food%20and%20Nutrition%20%282017%29/GCSE%20Home%20Economics%3A%20Food%20and%20Nutrition%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/government-and-politics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Government and Politics",
+      "code": "4830",
+      "summary": "Democracy in Action; International Politics in Action.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Democracy in Action",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Short questions, source-based questions and extended evaluation."
+        },
+        {
+          "id": "u2",
+          "label": "International Politics in Action",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Short questions, source-based questions and extended evaluation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Democracy in Action",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "International Politics in Action",
+          "assessedIn": [
+            "u2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Single tier. At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-government-and-politics-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Government%20and%20Politics%20%282017%29/GCSE%20Government%20and%20Politics%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/economics/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Economics",
+      "code": "4410",
+      "summary": "Paper 1; Paper 2.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Paper 1",
+          "minutes": 105,
+          "weight": "60%",
+          "summary": "Answer all short response and data response questions, then one extended answer from a choice of three."
+        },
+        {
+          "id": "u2",
+          "label": "Paper 2",
+          "minutes": 75,
+          "weight": "40%",
+          "summary": "Answer two compulsory data response questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Paper 1",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Basic ideas",
+            "Producing and consuming",
+            "Financial capability",
+            "Managing the economy",
+            "The global economy"
+          ]
+        },
+        {
+          "title": "Paper 2",
+          "assessedIn": [
+            "u2"
+          ],
+          "subtopics": [
+            "Applications of all five specification themes"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "This is a linear, untiered qualification with no controlled assessment."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-economics-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Economics%20%282017%29/GCSE%20Economics%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/learning-for-life-and-work/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Learning for Life and Work",
+      "code": "4810",
+      "summary": "Local and Global Citizenship; Personal Development; Employability; Investigation.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Local and Global Citizenship",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "20%",
+          "summary": "External written paper with short structured and extended-response questions."
+        },
+        {
+          "id": "u2",
+          "label": "Personal Development",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "20%",
+          "summary": "External written paper with short structured and extended-response questions."
+        },
+        {
+          "id": "u3",
+          "label": "Employability",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "20%",
+          "summary": "External written paper with short structured and extended-response questions."
+        },
+        {
+          "id": "u4",
+          "label": "Investigation",
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Plan and research a topic, present findings and evaluate your work."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Local and Global Citizenship",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Personal Development",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Employability",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Investigation",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "options": [
+        {
+          "label": "Investigation theme",
+          "intro": "Choose one annual task.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Local and Global Citizenship"
+            },
+            {
+              "code": "2",
+              "title": "Personal Development"
+            },
+            {
+              "code": "3",
+              "title": "Employability"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-learning-life-and-work-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Learning%20for%20Life%20and%20Work%20%282017%29/GCSE%20Learning%20for%20Life%20and%20Work%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/leisure-travel-and-tourism/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Leisure, Travel and Tourism",
+      "code": "0004",
+      "summary": "Understanding the Leisure, Travel and Tourism Industry; Promoting and Sustaining the Leisure, Travel and Tourism Industry; Working in the Leisure, Travel and Tourism Industry.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Understanding the Leisure, Travel and Tourism Industry",
+          "minutes": 90,
+          "weight": "40%",
+          "summary": "Written examination; all questions compulsory."
+        },
+        {
+          "id": "u2",
+          "label": "Promoting and Sustaining the Leisure, Travel and Tourism Industry",
+          "minutes": 90,
+          "weight": "40%",
+          "summary": "Written examination; all questions compulsory."
+        },
+        {
+          "id": "u3",
+          "label": "Working in the Leisure, Travel and Tourism Industry",
+          "weight": "20%",
+          "summary": "Submit a controlled assessment portfolio based on CCEA tasks."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Understanding the Leisure, Travel and Tourism Industry",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Promoting and Sustaining the Leisure, Travel and Tourism Industry",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Working in the Leisure, Travel and Tourism Industry",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-leisure-travel-and-tourism-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Leisure%2C%20Travel%20and%20Tourism%20%282017%29/GCSE%20Leisure%2C%20Travel%20and%20Tourism%20%282017%29-specification-Standard_1.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/technology-and-design/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Technology and Design",
+      "code": "8900",
+      "summary": "Technology and Design Core Content; Optional Area of Study; Design and Manufacturing Project.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Technology and Design Core Content",
+          "minutes": 90,
+          "weight": "25%",
+          "summary": "Answer 10 written questions on the core content."
+        },
+        {
+          "id": "u2",
+          "label": "Optional Area of Study",
+          "minutes": 90,
+          "weight": "25%",
+          "summary": "Take one paper matched to the area studied."
+        },
+        {
+          "id": "u3",
+          "label": "Design and Manufacturing Project",
+          "weight": "50%",
+          "summary": "Controlled assessment: develop a design portfolio and make the associated product."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Technology and Design Core Content",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Optional Area of Study",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Design and Manufacturing Project",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "options": [
+        {
+          "label": "Unit 2 option",
+          "intro": "Take one of these papers.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Electronic and Microelectronic Control Systems"
+            },
+            {
+              "code": "2",
+              "title": "Mechanical and Pneumatic Control Systems"
+            },
+            {
+              "code": "3",
+              "title": "Product Design"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-technology-and-design-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Technology%20and%20Design%20%282017%29/GCSE%20Technology%20and%20Design%20%282017%29-specification-Standard_4.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/motor-vehicle-and-road-user-studies/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Motor Vehicle and Road User Studies",
+      "code": "3070",
+      "summary": "Motor Vehicle and Road User Theory; Investigative Study; Practical Riding Activity.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Motor Vehicle and Road User Theory",
+          "minutes": 105,
+          "weight": "50%",
+          "summary": "Written paper on vehicle control, road use and technology."
+        },
+        {
+          "id": "u2",
+          "label": "Investigative Study",
+          "weight": "25%",
+          "summary": "Collect data on moving traffic individually or in a group, then write the study independently."
+        },
+        {
+          "id": "u3",
+          "label": "Practical Riding Activity",
+          "weight": "25%",
+          "summary": "Demonstrate vehicle control and roadcraft in a supervised moped-riding assessment."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Motor Vehicle and Road User Theory",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "Vehicle control and road user behaviour",
+            "Legal requirements",
+            "Road transport and society",
+            "Motoring mathematics",
+            "Collision procedures",
+            "Motor vehicle technology"
+          ]
+        },
+        {
+          "title": "Investigative Study",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Practical Riding Activity",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-motor-vehicle-and-road-user-studies-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Motor%20Vehicle%20and%20Road%20User%20Studies%20%282017%29/GCSE%20Motor%20Vehicle%20and%20Road%20User%20Studies%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/engineering-and-manufacturing/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Engineering and Manufacturing",
+      "code": "0009",
+      "summary": "Design; Production; Materials, Processes and Systems.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Design",
+          "weight": "25%",
+          "summary": "Produce a design portfolio in response to one of two briefs."
+        },
+        {
+          "id": "u2",
+          "label": "Production",
+          "minutes": 180,
+          "weight": "25%",
+          "summary": "Externally assessed practical manufacturing task under examination conditions."
+        },
+        {
+          "id": "u3",
+          "label": "Materials, Processes and Systems",
+          "minutes": 120,
+          "weight": "50%",
+          "summary": "Written examination; Section A uses pre-release material."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Design",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Production",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Materials, Processes and Systems",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-engineering-and-manufacturing-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Engineering%20and%20Manufacturing%20%282017%29/GCSE%20Engineering%20and%20Manufacturing%20%282017%29-specification-Standard_2.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/hospitality/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Hospitality",
+      "code": "0007",
+      "summary": "The Hospitality Industry; Hospitality and the Customer; Food and Beverage Preparation and Service.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "The Hospitality Industry",
+          "minutes": 60,
+          "weight": "25%",
+          "summary": "Written examination with compulsory questions."
+        },
+        {
+          "id": "u2",
+          "label": "Hospitality and the Customer",
+          "minutes": 60,
+          "weight": "25%",
+          "summary": "Written examination with compulsory questions."
+        },
+        {
+          "id": "u3",
+          "label": "Food and Beverage Preparation and Service",
+          "weight": "50%",
+          "summary": "Controlled assessment: three portfolio tasks (30% overall) and planning and delivery of an event (20%)."
+        }
+      ],
+      "topics": [
+        {
+          "title": "The Hospitality Industry",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Hospitality and the Customer",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Food and Beverage Preparation and Service",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "At least 40% of the assessment weighting must be taken at the end of the course."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-hospitality-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Hospitality%20%282017%29/GCSE%20Hospitality%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/agriculture-and-land-use/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Agriculture and Land Use",
+      "code": "0310",
+      "summary": "Soils, Crops and Habitats; Animals on the Land; Contemporary Issues in Agriculture and Land Use.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Soils, Crops and Habitats",
+          "minutes": 75,
+          "weight": "25%",
+          "summary": "Compulsory questions with short and extended answers and calculations."
+        },
+        {
+          "id": "u2",
+          "label": "Animals on the Land",
+          "minutes": 75,
+          "weight": "25%",
+          "summary": "Compulsory questions with short and extended answers and calculations."
+        },
+        {
+          "id": "u3",
+          "label": "Contemporary Issues in Agriculture and Land Use",
+          "weight": "50%",
+          "summary": "Practical investigation (20% overall) and research project (30%), marked by your centre and moderated by CCEA."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Soils, Crops and Habitats",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Animals on the Land",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Contemporary Issues in Agriculture and Land Use",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Unit 3 is terminal; complete both the investigation and the research project, using the appropriate series task titles."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-agriculture-and-land-use-2019"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Agriculture%20and%20Land%20Use%20%282019%29/GCSE%20Agriculture%20and%20Land%20Use%20%282019%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/contemporary-crafts/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Contemporary Crafts",
+      "code": "0920",
+      "summary": "Making: Exploring Materials, Techniques and Processes; Working to a Brief.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Making: Exploring Materials, Techniques and Processes",
+          "weight": "60%",
+          "summary": "Create a practical portfolio and a learning file on craft practice, employability, business and safe working. Minimum 45 supervised hours across four terms."
+        },
+        {
+          "id": "u2",
+          "label": "Working to a Brief",
+          "minutes": 600,
+          "weight": "40%",
+          "summary": "Prepare for at least 14 hours 30 minutes, produce the final outcome in 10 controlled hours, then complete an evaluation in up to 30 minutes."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Making: Exploring Materials, Techniques and Processes",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Working to a Brief",
+          "assessedIn": [
+            "u2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Both components are marked by the centre and moderated by a visiting CCEA moderator."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-contemporary-crafts-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Contemporary%20Crafts%20%282017%29/GCSE%20Contemporary%20Crafts%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/french/ccea": [
+    {
+      "id": "foundation",
+      "name": "CCEA GCSE French · Foundation timings",
+      "code": "5650",
+      "summary": "Listening; Speaking; Reading; Writing.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Listening",
+          "minutes": 35,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Listen to recorded French; answer selection, gap-fill and short response questions in English and French. The time is approximate."
+        },
+        {
+          "id": "u2",
+          "label": "Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Teacher-conducted, externally marked test: two role-plays and conversation on two topics. Allow 7–12 minutes plus 10 minutes’ supervised preparation."
+        },
+        {
+          "id": "u3",
+          "label": "Reading",
+          "minutes": 50,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Read French texts, answer comprehension questions and translate short sentences into English."
+        },
+        {
+          "id": "u4",
+          "label": "Writing",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short phrases and sentences, translation into French and one longer writing task chosen from three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Writing",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Speaking is untiered; Listening, Reading and Writing have Foundation and Higher papers. Prepare the first speaking conversation topic in advance. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-french-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20French%20%282017%29/GCSE%20French%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "higher",
+      "name": "CCEA GCSE French · Higher timings",
+      "code": "5650",
+      "summary": "Listening; Speaking; Reading; Writing.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Listening",
+          "minutes": 45,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Listen to recorded French; answer selection, gap-fill and short response questions in English and French. The time is approximate."
+        },
+        {
+          "id": "u2",
+          "label": "Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Teacher-conducted, externally marked test: two role-plays and conversation on two topics. Allow 7–12 minutes plus 10 minutes’ supervised preparation."
+        },
+        {
+          "id": "u3",
+          "label": "Reading",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Read French texts, answer comprehension questions and translate short sentences into English."
+        },
+        {
+          "id": "u4",
+          "label": "Writing",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short responses to stimulus text, translation into French and one longer writing task chosen from three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Writing",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Speaking is untiered; Listening, Reading and Writing have Foundation and Higher papers. Prepare the first speaking conversation topic in advance. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-french-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20French%20%282017%29/GCSE%20French%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/german/ccea": [
+    {
+      "id": "foundation",
+      "name": "CCEA GCSE German · Foundation timings",
+      "code": "5670",
+      "summary": "Listening; Speaking; Reading; Writing.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Listening",
+          "minutes": 35,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Listen to recorded German; answer selection, gap-fill and short response questions in English and German. The time is approximate."
+        },
+        {
+          "id": "u2",
+          "label": "Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Teacher-conducted, externally marked test: two role-plays and conversation on two topics. Allow 7–12 minutes plus 10 minutes’ supervised preparation."
+        },
+        {
+          "id": "u3",
+          "label": "Reading",
+          "minutes": 50,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Read German texts, answer comprehension questions and translate short sentences into English."
+        },
+        {
+          "id": "u4",
+          "label": "Writing",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short phrases and sentences, translation into German and one longer writing task chosen from three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Writing",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Speaking is untiered; Listening, Reading and Writing have Foundation and Higher papers. Prepare the first speaking conversation topic in advance. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-german-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20German%20%282017%29/GCSE%20German%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "higher",
+      "name": "CCEA GCSE German · Higher timings",
+      "code": "5670",
+      "summary": "Listening; Speaking; Reading; Writing.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Listening",
+          "minutes": 45,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Listen to recorded German; answer selection, gap-fill and short response questions in English and German. The time is approximate."
+        },
+        {
+          "id": "u2",
+          "label": "Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Teacher-conducted, externally marked test: two role-plays and conversation on two topics. Allow 7–12 minutes plus 10 minutes’ supervised preparation."
+        },
+        {
+          "id": "u3",
+          "label": "Reading",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Read German texts, answer comprehension questions and translate short sentences into English."
+        },
+        {
+          "id": "u4",
+          "label": "Writing",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short responses to stimulus text, translation into German and one longer writing task chosen from three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Writing",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Speaking is untiered; Listening, Reading and Writing have Foundation and Higher papers. Prepare the first speaking conversation topic in advance. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-german-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20German%20%282017%29/GCSE%20German%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/spanish/ccea": [
+    {
+      "id": "foundation",
+      "name": "CCEA GCSE Spanish · Foundation timings",
+      "code": "5750",
+      "summary": "Listening; Speaking; Reading; Writing.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Listening",
+          "minutes": 35,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Listen to recorded Spanish; answer selection, gap-fill and short response questions in English and Spanish. The time is approximate."
+        },
+        {
+          "id": "u2",
+          "label": "Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Teacher-conducted, externally marked test: two role-plays and conversation on two topics. Allow 7–12 minutes plus 10 minutes’ supervised preparation."
+        },
+        {
+          "id": "u3",
+          "label": "Reading",
+          "minutes": 50,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Read Spanish texts, answer comprehension questions and translate short sentences into English."
+        },
+        {
+          "id": "u4",
+          "label": "Writing",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short phrases and sentences, translation into Spanish and one longer writing task chosen from three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Writing",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Speaking is untiered; Listening, Reading and Writing have Foundation and Higher papers. Prepare the first speaking conversation topic in advance. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-spanish-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Spanish%20%282017%29/GCSE%20Spanish%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "higher",
+      "name": "CCEA GCSE Spanish · Higher timings",
+      "code": "5750",
+      "summary": "Listening; Speaking; Reading; Writing.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Listening",
+          "minutes": 45,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Listen to recorded Spanish; answer selection, gap-fill and short response questions in English and Spanish. The time is approximate."
+        },
+        {
+          "id": "u2",
+          "label": "Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Teacher-conducted, externally marked test: two role-plays and conversation on two topics. Allow 7–12 minutes plus 10 minutes’ supervised preparation."
+        },
+        {
+          "id": "u3",
+          "label": "Reading",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Read Spanish texts, answer comprehension questions and translate short sentences into English."
+        },
+        {
+          "id": "u4",
+          "label": "Writing",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short responses to stimulus text, translation into Spanish and one longer writing task chosen from three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Writing",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Speaking is untiered; Listening, Reading and Writing have Foundation and Higher papers. Prepare the first speaking conversation topic in advance. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-spanish-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Spanish%20%282017%29/GCSE%20Spanish%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/irish/ccea": [
+    {
+      "id": "foundation",
+      "name": "CCEA GCSE Irish · Foundation timings",
+      "code": "5550",
+      "summary": "Listening; Speaking; Reading; Writing.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Listening",
+          "minutes": 35,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Listen to recorded Irish; answer selection, gap-fill and short response questions in English and Irish. The time is approximate."
+        },
+        {
+          "id": "u2",
+          "label": "Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Teacher-conducted, externally marked test: two role-plays and conversation on two topics. Allow 7–12 minutes plus 10 minutes’ supervised preparation."
+        },
+        {
+          "id": "u3",
+          "label": "Reading",
+          "minutes": 50,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Read Irish texts, answer comprehension questions and translate short sentences into English."
+        },
+        {
+          "id": "u4",
+          "label": "Writing",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short phrases and sentences, translation into Irish and one longer writing task chosen from three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Writing",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Speaking is untiered; Listening, Reading and Writing have Foundation and Higher papers. Prepare the first speaking conversation topic in advance. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-irish-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Irish%20%282017%29/GCSE%20Irish%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "higher",
+      "name": "CCEA GCSE Irish · Higher timings",
+      "code": "5550",
+      "summary": "Listening; Speaking; Reading; Writing.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Listening",
+          "minutes": 45,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Listen to recorded Irish; answer selection, gap-fill and short response questions in English and Irish. The time is approximate."
+        },
+        {
+          "id": "u2",
+          "label": "Speaking",
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Teacher-conducted, externally marked test: two role-plays and conversation on two topics. Allow 7–12 minutes plus 10 minutes’ supervised preparation."
+        },
+        {
+          "id": "u3",
+          "label": "Reading",
+          "minutes": 60,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Read Irish texts, answer comprehension questions and translate short sentences into English."
+        },
+        {
+          "id": "u4",
+          "label": "Writing",
+          "minutes": 75,
+          "marks": 60,
+          "weight": "25%",
+          "summary": "Short responses to stimulus text, translation into Irish and one longer writing task chosen from three."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reading",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Writing",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Speaking is untiered; Listening, Reading and Writing have Foundation and Higher papers. Prepare the first speaking conversation topic in advance. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-irish-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Irish%20%282017%29/GCSE%20Irish%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/gaeilge/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Gaeilge",
+      "code": "5012",
+      "summary": "Listening and Speaking in Gaeilge; Reading and Writing in Gaeilge; Reading in Gaeilge; Writing in Gaeilge.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Listening and Speaking in Gaeilge",
+          "weight": "20%",
+          "summary": "Two controlled discussions: one on a researched, prepared topic and one in a group. Each is approximately 4–6 minutes, with adjusted group timings for contribution."
+        },
+        {
+          "id": "u2",
+          "label": "Reading and Writing in Gaeilge",
+          "minutes": 60,
+          "weight": "20%",
+          "summary": "A controlled written response to two literary texts."
+        },
+        {
+          "id": "u3",
+          "label": "Reading in Gaeilge",
+          "minutes": 90,
+          "weight": "30%",
+          "summary": "Written examination covering information handling, analysis and translation from Irish into English."
+        },
+        {
+          "id": "u4",
+          "label": "Writing in Gaeilge",
+          "minutes": 90,
+          "weight": "30%",
+          "summary": "Written examination covering functional writing, grammar and syntax, and translation from English into Irish."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Listening and Speaking in Gaeilge",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Reading and Writing in Gaeilge",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Reading in Gaeilge",
+          "assessedIn": [
+            "u3"
+          ]
+        },
+        {
+          "title": "Writing in Gaeilge",
+          "assessedIn": [
+            "u4"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "This is the separate, linear GCSE Gaeilge qualification. Both controlled assessments are centre marked and moderated by CCEA."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-gaeilge-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Gaeilge%20%282017%29/GCSE%20Gaeilge%20%282017%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/drama/ccea": [
+    {
+      "id": "2022",
+      "name": "CCEA GCSE Drama",
+      "code": "5210",
+      "summary": "Devised Performance; Scripted Performance; Knowledge and Understanding of Drama.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Devised Performance",
+          "weight": "25%",
+          "summary": "Devise a performance or design presentation from a stimulus (15% overall) and submit a student log (10%)."
+        },
+        {
+          "id": "u2",
+          "label": "Scripted Performance",
+          "weight": "35%",
+          "summary": "Perform in a group or give a design presentation from a published play script."
+        },
+        {
+          "id": "u3",
+          "label": "Knowledge and Understanding of Drama",
+          "minutes": 90,
+          "weight": "40%",
+          "summary": "Open-book written examination with three questions on one set text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Devised Performance",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Scripted Performance",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Knowledge and Understanding of Drama",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Theatrical contexts",
+            "Staging, design and performance",
+            "Rehearsal techniques"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "For the written examination use an unmarked copy of your chosen set text. The first two components are centre assessed and externally moderated."
+        }
+      ],
+      "options": [
+        {
+          "label": "Component 3 set text",
+          "intro": "Study one play.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "A Midsummer Night’s Dream — William Shakespeare"
+            },
+            {
+              "code": "2",
+              "title": "Juno and the Paycock — Sean O’Casey"
+            },
+            {
+              "code": "3",
+              "title": "The Crucible — Arthur Miller"
+            },
+            {
+              "code": "4",
+              "title": "Philadelphia, Here I Come! — Brian Friel"
+            },
+            {
+              "code": "5",
+              "title": "Tea in a China Cup — Christina Reid"
+            },
+            {
+              "code": "6",
+              "title": "Blood Brothers — Willy Russell"
+            },
+            {
+              "code": "7",
+              "title": "Across the Barricades — Joan Lingard and David Ian Neville"
+            },
+            {
+              "code": "8",
+              "title": "Sparkleshark — Philip Ridley"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-drama-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Drama%20%282017%29/GCSE%20Drama%20%282017%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/music/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Music",
+      "code": "7010",
+      "summary": "Performing and Appraising; Composing; Listening and Appraising.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Performing and Appraising",
+          "weight": "35%",
+          "summary": "One solo and one ensemble performance (combined duration no more than six minutes), then discussion and evaluation for about three minutes."
+        },
+        {
+          "id": "u2",
+          "label": "Composing",
+          "weight": "30%",
+          "summary": "Two controlled compositions, one to a pre-released stimulus and one free choice."
+        },
+        {
+          "id": "u3",
+          "label": "Listening and Appraising",
+          "minutes": 90,
+          "weight": "35%",
+          "summary": "Written responses to familiar and unfamiliar music."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Performing and Appraising",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Composing",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Listening and Appraising",
+          "assessedIn": [
+            "u3"
+          ],
+          "subtopics": [
+            "Western Classical Music 1600–1910",
+            "Film Music",
+            "Musical Traditions of Ireland",
+            "Popular Music 1980–present day"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "The performances account for 30% of the GCSE and the examiner discussion 5%. All four listening areas are compulsory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-music-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Music%20%282017%29/GCSE%20Music%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/art-and-design/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Art and Design",
+      "code": "3510",
+      "summary": "Exploratory Portfolio; Investigating the Creative and Cultural Industries; Externally Set Assignment.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Exploratory Portfolio",
+          "marks": 50,
+          "weight": "25%",
+          "summary": "Component 1 Part A: develop a portfolio exploring art, craft and design ideas, materials and methods."
+        },
+        {
+          "id": "u2",
+          "label": "Investigating the Creative and Cultural Industries",
+          "marks": 70,
+          "weight": "35%",
+          "summary": "Component 1 Part B: complete a task set by your centre from CCEA examples."
+        },
+        {
+          "id": "u3",
+          "label": "Externally Set Assignment",
+          "minutes": 600,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Choose a starting point in CCEA’s stimulus paper, complete at least 20 preparation hours, and develop the final outcome in 10 controlled hours."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Exploratory Portfolio",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Investigating the Creative and Cultural Industries",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Externally Set Assignment",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Both components are controlled assessment, centre assessed and externally moderated."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-art-and-design-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Art%20and%20Design%20%282017%29/GCSE%20Art%20and%20Design%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/physical-education/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Physical Education",
+      "code": "7210",
+      "summary": "Factors Underpinning Health and Performance; Developing Performance; Individual Performances in Physical Activities and Sports.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Factors Underpinning Health and Performance",
+          "minutes": 75,
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Written examination with short and extended answers."
+        },
+        {
+          "id": "u2",
+          "label": "Developing Performance",
+          "minutes": 75,
+          "marks": 100,
+          "weight": "25%",
+          "summary": "Written examination with short and extended answers."
+        },
+        {
+          "id": "u3",
+          "label": "Individual Performances in Physical Activities and Sports",
+          "weight": "50%",
+          "summary": "Show practical competence in three approved activities or sports. Analyse your own and another person’s performance in one of them."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Factors Underpinning Health and Performance",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Developing Performance",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Individual Performances in Physical Activities and Sports",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "All components form the linear GCSE. Use CCEA’s specification and Component 3 guidance to confirm eligible activities and combinations."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-physical-education-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Physical%20Education%20%282017%29/GCSE%20Physical%20Education%20%282017%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/moving-image-arts/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA GCSE Moving Image Arts",
+      "code": "5350",
+      "summary": "Critical Understanding of Creative and Technical Moving Image Production; Acquisition of Skills in Moving Image Production; Planning and Making a Moving Image Product.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Critical Understanding of Creative and Technical Moving Image Production",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Online examination covering film language and representation, creative production, and comparative analysis."
+        },
+        {
+          "id": "u2",
+          "label": "Acquisition of Skills in Moving Image Production",
+          "marks": 60,
+          "weight": "20%",
+          "summary": "Four controlled tasks in storyboarding, filming and editing, post-production sound, and animation."
+        },
+        {
+          "id": "u3",
+          "label": "Planning and Making a Moving Image Product",
+          "marks": 80,
+          "weight": "40%",
+          "summary": "Create an original narrative film or animation with research, pre-production materials and evaluation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Critical Understanding of Creative and Technical Moving Image Production",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Acquisition of Skills in Moving Image Production",
+          "assessedIn": [
+            "u2"
+          ]
+        },
+        {
+          "title": "Planning and Making a Moving Image Product",
+          "assessedIn": [
+            "u3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "CCEA sets the briefs and moderates work marked by the centre. Submit the controlled work digitally."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-moving-image-arts-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Moving%20Image%20Arts%20%282017%29/GCSE%20Moving%20Image%20Arts%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "gcse/religious-studies/ccea": [
+    {
+      "id": "full-course",
+      "name": "CCEA GCSE Religious Studies · Full Course",
+      "code": "4610",
+      "summary": "First selected unit; Second selected unit.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "First selected unit",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "External written examination in the first selected unit."
+        },
+        {
+          "id": "u2",
+          "label": "Second selected unit",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "External written examination in the second selected unit; check the permitted combination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "First selected unit",
+          "assessedIn": [
+            "u1"
+          ]
+        },
+        {
+          "title": "Second selected unit",
+          "assessedIn": [
+            "u2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Choose two units. Do not pair two from Units 1–3, or two from Units 3–5. At least 40% of the assessment weighting is terminal."
+        }
+      ],
+      "options": [
+        {
+          "label": "Available units",
+          "intro": "Choose two units. Do not pair two from Units 1–3, or two from Units 3–5. At least 40% of the assessment weighting is terminal.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "The Christian Church through a Study of the Catholic Church and the Protestant Church"
+            },
+            {
+              "code": "2",
+              "title": "The Christian Church with a Focus on Either the Catholic Church or the Protestant Church"
+            },
+            {
+              "code": "3",
+              "title": "The Revelation of God and the Christian Church"
+            },
+            {
+              "code": "4",
+              "title": "Christianity through a Study of the Gospel of Matthew"
+            },
+            {
+              "code": "5",
+              "title": "Christianity through a Study of the Gospel of Mark"
+            },
+            {
+              "code": "6",
+              "title": "An Introduction to Christian Ethics"
+            },
+            {
+              "code": "7",
+              "title": "An Introduction to Philosophy of Religion"
+            },
+            {
+              "code": "8",
+              "title": "Islam"
+            },
+            {
+              "code": "9",
+              "title": "Judaism"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-religious-studies-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Religious%20Studies%20%282017%29/GCSE%20Religious%20Studies%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "short-course",
+      "name": "CCEA GCSE Religious Studies · Short Course",
+      "code": "4610",
+      "summary": "Selected unit.",
+      "assessments": [
+        {
+          "id": "u1",
+          "label": "Selected unit",
+          "minutes": 90,
+          "weight": "100%",
+          "summary": "External written examination on the selected unit."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Selected unit",
+          "assessedIn": [
+            "u1"
+          ],
+          "subtopics": [
+            "The Christian Church through a Study of the Catholic Church and the Protestant Church",
+            "The Christian Church with a Focus on Either the Catholic Church or the Protestant Church",
+            "The Revelation of God and the Christian Church",
+            "Christianity through a Study of the Gospel of Matthew",
+            "Christianity through a Study of the Gospel of Mark",
+            "An Introduction to Christian Ethics",
+            "An Introduction to Philosophy of Religion",
+            "Islam",
+            "Judaism"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Course requirements",
+          "text": "Choose any one of the nine units."
+        }
+      ],
+      "options": [
+        {
+          "label": "Available units",
+          "intro": "Choose any one of the nine units.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "The Christian Church through a Study of the Catholic Church and the Protestant Church"
+            },
+            {
+              "code": "2",
+              "title": "The Christian Church with a Focus on Either the Catholic Church or the Protestant Church"
+            },
+            {
+              "code": "3",
+              "title": "The Revelation of God and the Christian Church"
+            },
+            {
+              "code": "4",
+              "title": "Christianity through a Study of the Gospel of Matthew"
+            },
+            {
+              "code": "5",
+              "title": "Christianity through a Study of the Gospel of Mark"
+            },
+            {
+              "code": "6",
+              "title": "An Introduction to Christian Ethics"
+            },
+            {
+              "code": "7",
+              "title": "An Introduction to Philosophy of Religion"
+            },
+            {
+              "code": "8",
+              "title": "Islam"
+            },
+            {
+              "code": "9",
+              "title": "Judaism"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-religious-studies-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Religious%20Studies%20%282017%29/GCSE%20Religious%20Studies%20%282017%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/history/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS History",
+      "code": "4010",
+      "summary": "Historical Investigations and Interpretations and Historical Conflict and Change.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Historical Investigations and Interpretations",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "One short answer and a two-part source question on your selected option."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Historical Conflict and Change",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Answer two of three questions. Each has a short response and an extended essay."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Historical Investigations and Interpretations",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Historical Conflict and Change",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Course choices",
+          "text": "Study one option per unit."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS 1 options",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "England 1509–58"
+            },
+            {
+              "code": "2",
+              "title": "England 1603–49"
+            },
+            {
+              "code": "3",
+              "title": "Britain in the Age of Reform 1830–80"
+            },
+            {
+              "code": "4",
+              "title": "Italy and Germany 1815–71"
+            },
+            {
+              "code": "5",
+              "title": "Germany 1919–45"
+            }
+          ]
+        },
+        {
+          "label": "AS 2 options",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Spain and Europe 1556–98"
+            },
+            {
+              "code": "2",
+              "title": "The Ascendancy of France in Europe 1660–1714"
+            },
+            {
+              "code": "3",
+              "title": "Ireland 1823–67"
+            },
+            {
+              "code": "4",
+              "title": "France 1815–70"
+            },
+            {
+              "code": "5",
+              "title": "Russia 1914–41"
+            },
+            {
+              "code": "6",
+              "title": "Italy’s Quest for Great Power Status 1871–1943"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-history-2019"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20History%20%282019%29/GCE%20History%20%282019%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/history/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level History",
+      "code": "4010",
+      "summary": "Historical Investigations and Interpretations and Historical Conflict and Change, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Historical Investigations and Interpretations",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "One short answer and a two-part source question on your selected option."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Historical Conflict and Change",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Answer two of three questions. Each has a short response and an extended essay."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Change Over Time",
+          "minutes": 75,
+          "weight": "20%",
+          "summary": "Write a synoptic essay on your selected option."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Historical Investigations and Interpretations",
+          "minutes": 150,
+          "weight": "40%",
+          "summary": "Answer two source-based questions and one extended essay."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Historical Investigations and Interpretations",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Historical Conflict and Change",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Change Over Time",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Historical Investigations and Interpretations",
+          "assessedIn": [
+            "a22"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Course choices",
+          "text": "Study one option per unit."
+        },
+        {
+          "label": "Prohibited combination",
+          "text": "If taking AS 2 Option 3 Ireland 1823–67, do not take A2 1 Option 2 Ireland Under the Union 1800–1900."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS 1 options",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "England 1509–58"
+            },
+            {
+              "code": "2",
+              "title": "England 1603–49"
+            },
+            {
+              "code": "3",
+              "title": "Britain in the Age of Reform 1830–80"
+            },
+            {
+              "code": "4",
+              "title": "Italy and Germany 1815–71"
+            },
+            {
+              "code": "5",
+              "title": "Germany 1919–45"
+            }
+          ]
+        },
+        {
+          "label": "AS 2 options",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Spain and Europe 1556–98"
+            },
+            {
+              "code": "2",
+              "title": "The Ascendancy of France in Europe 1660–1714"
+            },
+            {
+              "code": "3",
+              "title": "Ireland 1823–67"
+            },
+            {
+              "code": "4",
+              "title": "France 1815–70"
+            },
+            {
+              "code": "5",
+              "title": "Russia 1914–41"
+            },
+            {
+              "code": "6",
+              "title": "Italy’s Quest for Great Power Status 1871–1943"
+            }
+          ]
+        },
+        {
+          "label": "A2 1 options",
+          "intro": "Choose one, subject to the prohibited combination.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Crown and Parliament in England 1625–1714"
+            },
+            {
+              "code": "2",
+              "title": "Ireland Under the Union 1800–1900"
+            },
+            {
+              "code": "3",
+              "title": "The Causes and Consequences of Great Power Conflict 1848–1945"
+            },
+            {
+              "code": "4",
+              "title": "The American Presidency 1901–2000"
+            },
+            {
+              "code": "5",
+              "title": "Clash of Ideologies in Europe 1900–2000"
+            }
+          ]
+        },
+        {
+          "label": "A2 2 options",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "England 1558–1603"
+            },
+            {
+              "code": "2",
+              "title": "Ireland 1685–1714"
+            },
+            {
+              "code": "3",
+              "title": "Ireland 1778–1803"
+            },
+            {
+              "code": "4",
+              "title": "Partition of Ireland 1900–25"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-history-2019"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20History%20%282019%29/GCE%20History%20%282019%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/english-literature/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS English Literature",
+      "code": "5110",
+      "summary": "Poetry 1900–Present and Drama 1900–Present and Prose Pre 1900.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Poetry 1900–Present and Drama 1900–Present",
+          "minutes": 120,
+          "weight": "60%",
+          "summary": "Answer one open-book poetry question and one closed-book drama question."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Prose Pre 1900",
+          "minutes": 60,
+          "weight": "40%",
+          "summary": "One closed-book response on your selected pre-1900 prose text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Poetry 1900–Present and Drama 1900–Present",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Prose Pre 1900",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS 1 poetry pairing",
+          "intro": "Choose one prescribed pair.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Robert Frost and Seamus Heaney"
+            },
+            {
+              "code": "2",
+              "title": "Ted Hughes and Sylvia Plath"
+            },
+            {
+              "code": "3",
+              "title": "Elizabeth Jennings and Philip Larkin"
+            },
+            {
+              "code": "4",
+              "title": "Eavan Boland and Jean Bleakney"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-english-literature-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20English%20Literature%20%282016%29/GCE%20English%20Literature%20%282016%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/english-literature/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level English Literature",
+      "code": "5110",
+      "summary": "Poetry 1900–Present and Drama 1900–Present and Prose Pre 1900, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Poetry 1900–Present and Drama 1900–Present",
+          "minutes": 120,
+          "weight": "24%",
+          "summary": "Answer one open-book poetry question and one closed-book drama question."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Prose Pre 1900",
+          "minutes": 60,
+          "weight": "16%",
+          "summary": "One closed-book response on your selected pre-1900 prose text."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Shakespearean Genres",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "One closed-book question on the chosen play, using the exam extract and referring to the play as a whole."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Poetry Pre 1900 and Unseen Poetry",
+          "minutes": 120,
+          "weight": "20%",
+          "summary": "Answer one question in Section A and the compulsory unseen poetry question in Section B. Closed book."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Comparative Coursework",
+          "weight": "20%",
+          "summary": "Write a comparative essay about two novels, with a 2,500-word maximum."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Poetry 1900–Present and Drama 1900–Present",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Prose Pre 1900",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Shakespearean Genres",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Poetry Pre 1900 and Unseen Poetry",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Comparative Coursework",
+          "assessedIn": [
+            "a23"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Coursework",
+          "text": "A2 3 is internally assessed and externally moderated. For exact text-year lists and permitted choices, check official sections 3, 6 and 7."
+        }
+      ],
+      "options": [
+        {
+          "label": "AS 1 poetry pairing",
+          "intro": "Choose one prescribed pair.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Robert Frost and Seamus Heaney"
+            },
+            {
+              "code": "2",
+              "title": "Ted Hughes and Sylvia Plath"
+            },
+            {
+              "code": "3",
+              "title": "Elizabeth Jennings and Philip Larkin"
+            },
+            {
+              "code": "4",
+              "title": "Eavan Boland and Jean Bleakney"
+            }
+          ]
+        },
+        {
+          "label": "A2 1 Shakespeare play",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Othello"
+            },
+            {
+              "code": "2",
+              "title": "King Lear"
+            },
+            {
+              "code": "3",
+              "title": "The Taming of the Shrew"
+            },
+            {
+              "code": "4",
+              "title": "As You Like It"
+            },
+            {
+              "code": "5",
+              "title": "Measure for Measure"
+            },
+            {
+              "code": "6",
+              "title": "The Winter’s Tale"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-english-literature-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20English%20Literature%20%282016%29/GCE%20English%20Literature%20%282016%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/chemistry/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Chemistry",
+      "code": "1110",
+      "summary": "Basic Concepts in Physical and Inorganic Chemistry and Further Physical and Inorganic Chemistry and an Introduction to Organic Chemistry.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Basic Concepts in Physical and Inorganic Chemistry",
+          "minutes": 90,
+          "marks": 90,
+          "weight": "40%",
+          "summary": "Ten multiple-choice marks and 80 structured-question marks."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Further Physical and Inorganic Chemistry and an Introduction to Organic Chemistry",
+          "minutes": 90,
+          "marks": 90,
+          "weight": "40%",
+          "summary": "Ten multiple-choice marks and 80 structured-question marks."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Basic Practical Chemistry",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "20%",
+          "summary": "Two 75-minute booklets: laboratory tasks (25 marks) and examination-hall questions on techniques, observations and calculations (55 marks)."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Basic Concepts in Physical and Inorganic Chemistry",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Further Physical and Inorganic Chemistry and an Introduction to Organic Chemistry",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Basic Practical Chemistry",
+          "assessedIn": [
+            "as3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Practical assessment",
+          "text": "Practical work is assessed by separate booklets in a laboratory and an examination hall."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-chemistry-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Chemistry%20%282016%29/GCE%20Chemistry%20%282016%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/chemistry/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Chemistry",
+      "code": "1110",
+      "summary": "Basic Concepts in Physical and Inorganic Chemistry and Further Physical and Inorganic Chemistry and an Introduction to Organic Chemistry, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Basic Concepts in Physical and Inorganic Chemistry",
+          "minutes": 90,
+          "marks": 90,
+          "weight": "16%",
+          "summary": "Ten multiple-choice marks and 80 structured-question marks."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Further Physical and Inorganic Chemistry and an Introduction to Organic Chemistry",
+          "minutes": 90,
+          "marks": 90,
+          "weight": "16%",
+          "summary": "Ten multiple-choice marks and 80 structured-question marks."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Basic Practical Chemistry",
+          "minutes": 150,
+          "marks": 80,
+          "weight": "8%",
+          "summary": "Two 75-minute booklets: laboratory tasks (25 marks) and examination-hall questions on techniques, observations and calculations (55 marks)."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Further Physical and Organic Chemistry",
+          "minutes": 120,
+          "weight": "24%",
+          "summary": "External written examination with multiple-choice and structured questions."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Analytical, Transition Metals, Electrochemistry and Organic Nitrogen Chemistry",
+          "minutes": 120,
+          "weight": "24%",
+          "summary": "External written examination with multiple-choice and structured questions."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Further Practical Chemistry",
+          "minutes": 150,
+          "weight": "12%",
+          "summary": "Two 75-minute assessments: laboratory booklet A followed by examination-hall booklet B."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Basic Concepts in Physical and Inorganic Chemistry",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Further Physical and Inorganic Chemistry and an Introduction to Organic Chemistry",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Basic Practical Chemistry",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "Further Physical and Organic Chemistry",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Analytical, Transition Metals, Electrochemistry and Organic Nitrogen Chemistry",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Further Practical Chemistry",
+          "assessedIn": [
+            "a23"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Practical assessment",
+          "text": "Practical work is assessed by separate booklets in a laboratory and an examination hall."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-chemistry-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Chemistry%20%282016%29/GCE%20Chemistry%20%282016%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/moving-image-arts/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Moving Image Arts",
+      "code": "5350",
+      "summary": "Foundation Portfolio and Critical Response.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Foundation Portfolio",
+          "weight": "60%",
+          "summary": "Submit a statement of intent, preparation, a 3–4-minute narrative film or a 1½–2-minute animation, and an evaluation."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Critical Response",
+          "minutes": 90,
+          "weight": "40%",
+          "summary": "Online examination using clips from prescribed study areas."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Foundation Portfolio",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Realist and formalist techniques",
+            "Classical Hollywood style"
+          ]
+        },
+        {
+          "title": "Critical Response",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Alfred Hitchcock and Classical Hollywood",
+            "Early European cinema and American Expressionism"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Portfolio submission",
+          "text": "Portfolio work is marked by the centre and moderated by CCEA. Both written examinations are taken online."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-moving-image-arts-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Moving%20Image%20Arts%20%282016%29/GCE%20Moving%20Image%20Arts%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/moving-image-arts/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Moving Image Arts",
+      "code": "5350",
+      "summary": "Foundation Portfolio and Critical Response, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Foundation Portfolio",
+          "weight": "24%",
+          "summary": "Submit a statement of intent, preparation, a 3–4-minute narrative film or a 1½–2-minute animation, and an evaluation."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Critical Response",
+          "minutes": 90,
+          "weight": "16%",
+          "summary": "Online examination using clips from prescribed study areas."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Advanced Portfolio",
+          "weight": "36%",
+          "summary": "Submit an illustrated essay, pre-production material, a 4–7-minute film or 2–3½-minute animation, and an evaluation."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Advanced Critical Response",
+          "minutes": 135,
+          "weight": "24%",
+          "summary": "Online examination using clips and an unseen script."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Foundation Portfolio",
+          "assessedIn": [
+            "as1"
+          ],
+          "subtopics": [
+            "Realist and formalist techniques",
+            "Classical Hollywood style"
+          ]
+        },
+        {
+          "title": "Critical Response",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Alfred Hitchcock and Classical Hollywood",
+            "Early European cinema and American Expressionism"
+          ]
+        },
+        {
+          "title": "Advanced Portfolio",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Advanced Critical Response",
+          "assessedIn": [
+            "a22"
+          ],
+          "subtopics": [
+            "Realism: narrative and visual style",
+            "Creative exercise",
+            "Comparative analysis"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Portfolio submission",
+          "text": "Portfolio work is marked by the centre and moderated by CCEA. Both written examinations are taken online."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-moving-image-arts-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Moving%20Image%20Arts%20%282016%29/GCE%20Moving%20Image%20Arts%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/nutrition-and-food-science/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Nutrition and Food Science",
+      "code": "3310",
+      "summary": "Principles of Nutrition and Diet, Lifestyle and Health.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Principles of Nutrition",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Answer all short questions and two of three extended questions."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Diet, Lifestyle and Health",
+          "minutes": 90,
+          "weight": "50%",
+          "summary": "Answer all short questions and three of four extended questions."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Principles of Nutrition",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Diet, Lifestyle and Health",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-nutrition-and-food-science-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Nutrition%20and%20Food%20Science%20%282016%29/GCE%20Nutrition%20and%20Food%20Science%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/nutrition-and-food-science/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Nutrition and Food Science",
+      "code": "3310",
+      "summary": "Principles of Nutrition and Diet, Lifestyle and Health, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Principles of Nutrition",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Answer all short questions and two of three extended questions."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Diet, Lifestyle and Health",
+          "minutes": 90,
+          "weight": "20%",
+          "summary": "Answer all short questions and three of four extended questions."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Food Security and Sustainability or Food Safety and Quality",
+          "minutes": 150,
+          "weight": "30%",
+          "summary": "Choose the paper matching the option studied. Answer the compulsory structured question and three of four extended questions."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Research Project",
+          "weight": "30%",
+          "summary": "Complete a 4,000-word research-based project marked by your centre and moderated by CCEA."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Principles of Nutrition",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Diet, Lifestyle and Health",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Food Security and Sustainability or Food Safety and Quality",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Research Project",
+          "assessedIn": [
+            "a22"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 1 food option",
+          "intro": "Choose one.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Food Security and Sustainability"
+            },
+            {
+              "code": "2",
+              "title": "Food Safety and Quality"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-nutrition-and-food-science-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Nutrition%20and%20Food%20Science%20%282016%29/GCE%20Nutrition%20and%20Food%20Science%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/performing-arts/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Performing Arts",
+      "code": "LC11",
+      "summary": "Developing Skills and Repertoire and Planning and Realising a Performing Arts Event.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Developing Skills and Repertoire",
+          "weight": "60%",
+          "summary": "Centre-assessed portfolio with research, skills audit, records, risk assessment, realisation and evaluation."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Planning and Realising a Performing Arts Event",
+          "weight": "40%",
+          "summary": "Externally assessed work from a pre-release stimulus: supporting document and live performance or presentation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Developing Skills and Repertoire",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Planning and Realising a Performing Arts Event",
+          "assessedIn": [
+            "as2"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Practical route",
+          "text": "The qualification combines portfolio, live assessment and production or performance work. Follow the relevant pre-release stimulus."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-performing-arts-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Performing%20Arts%20%282016%29/GCE%20Performing%20Arts%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/performing-arts/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Performing Arts",
+      "code": "LC11",
+      "summary": "Developing Skills and Repertoire and Planning and Realising a Performing Arts Event, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Developing Skills and Repertoire",
+          "weight": "24%",
+          "summary": "Centre-assessed portfolio with research, skills audit, records, risk assessment, realisation and evaluation."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Planning and Realising a Performing Arts Event",
+          "weight": "16%",
+          "summary": "Externally assessed work from a pre-release stimulus: supporting document and live performance or presentation."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Planning for Employment",
+          "weight": "36%",
+          "summary": "Centre-assessed record including report, promotional portfolio and evaluation."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Performing to a Commission Brief",
+          "weight": "24%",
+          "summary": "Externally assessed response to a pre-release brief, with research, a record of work, controlled evaluation and a live performance or presentation."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Developing Skills and Repertoire",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Planning and Realising a Performing Arts Event",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Planning for Employment",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Performing to a Commission Brief",
+          "assessedIn": [
+            "a22"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Practical route",
+          "text": "The qualification combines portfolio, live assessment and production or performance work. Follow the relevant pre-release stimulus."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-performing-arts-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Performing%20Arts%20%282016%29/GCE%20Performing%20Arts%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/professional-business-services/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Professional Business Services",
+      "code": "3210",
+      "summary": "Introduction to Professional Business Services and Human Resource Services.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Introduction to Professional Business Services",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "30%",
+          "summary": "External written examination."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Human Resource Services",
+          "marks": 100,
+          "weight": "40%",
+          "summary": "Internally assessed portfolio from a pre-release case study."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Financial Decision Making",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "30%",
+          "summary": "External written examination."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to Professional Business Services",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Human Resource Services",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Financial Decision Making",
+          "assessedIn": [
+            "as3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Coursework",
+          "text": "Use the pre-release case study for AS 2. The full A level adds a separate project management portfolio."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-professional-business-services-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Professional%20Business%20Services%20%282017%29/GCE%20Professional%20Business%20Services%20%282017%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/professional-business-services/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Professional Business Services",
+      "code": "3210",
+      "summary": "Introduction to Professional Business Services and Human Resource Services, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Introduction to Professional Business Services",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "12%",
+          "summary": "External written examination."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Human Resource Services",
+          "marks": 100,
+          "weight": "16%",
+          "summary": "Internally assessed portfolio from a pre-release case study."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Financial Decision Making",
+          "minutes": 90,
+          "marks": 80,
+          "weight": "12%",
+          "summary": "External written examination."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Technology in Business",
+          "minutes": 120,
+          "marks": 90,
+          "weight": "18%",
+          "summary": "External written examination."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Leadership and Management",
+          "minutes": 120,
+          "marks": 90,
+          "weight": "18%",
+          "summary": "External written examination."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Project Management Skills and Processes",
+          "marks": 120,
+          "weight": "24%",
+          "summary": "Internally assessed portfolio of evidence for a project management task."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Introduction to Professional Business Services",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Human Resource Services",
+          "assessedIn": [
+            "as2"
+          ]
+        },
+        {
+          "title": "Financial Decision Making",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "Technology in Business",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Leadership and Management",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Project Management Skills and Processes",
+          "assessedIn": [
+            "a23"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Coursework",
+          "text": "Use the pre-release case study for AS 2. The full A level adds a separate project management portfolio."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-professional-business-services-2017"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Professional%20Business%20Services%20%282017%29/GCE%20Professional%20Business%20Services%20%282017%29-specification-Standard_0.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/french/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS French",
+      "code": "5650",
+      "summary": "Speaking and Listening, Reading and Use of Language.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Speaking",
+          "minutes": 11,
+          "weight": "30%",
+          "summary": "Give a prepared presentation on an AS theme connected to a French-speaking country or community (approximately three minutes), then converse for approximately eight minutes."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Listening, Reading and Use of Language",
+          "minutes": 120,
+          "weight": "40%",
+          "summary": "Listening (40 minutes), reading (50) and language exercises (30). Translation from French into English in Section B and from English into French in Section C."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Extended Writing",
+          "minutes": 60,
+          "weight": "30%",
+          "summary": "Write an essay in French on a prescribed film or literary text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Listening, Reading and Use of Language",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Understanding recorded language",
+            "Reading comprehension",
+            "Grammar, vocabulary and translation"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "as3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "See the chosen language’s official specification for the films or literary works for AS and the literary works for A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-french-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20French%20%282016%29/GCE%20French%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/french/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level French",
+      "code": "5650",
+      "summary": "Speaking and Listening, Reading and Use of Language, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Speaking",
+          "minutes": 11,
+          "weight": "12%",
+          "summary": "Give a prepared presentation on an AS theme connected to a French-speaking country or community (approximately three minutes), then converse for approximately eight minutes."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Listening, Reading and Use of Language",
+          "minutes": 120,
+          "weight": "16%",
+          "summary": "Listening (40 minutes), reading (50) and language exercises (30). Translation from French into English in Section B and from English into French in Section C."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Extended Writing",
+          "minutes": 60,
+          "weight": "12%",
+          "summary": "Write an essay in French on a prescribed film or literary text."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Speaking",
+          "minutes": 15,
+          "weight": "18%",
+          "summary": "Introduce and discuss an individual research project (approximately six minutes), then have a conversation (approximately nine minutes)."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Listening and Reading",
+          "minutes": 165,
+          "weight": "24%",
+          "summary": "Listening (45 minutes), then reading (120 minutes) with comprehension, gap fill, an English summary and a translation into French."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Extended Writing",
+          "minutes": 60,
+          "weight": "18%",
+          "summary": "Write an essay in French on a prescribed literary text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Listening, Reading and Use of Language",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Understanding recorded language",
+            "Reading comprehension",
+            "Grammar, vocabulary and translation"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Listening and Reading",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "a23"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "See the chosen language’s official specification for the films or literary works for AS and the literary works for A2."
+        },
+        {
+          "label": "Individual research",
+          "text": "For A2 speaking choose a cultural aspect, a twentieth-century historical period or a region of a community that speaks the language."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 speaking research",
+          "intro": "Choose one area for the individual research project.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Cultural aspect"
+            },
+            {
+              "code": "2",
+              "title": "Twentieth-century historical period"
+            },
+            {
+              "code": "3",
+              "title": "Region"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-french-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20French%20%282016%29/GCE%20French%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/spanish/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Spanish",
+      "code": "5750",
+      "summary": "Speaking and Listening, Reading and Use of Language.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Speaking",
+          "minutes": 11,
+          "weight": "30%",
+          "summary": "Give a prepared presentation on an AS theme connected to a Spanish-speaking country or community (approximately three minutes), then converse for approximately eight minutes."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Listening, Reading and Use of Language",
+          "minutes": 120,
+          "weight": "40%",
+          "summary": "Listening (40 minutes), reading (50) and language exercises (30). Translation from Spanish into English in Section B and from English into Spanish in Section C."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Extended Writing",
+          "minutes": 60,
+          "weight": "30%",
+          "summary": "Write an essay in Spanish on a prescribed film or literary text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Listening, Reading and Use of Language",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Understanding recorded language",
+            "Reading comprehension",
+            "Grammar, vocabulary and translation"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "as3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "See the chosen language’s official specification for the films or literary works for AS and the literary works for A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-spanish-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Spanish%20%282016%29/GCE%20Spanish%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/spanish/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Spanish",
+      "code": "5750",
+      "summary": "Speaking and Listening, Reading and Use of Language, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Speaking",
+          "minutes": 11,
+          "weight": "12%",
+          "summary": "Give a prepared presentation on an AS theme connected to a Spanish-speaking country or community (approximately three minutes), then converse for approximately eight minutes."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Listening, Reading and Use of Language",
+          "minutes": 120,
+          "weight": "16%",
+          "summary": "Listening (40 minutes), reading (50) and language exercises (30). Translation from Spanish into English in Section B and from English into Spanish in Section C."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Extended Writing",
+          "minutes": 60,
+          "weight": "12%",
+          "summary": "Write an essay in Spanish on a prescribed film or literary text."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Speaking",
+          "minutes": 15,
+          "weight": "18%",
+          "summary": "Introduce and discuss an individual research project (approximately six minutes), then have a conversation (approximately nine minutes)."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Listening and Reading",
+          "minutes": 165,
+          "weight": "24%",
+          "summary": "Listening (45 minutes), then reading (120 minutes) with comprehension, gap fill, an English summary and a translation into Spanish."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Extended Writing",
+          "minutes": 60,
+          "weight": "18%",
+          "summary": "Write an essay in Spanish on a prescribed literary text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Listening, Reading and Use of Language",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Understanding recorded language",
+            "Reading comprehension",
+            "Grammar, vocabulary and translation"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Listening and Reading",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "a23"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "See the chosen language’s official specification for the films or literary works for AS and the literary works for A2."
+        },
+        {
+          "label": "Individual research",
+          "text": "For A2 speaking choose a cultural aspect, a twentieth-century historical period or a region of a community that speaks the language."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 speaking research",
+          "intro": "Choose one area for the individual research project.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Cultural aspect"
+            },
+            {
+              "code": "2",
+              "title": "Twentieth-century historical period"
+            },
+            {
+              "code": "3",
+              "title": "Region"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-spanish-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Spanish%20%282016%29/GCE%20Spanish%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/german/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS German",
+      "code": "5670",
+      "summary": "Speaking and Listening, Reading and Use of Language.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Speaking",
+          "minutes": 11,
+          "weight": "30%",
+          "summary": "Give a prepared presentation on an AS theme connected to a German-speaking country or community (approximately three minutes), then converse for approximately eight minutes."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Listening, Reading and Use of Language",
+          "minutes": 120,
+          "weight": "40%",
+          "summary": "Listening (40 minutes), reading (50) and language exercises (30). Translation from German into English in Section B and from English into German in Section C."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Extended Writing",
+          "minutes": 60,
+          "weight": "30%",
+          "summary": "Write an essay in German on a prescribed film or literary text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Listening, Reading and Use of Language",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Understanding recorded language",
+            "Reading comprehension",
+            "Grammar, vocabulary and translation"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "as3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "See the chosen language’s official specification for the films or literary works for AS and the literary works for A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-german-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20German%20%282016%29/GCE%20German%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/german/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level German",
+      "code": "5670",
+      "summary": "Speaking and Listening, Reading and Use of Language, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Speaking",
+          "minutes": 11,
+          "weight": "12%",
+          "summary": "Give a prepared presentation on an AS theme connected to a German-speaking country or community (approximately three minutes), then converse for approximately eight minutes."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Listening, Reading and Use of Language",
+          "minutes": 120,
+          "weight": "16%",
+          "summary": "Listening (40 minutes), reading (50) and language exercises (30). Translation from German into English in Section B and from English into German in Section C."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Extended Writing",
+          "minutes": 60,
+          "weight": "12%",
+          "summary": "Write an essay in German on a prescribed film or literary text."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Speaking",
+          "minutes": 15,
+          "weight": "18%",
+          "summary": "Introduce and discuss an individual research project (approximately six minutes), then have a conversation (approximately nine minutes)."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Listening and Reading",
+          "minutes": 165,
+          "weight": "24%",
+          "summary": "Listening (45 minutes), then reading (120 minutes) with comprehension, gap fill, an English summary and a translation into German."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Extended Writing",
+          "minutes": 60,
+          "weight": "18%",
+          "summary": "Write an essay in German on a prescribed literary text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Listening, Reading and Use of Language",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Understanding recorded language",
+            "Reading comprehension",
+            "Grammar, vocabulary and translation"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Listening and Reading",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "a23"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "See the chosen language’s official specification for the films or literary works for AS and the literary works for A2."
+        },
+        {
+          "label": "Individual research",
+          "text": "For A2 speaking choose a cultural aspect, a twentieth-century historical period or a region of a community that speaks the language."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 speaking research",
+          "intro": "Choose one area for the individual research project.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Cultural aspect"
+            },
+            {
+              "code": "2",
+              "title": "Twentieth-century historical period"
+            },
+            {
+              "code": "3",
+              "title": "Region"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-german-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20German%20%282016%29/GCE%20German%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "as-level/irish/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA AS Irish",
+      "code": "5550",
+      "summary": "Speaking and Listening, Reading and Use of Language.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Speaking",
+          "minutes": 11,
+          "weight": "30%",
+          "summary": "Give a prepared presentation on an AS theme connected to a Irish-speaking country or community (approximately three minutes), then converse for approximately eight minutes."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Listening, Reading and Use of Language",
+          "minutes": 120,
+          "weight": "40%",
+          "summary": "Listening (40 minutes), reading (50) and language exercises (30). Translation from Irish into English in Section B and from English into Irish in Section C."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Extended Writing",
+          "minutes": 60,
+          "weight": "30%",
+          "summary": "Write an essay in Irish on a prescribed film or literary text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Listening, Reading and Use of Language",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Understanding recorded language",
+            "Reading comprehension",
+            "Grammar, vocabulary and translation"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "as3"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "Take the AS units shown. These also contribute 40% of the full A level."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "See the chosen language’s official specification for the films or literary works for AS and the literary works for A2."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-irish-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Irish%20%282016%29/GCE%20Irish%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ],
+  "a-level/irish/ccea": [
+    {
+      "id": "current",
+      "name": "CCEA A Level Irish",
+      "code": "5550",
+      "summary": "Speaking and Listening, Reading and Use of Language, with A2 assessment below.",
+      "assessments": [
+        {
+          "id": "as1",
+          "label": "AS 1: Speaking",
+          "minutes": 11,
+          "weight": "12%",
+          "summary": "Give a prepared presentation on an AS theme connected to a Irish-speaking country or community (approximately three minutes), then converse for approximately eight minutes."
+        },
+        {
+          "id": "as2",
+          "label": "AS 2: Listening, Reading and Use of Language",
+          "minutes": 120,
+          "weight": "16%",
+          "summary": "Listening (40 minutes), reading (50) and language exercises (30). Translation from Irish into English in Section B and from English into Irish in Section C."
+        },
+        {
+          "id": "as3",
+          "label": "AS 3: Extended Writing",
+          "minutes": 60,
+          "weight": "12%",
+          "summary": "Write an essay in Irish on a prescribed film or literary text."
+        },
+        {
+          "id": "a21",
+          "label": "A2 1: Speaking",
+          "minutes": 15,
+          "weight": "18%",
+          "summary": "Introduce and discuss an individual research project (approximately six minutes), then have a conversation (approximately nine minutes)."
+        },
+        {
+          "id": "a22",
+          "label": "A2 2: Listening and Reading",
+          "minutes": 165,
+          "weight": "24%",
+          "summary": "Listening (45 minutes), then reading (120 minutes) with comprehension, gap fill, an English summary and a translation into Irish."
+        },
+        {
+          "id": "a23",
+          "label": "A2 3: Extended Writing",
+          "minutes": 60,
+          "weight": "18%",
+          "summary": "Write an essay in Irish on a prescribed literary text."
+        }
+      ],
+      "topics": [
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "as1"
+          ]
+        },
+        {
+          "title": "Listening, Reading and Use of Language",
+          "assessedIn": [
+            "as2"
+          ],
+          "subtopics": [
+            "Understanding recorded language",
+            "Reading comprehension",
+            "Grammar, vocabulary and translation"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "as3"
+          ]
+        },
+        {
+          "title": "Speaking",
+          "assessedIn": [
+            "a21"
+          ]
+        },
+        {
+          "title": "Listening and Reading",
+          "assessedIn": [
+            "a22"
+          ]
+        },
+        {
+          "title": "Extended Writing",
+          "assessedIn": [
+            "a23"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Qualification structure",
+          "text": "The AS units contribute 40% of the full A level and the A2 units contribute 60%."
+        },
+        {
+          "label": "Prescribed works",
+          "text": "See the chosen language’s official specification for the films or literary works for AS and the literary works for A2."
+        },
+        {
+          "label": "Individual research",
+          "text": "For A2 speaking choose a cultural aspect, a twentieth-century historical period or a region of a community that speaks the language."
+        }
+      ],
+      "options": [
+        {
+          "label": "A2 speaking research",
+          "intro": "Choose one area for the individual research project.",
+          "choices": [
+            {
+              "code": "1",
+              "title": "Cultural aspect"
+            },
+            {
+              "code": "2",
+              "title": "Twentieth-century historical period"
+            },
+            {
+              "code": "3",
+              "title": "Region"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "CCEA qualification",
+          "href": "https://ccea.org.uk/post-16/gce/subjects/gce-irish-2016"
+        },
+        {
+          "label": "CCEA specification",
+          "href": "https://ccea.org.uk/downloads/docs/Specifications/GCE/GCE%20Irish%20%282016%29/GCE%20Irish%20%282016%29-specification-Standard.pdf"
+        }
+      ]
+    }
+  ]
+}
