@@ -3,13 +3,13 @@ import type { PastPaper, SubjectPastPapers } from "../pastPapers";
 const hub = "https://www.ocr.org.uk/qualifications/fsmq/additional-mathematics/assessment/";
 const pdf = (file: string) => `https://www.ocr.org.uk/Images/${file}.pdf`;
 
-type Series = [year: number, question: string, markScheme?: string, report?: string, extra?: [label: string, file: string]];
+type Series = [year: number, question: string, markScheme?: string, report?: string, extra?: [label: string, file: string, page?: number]];
 
 const current: Series[] = [
   [2025, "753118-question-paper", "753120-mark-scheme", "753121-examiners-report", ["Formulae sheet", "753122-formulae-sheet-"]],
   [2024, "727373-question-paper", "727375-mark-scheme", "727376-examiners-report", ["Formulae sheet", "727377-formulae-sheet-"]],
   [2023, "704596-question-paper", "704598-mark-scheme", "704599-examiners-report", ["Formulae sheet", "673220-formulae-sheet"]],
-  [2022, "677805-question-paper", "677807-mark-scheme", "677808-examiners-report"],
+  [2022, "677805-question-paper", "677807-mark-scheme", "677808-examiners-report", ["Formulae sheet (in the question paper)", "677805-question-paper", 2]],
   [2019, "619293-question-paper", "619295-mark-scheme", "620177-examiners-report"],
 ];
 
@@ -33,7 +33,7 @@ function papers(series: Series[], legacy = false): PastPaper[] {
     questionPaper: pdf(question),
     markScheme: markScheme ? pdf(markScheme) : undefined,
     examinerReport: report ? pdf(report) : undefined,
-    extras: extra ? [{ label: extra[0], url: pdf(extra[1]) }] : undefined,
+    extras: extra ? [{ label: extra[0], url: pdf(extra[1]) + (extra[2] ? `#page=${extra[2]}` : "") }] : undefined,
     legacy,
   }));
 }
