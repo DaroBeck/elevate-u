@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getBankSpecificationDetails } from "../src/lib/questionBankSpecDetails";
 import { getCourseOverview } from "../src/lib/courseOverview";
-import { bankLeafIds, bankSelectionState, buildBankOutline, buildBankPaperFilters, markBands, toggleBankSelection } from "../src/lib/questionBank";
+import { bankGroupsForTier, bankLeafIds, bankSelectionState, buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles, markBands, toggleBankSelection } from "../src/lib/questionBank";
 
 const outline = (level: string, subject: string, board: string) =>
   buildBankOutline(getCourseOverview(level, subject, board), level, subject, board);
@@ -128,4 +128,44 @@ test("matched Pearson headings keep scope and qualification variants separate", 
   const [asMath] = await detailedOutline("as-level", "mathematics", "edexcel");
   assert.ok(fullMath.groups[0].topics.find(t => t.title === "Proof")?.children?.some(t => t.title === "Proof by contradiction"));
   assert.ok(!asMath.groups[0].topics.find(t => t.title === "Proof")?.children?.some(t => t.title === "Proof by contradiction"));
+});
+
+test("tiers are declared by the course even when no papers are indexed", () => {
+  const options = (level: string, subject: string, board: string) =>
+    buildBankPaperFilters([], `${level}/${subject}/${board}`, getCourseOverview(level, subject, board)).tiers.map(t => t.id);
+  assert.deepEqual(options("gcse", "biology", "aqa"), ["foundation", "higher"]);
+  assert.deepEqual(options("igcse", "biology", "edexcel"), []);
+  assert.deepEqual(options("a-level", "further-mathematics", "edexcel"), []);
+});
+
+test("tier paper filtering preserves shared paper numbers and untitled tiers", () => {
+  const r = { title: "Mock", group: "Paper 1", session: "June 2025", year: 2025, questionPaper: "https://example.org/paper.pdf" };
+  const options = buildBankPaperFilters([
+    { ...r, title: "Paper 1 (Foundation)" },
+    { ...r, title: "Paper 1 (Higher)" },
+    { ...r, group: "Paper 2", title: "Paper 2 Foundation Tier" },
+    { ...r, group: "Paper 3" },
+    { ...r, group: "Paper 4", title: "Core practicals" },
+  ], "gcse/biology/aqa");
+  assert.deepEqual(options.tiers.map(x => x.id), ["foundation", "higher"]);
+  assert.deepEqual(options.papers.map(x => x.tiers), [["foundation", "higher"], ["foundation"], undefined, undefined]);
+});
+
+test("question skills are scoped to the subject, with board formats separate", () => {
+  const styles = (level: string, subject: string, board: string) =>
+    buildBankQuestionStyles(subject, getCourseOverview(level, subject, board));
+  const bio = styles("gcse", "biology", "aqa");
+  assert.deepEqual(bio.skills.map(x => x.id), ["practical", "calculation", "data-interpretation"]);
+  assert.deepEqual(bio.formats.map(x => x.id), ["multiple-choice", "short-answer", "structured", "extended-response"]);
+  assert.ok(styles("a-level", "mathematics", "edexcel").skills.some(x => x.id === "calculation"));
+  assert.ok(!styles("a-level", "mathematics", "edexcel").skills.some(x => x.id === "practical"));
+  assert.ok(!styles("gcse", "english-literature", "aqa").skills.some(x => ["practical", "calculation"].includes(x.id)));
+});
+
+test("Foundation hides explicitly labelled Higher-only GCSE Biology topics", async () => {
+  const [bio] = await detailedOutline("gcse", "biology", "aqa");
+  assert.ok(bio.groups.some(g => g.topics.some(t => /Monoclonal antibodies.+HT only/i.test(t.title))));
+  assert.ok(!bankGroupsForTier(bio.groups, "foundation").some(g => g.topics.some(t => /Monoclonal antibodies.+HT only/i.test(t.title))));
+  assert.ok(bankGroupsForTier(bio.groups, "foundation").some(g => g.topics.some(t => t.title === "Cell structure")));
+  assert.equal(bankGroupsForTier(bio.groups, "higher"), bio.groups);
 });

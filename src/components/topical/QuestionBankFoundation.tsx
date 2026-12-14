@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import {
-  bankLeafIds, bankSelectionState, markBands, toggleBankSelection,
-  type BankOutline, type BankFilterOption, type BankTopic,
+  bankGroupsForTier, bankLeafIds, bankSelectionState, markBands, toggleBankSelection,
+  type BankOutline, type BankFilterOption, type BankTopic, type buildBankQuestionStyles,
 } from "@/lib/questionBank";
 import styles from "./QuestionBankFoundation.module.css";
 
@@ -69,13 +69,28 @@ function Subtopics({ topic, chosen, toggle }: { topic: BankTopic; chosen: Readon
   </div>;
 }
 
+function FilterChips({ label, items, selected, change }: {
+  label: string; items: readonly Choice[]; selected: string[]; change: (id: string) => void;
+}) {
+  return <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
+    <span className={fieldLabel}>{label}</span>
+    <div className="flex min-w-0 flex-wrap gap-1.5">
+      {items.map(item => <button key={item.id} type="button" aria-pressed={selected.includes(item.id)}
+        onClick={() => change(item.id)} className={`${control} hover:border-[color:var(--bank-label)] ${styles.pressed}`}>
+        {item.label}
+      </button>)}
+    </div>
+  </div>;
+}
+
 type Props = {
   outlines: BankOutline[]; level: string; hasAs: boolean; alternateOutlines: BankOutline[];
   papers: BankFilterOption[]; sittings: BankFilterOption[]; tiers: BankFilterOption[];
   subjectPath: string;
+  questionStyles: ReturnType<typeof buildBankQuestionStyles>;
 };
 
-export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath }: Props) {
+export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionStyles }: Props) {
   const aLevel = level === "a-level";
   const [examLevel, setExamLevel] = useState("all");
   const [spec, setSpec] = useState("");
@@ -88,41 +103,53 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const [sitting, setSitting] = useState("all");
   const [tier, setTier] = useState("all");
   const [specEra, setSpecEra] = useState("current");
-  const [calculation, setCalculation] = useState("all");
+  const [formats, setFormats] = useState<string[]>([]);
+  const [skills, setSkills] = useState<string[]>([]);
+  const [skillMode, setSkillMode] = useState("include");
   const [search, setSearch] = useState("");
   const [show, setShow] = useState("parts");
   const [sort, setSort] = useState("newest");
 
   const displayOutlines = examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
-  const paperOptions = papers.filter(p => examLevel === "all" || !p.level || p.level === examLevel);
-  const groups = (outline?.groups ?? []).filter(g => g.topics.length);
+  const paperOptions = papers.filter(p => (examLevel === "all" || !p.level || p.level === examLevel) &&
+    (tier === "all" || !p.tiers || p.tiers.includes(tier)));
+  const showLevel = aLevel || level === "as-level";
+  const showTier = !showLevel && tiers.length > 0;
+  const groups = bankGroupsForTier(outline?.groups ?? [], tier).filter(g => g.topics.length);
   const toggle = (items: string[], id: string) => items.includes(id) ? items.filter(item => item !== id) : [...items, id];
   const choose = (ids: string[]) => setChosen(previous => toggleBankSelection(ids, previous));
   const clearTopics = () => { setChosen(new Set()); setOpenGroups([]); setExpandedTopics({}); };
   function reset() {
     setExamLevel("all"); setSpec(""); clearTopics(); setDifficulty([]);
     setBands([]); setPaper("all"); setSitting("all"); setTier("all"); setSpecEra("current");
-    setCalculation("all"); setSearch(""); setShow("parts"); setSort("newest");
+    setFormats([]); setSkills([]); setSkillMode("include"); setSearch(""); setShow("parts"); setSort("newest");
   }
   return <div className="mt-5">
     <section aria-label="Question Bank filters" className={`rounded-xl border ${line} ${styles.panel} p-3 sm:p-5`}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        {aLevel && hasAs && <Segments label="Level" items={[
+      {(showLevel || showTier || displayOutlines.length > 1) && <div className={`mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-b ${line} pb-3`}>
+        {aLevel && hasAs ? <Segments label="Level" items={[
           {id:"all",label:"A Level and AS"},{id:"a-level",label:"A Level (Year 13)"},{id:"as-level",label:"AS Level (Year 12)"},
         ]} value={examLevel} change={id => {
           if (id !== examLevel) { setExamLevel(id); setSpec(""); setPaper("all"); clearTopics(); }
-        }} />}
-        <button type="button" onClick={reset} className={`ml-auto rounded px-1 py-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Reset filters</button>
-      </div>
-      {displayOutlines.length > 1 && <div className="mb-3">
-        <SelectFilter label="Course specification" value={outline?.id ?? ""} options={displayOutlines.map(o => ({id:o.id,label:o.label}))}
-          onChange={id => { setSpec(id); clearTopics(); }} />
+        }} /> : showLevel && <div role="group" aria-label="Level" className="flex items-center gap-2.5">
+          <span className={fieldLabel}>Level</span>
+          <span className={`inline-flex min-h-10 items-center rounded-xl border ${line} bg-primary-light px-3 text-sm`}>
+            {aLevel ? "A Level (Year 13)" : "AS Level (Year 12)"}
+          </span>
+        </div>}
+        {showTier && <Segments label="Tier" items={[{id:"all",label:"All tiers"}, ...tiers]} value={tier}
+          change={id => { if (id !== tier) { setTier(id); setPaper("all"); clearTopics(); } }} />}
+        {displayOutlines.length > 1 && <SelectFilter label="Course specification" value={outline?.id ?? ""}
+          options={displayOutlines.map(o => ({id:o.id,label:o.label}))} onChange={id => { setSpec(id); clearTopics(); }} />}
       </div>}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className={fieldLabel}>Topics</h2>
-          {chosen.size > 0 && <button type="button" onClick={() => setChosen(new Set())} className={`rounded px-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Clear topic selection</button>}
+          <div className="flex flex-wrap items-center gap-2">
+            {chosen.size > 0 && <button type="button" onClick={() => setChosen(new Set())} className={`rounded px-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Clear topic selection</button>}
+            <button type="button" onClick={reset} className={`rounded px-1 py-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Reset filters</button>
+          </div>
         </div>
         {!groups.length && <p className="text-sm text-secondary">No topic outline is available for this selection.</p>}
         {groups.map(group => {
@@ -177,7 +204,6 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       </div>
       <div className="mt-4 space-y-2.5">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          {tiers.length > 0 && <SelectFilter label="Tier" value={tier} options={[{id:"all",label:"All tiers"},...tiers]} onChange={setTier} />}
           <SelectFilter label="Paper" value={paper} options={[{id:"all",label:"All papers"},...paperOptions]} onChange={setPaper} />
           <SelectFilter label="Exam sitting" value={sitting} options={[{id:"all",label:"All sittings"},...sittings]} onChange={setSitting} />
           <SelectFilter label="Sort" value={sort} options={[{id:"newest",label:"Newest first"},{id:"oldest",label:"Oldest first"},{id:"marks-low",label:"Fewest marks first"},{id:"marks-high",label:"Most marks first"}]} onChange={setSort} />
@@ -208,16 +234,18 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           <summary className={`inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded px-1 text-sm font-semibold ${styles.action} ${focus}`}>
             More filters <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-1 pt-2">
-            <div role="group" aria-label="Question type" className="flex flex-wrap items-center gap-2">
-              <span className={fieldLabel}>Question type</span>
-              {[{id:"multiple-choice",label:"Multiple choice"},...markBands].map(option =>
-                <button key={option.id} type="button" aria-pressed={bands.includes(option.id)}
-                  onClick={() => setBands(previous => toggle(previous, option.id))}
-                  className={`${control} hover:border-[color:var(--bank-label)] ${styles.pressed}`}>{option.label}</button>)}
-            </div>
+          <div className="space-y-3 pb-1 pt-2">
+            {questionStyles.skills.length > 0 && <div className="space-y-2">
+              <FilterChips label="Question skills" items={questionStyles.skills}
+                selected={skills} change={id => setSkills(previous => toggle(previous, id))} />
+              {skills.length > 0 && <SelectFilter label="Selected skills" value={skillMode}
+                options={[{id:"include",label:"Include selected"},{id:"exclude",label:"Exclude selected"}]}
+                onChange={setSkillMode} />}
+            </div>}
+            {questionStyles.formats.length > 0 && <FilterChips label="Question format" items={questionStyles.formats}
+              selected={formats} change={id => setFormats(previous => toggle(previous, id))} />}
+            <FilterChips label="Marks" items={markBands} selected={bands} change={id => setBands(previous => toggle(previous, id))} />
             <Segments label="Show" items={[{id:"parts",label:"Each part"},{id:"whole",label:"Whole questions"}]} value={show} change={setShow} />
-            <Segments label="Calculations" items={[{id:"all",label:"Include all"},{id:"only",label:"Only these"},{id:"exclude",label:"Leave out"}]} value={calculation} change={setCalculation} />
           </div>
         </details>
       </div>

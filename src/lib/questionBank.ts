@@ -25,7 +25,7 @@ export function toggleBankSelection(ids: readonly string[], selected: ReadonlySe
 }
 export type BankGroup = { id: string; title: string; topics: BankTopic[] };
 export type BankOutline = { id: string; label: string; source?: string; groups: BankGroup[] };
-export type BankFilterOption = { id: string; label: string; level?: ExamLevel; tier?: string };
+export type BankFilterOption = { id: string; label: string; level?: ExamLevel; tiers?: string[] };
 
 // Verified additions are loaded server-side for the exact route and specification variant.
 export type BankSpecNode = { code?: string; title: string; matchTitle?: string; children?: readonly BankSpecNode[] };
@@ -173,24 +173,55 @@ export const markBands = [
   { id: "10-17", label: "10–17 marks", min: 10, max: 17 },
 ] as const;
 
-export function buildBankPaperFilters(archive: PastPaper[], storageKey?: string) {
+const namedTiers = ["Foundation", "Intermediate", "Higher", "Core", "Extended"] as const;
+type NamedTier = typeof namedTiers[number];
+
+function archiveBankTier(paper: PastPaper, knownRoute: boolean) {
+  const field = [paper.variant, paper.title].filter(Boolean).join(" ");
+  // Core/Extended are Cambridge tier labels, but "Core Pure" and "Extended
+  // Response" elsewhere are not tiers.
+  for (const tier of namedTiers) {
+    if (new RegExp(`(?:^|[ ·(–-])${tier}(?: Tier)?(?:$|[ )·–-])`, "i").test(field) &&
+      (!knownRoute || !["Core", "Extended"].includes(tier) ||
+        new RegExp(`(?:\\b${tier} tier\\b|\\(${tier}\\))`, "i").test(field) ||
+        paper.variant?.split(" · ").at(-1)?.toLowerCase() === tier.toLowerCase())) return tier;
+  }
+}
+
+export function buildBankPaperFilters(archive: PastPaper[], storageKey?: string, variants: CourseOverviewVariant[] = []) {
   const papers = new Map<string, BankFilterOption>();
   const sittings = new Map<string, BankFilterOption>();
-  const tiers = new Set<string>();
+  const tiers = new Set<NamedTier>();
+  const tieredLevel = !storageKey || /^(?:gcse|igcse|o-level)\//.test(storageKey);
+  if (tieredLevel) for (const variant of variants) {
+    const declared = namedTiers.find(tier => new RegExp(`(?:^|[· (–-])${tier}(?: tier)?\\)?$`, "i").test(variant.name));
+    if (declared) tiers.add(declared);
+    // Some boards document both tiers in a single course overview, including
+    // AQA 8461. The tier still exists without indexed past papers.
+    for (const family of [["Foundation", "Higher"], ["Core", "Extended"]] as const) {
+      if (!family.every(tier => new RegExp(`\\b${tier}\\b`, "i").test(variant.summary))) continue;
+      if (!/\btier|entered|entry rout/i.test(variant.summary)) continue;
+      for (const tier of family) tiers.add(tier);
+      if (family[0] === "Foundation" && /\bIntermediate\b/i.test(variant.summary)) tiers.add("Intermediate");
+    }
+  }
   for (const paper of archive) {
     if (!paper.questionPaper || paper.modified) continue;
     const level = paper.qualificationLevel;
-    const tier = [paper.title, paper.variant ?? ""].join(" ").match(/\b(Foundation|Intermediate|Higher|Core|Extended)\b/i)?.[1];
+    const tier = tieredLevel ? archiveBankTier(paper, Boolean(storageKey)) : undefined;
     const group = archivePaperGroup(paper, storageKey);
     if (group) {
       const label = group + (level === "as-level" ? " (AS)" : "");
       const id = [level, group].join(":");
-      papers.set(id, { id, label, level });
+      const previous = papers.get(id);
+      const tierId = tier?.toLowerCase();
+      // Keep an ambiguous paper available rather than hiding it from a tier.
+      const paperTiers = tierId && (!previous || previous.tiers) ? [...new Set([...(previous?.tiers ?? []), tierId])] : undefined;
+      papers.set(id, { id, label, level, ...(paperTiers ? { tiers: paperTiers } : {}) });
     }
     const sitting = archiveSittingKey(paper);
     if (!sittings.has(sitting)) sittings.set(sitting, { id: sitting, label: archiveYearLabel(sitting) });
-    // The archive's titles retain tier metadata; one paper number can span both.
-    if (tier) tiers.add(tier[0].toUpperCase() + tier.slice(1).toLowerCase());
+    if (tier && !paper.legacy) tiers.add(tier);
   }
   const properPapers = [...papers.values()].sort((a,b) => a.label.localeCompare(b.label, "en", { numeric: true }));
   return {
@@ -198,4 +229,47 @@ export function buildBankPaperFilters(archive: PastPaper[], storageKey?: string)
     sittings: [...sittings.values()].sort((a,b) => compareArchiveSittings(a.id, b.id, "newest")),
     tiers: [...tiers].sort(compareTiers).map(t => ({ id: t.toLowerCase(), label: t })),
   };
+}
+
+/** Only hide topics explicitly marked Higher-only by the specification. */
+export function bankGroupsForTier(groups: BankGroup[], tier: string): BankGroup[] {
+  if (tier !== "foundation") return groups;
+  const higherOnly = /\b(?:HT|Higher Tier) only\b/i;
+  const removeHigher = (topic: BankTopic): BankTopic[] => {
+    if (higherOnly.test(topic.title)) return [];
+    if (!topic.children?.length) return [topic];
+    const children = topic.children.flatMap(removeHigher);
+    return children.length ? [{ ...topic, children }] : [topic];
+  };
+  return groups.flatMap(group => {
+    if (higherOnly.test(group.title)) return [];
+    const topics = group.topics.flatMap(removeHigher);
+    return topics.length ? [{ ...group, topics }] : [];
+  });
+}
+
+export function buildBankQuestionStyles(
+  subject: string, variants: CourseOverviewVariant[] = [], archive: PastPaper[] = [],
+) {
+  const name = subject.replace(/^ap-/, "");
+  const labScience = /^(?:biology|chemistry|physics|combined-science|double-award-science|single-award-science|science-double-award|science-single-award)(?:$|-)/.test(name);
+  const quantitative = /^(?:mathematics|further-mathematics|additional-math|calculus|statistics|economics|accounting|computer-science)(?:$|-|s)/.test(name);
+  const dataSubjects = /^(?:statistics|geography|environmental-science|economics|psychology)(?:$|-)/.test(name);
+  const assessments = variants.flatMap(v => v.assessments);
+  const examText = assessments.map(a => `${a.label} ${a.summary}`).join(" ");
+  const requirements = variants.flatMap(v => v.requirements).map(r => r.label + " " + r.text).join(" ");
+  const paperFormat = archive.filter(p => p.questionPaper && !p.modified && !p.legacy).flatMap(p => [p.title, p.questionPaperLabel ?? ""]).join(" ");
+  const formats: BankFilterOption[] = [];
+  const skills: BankFilterOption[] = [];
+  const option = (id: string, label: string) => ({ id, label });
+  if (/\bmultiple[- ]choice\b/i.test(examText + " " + paperFormat)) formats.push(option("multiple-choice", "Multiple choice"));
+  if (/\bshort[- ]answer\b/i.test(examText)) formats.push(option("short-answer", "Short answer"));
+  if (/\bstructured (?:questions|and short[- ]answer)\b/i.test(examText)) formats.push(option("structured", "Structured questions"));
+  if (/\bfree[- ]response\b/i.test(examText + " " + paperFormat)) formats.push(option("free-response", "Free response"));
+  if (/\b(?:extended (?:written )?(?:responses?|writing)|longer written responses?|essays?|open responses?)\b/i.test(examText)) formats.push(option("extended-response", "Extended response"));
+  if (labScience || /\bpractical (?:skills|knowledge)\b.{0,55}\b(?:written|exam)|\bpractical (?:test|paper)|alternative to practical/i.test(examText + " " + requirements)) skills.push(option("practical", "Practicals"));
+  if (labScience || quantitative || /\bcalculations?\b/i.test(examText)) skills.push(option("calculation", "Calculations"));
+  if (labScience || dataSubjects || /\b(?:data interpretation|interpreting data)\b/i.test(examText)) skills.push(option("data-interpretation", "Data interpretation"));
+  if (/\b(?:source-based|source analysis|analyse (?:the )?sources|response to sources)\b/i.test(examText)) skills.push(option("source-analysis", "Source analysis"));
+  return { formats, skills };
 }

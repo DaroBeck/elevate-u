@@ -38,7 +38,7 @@ import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
 import { CourseView } from "@/components/course/CourseView";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
 import { getCourseOverview } from "@/lib/courseOverview";
-import { buildBankOutline, buildBankPaperFilters } from "@/lib/questionBank";
+import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from "@/lib/questionBank";
 import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
 import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
 import { MasteryView } from "@/components/mastery/MasteryView";
@@ -112,6 +112,8 @@ export default async function SubjectContentPage({
     ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
     : null;
   const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
+  const bankCourses = isQuestionBank ? getCourseOverview(level, subject, board) : undefined;
+  const bankArchive = isQuestionBank ? getPastPapers(level, subject, board)?.papers ?? [] : [];
 
   const mastery = isSubjectMastery
     ? await getDisplayMastery(level, subject, board)
@@ -201,12 +203,13 @@ export default async function SubjectContentPage({
         />
       ) : isQuestionBank ? (
         <QuestionBankFoundation
-          outlines={buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, await getBankSpecificationDetails(level, subject, board))}
+          outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}
           alternateOutlines={bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board), "as-level", subject, board, await getBankSpecificationDetails("as-level", subject, board)) : []}
           level={level}
           hasAs={bankAs}
           subjectPath={studySubject.path}
-          {...buildBankPaperFilters(getPastPapers(level, subject, board)?.papers ?? [], `${level}/${subject}/${board}`)}
+          questionStyles={buildBankQuestionStyles(subject, bankCourses, bankArchive)}
+          {...buildBankPaperFilters(bankArchive, `${level}/${subject}/${board}`, bankCourses)}
         />
       ) : topicalQuestions ? (
         <TopicalQuestionsView
