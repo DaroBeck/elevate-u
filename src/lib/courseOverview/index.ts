@@ -1,3 +1,5 @@
+import { aeaMathematicsRoute } from "../aeaMathematics";
+import { aeaMathematicsOverview } from "./aeaMathematics";
 import ncfeLegacy1602 from "./ncfeLegacy1602.json";
 import ocrTechnicalsL31602P4 from "./ocrTechnicalsL31602P4.json";
 import ocrTechnicalsL31602P3 from "./ocrTechnicalsL31602P3.json";
@@ -103,6 +105,7 @@ import ialAndOxford1450Final from "./ial-and-oxford-1450-final.json";
 import type { CourseOverviewVariant } from "./model";
 
 const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
+  [aeaMathematicsRoute]: [aeaMathematicsOverview],
   ...ncfeLegacy1602,
   ...ocrTechnicalsL31602P4,
   ...ocrTechnicalsL31602P3,

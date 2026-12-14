@@ -36,6 +36,10 @@ import { getMembershipTier } from "@/lib/membership.server";
 import { currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
 import { CourseView } from "@/components/course/CourseView";
+import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
+import { getCourseOverview } from "@/lib/courseOverview";
+import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from "@/lib/questionBank";
+import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
 import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
 import { MasteryView } from "@/components/mastery/MasteryView";
 
@@ -104,9 +108,12 @@ export default async function SubjectContentPage({
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
   const course = isCourse ? await getDisplayCourse(level, subject, board) : null;
-  const topicalQuestions = isQuestionBank || isTopicPractice
-    ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), isQuestionBank ? "past-paper" : "original")
+  const topicalQuestions = isTopicPractice
+    ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
     : null;
+  const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
+  const bankCourses = isQuestionBank ? getCourseOverview(level, subject, board) : undefined;
+  const bankArchive = isQuestionBank ? getPastPapers(level, subject, board)?.papers ?? [] : [];
 
   const mastery = isSubjectMastery
     ? await getDisplayMastery(level, subject, board)
@@ -194,6 +201,16 @@ export default async function SubjectContentPage({
           initialXp={masteryXp.total}
           signedIn={Boolean(masteryUser)}
         />
+      ) : isQuestionBank ? (
+        <QuestionBankFoundation
+          outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}
+          alternateOutlines={bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board), "as-level", subject, board, await getBankSpecificationDetails("as-level", subject, board)) : []}
+          level={level}
+          hasAs={bankAs}
+          subjectPath={studySubject.path}
+          questionStyles={buildBankQuestionStyles(subject, bankCourses, bankArchive)}
+          {...buildBankPaperFilters(bankArchive, `${level}/${subject}/${board}`, bankCourses)}
+        />
       ) : topicalQuestions ? (
         <TopicalQuestionsView
           data={topicalQuestions}
@@ -201,9 +218,7 @@ export default async function SubjectContentPage({
           subjectName={subjectName}
           boardName={level === "ap" ? "" : examBoard.name}
           label={contentType.label}
-          emptyMessage={isQuestionBank
-            ? "Past paper questions will be organised by topic once the paper archive is ready."
-            : "Original exam-style practice questions are coming soon for this course."}
+          emptyMessage="Original exam-style practice questions are coming soon for this course."
         />
       ) : isCourse && course ? (
         <CourseView
