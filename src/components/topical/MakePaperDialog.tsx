@@ -1,49 +1,74 @@
 "use client";
 
-import { Download, FileText, Loader2, Minus, Plus, RefreshCw, X } from "lucide-react";
+import { ChevronDown, Download, FileText, Loader2, Minus, Plus, RefreshCw, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { groupBankQuestionRefs, type BankQuestionRef } from "@/lib/questionBankIndex";
 import {
-  byTime, byType, countTypes, emptyTypeCounts, marksOf, mcqMarksFor, minutesForMarks, newMix, paperComponents, realPaper,
-  type PaperQuestions, type PaperTypeCounts,
+  byMarks, byTime, byType, componentTopics, countTypes, duration, emptyTypeCounts, marksOf, mcqMarksFor, minutesForMarks, newMix,
+  onTopics, paperComponents, topicsOf, topicsPhrase, yearsPhrase,
+  type PaperQuestions, type PaperTopic, type PaperTypeCounts,
 } from "@/lib/questionBankPaper";
 import { buildPaperPdf, type PaperStyle } from "@/lib/paperPdf";
 
-const times = [15, 30, 45, 60, 90, 120];
-const kinds: { id: keyof PaperTypeCounts; title: string }[] = [
-  { id: "mcq", title: "Multiple choice" }, { id: "one", title: "1 mark" }, { id: "short", title: "2 marks" },
-  { id: "medium", title: "3 marks" }, { id: "long", title: "4+ marks" },
+const times = [15, 30, 45, 60, 90];
+const markSizes = [10, 20, 30, 50, 70];
+const kinds: { id: keyof PaperTypeCounts; title: string; name: string }[] = [
+  { id: "mcq", title: "Multiple choice", name: "multiple choice" }, { id: "one", title: "1 mark", name: "1-mark" },
+  { id: "short", title: "2 marks", name: "2-mark" }, { id: "medium", title: "3 marks", name: "3-mark" },
+  { id: "long", title: "4+ marks", name: "4+ mark" },
 ];
 const chip = "min-h-10 rounded-xl border border-[var(--bank-border)] px-3 text-sm font-medium hover:border-[var(--bank-selected-border)] focus-visible:outline-2 focus-visible:outline-accent aria-pressed:border-[var(--bank-selected-border)] aria-pressed:bg-[var(--bank-selected-border)]/25";
 const field = "min-h-10 rounded-xl border border-[var(--bank-border)] bg-[var(--bank-panel)] px-3 text-sm focus-visible:outline-2 focus-visible:outline-accent";
+const heading = "text-sm font-semibold uppercase tracking-wide text-brain";
 const plural = (n: number, w: string) => `${n.toLocaleString("en-GB")} ${w}${n === 1 ? "" : "s"}`;
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
+const fileName = (title: string) => `${title.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").slice(0, 120)}.pdf`;
+/** Whole modules by name ("Module 2"), other topics by number. */
+function topicsName(picked: PaperTopic[], all: PaperTopic[]) {
+  const modules = [...new Set(all.map(t => t.module))].filter(m => {
+    const of = all.filter(t => t.module === m);
+    return of.every(t => picked.includes(t));
+  });
+  const rest = picked.filter(t => !modules.includes(t.module));
+  const named = modules.length ? (modules.length === 1 ? `Module ${modules[0]}` : `Modules ${list(modules)}`) : "";
+  if (!rest.length) return named;
+  const topicsPart = topicsPhrase(rest.map(t => t.number));
+  return named ? `${named} and ${topicsPart.replace(/^Topic/, "topic")}` : topicsPart;
+}
+const list = (words: string[]) => words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words[0] ?? "";
 /** Most question parts a filtered paper takes, so the PDF stays a sensible size. */
 const FILTERED_LIMIT = 150;
-const fileName = (title: string) => `${title.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")}.pdf`;
 
-type Mode = "filtered" | "real" | "time" | "type";
+/** The page's filters in words: its topics, and everything else ("Only 6–9 mark questions"). */
+export type PaperFilterInfo = { topics: { number: string; title: string }[]; others: string[] };
+
+type Mode = "filtered" | "full" | "custom";
+type Size = "time" | "marks" | "types";
 type Props = {
   open: boolean; close: () => void; subject: string;
-  /** The questions that match the page's filters. */
+  /** The questions that match the page's filters, in the page's order. */
   pool: BankQuestionRef[];
+  /** Every question in the bank. */
   rows: BankQuestionRef[];
   /** Whether the page shows whole questions rather than each part. */
   whole: boolean;
-  /** The page's filters in words, e.g. "2.1.1 Cell structure · 6–9 marks". */
-  poolLabel?: string;
+  filterInfo?: PaperFilterInfo;
+  topics: PaperTopic[];
   /** A fixed set of questions (the practice set): only the paper options are shown. */
   fixed?: BankQuestionRef[];
   practise: (rows: BankQuestionRef[], minutes?: number) => void;
 };
 
-export function MakePaperDialog({ open, close, subject, pool, rows, whole, poolLabel, fixed, practise }: Props) {
+export function MakePaperDialog({ open, close, subject, pool, rows, whole, filterInfo, topics, fixed, practise }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState<Mode>("filtered");
   const [component, setComponent] = useState("");
-  const [sitting, setSitting] = useState("mix");
+  const [fullTopics, setFullTopics] = useState<string[]>();
+  const [customTopics, setCustomTopics] = useState<string[]>();
   const [questions, setQuestions] = useState<PaperQuestions>("both");
+  const [size, setSize] = useState<Size>("time");
   const [minutes, setMinutes] = useState(45);
+  const [marksWanted, setMarksWanted] = useState(30);
   const [counts, setCounts] = useState<PaperTypeCounts>({ ...emptyTypeCounts, mcq: 5, short: 3, medium: 2 });
   const [seed, setSeed] = useState(1);
   const [ownMinutes, setOwnMinutes] = useState<number>();
@@ -62,29 +87,58 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, poolL
 
   const components = useMemo(() => paperComponents(rows), [rows]);
   const comp = components.find(c => c.code === component) ?? components[0];
-  const sittings = [...new Set(rows.filter(q => q.paperCode === comp?.code).map(q => q.sitting))]
-    .sort((a, b) => Number(b.match(/\d{4}$/)?.[0] ?? 0) - Number(a.match(/\d{4}$/)?.[0] ?? 0));
-  const available = countTypes(pool);
+  const compTopics = useMemo(() => comp ? componentTopics(rows, comp.code, topics) : [], [rows, comp, topics]);
+  // The page's topic filter, as whole topics, starts the custom paper's topics.
+  const pageTopics = useMemo(() => {
+    const numbers = filterInfo?.topics.map(t => t.number) ?? [];
+    return topics.filter(t => numbers.some(n => n === t.number || n.startsWith(`${t.number}.`))).map(t => t.key);
+  }, [filterInfo, topics]);
+  const pickedFull = fullTopics ?? compTopics.map(t => t.key);
+  const pickedCustom = customTopics ?? (pageTopics.length ? pageTopics : topics.map(t => t.key));
+  const picked = mode === "full" ? pickedFull : pickedCustom;
+  const pickedRows = useMemo(() => topics.filter(t => picked.includes(t.key)), [topics, picked]);
+  const topicPool = useMemo(() => onTopics(rows, pickedRows), [rows, pickedRows]);
+  const available = countTypes(topicPool);
 
   const chosen = useMemo(() => {
     if (fixed) return fixed;
     if (mode === "filtered") return pool.slice(0, FILTERED_LIMIT);
-    if (mode === "real") {
-      if (!comp) return [];
-      if (sitting !== "mix") return realPaper(rows, comp.code, sitting);
-      return newMix(pool.filter(q => q.paperCode === comp.code), comp.marks, questions, seed, mcqMarksFor(rows, comp.code));
-    }
-    if (mode === "time") return byTime(pool, minutes, questions, seed);
-    return byType(pool, counts, seed);
-  }, [fixed, mode, comp, sitting, questions, seed, minutes, counts, rows, pool]);
-  const groups = useMemo(() => groupBankQuestionRefs(chosen, mode === "filtered" && !fixed ? whole : true), [chosen, mode, fixed, whole]);
-  const marks = marksOf(chosen);
-  const suggested = fixed ? minutesForMarks(marks) : mode === "real" && comp ? comp.minutes : mode === "time" ? minutes : minutesForMarks(marks);
-  const timeLimit = ownMinutes ?? suggested;
-  const real = !fixed && mode === "real" && sitting !== "mix" && comp;
+    if (mode === "full") return comp ? newMix(topicPool, comp.marks, questions, seed, mcqMarksFor(rows, comp.code)) : [];
+    if (size === "types") return byType(topicPool, counts, seed);
+    return size === "time" ? byTime(topicPool, minutes, questions, seed) : byMarks(topicPool, marksWanted, questions, seed);
+  }, [fixed, mode, pool, comp, topicPool, questions, seed, rows, size, counts, minutes, marksWanted]);
   const filtered = !fixed && mode === "filtered";
-  const title = fixed ? "Practice set" : filtered ? "Topic questions" : real ? `${comp.label}, ${sitting}` : mode === "real" && comp ? `${comp.label}: a new mix of real questions` : "Practice paper";
-  const options = { title, details: filtered ? poolLabel || "Every question in the bank" : undefined, subject, style, scheme, minutes: timeLimit };
+  const groups = useMemo(() => groupBankQuestionRefs(chosen, filtered ? whole : true), [chosen, filtered, whole]);
+  const marks = marksOf(chosen);
+  const suggested = fixed || filtered ? minutesForMarks(marks)
+    : mode === "full" && comp ? (marks < comp.marks ? Math.round(comp.minutes * marks / comp.marks) : comp.minutes)
+    : size === "time" ? minutes : minutesForMarks(marks);
+  const timeLimit = ownMinutes ?? suggested;
+
+  // Name the paper after what is in it.
+  const kindsOnly = questions === "mcq" ? "Multiple choice only" : questions === "written" ? "Written questions only" : "";
+  const allTopics = pickedRows.length === topics.length;
+  const sameAsComponent = pickedRows.length === compTopics.length && compTopics.every(t => picked.includes(t.key));
+  const topicNames = (ts: { number: string; title: string }[]) => ts.length && ts.length <= 8 ? ts.map(t => `${t.number} ${t.title}`).join(", ") : "";
+  let title: string, details: string[];
+  if (fixed) {
+    title = ["Practice set", topicsPhrase(topicsOf(fixed, topics).map(t => t.number))].filter(Boolean).join(" · ");
+    details = [yearsPhrase(chosen)];
+  } else if (filtered) {
+    const info = filterInfo ?? { topics: [], others: [] };
+    title = [topicsPhrase(info.topics.map(t => t.number)) || "All topics", ...info.others].join(" · ");
+    details = [topicNames(info.topics), yearsPhrase(chosen), pool.length > FILTERED_LIMIT ? `The first ${FILTERED_LIMIT} of ${pool.length} question parts` : ""];
+  } else if (mode === "full" && comp) {
+    title = [`${comp.label}-style paper`, sameAsComponent ? `All ${comp.label} topics` : topicsName(pickedRows, topics), kindsOnly].filter(Boolean).join(" · ");
+    details = [sameAsComponent ? "" : topicNames(pickedRows), `${marks} marks in ${duration(timeLimit)}`, yearsPhrase(chosen)];
+  } else {
+    const lead = size === "types"
+      ? `${list(kinds.filter(k => counts[k.id]).map(k => k.id === "mcq" ? `${counts[k.id]} ${k.name}` : `${counts[k.id]} × ${k.name}`))} questions`
+      : size === "time" ? `${duration(minutes)} paper` : `${marksWanted}-mark paper`;
+    title = [lead, allTopics ? "All topics" : topicsName(pickedRows, topics), size === "types" ? "" : kindsOnly].filter(Boolean).join(" · ");
+    details = [allTopics ? "" : topicNames(pickedRows), yearsPhrase(chosen)];
+  }
+  const options = { title, details: details.filter(Boolean).join(". "), subject, style, scheme, minutes: timeLimit };
   const key = JSON.stringify([chosen.map(q => q.id), options]);
 
   // Rebuild the preview shortly after the choices settle.
@@ -117,8 +171,9 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, poolL
     a.download = fileName(`${subject} ${title}`);
     a.click();
   }
+  const setPicked = (keys: string[]) => (mode === "full" ? setFullTopics : setCustomTopics)(keys);
+  const changed = () => setOwnMinutes(undefined);
 
-  const reshuffle = !fixed && (mode === "time" || mode === "type" || (mode === "real" && sitting === "mix"));
   return <dialog ref={ref} onClose={close} aria-labelledby="make-paper-title"
     className="m-auto h-[94vh] max-h-[94vh] w-[min(80rem,97vw)] overflow-hidden rounded-3xl border border-[var(--bank-border)] bg-[var(--bank-panel)] p-0 text-foreground backdrop:bg-black/60 [--bank-border:#4a3a6e] [--bank-module:#1f0e40] [--bank-panel:#160533] [--bank-selected-border:#5d58e0] [[data-theme=light]_&]:[--bank-border:#b1b6c8] [[data-theme=light]_&]:[--bank-module:#fff] [[data-theme=light]_&]:[--bank-panel:#f8f9fc]">
     <div className="flex h-full flex-col">
@@ -126,56 +181,76 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, poolL
         <span className="grid size-10 place-items-center rounded-xl bg-[var(--bank-selected-border)]/25"><FileText className="size-5" aria-hidden="true" /></span>
         <div className="min-w-0">
           <h2 id="make-paper-title" className="text-xl font-semibold">Make a paper</h2>
-          <p className="truncate text-xs text-secondary">{subject} · {fixed ? `your practice set of ${plural(fixed.length, "question part")}` : `from the ${plural(pool.length, "question")} that match your filters`}</p>
+          <p className="truncate text-xs text-secondary">{subject} · {title}</p>
         </div>
         <button type="button" onClick={close} aria-label="Close" className="ml-auto grid size-10 place-items-center rounded-xl border border-[var(--bank-border)] hover:bg-[var(--bank-module)] focus-visible:outline-2 focus-visible:outline-accent"><X className="size-5" aria-hidden="true" /></button>
       </div>
-      <div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[25rem_minmax(0,1fr)] lg:overflow-hidden">
+      <div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[27rem_minmax(0,1fr)] lg:overflow-hidden">
         <div className="space-y-5 border-[var(--bank-border)] p-5 lg:overflow-y-auto lg:border-r">
           {!fixed && <section className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-brain">1 · Questions</h3>
-            <div role="tablist" aria-label="How to choose questions" className="grid grid-cols-4 rounded-xl border border-[var(--bank-border)] p-1">
-              {([["filtered", "Filtered"], ["real", "Real paper"], ["time", "By time"], ["type", "By type"]] as const).map(([id, text]) =>
-                <button key={id} role="tab" type="button" aria-selected={mode === id} onClick={() => { setMode(id); setOwnMinutes(undefined); }}
+            <h3 className={heading}>1 · Questions</h3>
+            <div role="tablist" aria-label="What to put in the paper" className="grid grid-cols-3 rounded-xl border border-[var(--bank-border)] p-1">
+              {([["filtered", "Filtered"], ["full", "Full paper"], ["custom", "Custom"]] as const).map(([id, text]) =>
+                <button key={id} role="tab" type="button" aria-selected={mode === id} onClick={() => { setMode(id); changed(); }}
                   className="min-h-10 rounded-lg px-2 text-sm font-medium aria-selected:bg-[var(--bank-selected-border)] aria-selected:text-white">{text}</button>)}
             </div>
+
             {mode === "filtered" && <div className="space-y-2 rounded-xl border border-[var(--bank-border)] p-3 text-sm">
-              <p className="font-semibold">Every question that matches your filters</p>
-              <p className="text-secondary">{poolLabel || "No filters chosen, so this is the whole bank."}</p>
+              <p className="font-semibold">Every question that matches your filters on the page</p>
+              <p className="text-secondary">{[filterInfo?.topics.length ? filterInfo.topics.map(t => `${t.number} ${t.title}`).join(", ") : "All topics", ...(filterInfo?.others ?? [])].join(" · ")}</p>
               <p className="text-secondary">{plural(pool.length, "question part")}, in the order shown on the page{whole ? ", grouped into whole questions" : ""}.</p>
               {pool.length > FILTERED_LIMIT && <p className="text-[color:var(--color-diploma)]">Only the first {FILTERED_LIMIT} parts go in the PDF. Narrow the filters to get the rest.</p>}
+              <p className="text-xs text-secondary">To change these, close this and use the filters on the page.</p>
             </div>}
-            {mode === "real" && <>
+
+            {mode === "full" && <>
+              <p className="text-sm text-secondary">A new paper of real questions, with the marks and time of the real one.</p>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Paper">
                 {components.map(c => <button key={c.code} type="button" aria-pressed={comp?.code === c.code} className={`${chip} text-left`}
-                  onClick={() => { setComponent(c.code); setSitting("mix"); setOwnMinutes(undefined); }}>
-                  {c.label} <span className="text-xs text-secondary">{c.marks} marks</span></button>)}
+                  onClick={() => { setComponent(c.code); setFullTopics(undefined); changed(); }}>
+                  {c.label} <span className="text-xs text-secondary">{c.marks} marks · {duration(c.minutes)}</span></button>)}
               </div>
-              <label className="grid gap-1 text-sm font-medium">Which questions
-                <select className={field} value={sitting} onChange={e => { setSitting(e.target.value); setOwnMinutes(undefined); }}>
-                  <option value="mix">A new mix of real questions</option>
-                  {sittings.map(s => <option key={s} value={s}>The real paper: {s}</option>)}
-                </select>
-              </label>
             </>}
-            {mode === "time" && <div className="flex flex-wrap gap-2" role="group" aria-label="Time">
-              {times.map(t => <button key={t} type="button" aria-pressed={minutes === t} className={chip} onClick={() => { setMinutes(t); setOwnMinutes(undefined); }}>{t} min</button>)}
-            </div>}
-            {mode === "type" && <div className="divide-y divide-[var(--bank-border)] rounded-xl border border-[var(--bank-border)]">
-              {kinds.map(k => <Stepper key={k.id} title={k.title} detail={`${available[k.id]} available`} value={counts[k.id]} max={available[k.id]}
-                set={v => setCounts({ ...counts, [k.id]: v })} />)}
-            </div>}
-            {(mode === "time" || (mode === "real" && sitting === "mix")) && <label className="grid gap-1 text-sm font-medium">Question types
-              <select className={field} value={questions} onChange={e => setQuestions(e.target.value as PaperQuestions)}>
+
+            {mode === "custom" && <>
+              <p className="text-sm text-secondary">Can’t do a full paper? Choose how long, how many marks, or how many of each type of question.</p>
+              <div role="radiogroup" aria-label="Paper size" className="grid grid-cols-3 rounded-xl border border-[var(--bank-border)] p-1">
+                {([["time", "Time"], ["marks", "Marks"], ["types", "Question types"]] as const).map(([id, text]) =>
+                  <button key={id} role="radio" type="button" aria-checked={size === id} onClick={() => { setSize(id); changed(); }}
+                    className="min-h-9 rounded-lg px-2 text-sm font-medium aria-checked:bg-[var(--bank-selected-border)]/60">{text}</button>)}
+              </div>
+              {size === "time" && <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Minutes">
+                {times.map(t => <button key={t} type="button" aria-pressed={minutes === t} className={chip} onClick={() => { setMinutes(t); changed(); }}>{duration(t)}</button>)}
+                <label className="flex items-center gap-1.5 text-sm"><input type="number" min={5} max={240} value={minutes} aria-label="Minutes"
+                  onChange={e => { setMinutes(Math.max(5, Math.min(240, Number(e.target.value) || 5))); changed(); }} className={`${field} w-20`} /> min</label>
+              </div>}
+              {size === "marks" && <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Marks">
+                {markSizes.map(m => <button key={m} type="button" aria-pressed={marksWanted === m} className={chip} onClick={() => { setMarksWanted(m); changed(); }}>{m}</button>)}
+                <label className="flex items-center gap-1.5 text-sm"><input type="number" min={1} max={200} value={marksWanted} aria-label="Marks"
+                  onChange={e => { setMarksWanted(Math.max(1, Math.min(200, Number(e.target.value) || 1))); changed(); }} className={`${field} w-20`} /> marks</label>
+              </div>}
+              {size === "types" && <div className="divide-y divide-[var(--bank-border)] rounded-xl border border-[var(--bank-border)]">
+                {kinds.map(k => <Stepper key={k.id} title={k.title} detail={`${available[k.id]} on these topics`} value={Math.min(counts[k.id], available[k.id])} max={available[k.id]}
+                  set={v => { setCounts({ ...counts, [k.id]: v }); changed(); }} />)}
+              </div>}
+            </>}
+
+            {(mode === "full" || (mode === "custom" && size !== "types")) && <label className="grid gap-1 text-sm font-medium">Question types
+              <select className={field} value={questions} onChange={e => { setQuestions(e.target.value as PaperQuestions); changed(); }}>
                 <option value="both">Multiple choice and written</option><option value="written">Written only</option><option value="mcq">Multiple choice only</option>
               </select>
             </label>}
-            {reshuffle && <button type="button" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline" onClick={() => setSeed(newSeed())}>
+
+            {mode !== "filtered" && <TopicPicker topics={topics} rows={rows} picked={picked} set={keys => { setPicked(keys); changed(); }}
+              note={mode === "full" && comp ? `${comp.label} covers the ticked topics. Untick any you haven’t learnt yet, or add others.` : "Questions come from the ticked topics."}
+              reset={mode === "full" && comp ? { label: `${comp.label}’s topics`, keys: compTopics.map(t => t.key) } : undefined} />}
+
+            {mode !== "filtered" && <button type="button" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline" onClick={() => setSeed(newSeed())}>
               <RefreshCw className="size-3.5" aria-hidden="true" /> Pick different questions</button>}
-            <p className="text-xs text-secondary">To change the topics, marks or difficulty, use the filters on the page.</p>
           </section>}
+
           <section className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-brain">{fixed ? "Paper" : "2 · Paper"}</h3>
+            <h3 className={heading}>{fixed ? "Paper" : "2 · Paper"}</h3>
             <div role="radiogroup" aria-label="PDF format" className="grid grid-cols-2 gap-2">
               {([["standard", "Standard", "Questions one after another"], ["exam", "Exam style", "Cover page, a question per page"]] as const).map(([id, name, detail]) =>
                 <button key={id} type="button" role="radio" aria-checked={style === id} onClick={() => setStyle(id)}
@@ -185,14 +260,17 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, poolL
             <label className="flex cursor-pointer items-center justify-between gap-3 text-sm font-medium">Mark scheme at the end
               <input type="checkbox" className="size-5" checked={scheme} onChange={e => setScheme(e.target.checked)} /></label>
             <label className="flex items-center justify-between gap-3 text-sm font-medium">Time allowed
-              <span className="flex items-center gap-2"><input type="number" min={1} max={300} value={timeLimit} aria-label="Minutes"
+              <span className="flex items-center gap-2"><input type="number" min={1} max={300} value={timeLimit} aria-label="Time allowed in minutes"
                 onChange={e => setOwnMinutes(Math.max(1, Math.min(300, Number(e.target.value) || 1)))} className={`${field} w-20`} /> min</span></label>
           </section>
           <section className="rounded-2xl bg-[var(--bank-selected-border)]/15 p-4">
+            <p className="mb-3 text-sm font-semibold">{title}</p>
             <dl className="grid grid-cols-3 text-center">
-              {[[groups.length, "questions"], [marks, "marks"], [timeLimit, "minutes"]].map(([n, w]) =>
+              {[[groups.length, "questions"], [marks, "marks"], [duration(timeLimit), "time"]].map(([n, w]) =>
                 <div key={w}><dt className="sr-only">{w}</dt><dd className="text-2xl font-semibold tabular-nums">{n}</dd><dd className="text-xs text-secondary">{w}</dd></div>)}
             </dl>
+            {mode === "full" && comp && !fixed && marks < comp.marks && chosen.length > 0 &&
+              <p className="mt-3 text-xs text-[color:var(--color-diploma)]">These topics have {marks} of the {comp.marks} marks a full paper needs. Add topics for a full-length paper.</p>}
             <div className="mt-4 grid gap-2">
               <button type="button" disabled={!ready} onClick={download}
                 className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--bank-selected-border)] font-semibold text-white disabled:opacity-40">
@@ -211,7 +289,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, poolL
           </div>
           <div className="relative min-h-0 flex-1">
             {!chosen.length ? <p className="grid h-full place-items-center p-6 text-center text-sm text-secondary">
-              {mode === "type" ? "Add some questions to see your paper." : "No questions match. Try changing the filters on the page."}</p>
+              {filtered ? "No questions match. Try changing the filters on the page." : "No questions yet. Tick some topics or add some questions."}</p>
               : error ? <p className="grid h-full place-items-center p-6 text-center text-sm text-secondary">{error}</p>
               : pdf ? <iframe key={pdf.url} title="Preview of your paper" src={`${pdf.url}#view=FitH`} className="size-full bg-white" />
               : <p className="grid h-full place-items-center text-sm text-secondary"><Loader2 className="size-6 animate-spin" aria-hidden="true" /></p>}
@@ -222,6 +300,50 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, poolL
       </div>
     </div>
   </dialog>;
+}
+
+/** Spec topics grouped by module, each with a tick box and how many questions it has. */
+function TopicPicker({ topics, rows, picked, set, note, reset }: {
+  topics: PaperTopic[]; rows: BankQuestionRef[]; picked: string[]; set: (keys: string[]) => void; note: string;
+  reset?: { label: string; keys: string[] };
+}) {
+  const counts = useMemo(() => new Map(topics.map(t => [t.key, onTopics(rows, [t]).length])), [topics, rows]);
+  const modules = [...new Map(topics.map(t => [t.moduleTitle, topics.filter(o => o.moduleTitle === t.moduleTitle)])).entries()];
+  const has = new Set(picked);
+  const toggle = (keys: string[], on: boolean) => set(on ? [...new Set([...picked, ...keys])] : picked.filter(k => !keys.includes(k)));
+  return <div className="space-y-2">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+      <span className="font-medium">Topics <span className="text-secondary">· {picked.length} of {topics.length}</span></span>
+      <span className="ml-auto flex gap-3 text-xs font-semibold">
+        {reset && <button type="button" className="text-accent hover:underline" onClick={() => set(reset.keys)}>{reset.label}</button>}
+        <button type="button" className="text-accent hover:underline" onClick={() => set(topics.map(t => t.key))}>All</button>
+        <button type="button" className="text-accent hover:underline" onClick={() => set([])}>None</button>
+      </span>
+    </div>
+    <p className="text-xs text-secondary">{note}</p>
+    <div className="divide-y divide-[var(--bank-border)] rounded-xl border border-[var(--bank-border)]">
+      {modules.map(([name, items]) => {
+        const on = items.filter(t => has.has(t.key)).length;
+        return <details key={name} className="group">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-3 py-1.5 text-sm">
+            <input type="checkbox" className="size-4" aria-label={name} checked={on === items.length}
+              ref={el => { if (el) el.indeterminate = on > 0 && on < items.length; }}
+              onClick={e => e.stopPropagation()} onChange={e => toggle(items.map(t => t.key), e.target.checked)} />
+            <span className={`min-w-0 flex-1 font-medium ${on ? "" : "text-secondary"}`}>{items[0].module && !/^module/i.test(name) ? `Module ${items[0].module} · ` : ""}{name}</span>
+            <span className="text-xs text-secondary">{on}/{items.length}</span>
+            <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="space-y-0.5 px-3 pb-2">
+            {items.map(t => <label key={t.key} className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-1 py-1 text-sm ${has.has(t.key) ? "" : "text-secondary"}`}>
+              <input type="checkbox" className="size-4" checked={has.has(t.key)} onChange={e => toggle([t.key], e.target.checked)} />
+              <span className="min-w-0 flex-1"><span className="tabular-nums text-brain">{t.number}</span> {t.title}</span>
+              <span className="text-xs tabular-nums text-secondary">{counts.get(t.key) ?? 0}</span>
+            </label>)}
+          </div>
+        </details>;
+      })}
+    </div>
+  </div>;
 }
 
 function Stepper({ title, detail, value, max, set }: { title: string; detail: string; value: number; max: number; set: (v: number) => void }) {

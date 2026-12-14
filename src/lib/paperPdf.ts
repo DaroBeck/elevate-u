@@ -2,8 +2,9 @@
 // bank's crops: a "standard" layout (questions flowing down the page) or an
 // "exam" layout (a cover page, each question on a new page). Both end with
 // the mark scheme when asked for.
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFImage, type PDFPage } from "pdf-lib";
+import { PDFDocument, StandardFonts, degrees, rgb, type PDFFont, type PDFImage, type PDFPage } from "pdf-lib";
 import type { BankImage, BankQuestionRef } from "./questionBankIndex";
+import { duration } from "./questionBankPaper";
 
 export type PaperStyle = "standard" | "exam";
 export type PaperPdfOptions = {
@@ -161,7 +162,7 @@ export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperP
     out.newPage();
     for (const line of out.wrap(options.title, 17, WIDTH, true)) out.text(line, 17, { bold: true, gap: 4 });
     if (options.details) for (const line of out.wrap(options.details, 10, WIDTH)) out.text(line, 10, { gap: 4 });
-    out.text(`${options.subject} · ${plural(groups.length, "question")} · ${marks} marks · Time allowed: ${options.minutes} minutes`, 9, { color: grey, gap: 16 });
+    out.text(`${options.subject} · ${plural(groups.length, "question")} · ${marks} marks · Time allowed: ${duration(options.minutes)}`, 9, { color: grey, gap: 16 });
   }
 
   plan.forEach((item, n) => {
@@ -205,7 +206,34 @@ export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperP
     const label = options.style === "exam" && i < questionPages - 1 ? `${i + 1}   Turn over` : `${i + 1} / ${total}`;
     page.drawText(label, { x: A4[0] - MARGIN - bold.widthOfTextAtSize(label, 8), y: BOTTOM - 32, size: 8, font: bold, color: ink });
   });
+  await watermark(doc, out.pages);
   return { bytes: await doc.save(), pages: total };
+}
+
+let logoBytes: Promise<ArrayBuffer> | undefined;
+
+/**
+ * The ElevateU logo, tiled faintly over every page (on top of the questions, so
+ * a screenshot of any one question carries it) with the name between the tiles.
+ * Faint enough that every graph and table stays easy to read.
+ */
+async function watermark(doc: PDFDocument, pages: PDFPage[]) {
+  logoBytes ??= fetch("/branding/logo.png").then(r => { if (!r.ok) throw new Error("logo"); return r.arrayBuffer(); });
+  let logo: PDFImage | undefined;
+  try { logo = await doc.embedPng(await logoBytes); } catch { logoBytes = undefined; }
+  const font = await doc.embedFont(StandardFonts.HelveticaBold);
+  const size = 112, gapX = 190, gapY = 165;
+  const height = logo ? size * logo.height / logo.width : 0;
+  for (const page of pages) {
+    for (let row = 0, y = 30; y < A4[1]; row++, y += gapY) {
+      for (let x = (row % 2 ? -50 : 45); x < A4[0]; x += gapX) {
+        if (logo) page.drawImage(logo, { x, y, width: size, height, opacity: 0.06 });
+        page.drawText("ElevateU", {
+          x: x + size + 6, y: y + height + 24, size: 15, font, color: rgb(0.43, 0.25, 0.6), opacity: 0.06, rotate: degrees(28),
+        });
+      }
+    }
+  }
 }
 
 function cover(out: Writer, questions: number, marks: number, options: PaperPdfOptions) {
@@ -213,12 +241,12 @@ function cover(out: Writer, questions: number, marks: number, options: PaperPdfO
   const { page, font, bold } = out;
   const right = A4[0] - MARGIN;
   out.y -= 8;
-  out.text("PRACTICE PAPER", 22, { bold: true, gap: 10 });
-  for (const line of out.wrap(options.subject, 14, WIDTH, true)) out.text(line, 14, { bold: true, gap: 6 });
-  for (const line of out.wrap(options.title, 11, WIDTH)) out.text(line, 11, { gap: 5 });
-  if (options.details) for (const line of out.wrap(options.details, 9, WIDTH)) out.text(line, 9, { color: grey, gap: 4 });
+  for (const line of out.wrap(options.title, 20, WIDTH, true)) out.text(line, 20, { bold: true, gap: 6 });
+  out.y -= 2;
+  for (const line of out.wrap(options.subject, 12, WIDTH, true)) out.text(line, 12, { bold: true, gap: 5 });
+  if (options.details) for (const line of out.wrap(options.details, 9.5, WIDTH)) out.text(line, 9.5, { color: grey, gap: 4 });
   out.y -= 4;
-  out.text(`Time allowed: ${options.minutes} minutes`, 11, { bold: true, gap: 16 });
+  out.text(`Time allowed: ${duration(options.minutes)}`, 11, { bold: true, gap: 16 });
 
   // "You can use" box.
   const boxTop = out.y;

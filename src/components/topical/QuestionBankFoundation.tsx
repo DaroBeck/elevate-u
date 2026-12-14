@@ -318,26 +318,45 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const extraTiers = indexed ? [...new Set(questionRefs.flatMap(q => q.tier ? [q.tier] : []))]
     .filter(t => !activeTiers.some(x => x.id === t)).map(id => ({id,label:id[0].toUpperCase()+id.slice(1)})) : [];
   const showTier = !showLevel && (activeTiers.length + extraTiers.length > 0);
-  const unfilteredGroups = outline?.groups ?? [];
-  const labels = getBankPickerLabels(unfilteredGroups);
+  const unfilteredGroups = useMemo(() => outline?.groups ?? [], [outline]);
+  const labels = useMemo(() => getBankPickerLabels(unfilteredGroups), [unfilteredGroups]);
   const resultTags = getBankResultTags(outline, labels);
-  // The filters in words, for a paper made from these questions.
-  const filterSummary = (() => {
-    const picked = [...resultTags.values()].filter(t => t.ids.length && t.ids.every(id => chosen.has(id)));
-    const topics = picked.filter(t => !picked.some(o => o.ids.length > t.ids.length && t.ids.every(id => o.ids.includes(id))))
-      .map(t => `${t.code} ${t.title}`);
+  // The spec's topics (2.1 Cell structure…) with their leaf codes, for making papers.
+  const paperTopics = useMemo(() => (outline?.groups ?? []).flatMap(group => group.topics.map(topic => {
+    const leaves: BankTopic[] = [];
+    const walk = (t: BankTopic) => t.children?.length ? t.children.forEach(walk) : leaves.push(t);
+    walk(topic);
+    const codes = leaves.flatMap(t => t.displayNumber ? [t.displayNumber] : []);
+    return {
+      key: topic.id, number: labels.topics.get(topic.id)?.number ?? "", title: labels.topics.get(topic.id)?.title ?? topic.title,
+      module: codes[0]?.split(".")[0] ?? "", moduleTitle: labels.sections.get(group.id)?.title ?? group.title,
+      codes, ids: leaves.map(t => t.id),
+    };
+  })).filter(t => t.codes.length), [outline, labels]);
+  // The filters in words, for naming a paper made from these questions.
+  const filterInfo = (() => {
+    const topics: { number: string; title: string }[] = [];
+    for (const t of paperTopics) {
+      if (t.ids.every(id => chosen.has(id))) topics.push({ number: t.number, title: t.title });
+      else for (const id of t.ids) if (chosen.has(id)) {
+        const label = labels.topics.get(id);
+        topics.push({ number: label?.number ?? t.number, title: label?.title ?? t.title });
+      }
+    }
     const named = (items: readonly { id: string; label: string }[], ids: string[]) => items.filter(i => ids.includes(i.id)).map(i => i.label);
-    return [
-      topics.length > 3 ? `${topics.slice(0, 3).join(", ")} and ${topics.length - 3} more topics` : topics.join(", "),
+    const list = (words: string[]) => words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words[0] ?? "";
+    const typeWords = named(bankQuestionTypes, types).map(t => t.replace(/ marks$/, " mark").replace("Multiple choice", "multiple choice"));
+    const others = [
+      typeWords.length > 0 && `Only ${list(typeWords)} questions`,
       examLevel !== "all" && (examLevel === "as-level" ? "AS level" : "A level"),
       schoolYear !== "all" && `Year ${schoolYear}`,
-      paper !== "all" && paperOptions.find(p => p.id === paper)?.label,
-      sitting !== "all" && sitting,
-      named(bankQuestionTypes, types).join(", "),
-      named(difficulty, difficultyChoice).join(", "),
+      paper !== "all" && `${paperOptions.find(p => p.id === paper)?.label} only`,
+      sitting !== "all" && `${sitting} papers only`,
+      difficultyChoice.length > 0 && `${list(named(difficulty, difficultyChoice))} difficulty`,
       ...Object.entries(skillRules).map(([id, rule]) => `${rule === "only" ? "Only" : "No"} ${(skillNames[id] ?? id).toLowerCase()}`),
-      search.trim() && `Search: ${search.trim()}`,
-    ].filter(Boolean).join(" · ");
+      search.trim() && `Matching “${search.trim()}”`,
+    ].filter((x): x is string => Boolean(x));
+    return { topics, others };
   })();
   const groups = bankGroupsForTier(unfilteredGroups, tier).filter(g => g.topics.length)
     .filter(g => schoolYear === "all" || !hasYears || g.topics.some(t => !t.year || t.year === schoolYear));
@@ -489,7 +508,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       </div>
     </section>
     {indexed ? <QuestionBankResults key={matches.length + ":" + (matches[0]?.id ?? "")} matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
-      tags={resultTags} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} filterSummary={filterSummary} />
+      tags={resultTags} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} filterInfo={filterInfo} paperTopics={paperTopics} />
       : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
       <p>No verified question and mark-scheme pairs have been indexed here yet.</p>
       <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>

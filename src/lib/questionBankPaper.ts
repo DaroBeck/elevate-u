@@ -12,6 +12,55 @@ export const emptyTypeCounts: PaperTypeCounts = { mcq: 0, one: 0, short: 0, medi
 // Paper 3 and both AS papers 1 h 30 min.
 const MINUTES: Record<string, number> = { "H420/01": 135, "H420/02": 135, "H420/03": 90, "H020/01": 90, "H020/02": 90 };
 export const MINUTES_PER_MARK = 1.35;
+// Spec modules each component examines (OCR Biology A): Paper 1 modules 1, 2, 3 and 5;
+// Paper 2 modules 1, 2, 4 and 6; Paper 3 all of them; the AS papers modules 1 to 4.
+const MODULES: Record<string, string[]> = {
+  "H420/01": ["1", "2", "3", "5"], "H420/02": ["1", "2", "4", "6"], "H420/03": ["1", "2", "3", "4", "5", "6"],
+  "H020/01": ["1", "2", "3", "4"], "H020/02": ["1", "2", "3", "4"],
+};
+
+/** A spec topic a paper can be built from: its leaf codes are what questions are tagged with. */
+export type PaperTopic = { key: string; number: string; title: string; module: string; moduleTitle: string; codes: string[] };
+
+export function onTopics(rows: BankQuestionRef[], topics: PaperTopic[]) {
+  const codes = new Set(topics.flatMap(t => t.codes));
+  return rows.filter(q => q.codes.some(c => codes.has(c)));
+}
+
+/** The topics a component examines: its spec modules, else the topics its questions are tagged with. */
+export function componentTopics(rows: BankQuestionRef[], code: string, topics: PaperTopic[]) {
+  const modules = MODULES[code];
+  if (modules) return topics.filter(t => modules.includes(t.module));
+  return topics.filter(t => rows.filter(q => q.paperCode === code && q.codes.some(c => t.codes.includes(c))).length >= 3);
+}
+
+/** "2 h 15 min", "45 min". */
+export function duration(minutes: number) {
+  const h = Math.floor(minutes / 60), m = minutes % 60;
+  return h ? `${h} h${m ? ` ${m} min` : ""}` : `${m} min`;
+}
+
+/** "Topic 2.1", "Topics 2.1, 2.3 and 6.1", or a count when there are many. */
+export function topicsPhrase(numbers: string[], max = 6) {
+  const sorted = [...new Set(numbers)].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  if (!sorted.length) return "";
+  if (sorted.length === 1) return `Topic ${sorted[0]}`;
+  if (sorted.length > max) return `${sorted.length} topics (${sorted.slice(0, 3).join(", ")}…)`;
+  return `Topics ${sorted.slice(0, -1).join(", ")} and ${sorted.at(-1)}`;
+}
+
+/** "Questions from the 2019 to 2024 papers". */
+export function yearsPhrase(rows: BankQuestionRef[]) {
+  const years = rows.map(q => q.year).filter(Boolean);
+  if (!years.length) return "";
+  const a = Math.min(...years), z = Math.max(...years);
+  return a === z ? `Questions from the ${a} papers` : `Questions from the ${a} to ${z} papers`;
+}
+
+/** The topics a set of questions comes from. */
+export function topicsOf(rows: BankQuestionRef[], topics: PaperTopic[]) {
+  return topics.filter(t => rows.some(q => q.codes.some(c => t.codes.includes(c))));
+}
 
 export const isMcq = (q: BankQuestionRef) => q.format === "multiple-choice";
 
@@ -114,9 +163,13 @@ export function mcqMarksFor(rows: BankQuestionRef[], code: string) {
 
 /** Questions to fill a time: about one mark per 1.35 minutes, single parts. */
 export function byTime(pool: BankQuestionRef[], minutes: number, questions: PaperQuestions, seed: number) {
-  const target = Math.max(1, Math.floor(minutes / MINUTES_PER_MARK));
-  const share = questions === "both" ? Math.round(target * 0.15) : 0;
-  return newMix(pool, target, questions, seed, share, false);
+  return byMarks(pool, Math.max(1, Math.floor(minutes / MINUTES_PER_MARK)), questions, seed);
+}
+
+/** Single parts to a number of marks, about 15% of them multiple choice when both are wanted. */
+export function byMarks(pool: BankQuestionRef[], marks: number, questions: PaperQuestions, seed: number) {
+  const share = questions === "both" ? Math.round(marks * 0.15) : 0;
+  return newMix(pool, marks, questions, seed, share, false);
 }
 
 /** Set numbers of each kind of question. */
