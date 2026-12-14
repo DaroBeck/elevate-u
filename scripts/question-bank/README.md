@@ -37,4 +37,13 @@ Scanned papers (H420/02 November 2020, whose only copy is a scan) are marked
 that file as its `qp_file`. `split_scanned` then finds question numbers and
 marks tokens as ink in the margins (OCR misses the lone numbers and misreads
 some "[n]"), and part letters from the OCR text.
+
+Shared lead-ins ("Use the information to answer questions 7 and 8.") are shown
+above each question they name. A mark-scheme row that runs over a page keeps
+the text above the next page's first label. Labels that a mark scheme prints
+wrongly (a second "(ii)" for "(iii)", "3(c)(i)" for a single-part "3(c)") are
+mapped by hand in `MS_ALIAS`; the few parts whose wording names no topic
+keyword were read and filed by hand in `TOPIC_OVERRIDES`. Every part has a
+topic and an exact mark-scheme match.
+
 Topic tags, difficulty and skills are ElevateU's estimates, not OCR's.

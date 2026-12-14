@@ -188,6 +188,63 @@ def insert_pages(path, qtext):
     return [(p, content[p][0], content[p][1]) for p in pages]
 
 
+LEADIN_SKIP = re.compile(r"SECTION [AB]|Answer all|You should spend|put the letter|Turn over|BLANK PAGE|END OF|©|"
+                         r"ADDITIONAL ANSWER|DO NOT WRITE|answer space|\.{6}")
+# Lead-ins that name no questions but serve more than the next one, read by hand.
+LEADIN_ALSO = {("H420/01", "June 2025", "7"): ["8"]}
+
+
+def lead_ins(doc, parts, paper):
+    """Shared lead-ins: text between one question's last mark and the next question's number.
+
+    Returns {question: [(start, end)]} for the questions each lead-in serves:
+    those it names ("Use the diagram to answer questions 14 and 15"), else the next one.
+    """
+    out, prev, seen = {}, None, set()
+    for x in parts:
+        if x["q"] in seen:
+            prev = x["end"]
+            continue
+        seen.add(x["q"])
+        if prev:
+            start = (prev[0], prev[1] + 2)
+            text = ocr_split.part_text(doc, ocr_split.regions(doc, start, x["qStart"], pad_top=0, pad_bottom=-2))
+            lines = [l for l in re.split(r"\s{2,}|\n", text) if l.strip() and not LEADIN_SKIP.search(l)]
+            m = re.search(r"questions?\s+(\d+)\s*(and|to|-|–)\s*(\d+)", text, re.I)
+            named = bool(m) and int(m.group(1)) == int(x["q"])
+            # a scan's OCR text is too rough to trust a lead-in that names no questions
+            if named or (not paper.get("scanned") and len(" ".join(lines)) > 25):
+                if named:
+                    a, z = int(m.group(1)), int(m.group(3))
+                    targets = [str(n) for n in range(a, z + 1)] if m.group(2) != "and" else [str(a), str(z)]
+                else:
+                    targets = [x["q"]] + LEADIN_ALSO.get((paper["code"], paper["session"], x["q"]), [])
+                for q in targets:
+                    out.setdefault(q, []).append((start, x["qStart"]))
+        prev = x["end"]
+    return out
+
+
+# Parts whose wording names no topic keyword, filed by reading the question.
+TOPIC_OVERRIDES = {
+    ("H420/02", "June 2024", "9"): ["3.1.1.1"],                # SA:VOL of a 4 cm cube
+    ("H420/02", "November 2021", "8"): ["4.1.1.4"],            # how many people have lupus (autoimmune)
+    ("H420/01", "November 2020", "9"): ["4.2.2.3"],            # reading a Spearman's rank result
+    ("H420/01", "June 2018", "9"): ["3.1.1.3"],                # peak expiratory flow graph
+    ("H420/02", "Practice paper set 2", "5"): ["2.1.4.2"],     # energy graph of an enzyme-controlled reaction
+}
+
+# Mark-scheme rows whose printed label disagrees with the question paper (read by
+# hand): (scheme label, which of its rows) -> the question paper's reference.
+MS_ALIAS = {
+    ("H020/01", "November 2021"): {("23(a)(ii)", 1): "23(a)(iii)"},   # "(ii)" printed twice
+    ("H020/02", "November 2020"): {("3(c)(i)", 0): "3(c)"},
+    ("H020/02", "June 2017"): {("2(a)", 0): "2"},                     # the paper prints no "(a)"
+    ("H420/02", "Practice paper set 2"): {("16(b)(i)", 0): "16(b)", ("18(c)(i)", 0): "18(c)",
+                                          ("21(b)(iii)", 0): "21(b)"},
+}
+
+
 def build(papers):
     out = []
     for p in papers:
@@ -197,6 +254,12 @@ def build(papers):
             print("skipped (no text layer or no parts):", p["code"], p["session"], file=sys.stderr)
             continue
         md, ms = ocr_split.split_scheme(p["ms_file"])
+        for (k, n), to in MS_ALIAS.get((p["code"], p["session"]), {}).items():
+            if k in ms and len(ms[k]) > n:
+                ms[to] = ms[k][n:n + 1] if n else ms.pop(k)
+                if n:
+                    del ms[k][n]
+        shared = lead_ins(doc, parts, p)
         allowed = PAPER_MODULES[p["code"]]
         # Whole-question text, to steady the tagging of short parts.
         qtexts = {}
@@ -214,7 +277,8 @@ def build(papers):
             q_ms[x["q"]] = q_ms.get(x["q"], "") + " " + ocr_split.part_text(md, rows) if rows else q_ms.get(x["q"], "")
         for x in parts:
             own = ocr_split.regions(doc, x["start"], x["end"])
-            stems = [r for a, b in x["stems"] for r in ocr_split.regions(doc, a, b, pad_bottom=-2)]
+            stems = ([r for a, b in shared.get(x["q"], []) for r in ocr_split.regions(doc, a, b, pad_top=0, pad_bottom=-2)]
+                     + [r for a, b in x["stems"] for r in ocr_split.regions(doc, a, b, pad_bottom=-2)])
             own_text = ocr_split.part_text(doc, own)
             stem_text = ocr_split.part_text(doc, stems)
             rows = ocr_split.scheme_rows_for(ms, x["ref"])
@@ -226,7 +290,7 @@ def build(papers):
             scores = combine((topic_scores(own_text, allowed), 1.6), (topic_scores(stem_text, allowed), 0.5),
                              (topic_scores(ms_text, allowed), 0.8), (topic_scores(qtexts[x["q"]], allowed), 0.25),
                              (topic_scores(q_ms[x["q"]], allowed), 0.1))
-            codes = pick(scores)
+            codes = TOPIC_OVERRIDES.get((p["code"], p["session"], x["ref"])) or pick(scores)
             skills = classify_skills(stem_text + " " + own_text, own_text, ms_text)
             if "practical" in skills:
                 codes = codes + practical_codes(own_text)
