@@ -1,6 +1,9 @@
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import { StudentHub } from "@/components/hub/StudentHub";
+import { canopyIdPattern } from "@/lib/canopy";
+import { canopyPreviewEnabled } from "@/lib/canopyConfig";
+import { isDatabaseConfigured } from "@/lib/prisma";
 import { isClerkConfigured } from "@/lib/clerk";
 import { parseSelections, subjectChangeStatus } from "@/lib/onboarding";
 import { levelLabels } from "@/lib/subjects";
@@ -25,6 +28,6 @@ export default async function HubPage({searchParams}: {searchParams: Promise<Rec
   const serverTime = Date.now();
   const updatedAt = user?.publicMetadata?.subjectsUpdatedAt;
   const status = subjectChangeStatus(typeof updatedAt === "number" ? updatedAt : undefined);
-  return <StudentHub userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
+  return <StudentHub canopyPreview={canopyPreviewEnabled()} canopyAvailable={isClerkConfigured && isDatabaseConfigured} canopyRoom={typeof params.room === "string" && canopyIdPattern.test(params.room) ? params.room : undefined} userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
     view={typeof params.view === "string" ? params.view : undefined} initialDay={initialDay} initialReview={typeof params.review==="string"&&/^[a-zA-Z0-9-]{1,80}$/.test(params.review)?params.review:undefined} serverTime={serverTime} accountChangeAt={status.locked ? status.nextChangeAt ?? undefined : undefined} />;
 }

@@ -1,0 +1,32 @@
+export const canopyDurations = [15, 25, 45] as const;
+export const canopyInvitePattern = /^[a-f0-9]{24}$/;
+export const canopyIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+export type TimerAction = "start" | "pause" | "resume" | "finish";
+export type CanopyTimer = { status: "ready" | "running" | "paused" | "finished"; remainingMs: number; deadline: number | null };
+export type CanopyRoom = CanopyTimer & {
+  id: string; name: string; host: boolean; durationMs: number; members: {seat: number; you: boolean}[];
+};
+export type CanopyListItem = Pick<CanopyRoom, "id" | "name" | "status">;
+
+export function remainingTime(timer: CanopyTimer, now: number) {
+  return timer.status === "running" && timer.deadline !== null ? Math.max(0, timer.deadline - now) : timer.remainingMs;
+}
+
+export function visibleTimer(timer: CanopyTimer, now: number): CanopyTimer {
+  return timer.status === "running" && remainingTime(timer, now) === 0
+    ? { status: "finished", remainingMs: 0, deadline: null } : timer;
+}
+
+export function transitionTimer(timer: CanopyTimer, action: TimerAction, now: number): CanopyTimer | null {
+  const t = visibleTimer(timer, now);
+  if ((action === "start" && t.status === "ready") || (action === "resume" && t.status === "paused")) {
+    return { status: "running", remainingMs: t.remainingMs, deadline: now + t.remainingMs };
+  }
+  if (action === "pause" && t.status === "running") {
+    return { status: "paused", remainingMs: remainingTime(t, now), deadline: null };
+  }
+  if (action === "finish" && (t.status === "running" || t.status === "paused")) {
+    return { status: "finished", remainingMs: remainingTime(t, now), deadline: null };
+  }
+  return null;
+}

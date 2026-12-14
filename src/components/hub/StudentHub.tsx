@@ -3,7 +3,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, CalendarCheck, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Play, Plus, Sprout, Sun, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, CalendarCheck, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Play, Plus, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { activityOverview, activityYear, dayKey, formatStudyTime } from "@/lib/hubActivity";
@@ -16,6 +16,7 @@ import { ExamRunway, RunwayTeaser } from "./ExamRunway";
 import { QuickRevision } from "./QuickRevision";
 import { PaperScoreTrends } from "./PaperScoreTrends";
 import { PaperRetries } from "./PaperRetries";
+import { Canopy } from "@/components/canopy/Canopy";
 import { FocusTimer } from "./FocusTimer";
 import { StudyPlanner, usePlannerEntries } from "./StudyPlanner";
 import { useSubjectPaperProgress } from "./paperProgressStorage";
@@ -28,7 +29,7 @@ const sections = [
   ["today", "Today", Sun], ["daily", "Daily Challenge", Trophy], ["subjects", "My Subjects", BookOpen], ["practice", "Practice", Pencil],
   ["plan", "Plan", CalendarDays], ["exams", "Exams", CalendarCheck], ["papers", "Papers", FileText], ["cards", "Flashcards", Layers],
   ["mistakes", "Mistake Bank", NotebookPen], ["progress", "Progress", BarChart3], ["garden", "Garden", Sprout],
-  ["lab", "Lab", FlaskConical],
+  ["lab", "Lab", FlaskConical], ["canopy", "Canopy", Trees],
 ] as const;
 type Section = typeof sections[number][0];
 const hubLink = (part: Section) => part === "today" ? "/hub" : `/hub?view=${part}`;
@@ -146,9 +147,9 @@ function SubjectLinks({ view, subjects, progress, onAdd }: { view: "practice" | 
   </section>;
 }
 
-export function StudentHub({ firstName, userId, accountSubjects, view, initialDay, initialReview, serverTime, accountChangeAt }: { firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; serverTime: number; accountChangeAt?: number }) {
+export function StudentHub({ firstName, userId, accountSubjects, view, initialDay, initialReview, serverTime, accountChangeAt, canopyPreview, canopyAvailable, canopyRoom }: { firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; serverTime: number; accountChangeAt?: number; canopyPreview?: boolean; canopyAvailable?: boolean; canopyRoom?: string }) {
   const router = useRouter();
-  const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
+  const current: Section = sections.some(([id]) => id === view && (id !== "canopy" || canopyPreview)) ? view as Section : "today";
   const workspace = useStudy();
   const time = useHubActivity();
   const entries = usePlannerEntries(userId);
@@ -178,14 +179,14 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
       <aside className="hub-card min-w-0 px-2 py-3 lg:sticky lg:top-34 lg:p-3">
         <p className="px-2 pb-2 text-[11px] font-bold uppercase tracking-[.2em] text-secondary">Student Hub</p>
         <nav aria-label="Student Hub" className="flex gap-1 overflow-x-auto px-1 pb-1 lg:grid lg:grid-cols-1 lg:overflow-visible lg:px-0 lg:pb-0">
-          {sections.map(([id,label,Icon]) => <Link key={id} href={hubLink(id)} scroll={false} aria-current={current === id ? "page" : undefined} className="hub-nav shrink-0 whitespace-nowrap lg:whitespace-normal">
+          {sections.filter(([id])=>id!=="canopy" || canopyPreview).map(([id,label,Icon]) => <Link key={id} href={hubLink(id)} scroll={false} aria-current={current === id ? "page" : undefined} className="hub-nav shrink-0 whitespace-nowrap lg:whitespace-normal">
             <Icon className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0">{label}</span>{id === "lab" && <span className="ml-auto text-[9px] uppercase text-secondary">Soon</span>}
           </Link>)}
         </nav>
         <p className="mt-4 hidden border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary lg:block">Activity and the planner are saved on this browser.</p>
       </aside>
       <div className="min-w-0">
-        {current === "today" ? <div className="space-y-4">
+        {current === "canopy" ? <Canopy signedIn={userId!=="visitor"} available={Boolean(canopyAvailable)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
           <section className="hub-hero" aria-labelledby="hub-resume">
             <HeroIllustration />
             <div className="relative z-10 max-w-[36rem]">
