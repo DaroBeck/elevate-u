@@ -40,7 +40,7 @@ function ClerkCanopy({ initialRoom }: { initialRoom?:string }) {
 function CanopyWorkspace({ status, initialRoom, getToken }: {
   status: "unavailable" | "loading" | "signed-out" | "signed-in";
   initialRoom?:string;
-  getToken?: () => Promise<string | null>;
+  getToken?: (options?: {skipCache?:boolean}) => Promise<string | null>;
 }) {
   const signedIn = status === "signed-in";
   const [id,setId]=useState(initialRoom);
@@ -90,9 +90,20 @@ function CanopyWorkspace({ status, initialRoom, getToken }: {
     if (!token) throw new Error("Canopy couldn’t connect to your sign-in. Try again in a moment.");
     const headers = new Headers(init.headers);
     headers.set("Authorization", "Bearer " + token);
-    const raw = await fetch("/api/canopy" + suffix, {...init, headers, cache:"no-store", redirect:"error"});
-    if (raw.status === 401) throw new Error("Canopy couldn’t verify your sign-in. Try again or refresh this page.");
-    return raw;
+    const send = () => fetch("/api/canopy" + suffix, {...init, headers, cache:"no-store", redirect:"error"});
+    let raw = await send();
+    if (raw.status !== 401) return raw;
+
+    // A preview session can outlive its cached token; renew it once, then stop.
+    const fresh = await getToken?.({skipCache:true});
+    if (fresh && fresh !== token) {
+      headers.set("Authorization","Bearer " + fresh);
+      raw = await send();
+      if (raw.status !== 401) return raw;
+    }
+    const info: {supportCode?:string} = await raw.json().catch(()=>({}));
+    const support = info.supportCode ? " (" + info.supportCode + ")" : "";
+    throw new Error("Canopy couldn’t verify your sign-in. Try again or refresh this page." + support);
   },[getToken]);
 
   const load=useCallback(async(signal:AbortSignal)=>{

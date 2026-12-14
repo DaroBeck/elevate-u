@@ -15,6 +15,14 @@ type RoomRow = Omit<CanopyTimer,"deadline"> & { id: string; ownerId: string; nam
 const hash = (token: string) => createHash("sha256").update(token).digest("hex");
 const respond = (data: object, status = 200) => NextResponse.json({ ...data, serverTime: Date.now() }, {status, headers: {"Cache-Control":"private, no-store"}});
 const error = (message: string, status: number) => respond({error: message}, status);
+function signInRequired(req: Request) {
+  const clerkReason = req.headers.get("x-clerk-auth-reason") ?? "";
+  // Preview support code only: never return request headers, tokens or Clerk's error message.
+  const supportCode = /^((session-)?token-|jwk-|secret-key-|client-uat-|dev-browser-|active-organization-)[a-z-]{1,80}$/.test(clerkReason)
+    ? clerkReason : (req.headers.has("authorization") ? "session-rejected" : "session-header-missing");
+  return respond({error:"Sign in to use Canopy.", supportCode},401);
+}
+
 const missing = () => error("That room or invite is no longer available.",404);
 const canRun = () => canopyPreviewEnabled() && isClerkConfigured && isDatabaseConfigured;
 const asTimer = (row: RoomRow): CanopyTimer => ({ status: row.status, remainingMs: row.remainingMs, deadline: row.deadline?.getTime() ?? null });
@@ -35,7 +43,7 @@ async function memberRoom(db: Db, id: string, userId: string): Promise<CanopyRoo
 export async function GET(req: Request) {
   if (!canRun()) return error("Canopy is unavailable on this deployment.",503);
   const {userId} = await auth();
-  if (!userId) return error("Sign in to use Canopy.",401);
+  if (!userId) return signInRequired(req);
   const id = new URL(req.url).searchParams.get("room");
   try {
     if (id !== null) {
@@ -57,7 +65,7 @@ export async function POST(req: Request) {
     return error("Use Canopy from ElevateU.",403);
   }
   const {userId} = await auth();
-  if (!userId) return error("Sign in to use Canopy.",401);
+  if (!userId) return signInRequired(req);
   let payload: Record<string, unknown>;
   try {
     const raw = await req.text();
