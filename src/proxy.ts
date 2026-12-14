@@ -1,5 +1,6 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server";
+import { canopyPreviewIssuer } from "@/lib/canopyPreviewAuthConfig";
 import { isClerkConfigured } from "@/lib/clerk";
 
 const isProtectedRoute = createRouteMatcher([
@@ -13,7 +14,11 @@ const middleware = isClerkConfigured
     })
   : () => NextResponse.next();
 
-export default middleware;
+export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  // This exact preview API route verifies Clerk session tokens independently.
+  if (request.nextUrl.pathname === "/api/canopy" && canopyPreviewIssuer()) return NextResponse.next();
+  return middleware(request, event);
+}
 
 export const config = {
   matcher: [
