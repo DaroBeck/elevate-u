@@ -109,9 +109,11 @@ type Props = {
   picked: ReadonlySet<string>;
   selectTag: (tag: BankResultTag) => void;
   subject?: string;
+  /** The page's filters in words, for the paper's title page. */
+  filterSummary?: string;
 };
 
-export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper" }: Props) {
+export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper", filterSummary }: Props) {
   const saved = useSavedQuestionRefs();
   const scores = useQuestionScores();
   const [progressFilter, setProgressFilter] = useState("all");
@@ -263,7 +265,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         </div>
       </details>
     </div>
-    {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} fixed={paperSet}
+    {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} whole={whole} poolLabel={filterSummary} fixed={paperSet}
       practise={(chosen, minutes) => start(chosen, minutes ?? false)} />}
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
       <span>{pictured ? "Questions © OCR, from published past papers · Topics and difficulty are ElevateU’s own tagging"

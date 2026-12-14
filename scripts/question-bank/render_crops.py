@@ -7,7 +7,8 @@ full text width, trimmed of white margins and saved once, named by a hash of
 its source and coordinates. The parts file is rewritten with, for each
 region list, the strips' keys and pixel sizes ("stem", "own", "scheme").
 A multiple-choice answer's scheme strip gets the table's header row above it
-and is cut after its last filled column (answer_crop).
+and is cut after its last filled column (answer_crop). Strips on a page that
+redraw_figures.py changed (the paper's "redrawn" pages) get a key of their own.
 """
 import hashlib
 import io
@@ -164,7 +165,9 @@ def main(parts_path, out_dir, prefix):
             out = []
             answer = kind == "scheme" and part.get("format") == "multiple-choice"
             for region in part.get(field, []):
-                key = hashlib.sha1((f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}" + ("|answer" if answer else "")).encode()).hexdigest()[:16]
+                redrawn = paper.get("redrawn") if kind in ("stem", "own") else None
+                rev = f"|{redrawn['rev']}" if redrawn and region[0] in redrawn["pages"] else ""
+                key = hashlib.sha1((f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}" + ("|answer" if answer else "") + rev).encode()).hexdigest()[:16]
                 file = os.path.join(out_dir, key + ".webp")
                 size_file = file + ".size"
                 if os.path.exists(size_file):

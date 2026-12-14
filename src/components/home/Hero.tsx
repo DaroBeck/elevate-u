@@ -7,7 +7,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(60% 60% at 50% 0%, rgba(75,70,214,0.22) 0%, rgba(0,0,48,0) 70%), radial-gradient(40% 45% at 85% 90%, rgba(234,140,168,0.14) 0%, rgba(0,0,48,0) 70%), radial-gradient(45% 50% at 10% 80%, rgba(22,5,51,0.9) 0%, rgba(0,0,48,0) 70%)",
+            "radial-gradient(60% 60% at 50% 0%, rgba(75,70,214,0.22) 0%, rgba(0,0,48,0) 70%), radial-gradient(45% 50% at 10% 80%, rgba(22,5,51,0.9) 0%, rgba(0,0,48,0) 70%)",
         }}
         aria-hidden="true"
       />

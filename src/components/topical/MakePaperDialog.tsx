@@ -18,22 +18,28 @@ const chip = "min-h-10 rounded-xl border border-[var(--bank-border)] px-3 text-s
 const field = "min-h-10 rounded-xl border border-[var(--bank-border)] bg-[var(--bank-panel)] px-3 text-sm focus-visible:outline-2 focus-visible:outline-accent";
 const plural = (n: number, w: string) => `${n.toLocaleString("en-GB")} ${w}${n === 1 ? "" : "s"}`;
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
+/** Most question parts a filtered paper takes, so the PDF stays a sensible size. */
+const FILTERED_LIMIT = 150;
 const fileName = (title: string) => `${title.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")}.pdf`;
 
-type Mode = "real" | "time" | "type";
+type Mode = "filtered" | "real" | "time" | "type";
 type Props = {
   open: boolean; close: () => void; subject: string;
   /** The questions that match the page's filters. */
   pool: BankQuestionRef[];
   rows: BankQuestionRef[];
+  /** Whether the page shows whole questions rather than each part. */
+  whole: boolean;
+  /** The page's filters in words, e.g. "2.1.1 Cell structure · 6–9 marks". */
+  poolLabel?: string;
   /** A fixed set of questions (the practice set): only the paper options are shown. */
   fixed?: BankQuestionRef[];
   practise: (rows: BankQuestionRef[], minutes?: number) => void;
 };
 
-export function MakePaperDialog({ open, close, subject, pool, rows, fixed, practise }: Props) {
+export function MakePaperDialog({ open, close, subject, pool, rows, whole, poolLabel, fixed, practise }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [mode, setMode] = useState<Mode>("real");
+  const [mode, setMode] = useState<Mode>("filtered");
   const [component, setComponent] = useState("");
   const [sitting, setSitting] = useState("mix");
   const [questions, setQuestions] = useState<PaperQuestions>("both");
@@ -62,6 +68,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, fixed, pract
 
   const chosen = useMemo(() => {
     if (fixed) return fixed;
+    if (mode === "filtered") return pool.slice(0, FILTERED_LIMIT);
     if (mode === "real") {
       if (!comp) return [];
       if (sitting !== "mix") return realPaper(rows, comp.code, sitting);
@@ -70,13 +77,14 @@ export function MakePaperDialog({ open, close, subject, pool, rows, fixed, pract
     if (mode === "time") return byTime(pool, minutes, questions, seed);
     return byType(pool, counts, seed);
   }, [fixed, mode, comp, sitting, questions, seed, minutes, counts, rows, pool]);
-  const groups = useMemo(() => groupBankQuestionRefs(chosen, true), [chosen]);
+  const groups = useMemo(() => groupBankQuestionRefs(chosen, mode === "filtered" && !fixed ? whole : true), [chosen, mode, fixed, whole]);
   const marks = marksOf(chosen);
   const suggested = fixed ? minutesForMarks(marks) : mode === "real" && comp ? comp.minutes : mode === "time" ? minutes : minutesForMarks(marks);
   const timeLimit = ownMinutes ?? suggested;
   const real = !fixed && mode === "real" && sitting !== "mix" && comp;
-  const title = fixed ? "Practice set" : real ? `${comp.label}, ${sitting}` : mode === "real" && comp ? `${comp.label}: a new mix of real questions` : "Practice paper";
-  const options = { title, subject, style, scheme, minutes: timeLimit };
+  const filtered = !fixed && mode === "filtered";
+  const title = fixed ? "Practice set" : filtered ? "Topic questions" : real ? `${comp.label}, ${sitting}` : mode === "real" && comp ? `${comp.label}: a new mix of real questions` : "Practice paper";
+  const options = { title, details: filtered ? poolLabel || "Every question in the bank" : undefined, subject, style, scheme, minutes: timeLimit };
   const key = JSON.stringify([chosen.map(q => q.id), options]);
 
   // Rebuild the preview shortly after the choices settle.
@@ -110,7 +118,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, fixed, pract
     a.click();
   }
 
-  const reshuffle = !fixed && (mode === "time" || mode === "type" || sitting === "mix");
+  const reshuffle = !fixed && (mode === "time" || mode === "type" || (mode === "real" && sitting === "mix"));
   return <dialog ref={ref} onClose={close} aria-labelledby="make-paper-title"
     className="m-auto h-[94vh] max-h-[94vh] w-[min(80rem,97vw)] overflow-hidden rounded-3xl border border-[var(--bank-border)] bg-[var(--bank-panel)] p-0 text-foreground backdrop:bg-black/60 [--bank-border:#4a3a6e] [--bank-module:#1f0e40] [--bank-panel:#160533] [--bank-selected-border:#5d58e0] [[data-theme=light]_&]:[--bank-border:#b1b6c8] [[data-theme=light]_&]:[--bank-module:#fff] [[data-theme=light]_&]:[--bank-panel:#f8f9fc]">
     <div className="flex h-full flex-col">
@@ -126,11 +134,17 @@ export function MakePaperDialog({ open, close, subject, pool, rows, fixed, pract
         <div className="space-y-5 border-[var(--bank-border)] p-5 lg:overflow-y-auto lg:border-r">
           {!fixed && <section className="space-y-3">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-brain">1 · Questions</h3>
-            <div role="tablist" aria-label="How to choose questions" className="grid grid-cols-3 rounded-xl border border-[var(--bank-border)] p-1">
-              {([["real", "Real paper"], ["time", "By time"], ["type", "By type"]] as const).map(([id, text]) =>
+            <div role="tablist" aria-label="How to choose questions" className="grid grid-cols-4 rounded-xl border border-[var(--bank-border)] p-1">
+              {([["filtered", "Filtered"], ["real", "Real paper"], ["time", "By time"], ["type", "By type"]] as const).map(([id, text]) =>
                 <button key={id} role="tab" type="button" aria-selected={mode === id} onClick={() => { setMode(id); setOwnMinutes(undefined); }}
                   className="min-h-10 rounded-lg px-2 text-sm font-medium aria-selected:bg-[var(--bank-selected-border)] aria-selected:text-white">{text}</button>)}
             </div>
+            {mode === "filtered" && <div className="space-y-2 rounded-xl border border-[var(--bank-border)] p-3 text-sm">
+              <p className="font-semibold">Every question that matches your filters</p>
+              <p className="text-secondary">{poolLabel || "No filters chosen, so this is the whole bank."}</p>
+              <p className="text-secondary">{plural(pool.length, "question part")}, in the order shown on the page{whole ? ", grouped into whole questions" : ""}.</p>
+              {pool.length > FILTERED_LIMIT && <p className="text-[color:var(--color-diploma)]">Only the first {FILTERED_LIMIT} parts go in the PDF. Narrow the filters to get the rest.</p>}
+            </div>}
             {mode === "real" && <>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Paper">
                 {components.map(c => <button key={c.code} type="button" aria-pressed={comp?.code === c.code} className={`${chip} text-left`}
@@ -158,7 +172,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, fixed, pract
             </label>}
             {reshuffle && <button type="button" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline" onClick={() => setSeed(newSeed())}>
               <RefreshCw className="size-3.5" aria-hidden="true" /> Pick different questions</button>}
-            <p className="text-xs text-secondary">To narrow the topics or difficulty, use the filters on the page.</p>
+            <p className="text-xs text-secondary">To change the topics, marks or difficulty, use the filters on the page.</p>
           </section>}
           <section className="space-y-3">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-brain">{fixed ? "Paper" : "2 · Paper"}</h3>
