@@ -186,7 +186,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
         <p className="mt-4 hidden border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary lg:block">Activity and the planner are saved on this browser.</p>
       </aside>
       <div className="min-w-0">
-        {current === "canopy" ? <Canopy available={Boolean(canopyAvailable)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
+        {current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
           <section className="hub-hero" aria-labelledby="hub-resume">
             <HeroIllustration />
             <div className="relative z-10 max-w-[36rem]">

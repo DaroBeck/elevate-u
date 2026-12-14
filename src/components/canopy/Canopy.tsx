@@ -1,5 +1,7 @@
 "use client";
 
+import { CanopyStudy } from "./CanopyStudy";
+import type { StudySubject } from "@/lib/studyWorkspace";
 import { SignInButton, useAuth } from "@clerk/nextjs";
 import { Check, Clock, Link2, LockKeyhole, Sprout, Trees, Users } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
@@ -25,25 +27,27 @@ function storage(key:string,value?:string) {
   } catch { /* allow browsers that disable storage */ }
 }
 
-export function Canopy({ available, initialRoom }: { available:boolean; initialRoom?:string }) {
+export function Canopy({ available, initialRoom, subjects }: { available:boolean; initialRoom?:string; subjects:StudySubject[] }) {
   if (!available) return <CanopyWorkspace initialRoom={initialRoom} status="unavailable" />;
-  return <ClerkCanopy initialRoom={initialRoom} />;
+  return <ClerkCanopy initialRoom={initialRoom} subjects={subjects} />;
 }
 
-function ClerkCanopy({ initialRoom }: { initialRoom?:string }) {
+function ClerkCanopy({ initialRoom, subjects }: { initialRoom?:string; subjects:StudySubject[] }) {
   // Use the same live Clerk session as the header, not a value captured when the Hub rendered.
   const { isLoaded, isSignedIn, userId, getToken } = useAuth();
   const status = !isLoaded ? "loading" : isSignedIn ? "signed-in" : "signed-out";
-  return <CanopyWorkspace key={userId ?? "guest"} initialRoom={initialRoom} status={status} getToken={getToken} />;
+  return <CanopyWorkspace key={userId ?? "guest"} initialRoom={initialRoom} status={status} getToken={getToken} subjects={subjects} />;
 }
 
-function CanopyWorkspace({ status, initialRoom, getToken }: {
+function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
   status: "unavailable" | "loading" | "signed-out" | "signed-in";
   initialRoom?:string;
+  subjects?:StudySubject[];
   getToken?: (options?: {skipCache?:boolean}) => Promise<string | null>;
 }) {
   const signedIn = status === "signed-in";
   const [id,setId]=useState(initialRoom);
+  const [groupView,setGroupView]=useState<"board"|"log"|"timer"|"members">("board");
   const [room,setRoom]=useState<CanopyRoom>();
   const [rooms,setRooms]=useState<CanopyListItem[]>();
   const [name,setName]=useState("");
@@ -64,6 +68,7 @@ function CanopyWorkspace({ status, initialRoom, getToken }: {
     revision.current++;
     guardedId.current=next;
     setId(next);
+    setGroupView("board");
     setInvite(next ? storage("canopy-invite:"+next) || "" : "");
     setRoom(undefined);
     setNetwork("");
@@ -193,7 +198,7 @@ function CanopyWorkspace({ status, initialRoom, getToken }: {
       <div className="relative z-10 max-w-xl">
         <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[.18em] text-secondary"><LockKeyhole className="size-3.5" aria-hidden="true"/>Private preview</p>
         <h2 id="canopy-title" className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Canopy</h2>
-        <p className="mt-2 max-w-[32ch] text-sm leading-relaxed text-secondary sm:max-w-md">Study with friends. Start one timer and grow a shared garden, one focus session at a time.</p>
+        <p className="mt-2 max-w-[32ch] text-sm leading-relaxed text-secondary sm:max-w-md">Make a study group, log what you work on, and drop in whenever you’re ready to focus.</p>
       </div>
       <Trees aria-hidden="true" className="absolute bottom-3 right-3 size-20 text-emerald-400 opacity-20 sm:bottom-4 sm:right-8 sm:size-28"/>
     </header>
@@ -207,10 +212,24 @@ function CanopyWorkspace({ status, initialRoom, getToken }: {
         {problem && <p className="hub-card p-4 text-sm" role="alert">{problem}</p>}
         {notice && <p className="text-sm font-semibold" role="status">{notice}</p>}
         {id ? <div className="space-y-3">
-          <button className={button} onClick={()=>openRoom()} disabled={busy}>← Your rooms</button>
-          {room && timer ? <div className="grid gap-3 xl:grid-cols-[1fr_.72fr]">
+          <button className={button} onClick={()=>openRoom()} disabled={busy}>← Your groups</button>
+          {room && timer ? <>
+            <header className="hub-card p-4 sm:p-5">
+              <p className="text-xs font-semibold text-secondary">INVITE-ONLY STUDY GROUP</p>
+              <h3 className="mt-1 break-words text-2xl font-bold">{room.name}</h3>
+              <nav className="mt-3 flex flex-wrap gap-2" aria-label="Study group sections">
+                {([["board","Activity"],["log","My study"],["timer","Shared timer"],["members","Members & invite"]] as const).map(([key,title])=><button type="button" key={key} className={button+(groupView===key?" border-emerald-500/60 bg-emerald-500/10":"")} aria-pressed={groupView===key} onClick={()=>setGroupView(key)}>{title}</button>)}
+              </nav>
+            </header>
+            {groupView==="board"&&<div className="hub-card flex flex-wrap items-center justify-between gap-3 p-4">
+              <div><h4 className="font-semibold">{timer.status==="running"?"A shared session is running":"Drop in and study at your pace"}</h4>
+                <p className="text-sm text-secondary">{timer.status==="running"?"Join the countdown, or track your own study time.":"No countdown or scheduled start. Your own stopwatch tracks your time."}</p></div>
+              <div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>setGroupView("log")}>Drop in</button>{timer.status==="running"&&<button type="button" className={button} onClick={()=>setGroupView("timer")}>Open shared timer</button>}</div>
+            </div>}
+            {(groupView==="board"||groupView==="log")&&<CanopyStudy key={room.id} room={room.id} view={groupView} subjects={subjects} request={request} openGroup={openRoom} />}
+            {groupView==="timer"&&
             <section className="hub-card min-w-0 p-5 text-center sm:p-7">
-              <h3 className="break-words text-xl font-bold">{room.name}</h3>
+              <h4 className="text-xl font-bold">Focus together</h4><p className="mt-1 text-sm text-secondary">The group shares this countdown. Use My study if you want to log your own time separately.</p>
               <p className="mt-2 text-sm text-secondary" role="status">{labels[timer.status]}</p>
               <p role="timer" aria-label="Focus time remaining" className="mx-auto my-4 flex h-36 w-36 items-center justify-center rounded-full border-4 border-emerald-400/35 bg-emerald-400/5 text-4xl font-bold tabular-nums">
                 {asTime(remainingTime(timer,now))}
@@ -221,35 +240,35 @@ function CanopyWorkspace({ status, initialRoom, getToken }: {
                 {timer.status==="paused" && <button className={button} onClick={()=>run("resume")} disabled={busy}>Resume</button>}
                 {timer.status!=="ready" && <button className={button} onClick={()=>run("finish")} disabled={busy}>Finish early</button>}
               </div> : !room.host && timer.status!=="finished" && <p className="text-sm text-secondary">The host controls the shared timer.</p>}
-              {timer.status==="finished" && <p className="flex items-center justify-center gap-2 text-sm font-semibold"><Check className="size-4" aria-hidden="true"/> Focus session ended</p>}
+              {timer.status==="finished" && <><p className="flex items-center justify-center gap-2 text-sm font-semibold"><Check className="size-4" aria-hidden="true"/> Focus session ended</p>{room.host&&<button type="button" className={button+" mt-3"} onClick={()=>run("reset")} disabled={busy}>Set up another session</button>}</>}
               <div className="mt-5 flex items-center justify-center gap-2 text-sm text-secondary"><Sprout className="size-5 text-emerald-500" aria-hidden="true"/>{planted?"You grew a tree together!":"Finish the full countdown with a friend to grow a tree."}</div>
-            </section>
-            <section className="hub-card min-w-0 p-5" aria-label="Room members">
-              <h3 className="flex items-center gap-2 font-bold"><Users className="size-4" aria-hidden="true"/>In this room <span className="text-xs text-secondary">{room.members.length}/8</span></h3>
+            </section>}
+            {groupView==="members"&&<section className="hub-card min-w-0 p-5" aria-label="Group members">
+              <h3 className="flex items-center gap-2 font-bold"><Users className="size-4" aria-hidden="true"/>Group members <span className="text-xs text-secondary">{room.members.length}/8</span></h3>
               <ul className="mt-3 space-y-2">{room.members.map(m=><li className="text-sm" key={m.seat}>{m.seat===1?"Host":`Study buddy ${m.seat-1}`}{m.you?" (you)":""}</li>)}</ul>
-              {room.host && timer.status!=="finished" && <div className="mt-5 border-t border-[var(--surface-border)] pt-4">
+              {room.host && <div className="mt-5 border-t border-[var(--surface-border)] pt-4">
                 {inviteHref && <><label className="text-xs font-semibold">Private invite link<input className={field} readOnly value={inviteHref} onFocus={e=>e.target.select()} /></label><button className={button+" mt-2"} onClick={()=>void copy()}><Link2 className="size-4" aria-hidden="true"/> Copy invite link</button></>}
                 <button className={(inviteHref?"hub-link mt-3 text-xs":button)+" block"} disabled={busy} onClick={()=>void mutate({action:"new-invite",room:id})}>{inviteHref?"Replace invite link":"Get a new invite link"}</button>
                 <p className="mt-2 text-xs leading-relaxed text-secondary">Share privately. Replacing the link keeps existing members but invalidates the old invite.</p>
               </div>}
-            </section>
-          </div> : !network ? <p className="hub-card p-4 text-sm" role="status">Loading your room…</p> : null}
+            </section>}
+          </> : !network ? <p className="hub-card p-4 text-sm" role="status">Loading your group…</p> : null}
         </div> : <>
           <div className="grid gap-3 sm:grid-cols-2">
             <form onSubmit={create} className="hub-card min-w-0 p-5">
-              <h3 className="font-bold">Start a room</h3>
-              <label className="mt-3 block text-sm">Room name<input className={field} placeholder="After-school focus" required minLength={2} maxLength={48} value={name} onChange={e=>setName(e.target.value)} /></label>
-              <fieldset className="mt-3"><legend className="text-sm">Focus length</legend><div className="mt-2 flex flex-wrap gap-2">{canopyDurations.map(n=><label className={button+" cursor-pointer text-xs"} key={n}><input type="radio" name="canopy-duration" value={n} checked={n===minutes} onChange={()=>setMinutes(n)} />{n} min</label>)}</div></fieldset>
-              <button className={button+" mt-4"} disabled={busy}><Clock className="size-4" aria-hidden="true"/>Create private room</button>
+              <h3 className="font-bold">Create a group</h3>
+              <label className="mt-3 block text-sm">Group name<input className={field} placeholder="After-school focus" required minLength={2} maxLength={48} value={name} onChange={e=>setName(e.target.value)} /></label>
+              <fieldset className="mt-3"><legend className="text-sm">Shared timer length</legend><div className="mt-2 flex flex-wrap gap-2">{canopyDurations.map(n=><label className={button+" cursor-pointer text-xs"} key={n}><input type="radio" name="canopy-duration" value={n} checked={n===minutes} onChange={()=>setMinutes(n)} />{n} min</label>)}</div></fieldset>
+              <button className={button+" mt-4"} disabled={busy}><Clock className="size-4" aria-hidden="true"/>Create private group</button>
             </form>
             <form onSubmit={join} className="hub-card min-w-0 p-5">
               <h3 className="font-bold">Join a friend</h3>
               <label className="mt-3 block text-sm">Invite link or code<input className={field} required maxLength={250} placeholder="Paste your invite here" value={code} onChange={e=>setCode(e.target.value)} /></label>
-              <button className={button+" mt-4"} disabled={busy}>Join private room</button>
-              <p className="mt-3 text-xs leading-relaxed text-secondary">No public directory or chat. Email addresses and study scores aren’t shared.</p>
+              <button className={button+" mt-4"} disabled={busy}>Join private group</button>
+              <p className="mt-3 text-xs leading-relaxed text-secondary">These groups are invite-only. Study logs are private until you choose to share them.</p>
             </form>
           </div>
-          {!!rooms?.length && <div className="hub-card p-5"><h3 className="font-bold">Your rooms</h3><ul className="mt-2 space-y-1">{rooms.map(r=><li key={r.id}><button onClick={()=>openRoom(r.id)} className="hub-link min-h-11 gap-2 break-all text-sm"><strong>{r.name}</strong><span className="text-xs text-secondary">{labels[r.status]}</span></button></li>)}</ul></div>}
+          {!!rooms?.length && <div className="hub-card p-5"><h3 className="font-bold">Your groups</h3><ul className="mt-2 space-y-1">{rooms.map(r=><li key={r.id}><button onClick={()=>openRoom(r.id)} className="hub-link min-h-11 gap-2 break-all text-sm"><strong>{r.name}</strong><span className="text-xs text-secondary">{labels[r.status]}</span></button></li>)}</ul></div>}
         </>}
       </>}
   </section>;

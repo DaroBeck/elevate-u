@@ -1,7 +1,7 @@
 export const canopyDurations = [15, 25, 45] as const;
 export const canopyInvitePattern = /^[a-f0-9]{24}$/;
 export const canopyIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
-export type TimerAction = "start" | "pause" | "resume" | "finish";
+export type TimerAction = "start" | "pause" | "resume" | "finish" | "reset";
 export type CanopyTimer = { status: "ready" | "running" | "paused" | "finished"; remainingMs: number; deadline: number | null };
 export type CanopyRoom = CanopyTimer & {
   id: string; name: string; host: boolean; durationMs: number; members: {seat: number; you: boolean}[];
@@ -17,8 +17,9 @@ export function visibleTimer(timer: CanopyTimer, now: number): CanopyTimer {
     ? { status: "finished", remainingMs: 0, deadline: null } : timer;
 }
 
-export function transitionTimer(timer: CanopyTimer, action: TimerAction, now: number): CanopyTimer | null {
+export function transitionTimer(timer: CanopyTimer, action: TimerAction, now: number, durationMs = timer.remainingMs): CanopyTimer | null {
   const t = visibleTimer(timer, now);
+  if (action === "reset" && t.status === "finished") return { status:"ready", remainingMs:durationMs, deadline:null };
   if ((action === "start" && t.status === "ready") || (action === "resume" && t.status === "paused")) {
     return { status: "running", remainingMs: t.remainingMs, deadline: now + t.remainingMs };
   }

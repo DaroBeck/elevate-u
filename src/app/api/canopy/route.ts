@@ -29,7 +29,7 @@ const missing = () => error("That room or invite is no longer available.",404);
 const canRun = () => canopyPreviewEnabled() && isClerkConfigured && isDatabaseConfigured;
 const asTimer = (row: RoomRow): CanopyTimer => ({ status: row.status, remainingMs: row.remainingMs, deadline: row.deadline?.getTime() ?? null });
 const isId = (x: unknown): x is string => typeof x === "string" && canopyIdPattern.test(x);
-const clockActions: readonly string[] = ["start","pause","resume","finish"];
+const clockActions: readonly string[] = ["start","pause","resume","finish","reset"];
 
 async function memberRoom(db: Db, id: string, userId: string): Promise<CanopyRoom | null> {
   const [row] = await db.$queryRaw<RoomRow[]>`
@@ -93,11 +93,11 @@ export async function POST(req: Request) {
         if (limit.n >= 8) return false;
         await tx.$executeRaw`
           INSERT INTO "CanopyRoom" ("id","ownerId","name","inviteHash","expiresAt","durationMs","remainingMs","status")
-          VALUES (${roomId}::uuid,${userId},${name},${hash(token)},now()+interval '7 days',${duration},${duration},'ready')`;
+          VALUES (${roomId}::uuid,${userId},${name},${hash(token)},now()+interval '365 days',${duration},${duration},'ready')`;
         await tx.$executeRaw`INSERT INTO "CanopyMember" ("roomId","userId","seat") VALUES (${roomId}::uuid,${userId},1)`;
         return true;
       });
-      if (!permitted) return error("You already have eight rooms. Rooms expire seven days after you create them.",429);
+      if (!permitted) return error("You already have eight rooms. Make space before creating another group.",429);
       return respond({room:await memberRoom(prisma,roomId,userId), code:token},201);
     }
     if (action === "join") {
@@ -108,7 +108,6 @@ export async function POST(req: Request) {
         if (!row) return null;
         const members = await tx.$queryRaw<{userId:string;seat:number}[]>`SELECT "userId", "seat" FROM "CanopyMember" WHERE "roomId"=${row.id}::uuid ORDER BY "seat"`;
         if (members.some(m=>m.userId === userId)) return row.id;
-        if (visibleTimer(asTimer(row),Date.now()).status === "finished") return null;
         if (members.length >= 8) return "full";
         await tx.$executeRaw`INSERT INTO "CanopyMember" ("roomId","userId","seat") VALUES (${row.id}::uuid,${userId},${members.length+1})`;
         return row.id;
@@ -121,15 +120,14 @@ export async function POST(req: Request) {
       const token = randomBytes(12).toString("hex");
       const changed = await prisma.$executeRaw`
         UPDATE "CanopyRoom" SET "inviteHash"=${hash(token)}
-        WHERE "id"=${id}::uuid AND "ownerId"=${userId} AND "expiresAt">now()
-          AND "status"<>'finished' AND ("deadline" IS NULL OR "deadline">now())`;
+        WHERE "id"=${id}::uuid AND "ownerId"=${userId} AND "expiresAt">now()`;
       return changed ? respond({code:token}) : missing();
     }
     if (typeof action === "string" && clockActions.includes(action) && isId(id)) {
       const result = await prisma.$transaction(async tx=>{
         const [row] = await tx.$queryRaw<RoomRow[]>`SELECT * FROM "CanopyRoom" WHERE "id"=${id}::uuid AND "ownerId"=${userId} AND "expiresAt">now() FOR UPDATE`;
         if (!row) return "missing";
-        const next = transitionTimer(asTimer(row),action as TimerAction,Date.now());
+        const next = transitionTimer(asTimer(row),action as TimerAction,Date.now(),row.durationMs);
         if (!next) return "stale";
         const deadline = next.deadline === null ? null : new Date(next.deadline);
         await tx.$executeRaw`

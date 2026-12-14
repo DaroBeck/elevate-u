@@ -16,7 +16,7 @@ const middleware = isClerkConfigured
 
 export default function proxy(request: NextRequest, event: NextFetchEvent) {
   // This exact preview API route verifies Clerk session tokens independently.
-  if (request.nextUrl.pathname === "/api/canopy" && canopyPreviewIssuer()) return NextResponse.next();
+  if (["/api/canopy", "/api/canopy/study"].includes(request.nextUrl.pathname) && canopyPreviewIssuer()) return NextResponse.next();
   return middleware(request, event);
 }
 
