@@ -40,6 +40,7 @@ import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundat
 import { getCourseOverview } from "@/lib/courseOverview";
 import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from "@/lib/questionBank";
 import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
+import { getIndexedQuestionRefs, hasIndexedQuestions } from "@/lib/questionBankIndexed";
 import { getQuestionBankPilot } from "@/lib/questionBankPilot";
 import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
 import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
@@ -210,7 +211,10 @@ export default async function SubjectContentPage({
           level={level}
           hasAs={bankAs}
           subjectPath={studySubject.path}
-          questionRefs={[
+          questionRefs={hasIndexedQuestions(level, subject, board) ? [
+            ...getIndexedQuestionRefs(level, subject, board),
+            ...(bankAs ? getIndexedQuestionRefs("as-level", subject, board) : []),
+          ] : [
             ...getQuestionBankPilot(level, subject, board),
             ...getRolloutQuestionRefs(level, subject, board),
             ...(bankAs ? getRolloutQuestionRefs("as-level", subject, board) : []),

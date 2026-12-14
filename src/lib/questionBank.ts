@@ -192,6 +192,7 @@ export function buildBankOutline(
           const subdivisions = code ? ocrBiologySubdivisions[code] : undefined;
           return {
             id, title: code ? `${code} ${title}` : title, year,
+            ...(code && !subdivisions ? { displayNumber: code } : {}),
             ...(subdivisions ? { children: subdivisions.map((label, j) => ({ id: `${id}:${j + 1}`, displayNumber: `${code}.${j + 1}`, title: label })) } : {}),
           };
         }) : [{ id: groupId, title: topic.title, year }],

@@ -31,13 +31,14 @@ export function QuestionBankMarking({ question, current, answerOpen }: {
       }}>Try again</button>
     </div>}
     {!score && key && <div className="space-y-2">
-      <p className="text-sm text-secondary">Use the choices in the original paper. Pick {question.marks === 1 ? "one option" : `${question.marks} options`} in the order shown there.</p>
+      <p className="text-sm text-secondary">{key.letters ? `Your answer${question.marks === 1 ? "" : `s (pick ${question.marks})`}:`
+        : <>Use the choices in the original paper. Pick {question.marks === 1 ? "one option" : `${question.marks} options`} in the order shown there.</>}</p>
       <div role="group" aria-label="Answer options" className="flex flex-wrap items-center gap-2">
         {Array.from({length:key.optionCount},(_,i) => i+1).map(n =>
           <button key={n} type="button" className={button+" aria-pressed:bg-accent/20"}
-            aria-label={`Option ${n}`} aria-pressed={choices.includes(n)}
+            aria-label={`Option ${key.letters ? "ABCD"[n-1] : n}`} aria-pressed={choices.includes(n)}
             disabled={question.marks > 1 && choices.length >= question.marks && !choices.includes(n)}
-            onClick={() => setChoices(prev => prev.includes(n) ? prev.filter(x=>x!==n): question.marks===1 ? [n] : [...prev,n])}>{n}</button>)}
+            onClick={() => setChoices(prev => prev.includes(n) ? prev.filter(x=>x!==n): question.marks===1 ? [n] : [...prev,n])}>{key.letters ? "ABCD"[n-1] : n}</button>)}
         <button type="button" className={button} disabled={choices.length!==question.marks}
           onClick={() => save(checkBankChoices(key,choices,question.marks))}>Check answer</button>
       </div>

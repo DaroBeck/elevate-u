@@ -1,10 +1,25 @@
-# Official question-reference index
+# Question bank pipeline
 
-This is a review workflow, not a publication crawler. It never stores the exam text or PDF bytes in the repository. It writes candidate paper pair locators, question identifiers, page numbers, marks and topic codes where the publisher prints them. Review the candidates before adding them to `src/lib/questionBankData/verified-question-references.json`.
+Turns official past papers into question-bank parts: each part's crop of the
+question, its mark-scheme rows, a multiple-choice answer where there is one,
+and ElevateU's own topic tags, skills and estimated difficulty.
 
-1. Export the active course catalogue with `node --import tsx scripts/question-bank/export-inventory.ts > /tmp/elevateu-question-bank-inventory.json`.
-2. Run `python scripts/question-bank/index-official-pairs.py aqa edexcel` (or omit board codes for the full catalogue). This requires Poppler's `pdftotext`. Results default to `/tmp/elevateu-question-bank-pairs`. Use `QUESTION_BANK_INVENTORY` and `QUESTION_BANK_OUTPUT` to override the defaults.
-3. Review same-qualification, component, year, tier, question starts, and mark-scheme anchors. Remove listening and other assessments that cannot be attempted with the published links. Never import Plumi extracts, inferred official marks, or unsupported difficulty ratings. Only add answer positions if the original question and mark scheme verify them. Unknown topic tags and option keys stay unset.
-4. Keep the curated pilot separate. Test the question bank, source URLs, browser-local scores, and empty-course fallback before deployment.
+Pilot: OCR Biology A (H420 A level, H020 AS), `ocr-biology-a-papers.json`.
 
-A candidate count is not an indexed-course count. Failed fetches, unreadable PDFs, missing public pairs and unmatched layouts require a different verified source or manual review.
+1. Download each paper's question paper and mark scheme, and add their local
+   paths to a copy of the papers list as `qp_file` and `ms_file`.
+2. `python3 build_ocr_biology.py papers.json parts.json`: splits each paper
+   (`ocr_split.py`) and tags each part (`ocr_biology_topics.py`).
+3. `python3 render_crops.py parts.json img/ qbank/ocr-biology-a`: renders the
+   page strips to WebP (with `PAPERS=papers.json`).
+4. `SSL_CERT_FILE=… python3 upload_crops.py img/ qbank/ocr-biology-a`:
+   uploads to the R2 bucket through Cloudflare's API.
+5. `python3 export_bank.py parts.json papers.json qbank/ocr-biology-a
+   ../../src/lib/questionBankData/ocr-biology-a.json`.
+
+Checks used for the pilot: the part marks of every paper add up to the
+paper's total (46 of 47 papers); 452 of 455 multiple-choice answers were read
+from the mark schemes; topic tags agree with 10 of 13 hand-tagged questions.
+
+Skipped: H420/02 November 2020, a scanned PDF with no text layer.
+Topic tags, difficulty and skills are ElevateU's estimates, not OCR's.

@@ -1,0 +1,472 @@
+[
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/01",
+  "session": "June 2025",
+  "year": 2025,
+  "title": "Biological processes",
+  "qp": "https://www.ocr.org.uk/Images/752364-question-paper-biological-processes.pdf",
+  "ms": "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+  "er": "https://www.ocr.org.uk/Images/752106-examiners-report-biological-processes.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/02",
+  "session": "June 2025",
+  "year": 2025,
+  "title": "Biological diversity",
+  "qp": "https://www.ocr.org.uk/Images/752365-question-paper-biological-diversity.pdf",
+  "ms": "https://www.ocr.org.uk/Images/752492-mark-scheme-biological-diversity.pdf",
+  "er": "https://www.ocr.org.uk/Images/752105-examiners-report-biological-diversity.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/03",
+  "session": "June 2025",
+  "year": 2025,
+  "title": "Unified biology",
+  "qp": "https://www.ocr.org.uk/Images/752366-question-paper-unified-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/752104-examiners-report-unified-biology.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/01",
+  "session": "June 2024",
+  "year": 2024,
+  "title": "Biological processes",
+  "qp": "https://www.ocr.org.uk/Images/726690-question-paper-biological-processes.pdf",
+  "ms": "https://www.ocr.org.uk/Images/726817-mark-scheme-biological-processes.pdf",
+  "er": "https://www.ocr.org.uk/Images/726427-examiners-report-biological-processes.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/02",
+  "session": "June 2024",
+  "year": 2024,
+  "title": "Biological diversity",
+  "qp": "https://www.ocr.org.uk/Images/726691-question-paper-biological-diversity.pdf",
+  "ms": "https://www.ocr.org.uk/Images/726818-mark-scheme-biological-diversity.pdf",
+  "er": "https://www.ocr.org.uk/Images/726426-examiners-report-biological-diversity.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/03",
+  "session": "June 2024",
+  "year": 2024,
+  "title": "Unified biology",
+  "qp": "https://www.ocr.org.uk/Images/726692-question-paper-unified-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/726819-mark-scheme-unified-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/726425-examiners-report-unified-biology.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/01",
+  "session": "June 2023",
+  "year": 2023,
+  "title": "Biological processes",
+  "qp": "https://www.ocr.org.uk/Images/703902-question-paper-biological-processes.pdf",
+  "ms": "https://www.ocr.org.uk/Images/704030-mark-scheme-biological-processes.pdf",
+  "er": "https://www.ocr.org.uk/Images/703641-examiners-report-biological-processes.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/02",
+  "session": "June 2023",
+  "year": 2023,
+  "title": "Biological diversity",
+  "qp": "https://www.ocr.org.uk/Images/703903-question-paper-biological-diversity.pdf",
+  "ms": "https://www.ocr.org.uk/Images/704031-mark-scheme-biological-diversity.pdf",
+  "er": "https://www.ocr.org.uk/Images/703640-examiners-report-biological-diversity.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/03",
+  "session": "June 2023",
+  "year": 2023,
+  "title": "Unified biology",
+  "qp": "https://www.ocr.org.uk/Images/703904-question-paper-unified-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/704032-mark-scheme-unified-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/703639-examiners-report-unified-biology.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/01",
+  "session": "June 2022",
+  "year": 2022,
+  "title": "Biological processes",
+  "qp": "https://www.ocr.org.uk/Images/676883-question-paper-biological-processes.pdf",
+  "ms": "https://www.ocr.org.uk/Images/677027-mark-scheme-biological-processes.pdf",
+  "er": "https://www.ocr.org.uk/Images/688062-examiners-report-biological-processes.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/02",
+  "session": "June 2022",
+  "year": 2022,
+  "title": "Biological diversity",
+  "qp": "https://www.ocr.org.uk/Images/676884-question-paper-biological-diversity.pdf",
+  "ms": "https://www.ocr.org.uk/Images/677028-mark-scheme-biological-diversity.pdf",
+  "er": "https://www.ocr.org.uk/Images/688061-examiners-report-biological-diversity.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/03",
+  "session": "June 2022",
+  "year": 2022,
+  "title": "Unified biology",
+  "qp": "https://www.ocr.org.uk/Images/676886-question-paper-unified-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/677029-mark-scheme-unified-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/688060-examiners-report-unified-biology.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/01",
+  "session": "November 2021",
+  "year": 2021,
+  "title": "Biological processes",
+  "qp": "https://www.ocr.org.uk/Images/667262-question-paper-biological-processes.pdf",
+  "ms": "https://www.ocr.org.uk/Images/667266-mark-scheme-biological-processes.pdf",
+  "er": "https://www.ocr.org.uk/Images/670935-examiners-report-biological-processes.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/02",
+  "session": "November 2021",
+  "year": 2021,
+  "title": "Biological diversity",
+  "qp": "https://www.ocr.org.uk/Images/667263-question-paper-biological-diversity.pdf",
+  "ms": "https://www.ocr.org.uk/Images/667267-mark-scheme-biological-diversity.pdf",
+  "er": "https://www.ocr.org.uk/Images/670939-examiners-report-biological-diversity.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/03",
+  "session": "November 2021",
+  "year": 2021,
+  "title": "Unified biology",
+  "qp": "https://www.ocr.org.uk/Images/667264-question-paper-unified-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/667268-mark-scheme-unified-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/670940-examiners-report-unified-biology.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/01",
+  "session": "November 2020",
+  "year": 2020,
+  "title": "Biological processes",
+  "qp": "https://www.ocr.org.uk/Images/643548-question-paper-biological-processes.pdf",
+  "ms": "https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf",
+  "er": "https://www.ocr.org.uk/Images/650723-examiners-report-biological-processes.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/02",
+  "session": "November 2020",
+  "year": 2020,
+  "title": "Biological diversity",
+  "qp": "https://www.ocr.org.uk/Images/643549-question-paper-biological-diversity.pdf",
+  "ms": "https://www.ocr.org.uk/Images/643553-mark-scheme-biological-diversity.pdf",
+  "er": "https://www.ocr.org.uk/Images/650727-examiners-report-biological-diversity.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/03",
+  "session": "November 2020",
+  "year": 2020,
+  "title": "Unified biology",
+  "qp": "https://www.ocr.org.uk/Images/643550-question-paper-unified-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/643554-mark-scheme-unified-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/650728-examiners-report-unified-biology.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/01",
+  "session": "June 2019",
+  "year": 2019,
+  "title": "Biological processes",
+  "qp": "https://www.ocr.org.uk/Images/621235-question-paper-biological-processes.pdf",
+  "ms": "https://www.ocr.org.uk/Images/621411-mark-scheme-biological-processes.pdf",
+  "er": null
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/02",
+  "session": "June 2019",
+  "year": 2019,
+  "title": "Biological diversity",
+  "qp": "https://www.ocr.org.uk/Images/621236-question-paper-biological-diversity.pdf",
+  "ms": "https://www.ocr.org.uk/Images/621412-mark-scheme-biological-diversity.pdf",
+  "er": "https://www.ocr.org.uk/Images/622751-examiners-report-biological-diversity.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/03",
+  "session": "June 2019",
+  "year": 2019,
+  "title": "Unified biology",
+  "qp": "https://www.ocr.org.uk/Images/621238-question-paper-unified-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/621413-mark-scheme-unified-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/622752-examiners-report-unified-biology.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/01",
+  "session": "June 2018",
+  "year": 2018,
+  "title": "Biological processes",
+  "qp": "https://www.ocr.org.uk/Images/528070-question-paper-biological-processes.pdf",
+  "ms": "https://www.ocr.org.uk/Images/529081-mark-scheme-biological-processes.pdf",
+  "er": "https://www.ocr.org.uk/Images/537969-examiners-report-biological-processes.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/02",
+  "session": "June 2018",
+  "year": 2018,
+  "title": "Biological diversity",
+  "qp": "https://www.ocr.org.uk/Images/528073-question-paper-biological-diversity.pdf",
+  "ms": "https://www.ocr.org.uk/Images/529082-mark-scheme-biological-diversity.pdf",
+  "er": "https://www.ocr.org.uk/Images/537974-examiners-report-biological-diversity.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/03",
+  "session": "June 2018",
+  "year": 2018,
+  "title": "Unified biology",
+  "qp": "https://www.ocr.org.uk/Images/528076-question-paper-unified-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/529083-mark-scheme-unified-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/537975-examiners-report-unified-biology.pdf"
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/01",
+  "session": "June 2017",
+  "year": 2017,
+  "title": "Biological processes",
+  "qp": "https://www.ocr.org.uk/Images/471872-question-paper-biological-processes.pdf",
+  "ms": "https://www.ocr.org.uk/Images/472455-mark-scheme-biological-processes.pdf",
+  "er": null
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/02",
+  "session": "June 2017",
+  "year": 2017,
+  "title": "Biological diversity",
+  "qp": "https://www.ocr.org.uk/Images/471875-question-paper-biological-diversity.pdf",
+  "ms": "https://www.ocr.org.uk/Images/472456-mark-scheme-biological-diversity.pdf",
+  "er": null
+ },
+ {
+  "route": "a-level/biology/ocr-a",
+  "code": "H420/03",
+  "session": "June 2017",
+  "year": 2017,
+  "title": "Unified biology",
+  "qp": "https://www.ocr.org.uk/Images/471877-question-paper-unit-h420-03-unified-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/472457-mark-scheme-unified-biology.pdf",
+  "er": null
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "June 2025",
+  "year": 2025,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/752763-question-paper-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/752779-mark-scheme-breadth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/752603-examiners-report-breadth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "June 2025",
+  "year": 2025,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/752764-question-paper-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/752780-mark-scheme-depth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/752602-examiners-report-depth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "June 2024",
+  "year": 2024,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/727076-question-paper-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/727092-mark-scheme-breadth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/726923-examiners-report-breadth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "June 2024",
+  "year": 2024,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/727077-question-paper-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/727093-mark-scheme-depth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/726922-examiners-report-depth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "June 2023",
+  "year": 2023,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/704290-question-paper-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/704307-mark-scheme-breadth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/704131-examiners-report-breadth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "June 2023",
+  "year": 2023,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/704291-question-paper-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/704308-mark-scheme-depth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/704130-examiners-report-depth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "June 2022",
+  "year": 2022,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/677401-question-paper-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/677425-mark-scheme-breadth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/688128-examiners-report-breadth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "June 2022",
+  "year": 2022,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/677402-question-paper-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/677426-mark-scheme-depth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/688127-examiners-report-depth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "November 2021",
+  "year": 2021,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/667462-question-paper-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/667466-mark-scheme-breadth-in-biology.pdf",
+  "er": null
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "November 2021",
+  "year": 2021,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/667463-question-paper-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/667467-mark-scheme-depth-in-biology.pdf",
+  "er": null
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "November 2020",
+  "year": 2020,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/643843-question-paper-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/643847-mark-scheme-breadth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/650912-examiners-report-breadth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "November 2020",
+  "year": 2020,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/643844-question-paper-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/643848-mark-scheme-depth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/650913-examiners-report-depth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "June 2019",
+  "year": 2019,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/620926-question-paper-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/620957-mark-scheme-breadth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/621581-examiners-report-breadth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "June 2019",
+  "year": 2019,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/620927-question-paper-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/620958-mark-scheme-depth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/621582-examiners-report-depth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "June 2018",
+  "year": 2018,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/528494-question-paper-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/529383-mark-scheme-breadth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/537931-examiners-report-breadth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "June 2018",
+  "year": 2018,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/528495-question-paper-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/529384-mark-scheme-depth-in-biology.pdf",
+  "er": "https://www.ocr.org.uk/Images/537932-examiners-report-depth-in-biology.pdf"
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "June 2017",
+  "year": 2017,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/493446-question-paper-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/498246-mark-scheme-breadth-in-biology.pdf",
+  "er": null
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "June 2017",
+  "year": 2017,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/493447-question-paper-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/498247-mark-scheme-depth-in-biology.pdf",
+  "er": null
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/01",
+  "session": "June 2016",
+  "year": 2016,
+  "title": "Breadth in biology",
+  "qp": "https://www.ocr.org.uk/Images/408991-question-paper-unit-h020-01-breadth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/409836-mark-scheme-unit-h020-01-breadth-in-biology-june.pdf",
+  "er": null
+ },
+ {
+  "route": "as-level/biology/ocr-a",
+  "code": "H020/02",
+  "session": "June 2016",
+  "year": 2016,
+  "title": "Depth in biology",
+  "qp": "https://www.ocr.org.uk/Images/408992-question-paper-unit-h020-02-depth-in-biology.pdf",
+  "ms": "https://www.ocr.org.uk/Images/409837-mark-scheme-unit-h020-02-depth-in-biology-june.pdf",
+  "er": null
+ }
+]

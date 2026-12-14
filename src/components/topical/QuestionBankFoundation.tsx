@@ -1,19 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import {
   bankGroupsForTier, bankLeafIds, bankSelectionState, getBankPickerLabels, markBands, toggleBankSelection,
   type BankOutline, type BankFilterOption, type BankTopic, type buildBankQuestionStyles,
 } from "@/lib/questionBank";
 import {
-  filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionRef,
+  bankQuestionType, bankQuestionTypes, filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionFilter, type BankQuestionRef,
 } from "@/lib/questionBankIndex";
 import { QuestionBankResults } from "./QuestionBankResults";
 import styles from "./QuestionBankFoundation.module.css";
 
 type Choice = { id: string; label: string };
+type Counts = ReadonlyMap<string, number>;
 const difficulty: Choice[] = [
   { id: "warm-up", label: "Warm-up" }, { id: "core", label: "Core" },
   { id: "stretch", label: "Stretch" }, { id: "challenge", label: "Challenge" },
@@ -22,16 +23,23 @@ const line = "border-[color:var(--bank-border)]";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--bank-label)]";
 const control = `min-h-10 rounded-xl border ${line} bg-primary-light px-2.5 py-1.5 text-sm text-foreground ${focus}`;
 const fieldLabel = `shrink-0 ${styles.fieldLabel}`;
+const skillNames: Record<string, string> = {
+  calculation: "Calculations", practical: "Practicals", "data-interpretation": "Data and graphs", "source-analysis": "Source analysis",
+};
 
-function Segments({ label, items, value, change }: {
-  label: string; items: Choice[]; value: string; change: (value: string) => void;
+function Count({ n }: { n?: number }) {
+  return n === undefined ? null : <span className={`ml-1.5 ${styles.count}`}>{n.toLocaleString()}</span>;
+}
+
+function Segments({ label, items, value, change, counts, hideLabel }: {
+  label: string; items: Choice[]; value: string; change: (value: string) => void; counts?: Counts; hideLabel?: boolean;
 }) {
   return <div role="group" aria-label={label} className={`flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5 ${label === "Level" ? "w-full sm:w-auto" : ""}`}>
-    <span className={fieldLabel}>{label}</span>
+    {!hideLabel && <span className={fieldLabel}>{label}</span>}
     <div className={`inline-flex max-w-full flex-wrap overflow-hidden rounded-xl border ${line} bg-primary-light ${label === "Level" ? styles.levelSegments : ""}`}>
       {items.map(item => <button key={item.id} type="button" aria-pressed={item.id === value}
-        className={`min-h-10 border-r px-3 py-2 text-sm font-medium last:border-r-0 sm:px-4 hover:bg-[var(--surface)] ${line} ${focus} ${styles.pressed}`}
-        onClick={() => change(item.id)}>{item.label}</button>)}
+        className={`min-h-10 border-r px-3 py-2 text-sm font-medium last:border-r-0 sm:px-4 hover:bg-[var(--surface)] ${line} ${focus} ${styles.segment}`}
+        onClick={() => change(item.id)}>{item.label}<Count n={counts?.get(item.id)} /></button>)}
     </div>
   </div>;
 }
@@ -51,8 +59,8 @@ function SelectFilter({ label, value, options, onChange }: {
   </label>;
 }
 
-function Check({ label, number, state, toggle, withLabel = false }: {
-  label: string; number?: string; state: boolean | "mixed"; toggle: () => void; withLabel?: boolean;
+function Check({ label, number, state, toggle, withLabel = false, count }: {
+  label: string; number?: string; state: boolean | "mixed"; toggle: () => void; withLabel?: boolean; count?: number;
 }) {
   return <label className={`flex min-h-9 cursor-pointer items-center gap-2 ${withLabel ? "px-3 py-2.5" : "min-w-12 justify-center px-3"}`}>
     <input type="checkbox" aria-label={number ? `${number} ${label}` : label} checked={state === true}
@@ -60,28 +68,28 @@ function Check({ label, number, state, toggle, withLabel = false }: {
       onChange={toggle} className={`size-4 shrink-0 cursor-pointer scheme-dark [[data-theme=light]_&]:scheme-light ${styles.checkbox} ${focus}`} />
     {withLabel && <span className="flex min-w-0 items-baseline gap-2 text-sm font-medium leading-snug">
       {number && <span className={styles.number}>{number}</span>}
-      <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">{label}<Count n={count} /></span>
     </span>}
   </label>;
 }
 
-function Subtopics({ topic, labels, chosen, toggle }: {
-  topic: BankTopic; labels: ReturnType<typeof getBankPickerLabels>["topics"]; chosen: ReadonlySet<string>; toggle: (ids: string[]) => void;
+function Subtopics({ topic, labels, chosen, toggle, counts }: {
+  topic: BankTopic; labels: ReturnType<typeof getBankPickerLabels>["topics"]; chosen: ReadonlySet<string>; toggle: (ids: string[]) => void; counts?: Counts;
 }) {
   const parent = labels.get(topic.id)?.title ?? topic.title;
   return <div role="group" aria-label={`Subtopics of ${parent}`}
     className={`grid min-w-0 gap-x-4 rounded-2xl border border-dashed ${line} ${styles.detail} px-1.5 py-2 sm:grid-cols-2 sm:px-3`}>
     {topic.children?.map(child => {
       const label = labels.get(child.id);
-      return <Check key={child.id} label={label?.title ?? child.title} number={label?.number}
+      return <Check key={child.id} label={label?.title ?? child.title} number={label?.number} count={counts?.get(child.id) ?? (counts ? 0 : undefined)}
         state={chosen.has(child.id)} toggle={() => toggle([child.id])} withLabel />;
     })}
   </div>;
 }
 
-function TopicRows({ groupId, topics, labels, activeId, chosen, choose, toggleTopic }: {
+function TopicRows({ groupId, topics, labels, activeId, chosen, choose, toggleTopic, counts }: {
   groupId: string; topics: BankTopic[]; labels: ReturnType<typeof getBankPickerLabels>["topics"];
-  activeId?: string; chosen: ReadonlySet<string>; choose: (ids: string[]) => void; toggleTopic: (id: string) => void;
+  activeId?: string; chosen: ReadonlySet<string>; choose: (ids: string[]) => void; toggleTopic: (id: string) => void; counts?: Counts;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [placement, setPlacement] = useState<{ activeId: string; afterId: string } | null>(null);
@@ -134,7 +142,8 @@ function TopicRows({ groupId, topics, labels, activeId, chosen, choose, toggleTo
       const title = label?.title ?? topic.title;
       const chip = <div key={`chip-${topic.id}`} data-topic-chip={topic.id}
         className={`flex min-h-11 min-w-0 max-w-full flex-none rounded-[0.85rem] border ${line} ${styles.topic} ${selection !== false ? styles.selected : ""}`}>
-        <Check label={title} number={label?.number} state={selection} toggle={() => choose(ids)} withLabel />
+        <Check label={title} number={label?.number} state={selection} toggle={() => choose(ids)} withLabel
+          count={counts?.get(topic.id) ?? (counts ? 0 : undefined)} />
         {topic.children?.length ? <button type="button" aria-label={`Subtopics of ${title}`} aria-expanded={innerOpen}
           aria-controls={innerOpen ? panelId(topic.id) : undefined} onClick={() => toggleTopic(topic.id)}
           className={`grid w-10 shrink-0 place-items-center rounded-r-[0.85rem] border-l border-dashed ${line} text-secondary hover:bg-[var(--surface)] ${focus}`}>
@@ -144,23 +153,34 @@ function TopicRows({ groupId, topics, labels, activeId, chosen, choose, toggleTo
       return active && topic.id === afterId ? [
         chip,
         <div key={`detail-${active.id}`} id={panelId(active.id)} className="min-w-0 flex-none basis-full">
-          <Subtopics topic={active} labels={labels} chosen={chosen} toggle={choose} />
+          <Subtopics topic={active} labels={labels} chosen={chosen} toggle={choose} counts={counts} />
         </div>,
       ] : [chip];
     })}
   </div>;
 }
 
-function FilterChips({ label, items, selected, change }: {
-  label: string; items: readonly Choice[]; selected: string[]; change: (id: string) => void;
+function FilterChips({ label, items, selected, change, counts }: {
+  label: string; items: readonly Choice[]; selected: string[]; change: (id: string) => void; counts?: Counts;
 }) {
   return <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
     <span className={fieldLabel}>{label}</span>
     <div className="flex min-w-0 flex-wrap gap-1.5">
       {items.map(item => <button key={item.id} type="button" aria-pressed={selected.includes(item.id)}
         onClick={() => change(item.id)} className={`${control} hover:border-[color:var(--bank-label)] ${styles.pressed}`}>
-        {item.label}
+        {item.label}<Count n={counts?.get(item.id)} />
       </button>)}
+    </div>
+  </div>;
+}
+
+function SkillRule({ label, value, change }: { label: string; value?: "only" | "exclude"; change: (v?: "only" | "exclude") => void }) {
+  return <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
+    <span className={`${fieldLabel} min-w-32`}>{label}</span>
+    <div className={`inline-flex overflow-hidden rounded-xl border ${line} bg-primary-light`}>
+      {([["only", "Only these"], ["exclude", "Leave out"]] as const).map(([id, text]) =>
+        <button key={id} type="button" aria-pressed={value === id} onClick={() => change(value === id ? undefined : id)}
+          className={`min-h-10 border-r px-3 py-2 text-sm font-medium last:border-r-0 hover:bg-[var(--surface)] ${line} ${focus} ${styles.segment}`}>{text}</button>)}
     </div>
   </div>;
 }
@@ -173,22 +193,51 @@ type Props = {
   questionStyles: ReturnType<typeof buildBankQuestionStyles>;
 };
 
+// Topic ids above each specification code, for counting questions per chip.
+function topicIndex(outline: BankOutline | undefined) {
+  const above = new Map<string, string[]>();
+  const years = new Map<string, string>();
+  for (const group of outline?.groups ?? []) {
+    const visit = (topic: BankTopic, chain: string[], inherited?: string) => {
+      const ids = [...chain, topic.id];
+      const year = topic.year ?? inherited;
+      if (topic.displayNumber) {
+        above.set(topic.displayNumber, ids);
+        if (year) years.set(topic.displayNumber, year);
+      }
+      topic.children?.forEach(child => visit(child, ids, year));
+    };
+    group.topics.forEach(topic => visit(topic, [group.id]));
+  }
+  return { above, years };
+}
+
+function countBy(rows: BankQuestionRef[], key: (q: BankQuestionRef) => readonly string[] | string | undefined) {
+  const out = new Map<string, number>();
+  for (const q of rows) {
+    const k = key(q);
+    for (const id of new Set(typeof k === "string" ? [k] : k ?? [])) out.set(id, (out.get(id) ?? 0) + 1);
+  }
+  return out;
+}
+
 export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionRefs = [], questionStyles }: Props) {
   const aLevel = level === "a-level";
   const [examLevel, setExamLevel] = useState("all");
+  const [schoolYear, setSchoolYear] = useState("all");
   const [spec, setSpec] = useState("");
   const [chosen, setChosen] = useState<Set<string>>(() => new Set());
   const [openGroups, setOpenGroups] = useState<string[]>([]);
   const [expandedTopics, setExpandedTopics] = useState<Record<string, string | undefined>>({});
   const [difficultyChoice, setDifficulty] = useState<string[]>([]);
   const [bands, setBands] = useState<string[]>([]);
+  const [types, setTypes] = useState<string[]>([]);
   const [paper, setPaper] = useState("all");
   const [sitting, setSitting] = useState("all");
   const [tier, setTier] = useState("all");
   const [specEra, setSpecEra] = useState("current");
   const [formats, setFormats] = useState<string[]>([]);
-  const [skills, setSkills] = useState<string[]>([]);
-  const [skillMode, setSkillMode] = useState("include");
+  const [skillRules, setSkillRules] = useState<Record<string, "only" | "exclude">>({});
   const [search, setSearch] = useState("");
   const [show, setShow] = useState("parts");
   const [sort, setSort] = useState("newest");
@@ -196,26 +245,44 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const displayOutlines = examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
   const indexed = questionRefs.length > 0;
+  const pictured = questionRefs.some(q => q.images);
   const labelsForFormat: Record<string,string> = {
     "multiple-choice":"Multiple choice", "short-answer":"Short answer", structured:"Structured question", "extended-response":"Extended response",
   };
-  const labelsForSkill: Record<string,string> = {
-    practical:"Practicals", calculation:"Calculations", "data-interpretation":"Data interpretation", "source-analysis":"Source analysis",
-  };
   const knownFormats = indexed ? [...new Set(questionRefs.map(q=>q.format))].map(id=>({id,label:labelsForFormat[id] ?? id})) : questionStyles.formats;
-  const knownSkills = indexed ? [...new Set(questionRefs.flatMap(q=>q.skills))].map(id=>({id,label:labelsForSkill[id] ?? id})) : questionStyles.skills;
+  const knownSkills = indexed ? [...new Set(questionRefs.flatMap(q=>q.skills))].map(id=>({id,label:skillNames[id] ?? id})) : questionStyles.skills;
   const indexedAtLevel = questionRefs.filter(q => examLevel === "all" || q.qualLevel === examLevel);
   const relevant = indexedAtLevel.filter(q => tier === "all" || q.tier === tier);
   const paperOptions = indexed ? [...new Map(relevant.map(q => [q.paperId, {
-    id:q.paperId, label:q.paperLabel ?? q.paperCode,
-  }])).values()] : papers.filter(p => (examLevel === "all" || !p.level || p.level === examLevel) &&
+    id:q.paperId, label:[q.paperLabel ?? q.paperCode, q.paperTitle].filter(Boolean).join(" · "),
+  }])).values()].sort((a,b) => a.label.localeCompare(b.label)) : papers.filter(p => (examLevel === "all" || !p.level || p.level === examLevel) &&
     (tier === "all" || !p.tiers || p.tiers.includes(tier)));
   const availableSittings = indexed ? [...new Set(indexedAtLevel.map(q=>q.sitting))]
     .sort((a,b)=>Number(b.match(/\d{4}$/)?.[0])-Number(a.match(/\d{4}$/)?.[0]) || b.localeCompare(a))
     .map(id=>({id,label:id})) : sittings;
-  const matches = indexed ? filterBankQuestionRefs(questionRefs, outline, {
-    topicIds: chosen, tier, paper, sitting, era: specEra, formats, skills, skillMode, bands, search, sort, difficulties: difficultyChoice, examLevel,
-  }) : [];
+  const { above, years } = useMemo(() => topicIndex(outline), [outline]);
+  const yearOf = (q: BankQuestionRef) => q.qualLevel === "as-level" ? "12" : q.codes.map(c => years.get(c)).find(Boolean);
+  const hasYears = pictured && aLevel && years.size > 0;
+
+  const filters: BankQuestionFilter = {
+    topicIds: chosen, tier, paper, sitting, era: specEra, formats, skills: [], skillMode: "include", skillRules, bands, search, sort,
+    difficulties: difficultyChoice, examLevel, questionTypes: types, schoolYear, yearOf,
+  };
+  const run = (change: Partial<BankQuestionFilter>) => filterBankQuestionRefs(questionRefs, outline, { ...filters, ...change });
+  const matches = indexed ? run({}) : [];
+  // Counts next to each choice: what choosing it would give, with every other filter kept.
+  const topicCounts = pictured ? countBy(run({ ignoreTopics: true }), q => q.codes.flatMap(c => above.get(c) ?? [])) : undefined;
+  const yearCounts = hasYears ? (() => {
+    const rows = run({ schoolYear: "all" });
+    return new Map([["all", rows.length], ...countBy(rows, yearOf)]);
+  })() : undefined;
+  const levelCounts = pictured && aLevel && hasAs ? (() => {
+    const rows = run({ examLevel: "all" });
+    return new Map([["all", rows.length], ...countBy(rows, q => q.qualLevel)]);
+  })() : undefined;
+  const difficultyCounts = pictured ? countBy(run({ difficulties: [] }), q => q.difficulty) : undefined;
+  const typeCounts = pictured ? countBy(run({ questionTypes: [] }), bankQuestionType) : undefined;
+
   const showLevel = aLevel || level === "as-level";
   const activeTiers = indexed ? tiers.filter(t => questionRefs.some(q => q.tier === t.id)) : tiers;
   const extraTiers = indexed ? [...new Set(questionRefs.flatMap(q => q.tier ? [q.tier] : []))]
@@ -223,26 +290,36 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const showTier = !showLevel && (activeTiers.length + extraTiers.length > 0);
   const unfilteredGroups = outline?.groups ?? [];
   const labels = getBankPickerLabels(unfilteredGroups);
-  const groups = bankGroupsForTier(unfilteredGroups, tier).filter(g => g.topics.length);
+  const groups = bankGroupsForTier(unfilteredGroups, tier).filter(g => g.topics.length)
+    .filter(g => schoolYear === "all" || !hasYears || g.topics.some(t => !t.year || t.year === schoolYear));
   const toggle = (items: string[], id: string) => items.includes(id) ? items.filter(item => item !== id) : [...items, id];
   const choose = (ids: string[]) => setChosen(previous => toggleBankSelection(ids, previous));
   const clearTopics = () => { setChosen(new Set()); setOpenGroups([]); setExpandedTopics({}); };
+  const moreActive = [paper !== "all", sitting !== "all", search, types.length, bands.length, formats.length,
+    Object.keys(skillRules).length, show !== "parts", specEra !== "current"].filter(Boolean).length;
   function reset() {
-    setExamLevel("all"); setSpec(""); clearTopics(); setDifficulty([]);
+    setExamLevel("all"); setSchoolYear("all"); setSpec(""); clearTopics(); setDifficulty([]); setTypes([]);
     setBands([]); setPaper("all"); setSitting("all"); setTier("all"); setSpecEra("current");
-    setFormats([]); setSkills([]); setSkillMode("include"); setSearch(""); setShow("parts"); setSort("newest");
+    setFormats([]); setSkillRules({}); setSearch(""); setShow("parts"); setSort("newest");
   }
   return <div className="mt-5">
     <section aria-label="Question Bank filters" className={`rounded-xl border ${line} ${styles.panel} p-3 sm:p-5`}>
-      {(showLevel || showTier || displayOutlines.length > 1) && <div className={`mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-b ${line} pb-3`}>
-        {aLevel && hasAs ? <Segments label="Level" items={[
-          {id:"all",label:"A Level and AS"},{id:"a-level",label:"A Level (Year 13)"},{id:"as-level",label:"AS Level (Year 12)"},
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 className={styles.heading}>What do you want to practise?</h2>
+        <button type="button" onClick={reset} className={`rounded px-1 py-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Reset filters</button>
+      </div>
+      {(showLevel || showTier || displayOutlines.length > 1 || hasYears) && <div className={`mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 border-b ${line} pb-4`}>
+        {hasYears && <Segments label="School year" items={[
+          {id:"all",label:"Both years"},{id:"12",label:"Year 12"},{id:"13",label:"Year 13"},
+        ]} value={schoolYear} counts={yearCounts} change={id => { setSchoolYear(id); clearTopics(); }} />}
+        {aLevel && hasAs ? <Segments label="Level" counts={levelCounts} items={[
+          {id:"all",label:"A Level and AS"},{id:"a-level",label:"A Level"},{id:"as-level",label:"AS"},
         ]} value={examLevel} change={id => {
           if (id !== examLevel) { setExamLevel(id); setSpec(""); setPaper("all"); clearTopics(); }
         }} /> : showLevel && <div role="group" aria-label="Level" className="flex items-center gap-2.5">
           <span className={fieldLabel}>Level</span>
           <span className={`inline-flex min-h-10 items-center rounded-xl border ${line} bg-primary-light px-3 text-sm`}>
-            {aLevel ? "A Level (Year 13)" : "AS Level (Year 12)"}
+            {aLevel ? "A Level" : "AS Level (Year 12)"}
           </span>
         </div>}
         {showTier && <Segments label="Tier" items={[{id:"all",label:"All tiers"}, ...activeTiers, ...extraTiers]} value={tier}
@@ -252,11 +329,8 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       </div>}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className={fieldLabel}>Topics</h2>
-          <div className="flex flex-wrap items-center gap-2">
-            {chosen.size > 0 && <button type="button" onClick={() => setChosen(new Set())} className={`rounded px-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Clear topic selection</button>}
-            <button type="button" onClick={reset} className={`rounded px-1 py-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Reset filters</button>
-          </div>
+          <h3 className={fieldLabel}>Topics</h3>
+          {chosen.size > 0 && <button type="button" onClick={() => setChosen(new Set())} className={`rounded px-1 text-xs font-medium ${styles.action} hover:underline ${focus}`}>Clear topic selection</button>}
         </div>
         {!groups.length && <p className="text-sm text-secondary">No topic outline is available for this selection.</p>}
         {groups.map(group => {
@@ -269,9 +343,10 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           const groupIds = group.topics.flatMap(bankLeafIds);
           const groupState = bankSelectionState(groupIds, chosen);
           const groupPanel = `bank-group-${group.id}`;
+          const groupCount = topicCounts && (topicCounts.get(group.id) ?? 0);
           return <div key={group.id} className="space-y-2.5">
             <div className={`flex min-h-[3.35rem] min-w-0 rounded-2xl border ${line} ${styles.module} ${groupState !== false ? styles.selected : ""}`}>
-              {leafOnly ? <Check label={groupTitle} number={groupNumber} state={groupState} toggle={() => choose(groupIds)} withLabel /> : <>
+              {leafOnly ? <Check label={groupTitle} number={groupNumber} state={groupState} toggle={() => choose(groupIds)} withLabel count={groupCount} /> : <>
                 <div className={`flex shrink-0 border-r border-dashed ${line}`}>
                   <Check label={`All of ${groupTitle}`} state={groupState} toggle={() => choose(groupIds)} />
                 </div>
@@ -282,6 +357,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
                     {groupNumber && <span className={styles.number}>{groupNumber}</span>}
                     <span className="min-w-0 [overflow-wrap:anywhere]">{groupTitle}</span>
                   </span>
+                  {groupCount !== undefined && <span className={`shrink-0 ${styles.count}`}>{groupCount.toLocaleString()} {groupCount === 1 ? "question" : "questions"}</span>}
                   <span className="hidden shrink-0 text-sm text-secondary sm:inline">{group.topics.length} {group.topics.length === 1 ? "topic" : "topics"}</span>
                   {expanded ? <Minus className="size-4 shrink-0 text-secondary" aria-hidden="true" />
                     : <Plus className="size-4 shrink-0 text-secondary" aria-hidden="true" />}
@@ -289,62 +365,66 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
               </>}
             </div>
             {!leafOnly && <div id={groupPanel} hidden={!expanded} className="space-y-2">
-              {expanded && <TopicRows groupId={group.id} topics={group.topics} labels={labels.topics}
+              {expanded && <TopicRows groupId={group.id} topics={group.topics} labels={labels.topics} counts={topicCounts}
                 activeId={expandedTopics[group.id]} chosen={chosen} choose={choose} toggleTopic={id =>
                   setExpandedTopics(previous => ({ ...previous, [group.id]: previous[group.id] === id ? undefined : id }))} />}
             </div>}
           </div>;
         })}
       </div>
-      <div className="mt-4 space-y-2.5">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <SelectFilter label="Paper" value={paper} options={[{id:"all",label:"All papers"},...paperOptions]} onChange={setPaper} />
-          <SelectFilter label="Exam sitting" value={sitting} options={[{id:"all",label:"All sittings"},...availableSittings]} onChange={setSitting} />
-          <SelectFilter label="Sort" value={sort} options={[{id:"newest",label:"Newest first"},{id:"oldest",label:"Oldest first"},{id:"marks-low",label:"Fewest marks first"},{id:"marks-high",label:"Most marks first"}]} onChange={setSort} />
-          <label className="inline-flex min-w-0 max-w-full items-center gap-2"><span className={fieldLabel}>Search</span>
-            <input type="search" className={`${control} w-40 max-w-full min-w-0`} value={search} onChange={e => setSearch(e.target.value)} placeholder={indexed ? "Topic, paper or question number" : "Question keywords"} />
-          </label>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Segments label="Specification" items={[{id:"current",label:"Current"},{id:"legacy",label:"Legacy"},{id:"all",label:"Both"}]} value={specEra} change={setSpecEra} />
-          <div role="group" aria-label="Difficulty" className="flex items-center gap-2">
-            <span className={fieldLabel} title={indexed ? "Estimated from question format, skills and marks" : undefined}>{indexed ? "Estimated difficulty" : "Difficulty"}</span>
-            <div className="flex flex-wrap gap-1.5">
-              {difficulty.map((item, index) => {
-                const isOn = difficultyChoice.includes(item.id);
-                return <button key={item.id} type="button" aria-pressed={isOn}
-                  onClick={() => setDifficulty(previous => toggle(previous, item.id))}
-                  className={`${control} inline-flex items-center gap-1.5 font-medium hover:border-[color:var(--bank-label)] ${styles.pressed}`}>
-                  <span className="flex h-3.5 items-end gap-0.5" aria-hidden="true">
-                    {[5,8,11,14].map((height, bar) => <span key={height} style={{height}} className={`w-0.5 rounded-sm ${bar <= index ? styles.difficultyBar : "bg-current opacity-20"}`} />)}
-                  </span>
-                  {item.label}
-                </button>;
-              })}
-            </div>
+      <div className="mt-5 space-y-3">
+        <div role="group" aria-label="Difficulty" className="flex flex-wrap items-center gap-2">
+          <span className={fieldLabel} title={indexed ? "ElevateU’s estimate from marks, question type and skills" : undefined}>Difficulty</span>
+          <div className="flex flex-wrap gap-1.5">
+            {difficulty.map((item, index) => {
+              const isOn = difficultyChoice.includes(item.id);
+              return <button key={item.id} type="button" aria-pressed={isOn}
+                onClick={() => setDifficulty(previous => toggle(previous, item.id))}
+                className={`${control} inline-flex items-center gap-1.5 font-medium hover:border-[color:var(--bank-label)] ${styles.pressed}`}>
+                <span className="flex h-3.5 items-end gap-0.5" aria-hidden="true">
+                  {[5,8,11,14].map((height, bar) => <span key={height} style={{height}} className={`w-0.5 rounded-sm ${bar <= index ? styles.difficultyBar : "bg-current opacity-20"}`} />)}
+                </span>
+                {item.label}<Count n={difficultyCounts && (difficultyCounts.get(item.id) ?? 0)} />
+              </button>;
+            })}
           </div>
         </div>
         <details className={`group border-t border-dashed ${line} pt-2`}>
           <summary className={`inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded px-1 text-sm font-semibold ${styles.action} ${focus}`}>
-            More filters <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
+            More filters {moreActive > 0 && <span className="rounded-full bg-accent/20 px-1.5 text-xs">{moreActive}</span>}
+            <span className="font-normal text-secondary">(Paper, year, question type, search)</span>
+            <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
-          <div className="space-y-3 pb-1 pt-2">
-            {knownSkills.length > 0 && <div className="space-y-2">
-              <FilterChips label="Question skills" items={knownSkills}
-                selected={skills} change={id => setSkills(previous => toggle(previous, id))} />
-              {skills.length > 0 && <SelectFilter label="Selected skills" value={skillMode}
-                options={[{id:"include",label:"Include selected"},{id:"exclude",label:"Exclude selected"}]}
-                onChange={setSkillMode} />}
-            </div>}
-            {knownFormats.length > 0 && <FilterChips label="Question format" items={knownFormats}
-              selected={formats} change={id => setFormats(previous => toggle(previous, id))} />}
-            <FilterChips label="Marks" items={indexed ? indexedMarkBands : markBands} selected={bands} change={id => setBands(previous => toggle(previous, id))} />
-            <Segments label="Show" items={[{id:"parts",label:"Each part"},{id:"whole",label:"Whole questions"}]} value={show} change={setShow} />
+          <div className="space-y-3.5 pb-1 pt-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <SelectFilter label="Paper" value={paper} options={[{id:"all",label:"All papers"},...paperOptions]} onChange={setPaper} />
+              <SelectFilter label="Year" value={sitting} options={[{id:"all",label:"All years"},...availableSittings]} onChange={setSitting} />
+              <SelectFilter label="Sort" value={sort} options={[{id:"newest",label:"Newest first"},{id:"oldest",label:"Oldest first"},{id:"marks-low",label:"Fewest marks first"},{id:"marks-high",label:"Most marks first"}]} onChange={setSort} />
+              <label className="inline-flex min-w-0 max-w-full items-center gap-2"><span className={fieldLabel}>Search</span>
+                <input type="search" className={`${control} w-52 max-w-full min-w-0`} value={search} onChange={e => setSearch(e.target.value)} placeholder={pictured ? "Words in the question, topic or paper" : indexed ? "Topic, paper or question number" : "Question keywords"} />
+              </label>
+            </div>
+            {pictured ? <FilterChips label="Question type" items={bankQuestionTypes.filter(t => typeCounts?.get(t.id) || types.includes(t.id))}
+              selected={types} counts={typeCounts} change={id => setTypes(previous => toggle(previous, id))} /> : <>
+              {knownFormats.length > 0 && <FilterChips label="Question format" items={knownFormats}
+                selected={formats} change={id => setFormats(previous => toggle(previous, id))} />}
+              <FilterChips label="Marks" items={indexed ? indexedMarkBands : markBands} selected={bands} change={id => setBands(previous => toggle(previous, id))} />
+            </>}
+            {knownSkills.map(skill => <SkillRule key={skill.id} label={skill.label} value={skillRules[skill.id]}
+              change={value => setSkillRules(previous => {
+                const next = { ...previous };
+                if (value) next[skill.id] = value; else delete next[skill.id];
+                return next;
+              })} />)}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Segments label="Show" items={[{id:"parts",label:"Each part"},{id:"whole",label:"Whole questions"}]} value={show} change={setShow} />
+              <Segments label="Specification" items={[{id:"current",label:"Current"},{id:"legacy",label:"Legacy practice"}]} value={specEra} change={setSpecEra} />
+            </div>
           </div>
         </details>
       </div>
     </section>
-    {indexed ? <QuestionBankResults matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
+    {indexed ? <QuestionBankResults key={matches.length + ":" + (matches[0]?.id ?? "")} matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
       tags={getBankResultTags(outline, labels)} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} />
       : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
       <p>No verified question and mark-scheme pairs have been indexed here yet.</p>

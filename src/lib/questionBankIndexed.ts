@@ -1,0 +1,49 @@
+import type { BankImage, BankQuestionRef } from "./questionBankIndex";
+import type { BankDifficulty } from "./questionBankMarks";
+import mirrorBase from "./paperArchives/mirror/base.json";
+import ocrBiologyA from "./questionBankData/ocr-biology-a.json";
+
+// Past-paper questions split into parts, with crops of the question and its
+// mark-scheme rows (scripts/question-bank). Topic tags, difficulty and skills
+// are ElevateU's own classification, not the exam board's.
+type Paper = { code: string; sitting: string; year: number; label: string; title: string; qp: string; ms: string; er?: string };
+type Part = {
+  p: number; ref: string; m: number; f: string; d: string; c: string[]; t: string;
+  q: BankImage[]; st?: BankImage[]; ms?: BankImage[]; s?: string[]; a?: string;
+};
+type IndexedRoute = { prefix: string; papers: Paper[]; parts: Part[] };
+
+const indexed: Record<string, IndexedRoute> = ocrBiologyA as unknown as Record<string, IndexedRoute>;
+const base = (mirrorBase as { base: string }).base.replace(/\/+$/, "");
+const boards: Record<string, { board: string; subject: string }> = {
+  "ocr-a": { board: "OCR", subject: "Biology A" },
+};
+const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+export function hasIndexedQuestions(level: string, subject: string, board: string) {
+  return Boolean(indexed[`${level}/${subject}/${board}`]);
+}
+
+export function getIndexedQuestionRefs(level: string, subject: string, board: string): BankQuestionRef[] {
+  const route = `${level}/${subject}/${board}`;
+  const data = indexed[route];
+  if (!data) return [];
+  const qualLevel = level === "a-level" || level === "as-level" ? level : undefined;
+  const names = boards[board];
+  return data.parts.map(part => {
+    const paper = data.papers[part.p];
+    const letters = part.a?.split("").map(letter => "ABCD".indexOf(letter) + 1).filter(n => n > 0);
+    return {
+      id: [safe(route), paper.year, safe(paper.sitting), safe(paper.code), safe(part.ref)].join("-"),
+      paperId: `:${paper.label}`, paperCode: paper.code, year: paper.year, sitting: paper.sitting,
+      qualLevel, paperLabel: paper.label, paperTitle: paper.title,
+      boardName: names?.board, subjectName: names?.subject,
+      ref: part.ref, marks: part.m, difficulty: part.d as BankDifficulty,
+      objective: letters?.length === part.m ? { optionCount: 4, answers: letters, letters: true } : undefined,
+      title: part.t || `Question ${part.ref}`, preview: part.t,
+      examinerPdf: paper.er, format: part.f, skills: part.s ?? [], codes: part.c,
+      questionPage: 1, contextPage: 1, schemePage: 1, questionPdf: paper.qp, schemePdf: paper.ms,
+      images: { base: `${base}/${data.prefix}/`, stem: part.st ?? [], question: part.q, scheme: part.ms ?? [] },
+    };
+  });
+}

@@ -1,5 +1,5 @@
 export type BankDifficulty = "warm-up" | "core" | "stretch" | "challenge";
-export type BankObjectiveKey = { optionCount: number; answers: number[] };
+export type BankObjectiveKey = { optionCount: number; answers: number[]; letters?: boolean };
 export type BankQuestionScore = { awarded: number; max: number; method: "checked" | "self" };
 
 export const bankDifficultyLabels: Record<BankDifficulty,string> = {

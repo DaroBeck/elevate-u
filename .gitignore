@@ -1002,3 +1002,4 @@ next-env.d.ts
 
 # R2 paper mirror working files
 /.paper-mirror/
+__pycache__/

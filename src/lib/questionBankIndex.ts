@@ -2,6 +2,10 @@ import type { BankDifficulty, BankObjectiveKey } from "./questionBankMarks";
 import type { BankOutline, BankTopic } from "./questionBank";
 import { bankLeafIds, markBands } from "./questionBank";
 
+// A crop of a past paper: [file key, width, height] in pixels.
+export type BankImage = [string, number, number];
+export type BankQuestionImages = { base: string; stem: BankImage[]; question: BankImage[]; scheme: BankImage[] };
+
 export type BankQuestionRef = {
   id: string;
   paperId: string;
@@ -11,6 +15,7 @@ export type BankQuestionRef = {
   tier?: string;
   qualLevel?: "as-level" | "a-level";
   paperLabel?: string;
+  paperTitle?: string;
   boardName?: string;
   subjectName?: string;
   indexingStage?: "verified-reference";
@@ -29,7 +34,21 @@ export type BankQuestionRef = {
   schemePage: number;
   questionPdf: string;
   schemePdf: string;
+  images?: BankQuestionImages;
 };
+
+export const bankQuestionTypes = [
+  { id: "multiple-choice", label: "Multiple choice" },
+  { id: "1-2", label: "1–2 marks", min: 1, max: 2 },
+  { id: "3-5", label: "3–5 marks", min: 3, max: 5 },
+  { id: "6-9", label: "6–9 marks", min: 6, max: 9 },
+  { id: "10+", label: "10+ marks", min: 10, max: Infinity },
+] as const;
+
+export function bankQuestionType(q: Pick<BankQuestionRef, "format" | "marks">) {
+  if (q.format === "multiple-choice") return "multiple-choice";
+  return bankQuestionTypes.find(t => "min" in t && q.marks >= t.min && q.marks <= t.max)?.id ?? "10+";
+}
 
 export function questionPdfPage(url: string, page: number) {
   return `${url.split("#")[0]}#page=${page}`;
@@ -51,6 +70,12 @@ export type BankQuestionFilter = {
   difficulties?: readonly string[];
   search: string;
   sort: string;
+  // Each skill can be required ("only") or left out ("exclude").
+  skillRules?: Readonly<Record<string, "only" | "exclude">>;
+  questionTypes?: readonly string[];
+  schoolYear?: string;
+  yearOf?: (q: BankQuestionRef) => string | undefined;
+  ignoreTopics?: boolean;
 };
 
 export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOutline | undefined, filters: BankQuestionFilter) {
@@ -71,14 +96,20 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
     if (filters.tier !== "all" && q.tier !== filters.tier) return false;
     if (filters.paper !== "all" && q.paperId !== filters.paper) return false;
     if (filters.sitting !== "all" && q.sitting !== filters.sitting) return false;
-    if (filters.topicIds.size && !q.codes.some(code => codes.has(code))) return false;
+    if (!filters.ignoreTopics && filters.topicIds.size && !q.codes.some(code => codes.has(code))) return false;
+    if (filters.schoolYear && filters.schoolYear !== "all" && filters.yearOf && filters.yearOf(q) !== filters.schoolYear) return false;
+    if (filters.questionTypes?.length && !filters.questionTypes.includes(bankQuestionType(q))) return false;
+    for (const [skill, rule] of Object.entries(filters.skillRules ?? {})) {
+      if (rule === "only" && !q.skills.includes(skill)) return false;
+      if (rule === "exclude" && q.skills.includes(skill)) return false;
+    }
     if (filters.bands.length && !indexedMarkBands.some(band =>
       filters.bands.includes(band.id) && q.marks >= band.min && q.marks <= band.max)) return false;
     if (filters.formats.length && !filters.formats.includes(q.format)) return false;
     if (filters.difficulties?.length && (!q.difficulty || !filters.difficulties.includes(q.difficulty))) return false;
     const matchingSkills = filters.skills.some(skill => q.skills.includes(skill));
     if (filters.skills.length && (filters.skillMode === "exclude" ? matchingSkills : !matchingSkills)) return false;
-    const haystack = [q.title,q.ref,`Q${q.ref}`,q.paperCode,q.paperLabel,q.sitting,q.tier,...q.codes.map(code => topicTitles.get(code)),...q.skills].join(" ").toLowerCase();
+    const haystack = [q.title,q.paperTitle,q.ref,`Q${q.ref}`,q.paperCode,q.paperLabel,q.sitting,q.tier,...q.codes.map(code => topicTitles.get(code)),...q.skills].join(" ").toLowerCase();
     return words.every(word => haystack.includes(word));
   }).sort((a,b) => {
     const year = filters.sort === "oldest" ? a.year-b.year : b.year-a.year;
@@ -91,7 +122,7 @@ export function groupBankQuestionRefs(rows: BankQuestionRef[], whole: boolean): 
   if (!whole) return rows.map(q => [q]);
   const groups = new Map<string,BankQuestionRef[]>();
   for (const q of rows) {
-    const key = `${q.sitting}:${q.paperCode}:${q.ref.split(".")[0]}`;
+    const key = `${q.sitting}:${q.paperCode}:${q.ref.split(/[.(]/)[0]}`;
     groups.set(key,[...(groups.get(key) ?? []),q]);
   }
   return [...groups.values()].map(group => group.sort((a,b) => a.ref.localeCompare(b.ref,"en",{numeric:true})));

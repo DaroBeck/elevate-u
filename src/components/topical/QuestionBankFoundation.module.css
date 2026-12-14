@@ -126,3 +126,80 @@
     text-wrap: balance;
   }
 }
+
+.heading {
+  color: var(--foreground);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -.005em;
+}
+
+.count {
+  color: var(--bank-parent-number);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.segment[aria-pressed="true"] {
+  background-color: var(--bank-selected-border);
+  color: #fff;
+}
+
+.segment[aria-pressed="true"] .count {
+  color: rgb(255 255 255 / 80%);
+}
+
+.cards {
+  font-family: "ElevateU Poppins", var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.card {
+  background-color: #161833;
+  border-color: #424763;
+}
+
+.card:hover {
+  border-color: #7789d3;
+}
+
+.cardPrimary {
+  background: linear-gradient(135deg, #2b3a8f 0%, #1b2466 100%);
+  border-color: #7789d3;
+}
+
+:global([data-theme="light"]) .card {
+  background-color: #fff;
+  border-color: #b1b6c8;
+}
+
+:global([data-theme="light"]) .cardPrimary {
+  background: linear-gradient(135deg, #e5e9fb 0%, #d4dbf7 100%);
+}
+
+/* Past-paper crops stay on white, as printed. */
+.sheet {
+  background-color: #fff;
+  border-radius: .9rem;
+  color: #111;
+  padding: .75rem;
+}
+
+.sheet img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.topicPath {
+  color: #b8bed8;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+:global([data-theme="light"]) .topicPath {
+  color: #515976;
+}
