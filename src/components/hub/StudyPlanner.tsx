@@ -1,7 +1,9 @@
 "use client";
 
-import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Download, ExternalLink, Pencil, Plus, Trash2, X } from "lucide-react";
+import Link from "next/link";
+import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Download, ExternalLink, Pencil, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { useCallback, useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import { draftRevisionWeek, slotsOverlap } from "@/lib/revisionGuide";
 import { calendarDays, dateKey, dayAt, googleCalendarUrl, parsePlanner, studyCalendarFile, type PlannerEntry, type PlannerSubject } from "@/lib/studyPlanner";
 
 const changed="elevateu:study-planner";
@@ -54,6 +56,12 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
   const [notice,setNotice]=useState("");
   const [error,setError]=useState("");
   const [remove,setRemove]=useState<string|null>(null);
+  const [weekTime,setWeekTime]=useState("17:00");
+  const [weekMinutes,setWeekMinutes]=useState(25);
+  const [weekSessions,setWeekSessions]=useState(3);
+  const [weekDraft,setWeekDraft]=useState<ReturnType<typeof draftRevisionWeek> | null>(null);
+  const [weekNotice,setWeekNotice]=useState("");
+
   const heading=useId();
   const formId=useId();
   const today=todayIso ?? dateKey(new Date());
@@ -97,6 +105,24 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
       setDraft(null);
     }
   }
+  function previewWeek(event:FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const next=draftRevisionWeek({subjects, existing:snapshot(storageKey(userId)), now:Date.now(),time:weekTime,duration:weekMinutes,limit:weekSessions});
+    setWeekDraft(next);
+    setWeekNotice(next.length ? next.length<weekSessions ? "Some days are busy. Here are the available sessions." : "Review the suggested sessions below. Nothing has been added yet." : "No free slots at that time in the next seven days. Try a different time.");
+  }
+  function addWeek() {
+    if(!weekDraft?.length) return;
+    const existing=snapshot(storageKey(userId)), now=Date.now();
+    if(weekDraft.some(slot=>+new Date(slot.date+"T"+slot.time)<=now || existing.some(entry=>slotsOverlap(slot,entry)))) {
+      setWeekDraft(null);setWeekNotice("Your calendar changed. Build a fresh preview to avoid overlaps.");return;
+    }
+    const additions=weekDraft.map(slot=>({...slot,id:crypto.randomUUID()}));
+    if(persist([...existing,...additions],`${additions.length} sessions added to your plan.`)){
+      setMonth(additions[0].date.slice(0,7));setSelected(additions[0].date);setWeekDraft(null);
+      setWeekNotice(`${additions.length} sessions added. You can edit or remove each one from your calendar.`);
+    }
+  }
   return <section aria-labelledby={heading} className="space-y-4">
     <div className={frame+" flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5"}>
       <div>
@@ -110,6 +136,31 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
       </div>
       <p className="basis-full text-xs text-secondary">Saved in this browser. Google Calendar links and .ics files for Apple Calendar make copies, not a live sync.</p>
     </div>
+    <details className={frame+" px-4 sm:px-5"}>
+      <summary className="flex min-h-12 cursor-pointer items-center gap-2 py-3 text-sm font-bold"><Sparkles size={17} className="text-accent" aria-hidden /> Build my revision week <ChevronRight size={16} className="ml-auto text-accent" aria-hidden /></summary>
+      <div className="space-y-3 pb-4">
+        <p className="text-sm text-secondary">Spread revision across your saved subjects over the next seven days. The draft skips times already booked in this planner.</p>
+        {subjects.length ? <>
+          <form onSubmit={previewWeek} className="space-y-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <label className="min-w-0 space-y-1 text-sm font-medium">Preferred start<input className={input} type="time" required value={weekTime} onChange={e=>{setWeekTime(e.target.value);setWeekDraft(null);setWeekNotice("");}} /></label>
+              <label className="min-w-0 space-y-1 text-sm font-medium">Session length<select className={input} value={weekMinutes} onChange={e=>{setWeekMinutes(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[15,25,45].map(n=><option key={n} value={n}>{n} min</option>)}</select></label>
+              <label className="min-w-0 space-y-1 text-sm font-medium">Sessions<select className={input} value={weekSessions} onChange={e=>{setWeekSessions(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[2,3,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+            </div>
+            <button type="submit" className={control}>Preview week</button>
+          </form>
+          <p role="status" className={weekNotice?"text-sm text-secondary":"sr-only"}>{weekNotice}</p>
+          {Boolean(weekDraft?.length) && <>
+            <ul aria-label="Suggested sessions" className="divide-y divide-[var(--surface-border)]">
+              {weekDraft?.map(slot=><li key={slot.date} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 py-2 text-sm">
+                <strong className="min-w-0 break-words">{slot.title}</strong><span className="text-xs text-secondary">{format(slot.date,{weekday:"short",month:"short",day:"numeric"})} · {slot.time} · {slot.duration} min</span>
+              </li>)}
+            </ul>
+            <button type="button" onClick={addWeek} className={primary}>Add sessions to my plan</button>
+          </>}
+        </> : <Link className="hub-link" href="/hub?view=subjects#browse-qualifications">Add a subject first</Link>}
+      </div>
+    </details>
     <p className="sr-only" role="status">{notice}</p>
     {error&&!draft&&<p role="alert" className="text-sm text-red-400">{error}</p>}
     {draft && <form onSubmit={save} className={frame+" space-y-3 p-4 sm:p-5"} aria-labelledby={formId}>

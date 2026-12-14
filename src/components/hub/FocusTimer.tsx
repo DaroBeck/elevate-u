@@ -57,15 +57,15 @@ export function FocusTimer({ userId }: { userId: string }) {
     setNote("");
   }
   const left = active ? Math.max(0, Math.ceil((active.end - now) / 1000)) : duration * 60;
-  return <section className="hub-card p-4 sm:p-5" aria-labelledby="focus-heading">
-    <div className="flex items-center gap-2"><Timer className="size-4 text-accent" aria-hidden="true" /><h2 id="focus-heading" className="text-sm font-bold">Focus timer</h2></div>
+  return <section id="focus-sprint" className="hub-card scroll-mt-32 p-4 sm:p-5" aria-labelledby="focus-heading">
+    <div className="flex items-center gap-2"><Timer className="size-4 text-accent" aria-hidden="true" /><h2 id="focus-heading" className="text-sm font-bold">Focus sprint</h2></div>
     <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
       {active ? <>
         <span className="text-xl font-bold tabular-nums" aria-label="Focus time remaining">{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>
         <button type="button" className="hub-soft" onClick={() => finish(active, Date.now())}><Square className="size-3.5" aria-hidden="true" /> Stop</button>
       </> : <>
         <select className="min-h-10 rounded-xl border border-[var(--surface-border)] bg-primary px-2 text-sm" aria-label="Focus duration" value={duration} onChange={e => setDuration(Number(e.target.value))}>
-          {[15,25,45,60].map(minutes => <option value={minutes} key={minutes}>{minutes} min</option>)}
+          {[10,15,25,45,60].map(minutes => <option value={minutes} key={minutes}>{minutes} min</option>)}
         </select>
         <button type="button" className="hub-soft" onClick={start}><Play className="size-3.5" aria-hidden="true" /> Start focus</button>
       </>}
