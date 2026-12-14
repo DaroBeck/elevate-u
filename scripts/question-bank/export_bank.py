@@ -1,13 +1,22 @@
 """Write the indexed parts (after render_crops.py) as the app's question-bank data.
 
-    python3 export_bank.py parts.json papers.json prefix out.json
+    python3 export_bank.py parts.json papers.json prefix out.json [examiner_dir]
 
 Output, keyed by route: the papers, and for each part a compact record the
 app expands in src/lib/questionBankIndexed.ts. Image entries are
 [key, width, height]; the key is the file name under prefix in storage.
+
+With examiner_dir (the app's public/question-bank/examiner), each paper whose
+entry has a local examiners' report (`er_file`) gets a JSON file there of the
+report's comments by question (examiner_comments.py), fetched when a student
+opens them; each part lists the comments that are about it ("e").
 """
 import json
+import os
+import re
 import sys
+
+from examiner_comments import comments
 
 LABELS = {
     "H420/01": ("Paper 1", "Biological processes"), "H420/02": ("Paper 2", "Biological diversity"),
@@ -16,21 +25,47 @@ LABELS = {
 }
 
 
-def main(parts_path, papers_path, prefix, out_path):
+def comment_keys(ref, found):
+    """The report's comments on a part: its own, else its parent's, else its sub-parts'."""
+    if ref in found:
+        return [ref]
+    parent = ref
+    while "(" in parent:
+        parent = re.sub(r"\([^)]*\)$", "", parent)
+        if parent in found:
+            return [parent]
+    return sorted((k for k in found if k.startswith(ref + "(")), key=lambda k: list(found).index(k))
+
+
+def safe(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def main(parts_path, papers_path, prefix, out_path, examiner_dir=None):
     parts = json.load(open(parts_path))
     papers = json.load(open(papers_path))
     out = {}
     index = {}
+    reports = {}
     for p in papers:
         if not any(x["qp"] == p["qp"] for x in parts):
             continue
         route = out.setdefault(p["route"], {"prefix": prefix, "papers": [], "parts": []})
         label, title = LABELS[p["code"]]
         index[p["qp"]] = len(route["papers"])
-        route["papers"].append({
+        entry = {
             "code": p["code"], "sitting": p["session"], "year": p["year"], "label": label, "title": title,
             "qp": p["qp"], "ms": p["ms"], **({"er": p["er"]} if p.get("er") else {}),
-        })
+        }
+        if examiner_dir and p.get("er_file"):
+            found = comments(p["er_file"])
+            if found:
+                name = f"{safe(p['route'])}-{safe(p['code'])}-{safe(p['session'])}.json"
+                os.makedirs(examiner_dir, exist_ok=True)
+                json.dump(found, open(os.path.join(examiner_dir, name), "w"), separators=(",", ":"), ensure_ascii=False)
+                entry["erc"] = name
+                reports[p["qp"]] = found
+        route["papers"].append(entry)
     key = lambda imgs: [[k.rsplit("/", 1)[-1].removesuffix(".webp"), w, h] for k, w, h in imgs]
     for x in parts:
         route = out[x["route"]]
@@ -49,6 +84,9 @@ def main(parts_path, papers_path, prefix, out_path):
             row["ms"] = key(x["scheme"])
         if x["answer"]:
             row["a"] = x["answer"]
+        e = comment_keys(x["ref"], reports.get(x["qp"], {}))
+        if e:
+            row["e"] = e
         route["parts"].append(row)
     json.dump(out, open(out_path, "w"), separators=(",", ":"), ensure_ascii=False)
     for r, v in out.items():
@@ -56,4 +94,4 @@ def main(parts_path, papers_path, prefix, out_path):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])

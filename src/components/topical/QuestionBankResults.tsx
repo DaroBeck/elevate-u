@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { Bookmark, ChevronLeft, ChevronRight, Clock, ExternalLink, FileText, Play, RotateCcw, Shuffle } from "lucide-react";
+import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, ExternalLink, FileText, Play, RotateCcw, Shuffle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import { useStudy } from "@/components/study/studyStorage";
 import { groupBankQuestionRefs, questionPdfPage, type BankImage, type BankQuestionRef, type BankResultTag } from "@/lib/questionBankIndex";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "./savedQuestionRefs";
 import { bankDifficultyLabels } from "@/lib/questionBankMarks";
+import { minutesForMarks } from "@/lib/questionBankPaper";
 import { QuestionBankMarking } from "./QuestionBankMarking";
 import { useQuestionScores } from "./questionScores";
+import { ExaminerComments } from "./ExaminerComments";
+import { MakePaperDialog, openPaper } from "./MakePaperDialog";
 import styles from "./QuestionBankFoundation.module.css";
 
 const control = "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-medium hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
@@ -24,10 +27,18 @@ function sourceLabel(q: BankQuestionRef) {
   return [q.sitting,q.paperLabel ?? q.paperCode,q.tier && q.tier[0].toUpperCase() + q.tier.slice(1)].filter(Boolean).join(" · ");
 }
 const questionId = (id: string) => `question-${id}`;
-const minutesFor = (rows: BankQuestionRef[]) => Math.max(1, Math.round(rows.reduce((t, q) => t + q.marks, 0) * MINUTES_PER_MARK));
+const minutesFor = (rows: BankQuestionRef[]) => minutesForMarks(rows.reduce((t, q) => t + q.marks, 0), MINUTES_PER_MARK);
+const difficultyBars: Record<string, number> = { "warm-up": 0, core: 1, stretch: 2, challenge: 3 };
+const closeMenu = (el: HTMLElement) => el.closest("details")?.removeAttribute("open");
+
+function Bars({ n }: { n: number }) {
+  return <span className="inline-flex h-3 items-end gap-0.5 align-middle" aria-hidden="true">
+    {[4, 7, 10, 13].map((h, i) => <span key={h} style={{ height: h }} className={`w-0.5 rounded-sm bg-current ${i <= n ? "" : "opacity-25"}`} />)}
+  </span>;
+}
 // Only read in event handlers and timers.
 const wallClock = () => Date.now();
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const plural = (n: number, word: string) => `${n.toLocaleString("en-GB")} ${word}${n === 1 ? "" : "s"}`;
 
 function downloadReferences(rows: BankQuestionRef[], reports: boolean) {
   const content = ["ElevateU practice set · official past-paper references", "",
@@ -82,33 +93,6 @@ function Crops({ base, images, label }: { base: string; images: BankImage[]; lab
   </div>;
 }
 
-// A printable paper: the chosen questions, then their mark scheme.
-function makePaper(rows: BankQuestionRef[], title: string) {
-  const groups = groupBankQuestionRefs(rows, true);
-  const marks = rows.reduce((t, q) => t + q.marks, 0);
-  const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]!);
-  const imgs = (list: BankImage[], base: string) => list.map(([k, w, h]) => `<img src="${esc(base + k)}.webp" width="${w}" height="${h}" alt="">`).join("");
-  const body = groups.map((parts, n) => {
-    const q = parts[0];
-    return `<section><h2>Question ${n + 1} <small>${esc(`${q.sitting} · ${q.paperLabel ?? q.paperCode} · Q${q.ref.replace(/\(.*$/, "")} · ${plural(parts.reduce((t, p) => t + p.marks, 0), "mark")}`)}</small></h2>${imgs(questionImages(parts), q.images?.base ?? "")}</section>`;
-  }).join("");
-  const scheme = groups.map((parts, n) => `<section><h2>Question ${n + 1}</h2>${imgs(schemeImages(parts), parts[0].images?.base ?? "")}</section>`).join("");
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
-    body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#111}
-    header{border-bottom:2px solid #000030;margin-bottom:16px;padding-bottom:8px}
-    h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 6px}small{font-weight:normal;color:#555}
-    img{display:block;width:100%;height:auto}section{break-inside:avoid-page}.ms{break-before:page}
-    .bar{position:sticky;top:0;background:#fff;padding:8px 0}button{font-size:14px;padding:6px 12px}
-    @media print{.bar{display:none}}</style></head><body>
-    <div class="bar"><button onclick="print()">Print or save as PDF</button></div>
-    <header><h1>${esc(title)}</h1><div>${plural(groups.length, "question")} · ${marks} marks · ${minutesFor(rows)} minutes</div>
-    <div style="font-size:12px;color:#555">Questions © OCR, reproduced from published past papers. Built with ElevateU.</div></header>
-    ${body}<div class="ms"><header><h1>Mark scheme</h1></header>${scheme}</div></body></html>`;
-  const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-  window.open(url, "_blank", "noopener");
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
-}
-
 type Practice = { ids: string[]; at: number; ends?: number };
 
 type Props = {
@@ -119,9 +103,10 @@ type Props = {
   tags: Map<string, BankResultTag>;
   picked: ReadonlySet<string>;
   selectTag: (tag: BankResultTag) => void;
+  subject?: string;
 };
 
-export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag }: Props) {
+export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper" }: Props) {
   const saved = useSavedQuestionRefs();
   const scores = useQuestionScores();
   const [progressFilter, setProgressFilter] = useState("all");
@@ -131,6 +116,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const [mistake, setMistake] = useState<BankQuestionRef>();
   const [answers, setAnswers] = useState<Record<string,string>>({});
   const [answerFor, setAnswerFor] = useState<string[]>([]);
+  const [reportFor, setReportFor] = useState<string[]>([]);
+  const [paperOpen, setPaperOpen] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
   const [includeReports, setIncludeReports] = useState(false);
   const [shuffled, setShuffled] = useState<string[]>([]);
@@ -194,11 +181,12 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     setStatus(wasAdded ? "Removed from practice set." : "Added to practice set.");
   }
 
-  function start(parts: BankQuestionRef[], timed = false) {
+  function start(parts: BankQuestionRef[], timed: boolean | number = false) {
     if (!parts.length) return;
     const at = wallClock();
     setNow(at);
-    setPractice({ ids: parts.map(q => q.id), at: 0, ...(timed ? { ends: at + minutesFor(parts) * 60_000 } : {}) });
+    const minutes = typeof timed === "number" ? timed : timed ? minutesFor(parts) : 0;
+    setPractice({ ids: parts.map(q => q.id), at: 0, ...(minutes ? { ends: at + minutes * 60_000 } : {}) });
   }
 
   function shuffle() {
@@ -215,60 +203,61 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const clock = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
   return <section id="bank-results" aria-label="Past paper question results" className="mt-5 space-y-4">
-    {pictured && !practice && <div className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-4 ${styles.cards}`}>
-      <button type="button" disabled={!display.length} onClick={() => start(display)}
-        className={`flex min-h-28 flex-col items-start justify-between rounded-2xl border p-4 text-left ${styles.card} ${styles.cardPrimary} focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50`}>
-        <span className="flex items-center gap-2 text-lg font-semibold"><Play className="size-5" aria-hidden="true" /> Practise</span>
-        <span className="text-sm text-secondary">{plural(display.length, "question")} · one at a time, mark as you go</span>
-      </button>
-      <div className={`flex min-h-28 flex-col justify-between rounded-2xl border p-4 ${styles.card}`}>
-        <button type="button" disabled={!display.length} onClick={() => start(timedRows, true)}
-          className="flex items-center gap-2 text-left text-lg font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50">
-          <Clock className="size-5" aria-hidden="true" /> Timed
-        </button>
-        <label className="flex flex-wrap items-center gap-1.5 text-sm text-secondary">
-          <select aria-label="Number of questions" value={size} onChange={e => setSize(Number(e.target.value))}
-            className="rounded-md border border-[var(--surface-border)] bg-primary px-1.5 py-1 text-foreground">
-            {sizes.map(n => <option key={n} value={n}>{n} questions</option>)}
-          </select>
-          · {minutesFor(timedRows)} min
-        </label>
-      </div>
-      <button type="button" disabled={!display.length} onClick={() => makePaper(display.slice(0, size), "ElevateU practice paper")}
-        className={`flex min-h-28 flex-col items-start justify-between rounded-2xl border p-4 text-left ${styles.card} focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50`}>
-        <span className="flex items-center gap-2 text-lg font-semibold"><FileText className="size-5" aria-hidden="true" /> Make a paper</span>
-        <span className="text-sm text-secondary">Exam-style, with mark scheme · print or save as PDF</span>
-      </button>
-      <button type="button" disabled={!resumable} onClick={() => resumable && setPractice(resumable)}
-        className={`flex min-h-28 flex-col items-start justify-between rounded-2xl border p-4 text-left ${styles.card} focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50`}>
-        <span className="flex items-center gap-2 text-lg font-semibold"><RotateCcw className="size-5" aria-hidden="true" /> Resume</span>
-        <span className="text-sm text-secondary">{resumable ? `Question ${resumable.at + 1} of ${resumable.ids.length}${resumable.ends ? " · timed" : ""}` : "Nothing in progress"}</span>
-      </button>
-    </div>}
-    <div className="flex flex-wrap items-center gap-2 border-b border-[var(--surface-border)] pb-3">
-      <h2 className="mr-2 text-lg font-semibold" role="status">
+    <div className={`flex flex-wrap items-center gap-3 border-b-2 border-[var(--surface-border)] pb-3 ${styles.cards}`}>
+      <h2 className="mr-1 text-2xl font-semibold" role="status">
         {whole ? plural(groups.length, "question") : pictured ? plural(display.length, "question") : `${display.length} question ${display.length===1?"part":"parts"}`}
       </h2>
-      {!pictured && <button type="button" className={control+" bg-accent/15 text-accent"} disabled={!display.length}
-        onClick={() => start(display.slice(0,16))}><Play className="size-4" aria-hidden="true" /> Start practice</button>}
-      <button type="button" className={control} aria-expanded={setOpen} onClick={() => setSetOpen(!setOpen)}>Practice set ({setRows.length})</button>
-      <button type="button" className={control+" aria-pressed:bg-accent/15"} aria-pressed={savedOnly}
-        onClick={() => { setSavedOnly(!savedOnly); setPractice(undefined); }}><Bookmark className="size-4" aria-hidden="true" /> Saved ({savedHere.length})</button>
-      <details className="relative sm:ml-auto">
-        <summary className={control+" cursor-pointer list-none"}>More options</summary>
-        <div className="absolute right-0 z-10 mt-2 grid min-w-56 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
+      {!practice && <div className="inline-flex overflow-visible rounded-xl">
+        <button type="button" disabled={!display.length} onClick={() => start(timedRows)}
+          className="inline-flex min-h-11 items-center gap-2 rounded-l-xl bg-accent/90 px-4 font-semibold text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50">
+          <Play className="size-4 fill-current" aria-hidden="true" /> Start
+          <span className="text-xs font-medium opacity-80">{plural(timedRows.length, "question")} · {minutesFor(timedRows)} min</span>
+        </button>
+        <details className="relative">
+          <summary aria-label="Start options" className="flex min-h-11 cursor-pointer list-none items-center rounded-r-xl border-l border-primary/30 bg-accent/90 px-2.5 text-primary hover:bg-accent">
+            <ChevronDown className="size-4" aria-hidden="true" />
+          </summary>
+          <div className="absolute left-0 z-20 mt-2 grid w-72 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
+            <label className="flex items-center justify-between gap-2 px-2 py-1.5 text-sm">How many
+              <select aria-label="Number of questions" value={size} onChange={e => setSize(Number(e.target.value))}
+                className="rounded-md border border-[var(--surface-border)] bg-primary px-1.5 py-1 text-foreground">
+                {sizes.map(n => <option key={n} value={n}>{n} questions</option>)}
+              </select>
+            </label>
+            <button type="button" className={control+" justify-start"} disabled={!display.length} onClick={e => { closeMenu(e.currentTarget); start(timedRows); }}>
+              <Play className="size-4" aria-hidden="true" /> Practise {plural(timedRows.length, "question")}, mark as you go</button>
+            <button type="button" className={control+" justify-start"} disabled={!display.length} onClick={e => { closeMenu(e.currentTarget); start(timedRows, true); }}>
+              <Clock className="size-4" aria-hidden="true" /> Against the clock · {minutesFor(timedRows)} min</button>
+            <button type="button" className={control+" justify-start"} disabled={!display.length} onClick={e => { closeMenu(e.currentTarget); start(display); }}>
+              <Play className="size-4" aria-hidden="true" /> All {plural(display.length, "question")}</button>
+            <button type="button" className={control+" justify-start"} disabled={!resumable} onClick={e => { closeMenu(e.currentTarget); if (resumable) setPractice(resumable); }}>
+              <RotateCcw className="size-4" aria-hidden="true" /> {resumable ? `Resume · question ${resumable.at + 1} of ${resumable.ids.length}` : "Nothing to resume"}</button>
+          </div>
+        </details>
+      </div>}
+      {pictured && !practice && <button type="button" className={control+" min-h-11"} disabled={!display.length} onClick={() => setPaperOpen(true)}>
+        <FileText className="size-4" aria-hidden="true" /> Make a paper</button>}
+      <details className="relative ml-auto">
+        <summary className={control+" min-h-11 cursor-pointer list-none"}>More options <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
+        <div className="absolute right-0 z-20 mt-2 grid min-w-64 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
           <label className="grid gap-1 px-1 py-1 text-sm">Marking status
             <select className={control+" bg-primary"} value={progressFilter} onChange={e=>{setProgressFilter(e.target.value);setPractice(undefined);}}>
               <option value="all">All questions</option><option value="unmarked">Not marked yet</option>
               <option value="marked">Marked</option><option value="retry">Needs another try</option>
             </select>
           </label>
+          <button type="button" className={control+" justify-start aria-pressed:bg-accent/15"} aria-pressed={savedOnly}
+            onClick={() => { setSavedOnly(!savedOnly); setPractice(undefined); }}><Bookmark className="size-4" aria-hidden="true" /> Saved only ({savedHere.length})</button>
+          <button type="button" className={control+" justify-start"} aria-expanded={setOpen} onClick={() => setSetOpen(!setOpen)}>Practice set ({setRows.length})</button>
           {!pictured && <button type="button" className={control} onClick={() => setShowPreview(!showPreview)}>Question previews: {showPreview ? "On" : "Off"}</button>}
-          <button type="button" className={control} onClick={shuffle} disabled={!display.length}><Shuffle className="size-4" aria-hidden="true" /> Shuffle questions</button>
-          {shuffled.length > 0 && <button type="button" className={control} onClick={() => setShuffled([])}>Restore filter order</button>}
+          <button type="button" className={control+" justify-start"} onClick={shuffle} disabled={!display.length}><Shuffle className="size-4" aria-hidden="true" /> Shuffle questions</button>
+          {shuffled.length > 0 && <button type="button" className={control+" justify-start"} onClick={() => setShuffled([])}>Restore filter order</button>}
+          <Link className={control+" justify-start"} href={`${subjectPath}/past-papers`}>Whole past papers →</Link>
         </div>
       </details>
     </div>
+    {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} tags={tags}
+      practise={(chosen, minutes) => start(chosen, minutes ?? false)} />}
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
       <span>{pictured ? "Questions © OCR, from published past papers · Topics and difficulty are ElevateU’s own tagging"
         : rows.some(q=>q.indexingStage) ? "Official past-paper references · Topic tags are still being verified" : "AQA Cell biology pilot · June 2022 and 2023"} · Scores saved in this browser</span>
@@ -285,7 +274,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         </ul>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className={control} onClick={() => start(setRows)}>Practise this set</button>
-          {pictured && <button type="button" className={control} onClick={() => makePaper(setRows, "ElevateU practice paper")}>Make a paper</button>}
+          {pictured && <button type="button" className={control} onClick={() => openPaper(setRows, "Practice paper", subject, { lines: false, summary: false, scheme: true, style: "standard" }, tags)}>Make a paper</button>}
           <button type="button" className={control} onClick={() => downloadReferences(setRows,includeReports)}>Download reference sheet</button>
           <label className="flex items-center gap-1.5 text-sm text-secondary"><input type="checkbox" checked={includeReports} onChange={e => setIncludeReports(e.target.checked)} /> Include available examiner reports</label>
         </div>
@@ -322,7 +311,13 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         const marks = parts.reduce((t, p) => t + p.marks, 0);
         const images = q.images ? questionImages(parts) : [];
         const scheme = q.images ? schemeImages(parts) : [];
-        return <article id={questionId(q.id)} key={q.id} className="grid scroll-mt-24 gap-3 py-5 sm:grid-cols-[minmax(9rem,0.8fr)_minmax(0,3.2fr)] sm:gap-6">
+        const mcq = q.format === "multiple-choice" && Boolean(q.objective);
+        const letter = (ns?: number[]) => (ns ?? []).map(n => "ABCD"[n - 1]).join(", ");
+        const reportOpen = reportFor.includes(q.id);
+        const hasReport = Boolean(q.examinerComments || q.examinerPdf);
+        const bars = difficultyBars[q.difficulty ?? ""];
+        return <article id={questionId(q.id)} key={q.id}
+          className="grid scroll-mt-24 gap-3 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[9rem_minmax(0,1fr)_15rem]">
           <aside aria-label={`Topics for question ${number}`} className="flex min-w-0 flex-wrap gap-x-4 gap-y-2 sm:flex-col sm:items-start">
             {!details.length && <span className="text-xs text-secondary">Topic not tagged yet</span>}
             {details.map(tag => <div key={tag.code} className="min-w-0">
@@ -334,48 +329,35 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             </div>)}
           </aside>
           <div className="min-w-0 space-y-3">
-            <header className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <h3 className="text-lg font-semibold">Q{number}</h3>
-                <span className="text-sm text-secondary">{sourceLabel(q)}</span>
-                <span className="text-sm font-medium">· {plural(marks, "mark")}</span>
-                {!isWhole && q.difficulty && <span title="ElevateU’s estimate" className="rounded-full bg-accent/10 px-2 py-0.5 text-xs">{bankDifficultyLabels[q.difficulty]}</span>}
-                {!isWhole && q.skills.map(s => <span key={s} className="rounded-full border border-[var(--surface-border)] px-2 py-0.5 text-xs text-secondary">{skills[s] ?? s}</span>)}
-              </div>
-              <div className="flex items-center gap-2">
-                {q.examinerPdf && <a className={control} target="_blank" rel="noopener noreferrer" href={q.examinerPdf}>Examiner’s report {arrow}</a>}
-                <details className="relative shrink-0">
-                  <summary className={control+" cursor-pointer list-none text-accent"} aria-label={`Bookmark Q${number}`} title={bookmarked ? "Saved question" : "Save question"}>
-                    <Bookmark aria-hidden="true" className={`size-5 ${bookmarked?"fill-current":""}`} />
-                  </summary>
-                  <div className="absolute right-0 z-10 mt-1 grid min-w-52 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
-                    <button type="button" className={control} onClick={e=>{bookmark(parts,!bookmarked);e.currentTarget.closest("details")?.removeAttribute("open");}}>
-                      {bookmarked ? "Remove from Saved questions" : "Save to Saved questions"}
-                    </button>
-                    <button type="button" className={control} disabled={inMistakes} onClick={e=>{setMistake(q);e.currentTarget.closest("details")?.removeAttribute("open");}}>
-                      {inMistakes ? "Already in Mistake Bank" : isWhole ? `Add Q${number} to Mistake Bank` : "Add to Mistake Bank"}
-                    </button>
-                    <button type="button" className={control} onClick={e=>{toggleSet(parts);e.currentTarget.closest("details")?.removeAttribute("open");}}>
-                      {inSet ? "Remove from practice set" : "Add to practice set"}
-                    </button>
-                  </div>
-                </details>
-              </div>
+            <header className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <h3 className="text-lg font-semibold">Q{number}</h3>
+              <span className="text-sm text-secondary">{sourceLabel(q)}</span>
+              <span className="text-sm font-medium">· {plural(marks, "mark")}</span>
+              {!isWhole && q.difficulty && <span title="ElevateU’s estimate" className="inline-flex items-center gap-1.5 text-sm text-secondary">
+                · {bars !== undefined && <Bars n={bars} />}{bankDifficultyLabels[q.difficulty]}</span>}
+              {!isWhole && q.skills.map(s => <span key={s} className="rounded-full border border-[var(--surface-border)] px-2 py-0.5 text-xs text-secondary">{skills[s] ?? s}</span>)}
             </header>
-            {images.length ? <Crops base={q.images!.base} images={images} label={`Question ${number}: ${q.title}`} />
-              : <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-secondary">{isWhole ? "Question overview" : formats[q.format] ?? "Question preview"}</p>
-              {!isWhole && <h4 className="mt-1 font-semibold">{q.title}</h4>}
-              {isWhole ? <ul className="mt-2 space-y-1 text-sm text-secondary">
-                {parts.map(part => <li key={part.id}><a className="text-accent hover:underline" href={questionPdfPage(part.questionPdf,part.questionPage)}
-                  target="_blank" rel="noopener noreferrer">Q{part.ref}</a>{` · ${part.title} · ${plural(part.marks, "mark")}`}</li>)}
-              </ul> : showPreview && <p className="mt-2 text-sm leading-relaxed text-secondary">{q.preview}</p>}
-              <div className="mt-3 flex flex-wrap gap-2">
-                <a className={control+" text-accent"} href={official} target="_blank" rel="noopener noreferrer">{isWhole ? "Open whole question" : "Open original question"} {arrow}</a>
-                {!isWhole && q.contextPage<q.questionPage && <a className={control} href={questionPdfPage(q.questionPdf,q.contextPage)}
-                  target="_blank" rel="noopener noreferrer">Question context {arrow}</a>}
-              </div>
-            </div>}
+            <div className="relative">
+              {images.length ? <Crops base={q.images!.base} images={images} label={`Question ${number}: ${q.title}`} />
+                : <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-secondary">{isWhole ? "Question overview" : formats[q.format] ?? "Question preview"}</p>
+                {!isWhole && <h4 className="mt-1 font-semibold">{q.title}</h4>}
+                {isWhole ? <ul className="mt-2 space-y-1 text-sm text-secondary">
+                  {parts.map(part => <li key={part.id}><a className="text-accent hover:underline" href={questionPdfPage(part.questionPdf,part.questionPage)}
+                    target="_blank" rel="noopener noreferrer">Q{part.ref}</a>{` · ${part.title} · ${plural(part.marks, "mark")}`}</li>)}
+                </ul> : showPreview && <p className="mt-2 text-sm leading-relaxed text-secondary">{q.preview}</p>}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <a className={control+" text-accent"} href={official} target="_blank" rel="noopener noreferrer">{isWhole ? "Open whole question" : "Open original question"} {arrow}</a>
+                  {!isWhole && q.contextPage<q.questionPage && <a className={control} href={questionPdfPage(q.questionPdf,q.contextPage)}
+                    target="_blank" rel="noopener noreferrer">Question context {arrow}</a>}
+                </div>
+              </div>}
+              <button type="button" onClick={() => bookmark(parts, !bookmarked)} aria-pressed={bookmarked}
+                aria-label={bookmarked ? `Remove Q${number} from Saved questions` : `Save Q${number}`} title={bookmarked ? "Saved" : "Save question"}
+                className="absolute right-2 top-2 grid size-9 place-items-center rounded-lg bg-primary/80 text-accent hover:bg-primary focus-visible:outline-2 focus-visible:outline-accent">
+                <Bookmark aria-hidden="true" className={`size-5 ${bookmarked ? "fill-current" : ""}`} />
+              </button>
+            </div>
             {practising && <label className="block text-sm font-medium">Your working
               <textarea className="mt-1 block w-full rounded-lg border border-[var(--surface-border)] bg-primary p-2 text-sm"
                 rows={4} value={answers[q.id] ?? ""} onChange={e => setAnswers({...answers,[q.id]:e.target.value})}
@@ -383,12 +365,35 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             </label>}
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`}
-                onClick={() => setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id])}>{open ? "Hide mark scheme" : "Mark scheme"}</button>
-              {q.images && <a className={control} href={q.questionPdf} target="_blank" rel="noopener noreferrer">Original paper {arrow}</a>}
-              {!q.images && <button type="button" className={control} onClick={() => toggleSet(parts)}>{inSet ? "Remove from set" : "+ Add to set"}</button>}
+                onClick={() => setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id])}>
+                {mcq ? (open ? "Hide answer" : "Answer") : (open ? "Hide mark scheme" : "Mark scheme")}</button>
+              <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>
+              <details className="relative">
+                <summary className={control+" cursor-pointer list-none"}>More <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
+                <div className="absolute left-0 z-10 mt-1 grid min-w-56 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
+                  <button type="button" className={control+" justify-start"} disabled={inMistakes} onClick={e=>{setMistake(q);closeMenu(e.currentTarget);}}>
+                    {inMistakes ? "Already in Mistake Bank" : isWhole ? `Add Q${number} to Mistake Bank` : "Add to Mistake Bank"}
+                  </button>
+                  <a className={control+" justify-start"} href={q.questionPdf} target="_blank" rel="noopener noreferrer">Original paper {arrow}</a>
+                  <a className={control+" justify-start"} href={q.schemePdf} target="_blank" rel="noopener noreferrer">Whole mark scheme {arrow}</a>
+                  {q.examinerPdf && <a className={control+" justify-start"} href={q.examinerPdf} target="_blank" rel="noopener noreferrer">Full examiners’ report {arrow}</a>}
+                </div>
+              </details>
             </div>
-            <div id={`mark-${q.id}`} hidden={!open}>
-              {open && (scheme.length ? <Crops base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} />
+            <div id={`mark-${q.id}`} hidden={!open} className="space-y-2">
+              {open && mcq && parts.map(part => part.objective && <p key={part.id}
+                className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-base">
+                {parts.length > 1 && <span className="mr-2 text-sm text-secondary">Q{part.ref}</span>}
+                The answer is <strong className="text-accent">{letter(part.objective.answers)}</strong>
+                {part.objective.alsoAccepted?.length ? <span className="text-sm text-secondary"> · also accepted: {letter(part.objective.alsoAccepted)}</span> : null}
+              </p>)}
+              {open && mcq && scheme.length > 0 && <details className="text-sm">
+                <summary className="inline-flex min-h-9 cursor-pointer items-center text-secondary hover:text-foreground">Show the mark scheme row</summary>
+                <div className="mt-1 overflow-x-auto"><div style={{ minWidth: Math.round(Math.max(...scheme.map(img => img[1])) / 2) }}>
+                  <Crops base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} />
+                </div></div>
+              </details>}
+              {open && !mcq && (scheme.length ? <Crops base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} />
                 : <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--surface-border)] p-2 text-sm text-secondary">
                   <span>Check your working against the original mark scheme.</span>
                   {parts.map(part => <a key={part.id} className={control+" text-accent"} href={questionPdfPage(part.schemePdf,part.schemePage)}
@@ -397,6 +402,17 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             </div>
             {(!isWhole || open) && parts.map(part => <QuestionBankMarking key={part.id} question={part}
               current={scores[part.id]} answerOpen={open} />)}
+          </div>
+          <div className="min-w-0 sm:col-start-2 lg:col-start-3 lg:row-start-1">
+            {hasReport && <button type="button" className={control+" w-full justify-between lg:w-auto"} aria-expanded={reportOpen} aria-controls={`report-${q.id}`}
+              onClick={() => setReportFor(reportOpen ? reportFor.filter(id => id !== q.id) : [...reportFor, q.id])}>
+              {reportOpen ? "Hide examiner’s report" : "Examiner’s report"} <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform ${reportOpen ? "rotate-180" : ""}`} />
+            </button>}
+            {hasReport && reportOpen && <div id={`report-${q.id}`} className="mt-2">
+              {q.examinerComments ? <ExaminerComments parts={parts} id={`report-${q.id}`} />
+                : <p className="text-sm text-secondary">There are no per-question comments for this paper yet. <a className="text-accent hover:underline"
+                  href={q.examinerPdf} target="_blank" rel="noopener noreferrer">Open the examiners’ report</a>.</p>}
+            </div>}
           </div>
         </article>;
       })}

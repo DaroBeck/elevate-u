@@ -26,6 +26,9 @@ export type BankQuestionRef = {
   title: string;
   preview: string;
   examinerPdf?: string;
+  // The examiners' report's comments on this part: the paper's comments file
+  // (public, fetched when opened) and the headings in it that are about this part.
+  examinerComments?: { file: string; keys: string[] };
   format: string;
   skills: string[];
   codes: string[];
@@ -78,6 +81,11 @@ export type BankQuestionFilter = {
   ignoreTopics?: boolean;
 };
 
+/** Search words; a "quoted phrase" stays together. */
+export function searchTerms(search: string) {
+  return [...search.toLowerCase().matchAll(/"([^"]+)"|(\S+)/g)].map(m => (m[1] ?? m[2]).trim()).filter(Boolean);
+}
+
 export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOutline | undefined, filters: BankQuestionFilter) {
   const codes = new Set<string>();
   const topicTitles = new Map<string,string>();
@@ -89,7 +97,7 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
     topic.children?.forEach(inspect);
   }
   outline?.groups.forEach(group => group.topics.forEach(inspect));
-  const words = filters.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const words = searchTerms(filters.search);
   return rows.filter(q => {
     if (filters.era === "legacy") return false;
     if (filters.examLevel && filters.examLevel !== "all" && q.qualLevel !== filters.examLevel) return false;
