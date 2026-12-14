@@ -45,7 +45,8 @@ def split_paper(path):
                 continue                     # footer; a marks token or a part's letter can sit just above it
             if bold and not LABEL.fullmatch(t):
                 head = (re.match(r"((?:\d{1,2}\s*)?\([a-h]\)\*?(?:\s*\([ivx]+\))?)\s+\S", t)
-                        or re.match(r"(\([ivx]+\)\*?)\s+\S", t))
+                        or re.match(r"(\([ivx]+\)\*?)\s+\S", t)
+                        or (x0 < 0.11 * W and re.match(r"(\d{1,2})\s+[A-Z]", t)))      # "16 Fig. 16.1"
                 if head:
                     t = head.group(1)
             lab = LABEL.fullmatch(t)
@@ -55,6 +56,10 @@ def split_paper(path):
                     continue
                 if qn and x0 >= 0.11 * W and int(qn) != last_q + 1:
                     continue                 # a numbered list just inside the margin, not a question
+                if qn and int(qn) <= last_q:
+                    if not (al or rn):
+                        continue             # questions only count up: a bold number in a figure
+                    qn = None
                 if al and not bold:
                     continue
                 if rn and (rn not in ROMAN or x0 > 0.26 * W):
@@ -266,13 +271,26 @@ def split_scheme(path):
             if x0 < 0.2 * W and 0.07 * H < y0 < 0.93 * H:
                 line_items.append((round(y0), x0, t))
         line_items.sort()
+        # a two-digit question number wrapped in a narrow cell: "1" above "8"
+        joined = []
         for y0, x0, t in line_items:
+            prev = next((k for k in range(len(joined) - 1, -1, -1)
+                         if abs(joined[k][1] - x0) < 3 and 0 < y0 - joined[k][0] < 16), None)
+            if (re.fullmatch(r"\d", t) and x0 < qcol and prev is not None
+                    and re.fullmatch(r"\d", joined[prev][2])
+                    and any(abs(y - joined[prev][0]) < 3 and re.fullmatch(r"\([a-h]\)", u) for y, _, u in line_items)):
+                joined[prev] = (joined[prev][0], joined[prev][1], joined[prev][2] + t)
+                continue
+            joined.append((y0, x0, t))
+        for y0, x0, t in joined:
             t = re.sub(r"^(\d{1,2})\s+([a-h])$", r"\1 (\2)", t)          # "1 a" in some years
             t = re.sub(r"^(\([ivx]+\))\s+\d{1,2}$", r"\1", t)           # "(iii) 1": a numbered marking point follows
             if x0 < qcol + 50:
                 t = re.sub(r"^(\([ivx]+\))\s+[A-Za-z].*$", r"\1", t)     # "(ii) FIRST CHECK…": label and answer in one span
             if t in ROMAN and x0 < qcol + 50:
                 t = f"({t})"
+            elif re.fullmatch(r"[a-h]", t) and x0 < qcol + 20:
+                t = f"({t})"                                            # bare "a" in some years
             lab = LABEL.fullmatch(t)
             if not lab or not lab.group(0).strip():
                 continue
@@ -307,7 +325,7 @@ def split_scheme(path):
         else:
             page = doc[pno]; M = page.rotation_matrix
             ys = [(pymupdf.Rect(b) * M).y1 for t, b, _ in _spans(page) if (pymupdf.Rect(b) * M).y1 < 0.9 * H]
-            end = (pno, (max(ys) + 8) if ys else 0.92 * H)
+            end = (pno, max(y0 + 16, (max(ys) + 8) if ys else 0.92 * H))      # at least the row's own line
         out.setdefault(ref, []).append((pno, y0 - 3, end[1] - 2))
     return doc, out
 
@@ -326,6 +344,9 @@ def scheme_answer(doc, regs):
         t = " ".join(v for _, v in sorted(cell) if v and not re.fullmatch(r"\d{1,2}", v))
         if re.fullmatch(r"[A-D](\s*(,|and|&)?\s*[A-D])*", t):
             return re.sub(r"[^A-D]", "", t)
+        alt = re.fullmatch(r"([A-D])\W*\s*(?:OR|ALLOW)\s+([A-D])\b.*", t)
+        if alt:                                     # "B OR C", "B ✓ ALLOW A": either earns the mark
+            return alt.group(1) + "/" + alt.group(2)
     return None
 
 

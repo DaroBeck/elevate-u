@@ -43,8 +43,8 @@ def main(parts_path, papers_path, prefix, out_path):
         }
         if x["skills"]:
             row["s"] = x["skills"]
-        if x["stem"]:
-            row["st"] = key(x["stem"])
+        if x["stem"] or x.get("insert"):
+            row["st"] = key(x["stem"] + x.get("insert", []))     # the insert's figure, after the lead-in text
         if x["scheme"]:
             row["ms"] = key(x["scheme"])
         if x["answer"]:

@@ -23,8 +23,13 @@ at the mark scheme's cover page, and both halves are mirrored in storage under
    ../../src/lib/questionBankData/ocr-biology-a.json`.
 
 Checks used for the pilot: the part marks of every paper add up to the
-paper's total (all 60 papers); 597 of 600 multiple-choice answers were read
+paper's total (all 60 papers); all 600 multiple-choice answers were read (three accept a second letter, "B ✓ ALLOW A")
 from the mark schemes; topic tags agree with 10 of 13 hand-tagged questions.
+
+Inserts: where a paper's figures are in a separate insert booklet, its entry
+has `insert` (mirrored under `qbank/ocr-biology-a/papers/`) and, locally,
+`insert_file`. Each question that says a figure or table is "on the insert"
+gets that insert page (above its copyright notice) after its lead-in text.
 
 Scanned papers (H420/02 November 2020, whose only copy is a scan) are marked
 `"scanned": true` in the list. Give the scan a text layer first with

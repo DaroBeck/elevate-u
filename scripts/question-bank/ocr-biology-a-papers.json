@@ -127,7 +127,8 @@
   "title": "Biological processes",
   "qp": "https://www.ocr.org.uk/Images/667262-question-paper-biological-processes.pdf",
   "ms": "https://www.ocr.org.uk/Images/667266-mark-scheme-biological-processes.pdf",
-  "er": "https://www.ocr.org.uk/Images/670935-examiners-report-biological-processes.pdf"
+  "er": "https://www.ocr.org.uk/Images/670935-examiners-report-biological-processes.pdf",
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-01-november-2021-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -188,7 +189,8 @@
   "title": "Biological processes",
   "qp": "https://www.ocr.org.uk/Images/621235-question-paper-biological-processes.pdf",
   "ms": "https://www.ocr.org.uk/Images/621411-mark-scheme-biological-processes.pdf",
-  "er": null
+  "er": null,
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-01-june-2019-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -218,7 +220,8 @@
   "title": "Biological processes",
   "qp": "https://www.ocr.org.uk/Images/528070-question-paper-biological-processes.pdf",
   "ms": "https://www.ocr.org.uk/Images/529081-mark-scheme-biological-processes.pdf",
-  "er": "https://www.ocr.org.uk/Images/537969-examiners-report-biological-processes.pdf"
+  "er": "https://www.ocr.org.uk/Images/537969-examiners-report-biological-processes.pdf",
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-01-june-2018-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -228,7 +231,8 @@
   "title": "Biological diversity",
   "qp": "https://www.ocr.org.uk/Images/528073-question-paper-biological-diversity.pdf",
   "ms": "https://www.ocr.org.uk/Images/529082-mark-scheme-biological-diversity.pdf",
-  "er": "https://www.ocr.org.uk/Images/537974-examiners-report-biological-diversity.pdf"
+  "er": "https://www.ocr.org.uk/Images/537974-examiners-report-biological-diversity.pdf",
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-02-june-2018-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -268,7 +272,8 @@
   "title": "Unified biology",
   "qp": "https://www.ocr.org.uk/Images/471877-question-paper-unit-h420-03-unified-biology.pdf",
   "ms": "https://www.ocr.org.uk/Images/472457-mark-scheme-unified-biology.pdf",
-  "er": null
+  "er": null,
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-03-june-2017-insert.pdf"
  },
  {
   "route": "as-level/biology/ocr-a",
@@ -428,7 +433,8 @@
   "title": "Depth in biology",
   "qp": "https://www.ocr.org.uk/Images/528495-question-paper-depth-in-biology.pdf",
   "ms": "https://www.ocr.org.uk/Images/529384-mark-scheme-depth-in-biology.pdf",
-  "er": "https://www.ocr.org.uk/Images/537932-examiners-report-depth-in-biology.pdf"
+  "er": "https://www.ocr.org.uk/Images/537932-examiners-report-depth-in-biology.pdf",
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h020-02-june-2018-insert.pdf"
  },
  {
   "route": "as-level/biology/ocr-a",
@@ -468,7 +474,8 @@
   "title": "Depth in biology",
   "qp": "https://www.ocr.org.uk/Images/408992-question-paper-unit-h020-02-depth-in-biology.pdf",
   "ms": "https://www.ocr.org.uk/Images/409837-mark-scheme-unit-h020-02-depth-in-biology-june.pdf",
-  "er": null
+  "er": null,
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h020-02-june-2016-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -498,7 +505,8 @@
   "title": "Unified biology",
   "qp": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-03-sample-question-paper.pdf",
   "ms": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-03-sample-mark-scheme.pdf",
-  "er": null
+  "er": null,
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-03-sample-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -508,7 +516,8 @@
   "title": "Biological processes",
   "qp": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-01-practice-set-1-question-paper.pdf",
   "ms": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-01-practice-set-1-mark-scheme.pdf",
-  "er": null
+  "er": null,
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-01-practice-set-1-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -518,7 +527,8 @@
   "title": "Biological diversity",
   "qp": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-02-practice-set-1-question-paper.pdf",
   "ms": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-02-practice-set-1-mark-scheme.pdf",
-  "er": null
+  "er": null,
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-02-practice-set-1-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -538,7 +548,8 @@
   "title": "Biological processes",
   "qp": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-01-practice-set-2-question-paper.pdf",
   "ms": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-01-practice-set-2-mark-scheme.pdf",
-  "er": null
+  "er": null,
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-01-practice-set-2-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -548,7 +559,8 @@
   "title": "Biological diversity",
   "qp": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-02-practice-set-2-question-paper.pdf",
   "ms": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-02-practice-set-2-mark-scheme.pdf",
-  "er": null
+  "er": null,
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h420-02-practice-set-2-insert.pdf"
  },
  {
   "route": "a-level/biology/ocr-a",
@@ -578,7 +590,8 @@
   "title": "Breadth in biology",
   "qp": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h020-01-practice-question-paper.pdf",
   "ms": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h020-01-practice-mark-scheme.pdf",
-  "er": null
+  "er": null,
+  "insert": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/qbank/ocr-biology-a/papers/h020-01-practice-insert.pdf"
  },
  {
   "route": "as-level/biology/ocr-a",
