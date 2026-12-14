@@ -4,7 +4,12 @@ Turns official past papers into question-bank parts: each part's crop of the
 question, its mark-scheme rows, a multiple-choice answer where there is one,
 and ElevateU's own topic tags, skills and estimated difficulty.
 
-Pilot: OCR Biology A (H420 A level, H020 AS), `ocr-biology-a-papers.json`.
+Pilot: OCR Biology A (H420 A level, H020 AS), `ocr-biology-a-papers.json`:
+every June/November paper since 2016, plus OCR's sample assessment papers and
+practice papers (A level sets 1 and 2, AS Dec 2015). Those come from OCR's own
+PDFs; where OCR bundles a sample paper with its mark scheme, the two were split
+at the mark scheme's cover page, and both halves are mirrored in storage under
+`qbank/ocr-biology-a/papers/` (the `qp`/`ms` URLs in the list).
 
 1. Download each paper's question paper and mark scheme, and add their local
    paths to a copy of the papers list as `qp_file` and `ms_file`.
@@ -18,7 +23,7 @@ Pilot: OCR Biology A (H420 A level, H020 AS), `ocr-biology-a-papers.json`.
    ../../src/lib/questionBankData/ocr-biology-a.json`.
 
 Checks used for the pilot: the part marks of every paper add up to the
-paper's total (46 of 47 papers); 452 of 455 multiple-choice answers were read
+paper's total (59 of 60 papers); 582 of 585 multiple-choice answers were read
 from the mark schemes; topic tags agree with 10 of 13 hand-tagged questions.
 
 Skipped: H420/02 November 2020, a scanned PDF with no text layer.
