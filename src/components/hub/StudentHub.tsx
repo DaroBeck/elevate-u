@@ -15,6 +15,7 @@ import { WeeklyGoal } from "./RevisionGuide";
 import { ExamRunway, RunwayTeaser } from "./ExamRunway";
 import { QuickRevision } from "./QuickRevision";
 import { PaperScoreTrends } from "./PaperScoreTrends";
+import { PaperRetries } from "./PaperRetries";
 import { FocusTimer } from "./FocusTimer";
 import { StudyPlanner, usePlannerEntries } from "./StudyPlanner";
 import { useSubjectPaperProgress } from "./paperProgressStorage";
@@ -217,6 +218,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 <Link className="hub-link mt-3" href={pinHref}><Plus className="size-4" aria-hidden="true" /> Add a subject</Link>
               </section>
               <RunwayTeaser userId={userId} subjects={subjects} today={today} />
+              <PaperRetries mistakes={workspace.mistakes} now={now} />
               <QuickRevision userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} />
               <p className="px-1 text-sm italic text-secondary">“{prompts[browserTime === undefined ? 0 : new Date(now).getDay()]}”</p>
               {browserTime !== undefined ? <WeekPlan now={now} entries={entries} /> : <section className="hub-card p-4 sm:p-5"><h2 className="font-bold">This week</h2></section>}

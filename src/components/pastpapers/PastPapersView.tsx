@@ -475,9 +475,9 @@ export function PastPapersView({
 
         {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog source={{
-        title: [reviewPaper.title, reviewPaper.session, reviewPaper.code].filter(Boolean).join(" · "),
-        subject: studySubject?.name ?? "",
+      {reviewPaper && <PaperReviewDialog scoreSaved scheme={{ url: reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+        title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
+        subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}
@@ -498,9 +498,9 @@ export function PastPapersView({
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">{search}{hideCompletedControl}</div>
       {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog source={{
-        title: [reviewPaper.title, reviewPaper.session, reviewPaper.code].filter(Boolean).join(" · "),
-        subject: studySubject?.name ?? "",
+      {reviewPaper && <PaperReviewDialog scoreSaved scheme={{ url: reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+        title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
+        subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}

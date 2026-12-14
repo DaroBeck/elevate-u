@@ -2,6 +2,7 @@
 
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
+import { PaperReviewActions, PaperReviewDialog, type PaperReviewAction } from "@/components/study/PaperReviewDialog";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
@@ -105,6 +106,7 @@ export function TimedPaperSession({
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [mistake, setMistake] = useState<MistakeSource>();
   const [savedMistake, setSavedMistake] = useState(false);
+  const [review, setReview] = useState<{ action: PaperReviewAction; source: MistakeSource }>();
   const layoutKey = key + ":layout";
   const [layout, setLayout] = useState(() => loadLayout(layoutKey));
   const hasPublishedTime = paperTimerSeconds(paper.durationMinutes, "", 0) > 0;
@@ -233,17 +235,20 @@ export function TimedPaperSession({
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function openMistake() {
-    if (!subject) return;
+  function reviewSource(): MistakeSource {
     const url = new URL(window.location.href);
     url.searchParams.delete("attempt");
-    setSavedMistake(false);
-    setMistake({
+    return {
       title: [paper.title, paper.session, paper.code].filter(Boolean).join(" · "),
-      subject: [subject.level, subject.name, subject.board].filter(Boolean).join(" "),
+      subject: subject ? [subject.level, subject.name, subject.board].filter(Boolean).join(" · ") : "",
       href: url.pathname + url.search,
       paperUrl: paper.questionPaper,
-    });
+    };
+  }
+
+  function openMistake() {
+    setSavedMistake(false);
+    setMistake(reviewSource());
   }
 
   return (
@@ -346,18 +351,16 @@ export function TimedPaperSession({
             </section>
 
             <div className="grid gap-2">
-              {subject && <button type="button" onClick={openMistake} className={resourceClass + " text-left"}>
+              {subject && !complete && <button type="button" onClick={openMistake} className={resourceClass + " text-left"}>
                 <NotebookPen className="size-4 shrink-0 text-accent" aria-hidden="true" />Add to Mistake Bank
               </button>}
               {savedMistake && <p className="px-1 text-xs font-medium text-accent" role="status">Saved to Mistake Bank.</p>}
               {deskLink && <Link href={deskLink} className={resourceClass + " border-accent/45 text-accent"} onClick={() => dialog.current?.close()}><BookOpen className="size-4" aria-hidden="true" />Open Interactive Exam Desk</Link>}
-              {(markScheme || examinerReport) && <div className={card + " grid gap-2 p-3"}>
-                <p className="text-xs font-semibold text-secondary">After the attempt</p>
-                {complete ? <>
-                  {markScheme && <ResourceLink url={markScheme.url}>{markScheme.label}</ResourceLink>}
-                  {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
-                </> : <p className="text-xs leading-relaxed text-secondary">Finish to open the marking resources here. They’re also available in the archive.</p>}
-              </div>}
+              {complete ? <section className={card + " grid gap-2 p-3"} aria-label="After the paper">
+                <h3 className="text-sm font-semibold">What next?</h3>
+                <PaperReviewActions scheme={markScheme || undefined} choose={action => setReview({ action, source: reviewSource() })} />
+                {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
+              </section> : (markScheme || examinerReport) && <div className={card + " p-3"}><p className="text-xs leading-relaxed text-secondary">Finish to open the marking resources here. They’re also available in the archive.</p></div>}
               {subject && <ReportResource target={{ level:paper.qualificationLevel??level, subject: subjectSlug, board, section: "past-papers", paperKey }}
                 initialItem={paperReportLabel(paper)} documents={paperDocuments(paper)} />}
               {subject && (
@@ -380,6 +383,7 @@ export function TimedPaperSession({
         </div>
       </div>
     </dialog>
+    {review && <PaperReviewDialog source={review.source} initialAction={review.action} close={() => setReview(undefined)} />}
     {mistake && <PaperMistakeDialog source={mistake} close={() => setMistake(undefined)} onSaved={() => setSavedMistake(true)} />}
     </>
   );
