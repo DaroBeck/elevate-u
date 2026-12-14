@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { listPaperRetries, paperReviewDocument, paperRetryHref, parsePaperRetryDate } from "../src/lib/paperReview";
+import { listPaperRetries, paperReviewDocument, paperRetryHref, paperReviewRecommendation, parsePaperRetryDate } from "../src/lib/paperReview";
 import { parseStudy, type Mistake } from "../src/lib/studyWorkspace";
 
 test("retry dates reject past, impossible, and non-calendar values and schedule local midnight", () => {
@@ -33,4 +33,12 @@ test("Hub separates due and upcoming paper retries and retains scheduled legacy 
 test("mark scheme links reject credentials, insecure and script URLs", () => {
   for (const bad of [undefined,"javascript:alert(1)","http://example.org/p.pdf","https://user:pass@example.org/p.pdf","//example.org/p.pdf"]) assert.equal(paperReviewDocument(bad),undefined);
   assert.equal(paperReviewDocument("https://www.ocr.org.uk/Images/p.pdf"),"https://www.ocr.org.uk/Images/p.pdf");
+});
+
+test("after-score guidance targets one mistake when the exact scheme is linked, otherwise a retry",()=>{
+  const scheme="https://www.aqa.org.uk/example.pdf";
+  assert.equal(paperReviewRecommendation(scheme).action,"mistake");
+  assert.match(paperReviewRecommendation(scheme).instruction,/pick one question/);
+  assert.equal(paperReviewRecommendation(undefined).action,"retry");
+  assert.equal(paperReviewRecommendation("http://unsafe.test/").action,"retry");
 });

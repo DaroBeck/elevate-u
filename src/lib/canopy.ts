@@ -4,9 +4,10 @@ export const canopyIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}
 export type TimerAction = "start" | "pause" | "resume" | "finish" | "reset";
 export type CanopyTimer = { status: "ready" | "running" | "paused" | "finished"; remainingMs: number; deadline: number | null };
 export type CanopyRoom = CanopyTimer & {
-  id: string; name: string; host: boolean; durationMs: number; members: {seat: number; you: boolean}[];
+  id: string; name: string; host: boolean; publicGroup: boolean; durationMs: number; members: {seat: number; you: boolean}[];
 };
-export type CanopyListItem = Pick<CanopyRoom, "id" | "name" | "status">;
+export type CanopyListItem = Pick<CanopyRoom, "id" | "name" | "status" | "publicGroup">;
+export type CanopyDirectoryGroup = {id:string;name:string;members:number;joined:boolean};
 
 export function remainingTime(timer: CanopyTimer, now: number) {
   return timer.status === "running" && timer.deadline !== null ? Math.max(0, timer.deadline - now) : timer.remainingMs;

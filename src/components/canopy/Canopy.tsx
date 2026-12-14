@@ -3,11 +3,11 @@
 import { CanopyStudy } from "./CanopyStudy";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { SignInButton, useAuth } from "@clerk/nextjs";
-import { Check, Clock, Link2, LockKeyhole, Sprout, Trees, Users } from "lucide-react";
+import { Check, Link2, LockKeyhole, Sprout, Trees, Users } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { canopyDurations, canopyInvitePattern, remainingTime, visibleTimer, type CanopyListItem, type CanopyRoom, type TimerAction } from "@/lib/canopy";
+import { canopyDurations, canopyInvitePattern, remainingTime, visibleTimer, type CanopyDirectoryGroup, type CanopyListItem, type CanopyRoom, type TimerAction } from "@/lib/canopy";
 
-type Result = {error?: string; room?:CanopyRoom; rooms?:CanopyListItem[]; code?:string; serverTime:number};
+type Result = {groups?:CanopyDirectoryGroup[];error?: string; room?:CanopyRoom; rooms?:CanopyListItem[]; code?:string; serverTime:number};
 const button = "hub-soft min-h-11 justify-center";
 const field = "mt-1.5 min-h-11 w-full rounded-xl border border-[var(--surface-border)] bg-primary-light px-3 text-sm";
 const labels = {ready:"Ready to focus",running:"Focus in progress",paused:"Paused",finished:"Session finished"} as const;
@@ -51,7 +51,11 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
   const [room,setRoom]=useState<CanopyRoom>();
   const [rooms,setRooms]=useState<CanopyListItem[]>();
   const [name,setName]=useState("");
-  const [minutes,setMinutes]=useState(25);
+  const [entry,setEntry]=useState<"private"|"public"|"join"|"find">();
+  const [query,setQuery]=useState("");
+  const [directory,setDirectory]=useState<CanopyDirectoryGroup[]>();
+  const [finding,setFinding]=useState(false);
+  const [minutes,setMinutes]=useState<number>();
   const [code,setCode]=useState("");
   const [invite,setInvite]=useState("");
   const [notice,setNotice]=useState("");
@@ -69,6 +73,8 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
     guardedId.current=next;
     setId(next);
     setGroupView("board");
+    setMinutes(undefined);
+    setEntry(undefined);setDirectory(undefined);
     setInvite(next ? storage("canopy-invite:"+next) || "" : "");
     setRoom(undefined);
     setNetwork("");
@@ -185,13 +191,27 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
     try { await navigator.clipboard.writeText(inviteHref); setNotice("Invite link copied."); }
     catch {setNotice("Select the invite link above to copy it.");}
   }
-  function create(event:FormEvent) {event.preventDefault();void mutate({action:"create",name,minutes});}
+  function create(event:FormEvent) {event.preventDefault();void mutate({action:"create",name,publicGroup:entry==="public"});}
+  async function findGroups(term:string) {
+    setFinding(true);setProblem("");
+    try {
+      const raw=await request("?find="+encodeURIComponent(term));
+      const result=await raw.json() as Result;
+      if(!raw.ok)throw new Error(result.error||"Couldn’t find groups.");
+      setDirectory(result.groups??[]);
+    } catch(e){setProblem(e instanceof Error?e.message:"Couldn’t find groups.");}
+    finally{setFinding(false);}
+  }
+  function choose(next:typeof entry) {
+    setEntry(next);setProblem("");
+    if(next==="find"&&!directory)void findGroups(query);
+  }
   function join(event:FormEvent) {
     event.preventDefault();
     const token=(code.match(/(?:^|#invite=)([a-f0-9]{24})$/i)?.[1] ?? code).trim();
     void mutate({action:"join",code:token});
   }
-  function run(action:TimerAction) {void mutate({action,room:id});}
+  function run(action:TimerAction) {void mutate({action,room:id,minutes});}
 
   return <section aria-labelledby="canopy-title" className="space-y-4">
     <header className="hub-garden hub-card relative overflow-hidden p-5 sm:p-8">
@@ -215,7 +235,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
           <button className={button} onClick={()=>openRoom()} disabled={busy}>← Your groups</button>
           {room && timer ? <>
             <header className="hub-card p-4 sm:p-5">
-              <p className="text-xs font-semibold text-secondary">INVITE-ONLY STUDY GROUP</p>
+              <p className="text-xs font-semibold text-secondary">{room.publicGroup?"PUBLIC STUDY GROUP · PREVIEW":"INVITE-ONLY STUDY GROUP"}</p>
               <h3 className="mt-1 break-words text-2xl font-bold">{room.name}</h3>
               <nav className="mt-3 flex flex-wrap gap-2" aria-label="Study group sections">
                 {([["board","Activity"],["log","My study"],["timer","Shared timer"],["members","Members & invite"]] as const).map(([key,title])=><button type="button" key={key} className={button+(groupView===key?" border-emerald-500/60 bg-emerald-500/10":"")} aria-pressed={groupView===key} onClick={()=>setGroupView(key)}>{title}</button>)}
@@ -234,6 +254,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
               <p role="timer" aria-label="Focus time remaining" className="mx-auto my-4 flex h-36 w-36 items-center justify-center rounded-full border-4 border-emerald-400/35 bg-emerald-400/5 text-4xl font-bold tabular-nums">
                 {asTime(remainingTime(timer,now))}
               </p>
+              {room.host && timer.status==="ready" && <label className="mx-auto mb-4 block max-w-44 text-sm">Session length<select className={field} value={minutes??room.durationMs/60000} onChange={e=>setMinutes(Number(e.target.value))}>{canopyDurations.map(n=><option key={n} value={n}>{n} minutes</option>)}</select></label>}
               {room.host && timer.status!=="finished" ? <div className="flex flex-wrap justify-center gap-2">
                 {timer.status==="ready" && <button className={button} onClick={()=>run("start")} disabled={busy}>Start focus</button>}
                 {timer.status==="running" && <button className={button} onClick={()=>run("pause")} disabled={busy}>Pause</button>}
@@ -249,26 +270,56 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
               {room.host && <div className="mt-5 border-t border-[var(--surface-border)] pt-4">
                 {inviteHref && <><label className="text-xs font-semibold">Private invite link<input className={field} readOnly value={inviteHref} onFocus={e=>e.target.select()} /></label><button className={button+" mt-2"} onClick={()=>void copy()}><Link2 className="size-4" aria-hidden="true"/> Copy invite link</button></>}
                 <button className={(inviteHref?"hub-link mt-3 text-xs":button)+" block"} disabled={busy} onClick={()=>void mutate({action:"new-invite",room:id})}>{inviteHref?"Replace invite link":"Get a new invite link"}</button>
-                <p className="mt-2 text-xs leading-relaxed text-secondary">Share privately. Replacing the link keeps existing members but invalidates the old invite.</p>
+                {room.publicGroup&&<button type="button" className="hub-link mt-3 block min-h-10 text-sm" disabled={busy} onClick={()=>void mutate({action:"make-private",room:id})}>Remove from public directory</button>}
+                <p className="mt-2 text-xs leading-relaxed text-secondary">Share the invite privately. Replacing the link keeps existing members but invalidates the old invite.</p>
               </div>}
             </section>}
           </> : !network ? <p className="hub-card p-4 text-sm" role="status">Loading your group…</p> : null}
         </div> : <>
           <div className="grid gap-3 sm:grid-cols-2">
-            <form onSubmit={create} className="hub-card min-w-0 p-5">
-              <h3 className="font-bold">Create a group</h3>
-              <label className="mt-3 block text-sm">Group name<input className={field} placeholder="After-school focus" required minLength={2} maxLength={48} value={name} onChange={e=>setName(e.target.value)} /></label>
-              <fieldset className="mt-3"><legend className="text-sm">Shared timer length</legend><div className="mt-2 flex flex-wrap gap-2">{canopyDurations.map(n=><label className={button+" cursor-pointer text-xs"} key={n}><input type="radio" name="canopy-duration" value={n} checked={n===minutes} onChange={()=>setMinutes(n)} />{n} min</label>)}</div></fieldset>
-              <button className={button+" mt-4"} disabled={busy}><Clock className="size-4" aria-hidden="true"/>Create private group</button>
-            </form>
-            <form onSubmit={join} className="hub-card min-w-0 p-5">
-              <h3 className="font-bold">Join a friend</h3>
-              <label className="mt-3 block text-sm">Invite link or code<input className={field} required maxLength={250} placeholder="Paste your invite here" value={code} onChange={e=>setCode(e.target.value)} /></label>
-              <button className={button+" mt-4"} disabled={busy}>Join private group</button>
-              <p className="mt-3 text-xs leading-relaxed text-secondary">These groups are invite-only. Study logs are private until you choose to share them.</p>
-            </form>
+            <section className="hub-card min-w-0 p-5">
+              <h3 className="text-lg font-bold">Create a group</h3>
+              <p className="mt-1 text-sm text-secondary">Make an invite-only group for friends, or list one so other members of this preview can find it.</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button type="button" className={button} aria-expanded={entry==="private"} onClick={()=>choose("private")}><LockKeyhole className="size-4" aria-hidden="true"/> Create private group</button>
+                <button type="button" className={button} aria-expanded={entry==="public"} onClick={()=>choose("public")}><Users className="size-4" aria-hidden="true"/> Create public group</button>
+              </div>
+              {(entry==="private"||entry==="public")&&<form onSubmit={create} className="mt-4 border-t border-[var(--surface-border)] pt-4">
+                <label className="block text-sm">Group name<input className={field} placeholder="After-school focus" required minLength={2} maxLength={48} value={name} onChange={e=>setName(e.target.value)} /></label>
+                <p className="mt-2 text-xs text-secondary">{entry==="public"?"Anyone signed in on this private preview can see the name and join. Don’t put personal details in the name.":"Only someone with your link or code can join. Get either from Members & invite."}</p>
+                <button type="submit" className={button+" mt-3"} disabled={busy}>Create {entry} group now</button>
+              </form>}
+            </section>
+            <section className="hub-card min-w-0 p-5">
+              <h3 className="text-lg font-bold">Join a group</h3>
+              <p className="mt-1 text-sm text-secondary">Use a friend’s invite, or browse groups that are open to join.</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button type="button" className={button} aria-expanded={entry==="join"||Boolean(code)} onClick={()=>choose("join")}><Link2 className="size-4" aria-hidden="true"/> Use invite link or code</button>
+                <button type="button" className={button} aria-expanded={entry==="find"} onClick={()=>choose("find")}>Find a group</button>
+              </div>
+              {(entry==="join"||(!entry&&Boolean(code)))&&<form onSubmit={join} className="mt-4 border-t border-[var(--surface-border)] pt-4">
+                <label className="block text-sm">Invite link or code<input className={field} required maxLength={250} placeholder="Paste your invite here" value={code} onChange={e=>setCode(e.target.value)} /></label>
+                <button className={button+" mt-3"} disabled={busy}>Join with invite</button>
+              </form>}
+            </section>
           </div>
-          {!!rooms?.length && <div className="hub-card p-5"><h3 className="font-bold">Your groups</h3><ul className="mt-2 space-y-1">{rooms.map(r=><li key={r.id}><button onClick={()=>openRoom(r.id)} className="hub-link min-h-11 gap-2 break-all text-sm"><strong>{r.name}</strong><span className="text-xs text-secondary">{labels[r.status]}</span></button></li>)}</ul></div>}
+          {entry==="find"&&<section className="hub-card p-5" aria-labelledby="canopy-directory">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div><h3 id="canopy-directory" className="text-lg font-bold">Find a public group</h3><p className="text-sm text-secondary">Invite-only groups won’t appear here.</p></div>
+              <form className="flex flex-wrap items-end gap-2" onSubmit={e=>{e.preventDefault();void findGroups(query);}}>
+                <label className="text-sm">Group name<input className={field} type="search" value={query} onChange={e=>setQuery(e.target.value)} maxLength={48}/></label>
+                <button type="submit" className={button} disabled={finding}>Search groups</button>
+              </form>
+            </div>
+            {finding?<p role="status" className="mt-4 text-sm text-secondary">Finding groups…</p>:directory?.length?<ul className="mt-4 grid gap-2 sm:grid-cols-2">{directory.map(g=><li key={g.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--surface-border)] p-3">
+              <div className="min-w-0"><p className="break-words font-semibold">{g.name}</p><p className="text-sm text-secondary">{g.members}/8 members</p></div>
+              <button type="button" className={button+" text-xs"} disabled={busy||(!g.joined&&g.members>=8)} onClick={()=>g.joined?openRoom(g.id):void mutate({action:"join-public",room:g.id})}>{g.joined?"Open group":g.members>=8?"Group full":"Join group"}</button>
+            </li>)}</ul>:!problem&&<p className="mt-4 text-sm text-secondary">No public groups match that search.</p>}
+          </section>}
+          <section className="hub-card p-5"><h3 className="text-lg font-bold">Your groups</h3>
+            {rooms?.length?<ul className="mt-3 grid gap-2 sm:grid-cols-2">{rooms.map(r=><li key={r.id}><button type="button" onClick={()=>openRoom(r.id)} className="hub-soft min-h-12 w-full justify-between gap-2 text-left text-sm"><strong className="min-w-0 break-words">{r.name}</strong><span className="shrink-0 text-xs text-secondary">{r.publicGroup?"Public":"Invite only"}</span></button></li>)}</ul>
+              :<p className="mt-2 text-sm text-secondary">{rooms?"Groups you create or join will appear here.":"Loading your groups…"}</p>}
+          </section>
         </>}
       </>}
   </section>;

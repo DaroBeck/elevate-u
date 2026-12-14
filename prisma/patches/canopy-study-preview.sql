@@ -34,4 +34,7 @@ CREATE TABLE IF NOT EXISTS "CanopyStudyGoal" (
   "subject" text NOT NULL DEFAULT '' CHECK (char_length("subject") <= 100),
   "sessions" integer NOT NULL CHECK ("sessions" BETWEEN 1 AND 100)
 );
+CREATE TABLE IF NOT EXISTS "CanopyPublicGroup" (
+  "roomId" uuid PRIMARY KEY REFERENCES "CanopyRoom"("id") ON DELETE CASCADE
+);
 COMMIT;
