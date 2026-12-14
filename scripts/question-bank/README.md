@@ -56,6 +56,8 @@ topic and an exact mark-scheme match.
 Crops: a question's crop stops above the page footer ("© OCR", "Turn over",
 the page number). Mark-scheme rows snap to the table's horizontal rules, so a
 row's crop is the whole table row, also for tightly spaced multiple-choice
-rows and rotated landscape pages.
+rows and rotated landscape pages. A multiple-choice answer's crop is the table's
+header row (Question, Answer, Marks…) over the answer's row, cut after the
+last column with anything in it, so it reads at question size.
 
 Topic tags, difficulty and skills are ElevateU's estimates, not OCR's.

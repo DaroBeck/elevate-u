@@ -6,6 +6,8 @@ Each strip (page, top, bottom) of a question paper or mark scheme is cut at
 full text width, trimmed of white margins and saved once, named by a hash of
 its source and coordinates. The parts file is rewritten with, for each
 region list, the strips' keys and pixel sizes ("stem", "own", "scheme").
+A multiple-choice answer's scheme strip gets the table's header row above it
+and is cut after its last filled column (answer_crop).
 """
 import hashlib
 import io
@@ -80,6 +82,73 @@ def strip(pages, path, region, kind):
     return trim(page.crop(box), bars=kind != "scheme")
 
 
+def rule_ys(page):
+    """y of a page's long horizontal rules, in its displayed orientation."""
+    M = page.rotation_matrix
+    W = (page.rect * M).width
+    ys = []
+    for d in page.get_drawings():
+        for it in d["items"]:
+            if it[0] == "l":
+                a, b = it[1] * M, it[2] * M
+                if abs(a.y - b.y) < 1 and abs(a.x - b.x) > 0.25 * W:
+                    ys.append(a.y)
+            elif it[0] == "re":
+                r = it[1] * M
+                if r.height < 2.5 and r.width > 0.25 * W:
+                    ys.append(r.y0)
+    return sorted(ys)
+
+
+def header_region(pages, path, pno):
+    """The mark-scheme table's header row ("Question  Answer  Marks  Guidance") on a page."""
+    page = pages.docs.setdefault(path, pymupdf.open(path))[pno]
+    M = page.rotation_matrix
+    words = [(pymupdf.Rect(w[:4]) * M, w[4]) for w in page.get_text("words")]
+    for r, text in words:
+        if text == "Question" and any(t == "Answer" and abs(q.y0 - r.y0) < 4 for q, t in words):
+            ys = rule_ys(page)
+            above = [y for y in ys if r.y0 - 20 <= y <= r.y0]
+            # The header ends at the rule above the first row's label, in the
+            # question column (other header cells can run to two lines).
+            labels = [q.y0 for q, t in words if q.y0 > r.y1 - 2.5 and abs(q.y0 - r.y0) > 3 and q.x0 < r.x1 + 8]
+            first = min(labels) if labels else r.y1 + 25
+            below = [y for y in ys if r.y1 <= y <= first]
+            bottom = max(below) + 1.5 if below else first - 2
+            return (pno, min(r.y0 - 2.5, (max(above) if above else r.y0 - 3) - 1), bottom)
+    return None
+
+
+def answer_crop(header, row):
+    """A multiple-choice answer: the table's header row over the answer's row,
+    cut after the last column that has anything in it, so it reads at a
+    useful size instead of as a thin full-width strip."""
+    if header is not None:
+        w = max(header.width, row.width)
+        img = Image.new("RGB", (w, header.height + row.height), (255, 255, 255))
+        img.paste(header, (0, 0)); img.paste(row, (0, header.height))
+        row_top = header.height
+    else:
+        img, row_top = row, 0
+    g = img.convert("L"); px = g.load(); W, H = g.size
+    rh = H - row_top
+    def dark(x, y0, y1):
+        return sum(1 for y in range(y0, y1) if px[x, y] < 140)
+    # Columns of the table: vertical rules run (nearly) the full height.
+    lines = [x for x in range(W) if dark(x, 0, H) > 0.8 * H]
+    # Leave out the table's horizontal rules: rows of pixels that are mostly dark.
+    rules = {y for y in range(row_top, H) if sum(1 for x in range(0, W, 3) if px[x, y] < 140) > 0.5 * W / 3}
+    keep = [y for y in range(row_top, H) if all(abs(y - r) > 1 for r in rules)]
+    line_set = set(lines)
+    text = [x for x in range(W) if x not in line_set and all(abs(x - l) > 2 for l in lines if abs(x - l) < 4)
+            and any(px[x, y] < 140 for y in keep)]
+    if not text:
+        return img
+    right = next((x for x in lines if x > max(text)), max(text) + 8)
+    left = max(0, min([x for x in lines] + [min(text)]) - 2)
+    return img.crop((left, 0, min(W, right + 3), H))
+
+
 def main(parts_path, out_dir, prefix):
     parts = json.load(open(parts_path))
     papers = {p["qp"]: p for p in json.load(open(os.environ.get("PAPERS", "qb/papers.json")))}
@@ -93,8 +162,9 @@ def main(parts_path, out_dir, prefix):
                                        ("schemeRegions", "scheme", paper["ms_file"], paper["ms"]),
                                        ("insertRegions", "insert", paper.get("insert_file"), paper.get("insert"))):
             out = []
+            answer = kind == "scheme" and part.get("format") == "multiple-choice"
             for region in part.get(field, []):
-                key = hashlib.sha1(f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}".encode()).hexdigest()[:16]
+                key = hashlib.sha1((f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}" + ("|answer" if answer else "")).encode()).hexdigest()[:16]
                 file = os.path.join(out_dir, key + ".webp")
                 size_file = file + ".size"
                 if os.path.exists(size_file):
@@ -103,6 +173,9 @@ def main(parts_path, out_dir, prefix):
                     img = strip(pages, path, region, kind)
                     if img is None:
                         continue
+                    if answer:
+                        head = header_region(pages, path, region[0])
+                        img = answer_crop(head and strip(pages, path, head, kind), img)
                     img.save(file, "WEBP", quality=78, method=6)
                     w, h = img.size
                     open(size_file, "w").write(f"{w} {h}")
