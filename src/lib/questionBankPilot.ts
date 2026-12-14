@@ -27,6 +27,7 @@ export function getQuestionBankPilot(level: string, subject: string, board: stri
       ...row,
       difficulty: estimateBankDifficulty(row.marks,row.format,row.skills),
       objective: objective[`${row.edition}:${row.ref}`],
+      boardName: "AQA", subjectName: "GCSE Biology", paperLabel: "Paper 1",
       id: `aqa-8461-${row.edition}-${row.ref}`,
       year: Number(y), sitting: `June ${y}`, paperCode: `8461/1${tierCode}`,
       paperId: ":Paper 1", tier: tierCode === "F" ? "foundation" : "higher",

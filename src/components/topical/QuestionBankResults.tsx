@@ -15,6 +15,9 @@ const control = "inline-flex min-h-10 items-center justify-center gap-1.5 rounde
 const arrow = <ExternalLink aria-hidden="true" className="size-3.5" />;
 const skills = { practical:"Practical", calculation:"Calculation", "data-interpretation":"Data interpretation" } as Record<string,string>;
 const formats = { "multiple-choice":"Multiple choice", "short-answer":"Short answer", structured:"Structured question" } as Record<string,string>;
+function sourceLabel(q: BankQuestionRef) {
+  return [q.sitting,q.paperLabel ?? q.paperCode,q.tier && q.tier[0].toUpperCase() + q.tier.slice(1)].filter(Boolean).join(" · ");
+}
 const questionId = (id: string) => `question-${id}`;
 
 function downloadReferences(rows: BankQuestionRef[], reports: boolean) {
@@ -141,7 +144,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       </details>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
-      <span>AQA Cell biology pilot · June 2022 and 2023 · Saved on this browser</span>
+      <span>{rows.some(q=>q.indexingStage) ? "Official past-paper references · Topic tags are still being verified" : "AQA Cell biology pilot · June 2022 and 2023"} · Scores saved in this browser</span>
       <Link className="text-accent hover:underline" href={`${subjectPath}/past-papers`}>View whole past papers →</Link>
     </div>
     {status && <p className="text-sm text-accent" role="status">{status}</p>}
@@ -171,7 +174,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       <button type="button" className={control} onClick={() => setPractice(undefined)}>End practice</button>
     </div>}
     {!cards.length && <p className="rounded-lg border border-[var(--surface-border)] p-3 text-sm text-secondary">
-      {savedOnly ? "No saved questions match these filters." : "No indexed questions match these filters. Try a different Cell biology topic."}
+      {savedOnly ? "No saved questions match these filters." : "No verified question references match these filters. Try clearing the topic or another filter."}
     </p>}
     <div className="divide-y divide-[var(--surface-border)]">
       {cards.map(parts => {
@@ -187,6 +190,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         const inMistakes = mistakes.some(m => m.paperUrl === mistakeKey && m.question === q.ref);
         return <article id={questionId(q.id)} key={q.id} className="grid scroll-mt-24 gap-3 py-4 sm:grid-cols-[minmax(8.5rem,0.85fr)_minmax(0,3fr)] sm:gap-5">
           <aside aria-label={`Topics for question ${number}`} className="flex min-w-0 flex-wrap gap-2 sm:flex-col sm:items-start">
+            {!details.length && <span className="text-xs text-secondary">Topic not yet verified</span>}
             {details.map(tag => <div key={tag.code} className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-secondary">{tag.parent}</p>
               <button type="button" className="min-h-9 text-left text-sm font-medium text-accent underline-offset-4 hover:underline aria-pressed:underline"
@@ -199,7 +203,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             <header className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <h3 className="font-semibold">Q{number}</h3>
-                <span className="text-sm text-secondary">{q.sitting} · Paper 1 · {q.tier === "higher" ? "Higher" : "Foundation"}</span>
+                <span className="text-sm text-secondary">{sourceLabel(q)}</span>
                 <span className="text-sm font-medium">{isWhole ? `${parts.length} indexed ${parts.length===1?"part":"parts"}` : `${q.marks} ${q.marks===1?"mark":"marks"}`}</span>
                 {!isWhole && q.difficulty && <span title="Estimated difficulty" className="rounded-full bg-accent/10 px-2 py-0.5 text-xs">{bankDifficultyLabels[q.difficulty]}</span>}
               </div>
@@ -250,7 +254,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               current={scores[part.id]} answerOpen={open} />)}
             <div id={`mark-${q.id}`} hidden={!open} className="rounded-lg border border-[var(--surface-border)] p-2 text-sm text-secondary">
               {open && <div className="flex flex-wrap items-center gap-2">
-                <span>Check your working against AQA’s original mark scheme.</span>
+                <span>Check your working against the original mark scheme.</span>
                 {parts.map(part => <a key={part.id} className={control+" text-accent"} href={questionPdfPage(part.schemePdf,part.schemePage)}
                   target="_blank" rel="noopener noreferrer">{isWhole ? `Mark scheme for Q${part.ref}` : "Open mark scheme"} {arrow}</a>)}
               </div>}
@@ -260,7 +264,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       })}
     </div>
     {mistake && <PaperMistakeDialog source={{
-      title: `Q${mistake.ref}: ${mistake.title}`, subject: `AQA GCSE Biology · ${mistake.sitting} · ${mistake.paperCode}`,
+      title: `Q${mistake.ref}: ${mistake.title}`, subject: [mistake.boardName,mistake.subjectName,mistake.sitting,mistake.paperCode].filter(Boolean).join(" · "),
       question: mistake.ref, href: `${subjectPath}/question-bank?item=${encodeURIComponent(mistake.id)}`, paperUrl: questionPdfPage(mistake.questionPdf,mistake.questionPage),
     }} close={() => setMistake(undefined)} onSaved={() => setStatus("Added to Mistake Bank.")} />}
   </section>;

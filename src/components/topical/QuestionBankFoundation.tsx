@@ -196,15 +196,31 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const displayOutlines = examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
   const indexed = questionRefs.length > 0;
-  const paperOptions = papers.filter(p => (examLevel === "all" || !p.level || p.level === examLevel) &&
-    (tier === "all" || !p.tiers || p.tiers.includes(tier)) &&
-    (!indexed || questionRefs.some(q => q.paperId === p.id)));
-  const availableSittings = indexed ? sittings.filter(s => questionRefs.some(q => q.sitting === s.id)) : sittings;
+  const labelsForFormat: Record<string,string> = {
+    "multiple-choice":"Multiple choice", "short-answer":"Short answer", structured:"Structured question", "extended-response":"Extended response",
+  };
+  const labelsForSkill: Record<string,string> = {
+    practical:"Practicals", calculation:"Calculations", "data-interpretation":"Data interpretation", "source-analysis":"Source analysis",
+  };
+  const knownFormats = indexed ? [...new Set(questionRefs.map(q=>q.format))].map(id=>({id,label:labelsForFormat[id] ?? id})) : questionStyles.formats;
+  const knownSkills = indexed ? [...new Set(questionRefs.flatMap(q=>q.skills))].map(id=>({id,label:labelsForSkill[id] ?? id})) : questionStyles.skills;
+  const indexedAtLevel = questionRefs.filter(q => examLevel === "all" || q.qualLevel === examLevel);
+  const relevant = indexedAtLevel.filter(q => tier === "all" || q.tier === tier);
+  const paperOptions = indexed ? [...new Map(relevant.map(q => [q.paperId, {
+    id:q.paperId, label:q.paperLabel ?? q.paperCode,
+  }])).values()] : papers.filter(p => (examLevel === "all" || !p.level || p.level === examLevel) &&
+    (tier === "all" || !p.tiers || p.tiers.includes(tier)));
+  const availableSittings = indexed ? [...new Set(indexedAtLevel.map(q=>q.sitting))]
+    .sort((a,b)=>Number(b.match(/\d{4}$/)?.[0])-Number(a.match(/\d{4}$/)?.[0]) || b.localeCompare(a))
+    .map(id=>({id,label:id})) : sittings;
   const matches = indexed ? filterBankQuestionRefs(questionRefs, outline, {
-    topicIds: chosen, tier, paper, sitting, era: specEra, formats, skills, skillMode, bands, search, sort, difficulties: difficultyChoice,
+    topicIds: chosen, tier, paper, sitting, era: specEra, formats, skills, skillMode, bands, search, sort, difficulties: difficultyChoice, examLevel,
   }) : [];
   const showLevel = aLevel || level === "as-level";
-  const showTier = !showLevel && tiers.length > 0;
+  const activeTiers = indexed ? tiers.filter(t => questionRefs.some(q => q.tier === t.id)) : tiers;
+  const extraTiers = indexed ? [...new Set(questionRefs.flatMap(q => q.tier ? [q.tier] : []))]
+    .filter(t => !activeTiers.some(x => x.id === t)).map(id => ({id,label:id[0].toUpperCase()+id.slice(1)})) : [];
+  const showTier = !showLevel && (activeTiers.length + extraTiers.length > 0);
   const unfilteredGroups = outline?.groups ?? [];
   const labels = getBankPickerLabels(unfilteredGroups);
   const groups = bankGroupsForTier(unfilteredGroups, tier).filter(g => g.topics.length);
@@ -229,7 +245,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
             {aLevel ? "A Level (Year 13)" : "AS Level (Year 12)"}
           </span>
         </div>}
-        {showTier && <Segments label="Tier" items={[{id:"all",label:"All tiers"}, ...tiers]} value={tier}
+        {showTier && <Segments label="Tier" items={[{id:"all",label:"All tiers"}, ...activeTiers, ...extraTiers]} value={tier}
           change={id => { if (id !== tier) { setTier(id); setPaper("all"); clearTopics(); } }} />}
         {displayOutlines.length > 1 && <SelectFilter label="Course specification" value={outline?.id ?? ""}
           options={displayOutlines.map(o => ({id:o.id,label:o.label}))} onChange={id => { setSpec(id); clearTopics(); }} />}
@@ -313,14 +329,14 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
             More filters <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
           <div className="space-y-3 pb-1 pt-2">
-            {questionStyles.skills.length > 0 && <div className="space-y-2">
-              <FilterChips label="Question skills" items={questionStyles.skills}
+            {knownSkills.length > 0 && <div className="space-y-2">
+              <FilterChips label="Question skills" items={knownSkills}
                 selected={skills} change={id => setSkills(previous => toggle(previous, id))} />
               {skills.length > 0 && <SelectFilter label="Selected skills" value={skillMode}
                 options={[{id:"include",label:"Include selected"},{id:"exclude",label:"Exclude selected"}]}
                 onChange={setSkillMode} />}
             </div>}
-            {questionStyles.formats.length > 0 && <FilterChips label="Question format" items={questionStyles.formats}
+            {knownFormats.length > 0 && <FilterChips label="Question format" items={knownFormats}
               selected={formats} change={id => setFormats(previous => toggle(previous, id))} />}
             <FilterChips label="Marks" items={indexed ? indexedMarkBands : markBands} selected={bands} change={id => setBands(previous => toggle(previous, id))} />
             <Segments label="Show" items={[{id:"parts",label:"Each part"},{id:"whole",label:"Whole questions"}]} value={show} change={setShow} />
@@ -331,7 +347,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     {indexed ? <QuestionBankResults matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
       tags={getBankResultTags(outline, labels)} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} />
       : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
-      <p>No questions have been added to this bank yet.</p>
+      <p>No verified question and mark-scheme pairs have been indexed here yet.</p>
       <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>
     </div>}
   </div>;

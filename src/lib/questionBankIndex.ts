@@ -8,7 +8,12 @@ export type BankQuestionRef = {
   paperCode: string;
   year: number;
   sitting: string;
-  tier: "foundation" | "higher";
+  tier?: string;
+  qualLevel?: "as-level" | "a-level";
+  paperLabel?: string;
+  boardName?: string;
+  subjectName?: string;
+  indexingStage?: "verified-reference";
   ref: string;
   marks: number;
   difficulty?: BankDifficulty;
@@ -38,6 +43,7 @@ export type BankQuestionFilter = {
   paper: string;
   sitting: string;
   era: string;
+  examLevel?: string;
   formats: readonly string[];
   skills: readonly string[];
   skillMode: string;
@@ -61,6 +67,7 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
   const words = filters.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
   return rows.filter(q => {
     if (filters.era === "legacy") return false;
+    if (filters.examLevel && filters.examLevel !== "all" && q.qualLevel !== filters.examLevel) return false;
     if (filters.tier !== "all" && q.tier !== filters.tier) return false;
     if (filters.paper !== "all" && q.paperId !== filters.paper) return false;
     if (filters.sitting !== "all" && q.sitting !== filters.sitting) return false;
@@ -71,7 +78,7 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
     if (filters.difficulties?.length && (!q.difficulty || !filters.difficulties.includes(q.difficulty))) return false;
     const matchingSkills = filters.skills.some(skill => q.skills.includes(skill));
     if (filters.skills.length && (filters.skillMode === "exclude" ? matchingSkills : !matchingSkills)) return false;
-    const haystack = [q.title,q.ref,`Q${q.ref}`,q.paperCode,q.sitting,q.tier,...q.codes.map(code => topicTitles.get(code)),...q.skills].join(" ").toLowerCase();
+    const haystack = [q.title,q.ref,`Q${q.ref}`,q.paperCode,q.paperLabel,q.sitting,q.tier,...q.codes.map(code => topicTitles.get(code)),...q.skills].join(" ").toLowerCase();
     return words.every(word => haystack.includes(word));
   }).sort((a,b) => {
     const year = filters.sort === "oldest" ? a.year-b.year : b.year-a.year;
