@@ -67,7 +67,7 @@ export function recordStudyVisit(subject: StudySubject, url: string, label: stri
   });
 }
 
-export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "question" | "notes" | "href" | "paperUrl">, retryAt?: number) {
+export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "question" | "notes" | "href" | "paperUrl" | "paperRetry">, retryAt?: number) {
   const title = input.title.trim().slice(0, 150);
   if (!title) return false;
   const now = Date.now();

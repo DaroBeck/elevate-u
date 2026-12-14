@@ -1,7 +1,7 @@
 export type ExamQuestion = { number: number; page: number; endPage: number; top: number; marks: number; kind: "choice" | "written" };
 export type ExamEdition = {
   id: string; title: string; code: string; minutes: number; marks: number; pages: number;
-  source: string; sha256: string; questions: ExamQuestion[];
+  source: string; markScheme?: string; sha256: string; questions: ExamQuestion[];
 };
 
 export const pilotArchive = "/igcse/biology/cambridge/past-papers?session=June+2024&format=a-star-g";
@@ -15,10 +15,10 @@ const writtenPages = [[1,2,5,17],[2,6,8,10],[3,9,11,11],[4,12,13,11],[5,14,15,8]
 // Both source documents are publicly released by Cambridge; no answer key is used.
 const pilotEditions: ExamEdition[] = [
   {id:"cambridge-biology-0610-21-june-2024", title:"Paper 2 · Multiple Choice (Extended)", code:"0610/21", minutes:45, marks:40, pages:16,
-    source:base+"520442-june-2024-question-paper-21.pdf", sha256:"3cf62648a2d315d22ac652051ce5c16ac082328e92eea267ee942895880e53eb",
+    source:base+"520442-june-2024-question-paper-21.pdf", markScheme:base+"520430-june-2024-mark-scheme-paper-21.pdf", sha256:"3cf62648a2d315d22ac652051ce5c16ac082328e92eea267ee942895880e53eb",
     questions:choicePages.map((page,i)=>({number:i+1,page,endPage:page,top:choiceTop[i],marks:1,kind:"choice"}))},
   {id:"cambridge-biology-0610-41-june-2024", title:"Paper 4 · Theory (Extended)", code:"0610/41", minutes:75, marks:80, pages:20,
-    source:base+"649822-june-2024-question-paper-41.pdf", sha256:"eb485797e1cb553149a322327435d0adf7bfe5c637ffa9f2f134db0358e9acac",
+    source:base+"649822-june-2024-question-paper-41.pdf", markScheme:base+"649816-june-2024-mark-scheme-paper-41.pdf", sha256:"eb485797e1cb553149a322327435d0adf7bfe5c637ffa9f2f134db0358e9acac",
     questions:writtenPages.map(([number,page,endPage,marks])=>({number,page,endPage,top:62,marks,kind:"written"}))},
 ];
 
