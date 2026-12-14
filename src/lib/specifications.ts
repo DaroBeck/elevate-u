@@ -2026,12 +2026,42 @@ export function getSpecificationDocs(
         ? { ...doc, label: "Pearson qualification information (this AS course was withdrawn)" } : doc)
       : base;
   const seen = new Set<string>();
-  return [...reviewed, ...downloads, ...archivedAs, ...(enrichment?.primary ?? []), ...supportingPage, ...(enrichment?.additional ?? [])].filter(doc => {
+  return byExamYears([...reviewed, ...downloads, ...archivedAs, ...(enrichment?.primary ?? []), ...supportingPage, ...(enrichment?.additional ?? [])].filter(doc => {
     if (route === "as-level/business/aqa" && /7131|5c265ac92b9358f142c2b69483df78f811d52739/.test(doc.url)) return false;
     if (seen.has(doc.url)) return false;
     seen.add(doc.url);
     return true;
-  });
+  }));
+}
+
+// Exam years a dated syllabus covers, read from its label or file name
+// ("2027 - 2028 syllabus", "664549-2025-syllabus.pdf"); undefined if undated.
+export function syllabusExamYears(doc: SpecDoc): [number, number] | undefined {
+  const name = `${doc.label} ${doc.url.split("/").pop() ?? ""}`;
+  const range = name.match(/(?<!\d)(20[2-4]\d)\s*[-–]\s*(20[2-4]\d)(?!\d)[^/]*syllabus/i)
+    ?? name.match(/(?<!\d)(20[2-4]\d)(?!\d)[^/]*syllabus/i);
+  if (!range) return undefined;
+  return [Number(range[1]), Number(range[2] ?? range[1])];
+}
+
+// The next exam series: from July, this year's summer exams are over.
+export function nextExamYear(now = new Date()): number {
+  return now.getFullYear() + (now.getMonth() >= 6 ? 1 : 0);
+}
+
+// Put the syllabus for the next exams first, then later editions, then ones
+// whose exams have finished. Undated documents keep their place at the front.
+export function byExamYears(docs: SpecDoc[], year = nextExamYear()): SpecDoc[] {
+  if (docs.filter((doc) => syllabusExamYears(doc)).length < 2) return docs;
+  const rank = (doc: SpecDoc) => {
+    const years = syllabusExamYears(doc);
+    if (!years) return 0;
+    return years[0] <= year && year <= years[1] ? 1 : years[0] > year ? 2 : 3;
+  };
+  const finished = (doc: SpecDoc) => rank(doc) === 3 ? -syllabusExamYears(doc)![1] : 0;
+  return docs.map((doc, i) => ({ doc, i }))
+    .sort((a, b) => rank(a.doc) - rank(b.doc) || finished(a.doc) - finished(b.doc) || a.i - b.i)
+    .map(({ doc }) => doc);
 }
 
 export function getContentOverviewUrl(

@@ -23,3 +23,10 @@ test("archives are untouched until a bucket is configured or a file is hosted", 
   assert.equal(withMirroredFiles(archive, { base: "", files: mirror.files }), archive);
   assert.equal(withMirroredFiles(archive, { base: mirror.base, files: {} }), archive);
 });
+
+test("hosted copies keep the page a link jumps to", () => {
+  const booklet = "https://apcentral.collegeboard.org/media/pdf/ced.pdf#page=418";
+  const result = withMirroredFiles({ ...archive, papers: [{ ...archive.papers[0], questionPaper: booklet }] },
+    { base: mirror.base, files: { [booklet]: "papers/ap/x/collegeboard/abc-ced.pdf" } })!;
+  assert.equal(result.papers[0].questionPaper, "https://files.example.com/papers/ap/x/collegeboard/abc-ced.pdf#page=418");
+});

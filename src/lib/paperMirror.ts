@@ -14,8 +14,11 @@ const hosted: PaperMirror = { base: (mirrorBase as { base: string }).base, files
 function mirroredUrl(mirror: PaperMirror, url: string | undefined): string | undefined {
   const base = mirror.base.replace(/\/+$/, "");
   const key = url && base ? mirror.files[url] : undefined;
+  if (!key) return url;
+  // Keep a page jump (#page=12) that the official link carries.
+  const hash = !key.includes("#") && url!.includes("#") ? url!.slice(url!.indexOf("#")) : "";
   // Hand-uploaded files keep their original names, which can contain spaces.
-  return key ? `${base}/${encodeURI(key)}` : url;
+  return `${base}/${encodeURI(key)}${hash}`;
 }
 
 function mirrorPaper(paper: PastPaper, mirror: PaperMirror): PastPaper {

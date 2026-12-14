@@ -40,6 +40,7 @@ import ocrLegacyConfirmedAttachments from "./paperArchives/addons/ocr-legacy-bio
 import aqaAppliedPublicExams from "./paperArchives/addons/aqa-applied-general-public.json";
 // Exam-board PDFs gathered from tryplumi.app that the board archives above lack.
 import plumiAdditions from "./paperArchives/addons/plumi-additions.json";
+import sameFileAliases from "./paperArchives/same-file-aliases.json";
 import apPublic from "./paperArchives/addons/ap-public.json";
 import ibSamples from "./paperArchives/addons/ib-public.json";
 import { getIbAssessmentGuide } from "./paperArchives/ibAssessmentGuides";
@@ -86,14 +87,20 @@ const pastPapers: Record<string, SubjectPastPapers> = {
 type Catalog = Readonly<Record<string, SubjectPastPapers>>;
 const supplements: Catalog[] = [newCourses0 as Catalog, newCourses1 as Catalog, newCourses2 as Catalog, newCourses3 as Catalog, newCourses4 as Catalog, newCourses5 as Catalog, newCourses6 as Catalog, newCourses7 as Catalog, newCourses8 as Catalog, newCourses9 as Catalog, newCourses10 as Catalog, newCourses11 as Catalog, newCourses12 as Catalog, asa0 as Catalog, asa1 as Catalog, asa2 as Catalog, asa3 as Catalog, asa4 as Catalog, asa5 as Catalog, asa6 as Catalog, asa7 as Catalog, asa8 as Catalog, asa9 as Catalog, asa10 as Catalog, asa11 as Catalog, asa12 as Catalog, aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, cataloguePaperEnrichments, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog, ibSamples as Catalog, apPublic as Catalog, driveAuditAdditions as Catalog, ocrMei2013 as Catalog, cambridgeLegacyVerified as Catalog, historicalCambridgeExams as Catalog, cceaClearedExams as Catalog, ocrLegacyBiologyComputerScience as Catalog, ocrLegacyConfirmedAttachments as Catalog, aqaAppliedPublicExams as Catalog, plumiAdditions as Catalog];
 
+// Question-paper links whose file is byte-for-byte the same as another
+// listed paper's (one paper reached through two links, e.g. a board's link and
+// a Plumi copy, or an old and a new board address). Each maps to the link kept.
+const sameFile: Record<string, string> = sameFileAliases;
+
 export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefined>): SubjectPastPapers | undefined {
   const active = archives.filter((archive): archive is SubjectPastPapers => Boolean(archive));
   if (active.length === 0) return undefined;
-  if (active.length === 1) return active[0];
+  if (active.length === 1 && !active[0].papers.some((paper) => paper.questionPaper && sameFile[paper.questionPaper])) return active[0];
   const combined: SubjectPastPapers = { papers: [] };
   const duplicateUrls = new Set(active.flatMap((archive) => archive.duplicateQuestionPaperUrls ?? []));
   const seen = new Map<string, number>();
   const keys = new Set<string>();
+  const aliased = new Set<number>();
   for (const archive of active) {
     combined.source ??= archive.source;
     combined.legacySource ??= archive.legacySource;
@@ -104,22 +111,29 @@ export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefi
     if (archive.variants?.length) {
       combined.variants = [...new Set([...(combined.variants ?? []), ...archive.variants])];
     }
-    for (const paper of archive.papers) {
-      if (paper.questionPaper && duplicateUrls.has(paper.questionPaper)) continue;
+    for (const listed of archive.papers) {
+      if (listed.questionPaper && duplicateUrls.has(listed.questionPaper)) continue;
+      const kept = listed.questionPaper ? sameFile[listed.questionPaper] : undefined;
+      const paper = kept ? { ...listed, questionPaper: kept } : listed;
       const link = paper.questionPaper ?? paper.markScheme ?? paper.examinerReport;
       const duplicate = link ? seen.get(link) : undefined;
       if (duplicate !== undefined) {
         const existing = combined.papers[duplicate];
         const extras = [...new Map([...(existing.extras ?? []), ...(paper.extras ?? [])].map((item) => [item.url, item])).values()];
-        const material = paper.metadataCorrection || (paper.modified && !existing.modified) ? { ...existing, ...paper } : existing;
+        // The listing whose own link was kept describes the paper; the other only fills gaps.
+        const preferIncoming = aliased.has(duplicate) && !kept;
+        if (preferIncoming) aliased.delete(duplicate);
+        const [main, other] = preferIncoming ? [paper, existing] : [existing, paper];
+        const material = preferIncoming ? main : paper.metadataCorrection || (paper.modified && !existing.modified) ? { ...existing, ...paper } : existing;
         combined.papers[duplicate] = {
-          ...material, markScheme: existing.markScheme ?? paper.markScheme,
-          examinerReport: existing.examinerReport ?? paper.examinerReport,
+          ...material, markScheme: main.markScheme ?? other.markScheme,
+          examinerReport: main.examinerReport ?? other.examinerReport,
           ...(extras.length ? { extras } : {}),
         };
         keys.add(pastPaperKey(combined.papers[duplicate]));
         continue;
       }
+      if (kept) aliased.add(combined.papers.length);
       if (link) seen.set(link, combined.papers.length);
       const stable = pastPaperKey(paper);
       const entry = keys.has(stable) && link ? { ...paper, id: link } : paper;
