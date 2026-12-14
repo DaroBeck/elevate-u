@@ -31,7 +31,7 @@ async function canopySession(req: Request): Promise<CanopySession> {
       authorizedParties:[origin],
     });
     const result = verified.toAuth();
-    return { userId: result.userId, reason: result.sessionStatus === "pending" ? "session-pending" : verified.reason ?? undefined };
+    return { userId: result?.userId ?? null, reason: result?.sessionStatus === "pending" ? "session-pending" : verified.reason ?? undefined };
   } catch {
     return {userId:null,reason:"session-check-unavailable"};
   }
