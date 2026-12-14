@@ -192,6 +192,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 {latest ? <Link className="hub-primary" href={studyResumeHref(latest.subject, latest)}><Play className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">Resume {latest.label}</span></Link> :
                 <Link className="hub-primary" href={subjects.length ? hubLink("papers") : pinHref}><Play className="size-4" aria-hidden="true" />{subjects.length ? "Find a past paper" : "Add your first subject"}</Link>}
                 <Link className="hub-soft" href={hubLink("plan")} scroll={false}><CalendarDays className="size-4" aria-hidden="true" /> Plan a session</Link>
+                <Link className="hub-soft" href="#focus-sprint"><Clock className="size-4" aria-hidden="true" /> Focus timer</Link>
               </div>
             </div>
           </section>
