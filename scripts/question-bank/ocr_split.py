@@ -26,6 +26,7 @@ def split_paper(path):
     doc = pymupdf.open(path)
     events = []                     # (page, y0, y1, kind, value)
     total = None
+    last_q = 0
     for pno in range(doc.page_count):
         page = doc[pno]
         text = page.get_text()
@@ -38,31 +39,39 @@ def split_paper(path):
                 continue
         H, W = page.rect.height, page.rect.width
         for t, (x0, y0, x1, y1), bold in _spans(page):
-            if y0 < 0.06 * H or y0 > 0.915 * H:
+            if y0 < 0.06 * H or y0 > 0.95 * H:
                 continue
-            if bold:
-                head = re.match(r"((?:\d{1,2}\s*)?\([a-h]\)\*?(?:\s*\([ivx]+\))?)\s+\S", t)
+            if y0 > 0.915 * H and not (re.fullmatch(r"[.…\s]*\[\d{1,2}\]", t) or (bold and re.fullmatch(r"\([a-h]\)\*?", t))):
+                continue                     # footer; a marks token or a part's letter can sit just above it
+            if bold and not LABEL.fullmatch(t):
+                head = (re.match(r"((?:\d{1,2}\s*)?\([a-h]\)\*?(?:\s*\([ivx]+\))?)\s+\S", t)
+                        or re.match(r"(\([ivx]+\)\*?)\s+\S", t))
                 if head:
                     t = head.group(1)
             lab = LABEL.fullmatch(t)
             if lab and lab.group(0).strip() and (bold or not lab.group(1)):
                 qn, al, rn = lab.group(1), lab.group(2), lab.group(3)
-                if qn and not (bold and x0 < 0.11 * W):
+                if qn and not (bold and x0 < 0.125 * W):
                     continue
+                if qn and x0 >= 0.11 * W and int(qn) != last_q + 1:
+                    continue                 # a numbered list just inside the margin, not a question
                 if al and not bold:
                     continue
                 if rn and (rn not in ROMAN or x0 > 0.26 * W):
                     continue
-                if al and not qn and x0 > 0.2 * W:
+                if al and not qn and x0 > 0.17 * W:
                     continue
                 if qn:
                     events.append((pno, y0, y1, "q", qn))
+                    last_q = max(last_q, int(qn))
                 if al:
                     events.append((pno, y0, y1, "a", al))
                 if rn:
                     events.append((pno, y0, y1, "i", rn))
-            elif x0 > 0.8 * W and re.fullmatch(r"\[(\d{1,2})\]", t):
-                events.append((pno, y0, y1, "m", int(t[1:-1])))
+            elif x1 > 0.8 * W and (mk := re.fullmatch(r"[.…\s]*\[(\d{1,2})\]", t)) and (x0 > 0.8 * W or t[0] != "["
+                                                                                     or x1 - x0 < 0.75 * W):
+                # the marks token, on its own or at the end of an answer line's dots
+                events.append((pno, y0, y1, "m", int(mk.group(1))))
     events.sort(key=lambda e: (e[0], e[1], {"q": 0, "a": 1, "i": 2, "m": 3}[e[3]]))
 
     # Where each question's and each lettered part's lead-in text ends: at the

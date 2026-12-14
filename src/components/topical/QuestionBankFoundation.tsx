@@ -27,6 +27,9 @@ const skillNames: Record<string, string> = {
   calculation: "Calculations", practical: "Practicals", "data-interpretation": "Data and graphs", "source-analysis": "Source analysis",
 };
 
+/** A sitting's exam year ("June 2024"); undated sets (sample, practice papers) sort after every dated one. */
+const sittingYear = (sitting: string) => Number(sitting.match(/\b(\d{4})$/)?.[1] ?? 0);
+
 function Count({ n }: { n?: number }) {
   return n === undefined ? null : <span className={`ml-1.5 ${styles.count}`}>{n.toLocaleString()}</span>;
 }
@@ -258,7 +261,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   }])).values()].sort((a,b) => a.label.localeCompare(b.label)) : papers.filter(p => (examLevel === "all" || !p.level || p.level === examLevel) &&
     (tier === "all" || !p.tiers || p.tiers.includes(tier)));
   const availableSittings = indexed ? [...new Set(indexedAtLevel.map(q=>q.sitting))]
-    .sort((a,b)=>Number(b.match(/\d{4}$/)?.[0])-Number(a.match(/\d{4}$/)?.[0]) || b.localeCompare(a))
+    .sort((a,b)=>sittingYear(b)-sittingYear(a) || a.localeCompare(b, "en", { numeric: true }))
     .map(id=>({id,label:id})) : sittings;
   const { above, years } = useMemo(() => topicIndex(outline), [outline]);
   const yearOf = (q: BankQuestionRef) => q.qualLevel === "as-level" ? "12" : q.codes.map(c => years.get(c)).find(Boolean);
