@@ -219,3 +219,39 @@ test("flat topic indexes start at 1.0, and module numbering doesn't leak into ti
   assert.deepEqual(labels.sections.get("unit"), { title: "Poetry", number: "3.0" });
   assert.deepEqual(labels.topics.get("three"), { title: "Modern poetry", number: "3.1" });
 });
+
+test("MEI Further Maths shows each paper once and drills into each topic", async () => {
+  const [full] = await detailedOutline("a-level", "further-mathematics", "ocr-b");
+  assert.equal(full.groups.length, 9);
+  assert.ok(!full.groups.some(g => g.id.startsWith("option-")));
+  assert.equal(full.groups.find(g => g.id === "Y431")?.title, "Y431 · Mechanics (Minor option)");
+  assert.equal(full.groups.find(g => g.id === "Y421")?.title, "Y421 · Mechanics (Major option)");
+  assert.ok(full.groups.every(g => g.topics.every(t => t.children?.length)));
+  const [as] = await detailedOutline("as-level", "further-mathematics", "ocr-b");
+  assert.equal(as.groups.length, 5);
+  assert.ok(as.groups[0].topics.every(t => t.year === "12"));
+  assert.ok(as.groups[0].topics.find(t => t.title === "Complex numbers")?.children?.every(t => !t.title.includes("De Moivre")));
+  assert.ok(full.groups[0].topics.find(t => t.title === "Complex numbers")?.children?.some(t => t.title.includes("De Moivre")));
+});
+
+test("matched option rows fold into topics without removing distinct alternatives", async () => {
+  const [psych] = await detailedOutline("gcse", "psychology", "edexcel");
+  assert.equal(psych.groups.filter(g => g.title.includes("Criminal psychology")).length, 1);
+  assert.ok(psych.groups.find(g => g.title.includes("Criminal psychology"))?.title.includes("(Optional)"));
+  const [furtherAs] = await detailedOutline("as-level", "further-mathematics", "edexcel");
+  assert.ok(furtherAs.groups.some(g => g.title === "Approved AS combinations" && g.topics.length > 1));
+  const [history] = await detailedOutline("a-level", "history", "aqa");
+  assert.ok(history.groups.some(g => /option/i.test(g.title)));
+});
+
+test("nested maths stays within the correct board and qualification", async () => {
+  const [a] = await detailedOutline("a-level", "further-mathematics", "edexcel");
+  const [as] = await detailedOutline("as-level", "further-mathematics", "edexcel");
+  assert.equal(a.groups[0].title, "Core Pure");
+  assert.ok(a.groups.find(g => g.title.startsWith("Further Mechanics 1"))?.topics.some(t => t.title === "Collisions in two dimensions"));
+  assert.ok(!as.groups.find(g => g.title.startsWith("Further Mechanics 1"))?.topics.some(t => t.title === "Collisions in two dimensions"));
+  const [cambridge] = await detailedOutline("a-level", "further-mathematics", "cambridge");
+  assert.ok(cambridge.groups.find(g => g.title === "Further Pure Mathematics 2")?.topics.some(t => t.title === "Matrices" && t.children?.some(c => c.title.includes("Eigenvalues"))));
+  const [ocr] = await detailedOutline("gcse", "mathematics", "ocr");
+  assert.ok(ocr.groups.find(g => g.title.includes("Number and calculation"))?.topics.some(t => t.children?.some(c => c.title.includes("standard form"))));
+});

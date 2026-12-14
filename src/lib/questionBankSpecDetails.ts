@@ -1,3 +1,4 @@
+import { fsmqQuestionBankDetails, gcseMathsQuestionBankDetails, meiQuestionBankDetails, otherFurtherMathsDetails } from "./questionBankFurtherMaths";
 import type { BankSpecDetails } from "./questionBank";
 import type { Level } from "./subjects";
 
@@ -21,5 +22,11 @@ export async function getBankSpecificationDetails(level: string, subject: string
   if (!Object.hasOwn(loaders, level)) return {};
   const mod = await loaders[level as Level]();
   const courses: OutlineDetailsByCourse = mod.default;
-  return courses[`${level}/${subject}/${board}`] ?? {};
+  const details = courses[`${level}/${subject}/${board}`] ?? {};
+  const refinements = { ...meiQuestionBankDetails(level, subject, board), ...otherFurtherMathsDetails(level, subject, board), ...gcseMathsQuestionBankDetails(level, subject, board), ...fsmqQuestionBankDetails(level, subject, board) };
+  const merged: Record<string, BankSpecDetails[string]> = { ...details };
+  for (const [id, row] of Object.entries(refinements)) {
+    merged[id] = { ...merged[id], ...row, topics: { ...merged[id]?.topics, ...row.topics } };
+  }
+  return merged;
 }
