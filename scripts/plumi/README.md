@@ -40,3 +40,10 @@ it can be added to `docs/missing-past-papers.xlsx`.
 Byte-identical files published under two URLs are listed in
 `src/lib/paperArchives/same-file-aliases.json` (duplicate URL to kept URL);
 `mergePaperArchives` rewrites the duplicate to the kept link before merging.
+
+Papers dropped this way can come back from a clean source:
+`src/lib/paperArchives/addons/recovered-originals.json` holds board-original
+AQA and OCR files (unaltered, from freeexampapers.com) for papers whose Plumi
+copy was watermarked. Each was matched to the dropped file by its text and
+checked to name the same paper code and series, and to carry no third-party
+branding. `npm run papers:mirror` copies them into R2 like everything else.
