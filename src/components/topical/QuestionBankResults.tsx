@@ -12,7 +12,7 @@ import { minutesForMarks } from "@/lib/questionBankPaper";
 import { QuestionBankMarking } from "./QuestionBankMarking";
 import { useQuestionScores } from "./questionScores";
 import { ExaminerComments } from "./ExaminerComments";
-import { MakePaperDialog, openPaper } from "./MakePaperDialog";
+import { MakePaperDialog } from "./MakePaperDialog";
 import styles from "./QuestionBankFoundation.module.css";
 
 const control = "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-medium hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
@@ -23,6 +23,10 @@ const formats = { "multiple-choice":"Multiple choice", "short-answer":"Short ans
 const MINUTES_PER_MARK = 1.35;
 const sizes = [8, 16, 24, 32];
 const PAGE = 20;
+// Pixel width of a full-width crop at the renderer's zoom: a question paper's
+// text width (portrait pages), and a mark scheme's table (landscape pages).
+const QUESTION_WIDTH = 1060;
+const SCHEME_WIDTH = 1550;
 function sourceLabel(q: BankQuestionRef) {
   return [q.sitting,q.paperLabel ?? q.paperCode,q.tier && q.tier[0].toUpperCase() + q.tier.slice(1)].filter(Boolean).join(" · ");
 }
@@ -84,12 +88,13 @@ function schemeImages(parts: BankQuestionRef[]) {
   return parts.flatMap(part => part.images?.scheme ?? []).filter(img => !seen.has(img[0]) && Boolean(seen.add(img[0])));
 }
 
-function Crops({ base, images, label }: { base: string; images: BankImage[]; label: string }) {
+function Crops({ base, images, label, full = QUESTION_WIDTH }: { base: string; images: BankImage[]; label: string; full?: number }) {
   return <div className={`${styles.sheet} space-y-1`}>
     {/* Plain images: crops are already sized WebP files served from storage. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
+    {/* Every crop is rendered at the same zoom, so its share of a full text width keeps all text the same size. */}
     {images.map(([key, w, h], i) => <img key={key} src={`${base}${key}.webp`} width={w} height={h} loading="lazy" decoding="async"
-      alt={i === 0 ? label : ""} />)}
+      style={{ width: `${Math.min(100, (w / full) * 100)}%` }} alt={i === 0 ? label : ""} />)}
   </div>;
 }
 
@@ -118,6 +123,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const [answerFor, setAnswerFor] = useState<string[]>([]);
   const [reportFor, setReportFor] = useState<string[]>([]);
   const [paperOpen, setPaperOpen] = useState(false);
+  // The practice set's own paper, or (undefined) a paper from the filtered questions.
+  const [paperSet, setPaperSet] = useState<BankQuestionRef[]>();
   const [showPreview, setShowPreview] = useState(true);
   const [includeReports, setIncludeReports] = useState(false);
   const [shuffled, setShuffled] = useState<string[]>([]);
@@ -235,7 +242,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
           </div>
         </details>
       </div>}
-      {pictured && !practice && <button type="button" className={control+" min-h-11"} disabled={!display.length} onClick={() => setPaperOpen(true)}>
+      {pictured && !practice && <button type="button" className={control+" min-h-11"} disabled={!display.length} onClick={() => { setPaperSet(undefined); setPaperOpen(true); }}>
         <FileText className="size-4" aria-hidden="true" /> Make a paper</button>}
       <details className="relative ml-auto">
         <summary className={control+" min-h-11 cursor-pointer list-none"}>More options <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
@@ -256,7 +263,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         </div>
       </details>
     </div>
-    {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} tags={tags}
+    {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} fixed={paperSet}
       practise={(chosen, minutes) => start(chosen, minutes ?? false)} />}
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
       <span>{pictured ? "Questions © OCR, from published past papers · Topics and difficulty are ElevateU’s own tagging"
@@ -274,7 +281,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         </ul>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className={control} onClick={() => start(setRows)}>Practise this set</button>
-          {pictured && <button type="button" className={control} onClick={() => openPaper(setRows, "Practice paper", subject, { lines: false, summary: false, scheme: true, style: "standard" }, tags)}>Make a paper</button>}
+          {pictured && <button type="button" className={control} onClick={() => { setPaperSet(setRows); setPaperOpen(true); }}>Make a paper</button>}
           <button type="button" className={control} onClick={() => downloadReferences(setRows,includeReports)}>Download reference sheet</button>
           <label className="flex items-center gap-1.5 text-sm text-secondary"><input type="checkbox" checked={includeReports} onChange={e => setIncludeReports(e.target.checked)} /> Include available examiner reports</label>
         </div>
@@ -311,8 +318,6 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         const marks = parts.reduce((t, p) => t + p.marks, 0);
         const images = q.images ? questionImages(parts) : [];
         const scheme = q.images ? schemeImages(parts) : [];
-        const mcq = q.format === "multiple-choice" && Boolean(q.objective);
-        const letter = (ns?: number[]) => (ns ?? []).map(n => "ABCD"[n - 1]).join(", ");
         const reportOpen = reportFor.includes(q.id);
         const hasReport = Boolean(q.examinerComments || q.examinerPdf);
         const bars = difficultyBars[q.difficulty ?? ""];
@@ -366,7 +371,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`}
                 onClick={() => setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id])}>
-                {mcq ? (open ? "Hide answer" : "Answer") : (open ? "Hide mark scheme" : "Mark scheme")}</button>
+                {open ? "Hide mark scheme" : "Mark scheme"}</button>
               <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>
               <details className="relative">
                 <summary className={control+" cursor-pointer list-none"}>More <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
@@ -381,19 +386,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               </details>
             </div>
             <div id={`mark-${q.id}`} hidden={!open} className="space-y-2">
-              {open && mcq && parts.map(part => part.objective && <p key={part.id}
-                className="rounded-xl border border-brain/40 bg-plum px-4 py-3 text-base">
-                {parts.length > 1 && <span className="mr-2 text-sm text-secondary">Q{part.ref}</span>}
-                The answer is <strong className="text-brain">{letter(part.objective.answers)}</strong>
-                {part.objective.alsoAccepted?.length ? <span className="text-sm text-secondary"> · also accepted: {letter(part.objective.alsoAccepted)}</span> : null}
-              </p>)}
-              {open && mcq && scheme.length > 0 && <details className="text-sm">
-                <summary className="inline-flex min-h-9 cursor-pointer items-center text-secondary hover:text-foreground">Show the mark scheme row</summary>
-                <div className="mt-1 overflow-x-auto"><div style={{ minWidth: Math.round(Math.max(...scheme.map(img => img[1])) / 2) }}>
-                  <Crops base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} />
-                </div></div>
-              </details>}
-              {open && !mcq && (scheme.length ? <Crops base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} />
+              {open && (scheme.length ? <Crops base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} full={q.format === "multiple-choice" ? QUESTION_WIDTH : SCHEME_WIDTH} />
                 : <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--surface-border)] p-2 text-sm text-secondary">
                   <span>Check your working against the original mark scheme.</span>
                   {parts.map(part => <a key={part.id} className={control+" text-accent"} href={questionPdfPage(part.schemePdf,part.schemePage)}
