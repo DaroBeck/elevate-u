@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
 import { checklistChange, checklistSnapshot, markPaperManually, notifyChecklistChanged, paperAttemptKey, paperScoresKey, rememberDeskPapers, rememberPaperScoreLabels, storeAutomaticCompletions, storePaperScoreLabel } from "@/lib/paperChecklist";
+import { PaperReviewDialog } from "@/components/study/PaperReviewDialog";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { recordStudyVisit } from "@/components/study/studyStorage";
@@ -57,6 +58,7 @@ export function PastPapersView({
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
   const [checklistFeedback, setChecklistFeedback] = useState("");
   const [activePaper, setActivePaper] = useState<PastPaper | null>(null);
+  const [reviewPaper, setReviewPaper] = useState<PastPaper | null>(null);
   const [reportPaper, setReportPaper] = useState<PastPaper | null>(null);
   const reportDialog = useRef<HTMLDialogElement>(null);
   const reportHeading = useId();
@@ -221,6 +223,7 @@ export function PastPapersView({
     }
     storePaperScoreLabel(storageKey, paper, true);
     setSaved(next);
+    if (writtenPaper(paper)) setReviewPaper(paper);
     notifyChecklistChanged();
     setChecklistFeedback("");
   }
@@ -311,6 +314,7 @@ export function PastPapersView({
     onToggleDone: toggleDone,
     onScore: setScore,
     onSave: saveScore,
+    onReview: setReviewPaper,
     onRemove: removeScore,
     onSit: pilot ? setActivePaper : undefined,
     onReport: reportTarget ? setReportPaper : undefined,
@@ -470,6 +474,12 @@ export function PastPapersView({
 
         {checklistStatus}
       {paperReport}
+      {reviewPaper && <PaperReviewDialog source={{
+        title: [reviewPaper.title, reviewPaper.session, reviewPaper.code].filter(Boolean).join(" · "),
+        subject: studySubject?.name ?? "",
+        href: studySubject ? studySubject.path + "/past-papers" : undefined,
+        paperUrl: reviewPaper.questionPaper,
+      }} close={() => setReviewPaper(null)} />}
         {archiveResult.length > 0 ? (
           <PaperGroups papers={archiveResult} order={filters.order} {...groupProps} />
         ) : (
@@ -487,6 +497,12 @@ export function PastPapersView({
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">{search}{hideCompletedControl}</div>
       {checklistStatus}
       {paperReport}
+      {reviewPaper && <PaperReviewDialog source={{
+        title: [reviewPaper.title, reviewPaper.session, reviewPaper.code].filter(Boolean).join(" · "),
+        subject: studySubject?.name ?? "",
+        href: studySubject ? studySubject.path + "/past-papers" : undefined,
+        paperUrl: reviewPaper.questionPaper,
+      }} close={() => setReviewPaper(null)} />}
       <div className="flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-full border border-white/15 p-0.5 text-sm">
           <ToggleButton active={groupBy === "year"} onClick={() => setGroupBy("year")}>
@@ -617,6 +633,7 @@ type GroupProps = {
   onToggleDone: (paper: PastPaper, done: boolean) => void;
   onScore: (paper: PastPaper, value: string) => void;
   onSave: (paper: PastPaper) => void;
+  onReview: (paper: PastPaper) => void;
   onRemove: (paper: PastPaper) => void;
 };
 
@@ -634,6 +651,7 @@ function PaperGroups({
   onToggleDone,
   onScore,
   onSave,
+  onReview,
   onRemove,
 }: GroupProps) {
   const groups = useMemo(() => {
@@ -679,6 +697,7 @@ function PaperGroups({
                     hasSaved={(saved[key] ?? "") !== ""}
                     onChange={(v) => onScore(paper, v)}
                     onSave={() => onSave(paper)}
+                    onReview={writtenPaper(paper) ? () => onReview(paper) : undefined}
                     onRemove={() => onRemove(paper)}
                     onReport={onReport ? () => onReport(paper) : undefined}
                     onSit={onSit && writtenPaper(paper) ? () => onSit(paper) : undefined}
@@ -696,7 +715,7 @@ function PaperGroups({
 const action = "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
 
 function PaperRow({
-  paper, done, onToggleDone, showYear, showQualification, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport,
+  paper, done, onToggleDone, showYear, showQualification, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
 }: {
   paper: PastPaper;
   done: boolean;
@@ -709,6 +728,7 @@ function PaperRow({
   onChange: (value: string) => void;
   onSave: () => void;
   onRemove: () => void;
+  onReview?: () => void;
   onSit?: () => void;
   onReport?: () => void;
 }) {
@@ -779,6 +799,8 @@ function PaperRow({
               <X className="size-3.5" aria-hidden="true" />
             </button>}
           </form>
+          {hasSaved && onReview && <button type="button" onClick={onReview} className={action}
+            aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
         </div>
       </div>
     </li>

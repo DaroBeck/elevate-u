@@ -1,3 +1,4 @@
+import { parseConfidence, type Ratings } from "./topicReadiness";
 import { dateKey, dayAt, type PlannerEntry } from "./studyPlanner";
 
 export const examPrep = [
@@ -8,8 +9,8 @@ export const examPrep = [
 ] as const;
 export type Exam = { id:string; title:string; date:string; time?:string; subjectPath?:string; done:string[]; detailsEdited?:boolean };
 export type BoardExam = { id:string; title:string; date:string; session:"AM"|"PM"; subjectPath:string; codes:string[]; source:string; optional?:boolean };
-export type Runway = { manual:Exam[]; overrides:Exam[]; hidden:string[]; selected:string[]; auto:boolean };
-export const emptyRunway:Runway = {manual:[],overrides:[],hidden:[],selected:[],auto:true};
+export type Runway = { manual:Exam[]; overrides:Exam[]; hidden:string[]; selected:string[]; auto:boolean; confidence:Ratings };
+export const emptyRunway:Runway = {manual:[],overrides:[],hidden:[],selected:[],auto:true,confidence:{}};
 const timePattern=/^([01]\d|2[0-3]):[0-5]\d$/;
 const subjectPattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 const idPattern=/^[a-zA-Z0-9-]{1,120}$/;
@@ -30,7 +31,7 @@ export function parseRunway(raw:string|null):Runway {
     if(!v || typeof v!=="object") return emptyRunway;
     const exams=(list:unknown)=>Array.isArray(list)?list.slice(0,250).flatMap(x=>{const exam=cleanExam(x);return exam?[exam]:[]}):[];
     const ids=(list:unknown)=>Array.isArray(list)?list.slice(0,400).filter((s:unknown)=>typeof s==="string"&&idPattern.test(s)):[];
-    return {manual:exams(v.manual),overrides:exams(v.overrides),hidden:ids(v.hidden),selected:ids(v.selected),auto:v.auto!==false};
+    return {manual:exams(v.manual),overrides:exams(v.overrides),hidden:ids(v.hidden),selected:ids(v.selected),auto:v.auto!==false,confidence:parseConfidence(v.confidence)};
   }catch{return emptyRunway;}
 }
 export function nominalBoardTime(exam:BoardExam) {
@@ -47,12 +48,12 @@ export function mergeRunway(state:Runway, rows:readonly BoardExam[], savedPaths:
 }
 function dayNumber(iso:string){return Date.parse(iso+"T12:00:00Z") / 86_400_000;}
 export function examDaysLeft(date:string,today:string){return dayNumber(date)-dayNumber(today);}
-export function finalWeek(exam:Exam,today:string,time="17:00") {
+export function finalWeek(exam:Exam,today:string,time="17:00", priorityTopic?:string) {
   if(!validExamDate(exam.date)||!validExamDate(today)||!timePattern.test(time))return [];
   const last=dayAt(exam.date);
-  const tasks=[[7,"Check the paper format and write down your priorities",25],[5,"Try timed past-paper questions",45],[3,"Mark your work and retry mistakes",30],[1,"Do light recall and check your exam kit",20]] as const;
+  const tasks=[[7,priorityTopic?`Review ${priorityTopic}`:"Check the paper format and write down your priorities",25],[5,priorityTopic?`Try timed questions on ${priorityTopic}`:"Try timed past-paper questions",45],[3,"Mark your work and retry mistakes",30],[1,"Do light recall and check your exam kit",20]] as const;
   return tasks.flatMap(([days,task,duration]):Omit<PlannerEntry,"id">[]=>{
     const date=dateKey(new Date(last.getFullYear(),last.getMonth(),last.getDate()-days));
-    return date<today?[]:[{date,time,duration,title:`${exam.title}: ${task}`.slice(0,100),subjectKey:exam.subjectPath}];
+    return date<today?[]:[{date,time,duration,title:`${task} · ${exam.title}`.slice(0,100),subjectKey:exam.subjectPath}];
   });
 }

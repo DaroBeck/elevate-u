@@ -8,6 +8,9 @@ import { cleanExam, emptyRunway, examDaysLeft, examPrep, finalWeek, mergeRunway,
 import { dayAt } from "@/lib/studyPlanner";
 import { slotsOverlap } from "@/lib/revisionGuide";
 import type { StudySubject } from "@/lib/studyWorkspace";
+import { TopicReadiness } from "./TopicReadiness";
+import { ExamTimetableTools } from "./ExamTimetableTools";
+import { nextTopic } from "@/lib/topicReadiness";
 import { addPrepSessions, usePlannerEntries } from "./StudyPlanner";
 
 const changed="elevateu:runway-changed";
@@ -100,15 +103,16 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
       return {...prev,[source]:[...prev[source].filter(x=>x.id!==exam.id),{...exam,done}]};
     });
   }
-  function addPlan(exam:Exam){
-    const draft=finalWeek(exam,today,prepTime);
+  function addPlan(exam:Exam, priorityTopic?:string){
+    const draft=finalWeek(exam,today,prepTime,priorityTopic);
     const added=addPrepSessions(userId,draft,now);
     setMessage(added<0?"Couldn’t save these sessions in this browser.":added===0?"No free future sessions at that time. Try a different start time.":`${added} ${added===1?"session":"sessions"} added to your Study Plan.`);
   }
   function examCard(match:Matched) {
     const {exam,official}=match;
     const boardSubject=subjects.find(s=>s.path===exam.subjectPath);
-    const prep=editingPlan===exam.id?finalWeek(exam,today,prepTime):[];
+    const priority=nextTopic(official,state.confidence)?.[1];
+    const prep=editingPlan===exam.id?finalWeek(exam,today,prepTime,priority):[];
     const startsAfterNow=(slot:typeof prep[number])=>+new Date(slot.date+"T"+slot.time)>now;
     return <li key={exam.id} className={section}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -129,6 +133,12 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
           </label>)}
         </div>
       </details>
+      {official && <TopicReadiness exam={official} ratings={state.confidence} setRating={(key,value)=>write(prev=>{
+        const confidence={...prev.confidence};
+        if(value)confidence[key]=value;
+        else delete confidence[key];
+        return {...prev,confidence};
+      })} />}
       <div className="flex flex-wrap gap-2">
         {exam.date>today && <button className="hub-soft" type="button" aria-expanded={editingPlan===exam.id} onClick={()=>setEditingPlan(editingPlan===exam.id?undefined:exam.id)}>Final-week plan</button>}
         {exam.subjectPath && <Link className="hub-link min-h-11 px-2" href={exam.subjectPath+"/past-papers"}>Past papers <ArrowRight className="size-4" aria-hidden="true" /></Link>}
@@ -139,9 +149,9 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
         <label className="my-2 block max-w-44 text-xs font-semibold">Preferred start<input type="time" className={input} value={prepTime} onChange={e=>setPrepTime(e.target.value)} /></label>
         {prep.length ? <ul className="mb-2 divide-y divide-[var(--surface-border)]">{prep.map(slot=>{
           const busy=planner.some(e=>slotsOverlap(slot,e)), past=!startsAfterNow(slot);
-          return <li key={slot.date} className="py-2 text-sm"><strong>{slot.title.split(": ").slice(1).join(": ")||slot.title}</strong><p className="text-xs text-secondary">{headingDate(slot.date)} · {slot.time} · {slot.duration} min{busy?" · Already booked":past?" · Start time passed":""}</p></li>;
+          return <li key={slot.date} className="py-2 text-sm"><strong>{slot.title.split(" · ")[0]}</strong><p className="text-xs text-secondary">{headingDate(slot.date)} · {slot.time} · {slot.duration} min{busy?" · Already booked":past?" · Start time passed":""}</p></li>;
         })}</ul> : <p className="mb-2 text-sm text-secondary">Choose a valid time to see suggested sessions.</p>}
-        <button className="hub-primary" type="button" disabled={!prep.some(slot=>startsAfterNow(slot)&&!planner.some(e=>slotsOverlap(slot,e)))} onClick={()=>addPlan(exam)}>Add to Study Plan</button>
+        <button className="hub-primary" type="button" disabled={!prep.some(slot=>startsAfterNow(slot)&&!planner.some(e=>slotsOverlap(slot,e)))} onClick={()=>addPlan(exam,priority)}>Add to Study Plan</button>
         <Link className="hub-link ml-2" href="/hub?view=plan">Open Study Plan <ArrowRight className="size-4" aria-hidden="true" /></Link>
         {message && <p className="mt-2 text-xs text-secondary">{message}</p>}
       </section>}
@@ -153,6 +163,7 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
       <h2 className="mt-1 text-3xl font-extrabold">Exam Runway</h2>
       {next ? <p className="mt-2 break-words text-sm text-secondary"><strong className="mr-2 text-foreground">{countdown(examDaysLeft(next.exam.date,today))}</strong>{next.exam.title} · {dateAndTime(next)}</p> : <p className="mt-2 text-sm text-secondary">See what’s coming up, tick off each paper’s preparation, and make a final-week plan.</p>}
       <button type="button" className="hub-primary mt-3" onClick={()=>startForm()}><Plus className="size-4" aria-hidden="true" /> Add exam manually</button>
+      <ExamTimetableTools entries={upcoming} />
     </header>
     <section className={section}>
       <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-bold"><input type="checkbox" className="size-4 accent-accent" checked={state.auto}
