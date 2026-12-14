@@ -39,6 +39,8 @@ import { CourseView } from "@/components/course/CourseView";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from "@/lib/questionBank";
+import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
+import { getQuestionBankPilot } from "@/lib/questionBankPilot";
 import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
 import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
 import { MasteryView } from "@/components/mastery/MasteryView";
@@ -208,6 +210,11 @@ export default async function SubjectContentPage({
           level={level}
           hasAs={bankAs}
           subjectPath={studySubject.path}
+          questionRefs={[
+            ...getQuestionBankPilot(level, subject, board),
+            ...getRolloutQuestionRefs(level, subject, board),
+            ...(bankAs ? getRolloutQuestionRefs("as-level", subject, board) : []),
+          ]}
           questionStyles={buildBankQuestionStyles(subject, bankCourses, bankArchive)}
           {...buildBankPaperFilters(bankArchive, `${level}/${subject}/${board}`, bankCourses)}
         />
