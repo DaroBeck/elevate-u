@@ -1,6 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server";
 import { canopyPreviewIssuer } from "@/lib/canopyPreviewAuthConfig";
+import { staffInboxPreviewHeader, staffInboxPreviewPath } from "@/lib/staffInboxPreviewConfig";
 import { isClerkConfigured } from "@/lib/clerk";
 
 const isProtectedRoute = createRouteMatcher([
@@ -16,7 +17,15 @@ const middleware = isClerkConfigured
 
 export default function proxy(request: NextRequest, event: NextFetchEvent) {
   // This exact preview API route verifies Clerk session tokens independently.
-  if (["/api/canopy", "/api/canopy/study", "/api/study-sync"].includes(request.nextUrl.pathname) && canopyPreviewIssuer()) return NextResponse.next();
+  if (canopyPreviewIssuer()) {
+    const path=request.nextUrl.pathname;
+    if (["/api/canopy", "/api/canopy/study", "/api/study-sync", "/api/staff-preview-session"].includes(path)) return NextResponse.next();
+    if(path===staffInboxPreviewPath||path.startsWith(staffInboxPreviewPath+"/")){
+      const headers=new Headers(request.headers);
+      headers.set(staffInboxPreviewHeader,"1");
+      return NextResponse.next({request:{headers}});
+    }
+  }
   return middleware(request, event);
 }
 

@@ -5,7 +5,7 @@ import { getStaffRole } from "@/lib/roles.server";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getQualificationNote } from "@/lib/currentQualifications";
-import { levelLabels, resolveSubjectForLevel, examBoardsFor, type Level } from "@/lib/subjects";
+import { levelLabels, resolveSubjectForLevel, examBoardsFor } from "@/lib/subjects";
 import { coreResourceCourses, summariseCoverage } from "@/lib/staffCoverage";
 import { pastPaperKey } from "@/lib/pastPapers";
 

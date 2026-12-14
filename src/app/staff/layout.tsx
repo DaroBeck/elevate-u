@@ -7,6 +7,8 @@ import { AuthNotConfigured } from "@/components/auth/AuthNotConfigured";
 import { isClerkConfigured } from "@/lib/clerk";
 import { ROLE_LABELS } from "@/lib/roles";
 import { getStaffRole } from "@/lib/roles.server";
+import { previewInboxActor, staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
+import { PreviewInboxHeartbeat, PreviewInboxSignIn } from "./PreviewInboxSignIn";
 import { StaffContinueBar } from "./StaffContinueBar";
 
 const staffNavGroups: { heading: string | null; items: { href: string; label: string }[] }[] = [
@@ -51,10 +53,14 @@ export default async function StaffLayout({
     );
   }
 
-  const user = await currentUser();
+  const preview = await staffInboxPreviewRequest();
+  const previewActor = preview ? await previewInboxActor() : null;
+  const user = preview ? previewActor : await currentUser();
+  if (!user && preview) return <PreviewInboxSignIn />;
   if (!user) redirect("/sign-in");
+  if (previewActor?.lookupFailed) return <p role="status" className="mx-auto max-w-lg p-8">The preview accepted your sign-in, but couldn’t check your staff role. No reports were shown.</p>;
 
-  const role = await getStaffRole();
+  const role = preview ? previewActor?.role : await getStaffRole();
   if (!role) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center px-4 py-24 text-center">
@@ -76,6 +82,7 @@ export default async function StaffLayout({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
+      {preview&&<PreviewInboxHeartbeat />}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">

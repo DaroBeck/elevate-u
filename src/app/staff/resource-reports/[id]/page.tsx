@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import { previewInboxActor, staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
 import { prisma, isDatabaseConfigured } from "@/lib/prisma";
 import { coursePath, parseReport, reportStates, validPaperDocument } from "@/lib/resourceInbox";
 import { findContentType } from "@/lib/subjectContent";
@@ -16,6 +17,7 @@ const editors:Record<string,string>={
   "full-course":"course", "subject-mastery":"subject-mastery", "topic-practice":"topical-questions",
 };
 export default async function ResourceReportDetail({params}:{params:Promise<{id:string}>}){
+  if(await staffInboxPreviewRequest() && !(await previewInboxActor())?.role)return null;
   const staff=await inboxStaff();
   const {id}=await params;
   if(!isReportId(id))notFound();

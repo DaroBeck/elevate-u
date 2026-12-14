@@ -2,6 +2,7 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { can, isStaffRole } from "@/lib/roles";
 import { isClerkConfigured } from "@/lib/clerk";
+import { previewInboxActor, staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
 import { currentUser } from "@clerk/nextjs/server";
 import { examBoardsFor, levelLabels, resolveSubjectForLevel, type Level } from "@/lib/subjects";
 import { archivePaperHash } from "@/lib/paperLinkOverrides";
@@ -15,6 +16,11 @@ export const inboxPath="/staff/resource-reports";
 export const resourceReportName="Resource report";
 
 export async function inboxStaff() {
+  if(await staffInboxPreviewRequest()){
+    const actor=await previewInboxActor();
+    if(!actor||!actor.role)notFound();
+    return {userId:actor.id,canEdit:can(actor.role,"edit"),canPublish:can(actor.role,"publish")};
+  }
   const user=isClerkConfigured?await currentUser():null;
   const role=user?.publicMetadata.role;
   if (!user || !isStaffRole(role)) notFound();
