@@ -72,6 +72,96 @@ def split_paper(path):
                                                                                      or x1 - x0 < 0.75 * W):
                 # the marks token, on its own or at the end of an answer line's dots
                 events.append((pno, y0, y1, "m", int(mk.group(1))))
+    return doc, assemble(events), total
+
+
+def _ink_blobs(page, x0, x1, zoom=3):
+    """Vertical runs of ink in a narrow column of the page: (y0, y1, pixmap of the run)."""
+    H = page.rect.height
+    clip = pymupdf.Rect(x0, 0.06 * H, x1, 0.95 * H)
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=clip, colorspace=pymupdf.csGRAY)
+    w, h, buf = pix.width, pix.height, pix.samples
+    rows = [min(buf[r * pix.stride:r * pix.stride + w]) < 110 for r in range(h)]
+    runs, start = [], None
+    for r, dark in enumerate(rows + [False]):
+        if dark and start is None:
+            start = r
+        elif not dark and start is not None:
+            if runs and start - runs[-1][1] <= 2 * zoom:
+                runs[-1][1] = r
+            else:
+                runs.append([start, r])
+            start = None
+    out = []
+    for a, b in runs:
+        y0, y1 = clip.y0 + a / zoom, clip.y0 + b / zoom
+        if 4 <= y1 - y0 <= 16:                      # one line of type, not a rule or a margin note
+            out.append((y0, y1))
+    return out
+
+
+def _read_marks(page, x0, y0, x1, y1):
+    """Read a marks token such as "[3]" from the page image."""
+    import subprocess, tempfile, os
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(6, 6), clip=pymupdf.Rect(x0 - 2, y0 - 3, x1 + 2, y1 + 3),
+                          colorspace=pymupdf.csGRAY)
+    with tempfile.TemporaryDirectory() as tmp:
+        png = os.path.join(tmp, "m.png")
+        pix.save(png)
+        out = subprocess.run(["tesseract", png, "-", "--psm", "7", "-c", "tessedit_char_whitelist=[]0123456789"],
+                             capture_output=True, text=True).stdout
+    m = re.fullmatch(r"\[?1?(\d)\]", out.strip())     # a stray "1" is often the misread "["
+    return int(m.group(1)) if m else None
+
+
+def split_scanned(path):
+    """Split a scanned paper that has been given an OCR text layer.
+
+    OCR misses the lone bold question numbers and garbles some marks tokens,
+    so both are found as ink: a question number is the only ink in the
+    margin column left of the text, and a marks token the only ink in the
+    column at the right edge of the text. Part letters and numerals come
+    from the OCR text.
+    """
+    doc = pymupdf.open(path)
+    events, q = [], 0
+    for pno in range(1, doc.page_count):
+        page = doc[pno]
+        text = page.get_text()
+        if re.search(r"BLANK PAGE|END OF QUESTION PAPER", text) and pno > 1 and len(text) < 400:
+            continue
+        W = page.rect.width
+        H = page.rect.height
+        for y0, y1 in _ink_blobs(page, 0.075 * W, 0.112 * W):
+            if y0 > 0.915 * H:
+                continue                                  # footer
+            gap = page.get_pixmap(matrix=pymupdf.Matrix(3, 3), colorspace=pymupdf.csGRAY,
+                                  clip=pymupdf.Rect(0.113 * W, y0, 0.119 * W, y1))
+            if min(gap.samples) < 110:
+                continue                                  # a line of text or a figure label running on
+            q += 1
+            events.append((pno, y0, y1, "q", str(q)))
+        for y0, y1 in _ink_blobs(page, 0.89 * W, 0.93 * W):
+            marks = _read_marks(page, 0.89 * W, y0, 0.93 * W, y1)
+            if marks:
+                events.append((pno, y0, y1, "m", marks))
+        for b in page.get_text("dict")["blocks"]:
+            for l in b.get("lines", []):
+                t = " ".join(s["text"].strip() for s in l["spans"]).strip()
+                x0, y0, x1, y1 = l["bbox"]
+                m = re.match(r"\(([a-h])\)\*?(?:\s*\(([ivx]+)\))?|\(([ivx]+)\)\*?", t)
+                if not m or x0 > 0.19 * W:
+                    continue
+                al, rn = m.group(1), m.group(2) or m.group(3)
+                if al and x0 < 0.15 * W:
+                    events.append((pno, y0, y1, "a", al))
+                if rn and rn in ROMAN:
+                    events.append((pno, y0, y1, "i", rn))
+    return doc, assemble(events), None
+
+
+def assemble(events):
+    """Parts from label and marks events: (page, y0, y1, kind, value), kind q/a/i/m."""
     events.sort(key=lambda e: (e[0], e[1], {"q": 0, "a": 1, "i": 2, "m": 3}[e[3]]))
 
     # Where each question's and each lettered part's lead-in text ends: at the
@@ -122,7 +212,7 @@ def split_paper(path):
             parts.append({"q": q, "a": a, "i": i, "ref": ref, "marks": val, "start": own, "end": (pno, y1),
                           "stems": stems, "qStart": q_start})
             last_end = (pno, y1)
-    return doc, parts, total
+    return parts
 
 
 def regions(doc, start, end, pad_top=4, pad_bottom=6):
@@ -178,6 +268,9 @@ def split_scheme(path):
         line_items.sort()
         for y0, x0, t in line_items:
             t = re.sub(r"^(\d{1,2})\s+([a-h])$", r"\1 (\2)", t)          # "1 a" in some years
+            t = re.sub(r"^(\([ivx]+\))\s+\d{1,2}$", r"\1", t)           # "(iii) 1": a numbered marking point follows
+            if x0 < qcol + 50:
+                t = re.sub(r"^(\([ivx]+\))\s+[A-Za-z].*$", r"\1", t)     # "(ii) FIRST CHECK…": label and answer in one span
             if t in ROMAN and x0 < qcol + 50:
                 t = f"({t})"
             lab = LABEL.fullmatch(t)

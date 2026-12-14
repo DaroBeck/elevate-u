@@ -23,8 +23,13 @@ at the mark scheme's cover page, and both halves are mirrored in storage under
    ../../src/lib/questionBankData/ocr-biology-a.json`.
 
 Checks used for the pilot: the part marks of every paper add up to the
-paper's total (59 of 60 papers); 582 of 585 multiple-choice answers were read
+paper's total (all 60 papers); 597 of 600 multiple-choice answers were read
 from the mark schemes; topic tags agree with 10 of 13 hand-tagged questions.
 
-Skipped: H420/02 November 2020, a scanned PDF with no text layer.
+Scanned papers (H420/02 November 2020, whose only copy is a scan) are marked
+`"scanned": true` in the list. Give the scan a text layer first with
+`python3 ocr_scan.py scan.pdf scan-ocr.pdf work/` (needs `tesseract`), and use
+that file as its `qp_file`. `split_scanned` then finds question numbers and
+marks tokens as ink in the margins (OCR misses the lone numbers and misreads
+some "[n]"), and part letters from the OCR text.
 Topic tags, difficulty and skills are ElevateU's estimates, not OCR's.

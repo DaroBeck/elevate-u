@@ -151,7 +151,8 @@ def title_for(own_text):
 def build(papers):
     out = []
     for p in papers:
-        doc, parts, total = ocr_split.split_paper(p["qp_file"])
+        split = ocr_split.split_scanned if p.get("scanned") else ocr_split.split_paper
+        doc, parts, total = split(p["qp_file"])
         if not parts:
             print("skipped (no text layer or no parts):", p["code"], p["session"], file=sys.stderr)
             continue
