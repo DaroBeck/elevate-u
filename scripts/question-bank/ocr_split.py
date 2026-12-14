@@ -248,10 +248,15 @@ def is_instructions(page):
     return bool(re.search(r"Subject-specific Marking Instructions|INTRODUCTION|Annotations|PREPARATION FOR MARKING", page.get_text()))
 
 
+HEADER_WORDS = re.compile(r"(Question|Answer|Marks?|Guidance|AO|[Ee]lement|AO\s*element|Total|\d{1,3}|[\ue000-\uf8ff•✓]*"
+                          r"|Section [AB]|REMEMBER TO ANNOTATE.*|Summary of instructions to markers:?|See instruction \d+ on page \d+ of this mark scheme\.?)", re.I)
+
+
 def split_scheme(path):
     """Map each question reference in an OCR mark scheme to its table rows."""
     doc = pymupdf.open(path)
     rows = []                         # (page, y0, ref)
+    table_pages = []
     def is_table(p):
         return re.search(r"^\s*Question\s*$", doc[p].get_text(), re.M)
     first = next((p for p in range(doc.page_count) if is_table(p)), doc.page_count)
@@ -259,6 +264,7 @@ def split_scheme(path):
         if pno < first or (pno > first and not is_table(pno) and is_instructions(doc[pno])):
             continue
         page = doc[pno]; W, H = page.rect.width, page.rect.height
+        table_pages.append(pno)
         line_items = []
         M = page.rotation_matrix
         qcol = 0.12 * W
@@ -283,10 +289,17 @@ def split_scheme(path):
                 continue
             joined.append((y0, x0, t))
         for y0, x0, t in joined:
+            t = re.sub(r"\(\s*([a-hivx]+)\s*\)", r"(\1)", t)                 # "(c )"
+            t = re.sub(r"^\*\s*|(?<=\))\s*\*$", "", t)                      # "* (b)", "(iii)*": extended-response marker
+            t = re.sub(r"^(\d{1,2})([a-h])(?=\()", r"\1(\2)", t)              # "1b(iii)"
             t = re.sub(r"^(\d{1,2})\s+([a-h])$", r"\1 (\2)", t)          # "1 a" in some years
             t = re.sub(r"^(\([ivx]+\))\s+\d{1,2}$", r"\1", t)           # "(iii) 1": a numbered marking point follows
+            t = re.sub(r"^(\d{1,2}\s*\([a-h]\)\s*\([ivx]+\))\*?\s+([A-Za-z]|\d).*$", r"\1", t)  # "20 (a) (iii) any two from:"
+            if re.fullmatch(r"I[ivx]+", t):
+                t = t.lower()                                           # "Ii"
             if x0 < qcol + 50:
-                t = re.sub(r"^(\([ivx]+\))\s+[A-Za-z].*$", r"\1", t)     # "(ii) FIRST CHECK…": label and answer in one span
+                t = re.sub(r"^([ivx]+)\s+[A-Z].*$", r"(\1)", t)          # "ii FIRST CHECK…"
+                t = re.sub(r"^(\([ivx]+\))\*?\s+[A-Za-z].*$", r"\1", t)     # "(ii) FIRST CHECK…": label and answer in one span
             if t in ROMAN and x0 < qcol + 50:
                 t = f"({t})"
             elif re.fullmatch(r"[a-h]", t) and x0 < qcol + 20:
@@ -306,27 +319,86 @@ def split_scheme(path):
                 else:
                     rows.append([pno, y0, qn, al, rn])
             elif al and rows:
+                near = rows[-1][0] == pno and 4 <= y0 - rows[-1][1] < 30 and not rn
                 if same:
                     rows[-1][3], rows[-1][4] = al, rn
+                elif near and rows[-1][4] == "i" and len(rows[-1]) > 5:
+                    rows[-1][3] = al          # "(b)" centred in a merged cell, a line below its "(i)"
+                    del rows[-1][5:]
+                elif near and rows[-1][3] == al:
+                    pass                      # the same letter repeated beside a later row
                 else:
                     rows.append([pno, y0, rows[-1][2], al, rn])
             elif rn and rows:
                 if same:
                     rows[-1][4] = rn
                 else:
-                    rows.append([pno, y0, rows[-1][2], rows[-1][3], rn])
+                    rows.append([pno, y0, rows[-1][2], rows[-1][3], rn, "inherited"])
+    def bottom(pno):
+        page = doc[pno]; M = page.rotation_matrix; H = page.rect.height
+        ys = [(pymupdf.Rect(b) * M).y1 for t, b, _ in _spans(page) if (pymupdf.Rect(b) * M).y1 < 0.9 * H]
+        return (max(ys) + 8) if ys else 0.92 * H
+
+    def spans_of(pno):
+        page = doc[pno]; M = page.rotation_matrix
+        return [(t, pymupdf.Rect(b) * M) for t, b, _ in _spans(page)], page.rect.height
+
+    def head_bands(pno):
+        """(running header bottom, table header top, table header bottom) on a page."""
+        sp, H = spans_of(pno)
+        top = min([r.y0 for t, r in sp] or [H])
+        run = max([r.y1 for t, r in sp if r.y0 < top + 6 and top < 0.15 * H] or [0.07 * H]) + 2   # "H420/03  Mark Scheme  June 20XX"
+        head = [r for t, r in sp if t == "Question"]
+        if head:
+            line = [r for t, r in sp if abs(r.y0 - head[0].y0) < 8 and r.x0 > head[0].x0 - 5]
+            return run, min(r.y0 for r in line), max(r.y1 for r in line) + 2
+        return run, None, run
+
+    def text_end(pno, top, bot):
+        """Bottom of the last whole line in the band that is more than the table's own header
+        words, page totals and bullets (None if there is none)."""
+        sp, H = spans_of(pno)
+        ys = [r.y1 for t, r in sp if top <= r.y0 and r.y1 <= bot and not HEADER_WORDS.fullmatch(t.strip())]
+        if not ys:
+            return None
+        end = max(ys)
+        below = [r.y0 for t, r in sp if r.y0 > end - 3 and r.y1 > end + 1]      # a line that would be cut in half
+        return min([end + 1] + [y - 4 for y in below if y - 4 > end - 6])
+
+    def run_on(pno, upto):
+        """Regions of a page that still belong to the row before it, above `upto`."""
+        run, htop, hbot = head_bands(pno)
+        out = []
+        if htop is not None and htop < upto and htop - run > 12:
+            end = text_end(pno, run, htop)
+            if end:
+                out.append((pno, run - 2, min(end + 3, htop - 2)))   # the tail of a table, above a new header row
+        if htop is None or htop > upto:
+            hbot = run
+        end = text_end(pno, hbot, upto - 1) if upto - hbot > 14 else None
+        if end:
+            out.append((pno, hbot - 2, min(end + 3, upto - 3)))
+        return out
+
+    first_row = {}
+    for pno, y0, *_ in rows:
+        first_row.setdefault(pno, y0)
     out = {}
-    for k, (pno, y0, q, a, i) in enumerate(rows):
+    for k, (pno, y0, q, a, i, *_) in enumerate(rows):
         ref = q + (f"({a})" if a else "") + (f"({i})" if i else "")
         nxt = rows[k + 1] if k + 1 < len(rows) else None
-        H = doc[pno].rect.height
         if nxt and nxt[0] == pno:
-            end = (nxt[0], nxt[1])
-        else:
-            page = doc[pno]; M = page.rotation_matrix
-            ys = [(pymupdf.Rect(b) * M).y1 for t, b, _ in _spans(page) if (pymupdf.Rect(b) * M).y1 < 0.9 * H]
-            end = (pno, max(y0 + 16, (max(ys) + 8) if ys else 0.92 * H))      # at least the row's own line
-        out.setdefault(ref, []).append((pno, y0 - 3, end[1] - 2))
+            out.setdefault(ref, []).append((pno, y0 - 3, nxt[1] - 2))
+            continue
+        out.setdefault(ref, []).append((pno, y0 - 3, max(y0 + 16, bottom(pno)) - 2))   # at least the row's own line
+        # The row runs on over the page: text above the next page's first label is still this row's.
+        for p in table_pages[table_pages.index(pno) + 1:]:
+            if p in first_row:
+                out[ref].extend(run_on(p, first_row[p]))
+                break
+            if not nxt:
+                break
+            out[ref].extend(run_on(p, bottom(p) + 3))
     return doc, out
 
 
