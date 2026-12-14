@@ -117,12 +117,13 @@ async function download(url: string): Promise<Uint8Array> {
 }
 
 type Put = (key: string, body: Uint8Array, type: string, source: string) => Promise<void>;
+type Has = (key: string) => Promise<boolean>;
 
 // Two ways in: the S3 keys the app itself uses (R2_* in .env), or a single
 // Cloudflare API token (CLOUDFLARE_API_TOKEN, or one injected by a cloud
 // session's network secret for api.cloudflare.com), with which the bucket and
 // its public r2.dev address are created on first run.
-async function storage(): Promise<{ put: Put; publicBase: string }> {
+async function storage(): Promise<{ put: Put; has: Has; publicBase: string }> {
   const s3Keys = ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET_NAME", "R2_PUBLIC_URL"];
   if (s3Keys.every((k) => process.env[k]) && !process.argv.includes("--cloudflare-api")) {
     const bucket = process.env.R2_BUCKET_NAME!;
@@ -141,7 +142,8 @@ async function storage(): Promise<{ put: Put; publicBase: string }> {
         Metadata: { source: source.slice(0, 1800) },
       }));
     };
-    return { put, publicBase: process.env.R2_PUBLIC_URL!.replace(/\/+$/, "") };
+    const has: Has = (key) => s3.send(new HeadObjectCommand({ Bucket: bucket, Key: key })).then(() => true, () => false);
+    return { put, has, publicBase: process.env.R2_PUBLIC_URL!.replace(/\/+$/, "") };
   }
 
   const api = "https://api.cloudflare.com/client/v4";
@@ -200,7 +202,13 @@ async function storage(): Promise<{ put: Put; publicBase: string }> {
     }
   };
   console.log(`Uploading to R2 bucket ${bucket}, served from ${publicBase}.`);
-  return { put, publicBase };
+  const has: Has = async (key) => {
+    await slot();
+    const res = await fetch(`${api}${base}/objects/${key.split("/").map(encodeURIComponent).join("/")}`, { headers: { ...auth, Range: "bytes=0-0" } });
+    await res.body?.cancel();
+    return res.ok;
+  };
+  return { put, has, publicBase };
 }
 
 async function main() {
@@ -213,7 +221,7 @@ async function main() {
     for (const [host, n] of [...hosts].sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(6)}  ${host}`);
     return;
   }
-  const { put, publicBase } = await storage();
+  const { put, has, publicBase } = await storage();
   mkdirSync(workDir, { recursive: true });
   // Progress is kept in the untracked .paper-mirror folder during a run and
   // copied into the committed map only at the end, so the repo stays clean.
@@ -228,6 +236,38 @@ async function main() {
     ? JSON.parse(readFileSync(failurePath, "utf8")) : {};
   const limit = Number(arg("limit") ?? Infinity);
   const concurrency = Number(arg("concurrency") ?? 6);
+  // --adopt: files uploaded by hand to the bucket's manual/ folder, under the
+  // name the original link downloads as, replace that link (see
+  // docs/missing-past-papers.xlsx).
+  if (process.argv.includes("--adopt")) {
+    const progress = path.join(workDir, "files.json");
+    let adopted = 0;
+    // Names shared by several links get their folder in front, e.g. "2020 x.pdf".
+    const parts = (url: string) => new URL(url).pathname.split("/").map(decodeURIComponent);
+    const seen = new Map<string, Set<string>>();
+    for (const url of Object.keys(failures)) {
+      const p = parts(url);
+      seen.set(p.at(-1)!, (seen.get(p.at(-1)!) ?? new Set()).add(p.join("/")));
+    }
+    for (const url of Object.keys(failures)) {
+      const u = new URL(url);
+      const p = parts(url);
+      const name = seen.get(p.at(-1)!)!.size > 1 ? `${p.at(-2)} ${p.at(-1)}` : p.at(-1)!;
+      const key = `manual/${name}`;
+      if (key === "manual/" || !(await has(key))) continue;
+      map[url] = key + u.hash;
+      delete failures[url];
+      adopted++;
+    }
+    const sorted = Object.fromEntries(Object.entries(map).sort(([a], [b]) => a.localeCompare(b)));
+    writeFileSync(mapPath, JSON.stringify(sorted, null, 1) + "\n");
+    writeFileSync(progress, JSON.stringify(sorted, null, 1) + "\n");
+    writeFileSync(basePath, JSON.stringify({ base: publicBase }, null, 2) + "\n");
+    writeFileSync(path.join(workDir, "failures.json"), JSON.stringify(failures, null, 2) + "\n");
+    console.log(`Adopted ${adopted} hand-uploaded files; ${Object.keys(failures).length} still missing.`);
+    return;
+  }
+
   // Alternate between websites so several boards are downloaded at once.
   const byHost = new Map<string, Job[]>();
   for (const job of collectJobs(arg("only")).filter((job) => !map[job.url] && !failures[job.url])) {

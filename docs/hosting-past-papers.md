@@ -64,3 +64,20 @@ also open inside the timed exam desk.
 Files that could not be copied (a board removed them, or the link is a web
 page rather than a PDF) are listed in `.paper-mirror/failures.json` and keep
 their original link.
+
+## Files that can't be fetched automatically
+
+`docs/missing-past-papers.xlsx` lists every catalogue file the mirror couldn't
+copy (CCEA and IB block cloud servers, some links are dead or too large) and
+the exact name each should have. Download each one in a browser, upload it to
+the `manual/` folder of the bucket under that name, then run:
+
+```
+npm run papers:mirror -- --adopt
+```
+
+It checks `manual/` for each failed link's file, points the link at it, and
+removes it from `.paper-mirror/failures.json`. Commit the updated
+`src/lib/paperArchives/mirror/files.json` to publish. Don't use the Staff
+upload page for these: a route with any staff-uploaded paper shows only those
+papers.

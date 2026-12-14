@@ -14,7 +14,8 @@ const hosted: PaperMirror = { base: (mirrorBase as { base: string }).base, files
 function mirroredUrl(mirror: PaperMirror, url: string | undefined): string | undefined {
   const base = mirror.base.replace(/\/+$/, "");
   const key = url && base ? mirror.files[url] : undefined;
-  return key ? `${base}/${key}` : url;
+  // Hand-uploaded files keep their original names, which can contain spaces.
+  return key ? `${base}/${encodeURI(key)}` : url;
 }
 
 function mirrorPaper(paper: PastPaper, mirror: PaperMirror): PastPaper {
