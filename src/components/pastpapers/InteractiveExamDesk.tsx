@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download, NotebookPen, PenLine, Pause, Play, Square, Type } from "lucide-react";
 import { advanceClock, choices, clockLeft, examDocumentHref, isExamExtraPercent, pilotArchive, readyClock, type ExamEdition } from "@/lib/examDesk";
 import { emptyResponse, hasExamResponse, isExamQuestionAnswered, newExamWork, parseExamWork, type ExamResponse, type ExamWork } from "@/lib/examDeskWork";
-import { storeDeskProgress } from "@/lib/paperChecklist";
+import { storeDeskProgress, storeSyncedDeskCompletion } from "@/lib/paperChecklist";
 import { ExamMarkup } from "./ExamMarkup";
 import { ExamCalculator } from "./ExamCalculator";
 import { ExtraTimePicker } from "./ExtraTimePicker";
@@ -69,6 +69,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
     if (status === "running" && clock.deadline !== null) {
       const deadline = clock.deadline;
       storeDeskProgress(exam.id, finished ? { finishedAt: deadline } : { deadline });
+      if (finished) storeSyncedDeskCompletion(exam.id, deadline);
       if (finished) saveHubActivity({ id: `desk:${exam.id}:${deadline}`, kind: "paper",
         endedAt: deadline, seconds: clock.total, questions: totalAnswered });
     } else {
@@ -91,6 +92,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
     if (previous.status !== "finished" && next.status === "finished") {
       const endedAt = previous.deadline !== null && previous.deadline <= time ? previous.deadline : time;
       storeDeskProgress(exam.id, { finishedAt: endedAt });
+      storeSyncedDeskCompletion(exam.id, endedAt);
       saveHubActivity({ id: `desk:${exam.id}:${endedAt}`, kind: "paper", endedAt,
         seconds: examActiveSeconds(previous.total, clockLeft(previous, time)), questions: totalAnswered });
     }

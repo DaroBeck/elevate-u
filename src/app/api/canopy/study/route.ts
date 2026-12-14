@@ -5,7 +5,7 @@ import { canopyIdPattern } from "@/lib/canopy";
 import { canopyPreviewEnabled } from "@/lib/canopyConfig";
 import { canopyPreviewIssuer, canopyPreviewOrigins } from "@/lib/canopyPreviewAuthConfig";
 import { verifyCanopyPreviewSession } from "@/lib/canopyPreviewAuth";
-import { activityKind, cleanStudyText, runningSeconds, type GroupStudy, type StudyLog } from "@/lib/canopyStudy";
+import { activityKind, cleanStudyText, runningSeconds, type GroupStudy, type StudyGoal, type StudyLog, type StudyWeekRow } from "@/lib/canopyStudy";
 import { isClerkConfigured } from "@/lib/clerk";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 
@@ -26,14 +26,17 @@ export async function GET(req:Request) {
   if(!enabled()) return error("Study groups are not available here.",503);
   const userId=await identity(req);
   if(!userId) return noSession();
-  const id=new URL(req.url).searchParams.get("room");
+  const params=new URL(req.url).searchParams;
+  const id=params.get("room");
+  const offset=Number(params.get("weeksAgo") ?? 0);
+  if(!Number.isInteger(offset)||offset<0||offset>52) return error("Choose a week in the past year.");
   if(!isId(id)) return missing();
   try {
-    const access=await prisma.$queryRaw<{ seat:number }[]>`
-      SELECT m."seat" FROM "CanopyMember" m JOIN "CanopyRoom" r ON r."id"=m."roomId"
+    const access=await prisma.$queryRaw<{host:boolean}[]>`
+      SELECT r."ownerId"=m."userId" AS "host" FROM "CanopyMember" m JOIN "CanopyRoom" r ON r."id"=m."roomId"
       WHERE m."roomId"=${id}::uuid AND m."userId"=${userId} AND r."expiresAt">now()`;
     if(!access.length) return missing();
-    const [subjects,mine,openRows,feed,totals,personal]=await Promise.all([
+    const [subjects,mine,openRows,feed,totals,personal,weekRows,goals]=await Promise.all([
       prisma.$queryRaw<{label:string}[]>`SELECT "label" FROM "CanopySubject" WHERE "userId"=${userId} ORDER BY lower("label")`,
       prisma.$queryRaw<LogRow[]>`
         SELECT "id","subject","activity","detail","shared","source","seconds","startedAt","runningAt","completedAt"
@@ -55,15 +58,33 @@ export async function GET(req:Request) {
         SELECT m."seat",m."userId"=${userId} AS "you",
           coalesce(sum(l."seconds") FILTER (WHERE l."completedAt">=date_trunc('day',now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London'),0)::integer AS "today",
           coalesce(sum(l."seconds") FILTER (WHERE l."completedAt">=date_trunc('week',now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London'),0)::integer AS "week",
-          coalesce(bool_or(l."completedAt" IS NULL AND l."runningAt">now()-interval '12 hours'),false) AS "active"
+          coalesce(bool_or(l."completedAt" IS NULL AND l."runningAt">now()-interval '12 hours'),false) AS "active",
+          count(l."id") FILTER (WHERE g."roomId" IS NOT NULL AND l."completedAt" IS NOT NULL
+            AND (g."subject"='' OR lower(l."subject")=lower(g."subject")))::integer AS "goalCount"
         FROM "CanopyMember" m LEFT JOIN "CanopyStudyLog" l ON l."userId"=m."userId" AND l."roomId"=m."roomId" AND l."shared"
           AND (l."completedAt" IS NULL OR l."completedAt">=date_trunc('week',now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London')
+        LEFT JOIN "CanopyStudyGoal" g ON g."roomId"=m."roomId"
         WHERE m."roomId"=${id}::uuid GROUP BY m."seat",m."userId" ORDER BY m."seat"`,
       prisma.$queryRaw<{today:number;week:number}[]>`
         SELECT coalesce(sum("seconds") FILTER (WHERE "completedAt">=date_trunc('day',now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London'),0)::integer AS "today",
           coalesce(sum("seconds"),0)::integer AS "week" FROM "CanopyStudyLog"
         WHERE "userId"=${userId} AND "roomId"=${id}::uuid
           AND "completedAt">=date_trunc('week',now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London'`,
+      prisma.$queryRaw<{startsOn:string;day:string|null;subject:string|null;seconds:number|null}[]>`
+        WITH bounds AS (
+          SELECT date_trunc('week',now() AT TIME ZONE 'Europe/London')-make_interval(weeks=>${offset}::integer) AS monday
+        ), breakdown AS (
+          SELECT to_char(l."completedAt" AT TIME ZONE 'Europe/London','YYYY-MM-DD') AS day,
+            min(l."subject") AS subject, sum(l."seconds")::integer AS seconds
+          FROM "CanopyStudyLog" l CROSS JOIN bounds b
+          WHERE l."userId"=${userId} AND l."roomId"=${id}::uuid
+            AND l."completedAt">=b.monday AT TIME ZONE 'Europe/London'
+            AND l."completedAt"<(b.monday+interval '7 days') AT TIME ZONE 'Europe/London'
+          GROUP BY 1,lower(l."subject")
+        )
+        SELECT to_char(b.monday,'YYYY-MM-DD') AS "startsOn", w.day, w.subject, w.seconds
+        FROM bounds b LEFT JOIN breakdown w ON true ORDER BY w.day,w.subject`,
+      prisma.$queryRaw<StudyGoal[]>`SELECT "subject","sessions" FROM "CanopyStudyGoal" WHERE "roomId"=${id}::uuid`,
     ]);
     const [open]=openRows;
     const result:GroupStudy={
@@ -71,6 +92,9 @@ export async function GET(req:Request) {
       open:open?serialize({id:open.id,subject:open.subject,activity:open.activity,detail:open.detail,shared:open.shared,source:open.source,seconds:open.seconds,startedAt:open.startedAt,runningAt:open.runningAt,completedAt:open.completedAt}):null,
       openGroup:open?{id:open.groupId,name:open.groupName}:null,
       feed:feed.map(({startedAt,runningAt,completedAt,...fields})=>({...fields,startedAt:startedAt.toISOString(),runningAt:runningAt?.toISOString()??null,completedAt:completedAt?.toISOString()??null})),
+      studyWeek:{startsOn:weekRows[0].startsOn,offset,rows:weekRows.flatMap<StudyWeekRow>(({day,subject,seconds})=>
+        day&&subject&&seconds!==null?[{day,subject,seconds}]:[])},
+      goal:goals[0]??null,canManageGoal:access[0].host,
       totals, today:personal[0].today, week:personal[0].week, serverTime:Date.now(),
     };
     return reply(result);
@@ -98,10 +122,25 @@ export async function POST(req:Request) {
     return await prisma.$transaction(async tx=>{
       const lock=`canopy-study:${userId}`;
       await tx.$queryRaw`SELECT true AS locked FROM pg_advisory_xact_lock(hashtextextended(${lock},0))`;
-      const [member]=await tx.$queryRaw<{seat:number}[]>`
-        SELECT m."seat" FROM "CanopyMember" m JOIN "CanopyRoom" r ON r."id"=m."roomId"
+      const [member]=await tx.$queryRaw<{host:boolean}[]>`
+        SELECT r."ownerId"=m."userId" AS "host" FROM "CanopyMember" m JOIN "CanopyRoom" r ON r."id"=m."roomId"
         WHERE m."roomId"=${room}::uuid AND m."userId"=${userId} AND r."expiresAt">now()`;
       if(!member) return missing();
+      if(action==="goal" || action==="unpin-goal") {
+        if(!member.host) return error("Only the host can change the weekly goal.",403);
+        if(action==="unpin-goal") {
+          await tx.$executeRaw`DELETE FROM "CanopyStudyGoal" WHERE "roomId"=${room}::uuid`;
+        } else {
+          const subject=data.subject==="" ? "" : cleanStudyText(data.subject,100);
+          const sessions=data.sessions;
+          if(subject===null || typeof sessions!=="number" || !Number.isInteger(sessions) || sessions<1 || sessions>100)
+            return error("Set a goal of 1 to 100 sessions.");
+          await tx.$executeRaw`INSERT INTO "CanopyStudyGoal" ("roomId","subject","sessions")
+            VALUES (${room}::uuid,${subject},${sessions})
+            ON CONFLICT ("roomId") DO UPDATE SET "subject"=excluded."subject","sessions"=excluded."sessions"`;
+        }
+        return reply({saved:true});
+      }
       if(action==="subject") {
         const value=cleanStudyText(data.subject,60);
         if(!value) return error("Enter a subject name of up to 60 characters.");
@@ -143,7 +182,13 @@ export async function POST(req:Request) {
         SELECT "id","subject","activity","detail","shared","source","seconds","startedAt","runningAt","completedAt"
         FROM "CanopyStudyLog" WHERE "id"=${id}::uuid AND "roomId"=${room}::uuid AND "userId"=${userId} FOR UPDATE`;
       if(!log) return error("That activity is no longer available.",404);
-      if(action==="delete") {
+      if(action==="adjust") {
+        const seconds=data.seconds;
+        if(typeof seconds!=="number" || !Number.isInteger(seconds) || seconds<1 || seconds>43200)
+          return error("Enter a duration greater than zero and no more than 12 hours.");
+        await tx.$executeRaw`UPDATE "CanopyStudyLog" SET "seconds"=${seconds}::integer,"source"='manual',
+          "runningAt"=NULL,"completedAt"=coalesce("completedAt",now()) WHERE "id"=${id}::uuid`;
+      } else if(action==="delete") {
         await tx.$executeRaw`DELETE FROM "CanopyStudyLog" WHERE "id"=${id}::uuid`;
       } else if(action==="privacy" && log.completedAt && typeof data.shared==="boolean") {
         await tx.$executeRaw`UPDATE "CanopyStudyLog" SET "shared"=${data.shared} WHERE "id"=${id}::uuid`;

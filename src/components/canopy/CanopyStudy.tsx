@@ -1,8 +1,8 @@
 "use client";
 
-import { Activity, BookOpen, Clock, Heart, LockKeyhole, Plus, Sprout, Users } from "lucide-react";
+import { Activity, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock, Heart, LockKeyhole, Plus, Sprout, Target, Users } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { canopyActivities, runningSeconds, studyDestination, type GroupStudy, type StudyActivity, type StudyLog } from "@/lib/canopyStudy";
+import { canopyActivities, runningSeconds, studyDestination, studyWeekSummary, type GroupStudy, type StudyWeek, type StudyActivity, type StudyLog } from "@/lib/canopyStudy";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
 type Props = {
@@ -27,6 +27,75 @@ function readDraft(room:string):{subject:string;activity:StudyActivity} {
   } catch { /* browser storage is optional */ }
   return {subject:"",activity:"questions"};
 }
+const weekDate=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const weekday=new Intl.DateTimeFormat("en-GB",{weekday:"short",timeZone:"UTC"});
+function WeekSummary({week,offset,onChange}:{week:StudyWeek;offset:number;onChange:(offset:number)=>void}) {
+  const {days,total,subjects}=studyWeekSummary(week);
+  const date=(day:string)=>new Date(day+"T00:00:00Z");
+  return <section className="hub-card p-5" aria-label="Weekly study breakdown">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h3 className="flex items-center gap-2 text-lg font-bold"><CalendarDays className="size-5" aria-hidden="true"/> {week.offset===0?"This week":"Study week"}</h3>
+        <p className="mt-1 text-sm text-secondary">{weekDate.format(date(days[0].day))} to {weekDate.format(date(days[6].day))} · {format(total)} in this group</p>
+      </div>
+      <div className="flex gap-2">
+        <button className={soft} type="button" onClick={()=>onChange(offset+1)} disabled={offset>=52} aria-label="Previous study week"><ChevronLeft className="size-4" aria-hidden="true"/></button>
+        <button className={soft} type="button" onClick={()=>onChange(offset-1)} disabled={offset<=0} aria-label="Next study week"><ChevronRight className="size-4" aria-hidden="true"/></button>
+      </div>
+    </div>
+    <ul className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      {days.map(({day,rows,total})=><li key={day} className="min-w-0 rounded-xl border border-[var(--surface-border)] p-3">
+        <div className="flex items-center justify-between gap-2 text-sm">
+          <time className="font-semibold" dateTime={day}>{weekday.format(date(day))}</time>
+          <span className="shrink-0 text-xs text-secondary">{total?format(total):"—"}</span>
+        </div>
+        {rows.length ? <ul className="mt-2 space-y-1">{rows.map(row=><li className="break-words text-xs text-secondary" key={row.subject}>{row.subject} · {format(row.seconds)}</li>)}</ul> :
+          <p className="mt-2 text-xs text-secondary">No entries</p>}
+      </li>)}
+    </ul>
+    {subjects.length>0&&<ul className="mt-3 flex flex-wrap gap-2" aria-label="Weekly totals by subject">
+      {subjects.map(({subject,seconds})=><li key={subject} className="rounded-full bg-primary-light px-3 py-1 text-xs">{subject} · {format(seconds)}</li>)}
+    </ul>}
+    <p className="mt-3 text-xs text-secondary">Only you see this breakdown, including private entries. Sessions count on the day they’re saved, UK time.</p>
+  </section>;
+}
+
+type StudyWrite=(payload:Record<string,unknown>,message?:string)=>Promise<boolean>;
+function WeeklyGoal({data,busy,write}:{data:GroupStudy;busy:boolean;write:StudyWrite}) {
+  const {goal,totals,canManageGoal}=data;
+  const [editing,setEditing]=useState(false);
+  const [subject,setSubject]=useState("");
+  const [target,setTarget]=useState("3");
+  const progress=totals.reduce((sum,row)=>sum+row.goalCount,0);
+  async function save(event:FormEvent) {
+    event.preventDefault();
+    if(await write({action:"goal",subject:subject.trim(),sessions:Number(target)},"Weekly goal pinned."))setEditing(false);
+  }
+  return <section className="hub-card p-5" aria-label="Pinned weekly goal">
+    <div className="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h3 className="flex items-center gap-2 text-lg font-bold"><Target className="size-5" aria-hidden="true"/> Weekly group goal</h3>
+        {goal ? <p className="mt-1 break-words text-sm font-semibold">{goal.sessions} {goal.subject?goal.subject+" ":"study "}{goal.sessions===1?"session":"sessions"} each week</p> :
+          <p className="mt-1 text-sm text-secondary">No goal pinned yet. Set one target to work towards together.</p>}
+      </div>
+      {canManageGoal&&!editing&&<button type="button" className={soft} disabled={busy} onClick={()=>{setSubject(goal?.subject??"");setTarget(String(goal?.sessions??3));setEditing(true);}}>{goal?"Edit goal":"Pin a goal"}</button>}
+    </div>
+    {goal&&<div className="mt-3">
+      <div className="flex flex-wrap items-center justify-between gap-1 text-sm"><span>{progress} of {goal.sessions} sessions</span>{progress>=goal.sessions&&<strong className="text-emerald-600">Goal reached!</strong>}</div>
+      <progress className="mt-1 block h-3 w-full accent-emerald-600" aria-label="Weekly group goal progress" value={Math.min(progress,goal.sessions)} max={goal.sessions}/>
+      <ul className="mt-3 flex flex-wrap gap-2" aria-label="Member contributions">{totals.map(row=><li key={row.seat} className="rounded-full bg-primary-light px-3 py-1 text-xs">{seatName(row.seat,row.you)} · {row.goalCount}</li>)}</ul>
+      <p className="mt-3 text-xs text-secondary">Only matching shared sessions count. Progress resets every Monday, UK time.</p>
+    </div>}
+    {editing&&<form className="mt-4 flex flex-wrap items-end gap-2" onSubmit={save}>
+      <label className="min-w-36 flex-1 text-sm">Subject (optional)<input className={input} maxLength={100} placeholder="Any subject, or e.g. Biology" value={subject} onChange={e=>setSubject(e.target.value)} /></label>
+      <label className="w-28 text-sm">Sessions<input className={input} type="number" min={1} max={100} step={1} required value={target} onChange={e=>setTarget(e.target.value)} /></label>
+      <button className={soft} disabled={busy}>Save goal</button>
+      <button className="hub-link min-h-11 px-2 text-sm" type="button" onClick={()=>setEditing(false)}>Cancel</button>
+      {goal&&<button className="hub-link min-h-11 px-2 text-sm" type="button" disabled={busy} onClick={()=>void write({action:"unpin-goal"},"Goal unpinned.").then(ok=>{if(ok)setEditing(false);})}>Unpin</button>}
+      <p className="w-full text-xs text-secondary">Use the same subject label as your group’s study logs, or leave it blank to count every subject.</p>
+    </form>}
+  </section>;
+}
 export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
   const [data,setData]=useState<GroupStudy>();
   const [problem,setProblem]=useState("");
@@ -41,6 +110,9 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
   const [manual,setManual]=useState(false);
   const [shared,setShared]=useState(false);
   const [remove,setRemove]=useState<string>();
+  const [weekOffset,setWeekOffset]=useState(0);
+  const [correction,setCorrection]=useState<{id:string;minutes:string;seconds:string}>();
+
   const saved=subjects.map(s=>({value:"course:"+s.path,label:s.name,name:s.name,meta:[s.level,s.board].filter(Boolean).join(" · ")}));
   const extras=(data?.custom??[]).map(s=>({value:"custom:"+s,label:s,name:s,meta:"Personal"}));
   const selection=[...saved,...extras].find(x=>x.value===draft.subject) ?? saved[0] ?? extras[0];
@@ -52,7 +124,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
   const refresh=useCallback(async(signal?:AbortSignal,afterSave=false)=>{
     if(document.hidden&&!afterSave) return;
     try {
-      const raw=await request("/study?room="+room,{signal});
+      const raw=await request("/study?room="+room+"&weeksAgo="+weekOffset,{signal});
       const result=await raw.json();
       if(!raw.ok) throw new Error(result.error ?? "Couldn’t load the study group.");
       if(signal?.aborted) return;
@@ -63,7 +135,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
     } catch (err) {
       if(!signal?.aborted) setProblem(err instanceof Error?err.message:"Couldn’t load the study group.");
     }
-  },[room,request]);
+  },[room,request,weekOffset]);
 
   useEffect(()=>{
     const controller=new AbortController();
@@ -115,17 +187,40 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
   }
 
   function logActions(entry:StudyLog) {
-    return <div className="mt-2 flex flex-wrap gap-2">
+    const beginCorrection=()=>{
+      const duration=runningSeconds(entry,stamp.now);
+      setCorrection({id:entry.id,minutes:String(Math.max(0,Math.floor(duration/60))),seconds:String(duration%60)});
+      setRemove(undefined);
+    };
+    return <>
+    <div className="mt-2 flex flex-wrap gap-2">
+      <button type="button" className="hub-link min-h-10 px-2 text-xs" disabled={busy} onClick={beginCorrection}>{entry.completedAt?"Edit duration":"Finish with corrected time"}</button>
       {entry.completedAt && <button type="button" className="hub-link min-h-10 px-2 text-xs" disabled={busy} onClick={()=>void write({action:"privacy",id:entry.id,shared:!entry.shared},entry.shared?"Activity made private.":"Activity shared with your group.")}>{entry.shared?"Make private":"Share with group"}</button>}
       {remove===entry.id ? <><button type="button" className={soft+" text-xs"} disabled={busy} onClick={()=>void write({action:"delete",id:entry.id},entry.completedAt?"Entry removed.":"Stopwatch discarded.").then(ok=>{if(ok)setRemove(undefined);})}>Confirm {entry.completedAt?"remove":"discard"}</button><button type="button" className="hub-link min-h-10 px-2 text-xs" onClick={()=>setRemove(undefined)}>Cancel</button></> :
         <button type="button" className="hub-link min-h-10 px-2 text-xs" disabled={busy} onClick={()=>setRemove(entry.id)}>{entry.completedAt?"Remove":"Discard"}</button>}
-    </div>;
+    </div>
+    {correction?.id===entry.id&&<form className="mt-2 rounded-lg border border-[var(--surface-border)] p-3" onSubmit={async event=>{
+      event.preventDefault();
+      const seconds=Number(correction.minutes)*60+Number(correction.seconds);
+      if(seconds<1||seconds>43200){setProblem("Enter between 1 second and 12 hours.");return;}
+      if(await write({action:"adjust",id:entry.id,seconds},"Corrected study time saved."))setCorrection(undefined);
+    }}>
+      <div className="flex flex-wrap items-end gap-2">
+        <label className="w-24 text-xs">Minutes<input className={input} type="number" min={0} max={720} step={1} required value={correction.minutes} onChange={e=>setCorrection({...correction,minutes:e.target.value})}/></label>
+        <label className="w-24 text-xs">Seconds<input className={input} type="number" min={0} max={59} step={1} required value={correction.seconds} onChange={e=>setCorrection({...correction,seconds:e.target.value})}/></label>
+        <button className={soft} disabled={busy}>{entry.completedAt?"Save duration":"Finish & save"}</button>
+        <button type="button" className="hub-link min-h-11 px-2 text-sm" onClick={()=>setCorrection(undefined)}>Cancel</button>
+      </div>
+      <p className="mt-2 text-xs text-secondary">Corrected entries are labelled as manual. Your sharing choice won’t change.</p>
+    </form>}
+    </>;
   }
 
   return <div className="space-y-4">
     {problem && <div role="alert" className="hub-card flex flex-wrap items-center gap-3 p-4 text-sm">{problem}<button className={soft} type="button" onClick={()=>void refresh()}>Retry</button></div>}
     {notice && <p className="text-sm font-semibold" role="status">{notice}</p>}
-    {!data ? (!problem&&<p role="status" className="hub-card p-5 text-sm">Loading study activity…</p>) : view==="board" ?
+    {!data ? (!problem&&<p role="status" className="hub-card p-5 text-sm">Loading study activity…</p>) : view==="board" ? <>
+      <WeeklyGoal data={data} busy={busy} write={write}/>
       <div className="grid gap-4 xl:grid-cols-[1.2fr_.8fr]">
         <section className="hub-card p-5">
           <h3 className="flex items-center gap-2 text-lg font-bold"><Activity className="size-5" aria-hidden="true"/> Group feed</h3>
@@ -151,7 +246,8 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
           </li>)}</ul>
           <p className="mt-3 text-xs text-secondary">These totals only include shared activity. Larger totals are not a competition.</p>
         </section>
-      </div> :
+      </div></> : <>
+      <WeekSummary week={data.studyWeek} offset={weekOffset} onChange={setWeekOffset}/>
       <div className="grid gap-4 xl:grid-cols-2">
         <section className="hub-card p-5">
           <h3 className="flex items-center gap-2 text-lg font-bold"><Clock className="size-5" aria-hidden="true"/> My study time</h3>
@@ -207,6 +303,6 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
               {logActions(entry)}
             </li>)}</ul>}
         </section>
-      </div>}
+      </div></>}
   </div>;
 }

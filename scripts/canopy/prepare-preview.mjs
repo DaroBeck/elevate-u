@@ -8,18 +8,18 @@ if (process.env.VERCEL_ENV === "preview" &&
   const { PrismaClient } = await import("@prisma/client");
   const prisma = new PrismaClient();
   try {
-    const patches = await Promise.all(["canopy-preview.sql", "canopy-study-preview.sql"].map(name =>
+    const patches = await Promise.all(["canopy-preview.sql", "canopy-study-preview.sql", "canopy-account-progress-preview.sql"].map(name =>
       readFile(new URL("../../prisma/patches/" + name, import.meta.url), "utf8")));
     const statements = patches.join("\n").split(";").map(sql => sql.replace(/^--[^\n]*\n/gm, "").trim())
       .filter(sql => sql && sql !== "BEGIN" && sql !== "COMMIT");
-    if (statements.length !== 8 || statements.some(sql => !/^CREATE (?:TABLE|(?:UNIQUE )?INDEX) IF NOT EXISTS "Canopy/.test(sql))) {
+    if (statements.length !== 10 || statements.some(sql => !/^CREATE (?:TABLE|(?:UNIQUE )?INDEX) IF NOT EXISTS "Canopy/.test(sql))) {
       throw new Error("Unexpected Canopy schema patch.");
     }
     await prisma.$transaction(async tx => {
       await tx.$queryRaw`SELECT true AS locked FROM pg_advisory_xact_lock(391001548)`;
       const tables = await tx.$queryRaw`
         SELECT tablename FROM pg_tables WHERE schemaname=current_schema()
-          AND tablename NOT IN ('CanopyRoom','CanopyMember','CanopySubject','CanopyStudyLog','CanopyKudos')`;
+          AND tablename NOT IN ('CanopyRoom','CanopyMember','CanopySubject','CanopyStudyLog','CanopyKudos','CanopyStudyGoal','CanopyAccountProgress')`;
       if (tables.length) throw new Error("Refusing to initialise a non-Canopy database.");
       // All SQL was read from the fixed, verified migration in the repository.
       for (const sql of statements) await tx.$executeRawUnsafe(sql);

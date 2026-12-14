@@ -14,7 +14,9 @@ import { MistakeBank } from "@/components/study/MistakeBank";
 import { WeeklyGoal } from "./RevisionGuide";
 import { ExamRunway, RunwayTeaser } from "./ExamRunway";
 import { QuickRevision } from "./QuickRevision";
+import { TodayStudyAction } from "./TodayStudyAction";
 import { PaperScoreTrends } from "./PaperScoreTrends";
+import { StudySyncPanel } from "@/components/study/StudySync";
 import { PaperRetries } from "./PaperRetries";
 import { Canopy } from "@/components/canopy/Canopy";
 import { FocusTimer } from "./FocusTimer";
@@ -105,7 +107,7 @@ function PaperProgress({ subjects, progress }: { subjects: StudySubject[]; progr
       <h3 id="subject-paper-progress" className="font-bold">Paper progress by subject</h3>
       <Internal view="papers">Find past papers</Internal>
     </div>
-    <p className="mt-1 text-xs text-secondary">Tick a paper off in its archive, or finish a timed attempt. Saving a score is optional. Progress stays in this browser.</p>
+    <p className="mt-1 text-xs text-secondary">Tick a paper off in its archive, or finish a timed attempt. Saving a score is optional. Paper scores stay in this browser.</p>
     {subjects.length ? <ul className="mt-3 divide-y divide-[var(--surface-border)]">
       {subjects.map(subject => {
         const result = progress[subject.path.slice(1)];
@@ -205,6 +207,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
           </section>
           <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(16rem,1fr)]">
             <div className="min-w-0 space-y-4">
+              <TodayStudyAction userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} />
               <section className="hub-card p-4 sm:p-5" aria-labelledby="hub-my-subjects">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="hub-my-subjects" className="font-bold">My Subjects</h2><Internal view="subjects">Manage subjects</Internal></div>
                 {subjects.length ? <ul className="mt-3 grid gap-2 sm:grid-cols-2">{subjects.slice(0,6).map((s,i) => <li key={s.path} className={`hub-subject hub-course-card ${cardColors[i%4]}`}>
@@ -256,6 +259,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
           {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {current === "mistakes" && <><HHeading title="Mistake Bank" description="Save tricky questions and come back to them. Your notes stay in this browser." /><MistakeBank key={initialReview??"all"} initialReview={initialReview} /></>}
           {current === "progress" && <><HHeading title="Progress" description="See which papers you’ve completed, saved scores, and study time on this browser." />
+            <StudySyncPanel />
             <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} progress={paperProgress} /></div>
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
             <section className="hub-card mt-4 p-4 sm:p-6"><h3 className="font-bold">Study time this week</h3>
