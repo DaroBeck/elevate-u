@@ -249,7 +249,8 @@ def build(papers):
     out = []
     for p in papers:
         split = ocr_split.split_scanned if p.get("scanned") else ocr_split.split_paper
-        doc, parts, total = split(p["qp_file"])
+        # Positions and text come from OCR's own file, not a copy with figures redrawn (redraw_figures.py).
+        doc, parts, total = split(p.get("qp_original") or p["qp_file"])
         if not parts:
             print("skipped (no text layer or no parts):", p["code"], p["session"], file=sys.stderr)
             continue
@@ -277,8 +278,9 @@ def build(papers):
             q_ms[x["q"]] = q_ms.get(x["q"], "") + " " + ocr_split.part_text(md, rows) if rows else q_ms.get(x["q"], "")
         for x in parts:
             own = ocr_split.regions(doc, x["start"], x["end"])
-            stems = ([r for a, b in shared.get(x["q"], []) for r in ocr_split.regions(doc, a, b, pad_top=0, pad_bottom=-2)]
-                     + [r for a, b in x["stems"] for r in ocr_split.regions(doc, a, b, pad_bottom=-2)])
+            stems = ocr_split.join_strips(
+                [r for a, b in shared.get(x["q"], []) for r in ocr_split.regions(doc, a, b, pad_top=0, pad_bottom=-2)]
+                + [r for a, b in x["stems"] for r in ocr_split.regions(doc, a, b, pad_bottom=-2)])
             own_text = ocr_split.part_text(doc, own)
             stem_text = ocr_split.part_text(doc, stems)
             rows = ocr_split.scheme_rows_for(ms, x["ref"])

@@ -12,7 +12,7 @@ export function FeaturedLevels() {
       <div className="mx-auto max-w-6xl">
         <h2
           id="featured-levels-heading"
-          className="brand-underline text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+          className="text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
         >
           Find your exam level
         </h2>

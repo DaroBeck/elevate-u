@@ -21,8 +21,7 @@ const socialLinks: { label: string; href: string; icon: LucideIcon }[] = [
 
 export function Footer() {
   return (
-    <footer className="relative bg-plum px-4 py-12 text-sm">
-      <div aria-hidden="true" className="brand-stripe absolute inset-x-0 top-0" />
+    <footer className="relative border-t border-white/10 bg-plum px-4 py-12 text-sm">
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-4">
         <div>
           <p className="text-lg font-bold text-foreground">Elevate<span className="text-brain">U</span></p>

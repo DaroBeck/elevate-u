@@ -320,6 +320,25 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const showTier = !showLevel && (activeTiers.length + extraTiers.length > 0);
   const unfilteredGroups = outline?.groups ?? [];
   const labels = getBankPickerLabels(unfilteredGroups);
+  const resultTags = getBankResultTags(outline, labels);
+  // The filters in words, for a paper made from these questions.
+  const filterSummary = (() => {
+    const picked = [...resultTags.values()].filter(t => t.ids.length && t.ids.every(id => chosen.has(id)));
+    const topics = picked.filter(t => !picked.some(o => o.ids.length > t.ids.length && t.ids.every(id => o.ids.includes(id))))
+      .map(t => `${t.code} ${t.title}`);
+    const named = (items: readonly { id: string; label: string }[], ids: string[]) => items.filter(i => ids.includes(i.id)).map(i => i.label);
+    return [
+      topics.length > 3 ? `${topics.slice(0, 3).join(", ")} and ${topics.length - 3} more topics` : topics.join(", "),
+      examLevel !== "all" && (examLevel === "as-level" ? "AS level" : "A level"),
+      schoolYear !== "all" && `Year ${schoolYear}`,
+      paper !== "all" && paperOptions.find(p => p.id === paper)?.label,
+      sitting !== "all" && sitting,
+      named(bankQuestionTypes, types).join(", "),
+      named(difficulty, difficultyChoice).join(", "),
+      ...Object.entries(skillRules).map(([id, rule]) => `${rule === "only" ? "Only" : "No"} ${(skillNames[id] ?? id).toLowerCase()}`),
+      search.trim() && `Search: ${search.trim()}`,
+    ].filter(Boolean).join(" · ");
+  })();
   const groups = bankGroupsForTier(unfilteredGroups, tier).filter(g => g.topics.length)
     .filter(g => schoolYear === "all" || !hasYears || g.topics.some(t => !t.year || t.year === schoolYear));
   const toggle = (items: string[], id: string) => items.includes(id) ? items.filter(item => item !== id) : [...items, id];
@@ -470,7 +489,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       </div>
     </section>
     {indexed ? <QuestionBankResults key={matches.length + ":" + (matches[0]?.id ?? "")} matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
-      tags={getBankResultTags(outline, labels)} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} />
+      tags={resultTags} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} filterSummary={filterSummary} />
       : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
       <p>No verified question and mark-scheme pairs have been indexed here yet.</p>
       <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>

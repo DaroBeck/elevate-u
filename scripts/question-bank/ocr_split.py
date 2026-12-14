@@ -228,11 +228,13 @@ def regions(doc, start, end, pad_top=4, pad_bottom=6):
     out = []
     for pno in range(start[0], end[0] + 1):
         page = doc[pno]; H = page.rect.height
-        top = start[1] - pad_top if pno == start[0] else 0.06 * H
+        top = start[1] - pad_top if pno == start[0] else page_top(page)
         bottom = end[1] + pad_bottom if pno == end[0] else 0.915 * H
         if pno != end[0]:
-            # stop above the page footer, and above empty trailing space
+            # stop above the page footer, and above empty trailing space; a table's
+            # rules or a drawing below the last line of text still count
             ys = [b[3] for b in page.get_text("blocks") if top <= b[1] < 0.915 * H]
+            ys += [r.y1 for r in content_rects(page) if top <= r.y0 and r.y1 < 0.915 * H]
             bottom = min(bottom, (max(ys) + 6) if ys else bottom)
         else:
             # a marks token just above the footer: stop short of "© OCR 20xx" and "Turn over"
@@ -242,6 +244,33 @@ def regions(doc, start, end, pad_top=4, pad_bottom=6):
                 bottom = min(bottom, min(foot) - 1)
         if bottom - top > 8:
             out.append((pno, max(0, top), bottom))
+    return out
+
+
+def content_rects(page):
+    """Drawings and pictures on a page, less full-width page bars and borders."""
+    W = page.rect.width
+    rects = [d["rect"] for d in page.get_drawings()]
+    rects += [pymupdf.Rect(i["bbox"]) for i in page.get_image_info()]
+    return [r for r in rects if r.width < 0.9 * W]
+
+
+def page_top(page):
+    """Where a continued question starts on a page: below the page number at its head."""
+    H = page.rect.height
+    numbers = [w[3] for w in page.get_text("words") if w[1] < 0.06 * H and re.fullmatch(r"\d{1,2}", w[4])]
+    return max([0.06 * H] + [y + 1 for y in numbers])
+
+
+def join_strips(regs):
+    """Join strips on one page that touch or overlap, so a line split between two
+    (a question number above its "(a)") is cut once, whole."""
+    out = []
+    for pno, top, bottom in regs:
+        if out and out[-1][0] == pno and top <= out[-1][2] + 3 and bottom >= out[-1][2]:
+            out[-1] = (pno, out[-1][1], bottom)
+        else:
+            out.append((pno, top, bottom))
     return out
 
 

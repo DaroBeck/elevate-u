@@ -8,6 +8,8 @@ import type { BankImage, BankQuestionRef } from "./questionBankIndex";
 export type PaperStyle = "standard" | "exam";
 export type PaperPdfOptions = {
   title: string;
+  /** A line under the title, such as the filters the questions came from. */
+  details?: string;
   subject: string;
   style: PaperStyle;
   scheme: boolean;
@@ -64,6 +66,12 @@ function loadPng(base: string, key: string) {
   return png;
 }
 
+const spelled: Record<string, string> = {
+  "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "Δ": "delta", "λ": "lambda", "μ": "micro", "π": "pi", "σ": "sigma", "Σ": "sum", "χ": "chi",
+  "→": "->", "←": "<-", "↔": "<->", "≥": ">=", "≤": "<=", "≠": "!=", "≈": "~", "−": "-", "⁺": "+", "⁻": "-",
+  "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9", "\u00a0": " ",
+};
+
 type Crop = { image: PDFImage; w: number; h: number };
 
 const CONTENT_HEIGHT = A4[1] - TOP - BOTTOM;
@@ -74,7 +82,15 @@ class Writer {
   page!: PDFPage;
   y = 0;
   pages: PDFPage[] = [];
-  constructor(public doc: PDFDocument, public font: PDFFont, public bold: PDFFont) {}
+  private chars: Set<number>;
+  constructor(public doc: PDFDocument, public font: PDFFont, public bold: PDFFont) {
+    this.chars = new Set(font.getCharacterSet());
+  }
+
+  /** Swap characters the standard fonts can't encode (β, →, ≥…) for words or plain ones. */
+  clean(s: string) {
+    return [...s.normalize("NFC")].map(ch => this.chars.has(ch.codePointAt(0)!) ? ch : (spelled[ch] ?? "?")).join("");
+  }
 
   newPage() {
     this.page = this.doc.addPage(A4);
@@ -84,14 +100,14 @@ class Writer {
   room() { return this.y - BOTTOM; }
   text(s: string, size: number, opts: { bold?: boolean; color?: ReturnType<typeof rgb>; x?: number; gap?: number } = {}) {
     this.y -= size;
-    this.page.drawText(s, { x: opts.x ?? MARGIN, y: this.y, size, font: opts.bold ? this.bold : this.font, color: opts.color ?? ink });
+    this.page.drawText(this.clean(s), { x: opts.x ?? MARGIN, y: this.y, size, font: opts.bold ? this.bold : this.font, color: opts.color ?? ink });
     this.y -= opts.gap ?? size * 0.45;
   }
   wrap(s: string, size: number, width: number, bold = false) {
     const f = bold ? this.bold : this.font;
     const out: string[] = [];
     let line = "";
-    for (const word of s.split(" ")) {
+    for (const word of this.clean(s).split(" ")) {
       const next = line ? `${line} ${word}` : word;
       if (f.widthOfTextAtSize(next, size) > width && line) { out.push(line); line = word; } else line = next;
     }
@@ -144,6 +160,7 @@ export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperP
   else {
     out.newPage();
     for (const line of out.wrap(options.title, 17, WIDTH, true)) out.text(line, 17, { bold: true, gap: 4 });
+    if (options.details) for (const line of out.wrap(options.details, 10, WIDTH)) out.text(line, 10, { gap: 4 });
     out.text(`${options.subject} · ${plural(groups.length, "question")} · ${marks} marks · Time allowed: ${options.minutes} minutes`, 9, { color: grey, gap: 16 });
   }
 
@@ -199,6 +216,7 @@ function cover(out: Writer, questions: number, marks: number, options: PaperPdfO
   out.text("PRACTICE PAPER", 22, { bold: true, gap: 10 });
   for (const line of out.wrap(options.subject, 14, WIDTH, true)) out.text(line, 14, { bold: true, gap: 6 });
   for (const line of out.wrap(options.title, 11, WIDTH)) out.text(line, 11, { gap: 5 });
+  if (options.details) for (const line of out.wrap(options.details, 9, WIDTH)) out.text(line, 9, { color: grey, gap: 4 });
   out.y -= 4;
   out.text(`Time allowed: ${options.minutes} minutes`, 11, { bold: true, gap: 16 });
 

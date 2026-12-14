@@ -19,7 +19,7 @@ export function WhyUs() {
       <div className="mx-auto max-w-5xl">
         <h2
           id="why-us-heading"
-          className="brand-underline text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+          className="text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
         >
           Why Us
         </h2>

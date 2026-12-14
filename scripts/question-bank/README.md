@@ -13,6 +13,13 @@ at the mark scheme's cover page, and both halves are mirrored in storage under
 
 1. Download each paper's question paper and mark scheme, and add their local
    paths to a copy of the papers list as `qp_file` and `ms_file`.
+   Then `python3 redraw_figures.py papers.json redrawn/`: where OCR's
+   published paper says "Item removed due to third party copyright
+   restrictions", it writes a copy with the figure redrawn from what the
+   question and its mark scheme need (labelled as redrawn by ElevateU) and
+   points `qp_file` at it (`qp_original` keeps OCR's file). OCR publishes only
+   the redacted papers, and other sites (Plumi included) copy those, so there
+   is no clean original to use.
 2. `python3 build_ocr_biology.py papers.json parts.json`: splits each paper
    (`ocr_split.py`) and tags each part (`ocr_biology_topics.py`).
 3. `python3 render_crops.py parts.json img/ qbank/ocr-biology-a`: renders the
