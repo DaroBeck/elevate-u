@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getCourseOverview } from "../src/lib/courseOverview";
 import { getQuestionBankPilot } from "../src/lib/questionBankPilot";
-import { buildBankOutline } from "../src/lib/questionBank";
-import { filterBankQuestionRefs, groupBankQuestionRefs, questionPdfPage, type BankQuestionFilter } from "../src/lib/questionBankIndex";
+import { buildBankOutline, getBankPickerLabels } from "../src/lib/questionBank";
+import { filterBankQuestionRefs, getBankResultTags, groupBankQuestionRefs, questionPdfPage, type BankQuestionFilter } from "../src/lib/questionBankIndex";
 import { getBankSpecificationDetails } from "../src/lib/questionBankSpecDetails";
 
 const rows = getQuestionBankPilot("gcse", "biology", "aqa");
@@ -53,4 +53,18 @@ test("whole-question mode groups matched parts without mixing tiers or sittings"
   for(const group of items){
     assert.equal(new Set(group.map(q=>q.paperCode+q.sitting+q.ref.split(".")[0])).size,1);
   }
+});
+
+test("result tags use actual picker numbers and select the matching topic, not a lookalike", async () => {
+  const [outline] = buildBankOutline(getCourseOverview("gcse","biology","aqa"), "gcse", "biology", "aqa",
+    await getBankSpecificationDetails("gcse", "biology", "aqa"));
+  const options = getBankResultTags(outline,getBankPickerLabels(outline.groups));
+  const tag = options.get("4.1.1.5");
+  assert.ok(tag);
+  assert.equal(tag.parent,"Cell structure");
+  assert.equal(tag.title,"Microscopy");
+  assert.equal(tag.number,"1.1.5");
+  const subset=filterBankQuestionRefs(rows,outline,{...all,topicIds:new Set(tag.ids)});
+  assert.ok(subset.length && subset.length<rows.length && subset.every(q=>q.codes.includes("4.1.1.5")));
+  assert.ok(rows.every(q=>q.preview && q.preview!==q.title));
 });

@@ -8,8 +8,9 @@ import {
   type BankOutline, type BankFilterOption, type BankTopic, type buildBankQuestionStyles,
 } from "@/lib/questionBank";
 import {
-  filterBankQuestionRefs, groupBankQuestionRefs, indexedMarkBands, questionPdfPage, type BankQuestionRef,
+  filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionRef,
 } from "@/lib/questionBankIndex";
+import { QuestionBankResults } from "./QuestionBankResults";
 import styles from "./QuestionBankFoundation.module.css";
 
 type Choice = { id: string; label: string };
@@ -162,54 +163,6 @@ function FilterChips({ label, items, selected, change }: {
       </button>)}
     </div>
   </div>;
-}
-
-function PublishedQuestionRefs({ matches, total, whole, subjectPath }: {
-  matches: BankQuestionRef[]; total: number; whole: boolean; subjectPath: string;
-}) {
-  const cards = groupBankQuestionRefs(matches, whole);
-  const sourceButton = "inline-flex min-h-10 items-center rounded-lg border border-white/20 px-3 text-sm font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent";
-  return <section aria-label="Past paper question results" className="mt-4 space-y-3">
-    <div className="flex flex-wrap items-start justify-between gap-2">
-      <div>
-        <h2 className="text-lg font-semibold">Cell biology past-paper pilot</h2>
-        <p className="text-sm text-secondary" role="status">
-          {whole
-            ? `${cards.length} ${cards.length === 1 ? "question" : "questions"} with ${matches.length} matching indexed parts`
-            : `${matches.length} of ${total} indexed question parts`}
-        </p>
-      </div>
-      <Link href={`${subjectPath}/past-papers`} className="text-sm font-medium text-accent hover:underline">View whole past papers →</Link>
-    </div>
-    <p className="text-sm text-secondary">Links open AQA’s original PDFs. Use the question context link if a diagram, table or introduction appears on an earlier page.</p>
-    {!cards.length && <p className="rounded-lg border border-white/15 p-3 text-sm text-secondary">No indexed questions match these filters. Try clearing a filter or selecting another Cell biology topic.</p>}
-    {cards.map(parts => {
-      const first = parts[0];
-      const number = whole ? first.ref.split(".")[0] : first.ref;
-      return <article key={first.id} className="rounded-xl border border-white/15 bg-primary-light p-3 sm:p-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h3 className="font-semibold">{whole ? `Question ${number}` : first.title}</h3>
-          <span className="text-xs text-secondary">{first.sitting} · Paper 1 · {first.tier === "higher" ? "Higher" : "Foundation"}</span>
-        </div>
-        {whole ? <ul className="mt-2 space-y-1 text-sm text-secondary">
-          {parts.map(part => <li key={part.id}>
-            <a href={questionPdfPage(part.questionPdf, part.questionPage)} target="_blank" rel="noopener noreferrer"
-              className="font-medium text-accent hover:underline">Q{part.ref}</a>{` · ${part.title} · ${part.marks} ${part.marks === 1 ? "mark" : "marks"}`}
-          </li>)}
-        </ul> : <p className="mt-1 text-sm text-secondary">Q{number} · {first.marks} {first.marks === 1 ? "mark" : "marks"} · {first.paperCode}</p>}
-        <div className="mt-3 flex flex-wrap gap-2">
-          <a className={sourceButton} target="_blank" rel="noopener noreferrer"
-            href={questionPdfPage(first.questionPdf, whole ? first.contextPage : first.questionPage)}>
-            {whole ? "Open whole question" : "Open question"} ↗
-          </a>
-          {!whole && first.contextPage < first.questionPage && <a className={sourceButton} target="_blank" rel="noopener noreferrer"
-            href={questionPdfPage(first.questionPdf, first.contextPage)}>Question context ↗</a>}
-          <a className={sourceButton} target="_blank" rel="noopener noreferrer"
-            href={questionPdfPage(first.schemePdf, first.schemePage)}>{whole ? "Mark scheme (first listed part)" : "Open mark scheme"} ↗</a>
-        </div>
-      </article>;
-    })}
-  </section>;
 }
 
 type Props = {
@@ -375,7 +328,8 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
         </details>
       </div>
     </section>
-    {indexed ? <PublishedQuestionRefs matches={matches} total={questionRefs.length} whole={show === "whole"} subjectPath={subjectPath} />
+    {indexed ? <QuestionBankResults matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
+      tags={getBankResultTags(outline, labels)} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} />
       : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
       <p>No questions have been added to this bank yet.</p>
       <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>

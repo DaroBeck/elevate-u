@@ -11,6 +11,8 @@ export type BankQuestionRef = {
   ref: string;
   marks: number;
   title: string;
+  preview: string;
+  examinerPdf?: string;
   format: string;
   skills: string[];
   codes: string[];
@@ -81,4 +83,22 @@ export function groupBankQuestionRefs(rows: BankQuestionRef[], whole: boolean): 
     groups.set(key,[...(groups.get(key) ?? []),q]);
   }
   return [...groups.values()].map(group => group.sort((a,b) => a.ref.localeCompare(b.ref,"en",{numeric:true})));
+}
+
+export type BankResultTag = { code: string; title: string; number?: string; parent: string; ids: string[] };
+
+export function getBankResultTags(outline: BankOutline | undefined, labels: ReturnType<typeof import("./questionBank").getBankPickerLabels>) {
+  const result = new Map<string, BankResultTag>();
+  for (const group of outline?.groups ?? []) {
+    function visit(topic: BankTopic, parent: string) {
+      const label = labels.topics.get(topic.id);
+      const title = label?.title ?? topic.title;
+      if (topic.displayNumber) result.set(topic.displayNumber, {
+        code: topic.displayNumber, title, number: label?.number, parent, ids: bankLeafIds(topic),
+      });
+      topic.children?.forEach(child => visit(child, title));
+    }
+    group.topics.forEach(topic => visit(topic, labels.sections.get(group.id)?.title ?? group.title));
+  }
+  return result;
 }

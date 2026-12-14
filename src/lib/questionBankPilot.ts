@@ -15,6 +15,7 @@ export function getQuestionBankPilot(level: string, subject: string, board: stri
       paperId: ":Paper 1", tier: tierCode === "F" ? "foundation" : "higher",
       questionPdf: `${aqa}-QP-JUN${y.slice(-2)}.PDF`,
       schemePdf: `${aqa}-MS-JUN${y.slice(-2)}.PDF`,
+      ...(y === "2023" ? { examinerPdf: `${aqa}-WRE-JUN23.PDF` } : {}),
     };
   });
 }
