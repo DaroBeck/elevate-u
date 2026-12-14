@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run prepare:grade-boundaries && prisma generate && next build",
+    "build": "npm run prepare:grade-boundaries && prisma generate && node scripts/canopy/prepare-preview.mjs && next build",
     "postinstall": "npm run unpack:grade-data && prisma generate",
     "start": "next start",
     "lint": "eslint",
