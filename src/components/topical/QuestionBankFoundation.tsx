@@ -7,6 +7,9 @@ import {
   bankGroupsForTier, bankLeafIds, bankSelectionState, getBankPickerLabels, markBands, toggleBankSelection,
   type BankOutline, type BankFilterOption, type BankTopic, type buildBankQuestionStyles,
 } from "@/lib/questionBank";
+import {
+  filterBankQuestionRefs, groupBankQuestionRefs, indexedMarkBands, questionPdfPage, type BankQuestionRef,
+} from "@/lib/questionBankIndex";
 import styles from "./QuestionBankFoundation.module.css";
 
 type Choice = { id: string; label: string };
@@ -161,14 +164,63 @@ function FilterChips({ label, items, selected, change }: {
   </div>;
 }
 
+function PublishedQuestionRefs({ matches, total, whole, subjectPath }: {
+  matches: BankQuestionRef[]; total: number; whole: boolean; subjectPath: string;
+}) {
+  const cards = groupBankQuestionRefs(matches, whole);
+  const sourceButton = "inline-flex min-h-10 items-center rounded-lg border border-white/20 px-3 text-sm font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent";
+  return <section aria-label="Past paper question results" className="mt-4 space-y-3">
+    <div className="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <h2 className="text-lg font-semibold">Cell biology past-paper pilot</h2>
+        <p className="text-sm text-secondary" role="status">
+          {whole
+            ? `${cards.length} ${cards.length === 1 ? "question" : "questions"} with ${matches.length} matching indexed parts`
+            : `${matches.length} of ${total} indexed question parts`}
+        </p>
+      </div>
+      <Link href={`${subjectPath}/past-papers`} className="text-sm font-medium text-accent hover:underline">View whole past papers →</Link>
+    </div>
+    <p className="text-sm text-secondary">Links open AQA’s original PDFs. Use the question context link if a diagram, table or introduction appears on an earlier page.</p>
+    {!cards.length && <p className="rounded-lg border border-white/15 p-3 text-sm text-secondary">No indexed questions match these filters. Try clearing a filter or selecting another Cell biology topic.</p>}
+    {cards.map(parts => {
+      const first = parts[0];
+      const number = whole ? first.ref.split(".")[0] : first.ref;
+      return <article key={first.id} className="rounded-xl border border-white/15 bg-primary-light p-3 sm:p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h3 className="font-semibold">{whole ? `Question ${number}` : first.title}</h3>
+          <span className="text-xs text-secondary">{first.sitting} · Paper 1 · {first.tier === "higher" ? "Higher" : "Foundation"}</span>
+        </div>
+        {whole ? <ul className="mt-2 space-y-1 text-sm text-secondary">
+          {parts.map(part => <li key={part.id}>
+            <a href={questionPdfPage(part.questionPdf, part.questionPage)} target="_blank" rel="noopener noreferrer"
+              className="font-medium text-accent hover:underline">Q{part.ref}</a>{` · ${part.title} · ${part.marks} ${part.marks === 1 ? "mark" : "marks"}`}
+          </li>)}
+        </ul> : <p className="mt-1 text-sm text-secondary">Q{number} · {first.marks} {first.marks === 1 ? "mark" : "marks"} · {first.paperCode}</p>}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <a className={sourceButton} target="_blank" rel="noopener noreferrer"
+            href={questionPdfPage(first.questionPdf, whole ? first.contextPage : first.questionPage)}>
+            {whole ? "Open whole question" : "Open question"} ↗
+          </a>
+          {!whole && first.contextPage < first.questionPage && <a className={sourceButton} target="_blank" rel="noopener noreferrer"
+            href={questionPdfPage(first.questionPdf, first.contextPage)}>Question context ↗</a>}
+          <a className={sourceButton} target="_blank" rel="noopener noreferrer"
+            href={questionPdfPage(first.schemePdf, first.schemePage)}>{whole ? "Mark scheme (first listed part)" : "Open mark scheme"} ↗</a>
+        </div>
+      </article>;
+    })}
+  </section>;
+}
+
 type Props = {
   outlines: BankOutline[]; level: string; hasAs: boolean; alternateOutlines: BankOutline[];
   papers: BankFilterOption[]; sittings: BankFilterOption[]; tiers: BankFilterOption[];
   subjectPath: string;
+  questionRefs?: BankQuestionRef[];
   questionStyles: ReturnType<typeof buildBankQuestionStyles>;
 };
 
-export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionStyles }: Props) {
+export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionRefs = [], questionStyles }: Props) {
   const aLevel = level === "a-level";
   const [examLevel, setExamLevel] = useState("all");
   const [spec, setSpec] = useState("");
@@ -190,8 +242,14 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
 
   const displayOutlines = examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
+  const indexed = questionRefs.length > 0;
   const paperOptions = papers.filter(p => (examLevel === "all" || !p.level || p.level === examLevel) &&
-    (tier === "all" || !p.tiers || p.tiers.includes(tier)));
+    (tier === "all" || !p.tiers || p.tiers.includes(tier)) &&
+    (!indexed || questionRefs.some(q => q.paperId === p.id)));
+  const availableSittings = indexed ? sittings.filter(s => questionRefs.some(q => q.sitting === s.id)) : sittings;
+  const matches = indexed ? filterBankQuestionRefs(questionRefs, outline, {
+    topicIds: chosen, tier, paper, sitting, era: specEra, formats, skills, skillMode, bands, search, sort,
+  }) : [];
   const showLevel = aLevel || level === "as-level";
   const showTier = !showLevel && tiers.length > 0;
   const unfilteredGroups = outline?.groups ?? [];
@@ -272,15 +330,15 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       <div className="mt-4 space-y-2.5">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <SelectFilter label="Paper" value={paper} options={[{id:"all",label:"All papers"},...paperOptions]} onChange={setPaper} />
-          <SelectFilter label="Exam sitting" value={sitting} options={[{id:"all",label:"All sittings"},...sittings]} onChange={setSitting} />
+          <SelectFilter label="Exam sitting" value={sitting} options={[{id:"all",label:"All sittings"},...availableSittings]} onChange={setSitting} />
           <SelectFilter label="Sort" value={sort} options={[{id:"newest",label:"Newest first"},{id:"oldest",label:"Oldest first"},{id:"marks-low",label:"Fewest marks first"},{id:"marks-high",label:"Most marks first"}]} onChange={setSort} />
           <label className="inline-flex min-w-0 max-w-full items-center gap-2"><span className={fieldLabel}>Search</span>
-            <input type="search" className={`${control} w-40 max-w-full min-w-0`} value={search} onChange={e => setSearch(e.target.value)} placeholder="Question keywords" />
+            <input type="search" className={`${control} w-40 max-w-full min-w-0`} value={search} onChange={e => setSearch(e.target.value)} placeholder={indexed ? "Topic, paper or question number" : "Question keywords"} />
           </label>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Segments label="Specification" items={[{id:"current",label:"Current"},{id:"legacy",label:"Legacy"},{id:"all",label:"Both"}]} value={specEra} change={setSpecEra} />
-          <div role="group" aria-label="Difficulty" className="flex items-center gap-2">
+          {!indexed && <div role="group" aria-label="Difficulty" className="flex items-center gap-2">
             <span className={fieldLabel}>Difficulty</span>
             <div className="flex flex-wrap gap-1.5">
               {difficulty.map((item, index) => {
@@ -295,7 +353,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
                 </button>;
               })}
             </div>
-          </div>
+          </div>}
         </div>
         <details className={`group border-t border-dashed ${line} pt-2`}>
           <summary className={`inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded px-1 text-sm font-semibold ${styles.action} ${focus}`}>
@@ -311,15 +369,16 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
             </div>}
             {questionStyles.formats.length > 0 && <FilterChips label="Question format" items={questionStyles.formats}
               selected={formats} change={id => setFormats(previous => toggle(previous, id))} />}
-            <FilterChips label="Marks" items={markBands} selected={bands} change={id => setBands(previous => toggle(previous, id))} />
+            <FilterChips label="Marks" items={indexed ? indexedMarkBands : markBands} selected={bands} change={id => setBands(previous => toggle(previous, id))} />
             <Segments label="Show" items={[{id:"parts",label:"Each part"},{id:"whole",label:"Whole questions"}]} value={show} change={setShow} />
           </div>
         </details>
       </div>
     </section>
-    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
+    {indexed ? <PublishedQuestionRefs matches={matches} total={questionRefs.length} whole={show === "whole"} subjectPath={subjectPath} />
+      : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
       <p>No questions have been added to this bank yet.</p>
       <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>
-    </div>
+    </div>}
   </div>;
 }
