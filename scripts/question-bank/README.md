@@ -6,7 +6,7 @@ and ElevateU's own topic tags, skills and estimated difficulty.
 
 Pilot: OCR Biology A (H420 A level, H020 AS), `ocr-biology-a-papers.json`:
 every June/November paper since 2016, plus OCR's sample assessment papers and
-practice papers (A level sets 1 and 2, AS Dec 2015). Those come from OCR's own
+practice papers (A level sets 1 and 2; the AS Dec 2015 practice papers count as set 1). Those come from OCR's own
 PDFs; where OCR bundles a sample paper with its mark scheme, the two were split
 at the mark scheme's cover page, and both halves are mirrored in storage under
 `qbank/ocr-biology-a/papers/` (the `qp`/`ms` URLs in the list).
