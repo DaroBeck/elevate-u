@@ -5,7 +5,7 @@
   :global(body[data-elevateu-print-exams]) > :not(.timetable) {
     display: none !important;
   }
-  :global(body[data-elevateu-print-exams]) {
+  :global(body[data-elevateu-print-exams]):has(> .timetable) {
     height: auto !important;
     overflow: visible !important;
     color: #10213c;
