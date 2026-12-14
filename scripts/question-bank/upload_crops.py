@@ -60,7 +60,7 @@ def main(img_dir, prefix, *flags):
                     time.sleep(2 * 2 ** attempt)
                 else:
                     raise
-            except (urllib.error.URLError, TimeoutError):
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
                 time.sleep(5)
         raise RuntimeError("gave up on " + name)
 

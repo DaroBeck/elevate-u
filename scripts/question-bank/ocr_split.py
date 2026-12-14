@@ -220,6 +220,9 @@ def assemble(events):
     return parts
 
 
+FOOTER = re.compile(r"©\s*OCR|Turn over|^\s*\d{1,2}\s*$|PLEASE DO NOT WRITE", re.I)
+
+
 def regions(doc, start, end, pad_top=4, pad_bottom=6):
     """Page strips from start (page, y) to end (page, y), skipping headers/footers."""
     out = []
@@ -231,6 +234,12 @@ def regions(doc, start, end, pad_top=4, pad_bottom=6):
             # stop above the page footer, and above empty trailing space
             ys = [b[3] for b in page.get_text("blocks") if top <= b[1] < 0.915 * H]
             bottom = min(bottom, (max(ys) + 6) if ys else bottom)
+        else:
+            # a marks token just above the footer: stop short of "© OCR 20xx" and "Turn over"
+            foot = [b[1] for b in page.get_text("blocks")
+                    if b[1] > max(end[1], 0.85 * H) and FOOTER.search(b[4])]
+            if foot:
+                bottom = min(bottom, min(foot) - 1)
         if bottom - top > 8:
             out.append((pno, max(0, top), bottom))
     return out
@@ -380,6 +389,31 @@ def split_scheme(path):
             out.append((pno, hbot - 2, min(end + 3, upto - 3)))
         return out
 
+    rule_cache = {}
+
+    def rules(pno):
+        """y of the table's horizontal rules on a page."""
+        if pno not in rule_cache:
+            page = doc[pno]; M = page.rotation_matrix; W = (page.rect * M).width
+            ys = set()
+            for d in page.get_drawings():
+                for it in d["items"]:
+                    if it[0] == "l":
+                        a, b = it[1] * M, it[2] * M
+                        if abs(a.y - b.y) < 1 and abs(a.x - b.x) > 0.25 * W:
+                            ys.add(round(a.y, 1))
+                    elif it[0] == "re":
+                        r = it[1] * M
+                        if r.height < 2.5 and r.width > 0.25 * W:
+                            ys.add(round((r.y0 + r.y1) / 2, 1))
+            rule_cache[pno] = sorted(ys)
+        return rule_cache[pno]
+
+    def row_top(pno, y0):
+        """The rule just above a row's label (the label's own line if there is none)."""
+        above = [y for y in rules(pno) if y0 - 22 <= y <= y0 + 3]
+        return max(above) - 1 if above else y0 - 3
+
     first_row = {}
     for pno, y0, *_ in rows:
         first_row.setdefault(pno, y0)
@@ -387,10 +421,12 @@ def split_scheme(path):
     for k, (pno, y0, q, a, i, *_) in enumerate(rows):
         ref = q + (f"({a})" if a else "") + (f"({i})" if i else "")
         nxt = rows[k + 1] if k + 1 < len(rows) else None
+        top = row_top(pno, y0)
         if nxt and nxt[0] == pno:
-            out.setdefault(ref, []).append((pno, y0 - 3, nxt[1] - 2))
+            end = row_top(pno, nxt[1]) + 2
+            out.setdefault(ref, []).append((pno, top, max(end, top + 12)))
             continue
-        out.setdefault(ref, []).append((pno, y0 - 3, max(y0 + 16, bottom(pno)) - 2))   # at least the row's own line
+        out.setdefault(ref, []).append((pno, top, max(y0 + 16, bottom(pno)) - 2))   # at least the row's own line
         # The row runs on over the page: text above the next page's first label is still this row's.
         for p in table_pages[table_pages.index(pno) + 1:]:
             if p in first_row:

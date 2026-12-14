@@ -6,10 +6,10 @@ import ocrBiologyA from "./questionBankData/ocr-biology-a.json";
 // Past-paper questions split into parts, with crops of the question and its
 // mark-scheme rows (scripts/question-bank). Topic tags, difficulty and skills
 // are ElevateU's own classification, not the exam board's.
-type Paper = { code: string; sitting: string; year: number; label: string; title: string; qp: string; ms: string; er?: string };
+type Paper = { code: string; sitting: string; year: number; label: string; title: string; qp: string; ms: string; er?: string; erc?: string };
 type Part = {
   p: number; ref: string; m: number; f: string; d: string; c: string[]; t: string;
-  q: BankImage[]; st?: BankImage[]; ms?: BankImage[]; s?: string[]; a?: string;
+  q: BankImage[]; st?: BankImage[]; ms?: BankImage[]; s?: string[]; a?: string; e?: string[];
 };
 type IndexedRoute = { prefix: string; papers: Paper[]; parts: Part[] };
 
@@ -46,7 +46,9 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
       objective: letters?.length === part.m
         ? { optionCount: 4, answers: letters, letters: true, ...(alsoAccepted.length ? { alsoAccepted } : {}) } : undefined,
       title: part.t || `Question ${part.ref}`, preview: part.t,
-      examinerPdf: paper.er, format: part.f, skills: part.s ?? [], codes: part.c,
+      examinerPdf: paper.er, format: part.f,
+      skills: part.s ?? [], codes: part.c,
+      ...(paper.erc ? { examinerComments: { file: `/question-bank/examiner/${paper.erc}`, keys: part.e ?? [] } } : {}),
       questionPage: 1, contextPage: 1, schemePage: 1, questionPdf: paper.qp, schemePdf: paper.ms,
       images: { base: `${base}/${data.prefix}/`, stem: part.st ?? [], question: part.q, scheme: part.ms ?? [] },
     };

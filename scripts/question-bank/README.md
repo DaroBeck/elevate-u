@@ -20,7 +20,14 @@ at the mark scheme's cover page, and both halves are mirrored in storage under
 4. `SSL_CERT_FILE=… python3 upload_crops.py img/ qbank/ocr-biology-a`:
    uploads to the R2 bucket through Cloudflare's API.
 5. `python3 export_bank.py parts.json papers.json qbank/ocr-biology-a
-   ../../src/lib/questionBankData/ocr-biology-a.json`.
+   ../../src/lib/questionBankData/ocr-biology-a.json ../../public/question-bank/examiner`.
+   The last argument is optional: for each paper whose entry has `er_file` (a
+   local copy of the examiners' report), `examiner_comments.py` reads the
+   report's per-question sections and writes them as one JSON file there; each
+   part gets the headings that are about it (its own, else its question's).
+   The site fetches that file only when someone opens "Examiner's report".
+   November reports are summaries with no per-question sections, and OCR
+   leaves out questions that were answered well.
 
 Checks used for the pilot: the part marks of every paper add up to the
 paper's total (all 60 papers); all 600 multiple-choice answers were read (three accept a second letter, "B ✓ ALLOW A")
@@ -45,5 +52,10 @@ wrongly (a second "(ii)" for "(iii)", "3(c)(i)" for a single-part "3(c)") are
 mapped by hand in `MS_ALIAS`; the few parts whose wording names no topic
 keyword were read and filed by hand in `TOPIC_OVERRIDES`. Every part has a
 topic and an exact mark-scheme match.
+
+Crops: a question's crop stops above the page footer ("© OCR", "Turn over",
+the page number). Mark-scheme rows snap to the table's horizontal rules, so a
+row's crop is the whole table row, also for tightly spaced multiple-choice
+rows and rotated landscape pages.
 
 Topic tags, difficulty and skills are ElevateU's estimates, not OCR's.
