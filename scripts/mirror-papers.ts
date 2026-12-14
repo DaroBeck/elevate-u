@@ -73,6 +73,7 @@ function sniff(bytes: Uint8Array): { ext: string; type: string } | null {
   return null;
 }
 
+const MAX_BYTES = 250e6;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function download(url: string): Promise<Uint8Array> {
@@ -89,7 +90,18 @@ async function download(url: string): Promise<Uint8Array> {
       });
       if (res.status === 404 || res.status === 410) throw Object.assign(new Error(`HTTP ${res.status}`), { final: true });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return new Uint8Array(await res.arrayBuffer());
+      // Cloudflare's upload API takes at most 300 MB, and a runaway response
+      // would exhaust memory, so stop reading past the cap.
+      const tooBig = () => Object.assign(new Error(`larger than ${MAX_BYTES / 1e6} MB`), { final: true });
+      if (Number(res.headers.get("content-length") ?? 0) > MAX_BYTES) { await res.body?.cancel(); throw tooBig(); }
+      const chunks: Uint8Array[] = [];
+      let size = 0;
+      for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) {
+        size += chunk.length;
+        if (size > MAX_BYTES) throw tooBig();
+        chunks.push(chunk);
+      }
+      return new Uint8Array(Buffer.concat(chunks));
     } catch (error) {
       last = error;
       if ((error as { final?: boolean }).final) break;
