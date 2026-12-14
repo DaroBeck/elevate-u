@@ -12,7 +12,7 @@ export function FeaturedLevels() {
       <div className="mx-auto max-w-6xl">
         <h2
           id="featured-levels-heading"
-          className="text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+          className="brand-underline text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
         >
           Find your exam level
         </h2>
@@ -25,9 +25,9 @@ export function FeaturedLevels() {
             <Link
               key={level.href}
               href={level.href}
-              className="group flex min-h-24 flex-col justify-center rounded-2xl border border-white/10 bg-white/5 px-5 py-6 transition-colors hover:border-accent/60 hover:bg-white/10"
+              className="group flex min-h-24 flex-col justify-center rounded-2xl border border-white/10 bg-plum/60 px-5 py-6 transition-colors hover:border-brain/60 hover:bg-plum-light"
             >
-              <span className="text-lg font-bold text-foreground group-hover:text-accent">
+              <span className="text-lg font-bold text-foreground group-hover:text-brain">
                 {level.label}
               </span>
               <span className="mt-1 text-xs text-secondary">

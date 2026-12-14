@@ -3,7 +3,7 @@ import Link from "next/link";
 export function CtaSection() {
   return (
     <section className="px-4 py-16 sm:py-20">
-      <div className="mx-auto flex max-w-4xl flex-col items-center rounded-3xl border border-white/10 bg-gradient-to-br from-primary-light to-primary px-6 py-12 text-center sm:px-12">
+      <div className="mx-auto flex max-w-4xl flex-col items-center rounded-3xl border border-white/10 bg-gradient-to-br from-plum-light via-plum to-primary px-6 py-12 text-center sm:px-12">
         <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Ready to elevate your grades?
         </h2>

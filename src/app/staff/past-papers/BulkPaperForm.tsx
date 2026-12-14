@@ -148,7 +148,7 @@ export function BulkPaperForm({
 
       {/* Master formatting */}
       <div className="mt-4 rounded-xl border border-white/10 bg-primary/40 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+        <p className="text-xs font-semibold uppercase tracking-wide text-brain">
           Master formatting — applied to every paper
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">

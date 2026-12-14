@@ -93,7 +93,7 @@ export function BlocksEditor({
             className="rounded-2xl border border-white/10 bg-white/5 p-4"
           >
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+              <span className="text-xs font-semibold uppercase tracking-wider text-brain">
                 {BLOCK_LABELS[block.type]}
               </span>
               <div className="flex items-center gap-1">

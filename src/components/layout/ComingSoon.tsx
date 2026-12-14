@@ -12,7 +12,7 @@ export function ComingSoon({
       <span className="flex size-14 items-center justify-center rounded-full bg-accent/10">
         <Sparkles className="size-6 text-accent" aria-hidden="true" />
       </span>
-      <h1 className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h1 className="brand-underline mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         {title}
       </h1>
       <p className="mt-3 text-sm text-secondary sm:text-base">

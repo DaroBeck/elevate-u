@@ -41,7 +41,7 @@ export default async function LeaderboardPage({
     <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
       <div className="flex items-center gap-3">
         <Trophy className="size-8 text-gold" aria-hidden="true" />
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Leaderboard
         </h1>
       </div>

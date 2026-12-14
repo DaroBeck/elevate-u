@@ -19,7 +19,7 @@ export function WhyUs() {
       <div className="mx-auto max-w-5xl">
         <h2
           id="why-us-heading"
-          className="text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+          className="brand-underline text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
         >
           Why Us
         </h2>
@@ -29,8 +29,8 @@ export function WhyUs() {
               key={label}
               className="flex flex-col items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-8 text-center"
             >
-              <span className="flex size-12 items-center justify-center rounded-full bg-accent/15">
-                <Icon className="size-6 text-accent" aria-hidden="true" />
+              <span className="flex size-12 items-center justify-center rounded-full bg-brain/15">
+                <Icon className="size-6 text-brain" aria-hidden="true" />
               </span>
               <span className="text-sm font-semibold text-foreground">
                 {label}

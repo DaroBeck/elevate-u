@@ -301,7 +301,7 @@ function QuestionCard({
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
       <div className="flex items-center gap-2 text-xs">
-        <span className="font-semibold uppercase tracking-wider text-accent">
+        <span className="font-semibold uppercase tracking-wider text-brain">
           Q{index}
         </span>
         <span className="text-secondary">{typeLabel}</span>

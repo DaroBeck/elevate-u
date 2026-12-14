@@ -9,11 +9,22 @@
   --color-accent: #4a9eff;
   --color-gold: #ffd700;
 
+  /* ElevateU brand palette: a deep plum, and the logo's brain pink, cap blue
+     and diploma cream. Sprinkle these as accents and tints; the plain navy
+     background and the blue accent stay the main colours. */
+  --color-plum: #160533;
+  --color-plum-light: #24104a;
+  --color-brain: #ea8ca8;
+  --color-cap: #4b46d6;
+  --color-diploma: #dccdb2;
+  --brand-stripe: linear-gradient(90deg, #ea8ca8, #4b46d6 50%, #dccdb2);
+
   /* Theme-aware surfaces — overlay tints that flip in light mode. Use via
      bg-[var(--surface)] / border-[var(--surface-border)] on components that
      need to read well in both themes (e.g. the Settings page). */
-  --surface: rgba(255, 255, 255, 0.05);
-  --surface-strong: rgba(255, 255, 255, 0.08);
+  /* Faintly plum, so cards pick up the brand purple. */
+  --surface: rgba(64, 32, 120, 0.16);
+  --surface-strong: rgba(72, 38, 132, 0.24);
   --surface-border: rgba(255, 255, 255, 0.1);
   --surface-border-strong: rgba(255, 255, 255, 0.2);
 }
@@ -26,6 +37,11 @@
   --color-primary-light: #ffffff;
   --color-secondary: #51557a;
   --color-accent: #2f6fd6;
+  --color-plum: #f1eaf9;
+  --color-plum-light: #e6dbf4;
+  --color-brain: #b34671;
+  --color-cap: #3430b5;
+  --color-diploma: #8a6f3e;
 
   --surface: rgba(15, 18, 48, 0.04);
   --surface-strong: rgba(15, 18, 48, 0.07);
@@ -41,6 +57,11 @@
   --color-secondary: var(--color-secondary);
   --color-accent: var(--color-accent);
   --color-gold: var(--color-gold);
+  --color-plum: var(--color-plum);
+  --color-plum-light: var(--color-plum-light);
+  --color-brain: var(--color-brain);
+  --color-cap: var(--color-cap);
+  --color-diploma: var(--color-diploma);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -51,9 +72,49 @@ html {
 }
 
 body {
-  background: var(--background);
+  /* Soft plum glows over the navy, on every page. */
+  background:
+    radial-gradient(60rem 40rem at 100% 0%, rgb(22 5 51 / 0.9), transparent 70%),
+    radial-gradient(50rem 36rem at 0% 70%, rgb(22 5 51 / 0.75), transparent 70%),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(60rem 40rem at 100% 0%, rgb(234 140 168 / 0.12), transparent 70%),
+    radial-gradient(50rem 36rem at 0% 70%, rgb(75 70 214 / 0.08), transparent 70%),
+    var(--background);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(234 140 168 / 0.45);
+  color: inherit;
+}
+
+/* A thin pink, blue and cream line from the logo, for header and footer edges
+   and section dividers. */
+.brand-stripe {
+  height: 3px;
+  background: var(--brand-stripe);
+}
+
+/* A short brand underline under a page or section title. */
+.brand-underline::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  border-radius: 9999px;
+  background: var(--brand-stripe);
+}
+.text-center.brand-underline::after,
+.text-center .brand-underline::after {
+  margin-inline: auto;
 }
 
 /* Clerk <UserButton /> avatar-menu popover. Its card is always our dark navy,
@@ -85,7 +146,7 @@ body {
 
 .scroll-thin {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-accent) transparent;
+  scrollbar-color: var(--color-brain) transparent;
 }
 
 .scroll-thin::-webkit-scrollbar {
@@ -97,6 +158,6 @@ body {
 }
 
 .scroll-thin::-webkit-scrollbar-thumb {
-  background-color: var(--color-accent);
+  background-color: var(--color-brain);
   border-radius: 9999px;
 }

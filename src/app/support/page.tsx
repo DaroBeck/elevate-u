@@ -46,7 +46,7 @@ export default function SupportPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:py-20">
       <div className="text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Support & Volunteering
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-sm text-secondary sm:text-base">

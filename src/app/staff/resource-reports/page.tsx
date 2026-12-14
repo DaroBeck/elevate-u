@@ -36,7 +36,7 @@ export default async function ResourceInbox({searchParams}:{searchParams:Promise
   const link=(nextStatus:string,nextPage=1)=>inboxPath+"?"+new URLSearchParams({status:nextStatus,...(query?{q:query}:{}),...(nextPage>1?{page:String(nextPage)}:{})});
   return <div className="space-y-5">
     <header>
-      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent"><Inbox size={16} aria-hidden="true"/> Staff tools</p>
+      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brain"><Inbox size={16} aria-hidden="true"/> Staff tools</p>
       <h1 className="mt-1 text-3xl font-extrabold">Resource inbox</h1>
       <p className="mt-1 text-sm text-secondary">Find missing and broken resources, track what’s being fixed, and review link replacements before publishing.</p>
     </header>

@@ -33,7 +33,7 @@ export default async function StaffSuggestionsPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-      <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+      <p className="text-xs font-semibold uppercase tracking-wider text-brain">
         Staff only
       </p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">

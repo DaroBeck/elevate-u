@@ -163,7 +163,7 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
   }
   return <div className="space-y-4">
     <header className="hub-hero">
-      <p className="text-xs font-bold uppercase tracking-wider text-accent">Your exam timetable</p>
+      <p className="text-xs font-bold uppercase tracking-wider text-brain">Your exam timetable</p>
       <h2 className="mt-1 text-3xl font-extrabold">Exam Runway</h2>
       {next ? <p className="mt-2 break-words text-sm text-secondary"><strong className="mr-2 text-foreground">{countdown(examDaysLeft(next.exam.date,today))}</strong>{next.exam.title} · {dateAndTime(next)}</p> : <p className="mt-2 text-sm text-secondary">See what’s coming up, tick off each paper’s preparation, and make a final-week plan.</p>}
       <button type="button" className="hub-primary mt-3" onClick={()=>startForm()}><Plus className="size-4" aria-hidden="true" /> Add exam manually</button>
