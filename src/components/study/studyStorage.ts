@@ -67,14 +67,14 @@ export function recordStudyVisit(subject: StudySubject, url: string, label: stri
   });
 }
 
-export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "question" | "notes" | "href" | "paperUrl">) {
+export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "question" | "notes" | "href" | "paperUrl">, retryAt?: number) {
   const title = input.title.trim().slice(0, 150);
   if (!title) return false;
   const now = Date.now();
   const item: Mistake = {
     ...input, title, notes: input.notes.trim().slice(0, 800), subject: input.subject.trim().slice(0, 120),
     question: input.question.trim().slice(0, 40), href: studyLink(input.href), paperUrl: officialPaperLink(input.paperUrl),
-    id: crypto.randomUUID(), createdAt: now, dueAt: now,
+    id: crypto.randomUUID(), createdAt: now, dueAt: retryAt !== undefined && Number.isFinite(retryAt) && retryAt >= 0 ? retryAt : now,
   };
   return change(s => s.mistakes.length < 250 ? { ...s, mistakes: [item, ...s.mistakes] } : s) && read().mistakes.some(x => x.id === item.id);
 }

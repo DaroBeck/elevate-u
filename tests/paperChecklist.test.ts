@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checklistKey, checklistSnapshot, isPaperDone, paperAttemptKey } from "../src/lib/paperChecklist";
+import { checklistKey, checklistSnapshot, isPaperDone, paperAttemptKey, paperScoresKey, subjectPaperProgress } from "../src/lib/paperChecklist";
 import { defaultFilters, filterArchive, readArchiveSelection, writeArchiveSelection } from "../src/lib/paperPractice";
 import { pastPaperKey, type PastPaper } from "../src/lib/pastPapers";
 
@@ -12,6 +12,8 @@ function memory() {
   const data = new Map<string, string>();
   return {
     getItem: (k: string) => data.get(k) ?? null,
+    key: (i: number) => Array.from(data.keys())[i] ?? null,
+    get length() { return data.size; },
     save: (k: string, value: unknown) => data.set(k, JSON.stringify(value)),
   };
 }
@@ -64,4 +66,26 @@ test("quick search finds papers by code and sitting without accidentally matchin
   assert.equal(url.searchParams.get("q"), "Paper 1");
   assert.equal(readArchiveSelection(url.searchParams, [paper, other]).filters.query, "Paper 1");
   assert.equal(url.searchParams.has("done"), false);
+});
+
+test("hub progress reads completion and saved scores separately, keeping zero scores", () => {
+  const storage = memory(), otherKey = pastPaperKey(other);
+  storage.save(checklistKey(archive), { [key]: { manual: { done: false, at: 225 } } });
+  storage.save(paperScoresKey(archive), { [key]: "0", [otherKey]: "invalid", "discard": "-5" });
+  storage.save(paperAttemptKey(archive, key), { endsAt: 301, finishedAt: 220, answers: "" });
+  storage.save(paperAttemptKey(archive, otherKey), { endsAt: 302, finishedAt: 222, answers: "" });
+  storage.save(paperAttemptKey(archive, "old-layout") + ":layout", { endsAt: 200, finishedAt: 100, answers: "" });
+  storage.save("elevateu:paper-score-labels:v1:" + archive, { [key]: { label: "June 2024 · Paper 1", max: 100, at: 230 } });
+  const bySubject = subjectPaperProgress(storage, [archive, "gcse/biology/ocr-a"], 230);
+  assert.deepEqual(bySubject[archive], { completed: 1, scores: [{ key, label: "June 2024 · Paper 1", max: 100, at: 230, value: "0" }] });
+  assert.deepEqual(bySubject["gcse/biology/ocr-a"], { completed: 0, scores: [] });
+});
+test("hub progress counts expiry once and leaves paused attempts incomplete", () => {
+  const storage = memory(), otherKey = pastPaperKey(other);
+  storage.save(paperAttemptKey(archive, key), { endsAt: 300, finishedAt: null, answers: "" });
+  storage.save(paperAttemptKey(archive, otherKey), { endsAt: 200, finishedAt: null, pausedMs: 1000, answers: "" });
+  assert.equal(subjectPaperProgress(storage, [archive], 299)[archive].completed, 0);
+  assert.equal(subjectPaperProgress(storage, [archive], 301)[archive].completed, 1);
+  storage.save(checklistKey(archive), { [key]: { automaticAt: 300 } });
+  assert.equal(subjectPaperProgress(storage, [archive], 301)[archive].completed, 1);
 });

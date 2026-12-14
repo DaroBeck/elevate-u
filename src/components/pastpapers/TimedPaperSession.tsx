@@ -1,5 +1,7 @@
 "use client";
 
+import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
+import { ReportResource } from "@/components/subjects/ReportResource";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
@@ -54,7 +56,7 @@ function loadAttempt(key: string): Attempt {
 }
 
 const card = "rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]";
-const secondaryButton = "min-h-10 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold hover:border-accent/60";
+const secondaryButton = "min-h-11 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold hover:border-accent/60";
 const resourceClass = "flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] bg-primary px-3 py-2 text-sm font-medium hover:border-accent/60 hover:text-accent";
 const selectClass = "min-h-10 w-full rounded-lg border border-[var(--surface-border)] bg-primary px-2.5 text-sm text-foreground";
 
@@ -86,6 +88,7 @@ export function TimedPaperSession({
   onClose: () => void;
   onRemember?: (started: boolean) => void;
 }) {
+  const [level, subjectSlug, board] = storageKey.split("/");
   const deskLink = examDeskEnabled ? examDeskHref(storageKey, paper.questionPaper) : undefined;
   const paperKey = pastPaperKey(paper);
   const key = paperAttemptKey(storageKey, paperKey);
@@ -254,7 +257,7 @@ export function TimedPaperSession({
             <h2 id={titleId} className="mt-1 text-lg font-bold sm:text-xl">{paper.title}</h2>
             <p className="mt-1 text-xs text-secondary">{[paper.session, paper.code].filter(Boolean).join(" · ")}</p>
           </div>
-          <button type="button" aria-label="Close timed practice" className="grid size-10 shrink-0 place-items-center rounded-lg border border-[var(--surface-border)] text-secondary hover:text-foreground" onClick={() => dialog.current?.close()}>
+          <button type="button" aria-label="Close timed practice" className="grid size-11 shrink-0 place-items-center rounded-lg border border-[var(--surface-border)] text-secondary hover:text-foreground" onClick={() => dialog.current?.close()}>
             <X className="size-5" aria-hidden="true" />
           </button>
         </header>
@@ -264,7 +267,7 @@ export function TimedPaperSession({
             <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-1">
               <p className="text-xs font-semibold text-secondary">Exam documents</p>
               <div className="flex flex-wrap items-center gap-2">
-                <a href={"#" + timerId} onClick={(event) => { event.preventDefault(); document.getElementById(timerId)?.focus(); }} className="inline-flex items-center gap-1 text-xs font-semibold text-accent lg:hidden">
+                <a href={"#" + timerId} onClick={(event) => { event.preventDefault(); document.getElementById(timerId)?.focus(); }} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-accent/40 px-3 text-xs font-semibold text-accent lg:hidden">
                   Timer <ArrowDown className="size-3.5" aria-hidden="true" />
                 </a>
                 {splitActive && <button type="button" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
@@ -355,6 +358,8 @@ export function TimedPaperSession({
                   {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
                 </> : <p className="text-xs leading-relaxed text-secondary">Finish to open the marking resources here. They’re also available in the archive.</p>}
               </div>}
+              {subject && <ReportResource target={{ level:paper.qualificationLevel??level, subject: subjectSlug, board, section: "past-papers", paperKey }}
+                initialItem={paperReportLabel(paper)} documents={paperDocuments(paper)} />}
               {subject && (
                 <Link href={subject.path} className={resourceClass} onClick={() => dialog.current?.close()}>
                   <BookOpen className="size-4 shrink-0 text-accent" aria-hidden="true" />{subject.name} resources
