@@ -88,11 +88,12 @@ def main(parts_path, out_dir, prefix):
     made = 0
     for n, part in enumerate(parts):
         paper = papers[part["qp"]]
-        for field, kind, path in (("stemRegions", "stem", paper["qp_file"]), ("ownRegions", "own", paper["qp_file"]),
-                                  ("schemeRegions", "scheme", paper["ms_file"])):
+        for field, kind, path, src in (("stemRegions", "stem", paper["qp_file"], paper["qp"]),
+                                       ("ownRegions", "own", paper["qp_file"], paper["qp"]),
+                                       ("schemeRegions", "scheme", paper["ms_file"], paper["ms"]),
+                                       ("insertRegions", "insert", paper.get("insert_file"), paper.get("insert"))):
             out = []
-            for region in part[field]:
-                src = paper["qp"] if path == paper["qp_file"] else paper["ms"]
+            for region in part.get(field, []):
                 key = hashlib.sha1(f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}".encode()).hexdigest()[:16]
                 file = os.path.join(out_dir, key + ".webp")
                 size_file = file + ".size"

@@ -32,14 +32,19 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
   const names = boards[board];
   return data.parts.map(part => {
     const paper = data.papers[part.p];
-    const letters = part.a?.split("").map(letter => "ABCD".indexOf(letter) + 1).filter(n => n > 0);
+    // "B/A": the answer, then letters the mark scheme also allows
+    const [main, ...also] = part.a?.split("/") ?? [];
+    const toNumbers = (s: string) => s.split("").map(letter => "ABCD".indexOf(letter) + 1).filter(n => n > 0);
+    const letters = main === undefined ? undefined : toNumbers(main);
+    const alsoAccepted = toNumbers(also.join(""));
     return {
       id: [safe(route), paper.year, safe(paper.sitting), safe(paper.code), safe(part.ref)].join("-"),
       paperId: `:${paper.label}`, paperCode: paper.code, year: paper.year, sitting: paper.sitting,
       qualLevel, paperLabel: paper.label, paperTitle: paper.title,
       boardName: names?.board, subjectName: names?.subject,
       ref: part.ref, marks: part.m, difficulty: part.d as BankDifficulty,
-      objective: letters?.length === part.m ? { optionCount: 4, answers: letters, letters: true } : undefined,
+      objective: letters?.length === part.m
+        ? { optionCount: 4, answers: letters, letters: true, ...(alsoAccepted.length ? { alsoAccepted } : {}) } : undefined,
       title: part.t || `Question ${part.ref}`, preview: part.t,
       examinerPdf: paper.er, format: part.f, skills: part.s ?? [], codes: part.c,
       questionPage: 1, contextPage: 1, schemePage: 1, questionPdf: paper.qp, schemePdf: paper.ms,

@@ -21,6 +21,13 @@ test("all real pilot parts get an estimate; only verified objective parts are au
   assert.equal(checkBankChoices(q.objective,[0,5],2),undefined);
 });
 
+test("a one-mark question accepts the options its mark scheme also allows", () => {
+  const key = { optionCount: 4, answers: [2], letters: true, alsoAccepted: [1] };
+  assert.deepEqual(checkBankChoices(key,[2],1),{awarded:1,max:1,method:"checked"});
+  assert.deepEqual(checkBankChoices(key,[1],1),{awarded:1,max:1,method:"checked"});
+  assert.deepEqual(checkBankChoices(key,[3],1),{awarded:0,max:1,method:"checked"});
+});
+
 test("self-marks accept bounded integers and preserve who marked them", () => {
   assert.deepEqual(recordableBankScore("0",5),{awarded:0,max:5,method:"self"});
   assert.deepEqual(recordableBankScore(" 4 ",5),{awarded:4,max:5,method:"self"});

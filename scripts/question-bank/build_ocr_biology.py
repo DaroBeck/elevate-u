@@ -17,6 +17,8 @@ import math
 import re
 import sys
 
+import pymupdf
+
 import ocr_split
 from ocr_biology_topics import TOPICS
 
@@ -74,7 +76,8 @@ def pick(scores):
     ranked = sorted(scores.items(), key=lambda kv: -kv[1])
     best = ranked[0][1]
     if best < 2:
-        return []
+        # weak evidence: still file the part under its likeliest topic, so topic filters can find it
+        return [ranked[0][0]] if best > 0 else []
     codes = [ranked[0][0]]
     for code, s in ranked[1:3]:
         if s >= 0.8 * best:
@@ -148,6 +151,43 @@ def title_for(own_text):
     return (s[:117] + "…") if len(s) > 120 else s
 
 
+INSERT_REF = re.compile(r"\b(Fig\.?|Table)\s*(\d{1,2}(?:\.\d)?[a-z]?)\b(?:(?!\b(?:Fig|Table)\b).){0,40}?\b(?:on|in) the insert",
+                        re.I | re.S)
+
+
+def insert_pages(path, qtext):
+    """Insert pages holding the figures and tables a question says are on the insert: (page, top, bottom).
+
+    A page's part is what lies above its copyright notice. Pages are matched
+    by the figure's label; where the label is part of a picture, every page
+    with content is used (short inserts carry one figure or table each).
+    """
+    labels = {m.group(2) for m in INSERT_REF.finditer(qtext)}
+    if not labels and not re.search(r"\b(?:on|in) the insert\b", qtext, re.I):
+        return []
+    doc = pymupdf.open(path)
+    content = {}
+    for pno in range(doc.page_count):
+        page = doc[pno]; H = page.rect.height
+        blocks = page.get_text("blocks")
+        if any(re.search(r"INSTRUCTIONS", b[4]) for b in blocks):
+            continue                                            # the cover
+        cut = min([b[1] for b in blocks if re.search(r"Copyright Information|Summary of updates", b[4])] + [0.915 * H])
+        if cut < 0.15 * H:
+            continue                                            # a copyright or updates page
+        boxes = [(b[1], b[3]) for b in blocks if 0.06 * H < b[1] < cut]
+        boxes += [(r.y0, r.y1) for img in page.get_images() for r in page.get_image_rects(img[0])
+                  if r.height > 20 and r.y0 < cut and r.y1 > 0.06 * H]
+        if boxes:
+            top = max(0.06 * H, min(t for t, _ in boxes) - 6)
+            content[pno] = (top, min(cut - 4, max(b for _, b in boxes) + 6), page.get_text())
+    pages = [p for p, (_, _, text) in content.items()
+             if any(re.search(rf"\b(?:Fig\.?|Table)\s*{re.escape(l)}(?!\.?\d)", text) for l in labels)]
+    if not pages:
+        pages = list(content)
+    return [(p, content[p][0], content[p][1]) for p in pages]
+
+
 def build(papers):
     out = []
     for p in papers:
@@ -167,6 +207,7 @@ def build(papers):
             q_parts = [x for x in parts if x["q"] == q]
             regs = ocr_split.regions(doc, q_parts[0]["qStart"], q_parts[-1]["end"])
             qtexts[q] = ocr_split.part_text(doc, regs)
+        q_insert = {q: insert_pages(p["insert_file"], t) for q, t in qtexts.items()} if p.get("insert_file") else {}
         q_ms = {}
         for x in parts:
             rows = ocr_split.scheme_rows_for(ms, x["ref"])
@@ -198,6 +239,7 @@ def build(papers):
                 "prompt": title_for(own_text),
                 "stemRegions": [list(r) for r in stems], "ownRegions": [list(r) for r in own],
                 "schemeRegions": [list(r) for r in rows],
+                "insertRegions": [list(r) for r in q_insert.get(x["q"], [])],
                 "text": own_text[:600],
             })
     return out

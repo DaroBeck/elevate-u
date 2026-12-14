@@ -1,5 +1,6 @@
 export type BankDifficulty = "warm-up" | "core" | "stretch" | "challenge";
-export type BankObjectiveKey = { optionCount: number; answers: number[]; letters?: boolean };
+/** `alsoAccepted`: other options the mark scheme allows on a one-mark question ("B ✓ ALLOW A", "B OR C"). */
+export type BankObjectiveKey = { optionCount: number; answers: number[]; letters?: boolean; alsoAccepted?: number[] };
 export type BankQuestionScore = { awarded: number; max: number; method: "checked" | "self" };
 
 export const bankDifficultyLabels: Record<BankDifficulty,string> = {
@@ -19,7 +20,8 @@ export function checkBankChoices(key: BankObjectiveKey, choices: readonly number
   const selected = new Set(choices);
   const valid = (i: number) => Number.isInteger(i) && i >= 1 && i <= key.optionCount;
   if (accepted.size !== max || !key.answers.every(valid) || selectionsInvalid()) return;
-  const awarded = choices.filter(i => accepted.has(i)).length;
+  if (max === 1) key.alsoAccepted?.filter(valid).forEach(i => accepted.add(i));
+  const awarded = Math.min(max, choices.filter(i => accepted.has(i)).length);
   return { awarded, max, method:"checked" };
 
   function selectionsInvalid() {
