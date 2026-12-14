@@ -2,9 +2,11 @@
 
 import { examBoardsFor, levelLabels, resolveSubjectForLevel, type Level } from "@/lib/subjects";
 import { findContentType } from "@/lib/subjectContent";
+import { archivePaperHash } from "@/lib/paperLinkOverrides";
+import { validPaperDocument } from "@/lib/resourceInbox";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 
-export type ResourceReportTarget = { level: string; subject: string; board: string; section?: string };
+export type ResourceReportTarget = { level: string; subject: string; board: string; section?: string; paperKey?: string };
 export type ResourceReportResult = { ok: true } | { ok: false; error: string } | null;
 
 const routePart = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -36,12 +38,17 @@ export async function reportResource(target: ResourceReportTarget, _previous: Re
   if (formData.get("company")) return failed("The report could not be submitted. Please try again.");
   if (!isDatabaseConfigured) return failed("Reports are temporarily unavailable. Please try again later.");
   const page = "/" + [level, target.subject, target.board, ...(target.section ? [section] : [])].join("/");
+  const key = section === "past-papers" && typeof target.paperKey === "string" && target.paperKey.length <= 1500
+    ? archivePaperHash(target.paperKey) : "";
+  const file = field(formData, "document", 40);
   const message = [
     "Resource report: " + (kind === "missing" ? "Missing resource" : "Broken resource"),
     "Course: " + [levelLabels[level], subject, board.name].join(" · "),
     "Section: " + sectionName,
     "Page: " + page,
     ...(item ? ["Document or sitting: " + item.replace(/\n/g, " ")] : []),
+    ...(key ? ["Archive reference: " + key] : []),
+    ...(key && file && validPaperDocument(file) ? ["File: " + file] : []),
     "", detail,
   ].join("\n");
   try {

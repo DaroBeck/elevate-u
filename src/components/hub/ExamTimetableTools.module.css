@@ -1,0 +1,47 @@
+.timetable {
+  display: none;
+}
+@media print {
+  :global(body[data-elevateu-print-exams]) > :not(.timetable) {
+    display: none !important;
+  }
+  :global(body[data-elevateu-print-exams]):has(> .timetable) {
+    height: auto !important;
+    overflow: visible !important;
+    color: #10213c;
+    background: #fff;
+  }
+  :global(body[data-elevateu-print-exams]) > .timetable {
+    display: block !important;
+    padding: .2in;
+    background: #fff;
+    color: #10213c;
+    font: 11pt/1.45 system-ui, sans-serif;
+  }
+  .timetable .brand {
+    color: #29456a;
+    font-weight: 700;
+  }
+  .timetable h1 {
+    font-size: 22pt;
+    font-weight: 800;
+    margin-bottom: .08in;
+  }
+  .timetable table {
+    width: 100%;
+    margin-top: .2in;
+    border-collapse: collapse;
+  }
+  .timetable thead {
+    display: table-header-group;
+  }
+  .timetable tr {
+    break-inside: avoid;
+  }
+  .timetable th, .timetable td {
+    border-bottom: 1px solid #9ca9bb;
+    padding: .08in .05in;
+    vertical-align: top;
+    text-align: left;
+  }
+}

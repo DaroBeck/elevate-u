@@ -1,10 +1,13 @@
 "use client";
 
-import { ArrowUpRight, Check, ChevronDown, Clock3, FileText, Link2, Search, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Clock3, FileText, Flag, Link2, Search, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
-import { checklistChange, checklistSnapshot, markPaperManually, paperAttemptKey, storeAutomaticCompletions } from "@/lib/paperChecklist";
+import { checklistChange, checklistSnapshot, markPaperManually, notifyChecklistChanged, paperAttemptKey, paperScoresKey, rememberDeskPapers, rememberPaperScoreLabels, storeAutomaticCompletions, storePaperScoreLabel } from "@/lib/paperChecklist";
+import { PaperReviewDialog } from "@/components/study/PaperReviewDialog";
+import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
+import { ReportResource } from "@/components/subjects/ReportResource";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { recordStudyVisit } from "@/components/study/studyStorage";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -56,16 +59,36 @@ export function PastPapersView({
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
   const [checklistFeedback, setChecklistFeedback] = useState("");
   const [activePaper, setActivePaper] = useState<PastPaper | null>(null);
+  const [reviewPaper, setReviewPaper] = useState<PastPaper | null>(null);
+  const [reportPaper, setReportPaper] = useState<PastPaper | null>(null);
+  const reportDialog = useRef<HTMLDialogElement>(null);
+  const reportHeading = useId();
+  const [reportLevel, reportSubject, reportBoard] = storageKey.split("/");
+  const reportTarget = studySubject ? { level: reportLevel, subject: reportSubject, board: reportBoard, section: "past-papers" } : undefined;
+  useEffect(() => {
+    const dialog = reportDialog.current;
+    if (reportPaper && dialog && !dialog.open) dialog.showModal();
+  }, [reportPaper]);
+  const paperReport = reportTarget && reportPaper && (
+    <dialog ref={reportDialog} aria-labelledby={reportHeading} onClose={() => setReportPaper(null)}
+      className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-lg overflow-auto rounded-2xl border border-[var(--surface-border-strong)] bg-primary-light p-4 text-foreground backdrop:bg-black/70 sm:p-5">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 id={reportHeading} className="text-base font-bold">Report a missing or broken resource</h2>
+        <button type="button" aria-label="Close resource report" className="grid size-11 shrink-0 place-items-center rounded-lg border border-[var(--surface-border)]" onClick={() => reportDialog.current?.close()}><X className="size-4" aria-hidden="true" /></button>
+      </div>
+      <ReportResource key={pastPaperKey(reportPaper)} target={{...reportTarget, level:reportPaper.qualificationLevel??reportTarget.level, paperKey:pastPaperKey(reportPaper)}} initialItem={paperReportLabel(reportPaper)} documents={paperDocuments(reportPaper)} inline />
+    </dialog>
+  );
   // `scores` = current (possibly-unsaved) values; `saved` = what's persisted.
   const [scores, setScores] = useState<Scores>({});
   const [saved, setSaved] = useState<Scores>({});
 
-  const lsKey = `elevateu:pastpapers:${storageKey}`;
+  const lsKey = paperScoresKey(storageKey);
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(lsKey);
-      const parsed = raw ? (JSON.parse(raw) as Scores) : {};
+      const parsed: Scores = raw ? JSON.parse(raw) ?? {} : {};
       /* eslint-disable react-hooks/set-state-in-effect -- hydrating saved scores from localStorage on mount */
       setScores(parsed);
       setSaved(parsed);
@@ -78,6 +101,8 @@ export function PastPapersView({
   const archivePapers = data?.papers;
   useEffect(() => {
     if (!archivePapers?.length) return;
+    rememberDeskPapers(storageKey, archivePapers);
+    rememberPaperScoreLabels(storageKey, archivePapers, saved);
     let timer: number | undefined;
     function refresh() {
       window.clearTimeout(timer);
@@ -197,7 +222,10 @@ export function PastPapersView({
       setChecklistFeedback("This browser couldn’t save your score.");
       return;
     }
+    storePaperScoreLabel(storageKey, paper, true);
     setSaved(next);
+    if (writtenPaper(paper)) setReviewPaper(paper);
+    notifyChecklistChanged();
     setChecklistFeedback("");
   }
 
@@ -216,7 +244,9 @@ export function PastPapersView({
       delete inputs[key];
       return inputs;
     });
+    storePaperScoreLabel(storageKey, paper, false);
     setSaved(next);
+    notifyChecklistChanged();
     setChecklistFeedback("");
   }
 
@@ -285,8 +315,10 @@ export function PastPapersView({
     onToggleDone: toggleDone,
     onScore: setScore,
     onSave: saveScore,
+    onReview: setReviewPaper,
     onRemove: removeScore,
     onSit: pilot ? setActivePaper : undefined,
+    onReport: reportTarget ? setReportPaper : undefined,
     showQualifications: combinedLevel,
   };
 
@@ -442,6 +474,13 @@ export function PastPapersView({
         </div>
 
         {checklistStatus}
+      {paperReport}
+      {reviewPaper && <PaperReviewDialog source={{
+        title: [reviewPaper.title, reviewPaper.session, reviewPaper.code].filter(Boolean).join(" · "),
+        subject: studySubject?.name ?? "",
+        href: studySubject ? studySubject.path + "/past-papers" : undefined,
+        paperUrl: reviewPaper.questionPaper,
+      }} close={() => setReviewPaper(null)} />}
         {archiveResult.length > 0 ? (
           <PaperGroups papers={archiveResult} order={filters.order} {...groupProps} />
         ) : (
@@ -458,6 +497,13 @@ export function PastPapersView({
     <div className="mt-6">
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">{search}{hideCompletedControl}</div>
       {checklistStatus}
+      {paperReport}
+      {reviewPaper && <PaperReviewDialog source={{
+        title: [reviewPaper.title, reviewPaper.session, reviewPaper.code].filter(Boolean).join(" · "),
+        subject: studySubject?.name ?? "",
+        href: studySubject ? studySubject.path + "/past-papers" : undefined,
+        paperUrl: reviewPaper.questionPaper,
+      }} close={() => setReviewPaper(null)} />}
       <div className="flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-full border border-white/15 p-0.5 text-sm">
           <ToggleButton active={groupBy === "year"} onClick={() => setGroupBy("year")}>
@@ -581,12 +627,14 @@ type GroupProps = {
   order?: ArchiveFilters["order"];
   showQualifications?: boolean;
   onSit?: (paper: PastPaper) => void;
+  onReport?: (paper: PastPaper) => void;
   scores: Scores;
   saved: Scores;
   checked: ReadonlySet<string>;
   onToggleDone: (paper: PastPaper, done: boolean) => void;
   onScore: (paper: PastPaper, value: string) => void;
   onSave: (paper: PastPaper) => void;
+  onReview: (paper: PastPaper) => void;
   onRemove: (paper: PastPaper) => void;
 };
 
@@ -597,12 +645,14 @@ function PaperGroups({
   order = "newest",
   showQualifications,
   onSit,
+  onReport,
   scores,
   saved,
   checked,
   onToggleDone,
   onScore,
   onSave,
+  onReview,
   onRemove,
 }: GroupProps) {
   const groups = useMemo(() => {
@@ -648,7 +698,9 @@ function PaperGroups({
                     hasSaved={(saved[key] ?? "") !== ""}
                     onChange={(v) => onScore(paper, v)}
                     onSave={() => onSave(paper)}
+                    onReview={writtenPaper(paper) ? () => onReview(paper) : undefined}
                     onRemove={() => onRemove(paper)}
+                    onReport={onReport ? () => onReport(paper) : undefined}
                     onSit={onSit && writtenPaper(paper) ? () => onSit(paper) : undefined}
                   />
                 );
@@ -661,10 +713,10 @@ function PaperGroups({
   );
 }
 
-const action = "inline-flex min-h-10 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
+const action = "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
 
 function PaperRow({
-  paper, done, onToggleDone, showYear, showQualification, value, dirty, hasSaved, onChange, onSave, onRemove, onSit,
+  paper, done, onToggleDone, showYear, showQualification, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
 }: {
   paper: PastPaper;
   done: boolean;
@@ -677,7 +729,9 @@ function PaperRow({
   onChange: (value: string) => void;
   onSave: () => void;
   onRemove: () => void;
+  onReview?: () => void;
   onSit?: () => void;
+  onReport?: () => void;
 }) {
   const num = value.trim() === "" ? NaN : Number(value);
   const canSave = Number.isFinite(num) && num >= 0 && (paper.maxMarks === undefined || num <= paper.maxMarks);
@@ -723,6 +777,10 @@ function PaperRow({
               <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit paper"}
             </button>
           )}
+          {onReport && <button type="button" onClick={onReport} className={action + " text-secondary"}
+            aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
+            <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
+          </button>}
           <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (dirty && canSave) onSave(); }}
             className="col-span-2 flex min-h-10 min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 rounded-md border border-[var(--surface-border)] px-2 py-0.5 text-xs">
             <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary">
@@ -742,6 +800,8 @@ function PaperRow({
               <X className="size-3.5" aria-hidden="true" />
             </button>}
           </form>
+          {hasSaved && onReview && <button type="button" onClick={onReview} className={action}
+            aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
         </div>
       </div>
     </li>
