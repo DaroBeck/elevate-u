@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Play, Plus, Sprout, Sun, type LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, CalendarCheck, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Play, Plus, Sprout, Sun, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { activityOverview, activityYear, dayKey, formatStudyTime } from "@/lib/hubActivity";
@@ -11,6 +11,7 @@ import { addStudySubject, useStudy } from "@/components/study/studyStorage";
 import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
 import { RevisionGuide, WeeklyGoal } from "./RevisionGuide";
+import { ExamRunway, RunwayTeaser } from "./ExamRunway";
 import { FocusTimer } from "./FocusTimer";
 import { StudyPlanner, usePlannerEntries } from "./StudyPlanner";
 import { useSubjectPaperProgress } from "./paperProgressStorage";
@@ -19,7 +20,7 @@ import { dayAt, type PlannerEntry } from "@/lib/studyPlanner";
 
 const sections = [
   ["today", "Today", Sun], ["subjects", "My Subjects", BookOpen], ["practice", "Practice", Pencil],
-  ["plan", "Plan", CalendarDays], ["papers", "Papers", FileText], ["cards", "Flashcards", Layers],
+  ["plan", "Plan", CalendarDays], ["exams", "Exams", CalendarCheck], ["papers", "Papers", FileText], ["cards", "Flashcards", Layers],
   ["mistakes", "Mistake Bank", NotebookPen], ["progress", "Progress", BarChart3], ["garden", "Garden", Sprout],
   ["lab", "Lab", FlaskConical],
 ] as const;
@@ -159,6 +160,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const paperProgress = useSubjectPaperProgress(subjects);
   const planned = subjects.map(s => ({ key:s.path, label:`${s.name} · ${s.board}` }));
   const latest = workspace.recent[0];
+  const today = browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now);
   const due = workspace.mistakes.filter(m => mistakeIsDue(m, now)).length;
   const hour = new Date(now).getHours();
   const greeting = browserTime === undefined ? "Welcome back" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
@@ -208,6 +210,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 <p className="mt-3 text-sm text-secondary">Add a subject to go straight to the right course and exam board.</p>}
                 <Link className="hub-link mt-3" href={pinHref}><Plus className="size-4" aria-hidden="true" /> Add a subject</Link>
               </section>
+              <RunwayTeaser userId={userId} subjects={subjects} today={today} />
               <RevisionGuide subjects={subjects} visits={workspace.recent} due={due} entries={entries} now={now} />
               <p className="px-1 text-sm italic text-secondary">“{prompts[browserTime === undefined ? 0 : new Date(now).getDay()]}”</p>
               {browserTime !== undefined ? <WeekPlan now={now} entries={entries} /> : <section className="hub-card p-4 sm:p-5"><h2 className="font-bold">This week</h2></section>}
@@ -238,6 +241,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
             <MySubjects embedded />
           </>}
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} onAdd={() => router.push(pinHref)} />}
+          {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} />}
           {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {current === "mistakes" && <><HHeading title="Mistake Bank" description="Save tricky questions and come back to them. Your notes stay in this browser." /><MistakeBank /></>}
           {current === "progress" && <><HHeading title="Progress" description="See which papers you’ve completed, saved scores, and study time on this browser." />

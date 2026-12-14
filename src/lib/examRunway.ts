@@ -1,0 +1,58 @@
+import { dateKey, dayAt, type PlannerEntry } from "./studyPlanner";
+
+export const examPrep = [
+  ["topics","Check the topics and paper format"],
+  ["practice","Sit a timed practice paper"],
+  ["mistakes","Review mistakes and weak topics"],
+  ["kit","Check your start time, venue and equipment"],
+] as const;
+export type Exam = { id:string; title:string; date:string; time?:string; subjectPath?:string; done:string[]; detailsEdited?:boolean };
+export type BoardExam = { id:string; title:string; date:string; session:"AM"|"PM"; subjectPath:string; codes:string[]; source:string; optional?:boolean };
+export type Runway = { manual:Exam[]; overrides:Exam[]; hidden:string[]; selected:string[]; auto:boolean };
+export const emptyRunway:Runway = {manual:[],overrides:[],hidden:[],selected:[],auto:true};
+const timePattern=/^([01]\d|2[0-3]):[0-5]\d$/;
+const subjectPattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const idPattern=/^[a-zA-Z0-9-]{1,120}$/;
+export function validExamDate(date:string) {
+  return /^20\d{2}-\d{2}-\d{2}$/.test(date) && Number.isFinite(+dayAt(date)) && dateKey(dayAt(date))===date;
+}
+export function cleanExam(value: unknown): Exam | undefined {
+  if(!value || typeof value!=="object") return;
+  const v=value as Partial<Exam>;
+  if(typeof v.id!=="string" || !idPattern.test(v.id) || typeof v.title!=="string" || !v.title.trim() || v.title.length>100 ||
+     typeof v.date!=="string" || !validExamDate(v.date) || (v.time && !timePattern.test(v.time))) return;
+  return {id:v.id,title:v.title.trim(),date:v.date,time:v.time||undefined,subjectPath:typeof v.subjectPath==="string"&&subjectPattern.test(v.subjectPath)?v.subjectPath:undefined,
+    detailsEdited:v.detailsEdited===true,done:examPrep.flatMap(([key])=>Array.isArray(v.done)&&v.done.includes(key)?[key]:[])};
+}
+export function parseRunway(raw:string|null):Runway {
+  try{
+    const v=JSON.parse(raw??"null");
+    if(!v || typeof v!=="object") return emptyRunway;
+    const exams=(list:unknown)=>Array.isArray(list)?list.slice(0,250).flatMap(x=>{const exam=cleanExam(x);return exam?[exam]:[]}):[];
+    const ids=(list:unknown)=>Array.isArray(list)?list.slice(0,400).filter((s:unknown)=>typeof s==="string"&&idPattern.test(s)):[];
+    return {manual:exams(v.manual),overrides:exams(v.overrides),hidden:ids(v.hidden),selected:ids(v.selected),auto:v.auto!==false};
+  }catch{return emptyRunway;}
+}
+export function nominalBoardTime(exam:BoardExam) {
+  return exam.session==="AM"?"09:00":"13:30";
+}
+export function mergeRunway(state:Runway, rows:readonly BoardExam[], savedPaths:readonly string[]) {
+  const paths=new Set(savedPaths), hidden=new Set(state.hidden), selected=new Set(state.selected), overrides=new Map(state.overrides.map(x=>[x.id,x]));
+  const manual=state.manual.map(exam=>({exam,official:undefined as BoardExam|undefined}));
+  const automatic=state.auto?rows.filter(row=>paths.has(row.subjectPath)&&!hidden.has(row.id)&&(!row.optional||selected.has(row.id))).map(row=>{
+    const edit=overrides.get(row.id);
+    return {exam:edit?.detailsEdited?edit:{id:row.id,title:row.title,date:row.date,subjectPath:row.subjectPath,done:edit?.done??[]},official:row};
+  }):[];
+  return [...manual,...automatic].sort((a,b)=>(a.exam.date+(a.exam.time??(a.official?nominalBoardTime(a.official):""))).localeCompare(b.exam.date+(b.exam.time??(b.official?nominalBoardTime(b.official):""))) || a.exam.title.localeCompare(b.exam.title));
+}
+function dayNumber(iso:string){return Date.parse(iso+"T12:00:00Z") / 86_400_000;}
+export function examDaysLeft(date:string,today:string){return dayNumber(date)-dayNumber(today);}
+export function finalWeek(exam:Exam,today:string,time="17:00") {
+  if(!validExamDate(exam.date)||!validExamDate(today)||!timePattern.test(time))return [];
+  const last=dayAt(exam.date);
+  const tasks=[[7,"Check the paper format and write down your priorities",25],[5,"Try timed past-paper questions",45],[3,"Mark your work and retry mistakes",30],[1,"Do light recall and check your exam kit",20]] as const;
+  return tasks.flatMap(([days,task,duration]):Omit<PlannerEntry,"id">[]=>{
+    const date=dateKey(new Date(last.getFullYear(),last.getMonth(),last.getDate()-days));
+    return date<today?[]:[{date,time,duration,title:`${exam.title}: ${task}`.slice(0,100),subjectKey:exam.subjectPath}];
+  });
+}

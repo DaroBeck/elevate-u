@@ -29,6 +29,18 @@ export function usePlannerEntries(userId:string) {
   const read=useCallback(()=>snapshot(key),[key]);
   return useSyncExternalStore(subscribe,read,()=>empty);
 }
+export function addPrepSessions(userId:string, drafts: readonly Omit<PlannerEntry,"id">[], now:number){
+  try {
+    const existing=snapshot(storageKey(userId));
+    const available=drafts.filter(slot=>+new Date(slot.date+"T"+slot.time)>now && !existing.some(entry=>slotsOverlap(slot,entry)));
+    const valid=parsePlanner(JSON.stringify(available.map(slot=>({...slot,id:crypto.randomUUID()}))));
+    if(valid.length){
+      localStorage.setItem(storageKey(userId),JSON.stringify([...existing,...valid]));
+      window.dispatchEvent(new Event(changed));
+    }
+    return valid.length;
+  }catch{return -1;}
+}
 const frame="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]";
 const control="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-3 text-sm font-semibold text-foreground hover:bg-[var(--surface-strong)]";
 const primary="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-accent px-3 text-sm font-semibold text-white hover:bg-accent/90";
