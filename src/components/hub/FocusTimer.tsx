@@ -35,6 +35,22 @@ function write(id:string, clock:FocusClock) {
   window.dispatchEvent(new Event(event));
 }
 
+export function quickFocus(userId:string,minutes:10|25|45,start=false) {
+  const saved=read(userId);
+  if(saved.run && (saved.run.deadline===null || timeLeft(saved.run,Date.now())>0)) return "busy";
+  if(!start)return "ready";
+  const now=Date.now();
+  const expired=finishFocus(saved,now);
+  if(expired.activity&&!saveHubActivity(expired.activity))return "unavailable";
+  try {
+    const next=startFocus({...expired.state,mode:"sprint",sprint:minutes},"focus:"+crypto.randomUUID(),now);
+    localStorage.setItem(storageKey(userId),JSON.stringify(next));
+    fallback.delete(userId);
+    window.dispatchEvent(new Event(event));
+    return "started";
+  } catch {return "unavailable";}
+}
+
 export function FocusTimer({userId}:{userId:string}) {
   const snapshot=useCallback(()=>read(userId),[userId]);
   const clock=useSyncExternalStore(subscribe,snapshot,()=>initialClock);

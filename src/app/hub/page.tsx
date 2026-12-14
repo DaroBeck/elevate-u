@@ -26,5 +26,5 @@ export default async function HubPage({searchParams}: {searchParams: Promise<Rec
   const updatedAt = user?.publicMetadata?.subjectsUpdatedAt;
   const status = subjectChangeStatus(typeof updatedAt === "number" ? updatedAt : undefined);
   return <StudentHub userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
-    view={typeof params.view === "string" ? params.view : undefined} initialDay={initialDay} serverTime={serverTime} accountChangeAt={status.locked ? status.nextChangeAt ?? undefined : undefined} />;
+    view={typeof params.view === "string" ? params.view : undefined} initialDay={initialDay} initialReview={typeof params.review==="string"&&/^[a-zA-Z0-9-]{1,80}$/.test(params.review)?params.review:undefined} serverTime={serverTime} accountChangeAt={status.locked ? status.nextChangeAt ?? undefined : undefined} />;
 }

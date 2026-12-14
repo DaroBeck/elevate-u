@@ -50,6 +50,10 @@ function dateAndTime({exam,official}:Matched) {
   return `${headingDate(exam.date)} · Time not set`;
 }
 function matching(state:Runway, subjects:readonly StudySubject[]) { return mergeRunway(state,rows,subjects.map(s=>s.path)); }
+export function useQuickRunway(userId:string, subjects:readonly StudySubject[]) {
+  const state=useRunway(userId);
+  return {runway:matching(state,subjects),confidence:state.confidence};
+}
 export function RunwayTeaser({userId,subjects,today}:{userId:string;subjects:readonly StudySubject[];today:string}) {
   const state=useRunway(userId);
   const next=matching(state,subjects).find(r=>r.exam.date>=today);

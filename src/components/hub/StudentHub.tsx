@@ -10,8 +10,10 @@ import { mistakeIsDue, studyResumeHref, type StudySubject } from "@/lib/studyWor
 import { addStudySubject, useStudy } from "@/components/study/studyStorage";
 import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
-import { RevisionGuide, WeeklyGoal } from "./RevisionGuide";
+import { WeeklyGoal } from "./RevisionGuide";
 import { ExamRunway, RunwayTeaser } from "./ExamRunway";
+import { QuickRevision } from "./QuickRevision";
+import { PaperScoreTrends } from "./PaperScoreTrends";
 import { FocusTimer } from "./FocusTimer";
 import { StudyPlanner, usePlannerEntries } from "./StudyPlanner";
 import { useSubjectPaperProgress } from "./paperProgressStorage";
@@ -140,7 +142,7 @@ function SubjectLinks({ view, subjects, progress, onAdd }: { view: "practice" | 
   </section>;
 }
 
-export function StudentHub({ firstName, userId, accountSubjects, view, initialDay, serverTime, accountChangeAt }: { firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; serverTime: number; accountChangeAt?: number }) {
+export function StudentHub({ firstName, userId, accountSubjects, view, initialDay, initialReview, serverTime, accountChangeAt }: { firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; serverTime: number; accountChangeAt?: number }) {
   const router = useRouter();
   const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
   const workspace = useStudy();
@@ -212,7 +214,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 <Link className="hub-link mt-3" href={pinHref}><Plus className="size-4" aria-hidden="true" /> Add a subject</Link>
               </section>
               <RunwayTeaser userId={userId} subjects={subjects} today={today} />
-              <RevisionGuide subjects={subjects} visits={workspace.recent} due={due} entries={entries} now={now} />
+              <QuickRevision userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} />
               <p className="px-1 text-sm italic text-secondary">“{prompts[browserTime === undefined ? 0 : new Date(now).getDay()]}”</p>
               {browserTime !== undefined ? <WeekPlan now={now} entries={entries} /> : <section className="hub-card p-4 sm:p-5"><h2 className="font-bold">This week</h2></section>}
               {workspace.recent.length > 1 && <section className="hub-card p-4 sm:p-5"><h2 className="mb-2 font-bold">Recently opened</h2><ul className="divide-y divide-[var(--surface-border)]">
@@ -244,9 +246,9 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} onAdd={() => router.push(pinHref)} />}
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} />}
           {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
-          {current === "mistakes" && <><HHeading title="Mistake Bank" description="Save tricky questions and come back to them. Your notes stay in this browser." /><MistakeBank /></>}
+          {current === "mistakes" && <><HHeading title="Mistake Bank" description="Save tricky questions and come back to them. Your notes stay in this browser." /><MistakeBank key={initialReview??"all"} initialReview={initialReview} /></>}
           {current === "progress" && <><HHeading title="Progress" description="See which papers you’ve completed, saved scores, and study time on this browser." />
-            <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /></div>
+            <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} progress={paperProgress} /></div>
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
             <section className="hub-card mt-4 p-4 sm:p-6"><h3 className="font-bold">Study time this week</h3>
               <ul className="mt-4 space-y-2">{(browserTime === undefined ? [] : stats.days).map(day => <li key={day.key} className="grid grid-cols-[3.3rem_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs"><span>{day.date.toLocaleDateString("en-GB",{weekday:"short"})}</span><span className="h-3 overflow-hidden rounded-full bg-[var(--surface-strong)]"><span className="block h-full rounded-full bg-accent/80" style={{width:`${day.seconds/max*100}%`}} /></span><strong className="text-right">{formatStudyTime(day.seconds)}</strong></li>)}</ul>

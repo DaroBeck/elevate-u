@@ -1,0 +1,1268 @@
+{
+  "gcse/biology/aqa": {
+    "2025|June 2025|Paper 1|Paper 1 · Foundation|8461/1F|Foundation|": {
+      "kind": "notional",
+      "source": "https://www.aqa.org.uk/files/276a73e7-66d8-46aa-8497-59bdb6d8d5a4/ae1e25e87bcd136c90d5db0577ff92ffce552c7b.pdf#page=9",
+      "max": 100,
+      "thresholds": [
+        [
+          "5",
+          72
+        ],
+        [
+          "4",
+          63
+        ],
+        [
+          "3",
+          45
+        ],
+        [
+          "2",
+          28
+        ],
+        [
+          "1",
+          11
+        ]
+      ]
+    },
+    "2025|June 2025|Paper 1|Paper 1 · Higher|8461/1H|Higher|": {
+      "kind": "notional",
+      "source": "https://www.aqa.org.uk/files/276a73e7-66d8-46aa-8497-59bdb6d8d5a4/ae1e25e87bcd136c90d5db0577ff92ffce552c7b.pdf#page=9",
+      "max": 100,
+      "thresholds": [
+        [
+          "9",
+          72
+        ],
+        [
+          "8",
+          65
+        ],
+        [
+          "7",
+          59
+        ],
+        [
+          "6",
+          49
+        ],
+        [
+          "5",
+          40
+        ],
+        [
+          "4",
+          31
+        ],
+        [
+          "3",
+          26
+        ]
+      ]
+    },
+    "2025|June 2025|Paper 2|Paper 2 · Foundation|8461/2F|Foundation|": {
+      "kind": "notional",
+      "source": "https://www.aqa.org.uk/files/276a73e7-66d8-46aa-8497-59bdb6d8d5a4/ae1e25e87bcd136c90d5db0577ff92ffce552c7b.pdf#page=10",
+      "max": 100,
+      "thresholds": [
+        [
+          "5",
+          68
+        ],
+        [
+          "4",
+          58
+        ],
+        [
+          "3",
+          41
+        ],
+        [
+          "2",
+          24
+        ],
+        [
+          "1",
+          8
+        ]
+      ]
+    },
+    "2025|June 2025|Paper 2|Paper 2 · Higher|8461/2H|Higher|": {
+      "kind": "notional",
+      "source": "https://www.aqa.org.uk/files/276a73e7-66d8-46aa-8497-59bdb6d8d5a4/ae1e25e87bcd136c90d5db0577ff92ffce552c7b.pdf#page=10",
+      "max": 100,
+      "thresholds": [
+        [
+          "9",
+          69
+        ],
+        [
+          "8",
+          61
+        ],
+        [
+          "7",
+          54
+        ],
+        [
+          "6",
+          44
+        ],
+        [
+          "5",
+          34
+        ],
+        [
+          "4",
+          25
+        ],
+        [
+          "3",
+          20
+        ]
+      ]
+    }
+  },
+  "gcse/mathematics/edexcel": {
+    "2025|June 2025|Paper 1|Paper 1 · Non-calculator · Foundation|1MA1/1F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2025-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          57
+        ],
+        [
+          "4",
+          47
+        ],
+        [
+          "3",
+          34
+        ],
+        [
+          "2",
+          21
+        ],
+        [
+          "1",
+          9
+        ]
+      ]
+    },
+    "2025|June 2025|Paper 1|Paper 1 · Non-calculator · Higher|1MA1/1H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2025-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          70
+        ],
+        [
+          "8",
+          60
+        ],
+        [
+          "7",
+          50
+        ],
+        [
+          "6",
+          38
+        ],
+        [
+          "5",
+          27
+        ],
+        [
+          "4",
+          16
+        ],
+        [
+          "3",
+          10
+        ]
+      ]
+    },
+    "2025|June 2025|Paper 2|Paper 2 · Calculator · Foundation|1MA1/2F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2025-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          58
+        ],
+        [
+          "4",
+          49
+        ],
+        [
+          "3",
+          36
+        ],
+        [
+          "2",
+          23
+        ],
+        [
+          "1",
+          10
+        ]
+      ]
+    },
+    "2025|June 2025|Paper 2|Paper 2 · Calculator · Higher|1MA1/2H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2025-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          75
+        ],
+        [
+          "8",
+          64
+        ],
+        [
+          "7",
+          54
+        ],
+        [
+          "6",
+          42
+        ],
+        [
+          "5",
+          30
+        ],
+        [
+          "4",
+          19
+        ],
+        [
+          "3",
+          13
+        ]
+      ]
+    },
+    "2025|June 2025|Paper 3|Paper 3 · Calculator · Foundation|1MA1/3F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2025-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          60
+        ],
+        [
+          "4",
+          48
+        ],
+        [
+          "3",
+          35
+        ],
+        [
+          "2",
+          22
+        ],
+        [
+          "1",
+          10
+        ]
+      ]
+    },
+    "2025|June 2025|Paper 3|Paper 3 · Calculator · Higher|1MA1/3H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2025-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          72
+        ],
+        [
+          "8",
+          62
+        ],
+        [
+          "7",
+          52
+        ],
+        [
+          "6",
+          40
+        ],
+        [
+          "5",
+          29
+        ],
+        [
+          "4",
+          18
+        ],
+        [
+          "3",
+          12
+        ]
+      ]
+    },
+    "2025|November 2025|Paper 1|Paper 1 · Non-calculator · Foundation|1MA1/1F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2025-notional-component-gcse.pdf#page=7",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          58
+        ],
+        [
+          "4",
+          47
+        ],
+        [
+          "3",
+          34
+        ],
+        [
+          "2",
+          22
+        ],
+        [
+          "1",
+          10
+        ]
+      ]
+    },
+    "2025|November 2025|Paper 1|Paper 1 · Non-calculator · Higher|1MA1/1H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2025-notional-component-gcse.pdf#page=7",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          71
+        ],
+        [
+          "8",
+          60
+        ],
+        [
+          "7",
+          50
+        ],
+        [
+          "6",
+          39
+        ],
+        [
+          "5",
+          28
+        ],
+        [
+          "4",
+          17
+        ],
+        [
+          "3",
+          11
+        ]
+      ]
+    },
+    "2025|November 2025|Paper 2|Paper 2 · Calculator · Foundation|1MA1/2F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2025-notional-component-gcse.pdf#page=7",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          56
+        ],
+        [
+          "4",
+          46
+        ],
+        [
+          "3",
+          33
+        ],
+        [
+          "2",
+          21
+        ],
+        [
+          "1",
+          9
+        ]
+      ]
+    },
+    "2025|November 2025|Paper 2|Paper 2 · Calculator · Higher|1MA1/2H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2025-notional-component-gcse.pdf#page=7",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          69
+        ],
+        [
+          "8",
+          59
+        ],
+        [
+          "7",
+          49
+        ],
+        [
+          "6",
+          37
+        ],
+        [
+          "5",
+          26
+        ],
+        [
+          "4",
+          15
+        ],
+        [
+          "3",
+          9
+        ]
+      ]
+    },
+    "2025|November 2025|Paper 3|Paper 3 · Calculator · Foundation|1MA1/3F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2025-notional-component-gcse.pdf#page=7",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          60
+        ],
+        [
+          "4",
+          50
+        ],
+        [
+          "3",
+          36
+        ],
+        [
+          "2",
+          23
+        ],
+        [
+          "1",
+          10
+        ]
+      ]
+    },
+    "2025|November 2025|Paper 3|Paper 3 · Calculator · Higher|1MA1/3H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2025-notional-component-gcse.pdf#page=7",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          71
+        ],
+        [
+          "8",
+          62
+        ],
+        [
+          "7",
+          54
+        ],
+        [
+          "6",
+          42
+        ],
+        [
+          "5",
+          30
+        ],
+        [
+          "4",
+          19
+        ],
+        [
+          "3",
+          13
+        ]
+      ]
+    },
+    "2024|June 2024|Paper 1|Paper 1 · Non-calculator · Foundation|1MA1/1F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2024-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          57
+        ],
+        [
+          "4",
+          46
+        ],
+        [
+          "3",
+          33
+        ],
+        [
+          "2",
+          21
+        ],
+        [
+          "1",
+          9
+        ]
+      ]
+    },
+    "2024|June 2024|Paper 1|Paper 1 · Non-calculator · Higher|1MA1/1H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2024-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          65
+        ],
+        [
+          "8",
+          55
+        ],
+        [
+          "7",
+          45
+        ],
+        [
+          "6",
+          34
+        ],
+        [
+          "5",
+          24
+        ],
+        [
+          "4",
+          14
+        ],
+        [
+          "3",
+          9
+        ]
+      ]
+    },
+    "2024|June 2024|Paper 2|Paper 2 · Calculator · Foundation|1MA1/2F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2024-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          58
+        ],
+        [
+          "4",
+          47
+        ],
+        [
+          "3",
+          34
+        ],
+        [
+          "2",
+          21
+        ],
+        [
+          "1",
+          9
+        ]
+      ]
+    },
+    "2024|June 2024|Paper 2|Paper 2 · Calculator · Higher|1MA1/2H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2024-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          65
+        ],
+        [
+          "8",
+          54
+        ],
+        [
+          "7",
+          44
+        ],
+        [
+          "6",
+          34
+        ],
+        [
+          "5",
+          24
+        ],
+        [
+          "4",
+          14
+        ],
+        [
+          "3",
+          9
+        ]
+      ]
+    },
+    "2024|June 2024|Paper 3|Paper 3 · Calculator · Foundation|1MA1/3F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2024-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          60
+        ],
+        [
+          "4",
+          49
+        ],
+        [
+          "3",
+          35
+        ],
+        [
+          "2",
+          22
+        ],
+        [
+          "1",
+          9
+        ]
+      ]
+    },
+    "2024|June 2024|Paper 3|Paper 3 · Calculator · Higher|1MA1/3H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2024-notional-component-gcse.pdf#page=17",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          67
+        ],
+        [
+          "8",
+          57
+        ],
+        [
+          "7",
+          48
+        ],
+        [
+          "6",
+          36
+        ],
+        [
+          "5",
+          25
+        ],
+        [
+          "4",
+          14
+        ],
+        [
+          "3",
+          8
+        ]
+      ]
+    },
+    "2024|November 2024|Paper 1|Paper 1 · Non-calculator · Foundation|1MA1/1F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2024-notional-component-gcse.pdf#page=6",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          58
+        ],
+        [
+          "4",
+          47
+        ],
+        [
+          "3",
+          34
+        ],
+        [
+          "2",
+          22
+        ],
+        [
+          "1",
+          10
+        ]
+      ]
+    },
+    "2024|November 2024|Paper 1|Paper 1 · Non-calculator · Higher|1MA1/1H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2024-notional-component-gcse.pdf#page=6",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          67
+        ],
+        [
+          "8",
+          57
+        ],
+        [
+          "7",
+          47
+        ],
+        [
+          "6",
+          36
+        ],
+        [
+          "5",
+          25
+        ],
+        [
+          "4",
+          15
+        ],
+        [
+          "3",
+          10
+        ]
+      ]
+    },
+    "2024|November 2024|Paper 2|Paper 2 · Calculator · Foundation|1MA1/2F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2024-notional-component-gcse.pdf#page=6",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          58
+        ],
+        [
+          "4",
+          46
+        ],
+        [
+          "3",
+          33
+        ],
+        [
+          "2",
+          21
+        ],
+        [
+          "1",
+          9
+        ]
+      ]
+    },
+    "2024|November 2024|Paper 2|Paper 2 · Calculator · Higher|1MA1/2H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2024-notional-component-gcse.pdf#page=6",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          67
+        ],
+        [
+          "8",
+          56
+        ],
+        [
+          "7",
+          46
+        ],
+        [
+          "6",
+          35
+        ],
+        [
+          "5",
+          24
+        ],
+        [
+          "4",
+          14
+        ],
+        [
+          "3",
+          9
+        ]
+      ]
+    },
+    "2024|November 2024|Paper 3|Paper 3 · Calculator · Foundation|1MA1/3F|Foundation|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2024-notional-component-gcse.pdf#page=6",
+      "max": 80,
+      "thresholds": [
+        [
+          "5",
+          58
+        ],
+        [
+          "4",
+          48
+        ],
+        [
+          "3",
+          35
+        ],
+        [
+          "2",
+          22
+        ],
+        [
+          "1",
+          10
+        ]
+      ]
+    },
+    "2024|November 2024|Paper 3|Paper 3 · Calculator · Higher|1MA1/3H|Higher|": {
+      "kind": "notional",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-november-2024-notional-component-gcse.pdf#page=6",
+      "max": 80,
+      "thresholds": [
+        [
+          "9",
+          66
+        ],
+        [
+          "8",
+          56
+        ],
+        [
+          "7",
+          47
+        ],
+        [
+          "6",
+          36
+        ],
+        [
+          "5",
+          25
+        ],
+        [
+          "4",
+          14
+        ],
+        [
+          "3",
+          8
+        ]
+      ]
+    }
+  },
+  "level-3/additional-maths/ocr": {
+    "2025|June 2025|Paper 1|Additional Mathematics|6993/01||": {
+      "kind": "qualification",
+      "source": "https://www.ocr.org.uk/Images/739510-core-maths-extended-project-and-fsmq-grade-boundaries-june-2025.pdf",
+      "max": 100,
+      "thresholds": [
+        [
+          "A",
+          67
+        ],
+        [
+          "B",
+          60
+        ],
+        [
+          "C",
+          53
+        ],
+        [
+          "D",
+          47
+        ],
+        [
+          "E",
+          41
+        ]
+      ]
+    },
+    "2024|June 2024|Paper 1|Additional Mathematics|6993/01||": {
+      "kind": "qualification",
+      "source": "https://www.ocr.org.uk/Images/714688-core-maths-extended-project-and-fsmq-grade-boundaries-june-2024.pdf",
+      "max": 100,
+      "thresholds": [
+        [
+          "A",
+          76
+        ],
+        [
+          "B",
+          68
+        ],
+        [
+          "C",
+          60
+        ],
+        [
+          "D",
+          53
+        ],
+        [
+          "E",
+          46
+        ]
+      ]
+    },
+    "2023|June 2023|Paper 1|Additional Mathematics|6993/01||": {
+      "kind": "qualification",
+      "source": "https://www.ocr.org.uk/Images/690903-core-maths-extended-project-and-fsmq-grade-boundaries-june-2023.pdf",
+      "max": 100,
+      "thresholds": [
+        [
+          "A",
+          75
+        ],
+        [
+          "B",
+          67
+        ],
+        [
+          "C",
+          59
+        ],
+        [
+          "D",
+          52
+        ],
+        [
+          "E",
+          45
+        ]
+      ]
+    },
+    "2022|June 2022|Paper 1|Additional Mathematics|6993/01||": {
+      "kind": "qualification",
+      "source": "https://www.ocr.org.uk/Images/658476-core-maths-fsmq-and-extended-project-grade-boundaries-june-2022.pdf",
+      "max": 100,
+      "thresholds": [
+        [
+          "A",
+          74
+        ],
+        [
+          "B",
+          65
+        ],
+        [
+          "C",
+          56
+        ],
+        [
+          "D",
+          47
+        ],
+        [
+          "E",
+          39
+        ]
+      ]
+    },
+    "2019|June 2019|Paper 1|Additional Mathematics|6993/01||": {
+      "kind": "qualification",
+      "source": "https://www.ocr.org.uk/Images/552361-level-3-certificate-fsmq-extended-project-grade-boundaries-june-2019.pdf",
+      "max": 100,
+      "thresholds": [
+        [
+          "A",
+          71
+        ],
+        [
+          "B",
+          63
+        ],
+        [
+          "C",
+          55
+        ],
+        [
+          "D",
+          48
+        ],
+        [
+          "E",
+          41
+        ]
+      ]
+    }
+  },
+  "level-3/aea-mathematics/edexcel": {
+    "2025|June 2025|Paper 1|Paper 1 · Mathematics|9811/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/grade-boundaries-june-2025-advanced-extension-award.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          77
+        ],
+        [
+          "Merit",
+          54
+        ]
+      ]
+    },
+    "2024|June 2024|Paper 1|Paper 1 · Mathematics|9811/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/grade-boundaries-june-2024-advanced-extension-award.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          72
+        ],
+        [
+          "Merit",
+          48
+        ]
+      ]
+    },
+    "2023|June 2023|Paper 1|Paper 1 · Mathematics|9811/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/2306-aea-subject-grade-boundaries.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          65
+        ],
+        [
+          "Merit",
+          43
+        ]
+      ]
+    },
+    "2022|June 2022|Paper 1|Paper 1 · Mathematics|9811/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/2206-aea-subject-grade-boundaries.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          50
+        ],
+        [
+          "Merit",
+          33
+        ]
+      ]
+    },
+    "2020|October 2020|Paper 1|Paper 1 · Mathematics|9811/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/grade-boundaries-october-2020-aea.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          57
+        ],
+        [
+          "Merit",
+          37
+        ]
+      ]
+    },
+    "2019|June 2019|Paper 1|Paper 1 · Mathematics|9811/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1906%20AEA%20Grade%20Boundaries%20v1.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          70
+        ],
+        [
+          "Merit",
+          50
+        ]
+      ]
+    },
+    "2018|June 2018|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1806-aea-grade-boundaries1.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          70
+        ],
+        [
+          "Merit",
+          51
+        ]
+      ]
+    },
+    "2017|June 2017|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1706-aea-grade-boundaries-v1.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          82
+        ],
+        [
+          "Merit",
+          65
+        ]
+      ]
+    },
+    "2016|June 2016|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1606_AEA_Grade_Boundaries_Final.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          73
+        ],
+        [
+          "Merit",
+          55
+        ]
+      ]
+    },
+    "2015|June 2015|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1506-AEA-Grade-Boundaries.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          70
+        ],
+        [
+          "Merit",
+          54
+        ]
+      ]
+    },
+    "2014|June 2014|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1406_AEA_Grade_Boundaries.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          68
+        ],
+        [
+          "Merit",
+          48
+        ]
+      ]
+    },
+    "2013|June 2013|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/AEA-composite-1306.pdf#page=3",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          70
+        ],
+        [
+          "Merit",
+          51
+        ]
+      ]
+    },
+    "2012|June 2012|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1206-AEA-Grade-Boundaries.pdf#page=1",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          75
+        ],
+        [
+          "Merit",
+          56
+        ]
+      ]
+    },
+    "2011|June 2011|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1106-AEA-Grade-Boundaries.pdf#page=1",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          70
+        ],
+        [
+          "Merit",
+          50
+        ]
+      ]
+    },
+    "2010|June 2010|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/1006-AEA-Grade-Boundaries-(Home-and-Int).pdf#page=1",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          81
+        ],
+        [
+          "Merit",
+          63
+        ]
+      ]
+    },
+    "2009|June 2009|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/Advanced-Extension-Award/0906-AEA-Grade-Boundaries.pdf#page=1",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          69
+        ],
+        [
+          "Merit",
+          51
+        ]
+      ]
+    },
+    "2008|June 2008|Paper 1|Paper 1 · Mathematics|9801/01||": {
+      "kind": "qualification",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/333915_9801_Publication_AEA_Mathematics_rep_20080807_.pdf#page=9",
+      "max": 100,
+      "thresholds": [
+        [
+          "Distinction",
+          72
+        ],
+        [
+          "Merit",
+          54
+        ]
+      ]
+    }
+  }
+}

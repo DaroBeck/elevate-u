@@ -51,31 +51,32 @@ export function MistakeForm({ source, onSaved }: { source?: MistakeSource; onSav
   );
 }
 
-export function MistakeBank() {
+export function MistakeBank({initialReview}:{initialReview?:string}={}) {
   const { mistakes } = useStudy();
+  const [review,setReview]=useState(initialReview);
   const [filter, setFilter] = useState<"all" | "due">("all");
   const [now, setNow] = useState(() => Date.now());
   const [status, setStatus] = useState("");
   const due = mistakes.filter(m => mistakeIsDue(m, now)).length;
   const shown = mistakes
-    .filter(m => filter === "all" || mistakeIsDue(m, now))
+    .filter(m => (!review || m.id===review) && (filter === "all" || mistakeIsDue(m, now)))
     .sort((a, b) => Number(mistakeIsDue(b, now)) - Number(mistakeIsDue(a, now)) || a.dueAt - b.dueAt || b.createdAt - a.createdAt);
   return (
     <div className="mt-7 space-y-7">
       <details className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
         <summary className="min-h-9 cursor-pointer font-semibold">Add a mistake</summary>
-        <div className="mt-3"><MistakeForm onSaved={() => { setNow(Date.now()); setFilter("all"); }} /></div>
+        <div className="mt-3"><MistakeForm onSaved={() => { setNow(Date.now()); setReview(undefined); setFilter("all"); }} /></div>
       </details>
       <section aria-labelledby="mistake-list">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="mistake-list" className="text-lg font-bold">Your mistakes</h2>
+          <h2 id="mistake-list" className="text-lg font-bold">{review?"Selected retry":"Your mistakes"}</h2>
           <div className="flex gap-2 text-sm" role="group" aria-label="Filter mistakes">
-            <button type="button" aria-pressed={filter === "all"} className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 aria-pressed:bg-accent/15" onClick={() => { setNow(Date.now()); setFilter("all"); }}>All ({mistakes.length})</button>
-            <button type="button" aria-pressed={filter === "due"} className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 aria-pressed:bg-accent/15" onClick={() => { setNow(Date.now()); setFilter("due"); }}>Due ({due})</button>
+            <button type="button" aria-pressed={filter === "all"} className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 aria-pressed:bg-accent/15" onClick={() => { setNow(Date.now()); setReview(undefined); setFilter("all"); }}>All ({mistakes.length})</button>
+            <button type="button" aria-pressed={filter === "due"} className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 aria-pressed:bg-accent/15" onClick={() => { setNow(Date.now()); setReview(undefined); setFilter("due"); }}>Due ({due})</button>
           </div>
         </div>
         <p className="mt-2 text-sm text-secondary" aria-live="polite">{status}</p>
-        {!shown.length && <p className="mt-3 rounded-xl border border-[var(--surface-border)] p-4 text-sm text-secondary">{filter === "due" ? "Nothing due right now." : "Nothing saved yet. Add a mistake here or save one directly from a past paper."}</p>}
+        {!shown.length && <p className="mt-3 rounded-xl border border-[var(--surface-border)] p-4 text-sm text-secondary">{review ? "This retry is no longer saved. Choose All to see the rest." : filter === "due" ? "Nothing due right now." : "Nothing saved yet. Add a mistake here or save one directly from a past paper."}</p>}
         <ul className="mt-3 space-y-3">
           {shown.map(m => (
             <li key={m.id} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
