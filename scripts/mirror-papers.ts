@@ -61,7 +61,8 @@ function collectJobs(only?: string): Job[] {
 function keyFor(job: Job, ext: string): string {
   const hash = createHash("sha1").update(job.url).digest("hex").slice(0, 10);
   let name = decodeURIComponent(new URL(job.url).pathname.split("/").filter(Boolean).pop() ?? "file");
-  name = name.replace(/\.[a-z0-9]{2,4}$/i, "").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "file";
+  name = name.replace(/\.[a-z0-9]{2,4}$/i, "").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/\.{2,}/g, ".")
+    .replace(/^[-.]+|[-.]+$/g, "").slice(0, 80) || "file";
   return `papers/${job.route}/${hash}-${name}.${ext}`;
 }
 
@@ -70,6 +71,10 @@ function sniff(bytes: Uint8Array): { ext: string; type: string } | null {
   if (head.includes("%PDF-")) return { ext: "pdf", type: "application/pdf" };
   if (head.startsWith("PK\u0003\u0004")) return { ext: "zip", type: "application/zip" };
   if (head.startsWith("ÐÏ\u0011à")) return { ext: "doc", type: "application/msword" };
+  // Listening-exam recordings published alongside language papers.
+  if (head.startsWith("ID3") || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0)) return { ext: "mp3", type: "audio/mpeg" };
+  if (head.startsWith("RIFF") && head.slice(8, 12) === "WAVE") return { ext: "wav", type: "audio/wav" };
+  if (head.slice(4, 8) === "ftyp") return { ext: "mp4", type: head.slice(8, 11) === "M4A" ? "audio/mp4" : "video/mp4" };
   return null;
 }
 
@@ -256,7 +261,7 @@ async function main() {
       try {
         const bytes = await download(job.url);
         const kind = sniff(bytes);
-        if (!kind) throw new Error("not a PDF/ZIP (probably a login or error page)");
+        if (!kind) throw new Error("not a PDF, ZIP or audio file (probably a web page)");
         const key = keyFor(job, kind.ext);
         await put(key, bytes, kind.type, job.url);
         map[job.url] = key;
