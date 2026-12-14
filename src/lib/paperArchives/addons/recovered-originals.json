@@ -1,0 +1,1549 @@
+{
+ "a-level/biology/aqa": {
+  "papers": [
+   {
+    "year": 2019,
+    "session": "June 2019",
+    "group": "Paper 1",
+    "title": "Paper 1",
+    "code": "7402/1",
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2019-Jun/AQA-74021-QP-JUN19.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2019-Jun/AQA-74021-W-MS-JUN19.PDF"
+   },
+   {
+    "year": 2018,
+    "session": "June 2018",
+    "group": "Paper 1",
+    "title": "Paper 1",
+    "code": "7402/1",
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2018-Jun/AQA-74021-QP-JUN18.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2018-Jun/AQA-74021-W-MS-JUN18.PDF"
+   },
+   {
+    "year": 2018,
+    "session": "June 2018",
+    "group": "Paper 3",
+    "title": "Paper 3",
+    "code": "7402/3",
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2018-Jun/AQA-74023-QP-JUN18.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2018-Jun/AQA-74023-W-MS-JUN18.PDF"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "group": "Paper 1",
+    "title": "Paper 1",
+    "code": "7402/1",
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2017-Jun/AQA-74021-QP-JUN17.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2017-Jun/AQA-74021-W-MS-JUN17.PDF"
+   }
+  ]
+ },
+ "a-level/chemistry/aqa": {
+  "papers": [
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "CHEM1",
+    "title": "CHEM1 (old spec)",
+    "code": "CHEM1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2014-Jun/AQA-CHEM1-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2014-Jun/AQA-CHEM1-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "CHEM2",
+    "title": "CHEM2 (old spec)",
+    "code": "CHEM2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2014-Jun/AQA-CHEM2-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2014-Jun/AQA-CHEM2-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "CHEM4",
+    "title": "CHEM4 (old spec)",
+    "code": "CHEM4",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2014-Jun/AQA-CHEM4-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2014-Jun/AQA-CHEM4-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "CHEM5",
+    "title": "CHEM5 (old spec)",
+    "code": "CHEM5",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2014-Jun/AQA-CHEM5-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2014-Jun/AQA-CHEM5-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "CHEM1",
+    "title": "CHEM1 (old spec)",
+    "code": "CHEM1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jun/AQA-CHEM1-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jun/AQA-CHEM1-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "CHEM1",
+    "title": "CHEM1 (old spec)",
+    "code": "CHEM1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jan/AQA-CHEM1-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jan/AQA-CHEM1-W-MS-JAN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "CHEM2",
+    "title": "CHEM2 (old spec)",
+    "code": "CHEM2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jun/AQA-CHEM2-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jun/AQA-CHEM2-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "CHEM2",
+    "title": "CHEM2 (old spec)",
+    "code": "CHEM2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jan/AQA-CHEM2-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jan/AQA-CHEM2-W-MS-JAN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "CHEM4",
+    "title": "CHEM4 (old spec)",
+    "code": "CHEM4",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jun/AQA-CHEM4-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jun/AQA-CHEM4-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "CHEM4",
+    "title": "CHEM4 (old spec)",
+    "code": "CHEM4",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jan/AQA-CHEM4-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jan/AQA-CHEM4-W-MS-JAN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "CHEM5",
+    "title": "CHEM5 (old spec)",
+    "code": "CHEM5",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jun/AQA-CHEM5-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jun/AQA-CHEM5-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "CHEM5",
+    "title": "CHEM5 (old spec)",
+    "code": "CHEM5",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jan/AQA-CHEM5-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2013-Jan/AQA-CHEM5-W-MS-JAN13.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "CHEM1",
+    "title": "CHEM1 (old spec)",
+    "code": "CHEM1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jun/AQA-CHEM1-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jun/AQA-CHEM1-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "CHEM1",
+    "title": "CHEM1 (old spec)",
+    "code": "CHEM1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jan/AQA-CHEM1-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jan/AQA-CHEM1-W-MS-JAN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "CHEM2",
+    "title": "CHEM2 (old spec)",
+    "code": "CHEM2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jun/AQA-CHEM2-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jun/AQA-CHEM2-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "CHEM2",
+    "title": "CHEM2 (old spec)",
+    "code": "CHEM2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jan/AQA-CHEM2-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jan/AQA-CHEM2-W-MS-JAN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "CHEM4",
+    "title": "CHEM4 (old spec)",
+    "code": "CHEM4",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jun/AQA-CHEM4-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jun/AQA-CHEM4-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "CHEM4",
+    "title": "CHEM4 (old spec)",
+    "code": "CHEM4",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jan/AQA-CHEM4-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jan/AQA-CHEM4-W-MS-JAN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "CHEM5",
+    "title": "CHEM5 (old spec)",
+    "code": "CHEM5",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jun/AQA-CHEM5-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jun/AQA-CHEM5-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "CHEM5",
+    "title": "CHEM5 (old spec)",
+    "code": "CHEM5",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jan/AQA-CHEM5-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2012-Jan/AQA-CHEM5-W-MS-JAN12.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "CHEM1",
+    "title": "CHEM1 (old spec)",
+    "code": "CHEM1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jun/AQA-CHEM1-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jun/AQA-CHEM1-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "CHEM1",
+    "title": "CHEM1 (old spec)",
+    "code": "CHEM1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jan/AQA-CHEM1-W-QP-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jan/AQA-CHEM1-W-MS-JAN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "CHEM2",
+    "title": "CHEM2 (old spec)",
+    "code": "CHEM2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jun/AQA-CHEM2-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jun/AQA-CHEM2-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "CHEM2",
+    "title": "CHEM2 (old spec)",
+    "code": "CHEM2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jan/AQA-CHEM2-W-QP-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jan/AQA-CHEM2-W-MS-JAN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "CHEM4",
+    "title": "CHEM4 (old spec)",
+    "code": "CHEM4",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jun/AQA-CHEM4-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jun/AQA-CHEM4-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "CHEM4",
+    "title": "CHEM4 (old spec)",
+    "code": "CHEM4",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jan/AQA-CHEM4-W-QP-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jan/AQA-CHEM4-W-MS-JAN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "CHEM5",
+    "title": "CHEM5 (old spec)",
+    "code": "CHEM5",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jun/AQA-CHEM5-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jun/AQA-CHEM5-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "CHEM5",
+    "title": "CHEM5 (old spec)",
+    "code": "CHEM5",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jan/AQA-CHEM5-W-QP-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2011-Jan/AQA-CHEM5-W-MS-JAN11.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "CHEM1",
+    "title": "CHEM1 (old spec)",
+    "code": "CHEM1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2010-Jun/AQA-CHEM1-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2010-Jun/AQA-CHEM1-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "CHEM2",
+    "title": "CHEM2 (old spec)",
+    "code": "CHEM2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2010-Jun/AQA-CHEM2-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2010-Jun/AQA-CHEM2-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "CHEM4",
+    "title": "CHEM4 (old spec)",
+    "code": "CHEM4",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2010-Jun/AQA-CHEM4-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2010-Jun/AQA-CHEM4-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "CHEM5",
+    "title": "CHEM5 (old spec)",
+    "code": "CHEM5",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2010-Jun/AQA-CHEM5-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/2010-Jun/AQA-CHEM5-W-MS-JUN10.PDF"
+   }
+  ]
+ },
+ "a-level/computer-science/ocr": {
+  "papers": [
+   {
+    "year": 2019,
+    "session": "June 2019",
+    "group": "Paper 1",
+    "title": "Paper 1",
+    "code": "H446/01",
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2019-Jun/621076-question-paper-computer-systems.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2019-Jun/621302-mark-scheme-computer-systems.pdf"
+   },
+   {
+    "year": 2019,
+    "session": "June 2019",
+    "group": "Paper 2",
+    "title": "Paper 2",
+    "code": "H446/02",
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2019-Jun/621077-question-paper-algorithms-and-programming.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2019-Jun/621303-mark-scheme-algorithms-and-programming.pdf"
+   }
+  ]
+ },
+ "a-level/further-mathematics/ocr-a": {
+  "papers": [
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "D2",
+    "title": "D2",
+    "code": "4737/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144616-question-paper-unit-4737-01-decision-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142377-mark-scheme-unit-4737-decision-mathematics-2-january.pdf"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "FP2",
+    "title": "FP2",
+    "code": "4726/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144598-question-paper-unit-4726-01-further-pure-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142368-mark-scheme-unit-4726-further-pure-mathematics-2-january.pdf"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "FP3",
+    "title": "FP3",
+    "code": "4727/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144600-question-paper-unit-4727-01-further-pure-mathematics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142369-mark-scheme-unit-4727-further-pure-mathematics-3-january.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "D2",
+    "title": "D2",
+    "code": "4737/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136151-question-paper-unit-4737-decision-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135300-mark-scheme-unit-4737-decision-mathematics-2-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "D2",
+    "title": "D2",
+    "code": "4737/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/78552-question-paper-unit-4737-decision-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97276-mark-scheme-unit-4737-decision-mathematics-2-.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "FP2",
+    "title": "FP2",
+    "code": "4726/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136137-question-paper-unit-4726-further-pure-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135291-mark-scheme-unit-4726-further-pure-mathematics-2-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "FP2",
+    "title": "FP2",
+    "code": "4726/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/79717-question-paper-unit-4726-further-pure-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97267-mark-scheme-unit-4726-further-pure-mathematics-2.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "FP3",
+    "title": "FP3",
+    "code": "4727/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136139-question-paper-unit-4727-further-pure-mathematics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135292-mark-scheme-unit-4727-further-pure-mathematics-3-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "FP3",
+    "title": "FP3",
+    "code": "4727/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/79455-question-paper-unit-4727-further-pure-mathematics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97268-mark-scheme-unit-4727-further-pure-mathematics-3.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "D2",
+    "title": "D2",
+    "code": "4737/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/66932-question-paper-unit-4737-decision-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/87399-mark-scheme-unit-4737-decision-mathematics-2-june.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "D2",
+    "title": "D2",
+    "code": "4737/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/58145-question-paper-unit-4737-decision-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/66803-mark-scheme-unit-4737-decision-mathematics-2-january.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "FP2",
+    "title": "FP2",
+    "code": "4726/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/58609-question-paper-unit-4726-further-pure-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/66895-mark-scheme-unit-4726-further-pure-mathematics-2-june.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "FP2",
+    "title": "FP2",
+    "code": "4726/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/61767-question-paper-unit-4726-further-pure-mathematics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/63660-mark-scheme-unit-4726-further-pure-mathematics-2-january.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "FP3",
+    "title": "FP3",
+    "code": "4727/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/62241-question-paper-unit-4727-further-pure-mathematics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/60318-mark-scheme-unit-4727-further-pure-mathematics-3-june.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "FP3",
+    "title": "FP3",
+    "code": "4727/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/65381-question-paper-unit-4727-further-pure-mathematics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/58210-mark-scheme-unit-4727-further-pure-mathematics-3-january.pdf"
+   }
+  ]
+ },
+ "a-level/mathematics/ocr-a": {
+  "papers": [
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "M1",
+    "title": "M1 (old spec)",
+    "code": "4728/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144602-question-paper-unit-4728-01-mechanics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142370-mark-scheme-unit-4728-mechanics-1-january.pdf"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "M2",
+    "title": "M2 (old spec)",
+    "code": "4729/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144604-question-paper-unit-4729-01-mechanics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142371-mark-scheme-unit-4729-mechanics-2-january.pdf"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "M3",
+    "title": "M3 (old spec)",
+    "code": "4730/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144606-question-paper-unit-4730-01-mechanics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142372-mark-scheme-unit-4730-mechanics-3-january.pdf"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "S1",
+    "title": "S1 (old spec)",
+    "code": "4732/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144608-question-paper-unit-4732-01-probability-and-statistics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142373-mark-scheme-unit-4732-probability-and-statistics-1-january.pdf"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "S3",
+    "title": "S3 (old spec)",
+    "code": "4734/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144612-question-paper-unit-4734-01-probability-and-statistics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142375-mark-scheme-unit-4734-probability-and-statistics-3-january.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "M1",
+    "title": "M1 (old spec)",
+    "code": "4728/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136141-question-paper-unit-4728-mechanics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135293-mark-scheme-unit-4728-mechanics-1-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "M1",
+    "title": "M1 (old spec)",
+    "code": "4728/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/78549-question-paper-unit-4728-mechanics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97269-mark-scheme-unit-4728-mechanics-1.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "M2",
+    "title": "M2 (old spec)",
+    "code": "4729/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136143-question-paper-unit-4729-mechanics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135294-mark-scheme-unit-4729-mechanics-2-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "M2",
+    "title": "M2 (old spec)",
+    "code": "4729/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/79719-question-paper-unit-4729-mechanics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97270-mark-scheme-unit-4729-mechanics-2.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "M3",
+    "title": "M3 (old spec)",
+    "code": "4730/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136145-question-paper-unit-4730-mechanics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135295-mark-scheme-unit-4730-mechanics-3-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "M3",
+    "title": "M3 (old spec)",
+    "code": "4730/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/79582-question-paper-unit-4730-mechanics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97271-mark-scheme-unit-4730-mechanics-3.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "S1",
+    "title": "S1 (old spec)",
+    "code": "4732/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136156-question-paper-unit-4732-probability-and-statistics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135296-mark-scheme-unit-4732-probability-and-statistics-1-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "S1",
+    "title": "S1 (old spec)",
+    "code": "4732/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/79328-question-paper-unit-4732-probability-statistics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97272-mark-scheme-unit-4732-probability-and-statistics-1.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "S3",
+    "title": "S3 (old spec)",
+    "code": "4734/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136161-question-paper-unit-4734-probability-and-statistics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135298-mark-scheme-unit-4734-probability-and-statistics-3-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "S3",
+    "title": "S3 (old spec)",
+    "code": "4734/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/79584-question-paper-unit-4734-probability-statistics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97274-mark-scheme-unit-4734-probability-and-statistics-3.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "M1",
+    "title": "M1 (old spec)",
+    "code": "4728/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/64051-question-paper-unit-4728-mechanics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/63944-mark-scheme-unit-4728-mechanics-1-june.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "M2",
+    "title": "M2 (old spec)",
+    "code": "4729/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/63594-question-paper-unit-4729-mechanics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/65447-mark-scheme-unit-4729-mechanics-2-january.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "M3",
+    "title": "M3 (old spec)",
+    "code": "4730/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/58611-question-paper-unit-4730-mechanics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/62143-mark-scheme-unit-4730-mechanics-3-june.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "M3",
+    "title": "M3 (old spec)",
+    "code": "4730/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/58143-question-paper-unit-4730-mechanics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/58211-mark-scheme-unit-4730-mechanics-3-january.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "S1",
+    "title": "S1 (old spec)",
+    "code": "4732/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/65851-question-paper-unit-4732-probability-statistics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/58514-mark-scheme-unit-4732-probability-and-statistics-1-june.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "S1",
+    "title": "S1 (old spec)",
+    "code": "4732/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/59971-question-paper-unit-4732-probability-statistics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/61836-mark-scheme-unit-4732-probability-and-statistics-1-january.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "S3",
+    "title": "S3 (old spec)",
+    "code": "4734/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/60426-question-paper-unit-4734-probability-statistics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/65757-mark-scheme-unit-4734-probability-and-statistics-3-june.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "S3",
+    "title": "S3 (old spec)",
+    "code": "4734/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/58144-question-paper-unit-4734-probability-statistics-3.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/60035-mark-scheme-unit-4734-probability-and-statistics-3-january.pdf"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "M2",
+    "title": "M2 (old spec)",
+    "code": "4729/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_57455_pp_10_jun_gce_4729.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_56224_ms_10_gce_4729.pdf"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "M3",
+    "title": "M3 (old spec)",
+    "code": "4730/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_57456_pp_10_jun_gce_4730.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_56225_ms_10_gce_4730.pdf"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "S1",
+    "title": "S1 (old spec)",
+    "code": "4732/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_57458_pp_10_jun_gce_4732.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_56227_ms_10_gce_4732.pdf"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "S3",
+    "title": "S3 (old spec)",
+    "code": "4734/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_57460_pp_10_jun_gce_4734.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_56229_ms_10_gce_4734.pdf"
+   }
+  ]
+ },
+ "a-level/physics/aqa": {
+  "papers": [
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA1-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA1-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA2-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA2-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA4",
+    "title": "PHYA4 Section A (old spec)",
+    "code": "PHYA4A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA41-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA4-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA4",
+    "title": "PHYA4 Section B (old spec)",
+    "code": "PHYA4B",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA42-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA4-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA5",
+    "title": "PHYA5 Applied physics (old spec)",
+    "code": "PHYA5BC",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2C-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2C-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA5",
+    "title": "PHYA5 Astrophysics (old spec)",
+    "code": "PHYA5BA",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2A-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2A-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA5",
+    "title": "PHYA5 Medical physics (old spec)",
+    "code": "PHYA5BB",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2B-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2B-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA5",
+    "title": "PHYA5 Section A (old spec)",
+    "code": "PHYA5A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA51-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-1-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA5",
+    "title": "PHYA5 Turning points (old spec)",
+    "code": "PHYA5BD",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2D-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2D-W-MS-JUN14.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA1-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA1-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA1-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA1-W-MS-JAN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA2-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA2-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA2-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA2-W-MS-JAN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA4",
+    "title": "PHYA4 Section A (old spec)",
+    "code": "PHYA4A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA41-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA4-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "PHYA4",
+    "title": "PHYA4 Section A (old spec)",
+    "code": "PHYA4A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA41-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA4-W-MS-JAN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA4",
+    "title": "PHYA4 Section B (old spec)",
+    "code": "PHYA4B",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA4-2-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA4-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "PHYA4",
+    "title": "PHYA4 Section B (old spec)",
+    "code": "PHYA4B",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA4-2-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA4-W-MS-JAN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA5",
+    "title": "PHYA5 Applied physics (old spec)",
+    "code": "PHYA5BC",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-2C-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5C-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA5",
+    "title": "PHYA5 Astrophysics (old spec)",
+    "code": "PHYA5BA",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-2A-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5A-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA5",
+    "title": "PHYA5 Medical physics (old spec)",
+    "code": "PHYA5BB",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-2B-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5B-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA5",
+    "title": "PHYA5 Section A (old spec)",
+    "code": "PHYA5A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-1-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5A-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA5",
+    "title": "PHYA5 Turning points (old spec)",
+    "code": "PHYA5BD",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-2D-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5D-W-MS-JUN13.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA1-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA1-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA1-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA1-W-MS-JAN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA2-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA2-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA2-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA2-W-MS-JAN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA4",
+    "title": "PHYA4 Section A (old spec)",
+    "code": "PHYA4A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-1-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "PHYA4",
+    "title": "PHYA4 Section A (old spec)",
+    "code": "PHYA4A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA4-1-W-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA4-W-MS-JAN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA4",
+    "title": "PHYA4 Section B (old spec)",
+    "code": "PHYA4B",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-2-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "PHYA4",
+    "title": "PHYA4 Section B (old spec)",
+    "code": "PHYA4B",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA4-2-W-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA4-W-MS-JAN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA5",
+    "title": "PHYA5 Applied physics (old spec)",
+    "code": "PHYA5BC",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-2C-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52C-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA5",
+    "title": "PHYA5 Astrophysics (old spec)",
+    "code": "PHYA5BA",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-2A-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52A-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA5",
+    "title": "PHYA5 Medical physics (old spec)",
+    "code": "PHYA5BB",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-2B-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52B-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA5",
+    "title": "PHYA5 Section A (old spec)",
+    "code": "PHYA5A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-1-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52A-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA5",
+    "title": "PHYA5 Turning points (old spec)",
+    "code": "PHYA5BD",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-2D-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52D-W-MS-JUN12.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA1-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA1-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA1-W-QP-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA1-W-MS-JAN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA2-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA2-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA2-W-QP-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA2-W-MS-JAN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA4",
+    "title": "PHYA4 Section A (old spec)",
+    "code": "PHYA4A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-1-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "PHYA4",
+    "title": "PHYA4 Section A (old spec)",
+    "code": "PHYA4A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-ERRATUM-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-W-MS-JAN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA4",
+    "title": "PHYA4 Section B (old spec)",
+    "code": "PHYA4B",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-2-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "PHYA4",
+    "title": "PHYA4 Section B (old spec)",
+    "code": "PHYA4B",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-2-W-QP-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-W-MS-JAN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA5",
+    "title": "PHYA5 Applied physics (old spec)",
+    "code": "PHYA5BC",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-2C-W-QPE-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52C-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA5",
+    "title": "PHYA5 Astrophysics (old spec)",
+    "code": "PHYA5BA",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-2A-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52A-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA5",
+    "title": "PHYA5 Medical physics (old spec)",
+    "code": "PHYA5BB",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-2B-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52B-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA5",
+    "title": "PHYA5 Section A (old spec)",
+    "code": "PHYA5A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-1-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52A-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA5",
+    "title": "PHYA5 Turning points (old spec)",
+    "code": "PHYA5BD",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-2D-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52D-W-MS-JUN11.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA1-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA1-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA2-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA2-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA4",
+    "title": "PHYA4 Section A (old spec)",
+    "code": "PHYA4A",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-1-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA4",
+    "title": "PHYA4 Section B (old spec)",
+    "code": "PHYA4B",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-2-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA5",
+    "title": "PHYA5 Applied physics (old spec)",
+    "code": "PHYA5BC",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-2-C-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52C-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA5",
+    "title": "PHYA5 Astrophysics (old spec)",
+    "code": "PHYA5BA",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-2-A-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52A-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA5",
+    "title": "PHYA5 Medical physics (old spec)",
+    "code": "PHYA5BB",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-2-B-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52B-W-MS-JUN10.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA5",
+    "title": "PHYA5 Turning points (old spec)",
+    "code": "PHYA5BD",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-2-D-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52D-W-MS-JUN10.PDF"
+   }
+  ]
+ },
+ "as-level/biology/aqa": {
+  "papers": [
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "group": "Paper 1",
+    "title": "AS Paper 1",
+    "code": "7401/1",
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2016-Jun/AQA-74011-QP-JUN16.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Biology/AQA/7401-7402/2016-Jun/AQA-74011-W-MS-JUN16.PDF"
+   }
+  ]
+ },
+ "as-level/computer-science/ocr": {
+  "papers": [
+   {
+    "year": 2020,
+    "session": "November 2020",
+    "group": "Paper 1",
+    "title": "AS Paper 1",
+    "code": "H046/01",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2020-Nov/643657-mark-scheme-computer-principles.pdf"
+   },
+   {
+    "year": 2020,
+    "session": "November 2020",
+    "group": "Paper 2",
+    "title": "AS Paper 2",
+    "code": "H046/02",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2020-Nov/643658-mark-scheme-algorithms-and-problem-solving.pdf"
+   },
+   {
+    "year": 2019,
+    "session": "June 2019",
+    "group": "Paper 1",
+    "title": "AS Paper 1",
+    "code": "H046/01",
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2019-Jun/620565-question-paper-computer-principles.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2019-Jun/620721-mark-scheme-computing-principles.pdf"
+   },
+   {
+    "year": 2019,
+    "session": "June 2019",
+    "group": "Paper 2",
+    "title": "AS Paper 2",
+    "code": "H046/02",
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2019-Jun/620566-question-paper-algorithms-and-problem-solving.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Computer-Science/OCR/H046-H446/2019-Jun/620722-mark-scheme-algorithms-and-problem-solving.pdf"
+   }
+  ]
+ },
+ "as-level/further-mathematics/ocr-a": {
+  "papers": [
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "D1",
+    "title": "D1",
+    "code": "4736/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144614-question-paper-unit-4736-01-decision-mathematics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142376-mark-scheme-unit-4736-decision-mathematics-1-january.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "D1",
+    "title": "D1",
+    "code": "4736/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136149-question-paper-unit-4736-decision-mathematics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135299-mark-scheme-unit-4736-decision-mathematics-1-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "D1",
+    "title": "D1",
+    "code": "4736/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/79458-question-paper-unit-4736-decision-mathematics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97275-mark-scheme-unit-4736-decision-mathematics-1.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "D1",
+    "title": "D1",
+    "code": "4736/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/66931-question-paper-unit-4736-decision-mathematics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/62145-mark-scheme-unit-4736-decision-mathematics-1-june.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "D1",
+    "title": "D1",
+    "code": "4736/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/61768-question-paper-unit-4736-decision-mathematics-1.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/63661-mark-scheme-unit-4736-decision-mathematics-1-january.pdf"
+   }
+  ]
+ },
+ "as-level/mathematics/ocr-a": {
+  "papers": [
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "S2",
+    "title": "S2 (old spec)",
+    "code": "4733/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/144610-question-paper-unit-4733-01-probability-and-statistics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2013-Jan/142374-mark-scheme-unit-4733-probability-and-statistics-2-january.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "S2",
+    "title": "S2 (old spec)",
+    "code": "4733/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/136159-question-paper-unit-4733-probability-and-statistics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jun/135297-mark-scheme-unit-4733-probability-and-statistics-2-june.pdf"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "S2",
+    "title": "S2 (old spec)",
+    "code": "4733/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/78550-question-paper-unit-4733-probability-statistics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2012-Jan/97273-mark-scheme-unit-4733-probability-and-statistics-2.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "S2",
+    "title": "S2 (old spec)",
+    "code": "4733/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/62244-question-paper-unit-4733-probability-statistics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jun/62144-mark-scheme-unit-4733-probability-and-statistics-2-june.pdf"
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "S2",
+    "title": "S2 (old spec)",
+    "code": "4733/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/63595-question-paper-unit-4733-probability-statistics-2.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2011-Jan/65448-mark-scheme-unit-4733-probability-and-statistics-2-january.pdf"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "S2",
+    "title": "S2 (old spec)",
+    "code": "4733/01",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_57459_pp_10_jun_gce_4733.pdf",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_56228_ms_10_gce_4733.pdf"
+   }
+  ]
+ }
+}

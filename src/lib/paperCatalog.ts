@@ -40,6 +40,9 @@ import ocrLegacyConfirmedAttachments from "./paperArchives/addons/ocr-legacy-bio
 import aqaAppliedPublicExams from "./paperArchives/addons/aqa-applied-general-public.json";
 // Exam-board PDFs gathered from tryplumi.app that the board archives above lack.
 import plumiAdditions from "./paperArchives/addons/plumi-additions.json";
+// Board-original copies (unaltered AQA/OCR PDFs, found on freeexampapers.com)
+// of papers whose only Plumi copy carried a revision site's watermark.
+import recoveredOriginals from "./paperArchives/addons/recovered-originals.json";
 import sameFileAliases from "./paperArchives/same-file-aliases.json";
 import apPublic from "./paperArchives/addons/ap-public.json";
 import ibSamples from "./paperArchives/addons/ib-public.json";
@@ -85,7 +88,7 @@ const pastPapers: Record<string, SubjectPastPapers> = {
 // A smaller enrichment manifest can add newly verified material without having to
 // replace a board's existing archive. Existing score keys remain stable.
 type Catalog = Readonly<Record<string, SubjectPastPapers>>;
-const supplements: Catalog[] = [newCourses0 as Catalog, newCourses1 as Catalog, newCourses2 as Catalog, newCourses3 as Catalog, newCourses4 as Catalog, newCourses5 as Catalog, newCourses6 as Catalog, newCourses7 as Catalog, newCourses8 as Catalog, newCourses9 as Catalog, newCourses10 as Catalog, newCourses11 as Catalog, newCourses12 as Catalog, asa0 as Catalog, asa1 as Catalog, asa2 as Catalog, asa3 as Catalog, asa4 as Catalog, asa5 as Catalog, asa6 as Catalog, asa7 as Catalog, asa8 as Catalog, asa9 as Catalog, asa10 as Catalog, asa11 as Catalog, asa12 as Catalog, aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, cataloguePaperEnrichments, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog, ibSamples as Catalog, apPublic as Catalog, driveAuditAdditions as Catalog, ocrMei2013 as Catalog, cambridgeLegacyVerified as Catalog, historicalCambridgeExams as Catalog, cceaClearedExams as Catalog, ocrLegacyBiologyComputerScience as Catalog, ocrLegacyConfirmedAttachments as Catalog, aqaAppliedPublicExams as Catalog, plumiAdditions as Catalog];
+const supplements: Catalog[] = [newCourses0 as Catalog, newCourses1 as Catalog, newCourses2 as Catalog, newCourses3 as Catalog, newCourses4 as Catalog, newCourses5 as Catalog, newCourses6 as Catalog, newCourses7 as Catalog, newCourses8 as Catalog, newCourses9 as Catalog, newCourses10 as Catalog, newCourses11 as Catalog, newCourses12 as Catalog, asa0 as Catalog, asa1 as Catalog, asa2 as Catalog, asa3 as Catalog, asa4 as Catalog, asa5 as Catalog, asa6 as Catalog, asa7 as Catalog, asa8 as Catalog, asa9 as Catalog, asa10 as Catalog, asa11 as Catalog, asa12 as Catalog, aqaAccessibility as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, cataloguePaperEnrichments, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog, ibSamples as Catalog, apPublic as Catalog, driveAuditAdditions as Catalog, ocrMei2013 as Catalog, cambridgeLegacyVerified as Catalog, historicalCambridgeExams as Catalog, cceaClearedExams as Catalog, ocrLegacyBiologyComputerScience as Catalog, ocrLegacyConfirmedAttachments as Catalog, aqaAppliedPublicExams as Catalog, recoveredOriginals as Catalog, plumiAdditions as Catalog];
 
 // Question-paper links whose file is byte-for-byte the same as another
 // listed paper's (one paper reached through two links, e.g. a board's link and
