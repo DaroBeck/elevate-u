@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import {
   bankGroupsForTier, bankLeafIds, bankSelectionState, getBankPickerLabels, markBands, toggleBankSelection,
@@ -71,6 +71,78 @@ function Subtopics({ topic, labels, chosen, toggle }: {
       const label = labels.get(child.id);
       return <Check key={child.id} label={label?.title ?? child.title} number={label?.number}
         state={chosen.has(child.id)} toggle={() => toggle([child.id])} withLabel />;
+    })}
+  </div>;
+}
+
+function TopicRows({ groupId, topics, labels, activeId, chosen, choose, toggleTopic }: {
+  groupId: string; topics: BankTopic[]; labels: ReturnType<typeof getBankPickerLabels>["topics"];
+  activeId?: string; chosen: ReadonlySet<string>; choose: (ids: string[]) => void; toggleTopic: (id: string) => void;
+}) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [placement, setPlacement] = useState<{ activeId: string; afterId: string } | null>(null);
+  const active = topics.find(topic => topic.id === activeId && topic.children?.length);
+  const activeTopicId = active?.id;
+
+  useLayoutEffect(() => {
+    const root = wrap.current;
+    if (!root || !activeTopicId) return;
+    const selectedId = activeTopicId;
+    const chips = Array.from(root.querySelectorAll<HTMLElement>(":scope > [data-topic-chip]"));
+    function placePanel() {
+      if (!root) return;
+      // Reconstruct how the chips wrap without counting the open panel. This
+      // picks the whole row that contains the toggle, even after a resize.
+      const width = root.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(root).columnGap) || 0;
+      let used = 0;
+      let hasActive = false;
+      let afterId = selectedId;
+      for (const chip of chips) {
+        const chipWidth = chip.getBoundingClientRect().width;
+        if (used && used + gap + chipWidth > width + 0.01) {
+          if (hasActive) break;
+          used = 0;
+        }
+        used += chipWidth + (used ? gap : 0);
+        const id = chip.dataset.topicChip;
+        if (id === selectedId) hasActive = true;
+        if (hasActive && id) afterId = id;
+      }
+      setPlacement(previous => previous?.activeId === selectedId && previous?.afterId === afterId
+        ? previous : { activeId: selectedId, afterId });
+    }
+    placePanel();
+    const observer = new ResizeObserver(placePanel);
+    observer.observe(root);
+    chips.forEach(chip => observer.observe(chip));
+    return () => observer.disconnect();
+  }, [activeTopicId, topics]);
+
+  const afterId = placement?.activeId === activeTopicId ? placement?.afterId : activeTopicId;
+  const panelId = (id: string) => `bank-subtopics-${groupId}-${id}`;
+  return <div ref={wrap} className="flex min-w-0 flex-wrap gap-2">
+    {topics.flatMap(topic => {
+      const ids = bankLeafIds(topic);
+      const selection = bankSelectionState(ids, chosen);
+      const innerOpen = activeTopicId === topic.id;
+      const label = labels.get(topic.id);
+      const title = label?.title ?? topic.title;
+      const chip = <div key={`chip-${topic.id}`} data-topic-chip={topic.id}
+        className={`flex min-h-11 min-w-0 max-w-full flex-none rounded-[0.85rem] border ${line} ${styles.topic} ${selection !== false ? styles.selected : ""}`}>
+        <Check label={title} number={label?.number} state={selection} toggle={() => choose(ids)} withLabel />
+        {topic.children?.length ? <button type="button" aria-label={`Subtopics of ${title}`} aria-expanded={innerOpen}
+          aria-controls={innerOpen ? panelId(topic.id) : undefined} onClick={() => toggleTopic(topic.id)}
+          className={`grid w-10 shrink-0 place-items-center rounded-r-[0.85rem] border-l border-dashed ${line} text-secondary hover:bg-[var(--surface)] ${focus}`}>
+          {innerOpen ? <Minus className="size-3.5" aria-hidden="true" /> : <Plus className="size-3.5" aria-hidden="true" />}
+        </button> : null}
+      </div>;
+      return active && topic.id === afterId ? [
+        chip,
+        <div key={`detail-${active.id}`} id={panelId(active.id)} className="min-w-0 flex-none basis-full">
+          <Subtopics topic={active} labels={labels} chosen={chosen} toggle={choose} />
+        </div>,
+      ] : [chip];
     })}
   </div>;
 }
@@ -167,7 +239,6 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           const groupNumber = shownGroup?.number;
           const leafOnly = group.topics.length === 1 && !group.topics[0].children?.length &&
             Boolean(groupNumber && labels.topics.get(group.topics[0].id)?.number === groupNumber);
-          const activeTopic = group.topics.find(t => t.id === expandedTopics[group.id]);
           const groupIds = group.topics.flatMap(bankLeafIds);
           const groupState = bankSelectionState(groupIds, chosen);
           const groupPanel = `bank-group-${group.id}`;
@@ -191,29 +262,9 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
               </>}
             </div>
             {!leafOnly && <div id={groupPanel} hidden={!expanded} className="space-y-2">
-              <div className="flex flex-wrap gap-2">
-                {expanded && group.topics.map(topic => {
-                  const ids = bankLeafIds(topic);
-                  const selection = bankSelectionState(ids, chosen);
-                  const innerOpen = activeTopic?.id === topic.id;
-                  const shownTopic = labels.topics.get(topic.id);
-                  const topicTitle = shownTopic?.title ?? topic.title;
-                  return <div key={topic.id} className={`flex min-h-11 min-w-0 max-w-full rounded-[0.85rem] border ${line} ${styles.topic} ${selection !== false ? styles.selected : ""}`}>
-                    <Check label={topicTitle} number={shownTopic?.number} state={selection} toggle={() => choose(ids)} withLabel />
-                    {topic.children?.length ? <button type="button" aria-label={`Subtopics of ${topicTitle}`} aria-expanded={innerOpen}
-                      aria-controls={`bank-subtopics-${group.id}-${topic.id}`}
-                      onClick={() => setExpandedTopics(previous => ({ ...previous, [group.id]: innerOpen ? undefined : topic.id }))}
-                      className={`grid w-10 shrink-0 place-items-center rounded-r-[0.85rem] border-l border-dashed ${line} text-secondary hover:bg-[var(--surface)] ${focus}`}>
-                      {innerOpen ? <Minus className="size-3.5" aria-hidden="true" /> : <Plus className="size-3.5" aria-hidden="true" />}
-                    </button> : null}
-                  </div>;
-                })}
-              </div>
-              {expanded && group.topics.filter(t => t.children?.length).map(topic => (
-                <div key={topic.id} id={`bank-subtopics-${group.id}-${topic.id}`} hidden={topic.id !== activeTopic?.id}>
-                  {topic.id === activeTopic?.id && <Subtopics topic={topic} labels={labels.topics} chosen={chosen} toggle={choose} />}
-                </div>
-              ))}
+              {expanded && <TopicRows groupId={group.id} topics={group.topics} labels={labels.topics}
+                activeId={expandedTopics[group.id]} chosen={chosen} choose={choose} toggleTopic={id =>
+                  setExpandedTopics(previous => ({ ...previous, [group.id]: previous[group.id] === id ? undefined : id }))} />}
             </div>}
           </div>;
         })}
