@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getBankSpecificationDetails } from "../src/lib/questionBankSpecDetails";
 import { getCourseOverview } from "../src/lib/courseOverview";
-import { bankGroupsForTier, bankLeafIds, bankSelectionState, buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles, markBands, toggleBankSelection } from "../src/lib/questionBank";
+import { bankGroupsForTier, bankLeafIds, bankSelectionState, buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles, getBankPickerLabels, markBands, toggleBankSelection } from "../src/lib/questionBank";
 
 const outline = (level: string, subject: string, board: string) =>
   buildBankOutline(getCourseOverview(level, subject, board), level, subject, board);
@@ -81,6 +81,21 @@ test("every active subject and board has a nonempty official topic or option out
           assert.ok(variant.source?.startsWith("https://") && variant.groups.length, route);
           const groups = variant.groups.map(group => group.id);
           assert.equal(new Set(groups).size, groups.length, route + "/" + variant.id);
+          const labels = getBankPickerLabels(variant.groups);
+          const numbers: string[] = [];
+          const visit = (topic: (typeof variant.groups)[number]["topics"][number]) => {
+            const shown = labels.topics.get(topic.id);
+            assert.ok(shown?.number && /^\d+(?:\.\d+)+$/.test(shown.number), route);
+            numbers.push(shown.number);
+            topic.children?.forEach(visit);
+          };
+          for (const group of variant.groups) {
+            const label = labels.sections.get(group.id);
+            assert.ok(label?.title, route);
+            if (label.number && !group.topics.some(t => labels.topics.get(t.id)?.number === label.number)) numbers.push(label.number);
+            group.topics.forEach(visit);
+          }
+          assert.equal(new Set(numbers).size, numbers.length, route + "/" + variant.id + " visible numbers");
           const ids = variant.groups.flatMap(g => g.topics.flatMap(bankLeafIds));
           assert.ok(ids.length, route);
           assert.equal(new Set(ids).size, ids.length, route + "/" + variant.id);
@@ -168,4 +183,39 @@ test("Foundation hides explicitly labelled Higher-only GCSE Biology topics", asy
   assert.ok(!bankGroupsForTier(bio.groups, "foundation").some(g => g.topics.some(t => /Monoclonal antibodies.+HT only/i.test(t.title))));
   assert.ok(bankGroupsForTier(bio.groups, "foundation").some(g => g.topics.some(t => t.title === "Cell structure")));
   assert.equal(bankGroupsForTier(bio.groups, "higher"), bio.groups);
+});
+
+test("the picker uses course-relative references without changing exam-board data", async () => {
+  const [bio] = await detailedOutline("gcse", "biology", "aqa");
+  const labels = getBankPickerLabels(bio.groups);
+  assert.deepEqual(labels.sections.get(bio.groups[0].id), { title: "Cell biology", number: "1.0" });
+  const cell = bio.groups[0].topics.find(t => t.displayNumber === "4.1.1");
+  assert.ok(cell);
+  assert.deepEqual(labels.topics.get(cell.id), { title: "Cell structure", number: "1.1" });
+  const micro = cell.children?.find(t => t.displayNumber === "4.1.1.5");
+  assert.ok(micro);
+  assert.deepEqual(labels.topics.get(micro.id), { title: "Microscopy", number: "1.1.5" });
+  assert.equal(labels.sections.get(bio.groups[1].id)?.number, "2.0");
+  const topicIds = bankLeafIds(cell);
+  assert.ok(topicIds.includes(micro.id));
+  const higherOnlyGroup = bio.groups.find(group => group.topics.some(t => /HT only/i.test(t.title)));
+  assert.ok(higherOnlyGroup);
+  const foundation = bankGroupsForTier(bio.groups, "foundation");
+  const retained = foundation.find(group => group.id === higherOnlyGroup.id);
+  assert.ok(retained && retained.topics.length < higherOnlyGroup.topics.length);
+  for (const t of retained.topics) assert.ok(labels.topics.has(t.id));
+});
+
+test("flat topic indexes start at 1.0, and module numbering doesn't leak into titles", () => {
+  const labels = getBankPickerLabels([
+    { id: "index", title: "Specification topics", topicIndex: true, topics: [
+      { id: "one", title: "302 · 3D geometry" }, { id: "two", title: "4.2 · 1984" },
+    ] },
+    { id: "unit", title: "Module 12 · Poetry", topics: [{ id: "three", title: "2.1.10 Modern poetry" }] },
+  ]);
+  assert.deepEqual(labels.sections.get("index"), { title: "Specification topics" });
+  assert.deepEqual(labels.topics.get("one"), { title: "3D geometry", number: "1.0" });
+  assert.deepEqual(labels.topics.get("two"), { title: "1984", number: "2.0" });
+  assert.deepEqual(labels.sections.get("unit"), { title: "Poetry", number: "3.0" });
+  assert.deepEqual(labels.topics.get("three"), { title: "Modern poetry", number: "3.1" });
 });

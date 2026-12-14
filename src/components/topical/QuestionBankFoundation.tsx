@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import {
-  bankGroupsForTier, bankLeafIds, bankSelectionState, markBands, toggleBankSelection,
+  bankGroupsForTier, bankLeafIds, bankSelectionState, getBankPickerLabels, markBands, toggleBankSelection,
   type BankOutline, type BankFilterOption, type BankTopic, type buildBankQuestionStyles,
 } from "@/lib/questionBank";
 import styles from "./QuestionBankFoundation.module.css";
@@ -61,11 +61,17 @@ function Check({ label, number, state, toggle, withLabel = false }: {
   </label>;
 }
 
-function Subtopics({ topic, chosen, toggle }: { topic: BankTopic; chosen: ReadonlySet<string>; toggle: (ids: string[]) => void }) {
-  return <div role="group" aria-label={`Subtopics of ${topic.title}`}
+function Subtopics({ topic, labels, chosen, toggle }: {
+  topic: BankTopic; labels: ReturnType<typeof getBankPickerLabels>["topics"]; chosen: ReadonlySet<string>; toggle: (ids: string[]) => void;
+}) {
+  const parent = labels.get(topic.id)?.title ?? topic.title;
+  return <div role="group" aria-label={`Subtopics of ${parent}`}
     className={`grid min-w-0 gap-x-4 rounded-2xl border border-dashed ${line} ${styles.detail} px-1.5 py-2 sm:grid-cols-2 sm:px-3`}>
-    {topic.children?.map(child => <Check key={child.id}
-      label={child.title} number={child.displayNumber} state={chosen.has(child.id)} toggle={() => toggle([child.id])} withLabel />)}
+    {topic.children?.map(child => {
+      const label = labels.get(child.id);
+      return <Check key={child.id} label={label?.title ?? child.title} number={label?.number}
+        state={chosen.has(child.id)} toggle={() => toggle([child.id])} withLabel />;
+    })}
   </div>;
 }
 
@@ -116,7 +122,9 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     (tier === "all" || !p.tiers || p.tiers.includes(tier)));
   const showLevel = aLevel || level === "as-level";
   const showTier = !showLevel && tiers.length > 0;
-  const groups = bankGroupsForTier(outline?.groups ?? [], tier).filter(g => g.topics.length);
+  const unfilteredGroups = outline?.groups ?? [];
+  const labels = getBankPickerLabels(unfilteredGroups);
+  const groups = bankGroupsForTier(unfilteredGroups, tier).filter(g => g.topics.length);
   const toggle = (items: string[], id: string) => items.includes(id) ? items.filter(item => item !== id) : [...items, id];
   const choose = (ids: string[]) => setChosen(previous => toggleBankSelection(ids, previous));
   const clearTopics = () => { setChosen(new Set()); setOpenGroups([]); setExpandedTopics({}); };
@@ -154,21 +162,28 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
         {!groups.length && <p className="text-sm text-secondary">No topic outline is available for this selection.</p>}
         {groups.map(group => {
           const expanded = openGroups.includes(group.id);
-          const leafOnly = group.topics.length === 1 && !group.topics[0].children && group.topics[0].title === group.title;
+          const shownGroup = labels.sections.get(group.id);
+          const groupTitle = shownGroup?.title ?? group.title;
+          const groupNumber = shownGroup?.number;
+          const leafOnly = group.topics.length === 1 && !group.topics[0].children?.length &&
+            Boolean(groupNumber && labels.topics.get(group.topics[0].id)?.number === groupNumber);
           const activeTopic = group.topics.find(t => t.id === expandedTopics[group.id]);
           const groupIds = group.topics.flatMap(bankLeafIds);
           const groupState = bankSelectionState(groupIds, chosen);
           const groupPanel = `bank-group-${group.id}`;
           return <div key={group.id} className="space-y-2.5">
             <div className={`flex min-h-[3.35rem] min-w-0 rounded-2xl border ${line} ${styles.module} ${groupState !== false ? styles.selected : ""}`}>
-              {leafOnly ? <Check label={group.title} state={groupState} toggle={() => choose(groupIds)} withLabel /> : <>
+              {leafOnly ? <Check label={groupTitle} number={groupNumber} state={groupState} toggle={() => choose(groupIds)} withLabel /> : <>
                 <div className={`flex shrink-0 border-r border-dashed ${line}`}>
-                  <Check label={`All of ${group.title}`} state={groupState} toggle={() => choose(groupIds)} />
+                  <Check label={`All of ${groupTitle}`} state={groupState} toggle={() => choose(groupIds)} />
                 </div>
                 <button type="button" aria-expanded={expanded} aria-controls={groupPanel}
                   onClick={() => setOpenGroups(previous => toggle(previous, group.id))}
                   className={`flex min-h-[3.25rem] min-w-0 flex-1 items-center gap-3 rounded-r-2xl px-3 py-2 text-left hover:bg-[var(--surface)] sm:px-4 ${focus}`}>
-                  <span className={`min-w-0 flex-1 leading-snug ${styles.moduleTitle}`}>{group.title}</span>
+                  <span className={`flex min-w-0 flex-1 items-baseline gap-2 leading-snug ${styles.moduleTitle}`}>
+                    {groupNumber && <span className={styles.number}>{groupNumber}</span>}
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{groupTitle}</span>
+                  </span>
                   <span className="hidden shrink-0 text-sm text-secondary sm:inline">{group.topics.length} {group.topics.length === 1 ? "topic" : "topics"}</span>
                   {expanded ? <Minus className="size-4 shrink-0 text-secondary" aria-hidden="true" />
                     : <Plus className="size-4 shrink-0 text-secondary" aria-hidden="true" />}
@@ -181,10 +196,11 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
                   const ids = bankLeafIds(topic);
                   const selection = bankSelectionState(ids, chosen);
                   const innerOpen = activeTopic?.id === topic.id;
-                  const topicLabel = /^(\d+(?:\.\d+)+)\s+(.+)$/.exec(topic.title);
+                  const shownTopic = labels.topics.get(topic.id);
+                  const topicTitle = shownTopic?.title ?? topic.title;
                   return <div key={topic.id} className={`flex min-h-11 min-w-0 max-w-full rounded-[0.85rem] border ${line} ${styles.topic} ${selection !== false ? styles.selected : ""}`}>
-                    <Check label={topicLabel?.[2] ?? topic.title} number={topic.displayNumber ?? topicLabel?.[1]} state={selection} toggle={() => choose(ids)} withLabel />
-                    {topic.children?.length ? <button type="button" aria-label={`Subtopics of ${topic.title}`} aria-expanded={innerOpen}
+                    <Check label={topicTitle} number={shownTopic?.number} state={selection} toggle={() => choose(ids)} withLabel />
+                    {topic.children?.length ? <button type="button" aria-label={`Subtopics of ${topicTitle}`} aria-expanded={innerOpen}
                       aria-controls={`bank-subtopics-${group.id}-${topic.id}`}
                       onClick={() => setExpandedTopics(previous => ({ ...previous, [group.id]: innerOpen ? undefined : topic.id }))}
                       className={`grid w-10 shrink-0 place-items-center rounded-r-[0.85rem] border-l border-dashed ${line} text-secondary hover:bg-[var(--surface)] ${focus}`}>
@@ -195,7 +211,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
               </div>
               {expanded && group.topics.filter(t => t.children?.length).map(topic => (
                 <div key={topic.id} id={`bank-subtopics-${group.id}-${topic.id}`} hidden={topic.id !== activeTopic?.id}>
-                  {topic.id === activeTopic?.id && <Subtopics topic={topic} chosen={chosen} toggle={choose} />}
+                  {topic.id === activeTopic?.id && <Subtopics topic={topic} labels={labels.topics} chosen={chosen} toggle={choose} />}
                 </div>
               ))}
             </div>}

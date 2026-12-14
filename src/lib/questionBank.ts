@@ -23,7 +23,7 @@ export function toggleBankSelection(ids: readonly string[], selected: ReadonlySe
   ids.forEach(id => remove ? next.delete(id) : next.add(id));
   return next;
 }
-export type BankGroup = { id: string; title: string; topics: BankTopic[] };
+export type BankGroup = { id: string; title: string; topics: BankTopic[]; topicIndex?: true };
 export type BankOutline = { id: string; label: string; source?: string; groups: BankGroup[] };
 export type BankFilterOption = { id: string; label: string; level?: ExamLevel; tiers?: string[] };
 
@@ -160,11 +160,48 @@ export function buildBankOutline(
     const enriched = expand(groups);
     const flat = enriched.length > 1 && enriched.every(g => g.topics.length === 1 && g.topics[0].id === g.id && !g.topics[0].children?.length);
     const topicGroups = flat ? [{
-      id: "specification-topics", title: "Specification topics",
+      id: "specification-topics", title: "Specification topics", topicIndex: true as const,
       topics: enriched.flatMap(g => g.topics.map(topic => ({ ...topic, title: g.title }))),
     }] : enriched;
     return { id: variant.id, label: sharedTier ? variant.code : variant.name, source: distinction?.source ?? variant.sources.at(-1)?.href, groups: [...topicGroups, ...optionGroups] };
   });
+}
+
+type BankPickerLabel = { title: string; number?: string };
+
+function pickerTopicTitle(title: string) {
+  // Remove existing display prefixes, not meaningful numbers in the title.
+  // The original title, board reference and stable key remain on the outline.
+  return title.replace(/^(?:(?:module|unit|topic|theme|section|component)\s+)?(?:[A-Z]\d{0,2}|\d{1,3})(?:\.\d+)*\s+·\s+/i, "")
+    .replace(/^\d+(?:\.\d+)+\s+(?=\S)/, "");
+}
+
+/** Number the unfiltered tree, so tier changes and expansion never shift labels. */
+export function getBankPickerLabels(groups: readonly BankGroup[]) {
+  const sections = new Map<string, BankPickerLabel>();
+  const topics = new Map<string, BankPickerLabel>();
+  let section = 0;
+  function visit(topic: BankTopic, paths: readonly number[]) {
+    topics.set(topic.id, { title: pickerTopicTitle(topic.title), number: paths.join(".") });
+    // .0 is the main heading's display suffix, not a child level.
+    const parent = paths.at(-1) === 0 ? paths.slice(0, -1) : paths;
+    topic.children?.forEach((child, index) => visit(child, [...parent, index + 1]));
+  }
+  for (const group of groups) {
+    const title = pickerTopicTitle(group.title);
+    if (group.topicIndex) {
+      // This is just the expandable list wrapper, not a topic in the syllabus.
+      sections.set(group.id, { title });
+      group.topics.forEach(topic => visit(topic, [++section, 0]));
+      continue;
+    }
+    section += 1;
+    sections.set(group.id, { title, number: `${section}.0` });
+    group.topics.forEach((topic, index) => visit(topic, [
+      section, group.topics.length === 1 && !topic.children?.length && pickerTopicTitle(topic.title) === title ? 0 : index + 1,
+    ]));
+  }
+  return { sections, topics };
 }
 
 export const markBands = [
