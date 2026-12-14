@@ -201,7 +201,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     (!indexed || questionRefs.some(q => q.paperId === p.id)));
   const availableSittings = indexed ? sittings.filter(s => questionRefs.some(q => q.sitting === s.id)) : sittings;
   const matches = indexed ? filterBankQuestionRefs(questionRefs, outline, {
-    topicIds: chosen, tier, paper, sitting, era: specEra, formats, skills, skillMode, bands, search, sort,
+    topicIds: chosen, tier, paper, sitting, era: specEra, formats, skills, skillMode, bands, search, sort, difficulties: difficultyChoice,
   }) : [];
   const showLevel = aLevel || level === "as-level";
   const showTier = !showLevel && tiers.length > 0;
@@ -291,8 +291,8 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Segments label="Specification" items={[{id:"current",label:"Current"},{id:"legacy",label:"Legacy"},{id:"all",label:"Both"}]} value={specEra} change={setSpecEra} />
-          {!indexed && <div role="group" aria-label="Difficulty" className="flex items-center gap-2">
-            <span className={fieldLabel}>Difficulty</span>
+          <div role="group" aria-label="Difficulty" className="flex items-center gap-2">
+            <span className={fieldLabel} title={indexed ? "Estimated from question format, skills and marks" : undefined}>{indexed ? "Estimated difficulty" : "Difficulty"}</span>
             <div className="flex flex-wrap gap-1.5">
               {difficulty.map((item, index) => {
                 const isOn = difficultyChoice.includes(item.id);
@@ -306,7 +306,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
                 </button>;
               })}
             </div>
-          </div>}
+          </div>
         </div>
         <details className={`group border-t border-dashed ${line} pt-2`}>
           <summary className={`inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded px-1 text-sm font-semibold ${styles.action} ${focus}`}>

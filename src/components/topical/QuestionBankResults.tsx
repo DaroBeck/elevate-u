@@ -7,6 +7,9 @@ import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import { useStudy } from "@/components/study/studyStorage";
 import { groupBankQuestionRefs, questionPdfPage, type BankQuestionRef, type BankResultTag } from "@/lib/questionBankIndex";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "./savedQuestionRefs";
+import { bankDifficultyLabels } from "@/lib/questionBankMarks";
+import { QuestionBankMarking } from "./QuestionBankMarking";
+import { useQuestionScores } from "./questionScores";
 
 const control = "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-medium hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent";
 const arrow = <ExternalLink aria-hidden="true" className="size-3.5" />;
@@ -55,6 +58,8 @@ type Props = {
 
 export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag }: Props) {
   const saved = useSavedQuestionRefs();
+  const scores = useQuestionScores();
+  const [progressFilter, setProgressFilter] = useState("all");
   const { mistakes } = useStudy();
   const [savedOnly, setSavedOnly] = useState(false);
   const [status, setStatus] = useState("");
@@ -70,12 +75,19 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const rowsById = new Map(rows.map(q => [q.id,q]));
   const savedHere = rows.filter(q => saved.includes(q.id));
   const setRows = setIds.flatMap(id => rowsById.get(id) ?? []);
-  const display = matches.filter(q => !savedOnly || saved.includes(q.id));
+  const display = matches.filter(q => {
+    if (savedOnly && !saved.includes(q.id)) return false;
+    const s = scores[q.id];
+    const marked = s?.max === q.marks;
+    return progressFilter === "all" || (progressFilter === "unmarked" && !marked) ||
+      (progressFilter === "marked" && marked) || (progressFilter === "retry" && marked && s.awarded < s.max);
+  });
   const order = new Map(shuffled.map((id,index) => [id,index]));
   if (order.size) display.sort((a,b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
   const groups = groupBankQuestionRefs(display, whole);
   const practising = practice ? rowsById.get(practice.ids[practice.at]) : undefined;
   const cards = practising ? [[practising]] : groups;
+  const practiceScores = practice?.ids.flatMap(id => scores[id]?.max === rowsById.get(id)?.marks && scores[id] ? [scores[id]] : []) ?? [];
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("item");
@@ -116,6 +128,12 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       <details className="relative sm:ml-auto">
         <summary className={control+" cursor-pointer list-none"}>More options</summary>
         <div className="absolute right-0 z-10 mt-2 grid min-w-56 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
+          <label className="grid gap-1 px-1 py-1 text-sm">Marking status
+            <select className={control+" bg-primary"} value={progressFilter} onChange={e=>{setProgressFilter(e.target.value);setPractice(undefined);}}>
+              <option value="all">All questions</option><option value="unmarked">Not marked yet</option>
+              <option value="marked">Marked</option><option value="retry">Needs another try</option>
+            </select>
+          </label>
           <button type="button" className={control} onClick={() => setShowPreview(!showPreview)}>Question previews: {showPreview ? "On" : "Off"}</button>
           <button type="button" className={control} onClick={shuffle} disabled={!display.length}><Shuffle className="size-4" aria-hidden="true" /> Shuffle questions</button>
           {shuffled.length > 0 && <button type="button" className={control} onClick={() => setShuffled([])}>Restore filter order</button>}
@@ -143,7 +161,11 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       </>}
     </section>}
     {practice && practising && <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--surface-border)] p-2">
-      <span className="mr-auto px-2 text-sm font-medium">Practice · {practice.at+1} of {practice.ids.length}</span>
+      <span className="mr-auto px-2 text-sm font-medium">Practice · {practice.at+1} of {practice.ids.length}
+        {practiceScores.length > 0 && <span className="block text-xs text-secondary">
+          {practiceScores.reduce((total,v)=>total+v.awarded,0)}/{practiceScores.reduce((total,v)=>total+v.max,0)} so far · {practiceScores.length} marked
+        </span>}
+      </span>
       <button type="button" className={control} disabled={practice.at===0} onClick={() => setPractice({...practice,at:practice.at-1})}><ChevronLeft className="size-4" aria-hidden="true" /> Previous</button>
       <button type="button" className={control} disabled={practice.at+1===practice.ids.length} onClick={() => setPractice({...practice,at:practice.at+1})}>Next <ChevronRight className="size-4" aria-hidden="true" /></button>
       <button type="button" className={control} onClick={() => setPractice(undefined)}>End practice</button>
@@ -179,6 +201,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 <h3 className="font-semibold">Q{number}</h3>
                 <span className="text-sm text-secondary">{q.sitting} · Paper 1 · {q.tier === "higher" ? "Higher" : "Foundation"}</span>
                 <span className="text-sm font-medium">{isWhole ? `${parts.length} indexed ${parts.length===1?"part":"parts"}` : `${q.marks} ${q.marks===1?"mark":"marks"}`}</span>
+                {!isWhole && q.difficulty && <span title="Estimated difficulty" className="rounded-full bg-accent/10 px-2 py-0.5 text-xs">{bankDifficultyLabels[q.difficulty]}</span>}
               </div>
               {q.examinerPdf && <a className={control} target="_blank" rel="noopener noreferrer" href={q.examinerPdf}>Examiner’s report {arrow}</a>}
             </header>
@@ -223,6 +246,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 onClick={() => setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id])}>{open ? "Hide answer" : "Answer"}</button>
               <button type="button" className={control} onClick={() => toggleSet(parts)}>{inSet ? "Remove from set" : "+ Add to set"}</button>
             </div>
+            {(!isWhole || open) && parts.map(part => <QuestionBankMarking key={part.id} question={part}
+              current={scores[part.id]} answerOpen={open} />)}
             <div id={`mark-${q.id}`} hidden={!open} className="rounded-lg border border-[var(--surface-border)] p-2 text-sm text-secondary">
               {open && <div className="flex flex-wrap items-center gap-2">
                 <span>Check your working against AQA’s original mark scheme.</span>

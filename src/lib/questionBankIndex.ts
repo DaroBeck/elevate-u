@@ -1,3 +1,4 @@
+import type { BankDifficulty, BankObjectiveKey } from "./questionBankMarks";
 import type { BankOutline, BankTopic } from "./questionBank";
 import { bankLeafIds, markBands } from "./questionBank";
 
@@ -10,6 +11,8 @@ export type BankQuestionRef = {
   tier: "foundation" | "higher";
   ref: string;
   marks: number;
+  difficulty?: BankDifficulty;
+  objective?: BankObjectiveKey;
   title: string;
   preview: string;
   examinerPdf?: string;
@@ -39,6 +42,7 @@ export type BankQuestionFilter = {
   skills: readonly string[];
   skillMode: string;
   bands: readonly string[];
+  difficulties?: readonly string[];
   search: string;
   sort: string;
 };
@@ -64,6 +68,7 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
     if (filters.bands.length && !indexedMarkBands.some(band =>
       filters.bands.includes(band.id) && q.marks >= band.min && q.marks <= band.max)) return false;
     if (filters.formats.length && !filters.formats.includes(q.format)) return false;
+    if (filters.difficulties?.length && (!q.difficulty || !filters.difficulties.includes(q.difficulty))) return false;
     const matchingSkills = filters.skills.some(skill => q.skills.includes(skill));
     if (filters.skills.length && (filters.skillMode === "exclude" ? matchingSkills : !matchingSkills)) return false;
     const haystack = [q.title,q.ref,`Q${q.ref}`,q.paperCode,q.sitting,q.tier,...q.codes.map(code => topicTitles.get(code)),...q.skills].join(" ").toLowerCase();
