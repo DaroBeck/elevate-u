@@ -6,7 +6,7 @@ import { useId, useState, type FormEvent } from "react";
 import { mistakeIsDue, type Mistake } from "@/lib/studyWorkspace";
 import { addStudyMistake, removeStudyMistake, reviewStudyMistake, useStudy } from "./studyStorage";
 
-export type MistakeSource = Pick<Mistake, "title" | "subject" | "href" | "paperUrl">;
+export type MistakeSource = Pick<Mistake, "title" | "subject" | "href" | "paperUrl"> & { question?: string };
 export function MistakeForm({ source, onSaved }: { source?: MistakeSource; onSaved?: () => void }) {
   const id = useId();
   const [status, setStatus] = useState("");
@@ -40,7 +40,7 @@ export function MistakeForm({ source, onSaved }: { source?: MistakeSource; onSav
         </div>
       )}
       <label htmlFor={id + "-question"} className="block text-sm font-medium">Question number (optional)
-        <input id={id + "-question"} name="question" maxLength={40} placeholder="e.g. 3(b)" className={input} />
+        <input id={id + "-question"} name="question" defaultValue={source?.question} maxLength={40} placeholder="e.g. 3(b)" className={input} />
       </label>
       <label htmlFor={id + "-notes"} className="block text-sm font-medium">What tripped you up? (optional)
         <textarea id={id + "-notes"} name="notes" maxLength={800} rows={3} className={input} />

@@ -1,0 +1,52 @@
+export type BankDifficulty = "warm-up" | "core" | "stretch" | "challenge";
+export type BankObjectiveKey = { optionCount: number; answers: number[] };
+export type BankQuestionScore = { awarded: number; max: number; method: "checked" | "self" };
+
+export const bankDifficultyLabels: Record<BankDifficulty,string> = {
+  "warm-up":"Warm-up", core:"Core", stretch:"Stretch", challenge:"Challenge",
+};
+
+// A starting estimate for the pilot, not an exam-board or third-party rating.
+export function estimateBankDifficulty(marks: number, format: string, skills: readonly string[]): BankDifficulty {
+  if (marks >= 5) return "challenge";
+  if (marks >= 3 || (marks >= 2 && skills.includes("calculation"))) return "stretch";
+  return marks === 1 && (format === "multiple-choice" || format === "short-answer") && !skills.length ? "warm-up" : "core";
+}
+
+export function checkBankChoices(key: BankObjectiveKey, choices: readonly number[], max: number): BankQuestionScore | undefined {
+  if (!Number.isInteger(key.optionCount) || !Number.isInteger(max) || max < 1 || key.answers.length !== max) return;
+  const accepted = new Set(key.answers);
+  const selected = new Set(choices);
+  const valid = (i: number) => Number.isInteger(i) && i >= 1 && i <= key.optionCount;
+  if (accepted.size !== max || !key.answers.every(valid) || selectionsInvalid()) return;
+  const awarded = choices.filter(i => accepted.has(i)).length;
+  return { awarded, max, method:"checked" };
+
+  function selectionsInvalid() {
+    return selected.size !== max || choices.length !== selected.size || !choices.every(valid);
+  }
+}
+
+export function recordableBankScore(entered: string, max: number): BankQuestionScore | undefined {
+  if (!/^\d+$/.test(entered.trim()) || !Number.isInteger(max) || max < 1) return;
+  const awarded = Number(entered);
+  if (!Number.isSafeInteger(awarded) || awarded > max) return;
+  return { awarded,max,method:"self" };
+}
+
+export function parseBankScores(raw: string | null): Record<string,BankQuestionScore> {
+  const result: Record<string,BankQuestionScore> = {};
+  try {
+    const value = JSON.parse(raw ?? "{}");
+    if (!value || typeof value !== "object" || Array.isArray(value)) return result;
+    for (const [id, v] of Object.entries(value).slice(0,750)) {
+      if (!/^[a-z0-9][a-z0-9_.:-]{0,149}$/i.test(id) || id === "constructor") continue;
+      if (!v || typeof v !== "object" || !("awarded" in v && "max" in v && "method" in v)) continue;
+      if (typeof v.awarded !== "number" || typeof v.max !== "number" || !Number.isInteger(v.awarded) ||
+        !Number.isInteger(v.max) || v.awarded < 0 || v.max < 1 || v.awarded > v.max || v.max > 150 ||
+        (v.method !== "checked" && v.method !== "self")) continue;
+      result[id] = { awarded:v.awarded, max:v.max, method:v.method };
+    }
+  } catch { /* Malformed records are not treated as scores. */ }
+  return result;
+}
