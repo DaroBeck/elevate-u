@@ -6,6 +6,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
 import { checklistChange, checklistSnapshot, markPaperManually, notifyChecklistChanged, paperAttemptKey, paperScoresKey, rememberDeskPapers, rememberPaperScoreLabels, storeAutomaticCompletions, storePaperScoreLabel } from "@/lib/paperChecklist";
 import { PaperReviewDialog } from "@/components/study/PaperReviewDialog";
+import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { recordStudyVisit } from "@/components/study/studyStorage";
@@ -75,7 +76,7 @@ export function PastPapersView({
         <h2 id={reportHeading} className="text-base font-bold">Report a missing or broken resource</h2>
         <button type="button" aria-label="Close resource report" className="grid size-11 shrink-0 place-items-center rounded-lg border border-[var(--surface-border)]" onClick={() => reportDialog.current?.close()}><X className="size-4" aria-hidden="true" /></button>
       </div>
-      <ReportResource target={reportTarget} initialItem={[reportPaper.session, reportPaper.title, reportPaper.code].filter(Boolean).join(" · ").slice(0, 120)} inline />
+      <ReportResource key={pastPaperKey(reportPaper)} target={{...reportTarget, level:reportPaper.qualificationLevel??reportTarget.level, paperKey:pastPaperKey(reportPaper)}} initialItem={paperReportLabel(reportPaper)} documents={paperDocuments(reportPaper)} inline />
     </dialog>
   );
   // `scores` = current (possibly-unsaved) values; `saved` = what's persisted.

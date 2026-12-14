@@ -12,7 +12,7 @@ import { StaffContinueBar } from "./StaffContinueBar";
 const staffNavGroups: { heading: string | null; items: { href: string; label: string }[] }[] = [
   {
     heading: null,
-    items: [{ href: "/staff", label: "Overview" }],
+    items: [{ href: "/staff", label: "Overview" }, { href: "/staff/resource-reports", label: "Resource inbox" }],
   },
   {
     heading: "Subject content",

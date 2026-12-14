@@ -189,6 +189,7 @@ model Suggestion {
   email     String?
   message   String
   createdAt DateTime @default(now())
+  resourceTriage ResourceReportTriage?
 }
 
 // A past paper uploaded by staff. `level/subjectSlug/boardCode` mirror the
@@ -405,4 +406,30 @@ model SchemeSet {
   updatedAt   DateTime @updatedAt
 
   @@unique([level, subjectSlug, boardCode])
+}
+
+// Staff-only triage; the incoming public report stays in the existing suggestions log.
+model ResourceReportTriage {
+  reportId  String   @id
+  report    Suggestion @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  status    String   @default("open")
+  note      String   @default("")
+  updatedBy String
+  updatedAt DateTime @updatedAt
+}
+
+// An approved replacement for one exact document, not a new exam sitting.
+model PaperLinkOverride {
+  level     String
+  subject   String
+  board     String
+  paperHash String
+  field     String
+  url       String
+  originalUrl String?
+  reportId  String
+  updatedBy String
+  updatedAt DateTime @updatedAt
+
+  @@id([level, subject, board, paperHash, field])
 }

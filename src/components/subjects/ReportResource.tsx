@@ -7,7 +7,7 @@ import { reportResource, type ResourceReportTarget, type ResourceReportResult } 
 const fieldStyle = "w-full rounded-lg border border-white/15 bg-primary px-3 py-2 text-base sm:text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent";
 const sections = [["specification", "Specification or syllabus"], ["overview", "Course overview"], ["past-papers", "Past papers or mark schemes"], ["grade-boundaries", "Grade boundaries"], ["revision-notes", "Revision notes"], ["question-bank", "Question Bank"], ["topic-practice", "Topic Practice"], ["subject-mastery", "Subject mastery"], ["flashcards", "Flashcards"], ["mindmaps", "Mindmaps"], ["mock-papers", "Mock papers"], ["solved-papers-model-answers", "Solved papers or model answers"], ["full-course", "Full course"]] as const;
 
-export function ReportResource({ target, initialItem = "", initialKind = "", inline = false }: { target: ResourceReportTarget; initialItem?: string; initialKind?: "" | "missing" | "broken"; inline?: boolean }) {
+export function ReportResource({ target, initialItem = "", initialKind = "", inline = false, documents }: { target: ResourceReportTarget; initialItem?: string; initialKind?: "" | "missing" | "broken"; inline?: boolean; documents?: readonly {field:string;label:string}[] }) {
   const [state, action, pending] = useActionState(reportResource.bind(null, target), null as ResourceReportResult);
   const [resource, setResource] = useState("");
   const [kind, setKind] = useState(initialKind);
@@ -35,6 +35,12 @@ export function ReportResource({ target, initialItem = "", initialKind = "", inl
               <option value="">Choose an issue</option><option value="missing">A resource is missing</option><option value="broken">A link or file is broken</option>
             </select>
           </label>
+          {documents?.length ? <label className="grid gap-1">Which file? (optional)
+            <select name="document" defaultValue="" className={fieldStyle}>
+              <option value="">Whole paper or not sure</option>
+              {documents.map(doc=><option key={doc.field} value={doc.field}>{doc.label}</option>)}
+            </select>
+          </label> : null}
           <label className="grid gap-1">Document or exam sitting (optional)
             <input name="item" maxLength={120} placeholder="e.g. June 2025 Paper 2 mark scheme" value={item} onChange={event => setItem(event.target.value)} className={fieldStyle} />
           </label>

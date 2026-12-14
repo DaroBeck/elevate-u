@@ -1,5 +1,6 @@
 "use client";
 
+import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import type { MistakeSource } from "@/components/study/MistakeBank";
@@ -357,8 +358,8 @@ export function TimedPaperSession({
                   {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
                 </> : <p className="text-xs leading-relaxed text-secondary">Finish to open the marking resources here. They’re also available in the archive.</p>}
               </div>}
-              {subject && <ReportResource target={{ level, subject: subjectSlug, board, section: "past-papers" }}
-                initialItem={[paper.session, paper.title, paper.code].filter(Boolean).join(" · ").slice(0, 120)} />}
+              {subject && <ReportResource target={{ level:paper.qualificationLevel??level, subject: subjectSlug, board, section: "past-papers", paperKey }}
+                initialItem={paperReportLabel(paper)} documents={paperDocuments(paper)} />}
               {subject && (
                 <Link href={subject.path} className={resourceClass} onClick={() => dialog.current?.close()}>
                   <BookOpen className="size-4 shrink-0 text-accent" aria-hidden="true" />{subject.name} resources

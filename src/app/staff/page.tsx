@@ -67,6 +67,9 @@ export default async function StaffOverviewPage() {
             >
               Manage past papers →
             </Link>
+            <Link href="/staff/resource-reports" className="rounded-lg border border-white/10 px-4 py-3 text-sm font-medium text-foreground hover:border-accent/60 hover:bg-white/5 transition-colors">
+              Resource inbox →
+            </Link>
             <Link
               href="/dashboard/staff/suggestions"
               className="rounded-lg border border-white/10 px-4 py-3 text-sm font-medium text-foreground hover:border-accent/60 hover:bg-white/5 transition-colors"
