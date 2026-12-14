@@ -71,7 +71,7 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
 
       <section aria-labelledby="saved-subjects">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 id="saved-subjects" className="text-2xl font-bold tracking-tight">{embedded ? 'Pinned in this browser' : 'My subjects'}</h2>
+          <h2 id="saved-subjects" className="text-2xl font-bold tracking-tight">{embedded ? 'Saved on this browser' : 'My subjects'}</h2>
           <span className="rounded-full border border-[var(--surface-border-strong)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-secondary">{subjects.length} saved</span>
         </div>
         {subjects.length ? (

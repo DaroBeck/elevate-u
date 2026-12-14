@@ -102,3 +102,107 @@ export function storeDeskProgress(edition: string, signal: Evidence) {
 }
 
 export function notifyChecklistChanged() { window.dispatchEvent(new Event(checklistChange)); }
+
+export const paperScoresKey = (archive: string) => `elevateu:pastpapers:${archive}`;
+const paperScoreLabelsKey = (archive: string) => `elevateu:paper-score-labels:v1:${archive}`;
+const deskPapersKey = (archive: string) => `elevateu:paper-checklist-editions:v1:${archive}`;
+export type SavedPaperScore = { key: string; label: string; value: string; max?: number; at?: number };
+export type SubjectPaperProgress = { completed: number; scores: SavedPaperScore[] };
+type StorageIndex = Pick<Storage, "getItem" | "key" | "length">;
+
+function storedObject(storage: StorageReader, key: string): Record<string, unknown> {
+  const raw = stored(storage, key);
+  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+}
+
+export function storePaperScoreLabel(archive: string, paper: PastPaper, hasScore: boolean) {
+  try {
+    const storage = window.localStorage;
+    const labels = storedObject(storage, paperScoreLabelsKey(archive));
+    const key = pastPaperKey(paper);
+    if (hasScore) {
+      Object.defineProperty(labels, key, { value: {
+        label: [paper.session, paper.title, paper.code].filter(Boolean).join(" · "),
+        max: paper.maxMarks, at: Date.now(),
+      }, enumerable: true, configurable: true });
+    } else delete labels[key];
+    storage.setItem(paperScoreLabelsKey(archive), JSON.stringify(labels));
+  } catch { /* The score itself is stored separately. */ }
+}
+
+/** Fill in display names for scores saved before the Hub showed paper details. */
+export function rememberPaperScoreLabels(archive: string, papers: readonly PastPaper[], scores: Record<string, string>) {
+  if (!Object.keys(scores).length) return;
+  try {
+    const storage = window.localStorage;
+    const labels = storedObject(storage, paperScoreLabelsKey(archive));
+    let changed = false;
+    for (const paper of papers) {
+      const key = pastPaperKey(paper);
+      if (!hasRecordedScore(scores[key]) || Object.hasOwn(labels, key)) continue;
+      Object.defineProperty(labels, key, { value: {
+        label: [paper.session, paper.title, paper.code].filter(Boolean).join(" · "), max: paper.maxMarks,
+      }, enumerable: true, configurable: true });
+      changed = true;
+    }
+    if (changed) storage.setItem(paperScoreLabelsKey(archive), JSON.stringify(labels));
+  } catch { /* Older scores remain visible without the paper label. */ }
+}
+
+/** Remember only the small set of interactive editions, not the full paper catalogue. */
+export function rememberDeskPapers(archive: string, papers: readonly PastPaper[]) {
+  if (archive !== "igcse/biology/cambridge") return;
+  try {
+    const storage = window.localStorage;
+    const editionMap = Object.fromEntries(papers.flatMap(p => {
+      const edition = examDeskEditionForPaper(archive, p.questionPaper);
+      return edition ? [[pastPaperKey(p), edition.id]] : [];
+    }));
+    if (Object.keys(editionMap).length) storage.setItem(deskPapersKey(archive), JSON.stringify(editionMap));
+  } catch { /* Optional local index. */ }
+}
+
+/** Reuse the archive's evidence rules without fetching every saved subject's archive. */
+export function subjectPaperProgress(storage: StorageIndex, archives: readonly string[], now: number): Record<string, SubjectPaperProgress> {
+  const requested = new Set(archives);
+  const attempts = new Map<string, Set<string>>();
+  for (let i = 0; i < storage.length; i++) {
+    const match = /^elevateu:paper-attempt:([^:]+):(.+)$/.exec(storage.key(i) ?? "");
+    if (!match || !requested.has(match[1])) continue;
+    const k = match[2];
+    // Document layouts share the prefix but are not attempts.
+    if (k.endsWith(":layout")) continue;
+    if (!attempts.has(match[1])) attempts.set(match[1], new Set());
+    attempts.get(match[1])!.add(k);
+  }
+  return Object.fromEntries([...requested].map(archive => {
+    const history = records(storage, archive);
+    const rawScores = storedObject(storage, paperScoresKey(archive));
+    const labels = storedObject(storage, paperScoreLabelsKey(archive));
+    const desk = storedObject(storage, deskPapersKey(archive));
+    const keys = new Set([...Object.keys(history), ...Object.keys(rawScores), ...Object.keys(desk), ...(attempts.get(archive) ?? [])]);
+    const result: SubjectPaperProgress = { completed: 0, scores: [] };
+    for (const key of keys) {
+      const score = rawScores[key];
+      const scored = typeof score === "string" && hasRecordedScore(score) && Number(score) >= 0;
+      const timed = attemptEvidence(stored(storage, paperAttemptKey(archive, key)), now);
+      const deskId = desk[key];
+      const interactive = typeof deskId === "string" ? readDesk(storage, deskId) : {};
+      const due = timestamp(interactive.deadline);
+      const finished = Math.max(timed.finishedAt ?? 0, timestamp(interactive.finishedAt) ?? 0, due && due <= now ? due : 0);
+      if (isPaperDone(history[key], finished, scored)) result.completed++;
+      if (scored) {
+        const info = labels[key] as { label?: unknown; max?: unknown; at?: unknown } | undefined;
+        const [year, sitting, , title, code] = key.split("|");
+        const fallback = [sitting || year, title, code].filter(Boolean).join(" · ");
+        result.scores.push({
+          key, value: score,
+          label: typeof info?.label === "string" && info.label ? info.label : title ? fallback : "Saved paper",
+          max: timestamp(info?.max), at: timestamp(info?.at),
+        });
+      }
+    }
+    result.scores.sort((a, b) => (b.at ?? 0) - (a.at ?? 0) || a.label.localeCompare(b.label));
+    return [archive, result];
+  }));
+}

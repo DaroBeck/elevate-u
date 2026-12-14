@@ -10,7 +10,7 @@ import "./globals.css";
 
 // Theme is stored in a cookie so it can be applied during SSR — no flash, no
 // client init script, no hydration mismatch. The Appearance control writes it.
-export const THEME_COOKIE = "elevateu-theme";
+const THEME_COOKIE = "elevateu-theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

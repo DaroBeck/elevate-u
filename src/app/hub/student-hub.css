@@ -89,3 +89,7 @@
 @media (width < 640px) {
   .hub-illustration { width: 70%; opacity: .33; }
 }
+.hub-hero { min-height: 0; }
+.hub-primary, .hub-soft, .hub-nav { min-height: 2.75rem; }
+.hub-primary { max-width: 100%; }
+.hub-course-card { flex-direction: column; align-items: stretch; }
