@@ -1,5 +1,6 @@
 "use client";
 
+import { SignInButton, useAuth } from "@clerk/nextjs";
 import { Check, Clock, Link2, LockKeyhole, Sprout, Trees, Users } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { canopyDurations, canopyInvitePattern, remainingTime, visibleTimer, type CanopyListItem, type CanopyRoom, type TimerAction } from "@/lib/canopy";
@@ -24,7 +25,24 @@ function storage(key:string,value?:string) {
   } catch { /* allow browsers that disable storage */ }
 }
 
-export function Canopy({ signedIn, available, initialRoom }: { signedIn:boolean; available:boolean; initialRoom?:string }) {
+export function Canopy({ available, initialRoom }: { available:boolean; initialRoom?:string }) {
+  if (!available) return <CanopyWorkspace initialRoom={initialRoom} status="unavailable" />;
+  return <ClerkCanopy initialRoom={initialRoom} />;
+}
+
+function ClerkCanopy({ initialRoom }: { initialRoom?:string }) {
+  // Use the same live Clerk session as the header, not a value captured when the Hub rendered.
+  const { isLoaded, isSignedIn, userId, getToken } = useAuth();
+  const status = !isLoaded ? "loading" : isSignedIn ? "signed-in" : "signed-out";
+  return <CanopyWorkspace key={userId ?? "guest"} initialRoom={initialRoom} status={status} getToken={getToken} />;
+}
+
+function CanopyWorkspace({ status, initialRoom, getToken }: {
+  status: "unavailable" | "loading" | "signed-out" | "signed-in";
+  initialRoom?:string;
+  getToken?: () => Promise<string | null>;
+}) {
+  const signedIn = status === "signed-in";
   const [id,setId]=useState(initialRoom);
   const [room,setRoom]=useState<CanopyRoom>();
   const [rooms,setRooms]=useState<CanopyListItem[]>();
@@ -67,16 +85,26 @@ export function Canopy({ signedIn, available, initialRoom }: { signedIn:boolean;
     return ()=>cancelAnimationFrame(frame);
   },[initialRoom]);
 
+  const request=useCallback(async (suffix:string, init:RequestInit = {})=>{
+    const token = await getToken?.();
+    if (!token) throw new Error("Canopy couldn’t connect to your sign-in. Try again in a moment.");
+    const headers = new Headers(init.headers);
+    headers.set("Authorization", "Bearer " + token);
+    const raw = await fetch("/api/canopy" + suffix, {...init, headers, cache:"no-store", redirect:"error"});
+    if (raw.status === 401) throw new Error("Canopy couldn’t verify your sign-in. Try again or refresh this page.");
+    return raw;
+  },[getToken]);
+
   const load=useCallback(async(signal:AbortSignal)=>{
     if (saving.current || document.hidden) return;
     const requestRevision=++revision.current;
     const start=Date.now();
     try {
-      const raw=await fetch("/api/canopy"+(id ? "?room="+id : ""),{cache:"no-store",signal});
+      const raw=await request(id ? "?room="+id : "",{signal});
       const result = await raw.json() as Result;
       if (signal.aborted || requestRevision!==revision.current || id!==guardedId.current) return;
       if (!raw.ok) {
-        if (raw.status===404 || raw.status===401) setRoom(undefined);
+        if (raw.status===404) setRoom(undefined);
         throw new Error(result.error || "Canopy isn’t available right now.");
       }
       skew.current=result.serverTime-Math.round((start+Date.now())/2);
@@ -87,10 +115,10 @@ export function Canopy({ signedIn, available, initialRoom }: { signedIn:boolean;
     } catch(error) {
       if (!signal.aborted && requestRevision===revision.current) setNetwork(error instanceof Error ? error.message : "Couldn’t check the room.");
     }
-  },[id]);
+  },[id,request]);
 
   useEffect(()=>{
-    if (!signedIn || !available) return;
+    if (!signedIn) return;
     const controller=new AbortController();
     const sync=()=>{void load(controller.signal);};
     sync();
@@ -98,7 +126,7 @@ export function Canopy({ signedIn, available, initialRoom }: { signedIn:boolean;
     document.addEventListener("visibilitychange",sync);
     window.addEventListener("online",sync);
     return ()=>{controller.abort(); window.clearInterval(polling); document.removeEventListener("visibilitychange",sync); window.removeEventListener("online",sync);};
-  },[available,id,load,signedIn]);
+  },[id,load,signedIn]);
 
   useEffect(()=>{
     if (room?.status!=="running") return;
@@ -113,7 +141,7 @@ export function Canopy({ signedIn, available, initialRoom }: { signedIn:boolean;
     const start=Date.now();
     setBusy(true); setProblem(""); setNotice("");
     try {
-      const raw=await fetch("/api/canopy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const raw=await request("",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
       const result=await raw.json() as Result;
       if (!raw.ok) throw new Error(result.error || "Canopy couldn’t save that.");
       skew.current=result.serverTime-Math.round((start+Date.now())/2);
@@ -158,10 +186,13 @@ export function Canopy({ signedIn, available, initialRoom }: { signedIn:boolean;
       </div>
       <Trees aria-hidden="true" className="absolute bottom-3 right-3 size-20 text-emerald-400 opacity-20 sm:bottom-4 sm:right-8 sm:size-28"/>
     </header>
-    {!available ? <p className="hub-card p-5 text-sm">This preview doesn’t have sign-in or storage connected yet.</p> :
-      !signedIn ? <div className="hub-card p-5"><h3 className="font-bold">Sign in to study with friends</h3><p className="mt-1 text-sm text-secondary">Use your ElevateU account to create or join a private room.</p><a className={button+" mt-3 inline-flex"} href={"/sign-in?redirect_url="+encodeURIComponent(roomUrl())}>Sign in</a></div> :
+    {status === "unavailable" ? <p className="hub-card p-5 text-sm">This preview doesn’t have sign-in or storage connected yet.</p> :
+      status === "loading" ? <p className="hub-card p-5 text-sm" role="status">Checking your sign-in…</p> :
+      !signedIn ? <div className="hub-card p-5"><h3 className="font-bold">Sign in to study with friends</h3><p className="mt-1 text-sm text-secondary">Use your ElevateU account to create or join a private room.</p>
+        <SignInButton mode="modal" forceRedirectUrl={roomUrl(initialRoom)}><button type="button" className={button+" mt-3 inline-flex"}>Sign in</button></SignInButton>
+      </div> :
       <>
-        {network && <p className="hub-card p-4 text-sm" role="status">{network}{room && " The timer is showing the last synced state."}</p>}
+        {network && <div className="hub-card flex flex-wrap items-center gap-3 p-4 text-sm"><p role="status">{network}{room && " The timer is showing the last synced state."}</p><button type="button" className={button} onClick={()=>void load(new AbortController().signal)}>Try again</button></div>}
         {problem && <p className="hub-card p-4 text-sm" role="alert">{problem}</p>}
         {notice && <p className="text-sm font-semibold" role="status">{notice}</p>}
         {id ? <div className="space-y-3">
