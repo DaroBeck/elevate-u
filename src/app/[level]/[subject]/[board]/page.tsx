@@ -202,7 +202,7 @@ export default async function SubjectBoardPage({
       </nav>
 
       <div className="relative flex flex-wrap items-center gap-x-4 gap-y-3">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           {heading}
         </h1>
         <ExamBoardSwitcher level={level} subject={subject} board={board} />
@@ -235,7 +235,7 @@ export default async function SubjectBoardPage({
 
       <section className="mt-8" aria-label="Subject content">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {contentTypes.map(({ slug, label, icon: Icon, description }) => {
+          {contentTypes.map(({ slug, label, icon: Icon, description }, i) => {
             const assessmentOnly = slug === "past-papers" && !resources[slug] &&
               Boolean(pastPapers?.source?.url && pastPapers?.archiveNote);
             const labelText = assessmentOnly ? "Assessment resources" : slug === "past-papers" && level === "ap" ? "Released assessment materials" : label;
@@ -260,10 +260,10 @@ export default async function SubjectBoardPage({
               <Link
                 key={slug}
                 href={`/${level}/${subject}/${board}/${slug}`}
-                className={`${cardStyle} group border-white/10 bg-white/5 transition-colors hover:border-accent/60 hover:bg-white/10`}
+                className={`${cardStyle} group border-white/10 bg-white/5 transition-colors hover:border-brain/60 hover:bg-plum-light`}
               >
                 <div className="flex items-center justify-between">
-                  <Icon className="size-7 text-accent" aria-hidden="true" />
+                  <Icon className={`size-7 ${["text-brain", "text-accent", "text-diploma"][i % 3]}`} aria-hidden="true" />
                   <ArrowRight
                     className="size-4 text-secondary transition-transform group-hover:translate-x-1 group-hover:text-accent"
                     aria-hidden="true"

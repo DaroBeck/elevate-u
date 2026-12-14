@@ -26,7 +26,7 @@ export function HubShell({
 }) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:py-16">
-      <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         Hi, {firstName} 👋!
       </h1>
       <p className="mt-2 text-sm text-secondary sm:text-base">

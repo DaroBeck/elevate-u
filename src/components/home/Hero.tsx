@@ -7,11 +7,11 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(60% 60% at 50% 0%, rgba(74,158,255,0.18) 0%, rgba(0,0,48,0) 70%)",
+            "radial-gradient(60% 60% at 50% 0%, rgba(75,70,214,0.22) 0%, rgba(0,0,48,0) 70%), radial-gradient(40% 45% at 85% 90%, rgba(234,140,168,0.14) 0%, rgba(0,0,48,0) 70%), radial-gradient(45% 50% at 10% 80%, rgba(22,5,51,0.9) 0%, rgba(0,0,48,0) 70%)",
         }}
         aria-hidden="true"
       />
-      <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-accent">
+      <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-brain">
         GCSE &middot; IGCSE &middot; O Level &middot; A Level &middot; IB
       </p>
       <h1 className="mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">

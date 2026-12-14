@@ -52,7 +52,7 @@ export default async function ResourceReportDetail({params}:{params:Promise<{id:
   return <div className="grid gap-4">
     <Link href={inboxPath} className={linkStyle+" justify-self-start"}><ArrowLeft size={16} aria-hidden="true"/> Back to resource inbox</Link>
     <header>
-      <p className="text-xs font-semibold uppercase tracking-wider text-accent">{report.kind||"Resource report"} · {reportStates.find(([value])=>value===status)?.[1]??"Open"}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-brain">{report.kind||"Resource report"} · {reportStates.find(([value])=>value===status)?.[1]??"Open"}</p>
       <h1 className="mt-1 break-words text-2xl font-extrabold">{report.course||"Resource report"}</h1>
       <p className="mt-1 text-sm text-secondary">{report.section} · Reported {row.createdAt.toLocaleDateString("en-GB",{dateStyle:"medium",timeZone:"Europe/London"})}</p>
     </header>

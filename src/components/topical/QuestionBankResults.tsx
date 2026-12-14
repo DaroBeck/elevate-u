@@ -382,9 +382,9 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             </div>
             <div id={`mark-${q.id}`} hidden={!open} className="space-y-2">
               {open && mcq && parts.map(part => part.objective && <p key={part.id}
-                className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-base">
+                className="rounded-xl border border-brain/40 bg-plum px-4 py-3 text-base">
                 {parts.length > 1 && <span className="mr-2 text-sm text-secondary">Q{part.ref}</span>}
-                The answer is <strong className="text-accent">{letter(part.objective.answers)}</strong>
+                The answer is <strong className="text-brain">{letter(part.objective.answers)}</strong>
                 {part.objective.alsoAccepted?.length ? <span className="text-sm text-secondary"> · also accepted: {letter(part.objective.alsoAccepted)}</span> : null}
               </p>)}
               {open && mcq && scheme.length > 0 && <details className="text-sm">

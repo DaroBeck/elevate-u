@@ -25,15 +25,17 @@
 /* Keep the reading surfaces quiet; use the cap blue and brain pink from
    the ElevateU logo only as accents, with separate light-mode contrasts. */
 .panel {
-  --bank-panel: #11132e;
-  --bank-module: #161833;
-  --bank-topic: #161833;
-  --bank-detail: #11132e;
-  --bank-border: #424763;
-  --bank-label: #b8c7f1;
-  --bank-number: #e7a9bc;
-  --bank-parent-number: #b8bed8;
-  --bank-selected-border: #7789d3;
+  /* The brand plum for the panel, with the logo's pink for numbers and its
+     cap blue for selections. */
+  --bank-panel: #160533;
+  --bank-module: #1f0e40;
+  --bank-topic: #1f0e40;
+  --bank-detail: #180838;
+  --bank-border: #4a3a6e;
+  --bank-label: #c9c3f2;
+  --bank-number: #ea8ca8;
+  --bank-parent-number: #bdb4d8;
+  --bank-selected-border: #5d58e0;
   background-color: var(--bank-panel);
   font-family: "ElevateU Poppins", var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -104,7 +106,7 @@
 }
 
 .difficultyBar {
-  background-color: var(--bank-label);
+  background-color: var(--bank-number);
 }
 
 .action {
@@ -193,7 +195,7 @@
 }
 
 .topicPath {
-  color: #b8bed8;
+  color: var(--color-diploma);
   font-size: .7rem;
   font-weight: 600;
   letter-spacing: .06em;

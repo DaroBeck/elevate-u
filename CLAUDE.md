@@ -64,6 +64,13 @@ src/
 - Dark theme colors are CSS variables in `globals.css`
   (`--color-primary`, `--color-accent`, `--color-gold`, `--color-secondary`)
   exposed to Tailwind via `@theme inline`, used as `bg-primary`, `text-accent`, etc.
+- Brand palette, also in `globals.css`: plum `#160533` (`bg-plum`,
+  `bg-plum-light`) and the logo's brain pink (`text-brain`), cap blue
+  (`text-cap`) and diploma cream (`text-diploma`), each with a light-mode
+  value. Use them as accents (eyebrow labels, icons, section tints); blue
+  `accent` stays the colour of buttons and links. `.brand-stripe` (a thin
+  pink-blue-cream line) and `.brand-underline` (under page titles) carry the
+  logo's colours.
 - `gcseSubjects` in `src/lib/subjects.ts` is currently the master subject list
   reused across all levels (header mega-menu, `/[level]` selector) since only
   GCSE has a full subject list from the spec. Splitting this into true

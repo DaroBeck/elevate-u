@@ -100,7 +100,7 @@ export function DailyChallenge({subjects,userId,now}:{subjects:readonly StudySub
   const badge=totals.points>=250?"Revision ace":totals.points>=100?"On a roll":totals.points>=30?"First steps":"New player";
   return <div className="space-y-4">
     <header className="hub-hero">
-      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent"><Trophy size={16} aria-hidden="true"/> Daily revision game</p>
+      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brain"><Trophy size={16} aria-hidden="true"/> Daily revision game</p>
       <h2 className="mt-1 text-3xl font-extrabold">Daily Challenge</h2>
       <p className="mt-2 text-sm text-secondary">One Warm-up and one Stretch per supported subject. Everyone gets the same pair for that course. New questions at midnight UK time.</p>
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">

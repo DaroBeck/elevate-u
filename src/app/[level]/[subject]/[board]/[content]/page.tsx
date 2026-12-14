@@ -177,7 +177,7 @@ export default async function SubjectContentPage({
         <span className="text-foreground">{displayLabel}</span>
       </nav>
 
-      <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         {displayLabel}
       </h1>
       <div className="relative mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">

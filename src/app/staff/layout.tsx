@@ -78,7 +78,7 @@ export default async function StaffLayout({
     <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+          <p className="text-xs font-semibold uppercase tracking-wider text-brain">
             Staff Area
           </p>
           <h2 className="mt-1 text-xl font-bold text-foreground">

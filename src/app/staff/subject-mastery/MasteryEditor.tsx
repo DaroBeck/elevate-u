@@ -331,7 +331,7 @@ function PageEditor({
           return (
             <div key={q.id} className="rounded-2xl border border-white/10 bg-white/5 p-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-accent">Q{qNumber.get(q.id)}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-brain">Q{qNumber.get(q.id)}</span>
                 <span className="text-xs text-secondary">{QUESTION_TYPE_LABELS[q.type]}</span>
                 <label className="flex items-center gap-1 text-xs text-secondary">
                   Tier

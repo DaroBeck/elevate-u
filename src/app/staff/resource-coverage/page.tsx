@@ -60,7 +60,7 @@ export default async function ResourceCoveragePage({searchParams}:{searchParams:
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-accent">Staff tools</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-brain">Staff tools</p>
         <h1 className="mt-1 text-3xl font-extrabold">Resource coverage</h1>
         <p className="mt-2 max-w-3xl text-sm text-secondary">See what ElevateU links for {rows.length} core GCSE, IGCSE and A Level courses. This is an editorial shortlist, not a traffic ranking.</p>
       </header>

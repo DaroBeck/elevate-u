@@ -42,7 +42,7 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-primary border-b border-white/10">
+    <header className="sticky top-0 z-50 bg-primary">
       <div className="flex h-28 items-center gap-2 pl-6 sm:pl-12 pr-2 sm:pr-4">
         <Logo />
 
@@ -93,6 +93,7 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
       {menuOpen && (
         <MobileMenu authEnabled={authEnabled} onClose={() => setMenuOpen(false)} />
       )}
+      <div aria-hidden="true" className="brand-stripe opacity-80" />
     </header>
   );
 }

@@ -17,7 +17,7 @@ export function Logo() {
         className="h-14 w-auto sm:h-16"
       />
       <span className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-        ElevateU
+        Elevate<span className="text-brain">U</span>
       </span>
     </Link>
   );

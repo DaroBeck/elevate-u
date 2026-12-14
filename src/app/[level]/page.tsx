@@ -45,7 +45,7 @@ export default async function LevelPage({
   if (level === "ap") {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           AP Subjects
         </h1>
         <p className="mt-2 text-sm text-secondary sm:text-base">
@@ -85,7 +85,7 @@ export default async function LevelPage({
   if (level === "ib") {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           IB Subjects
         </h1>
         <p className="mt-2 text-sm text-secondary sm:text-base">
@@ -180,7 +180,7 @@ export default async function LevelPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-      <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         {levelLabels[level]} Subjects
       </h1>
       <p className="mt-2 text-sm text-secondary sm:text-base">

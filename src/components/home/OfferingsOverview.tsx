@@ -76,18 +76,18 @@ const offerings: Offering[] = [
 
 export function OfferingsOverview() {
   return (
-    <section className="border-y border-white/10 bg-primary-light/40 px-4 py-16 sm:py-20">
+    <section className="border-y border-white/10 bg-plum/70 px-4 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <h2 className="brand-underline text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Our Special Features
         </h2>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {offerings.map(({ icon: Icon, title, description }) => (
+          {offerings.map(({ icon: Icon, title, description }, i) => (
             <div
               key={title}
               className="rounded-2xl border border-white/10 bg-primary p-6"
             >
-              <Icon className="size-8 text-accent" aria-hidden="true" />
+              <Icon className={`size-8 ${["text-brain", "text-cap", "text-diploma"][i % 3]}`} aria-hidden="true" />
               <h3 className="mt-4 text-lg font-bold text-foreground">
                 {title}
               </h3>

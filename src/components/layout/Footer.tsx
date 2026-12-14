@@ -21,10 +21,11 @@ const socialLinks: { label: string; href: string; icon: LucideIcon }[] = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-primary px-4 py-12 text-sm">
+    <footer className="relative bg-plum px-4 py-12 text-sm">
+      <div aria-hidden="true" className="brand-stripe absolute inset-x-0 top-0" />
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-4">
         <div>
-          <p className="text-lg font-bold text-foreground">ElevateU</p>
+          <p className="text-lg font-bold text-foreground">Elevate<span className="text-brain">U</span></p>
           <p className="mt-2 max-w-xs text-secondary">
             Exam prep, courses and tuition for students working towards
             GCSE, IGCSE, O Level, AS, A Level and IB.
@@ -32,7 +33,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="font-semibold text-foreground">Levels</p>
+          <p className="font-semibold text-diploma">Levels</p>
           <ul className="mt-3 flex flex-col gap-2">
             {levelNav.map((item) => (
               <li key={item.href}>
@@ -48,7 +49,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="font-semibold text-foreground">Company</p>
+          <p className="font-semibold text-diploma">Company</p>
           <ul className="mt-3 flex flex-col gap-2">
             {companyLinks.map((item) => (
               <li key={item.href}>
@@ -64,7 +65,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="font-semibold text-foreground">Legal</p>
+          <p className="font-semibold text-diploma">Legal</p>
           <ul className="mt-3 flex flex-col gap-2">
             <li>
               <Link href="/legal" className="text-secondary hover:text-foreground">
@@ -87,7 +88,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex size-9 items-center justify-center rounded-full border border-white/15 text-secondary transition-colors hover:border-accent hover:text-accent"
+                  className="flex size-9 items-center justify-center rounded-full border border-white/15 text-secondary transition-colors hover:border-brain hover:text-brain"
                 >
                   <Icon className="size-4" aria-hidden="true" />
                 </a>

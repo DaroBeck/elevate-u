@@ -50,15 +50,15 @@ export function ExaminerComments({ parts, id }: { parts: BankQuestionRef[]; id: 
   const found = keys.filter(k => loaded.comments?.[k]?.length);
   const pdf = q.examinerPdf && <a className="inline-flex items-center gap-1 text-accent hover:underline" href={q.examinerPdf} target="_blank" rel="noopener noreferrer">
     Full examiners’ report <ExternalLink aria-hidden="true" className="size-3" /></a>;
-  return <aside id={id} aria-label="Examiners’ comments" className="space-y-3 rounded-2xl border border-[#c9a24a]/50 bg-[#c9a24a]/10 p-4 text-sm leading-relaxed">
+  return <aside id={id} aria-label="Examiners’ comments" className="space-y-3 rounded-2xl border border-diploma/40 bg-plum p-4 text-sm leading-relaxed">
     {!source ? <p>The examiners did not publish comments on each question for this series.</p>
       : loaded.failed ? <p>The examiners’ comments could not be loaded.</p>
       : !loaded.comments ? <p className="text-secondary">Loading the examiners’ comments…</p>
       : !found.length ? <p>The examiners’ report has no comment on this question. OCR leaves out questions that were answered well.</p>
       : found.map(key => <section key={key} className="space-y-2">
-        <h4 className="font-semibold text-[#e5c06a] [[data-theme=light]_&]:text-[#7a5a12]">The examiners on {label(key)}</h4>
+        <h4 className="font-semibold text-diploma">The examiners on {label(key)}</h4>
         {loaded.comments![key].map((para, i) => NOTES.test(para)
-          ? <p key={i} className="pt-1 text-xs font-semibold uppercase tracking-wide text-secondary">{para}</p>
+          ? <p key={i} className="pt-1 text-xs font-semibold uppercase tracking-wide text-brain">{para}</p>
           : <p key={i}><Rich text={para} /></p>)}
       </section>)}
     {pdf && <p className="text-xs">{pdf}</p>}

@@ -35,7 +35,7 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">
               <Sparkles className="size-4" aria-hidden="true" /> Saved courses
             </p>
-            <h1 id="study-title" className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">My Subjects</h1>
+            <h1 id="study-title" className="brand-underline mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">My Subjects</h1>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-secondary sm:text-base">Keep your courses together and jump back into revision. Your subjects and progress are saved in this browser.</p>
             <div className="mt-5 flex flex-wrap gap-2">
               <a href="#browse-qualifications" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent/15 px-4 text-sm font-semibold text-foreground hover:bg-accent/25">
