@@ -53,7 +53,15 @@ export function meiQuestionBankDetails(level: string, subject: string, board: st
       title, matchTitle: title, refineOnly: true, children: codes.map(code => ({ code, title: meiFurtherTitles[code] })),
     })),
   ]));
-  return { [id]: { source, topics } };
+  // OCR withdrew AS Mechanics b (Y415) and Statistics b (Y416); their questions stay in the bank.
+  const withdrawn = as ? [["Y415", "Mechanics b"], ["Y416", "Statistics b"]] as const : [];
+  const extraGroups = withdrawn.map(([code, title]) => ({
+    id: code.toLowerCase(), title: `${code} · ${title} (withdrawn)`,
+    topics: meiFurtherOutline[id][title.toLowerCase()].map(([topic, codes]): BankSpecNode => ({
+      title: topic, children: codes.map(code => ({ code, title: meiFurtherTitles[code] })),
+    })),
+  }));
+  return { [id]: { source, topics, ...(extraGroups.length ? { extraGroups } : {}) } };
 }
 
 // Pearson keeps separate option papers even where their subject areas overlap.

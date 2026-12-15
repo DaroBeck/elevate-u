@@ -767,6 +767,106 @@ export const meiFurtherOutline: Record<string, Record<string, [string, string[]]
           "N6.3"
         ]
       ]
+    ],
+    "mechanics b": [
+      [
+        "Forces",
+        [
+          "M2.1",
+          "M2.2",
+          "M2.3"
+        ]
+      ],
+      [
+        "Momentum and impulse",
+        [
+          "M4.1",
+          "M4.2",
+          "M4.3",
+          "M4.4"
+        ]
+      ],
+      [
+        "Centre of mass",
+        [
+          "M5.1",
+          "M5.2",
+          "M5.3"
+        ]
+      ],
+      [
+        "Circular motion",
+        [
+          "M6.1",
+          "M6.2",
+          "M6.3"
+        ]
+      ],
+      [
+        "Hooke’s law",
+        [
+          "M7.1",
+          "M7.2"
+        ]
+      ],
+      [
+        "Vectors and variable forces",
+        [
+          "M8.1",
+          "M8.2",
+          "M8.3",
+          "M8.4"
+        ]
+      ]
+    ],
+    "statistics b": [
+      [
+        "Sampling",
+        [
+          "S1.1",
+          "S1.2"
+        ]
+      ],
+      [
+        "Discrete random variables",
+        [
+          "S2.1",
+          "S2.2",
+          "S2.3"
+        ]
+      ],
+      [
+        "Bivariate data",
+        [
+          "S3.1",
+          "S3.2",
+          "S3.3"
+        ]
+      ],
+      [
+        "Continuous random variables",
+        [
+          "S5.1",
+          "S5.2",
+          "S5.3"
+        ]
+      ],
+      [
+        "Inference",
+        [
+          "S6.1",
+          "S6.2",
+          "S6.3",
+          "S6.4"
+        ]
+      ],
+      [
+        "Simulation",
+        [
+          "S7.1",
+          "S7.2"
+        ]
+      ]
     ]
   }
 };

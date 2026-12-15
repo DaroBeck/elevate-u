@@ -21,6 +21,7 @@ import { getDisplayCourse } from "@/lib/courseStore";
 import { getAvailableResources, hasContentBlock } from "@/lib/resourceAvailability";
 import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
 import { contentTypes } from "@/lib/subjectContent";
+import { hasIndexedQuestions } from "@/lib/questionBankIndexed";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
 import { getGradeBoundarySeries } from "@/lib/gradeBoundarySeries";
@@ -241,18 +242,42 @@ export default async function SubjectBoardPage({
             const labelText = assessmentOnly ? "Assessment resources" : slug === "past-papers" && level === "ap" ? "Released assessment materials" : label;
             const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline." : description;
             if (!resources[slug] && !assessmentOnly && slug !== "question-bank") {
-              return (
+              const fallback = resources["past-papers"] && slug !== "past-papers"
+                ? { slug: "past-papers", text: "Practise past papers" }
+                : hasIndexedQuestions(level, subject, board) ? { slug: "question-bank", text: "Practise past paper questions" } : undefined;
+              if (!fallback) return (
                 <div key={slug} className={`${cardStyle} border-white/10 bg-white/[0.02]`}>
                   <div className="flex items-center justify-between gap-2">
                     <Icon className="size-7 text-secondary/65" aria-hidden="true" />
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2 py-1 text-xs text-secondary">
                       <LockKeyhole className="size-3" aria-hidden="true" />
-                      Coming soon
+                      In progress
                     </span>
                   </div>
                   <p className="mt-4 font-bold text-secondary">{label}</p>
                   <p className="mt-1 text-sm text-secondary">{description}</p>
                 </div>
+              );
+              return (
+                <Link
+                  key={slug}
+                  href={`/${level}/${subject}/${board}/${fallback.slug}`}
+                  className={`${cardStyle} group border-white/10 bg-white/[0.02] transition-colors hover:border-accent/50`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <Icon className="size-7 text-secondary/65" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2 py-1 text-xs text-secondary">
+                      <LockKeyhole className="size-3" aria-hidden="true" />
+                      In progress
+                    </span>
+                  </div>
+                  <p className="mt-4 font-bold text-secondary">{label}</p>
+                  <p className="mt-1 text-sm text-secondary">{description}</p>
+                  <p className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                    {fallback.text} instead
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </p>
+                </Link>
               );
             }
 
@@ -270,7 +295,7 @@ export default async function SubjectBoardPage({
                   />
                 </div>
                 <p className="mt-4 font-bold text-foreground">{labelText}</p>
-                {slug === "question-bank" && <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent">Topic filters preview</span>}
+                {slug === "question-bank" && <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent">Past paper questions</span>}
                 <p className="mt-1 text-sm text-secondary">{detail}</p>
               </Link>
             );
@@ -281,28 +306,6 @@ export default async function SubjectBoardPage({
         )}
       </section>
 
-      <section className="mt-12" aria-labelledby="articles-heading">
-        <h2 id="articles-heading" className="text-lg font-bold text-foreground">
-          Articles and Sources
-        </h2>
-        <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
-          <p className="text-sm text-secondary">
-            No articles yet for {subjectName} — check back soon.
-          </p>
-        </div>
-      </section>
-
-      <section className="mt-12" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" className="text-lg font-bold text-foreground">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
-          <p className="text-sm text-secondary">
-            No frequently asked questions yet for {subjectName} — check back
-            soon.
-          </p>
-        </div>
-      </section>
     </div>
   );
 }

@@ -309,6 +309,9 @@ OUTLINE = {
         "statistics a": ["S1", "S2", "S3", "S4"],
         "modelling with algorithms": ["A1", "A2", "A3"],
         "numerical methods": [f"N{n}" for n in range(1, 7)],
+        # Withdrawn options, still in the bank: the topics their questions examine.
+        "mechanics b": ["M2", "M4", "M5", "M6", "M7", "M8"],
+        "statistics b": ["S1", "S2", "S3", "S5", "S6", "S7"],
     },
 }
 # The subdivisions a group lists: what its paper examines.
@@ -318,6 +321,7 @@ GROUP_PAPER = {
     ("h645", "numerical methods"): "Y434/01", ("h645", "extra pure"): "Y435/01", ("h645", "further pure with technology"): "Y436/01",
     ("h635", "core pure"): "Y410/01", ("h635", "mechanics a"): "Y411/01", ("h635", "statistics a"): "Y412/01",
     ("h635", "modelling with algorithms"): "Y413/01", ("h635", "numerical methods"): "Y414/01",
+    ("h635", "mechanics b"): "Y415/01", ("h635", "statistics b"): "Y416/01",
 }
 
 if __name__ == "__main__":
