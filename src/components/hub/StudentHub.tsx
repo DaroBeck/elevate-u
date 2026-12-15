@@ -3,8 +3,8 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, CalendarCheck, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Play, Plus, Sprout, Sun, Trophy, type LucideIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Play, Plus, Sprout, Sun, Trophy, type LucideIcon } from "lucide-react";
+import { Fragment, useEffect, useState } from "react";
 import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { activityOverview, activityYear, dayKey, formatStudyTime } from "@/lib/hubActivity";
 import { mistakeIsDue, studyResumeHref, type StudySubject } from "@/lib/studyWorkspace";
@@ -13,6 +13,8 @@ import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
 import { WeeklyGoal } from "./RevisionGuide";
 import { ExamRunway, RunwayTeaser } from "./ExamRunway";
+import { BankProgress, SavedQuestions } from "./BankProgress";
+import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
 import { QuickRevision } from "./QuickRevision";
 import { PaperScoreTrends } from "./PaperScoreTrends";
 import { FocusTimer } from "./FocusTimer";
@@ -24,11 +26,20 @@ import { dayAt, type PlannerEntry } from "@/lib/studyPlanner";
 const DailyChallenge=dynamic(()=>import("./DailyChallenge").then(m=>m.DailyChallenge));
 
 const sections = [
-  ["today", "Today", Sun], ["daily", "Daily Challenge", Trophy], ["subjects", "My Subjects", BookOpen], ["practice", "Practice", Pencil],
-  ["plan", "Plan", CalendarDays], ["exams", "Exams", CalendarCheck], ["papers", "Papers", FileText], ["cards", "Flashcards", Layers],
-  ["mistakes", "Mistake Bank", NotebookPen], ["progress", "Progress", BarChart3], ["garden", "Garden", Sprout],
+  ["today", "Today", Sun], ["daily", "Daily Challenge", Trophy], ["subjects", "My Subjects", BookOpen],
+  ["plan", "Study plan", CalendarDays], ["exams", "Exam countdown", CalendarCheck],
+  ["practice", "Practice", Pencil], ["papers", "Past papers", FileText], ["cards", "Flashcards", Layers],
+  ["mistakes", "Mistake Bank", NotebookPen], ["saved", "Saved questions", Bookmark],
+  ["progress", "Progress", BarChart3], ["garden", "Garden", Sprout],
   ["lab", "Lab", FlaskConical],
 ] as const;
+/** The sidebar, in groups. Lab stays reachable by link but is left out until it has experiments. */
+const navGroups: readonly (readonly [string | undefined, readonly Section[]])[] = [
+  [undefined, ["today", "daily", "subjects"]],
+  ["Plan", ["plan", "exams"]],
+  ["Revision", ["practice", "papers", "cards", "mistakes", "saved"]],
+  ["Progress", ["progress", "garden"]],
+];
 type Section = typeof sections[number][0];
 const hubLink = (part: Section) => part === "today" ? "/hub" : `/hub?view=${part}`;
 const cardColors = ["hub-blue", "hub-mint", "hub-lavender", "hub-peach"];
@@ -149,6 +160,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const router = useRouter();
   const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
   const workspace = useStudy();
+  const syncStatus = useSyncStatus();
   const time = useHubActivity();
   const entries = usePlannerEntries(userId);
   const [browserTime, setNow] = useState<number>();
@@ -176,12 +188,16 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)]">
       <aside className="hub-card min-w-0 px-2 py-3 lg:sticky lg:top-34 lg:p-3">
         <p className="px-2 pb-2 text-[11px] font-bold uppercase tracking-[.2em] text-secondary">Student Hub</p>
-        <nav aria-label="Student Hub" className="flex gap-1 overflow-x-auto px-1 pb-1 lg:grid lg:grid-cols-1 lg:overflow-visible lg:px-0 lg:pb-0">
-          {sections.map(([id,label,Icon]) => <Link key={id} href={hubLink(id)} scroll={false} aria-current={current === id ? "page" : undefined} className="hub-nav shrink-0 whitespace-nowrap lg:whitespace-normal">
-            <Icon className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0">{label}</span>{id === "lab" && <span className="ml-auto text-[9px] uppercase text-secondary">Soon</span>}
-          </Link>)}
+        <nav aria-label="Student Hub" className="flex items-center gap-1 overflow-x-auto px-1 pb-1 lg:grid lg:grid-cols-1 lg:items-stretch lg:overflow-visible lg:px-0 lg:pb-0">
+          {navGroups.map(([heading, ids]) => <Fragment key={heading ?? "main"}>
+            {heading && <p className="shrink-0 px-2 text-[10px] font-bold uppercase tracking-[.16em] text-secondary lg:mt-3 lg:pb-0.5">{heading}</p>}
+            {ids.map(id => { const [, label, Icon] = sections.find(s => s[0] === id)!;
+              return <Link key={id} href={hubLink(id)} scroll={false} aria-current={current === id ? "page" : undefined} className="hub-nav shrink-0 whitespace-nowrap lg:whitespace-normal">
+                <Icon className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0">{label}</span>
+              </Link>; })}
+          </Fragment>)}
         </nav>
-        <p className="mt-4 hidden border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary lg:block">Activity and the planner are saved on this browser.</p>
+        <p className="mt-4 hidden border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary lg:block">{syncStatusText(syncStatus)}</p>
       </aside>
       <div className="min-w-0">
         {current === "today" ? <div className="space-y-4">
@@ -217,6 +233,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 <Link className="hub-link mt-3" href={pinHref}><Plus className="size-4" aria-hidden="true" /> Add a subject</Link>
               </section>
               <RunwayTeaser userId={userId} subjects={subjects} today={today} />
+              <BankProgress subjects={subjects} now={now} />
               <QuickRevision userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} />
               <p className="px-1 text-sm italic text-secondary">“{prompts[browserTime === undefined ? 0 : new Date(now).getDay()]}”</p>
               {browserTime !== undefined ? <WeekPlan now={now} entries={entries} /> : <section className="hub-card p-4 sm:p-5"><h2 className="font-bold">This week</h2></section>}
@@ -251,8 +268,9 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} />}
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} />}
           {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
-          {current === "mistakes" && <><HHeading title="Mistake Bank" description="Save tricky questions and come back to them. Your notes stay in this browser." /><MistakeBank key={initialReview??"all"} initialReview={initialReview} /></>}
-          {current === "progress" && <><HHeading title="Progress" description="See which papers you’ve completed, saved scores, and study time on this browser." />
+          {current === "saved" && <><HHeading title="Saved questions" description="Questions you bookmarked in a question bank, by course." /><SavedQuestions /></>}
+          {current === "mistakes" && <><HHeading title="Mistake Bank" description={`Save tricky questions and come back to them. ${syncStatus === "saved" || syncStatus === "saving" ? "Your notes are saved to your account." : "Your notes stay in this browser."}`} /><MistakeBank key={initialReview??"all"} initialReview={initialReview} /></>}
+          {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} progress={paperProgress} /></div>
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
             <section className="hub-card mt-4 p-4 sm:p-6"><h3 className="font-bold">Study time this week</h3>

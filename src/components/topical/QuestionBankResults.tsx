@@ -163,11 +163,17 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const left = practice?.ends ? Math.max(0, practice.ends - now) : undefined;
 
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("item");
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("item");
     if (id) document.getElementById(questionId(id))?.scrollIntoView({ block: "start" });
+    // "?progress=retry": the Student Hub's link to the questions that dropped marks.
+    const progress = params.get("progress");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
+    if (progress === "retry" || progress === "unmarked" || progress === "marked") setProgressFilter(progress);
+    // "?saved=1": the Student Hub's link to the questions the student bookmarked.
+    if (params.get("saved") === "1") setSavedOnly(true);
     try {
       const raw = JSON.parse(localStorage.getItem(storeKey) ?? "null");
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from this browser's storage after hydration
       if (raw && Array.isArray(raw.ids) && raw.ids.length && Number.isInteger(raw.at)) setStored(raw);
     } catch { /* No saved practice. */ }
   }, [storeKey]);

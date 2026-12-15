@@ -1,5 +1,6 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import { enUS } from "@clerk/localizations";
+import { AccountSync } from "@/components/sync/AccountSync";
 import { isClerkConfigured } from "@/lib/clerk";
 
 // Only the strings we explicitly want to differ from Clerk's defaults —
@@ -80,6 +81,7 @@ export function ClerkProviderGate({
         },
       }}
     >
+      <AccountSync />
       {children}
     </ClerkProvider>
   );

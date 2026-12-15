@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { parseActivities, type HubActivity } from "@/lib/hubActivity";
+import { dayKey, parseActivities, type HubActivity } from "@/lib/hubActivity";
 
 const key = "elevateu:hub-activity:v1";
 const event = "elevateu:hub-activity";
@@ -23,6 +23,20 @@ function subscribe(callback: () => void) {
   return () => { window.removeEventListener(event, callback); window.removeEventListener("storage", change); };
 }
 export function useHubActivity() { return useSyncExternalStore(subscribe, snapshot, () => empty); }
+/** Count one more marked question-bank question towards today (one row per day). */
+export function countBankQuestion(at: number) {
+  const id = `bank:${dayKey(at)}`;
+  try {
+    const old = snapshot();
+    const today = old.find(item => item.id === id);
+    const row: HubActivity = { id, kind: "questions", endedAt: at, seconds: 0, questions: Math.min(500, (today?.questions ?? 0) + 1) };
+    const raw = JSON.stringify([row, ...old.filter(item => item.id !== id)].slice(0, 1000));
+    localStorage.setItem(key, raw);
+    lastRaw = raw;
+    last = parseActivities(raw);
+    window.dispatchEvent(new Event(event));
+  } catch { /* the score itself is still saved */ }
+}
 export function saveHubActivity(row: HubActivity) {
   try {
     const old = snapshot();

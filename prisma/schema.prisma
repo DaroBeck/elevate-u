@@ -433,3 +433,15 @@ model PaperLinkOverride {
 
   @@id([level, subject, board, paperHash, field])
 }
+
+// A signed-in student's study data, mirrored from their browser so it follows
+// them between devices (src/components/sync/AccountSync.tsx). One row per
+// browser storage key; `value` is that key's JSON text as the browser holds it.
+model UserStore {
+  userId    String   // Clerk user id
+  key       String
+  value     String
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@id([userId, key])
+}
