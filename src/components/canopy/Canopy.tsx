@@ -1,6 +1,6 @@
 "use client";
 
-import { CanopyPlan, CanopySafety } from "./CanopyCollaboration";
+import { CanopyBlockedGroups, CanopyPlan, CanopySafety } from "./CanopyCollaboration";
 
 import { CanopyStudy } from "./CanopyStudy";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -325,6 +325,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
               <button type="button" className={button+" text-xs"} disabled={busy||(!g.joined&&g.members>=8)} onClick={()=>g.joined?openRoom(g.id):void mutate({action:"join-public",room:g.id})}>{g.joined?"Open group":g.members>=8?"Group full":"Join group"}</button>
             </li>)}</ul>:!problem&&<p className="mt-4 text-sm text-secondary">No public groups match that search.</p>}
           </section>}
+          <CanopyBlockedGroups request={request} onUnblocked={()=>setDirectory(undefined)} />
           <section className="hub-card p-5"><h3 className="text-lg font-bold">Your groups</h3>
             {rooms?.length?<ul className="mt-3 grid gap-2 sm:grid-cols-2">{rooms.map(r=><li key={r.id}><button type="button" onClick={()=>openRoom(r.id)} className="hub-soft min-h-12 w-full justify-between gap-2 text-left text-sm"><strong className="min-w-0 break-words">{r.name}</strong><span className="shrink-0 text-xs text-secondary">{r.publicGroup?"Public":"Invite only"}</span></button></li>)}</ul>
               :<p className="mt-2 text-sm text-secondary">{rooms?"Groups you create or join will appear here.":"Loading your groups…"}</p>}

@@ -45,9 +45,56 @@ export function CanopySafety({room,busy,mutate}:Props) {
       </form> : <p className="text-sm text-secondary">Report and block storage isn’t enabled in this preview.</p>}
       {!confirm ? <div className="flex flex-wrap gap-2"><button type="button" className="hub-soft" onClick={()=>setConfirm("leave")}>{room.host?"Close group":"Leave group"}</button>
         {!room.host && available && <button type="button" className="hub-soft" onClick={()=>setConfirm("block-group")}>Block group</button>}</div> :
-        <div><p className="text-sm">{room.host?"Close this group for everyone? This invalidates the invite and removes access.":confirm==="block-group"?"Leave this group and prevent this account from rejoining it?":"Leave this group? You’ll need an invite again if it’s private."}</p>
+        <div><p className="text-sm">{room.host?"Close this group for everyone? This invalidates the invite and removes access.":confirm==="block-group"?"Leave this group and prevent this account from rejoining? You can undo this in Blocked groups.":"Leave this group? You’ll need an invite again if it’s private."}</p>
           <div className="mt-2 flex gap-2"><button type="button" className="hub-soft" disabled={busy} onClick={()=>void mutate({action:confirm,room:room.id,confirmClose:room.host})}>Confirm</button>
             <button type="button" className="hub-soft" onClick={()=>setConfirm(undefined)}>Cancel</button></div></div>}
     </div>
   </details>;
+}
+
+export function CanopyBlockedGroups({request,onUnblocked}:{
+  request:(suffix:string, init?:RequestInit)=>Promise<Response>; onUnblocked:()=>void;
+}) {
+  const [open,setOpen]=useState(false);
+  const [groups,setGroups]=useState<{id:string; name:string}[] | null>();
+  const [working,setWorking]=useState(false);
+  const [problem,setProblem]=useState("");
+  const [status,setStatus]=useState("");
+  async function load() {
+    setWorking(true); setProblem("");
+    try {
+      const response=await request("?blocked=1");
+      if(!response.ok) throw new Error("Couldn’t load your blocked groups. Try again.");
+      const data=await response.json() as {blocked:{id:string;name:string}[]|null};
+      setGroups(data.blocked);
+    } catch(e) { setProblem(e instanceof Error?e.message:"Couldn’t load your blocked groups."); }
+    finally { setWorking(false); }
+  }
+  async function unblock(id:string) {
+    setWorking(true);setProblem("");setStatus("");
+    try {
+      const response=await request("",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"unblock-group",room:id})});
+      if(!response.ok) throw new Error("Couldn’t unblock this group. Try again.");
+      setGroups(current=>current?.filter(g=>g.id!==id));
+      setStatus("Group unblocked. This didn’t rejoin the group. Private groups still need an invite.");
+      onUnblocked();
+    } catch(e) { setProblem(e instanceof Error?e.message:"Couldn’t unblock this group."); }
+    finally { setWorking(false); }
+  }
+  return <section className="hub-card p-4">
+    <h3 className="font-bold"><button type="button" className="min-h-11" aria-expanded={open} onClick={()=>{
+      setOpen(!open);
+      if(!open) void load();
+    }}>Blocked groups</button></h3>
+    {open && <div aria-busy={working} className="space-y-2">
+      <p className="text-sm text-secondary">Only you can see this list. Unblocking does not restore membership.</p>
+      {problem&&<div role="alert" className="text-sm">{problem} <button type="button" className="hub-link" disabled={working} onClick={()=>void load()}>Refresh list</button></div>}
+      {!!status&&<p role="status" className="text-sm">{status}</p>}
+      {groups===null ? <p className="text-sm">Group block storage isn’t enabled on this preview.</p> :
+        groups?.length ? <ul className="divide-y divide-[var(--surface-border)]">{groups.map(group=><li className="flex items-center justify-between gap-2 py-1 text-sm" key={group.id}>
+          <span className="break-words">{group.name}</span>
+          <button type="button" className="hub-soft min-h-11" aria-label={"Unblock "+group.name} disabled={working} onClick={()=>void unblock(group.id)}>Unblock</button>
+        </li>)}</ul> : groups && <p className="text-sm">You haven’t blocked any active groups.</p>}
+    </div>}
+  </section>;
 }
