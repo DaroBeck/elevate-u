@@ -250,7 +250,9 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
               <RunwayTeaser userId={userId} subjects={subjects} today={today} />
               <PaperRetries mistakes={workspace.mistakes} now={now} />
               <BankProgress subjects={subjects} now={now} />
-              <QuickRevision userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} />
+              <details className="hub-card p-4"><summary className="cursor-pointer text-sm font-semibold">Choose my own session length</summary>
+                <QuickRevision userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} />
+              </details>
               <p className="px-1 text-sm italic text-secondary">“{prompts[browserTime === undefined ? 0 : new Date(now).getDay()]}”</p>
               {browserTime !== undefined ? <WeekPlan now={now} entries={entries} /> : <section className="hub-card p-4 sm:p-5"><h2 className="font-bold">This week</h2></section>}
               {workspace.recent.length > 0 && <section className="hub-card p-4 sm:p-5"><h2 className="mb-2 font-bold">Recently opened</h2><ul className="divide-y divide-[var(--surface-border)]">

@@ -26,18 +26,24 @@ function retrySubject(mistake: Mistake, subjects: readonly StudySubject[]) {
 const falls = (days:number) => days===0?"is today":days===1?"is tomorrow":`is in ${days} days`;
 const archiveHref = (subjectPath:string) => studyLink(subjectPath+"/past-papers",subjectPath);
 
+function retry(item:Mistake,reason:string):TodayStudyAction {
+    const what=item.question ? `Retry question ${item.question}` : item.title ? `Retry: ${item.title}` : "Retry a saved mistake";
+    return {kind:"retry", title:what, reason, instruction:"Try it again without your notes, then compare your answer and record what changed.",
+      href:"/hub?view=mistakes&review="+item.id,button:"Start retry",minutes:15};
+  }
+
+export function dueStudyAlternatives(mistakes: readonly Mistake[], now: number) {
+  return mistakes.filter(item => mistakeIsDue(item, now) && /^[a-zA-Z0-9-]{1,80}$/.test(item.id))
+    .sort((a,b) => a.dueAt - b.dueAt || a.id.localeCompare(b.id)).slice(0, 4)
+    .map(item => retry(item, [item.title, item.subject, "Due in your Mistake Bank"].filter(Boolean).join(" · ")));
+}
+
 export function todayStudyAction({subjects,visits,mistakes,runway,confidence,now,today}:Input):TodayStudyAction|undefined {
   const due=mistakes.filter(m=>mistakeIsDue(m,now)&&/^[a-zA-Z0-9-]{1,80}$/.test(m.id)).sort((a,b)=>a.dueAt-b.dueAt||a.id.localeCompare(b.id));
   const next = runway.map(match=>({...match,days:examDaysLeft(match.exam.date,today)}))
     .filter(match=>Number.isFinite(match.days)&&match.days>=0).sort((a,b)=>a.days-b.days)[0];
   const examContext = next && `${next.exam.title} ${falls(next.days)}${next.official&&!next.exam.detailsEdited?" (published timetable)":" (your timetable)"}.`;
   const exactCourse = next?.official?.subjectPath ?? next?.exam.subjectPath;
-
-  function retry(item:Mistake,reason:string):TodayStudyAction {
-    const what=item.question ? `Retry question ${item.question}` : item.title ? `Retry: ${item.title}` : "Retry a saved mistake";
-    return {kind:"retry", title:what, reason, instruction:"Try it again without your notes, then compare your answer and record what changed.",
-      href:"/hub?view=mistakes&review="+item.id,button:"Open this retry",minutes:15};
-  }
 
   if(next?.days===0 && examContext) return {
     kind:"exam-day",title:"Check your exam-day details",reason:examContext,

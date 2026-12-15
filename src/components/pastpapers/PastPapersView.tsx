@@ -1,6 +1,7 @@
 "use client";
 
 import { studyDataChanged } from "@/lib/accountStudyScope";
+import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
 
 import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Link2, Search, X } from "lucide-react";
 import Link from "next/link";
@@ -182,7 +183,9 @@ export function PastPapersView({
       if (!archivePapers) return;
       const defaults = readPinnedSubjectDefaults("/" + storageKey);
       defaultsSignature = JSON.stringify(defaults) ?? "";
-      const selection = readArchiveSelection(new URLSearchParams(window.location.search), archivePapers, storageKey, familyProfile, defaults);
+      const params = new URLSearchParams(window.location.search);
+      const selection = readArchiveSelection(params, archivePapers, storageKey, familyProfile, defaults);
+      setHideCompleted(params.get("unfinished") === "1");
       setFilters(selection.filters);
       setGroupBy(selection.groupBy);
       setLegacy(selection.legacy);
@@ -212,8 +215,15 @@ export function PastPapersView({
     // default into a permanent override. A copied link still records it.
     if (!url.searchParams.has("tier") && defaults?.tier === filters.variant) next.searchParams.delete("tier");
     if (!url.searchParams.has("format") && defaults?.format === activeFamily) next.searchParams.delete("format");
+    if (hideCompleted) next.searchParams.set("unfinished", "1");
+    else next.searchParams.delete("unfinished");
+    try {
+      rememberArchiveView(window.sessionStorage, "/" + storageKey, next.searchParams);
+      window.dispatchEvent(new Event(archiveViewChanged));
+    }
+    catch { /* Private browsing can block access to sessionStorage. */ }
     if (next.href !== url.href) window.history.replaceState(null, "", next);
-  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, legacy, locationReady, pilot, showModified, storageKey]);
+  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, showModified, storageKey]);
 
   async function copyFilterLink() {
     const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");

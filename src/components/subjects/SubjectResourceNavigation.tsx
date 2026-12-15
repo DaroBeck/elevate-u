@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArchiveReturnLink } from "@/components/subjects/ArchiveReturnLink";
 import { ChevronDown, LayoutList } from "lucide-react";
 import { contentTypes } from "@/lib/subjectContent";
 
@@ -16,19 +17,22 @@ function ResourceLinks({ coursePath, current, ap }: ResourceNavigationProps) {
   return (
     <nav aria-label="Subject resources" className="space-y-2">
       <ul className="space-y-0.5">
-        {contentTypes.map(({ slug, label, icon: Icon }) => (
-          <li key={slug}>
-            <Link
-              href={`${coursePath}/${slug}`}
-              prefetch={false}
-              aria-current={slug === current ? "page" : undefined}
-              className="flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-secondary transition-colors hover:bg-[var(--surface-strong)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent aria-[current=page]:bg-accent/10 aria-[current=page]:font-semibold aria-[current=page]:text-accent"
-            >
-              <Icon className="size-[17px] shrink-0" aria-hidden="true" />
-              <span>{ap && slug === "past-papers" ? "Released assessments" : label}</span>
-            </Link>
-          </li>
-        ))}
+        {contentTypes.map(({ slug, label, icon: Icon }) => {
+          const className = "flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-secondary transition-colors hover:bg-[var(--surface-strong)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent aria-[current=page]:bg-accent/10 aria-[current=page]:font-semibold aria-[current=page]:text-accent";
+          const contents = <>
+            <Icon className="size-[17px] shrink-0" aria-hidden="true" />
+            <span>{ap && slug === "past-papers" ? "Released assessments" : label}</span>
+          </>;
+          return (
+            <li key={slug}>
+              {slug === "past-papers" && slug !== current ? (
+                <ArchiveReturnLink coursePath={coursePath} className={className}>{contents}</ArchiveReturnLink>
+              ) : (
+                <Link href={`${coursePath}/${slug}`} prefetch={false} aria-current={slug === current ? "page" : undefined} className={className}>{contents}</Link>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
