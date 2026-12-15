@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import { canAccessStaffResources } from "@/lib/roles";
 import { previewInboxActor, staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
 import { prisma, isDatabaseConfigured } from "@/lib/prisma";
 import { coursePath, parseReport, reportStates, validPaperDocument } from "@/lib/resourceInbox";
@@ -17,8 +18,8 @@ const editors:Record<string,string>={
   "full-course":"course", "subject-mastery":"subject-mastery", "topic-practice":"topical-questions",
 };
 export default async function ResourceReportDetail({params}:{params:Promise<{id:string}>}){
-  if(await staffInboxPreviewRequest() && !(await previewInboxActor())?.role)return null;
-  const staff=await inboxStaff();
+  if(await staffInboxPreviewRequest() && !canAccessStaffResources((await previewInboxActor())?.role))return null;
+  await inboxStaff();
   const {id}=await params;
   if(!isReportId(id))notFound();
   if(!isDatabaseConfigured)return <p role="status">The report database isn’t configured.</p>;
@@ -42,7 +43,7 @@ export default async function ResourceReportDetail({params}:{params:Promise<{id:
   const match=await archivedPaperForReport(report);
   const lockedDocument=report.document&&validPaperDocument(report.document)?report.document:undefined;
   let docs: {field:string;label:string;url?:string;override:boolean}[]|undefined;
-  if(match&&staff.canPublish&&!readOnly){
+  if(match&&!readOnly){
     try {
       const overrides=await prisma.paperLinkOverride.findMany({where:match.key,select:{field:true,url:true,originalUrl:true}});
       docs=match.documents.filter(doc=>!lockedDocument||doc.field===lockedDocument).map(doc=>{
@@ -72,10 +73,9 @@ export default async function ResourceReportDetail({params}:{params:Promise<{id:
       <section className={card}>
         <h2 className="mb-3 font-bold">Triage</h2>
         {readOnly?<p className="text-sm text-secondary">Report history is available. Status changes and publishing need the inbox database tables.</p>
-          :staff.canEdit?<Triage key={row.resourceTriage?.updatedAt.toISOString()??"initial"} id={id} status={status} note={row.resourceTriage?.note??""}/>
-          :<p className="text-sm text-secondary">An editor or admin can update this report.{row.resourceTriage?.note&&<span className="mt-2 block whitespace-pre-wrap break-words">{row.resourceTriage.note}</span>}</p>}
+          :<Triage key={row.resourceTriage?.updatedAt.toISOString()??"initial"} id={id} status={status} note={row.resourceTriage?.note??""}/>}
       </section>
-      {!readOnly&&staff.canPublish&&<section id="repair-file" className={card+" scroll-mt-32 md:col-span-2"}>
+      {!readOnly&&<section id="repair-file" className={card+" scroll-mt-32 md:col-span-2"}>
         <h2 className="font-bold">Fix a paper link</h2>
         {docs?.length&&match?<>
           <p className="my-2 text-sm text-secondary">Matched to {match.paper.session} · {match.paper.title}. Publishing changes just this document on the public archive and resolves this report.</p>

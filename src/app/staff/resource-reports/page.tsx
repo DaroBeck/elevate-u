@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Inbox } from "lucide-react";
 import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
+import { canAccessStaffResources } from "@/lib/roles";
 import { previewInboxActor, staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
 import { prisma, isDatabaseConfigured } from "@/lib/prisma";
 import { reportStates } from "@/lib/resourceInbox";
@@ -13,7 +14,7 @@ const pageSize=25;
 const priorityWindow=400;
 const pill="rounded-full border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold hover:bg-[var(--surface-strong)]";
 export default async function ResourceInbox({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
-  if(await staffInboxPreviewRequest() && !(await previewInboxActor())?.role)return null;
+  if(await staffInboxPreviewRequest() && !canAccessStaffResources((await previewInboxActor())?.role))return null;
   await inboxStaff();
   const params=await searchParams;
   const filter=reportStates.some(([value])=>value===params.status)?String(params.status):params.status==="all"?"all":"open";

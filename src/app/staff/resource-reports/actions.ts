@@ -11,7 +11,6 @@ const success=(message:string):StaffInboxResult=>({ok:true,message});
 
 export async function updateReport(id:string,_previous:StaffInboxResult,data:FormData):Promise<StaffInboxResult> {
   const staff=await inboxStaff();
-  if (!staff.canEdit) return failed("Only editors and admins can update reports.");
   const status=reportStates.find(([value])=>value===data.get("status"))?.[0];
   const note=data.get("note");
   if(!isReportId(id)||!status||typeof note!=="string"||note.length>1000)return failed("Choose a status and keep your note under 1,000 characters.");
@@ -28,7 +27,6 @@ export async function updateReport(id:string,_previous:StaffInboxResult,data:For
 
 export async function publishReplacement(id:string,_previous:StaffInboxResult,data:FormData):Promise<StaffInboxResult>{
   const staff=await inboxStaff();
-  if(!staff.canPublish)return failed("Only editors and admins can publish fixes.");
   if(!isReportId(id)||!isDatabaseConfigured)return failed("The report or database is unavailable.");
   const field=data.get("field");
   const expected=data.get("current");

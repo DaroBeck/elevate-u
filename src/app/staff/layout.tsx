@@ -5,16 +5,16 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AuthNotConfigured } from "@/components/auth/AuthNotConfigured";
 import { isClerkConfigured } from "@/lib/clerk";
-import { ROLE_LABELS } from "@/lib/roles";
+import { canAccessStaffResources, ROLE_LABELS } from "@/lib/roles";
 import { getStaffRole } from "@/lib/roles.server";
 import { previewInboxActor, staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
 import { PreviewInboxHeartbeat, PreviewInboxSignIn } from "./PreviewInboxSignIn";
 import { StaffContinueBar } from "./StaffContinueBar";
 
-const staffNavGroups: { heading: string | null; items: { href: string; label: string }[] }[] = [
+const staffNavGroups: { heading: string | null; items: { href: string; label: string; adminOnly?: boolean }[] }[] = [
   {
     heading: null,
-    items: [{ href: "/staff", label: "Overview" }, { href: "/staff/resource-reports", label: "Resource inbox" }, { href: "/staff/resource-coverage", label: "Resource coverage" }],
+    items: [{ href: "/staff", label: "Overview" }, { href: "/staff/resource-reports", label: "Resource inbox", adminOnly: true }, { href: "/staff/resource-coverage", label: "Resource coverage", adminOnly: true }],
   },
   {
     heading: "Subject content",
@@ -61,6 +61,9 @@ export default async function StaffLayout({
   if (previewActor?.lookupFailed) return <p role="status" className="mx-auto max-w-lg p-8">The preview accepted your sign-in, but couldn’t check your staff role. No reports were shown.</p>;
 
   const role = preview ? previewActor?.role : await getStaffRole();
+  if (preview && !canAccessStaffResources(role)) {
+    return <p role="status" className="mx-auto max-w-lg p-8">The Resource Inbox is only available to admins.</p>;
+  }
   if (!role) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center px-4 py-24 text-center">
@@ -106,7 +109,7 @@ export default async function StaffLayout({
               </p>
             )}
             <div className="flex flex-wrap gap-1">
-              {group.items.map((item) => (
+              {group.items.filter(item => !item.adminOnly || canAccessStaffResources(role)).map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

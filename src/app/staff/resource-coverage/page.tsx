@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { canAccessStaffResources } from "@/lib/roles";
 import { getStaffRole } from "@/lib/roles.server";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getSpecificationDocs } from "@/lib/specifications";
@@ -17,7 +18,7 @@ const linkStyle = "inline-flex min-h-10 items-center font-semibold text-accent u
 const coveragePath = "/staff/resource-coverage";
 
 export default async function ResourceCoveragePage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
-  if (!(await getStaffRole())) notFound();
+  if (!canAccessStaffResources(await getStaffRole())) notFound();
   const params = await searchParams;
   const filter = typeof params.level === "string" ? params.level : "";
   const view = params.view === "all" ? "all" : "review";
