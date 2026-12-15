@@ -16,7 +16,7 @@ export function TodayStudyAction({ userId, subjects, visits, mistakes, now, toda
   const guide = useQuickRunway(userId, subjects);
   const first = hubFirstStep({ subjects, latest: visits[0], availability,
     recommendation: todayStudyAction({ subjects, visits, mistakes, now, today, ...guide }) });
-  const [selection, setSelection] = useState({ anchor: "", index: 0 });
+  const [selection, setSelection] = useState({ anchor: "", href: "" });
   if (first.kind === "add") return <>
     <h2 id="today-action-title" className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">Start with one subject</h2>
     <p className="mt-2 text-sm text-secondary">Pick your course and exam board to get a useful next step.</p>
@@ -25,7 +25,9 @@ export function TodayStudyAction({ userId, subjects, visits, mistakes, now, toda
 
   const choices = [first, ...alternativeHubSteps({ first, subjects, visits, availability, retries: dueStudyAlternatives(mistakes, now) })];
   const anchor = today + ":" + first.href;
-  const index = selection.anchor === anchor && selection.index < choices.length ? selection.index : 0;
+  // Availability can arrive after the student has chosen an alternative.
+  // Keep the chosen task, not its previous position in the list.
+  const index = selection.anchor === anchor ? Math.max(0, choices.findIndex(step => step.href === selection.href)) : 0;
   const step = choices[index];
 
   return <>
@@ -37,7 +39,7 @@ export function TodayStudyAction({ userId, subjects, visits, mistakes, now, toda
     </div>
     <div className="mt-4 flex flex-wrap items-center gap-2">
       <Link className="hub-primary" href={step.href}><span className="min-w-0 break-words">{step.label}</span><ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
-      <button type="button" className="hub-soft" onClick={() => setSelection({ anchor, index: (index + 1) % choices.length })}>{index + 1 === choices.length ? "Back to first suggestion" : "Give me something else"}</button>
+      <button type="button" className="hub-soft" onClick={() => setSelection({ anchor, href: choices[(index + 1) % choices.length].href })}>{index + 1 === choices.length ? "Back to first suggestion" : "Give me something else"}</button>
     </div>
   </>;
 }
