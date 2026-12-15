@@ -1,4 +1,5 @@
-export type HubActivity = { id: string; endedAt: number; seconds: number; kind: "focus" | "paper"; questions?: number };
+/** kind "questions": a day's question-bank marking (one row per day, `questions` counted up). */
+export type HubActivity = { id: string; endedAt: number; seconds: number; kind: "focus" | "paper" | "questions"; questions?: number };
 
 export function dayKey(ms: number) {
   const date = new Date(ms);
@@ -14,7 +15,7 @@ export function parseActivities(raw: string | null): HubActivity[] {
       typeof row.id === "string" && row.id.length > 0 && row.id.length <= 300 &&
       Number.isFinite(row.endedAt) && row.endedAt > 0 &&
       Number.isInteger(row.seconds) && row.seconds >= 0 && row.seconds <= 108000 &&
-      (row.kind === "paper" || row.kind === "focus") &&
+      (row.kind === "paper" || row.kind === "focus" || row.kind === "questions") &&
       (row.questions === undefined || Number.isInteger(row.questions) && row.questions >= 0 && row.questions <= 500));
   } catch { return []; }
 }

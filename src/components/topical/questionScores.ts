@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { countBankQuestion } from "@/components/hub/hubActivityStorage";
 import { parseBankScores, type BankQuestionScore } from "@/lib/questionBankMarks";
 
 const key = "elevateu:question-scores:v1";
@@ -28,12 +29,14 @@ function subscribe(fn: () => void) {
 export function useQuestionScores() { return useSyncExternalStore(subscribe,read,()=>empty); }
 export function writeQuestionScore(id:string, value:BankQuestionScore | undefined) {
   const data = {...read()};
-  if (value) data[id] = value;
+  const at = Date.now();
+  if (value) data[id] = { ...value, at };
   else delete data[id];
   if (Object.keys(data).length > 750) return false;
   try {
     localStorage.setItem(key,JSON.stringify(data));
     window.dispatchEvent(new Event(eventName));
+    if (value) countBankQuestion(at);
     return true;
   } catch { return false; }
 }

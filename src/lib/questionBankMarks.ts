@@ -1,7 +1,8 @@
 export type BankDifficulty = "warm-up" | "core" | "stretch" | "challenge";
 /** `alsoAccepted`: other options the mark scheme allows on a one-mark question ("B ✓ ALLOW A", "B OR C"). */
 export type BankObjectiveKey = { optionCount: number; answers: number[]; letters?: boolean; alsoAccepted?: number[] };
-export type BankQuestionScore = { awarded: number; max: number; method: "checked" | "self" };
+/** `at`: when it was marked (scores saved before this was recorded have none). */
+export type BankQuestionScore = { awarded: number; max: number; method: "checked" | "self"; at?: number };
 
 export const bankDifficultyLabels: Record<BankDifficulty,string> = {
   "warm-up":"Warm-up", core:"Core", stretch:"Stretch", challenge:"Challenge",
@@ -47,7 +48,8 @@ export function parseBankScores(raw: string | null): Record<string,BankQuestionS
       if (typeof v.awarded !== "number" || typeof v.max !== "number" || !Number.isInteger(v.awarded) ||
         !Number.isInteger(v.max) || v.awarded < 0 || v.max < 1 || v.awarded > v.max || v.max > 150 ||
         (v.method !== "checked" && v.method !== "self")) continue;
-      result[id] = { awarded:v.awarded, max:v.max, method:v.method };
+      const at = "at" in v && typeof v.at === "number" && Number.isFinite(v.at) && v.at > 0 ? v.at : undefined;
+      result[id] = { awarded:v.awarded, max:v.max, method:v.method, ...(at ? { at } : {}) };
     }
   } catch { /* Malformed records are not treated as scores. */ }
   return result;

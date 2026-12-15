@@ -32,6 +32,9 @@ const boards: Record<string, { board: string; subject: string }> = {
 };
 const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+/** Every course with an indexed bank, as "level/subject/board". */
+export const indexedQuestionRoutes = () => Object.keys(indexed);
+
 export function hasIndexedQuestions(level: string, subject: string, board: string) {
   return Boolean(indexed[`${level}/${subject}/${board}`]);
 }

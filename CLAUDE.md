@@ -71,6 +71,13 @@ src/
   `accent` stays the colour of buttons and links. `.brand-stripe` (a thin
   pink-blue-cream line) and `.brand-underline` (under page titles) carry the
   logo's colours.
+- Student data (hub, question-bank scores, saved questions, past-paper progress)
+  lives in localStorage under `elevateu:` keys and is mirrored to the account
+  for signed-in students (`docs/account-sync.md`, behind `ACCOUNT_SYNC_ENABLED`;
+  the study workspace and paper completions are Study Sync's instead). New student data should use
+  an `elevateu:` key and tell its widgets on a "storage" event, so it syncs and
+  refreshes for free; keys that must stay on the device go in `LOCAL_ONLY` in
+  `src/lib/accountSync.ts`.
 - `gcseSubjects` in `src/lib/subjects.ts` is currently the master subject list
   reused across all levels (header mega-menu, `/[level]` selector) since only
   GCSE has a full subject list from the spec. Splitting this into true
