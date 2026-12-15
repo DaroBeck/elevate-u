@@ -447,6 +447,420 @@ const enrichment = {
       "Explain how one unseen poem presents its subject or theme",
       "Compare how poetic methods create effects across two unseen poems"
     ]
+  },
+  "gcse/geography/aqa": {
+    "[\"aqa-8035\",\"3.1.1\",\"3.1.1\"]": [
+      "Relate contrasting plate boundaries to the hazards they produce",
+      "Compare the primary and secondary effects in two earthquake case studies",
+      "Distinguish monitoring, prediction, protection and planning",
+      "Explain the stages of tropical storm formation"
+    ],
+    "[\"aqa-8035\",\"3.1.3\",\"3.1.3\"]": [
+      "Explain how erosion, transport and deposition shape your chosen landscape",
+      "Use a named UK example to assess the trade-offs of a management strategy"
+    ],
+    "[\"aqa-8035\",\"3.2.2\",\"3.2.2\"]": [
+      "Compare development indicators and explain their limitations",
+      "Explain how a named low-income or newly emerging economy is changing"
+    ],
+    "[\"aqa-8035\",\"3.3.2\",\"3.3.2\"]": [
+      "Justify a sampling approach for a fieldwork enquiry",
+      "Select an appropriate graph or map for field data",
+      "Evaluate evidence, limitations and improvements before drawing a conclusion"
+    ],
+    "[\"aqa-8035\",\"3.4\",\"3.4~3.4.1:1\"]": [
+      "Use four- and six-figure grid references accurately",
+      "Estimate distance and relief from map scale and contours"
+    ]
+  },
+  "gcse/history/aqa": {
+    "[\"aqa-8145\",\"option-1\",\"option-1:2\"]": [
+      "Explain why the Weimar Republic faced difficulties after the First World War",
+      "Compare short- and long-term reasons for the Nazi rise to power",
+      "Explain how Nazi rule affected contrasting groups in German society"
+    ],
+    "[\"aqa-8145\",\"option-2\",\"option-2:2\"]": [
+      "Compare the peacemakers’ aims with the terms agreed at Versailles",
+      "Assess the League’s responses to Manchuria and Abyssinia",
+      "Explain how an event such as the Munich Agreement contributed to escalating tension"
+    ],
+    "[\"aqa-8145\",\"option-3\",\"option-3:1\"]": [
+      "Compare change and continuity in approaches to disease across named periods",
+      "Explain how government, science or communication supported a specific change in public health"
+    ],
+    "[\"aqa-8145\",\"option-4\",\"option-4:1\"]": [
+      "Explain the roles of castles and land redistribution in establishing control",
+      "Connect the historic environment studied to the political or social conditions of Norman England"
+    ]
+  },
+  "gcse/statistics/edexcel": {
+    "[\"f\",\"specification-topics\",\"1\"]": [
+      "Distinguish a population from a sampling frame and sample",
+      "Choose a representative sampling method and identify possible bias",
+      "Improve a leading, ambiguous or overlapping questionnaire item"
+    ],
+    "[\"h\",\"specification-topics\",\"1\"]": [
+      "Distinguish a population from a sampling frame and sample",
+      "Choose a representative sampling method and identify possible bias",
+      "Improve a leading, ambiguous or overlapping questionnaire item"
+    ],
+    "[\"f\",\"specification-topics\",\"2\"]": [
+      "Choose a graph appropriate to the type of variable",
+      "Compare centre and spread using suitable summary statistics",
+      "Distinguish association from a causal conclusion"
+    ],
+    "[\"h\",\"specification-topics\",\"2\"]": [
+      "Choose a graph appropriate to the type of variable",
+      "Compare centre and spread using suitable summary statistics",
+      "Distinguish association from a causal conclusion"
+    ]
+  },
+  "gcse/computer-science/aqa": {
+    "[\"aqa-8525\",\"3.1\",\"3.1~3.1.1:1\"]": [
+      "Write a short algorithm using sequence, selection and iteration",
+      "Trace each variable through an algorithm with a given input",
+      "Test an algorithm against typical and boundary data"
+    ],
+    "[\"aqa-8525\",\"3.1\",\"3.1~3.1.3:3\"]": [
+      "Trace a linear search using a fixed example",
+      "Explain why a binary search requires ordered data",
+      "Compare the number of comparisons for a given target"
+    ],
+    "[\"aqa-8525\",\"3.2\",\"3.2~3.2.1:1\"]": [
+      "Choose suitable types for counts, decisions and text",
+      "Distinguish integer division or conversion from decimal arithmetic"
+    ],
+    "[\"aqa-8525\",\"3.3\",\"3.3~3.3.2:2\"]": [
+      "Convert a binary value to decimal using place value",
+      "Convert between binary and hexadecimal by grouping bits"
+    ]
+  },
+  "gcse/computer-science/ocr": {
+    "[\"gcse\",\"7\",\"7~2.1.2:2\"]": [
+      "Write a short algorithm using sequence, selection and iteration",
+      "Trace each variable through an algorithm with a given input",
+      "Test an algorithm against typical and boundary data"
+    ],
+    "[\"gcse\",\"7\",\"7~2.1.3:3\"]": [
+      "Trace a linear search using a fixed example",
+      "Explain why a binary search requires ordered data",
+      "Compare the number of comparisons for a given target"
+    ],
+    "[\"gcse\",\"8\",\"8~2.2.2:1\"]": [
+      "Choose suitable types for counts, decisions and text",
+      "Distinguish integer division or conversion from decimal arithmetic"
+    ],
+    "[\"gcse\",\"2\",\"2~1.2.1:1\"]": [
+      "Explain why RAM is volatile and ROM is not",
+      "Describe why cache can reduce the time a processor waits for data"
+    ]
+  },
+  "gcse/biology/ocr-a": {
+    "[\"foundation\",\"specification-topics\",\"B1\"]": [
+      "Explain enzyme activity in terms of an active site and specificity",
+      "Distinguish the roles of photosynthesis and respiration",
+      "Calculate magnification from an image and an actual size"
+    ],
+    "[\"foundation\",\"specification-topics\",\"B2\"]": [
+      "Use surface area to volume ratio to explain the need for exchange surfaces",
+      "Explain how an exchange surface maintains a steep diffusion gradient"
+    ],
+    "[\"foundation\",\"specification-topics\",\"B5\"]": [
+      "Use a genetic cross to predict phenotypes",
+      "Distinguish genetic variation from environmental variation",
+      "Explain natural selection as differential survival and reproduction"
+    ]
+  },
+  "gcse/chemistry/edexcel": {
+    "[\"f\",\"1\",\"1:2\"]": [
+      "Use a dot-and-cross diagram to explain electron transfer or sharing",
+      "Use structure and bonding to explain differences in electrical conductivity"
+    ],
+    "[\"h\",\"1\",\"1:2\"]": [
+      "Use a dot-and-cross diagram to explain electron transfer or sharing",
+      "Use structure and bonding to explain differences in electrical conductivity"
+    ],
+    "[\"f\",\"2\",\"2:2\"]": [
+      "Choose filtration, crystallisation, distillation or chromatography for a specified mixture",
+      "Use a chromatogram to calculate an Rf value and compare samples"
+    ],
+    "[\"h\",\"2\",\"2:2\"]": [
+      "Choose filtration, crystallisation, distillation or chromatography for a specified mixture",
+      "Use a chromatogram to calculate an Rf value and compare samples"
+    ],
+    "[\"f\",\"7\",\"7:1\"]": [
+      "Explain the effect of a change in conditions using collision theory",
+      "Compare rates and final amounts from reaction graphs"
+    ],
+    "[\"h\",\"7\",\"7:1\"]": [
+      "Explain the effect of a change in conditions using collision theory",
+      "Compare rates and final amounts from reaction graphs"
+    ]
+  },
+  "gcse/physics/edexcel": {
+    "[\"f\",\"2\",\"2:1\"]": [
+      "Find speed from the gradient of a distance–time graph",
+      "Find acceleration and distance from a velocity–time graph",
+      "Convert between common units before substituting into an equation"
+    ],
+    "[\"h\",\"2\",\"2:1\"]": [
+      "Find speed from the gradient of a distance–time graph",
+      "Find acceleration and distance from a velocity–time graph",
+      "Convert between common units before substituting into an equation"
+    ],
+    "[\"f\",\"3\",\"3:1\"]": [
+      "Identify the start and end stores in a given transfer",
+      "Use conservation of energy to account for dissipated energy"
+    ],
+    "[\"h\",\"3\",\"3:1\"]": [
+      "Identify the start and end stores in a given transfer",
+      "Use conservation of energy to account for dissipated energy"
+    ],
+    "[\"f\",\"10\",\"10:1\"]": [
+      "Apply current and potential difference rules to series and parallel circuits",
+      "Select the correct position for an ammeter and voltmeter"
+    ],
+    "[\"h\",\"10\",\"10:1\"]": [
+      "Apply current and potential difference rules to series and parallel circuits",
+      "Select the correct position for an ammeter and voltmeter"
+    ],
+    "[\"f\",\"6\",\"6:2\"]": [
+      "Extract half-life from count-rate or activity data",
+      "Explain why decay of individual nuclei cannot be predicted"
+    ],
+    "[\"h\",\"6\",\"6:2\"]": [
+      "Extract half-life from count-rate or activity data",
+      "Explain why decay of individual nuclei cannot be predicted"
+    ]
+  },
+  "igcse/biology/cambridge": {
+    "[\"0970-extended\",\"1\",\"1\"]": [
+      "Identify each characteristic of life from an unfamiliar example",
+      "Use a dichotomous key to identify an organism from observable features"
+    ],
+    "[\"0970-core\",\"1\",\"1\"]": [
+      "Identify each characteristic of life from an unfamiliar example",
+      "Use a dichotomous key to identify an organism from observable features"
+    ],
+    "[\"0610-extended\",\"1\",\"1\"]": [
+      "Identify each characteristic of life from an unfamiliar example",
+      "Use a dichotomous key to identify an organism from observable features"
+    ],
+    "[\"0610-core\",\"1\",\"1\"]": [
+      "Identify each characteristic of life from an unfamiliar example",
+      "Use a dichotomous key to identify an organism from observable features"
+    ],
+    "[\"0970-extended\",\"19\",\"19~19.1:1\"]": [
+      "Identify trophic levels in a food chain or food web",
+      "Explain why less energy is available at higher trophic levels"
+    ],
+    "[\"0970-core\",\"19\",\"19~19.1:1\"]": [
+      "Identify trophic levels in a food chain or food web",
+      "Explain why less energy is available at higher trophic levels"
+    ],
+    "[\"0610-extended\",\"19\",\"19~19.1:1\"]": [
+      "Identify trophic levels in a food chain or food web",
+      "Explain why less energy is available at higher trophic levels"
+    ],
+    "[\"0610-core\",\"19\",\"19~19.1:1\"]": [
+      "Identify trophic levels in a food chain or food web",
+      "Explain why less energy is available at higher trophic levels"
+    ],
+    "[\"0970-extended\",\"20\",\"20\"]": [
+      "Explain how habitat destruction affects biodiversity",
+      "Evaluate a conservation measure against a named threat"
+    ],
+    "[\"0970-core\",\"20\",\"20\"]": [
+      "Explain how habitat destruction affects biodiversity",
+      "Evaluate a conservation measure against a named threat"
+    ],
+    "[\"0610-extended\",\"20\",\"20\"]": [
+      "Explain how habitat destruction affects biodiversity",
+      "Evaluate a conservation measure against a named threat"
+    ],
+    "[\"0610-core\",\"20\",\"20\"]": [
+      "Explain how habitat destruction affects biodiversity",
+      "Evaluate a conservation measure against a named threat"
+    ]
+  },
+  "igcse/chemistry/cambridge": {
+    "[\"0971-extended\",\"1\",\"1\"]": [
+      "Explain differences between solid, liquid and gas using particle arrangement and movement",
+      "Relate heating and cooling to changes of state"
+    ],
+    "[\"0971-core\",\"1\",\"1\"]": [
+      "Explain differences between solid, liquid and gas using particle arrangement and movement",
+      "Relate heating and cooling to changes of state"
+    ],
+    "[\"0620-extended\",\"1\",\"1\"]": [
+      "Explain differences between solid, liquid and gas using particle arrangement and movement",
+      "Relate heating and cooling to changes of state"
+    ],
+    "[\"0620-core\",\"1\",\"1\"]": [
+      "Explain differences between solid, liquid and gas using particle arrangement and movement",
+      "Relate heating and cooling to changes of state"
+    ],
+    "[\"0971-extended\",\"2\",\"2\"]": [
+      "Use proton and nucleon numbers to deduce particles in an atom",
+      "Distinguish a pure element, compound and mixture from a particle diagram"
+    ],
+    "[\"0971-core\",\"2\",\"2\"]": [
+      "Use proton and nucleon numbers to deduce particles in an atom",
+      "Distinguish a pure element, compound and mixture from a particle diagram"
+    ],
+    "[\"0620-extended\",\"2\",\"2\"]": [
+      "Use proton and nucleon numbers to deduce particles in an atom",
+      "Distinguish a pure element, compound and mixture from a particle diagram"
+    ],
+    "[\"0620-core\",\"2\",\"2\"]": [
+      "Use proton and nucleon numbers to deduce particles in an atom",
+      "Distinguish a pure element, compound and mixture from a particle diagram"
+    ]
+  },
+  "igcse/physics/cambridge": {
+    "[\"0972-extended\",\"specification-topics\",\"1\"]": [
+      "Calculate speed using distance and time",
+      "Use a speed–time graph to distinguish constant speed, acceleration and deceleration",
+      "Calculate pressure from perpendicular force and area"
+    ],
+    "[\"0972-core\",\"specification-topics\",\"1\"]": [
+      "Calculate speed using distance and time",
+      "Use a speed–time graph to distinguish constant speed, acceleration and deceleration",
+      "Calculate pressure from perpendicular force and area"
+    ],
+    "[\"0625-extended\",\"specification-topics\",\"1\"]": [
+      "Calculate speed using distance and time",
+      "Use a speed–time graph to distinguish constant speed, acceleration and deceleration",
+      "Calculate pressure from perpendicular force and area"
+    ],
+    "[\"0625-core\",\"specification-topics\",\"1\"]": [
+      "Calculate speed using distance and time",
+      "Use a speed–time graph to distinguish constant speed, acceleration and deceleration",
+      "Calculate pressure from perpendicular force and area"
+    ],
+    "[\"0972-extended\",\"specification-topics\",\"4\"]": [
+      "Use current, potential difference and resistance for a simple circuit",
+      "Use magnetic field lines to represent the field around a bar magnet"
+    ],
+    "[\"0972-core\",\"specification-topics\",\"4\"]": [
+      "Use current, potential difference and resistance for a simple circuit",
+      "Use magnetic field lines to represent the field around a bar magnet"
+    ],
+    "[\"0625-extended\",\"specification-topics\",\"4\"]": [
+      "Use current, potential difference and resistance for a simple circuit",
+      "Use magnetic field lines to represent the field around a bar magnet"
+    ],
+    "[\"0625-core\",\"specification-topics\",\"4\"]": [
+      "Use current, potential difference and resistance for a simple circuit",
+      "Use magnetic field lines to represent the field around a bar magnet"
+    ]
+  },
+  "igcse/mathematics/cambridge": {
+    "[\"0980-extended\",\"specification-topics\",\"1\"]": [
+      "Calculate with signed fractions and decimals",
+      "Compare prices using percentage change or unit cost",
+      "Choose and justify the accuracy of a rounded result"
+    ],
+    "[\"0980-core\",\"specification-topics\",\"1\"]": [
+      "Calculate with signed fractions and decimals",
+      "Compare prices using percentage change or unit cost",
+      "Choose and justify the accuracy of a rounded result"
+    ],
+    "[\"0580-extended\",\"specification-topics\",\"1\"]": [
+      "Calculate with signed fractions and decimals",
+      "Compare prices using percentage change or unit cost",
+      "Choose and justify the accuracy of a rounded result"
+    ],
+    "[\"0580-core\",\"specification-topics\",\"1\"]": [
+      "Calculate with signed fractions and decimals",
+      "Compare prices using percentage change or unit cost",
+      "Choose and justify the accuracy of a rounded result"
+    ]
+  },
+  "a-level/mathematics/aqa": {
+    "[\"aqa-7357\",\"specification-topics\",\"G\"]": [
+      "Use the chain rule when a variable is defined implicitly",
+      "Calculate dy/dx from two derivatives with respect to a parameter",
+      "Distinguish a stationary point from a point with undefined gradient"
+    ],
+    "[\"aqa-7357\",\"specification-topics\",\"H\"]": [
+      "Choose substitution or integration by parts and check the result by differentiating",
+      "Separate regions above and below the axis when calculating a total area"
+    ],
+    "[\"aqa-7357\",\"specification-topics\",\"K\"]": [
+      "Distinguish a census from a sample and explain possible bias",
+      "Choose and justify a sampling method for a stated population"
+    ]
+  },
+  "a-level/mathematics/edexcel": {
+    "[\"9MA0\",\"pure\",\"pure:differentiation\",\"pure:differentiation~implicit-and-parametric-differentiation:5\"]": [
+      "Use the chain rule when a variable is defined implicitly",
+      "Calculate dy/dx from two derivatives with respect to a parameter",
+      "Distinguish a stationary point from a point with undefined gradient"
+    ],
+    "[\"9MA0\",\"pure\",\"pure:integration\",\"pure:integration~integration-by-substitution:4\"]": [
+      "Recognise a suitable composite expression and its derivative",
+      "Change either the limits or the variable back, but not both"
+    ],
+    "[\"9MA0\",\"statistics\",\"statistics:statistical sampling\",\"statistics:statistical sampling~sampling-methods:2\"]": [
+      "Explain how to obtain a stratified or systematic sample",
+      "Compare opportunity and random sampling in a concrete situation"
+    ]
+  },
+  "a-level/psychology/aqa": {
+    "[\"aqa-7182\",\"2\",\"2\"]": [
+      "Compare the multistore and working memory models",
+      "Apply one explanation for forgetting to a scenario",
+      "Evaluate an explanation of eyewitness accuracy using research evidence"
+    ],
+    "[\"aqa-7182\",\"1\",\"1\"]": [
+      "Distinguish compliance, identification and internalisation",
+      "Explain informational and normative influence in a scenario",
+      "Evaluate research into conformity or obedience using study evidence"
+    ],
+    "[\"aqa-7182\",\"7\",\"7~4.2.3.2:2\"]": [
+      "Choose descriptive statistics suited to the type of data",
+      "Read a scattergraph and distinguish correlation from causation",
+      "Interpret significance without treating it as a measure of effect size"
+    ]
+  },
+  "a-level/psychology/ocr": {
+    "[\"ocr-h567\",\"1\",\"1:2\"]": [
+      "Operationalise an independent and dependent variable",
+      "Choose a design and explain how to control a specific confound"
+    ],
+    "[\"ocr-h567\",\"1\",\"1:4\"]": [
+      "Identify predictor and outcome variables",
+      "Interpret direction and strength without inferring causation"
+    ],
+    "[\"ocr-h569\",\"1\",\"1\"]": [
+      "Compare experimental and non-experimental methods",
+      "Select and justify a sampling method for a stated research question"
+    ]
+  },
+  "a-level/psychology/edexcel": {
+    "[\"9ps0\",\"1\",\"1~1.3:3\"]": [
+      "Summarise the procedure and results of the study on obedience",
+      "Use evidence from the study to evaluate one conclusion about obedience"
+    ],
+    "[\"9ps0\",\"9\",\"9\"]": [
+      "Select research evidence directly relevant to a named debate",
+      "Compare methodological strengths and limitations before reaching a judgement"
+    ]
+  },
+  "level-2/further-maths/aqa": {
+    "[\"aqa-8365\",\"1\",\"1:1\"]": [
+      "Simplify an expression combining surds without decimal approximation",
+      "Use exact trigonometric values when an angle is standard"
+    ],
+    "[\"aqa-8365\",\"4\",\"4:2\"]": [
+      "Find the tangent gradient using the derivative at the stated point",
+      "Use the negative reciprocal for a perpendicular normal and form its equation"
+    ],
+    "[\"aqa-8365\",\"5\",\"5:1\"]": [
+      "Multiply compatible matrices in the stated order",
+      "Use the product to represent successive transformations and check the order"
+    ]
   }
 } satisfies Record<string, Record<string, readonly string[]>>;
 
