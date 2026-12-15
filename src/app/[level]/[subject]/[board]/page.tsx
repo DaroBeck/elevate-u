@@ -2,7 +2,6 @@ import { ReportResource } from "@/components/subjects/ReportResource";
 import { getQualificationNote } from "@/lib/currentQualifications";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
 import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
-import { ArrowRight } from "lucide-react";
 import { AccessBadge } from "@/components/subjects/AccessBadge";
 import { resourceAccessByContent } from "@/lib/resourceAccess";
 import type { Metadata } from "next";
@@ -23,7 +22,6 @@ import { getDisplayCourse } from "@/lib/courseStore";
 import { getAvailableResources, hasContentBlock, hasRichContent } from "@/lib/resourceAvailability";
 import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
 import { contentTypes } from "@/lib/subjectContent";
-import { hasIndexedQuestions } from "@/lib/questionBankIndexed";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
 import { getGradeBoundarySeries } from "@/lib/gradeBoundarySeries";
@@ -258,27 +256,10 @@ export default async function SubjectBoardPage({
                 : "Full collection planned for Novice"
               : accessNote;
             if (!resources[slug] && !assessmentOnly && slug !== "question-bank") {
-              const fallback = resources["past-papers"] && slug !== "past-papers"
-                ? { slug: "past-papers", text: "Practise past papers" }
-                : hasIndexedQuestions(level, subject, board) ? { slug: "question-bank", text: "Practise past paper questions" } : undefined;
-              if (!fallback) return (
-                <div key={slug} className={`${cardStyle} border-white/10 bg-white/[0.02]`}>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Icon className="size-7 text-secondary/65" aria-hidden="true" />
-                    <AccessBadge access={access} />
-                  </div>
-                  <p className="mt-4 font-bold text-foreground">{label}</p>
-                  <p className="mt-1 text-sm text-secondary">{description}</p>
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <ComingSoon />
-                    {tierNote && <span className="text-xs text-secondary">{tierNote}</span>}
-                  </div>
-                </div>
-              );
               return (
                 <Link
                   key={slug}
-                  href={`/${level}/${subject}/${board}/${fallback.slug}`}
+                  href={`/${level}/${subject}/${board}/${slug}`}
                   className={`${cardStyle} group border-white/10 bg-white/[0.02] transition-colors hover:border-accent/50`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -291,10 +272,6 @@ export default async function SubjectBoardPage({
                     <ComingSoon />
                     {tierNote && <span className="text-xs text-secondary">{tierNote}</span>}
                   </div>
-                  <p className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">
-                    {fallback.text} instead
-                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </p>
                 </Link>
               );
             }

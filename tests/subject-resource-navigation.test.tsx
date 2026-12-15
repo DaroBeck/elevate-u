@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { SubjectResourceNavigation } from "../src/components/subjects/SubjectResourceNavigation";
+import { contentTypes } from "../src/lib/subjectContent";
+
+test("each resource shows all nine matching-course links and highlights only itself in each menu", () => {
+  const coursePath = "/gcse/biology/aqa";
+  const expected = contentTypes.map(({ slug }) => coursePath + "/" + slug);
+  for (const current of contentTypes) {
+    const html = renderToStaticMarkup(<SubjectResourceNavigation
+      coursePath={coursePath} courseName="Biology" examBoard="AQA" levelLabel="GCSE"
+      current={current.slug} currentLabel={current.label}
+    />);
+    const menus = Array.from(html.matchAll(/<nav aria-label="Subject resources".*?<\/nav>/g), m => m[0]);
+    assert.equal(menus.length, 2);
+    for (const nav of menus) {
+      assert.deepEqual(Array.from(nav.matchAll(/href="([^"]+)"/g), match => match[1]), expected);
+      assert.deepEqual(Array.from(nav.matchAll(/<a([^>]* aria-current="page"[^>]*)>/g), m => m[1].match(/href="([^"]+)"/)?.[1]), [coursePath + "/" + current.slug]);
+    }
+  }
+});

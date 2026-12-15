@@ -2,7 +2,7 @@
 
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
-import { PaperReviewActions, PaperReviewDialog, type PaperReviewAction } from "@/components/study/PaperReviewDialog";
+import { FinishedPaperReview } from "@/components/study/FinishedPaperReview";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
@@ -80,10 +80,11 @@ function ResourceLink({ url, children }: { url: string; children: React.ReactNod
 }
 
 export function TimedPaperSession({
-  paper, storageKey, subject, examDeskEnabled, onClose, onRemember,
+  paper, storageKey, subject, examDeskEnabled, onClose, onRemember, onScoreSaved,
 }: {
   paper: PastPaper;
   storageKey: string;
+  onScoreSaved?: (key: string, value: string) => void;
   subject?: StudySubject;
   examDeskEnabled?: boolean;
   onClose: () => void;
@@ -106,7 +107,6 @@ export function TimedPaperSession({
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [mistake, setMistake] = useState<MistakeSource>();
   const [savedMistake, setSavedMistake] = useState(false);
-  const [review, setReview] = useState<{ action: PaperReviewAction; source: MistakeSource }>();
   const layoutKey = key + ":layout";
   const [layout, setLayout] = useState(() => loadLayout(layoutKey));
   const hasPublishedTime = paperTimerSeconds(paper.durationMinutes, "", 0) > 0;
@@ -358,7 +358,7 @@ export function TimedPaperSession({
               {deskLink && <Link href={deskLink} className={resourceClass + " border-accent/45 text-accent"} onClick={() => dialog.current?.close()}><BookOpen className="size-4" aria-hidden="true" />Open Interactive Exam Desk</Link>}
               {complete ? <section className={card + " grid gap-2 p-3"} aria-label="After the paper">
                 <h3 className="text-sm font-semibold">What next?</h3>
-                <PaperReviewActions scheme={markScheme || undefined} choose={action => setReview({ action, source: reviewSource() })} />
+                <FinishedPaperReview archive={storageKey} paper={paper} scheme={markScheme || undefined} source={reviewSource} onScoreSaved={onScoreSaved} />
                 {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
               </section> : (markScheme || examinerReport) && <div className={card + " p-3"}><p className="text-xs leading-relaxed text-secondary">Finish to open the marking resources here. They’re also available in the archive.</p></div>}
               {subject && <ReportResource target={{ level:paper.qualificationLevel??level, subject: subjectSlug, board, section: "past-papers", paperKey }}
@@ -383,7 +383,6 @@ export function TimedPaperSession({
         </div>
       </div>
     </dialog>
-    {review && <PaperReviewDialog source={review.source} initialAction={review.action} close={() => setReview(undefined)} />}
     {mistake && <PaperMistakeDialog source={mistake} close={() => setMistake(undefined)} onSaved={() => setSavedMistake(true)} />}
     </>
   );

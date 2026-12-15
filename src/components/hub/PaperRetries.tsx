@@ -21,7 +21,7 @@ export function PaperRetries({ mistakes, now }: { mistakes: Mistake[]; now: numb
           <span className="min-w-0 break-words"><strong className="block">{item.title}</strong>
             <span className="text-xs text-secondary">{[item.subject, item.question && "Question " + item.question, mistakeIsDue(item, now) ? "Due now" : dateLabel.format(item.dueAt)].filter(Boolean).join(" · ")}</span>
           </span>
-          <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+          <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">{mistakeIsDue(item, now) ? "Start retry" : "Open retry"} <ArrowRight className="size-4" aria-hidden="true" /></span>
         </Link>
       </li>)}
     </ul>
