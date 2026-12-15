@@ -912,7 +912,7 @@ function PaperRow({
   paper, course, done, noSpoilers, compact, history, onToggleDone, showYear, showQualification, column, distinguish, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
 }: {
   paper: PastPaper;
-  course: string;
+  course?: string;
   done: boolean;
   noSpoilers: boolean;
   compact: boolean;
@@ -985,7 +985,7 @@ function PaperRow({
         {onSit && <button type="button" onClick={onSit} className={secondaryAction + " font-semibold !text-accent"}>
           <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit it"}
         </button>}
-        {!noSpoilers && (paper.questionPaper || markScheme || secondaryDocs) && <PaperPackLink course={course} paper={paper} />}
+        {!noSpoilers && course && (paper.questionPaper || markScheme || secondaryDocs) && <PaperPackLink course={course} paper={paper} />}
         {onReport && <button type="button" onClick={onReport} className={secondaryAction}
           aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
           <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue

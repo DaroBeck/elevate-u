@@ -8,12 +8,12 @@ function subscribe(cb:()=>void) {
   return ()=>{window.removeEventListener(changed,cb);window.removeEventListener("storage",cb);};
 }
 const key=(user:string,week:string)=>"elevateu:week-preferences:"+user+":"+week;
-function read(k:string) {
+function read(k:string):typeof empty {
   try {
     const raw=localStorage.getItem(k), old=cache.get(k);
     if(old?.raw===raw)return old.value;
     const data=JSON.parse(raw??"null");
-    const value={busy:data?.busy===true,paused:Array.isArray(data?.paused)?data.paused.filter((v:unknown):v is string=>typeof v==="string"&&/^\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+$/.test(v)).slice(0,50):[]};
+    const value:typeof empty={busy:data?.busy===true,paused:Array.isArray(data?.paused)?data.paused.filter((v:unknown):v is string=>typeof v==="string"&&/^\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+$/.test(v)).slice(0,50):[]};
     cache.set(k,{raw,value});return value;
   }catch{return empty;}
 }

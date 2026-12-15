@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import type { LearningChecklist } from "@/lib/learningChecklist";
 import { scopedStudyKey, studyScopeChanged } from "@/lib/accountStudyScope";
@@ -45,7 +46,9 @@ export function LearningChecklistView({ coursePath, heading, outlines }: {
     catch { setError("Could not save your rating in this browser."); }
   }
   return <article className={`${styles.sheet} mx-auto max-w-5xl space-y-5 px-4 py-8 sm:px-6`}>
-    <div className={styles.watermark} aria-hidden="true">ELEVATEU</div>
+    <div className={styles.watermark} aria-hidden="true">
+      {Array.from({length: 20}, (_,i) => <div key={i}><Image src="/branding/logo.png" width={90} height={32} alt="" loading="eager" /><span>ElevateU</span></div>)}
+    </div>
     <div className={styles.screenOnly}><Link href={coursePath} className="text-sm font-semibold text-accent">Back to subject</Link></div>
     <header className="space-y-2"><p className="font-semibold text-secondary">{heading}</p>
       <h1 className="text-3xl font-bold">Personal Learning Checklist</h1>
