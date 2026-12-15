@@ -12,7 +12,8 @@ import { minutesForMarks } from "@/lib/questionBankPaper";
 import { QuestionBankMarking } from "./QuestionBankMarking";
 import { useQuestionScores } from "./questionScores";
 import { ExaminerComments } from "./ExaminerComments";
-import { MakePaperDialog } from "./MakePaperDialog";
+import { MakePaperDialog, type PaperFilterInfo } from "./MakePaperDialog";
+import type { PaperTopic } from "@/lib/questionBankPaper";
 import styles from "./QuestionBankFoundation.module.css";
 
 const control = "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-medium hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
@@ -109,11 +110,13 @@ type Props = {
   picked: ReadonlySet<string>;
   selectTag: (tag: BankResultTag) => void;
   subject?: string;
-  /** The page's filters in words, for the paper's title page. */
-  filterSummary?: string;
+  /** The page's filters in words, for naming a paper made from them. */
+  filterInfo?: PaperFilterInfo;
+  /** The spec's topics, for building a paper from chosen topics. */
+  paperTopics?: PaperTopic[];
 };
 
-export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper", filterSummary }: Props) {
+export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper", filterInfo, paperTopics = [] }: Props) {
   const saved = useSavedQuestionRefs();
   const scores = useQuestionScores();
   const [progressFilter, setProgressFilter] = useState("all");
@@ -265,7 +268,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         </div>
       </details>
     </div>
-    {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} whole={whole} poolLabel={filterSummary} fixed={paperSet}
+    {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} whole={whole} filterInfo={filterInfo} topics={paperTopics} fixed={paperSet}
       practise={(chosen, minutes) => start(chosen, minutes ?? false)} />}
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
       <span>{pictured ? "Questions © OCR, from published past papers · Topics and difficulty are ElevateU’s own tagging"
