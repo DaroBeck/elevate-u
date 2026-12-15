@@ -167,7 +167,9 @@ def split_scanned(path):
 
 def assemble(events):
     """Parts from label and marks events: (page, y0, y1, kind, value), kind q/a/i/m."""
-    events.sort(key=lambda e: (e[0], e[1], {"q": 0, "a": 1, "i": 2, "m": 3}[e[3]]))
+    # A marks token on the same line as a label can sit a fraction of a point higher
+    # than it (MEI's one-line questions): it still belongs to that label.
+    events.sort(key=lambda e: (e[0], e[1] + (2 if e[3] == "m" else 0), {"q": 0, "a": 1, "i": 2, "m": 3}[e[3]]))
 
     # Where each question's and each lettered part's lead-in text ends: at the
     # first label below it.
@@ -292,8 +294,11 @@ HEADER_WORDS = re.compile(r"(Question|Answer|Marks?|Guidance|AO|[Ee]lement|AO\s*
                           r"|Section [AB]|REMEMBER TO ANNOTATE.*|Summary of instructions to markers:?|See instruction \d+ on page \d+ of this mark scheme\.?)", re.I)
 
 
-def split_scheme(path):
-    """Map each question reference in an OCR mark scheme to its table rows."""
+def split_scheme(path, centred_labels=False):
+    """Map each question reference in an OCR mark scheme to its table rows.
+
+    centred_labels: the label sits halfway down its cell (Pearson), so a row starts
+    at the table rule above its label, however far up that is."""
     doc = pymupdf.open(path)
     rows = []                         # (page, y0, ref)
     table_pages = []
@@ -303,6 +308,8 @@ def split_scheme(path):
     for pno in range(doc.page_count):
         if pno < first or (pno > first and not is_table(pno) and is_instructions(doc[pno])):
             continue
+        if pno > first and not is_table(pno) and re.search(r"\bAPPENDIX\b|^\s*Appendix\s*\d*\s*$", doc[pno].get_text()[:200], re.M):
+            break                     # exemplar answers after the scheme: no more rows
         page = doc[pno]; W, H = page.rect.width, page.rect.height
         table_pages.append(pno)
         line_items = []
@@ -315,8 +322,24 @@ def split_scheme(path):
             r = pymupdf.Rect(bbox) * M
             x0, y0 = r.x0, r.y0
             if x0 < 0.2 * W and 0.07 * H < y0 < 0.93 * H:
+                if re.fullmatch(r"[ivx]", t) and not bold and x0 > qcol:
+                    continue          # a variable (v, x) in the answer column, not a part's numeral
                 line_items.append((round(y0), x0, t))
         line_items.sort()
+        # a label printed in two pieces on one line: "2(d)(" then "i)"
+        heads = [k for k, (y0, x0, t) in enumerate(line_items) if re.fullmatch(r"\d{1,2}(?:\([a-h]\))?\(", t)]
+        for k in heads:
+            y0, x0, t = line_items[k]
+            tail = next((j for j, (y, x, u) in enumerate(line_items)
+                         if abs(y - y0) <= 2 and 0 < x - x0 < 40 and re.fullmatch(r"[a-hivx]+\)", u)), None)
+            if tail is not None:
+                line_items[k] = (y0, x0, t + line_items[tail][2])
+                line_items[tail] = (line_items[tail][0], line_items[tail][1], "")
+        line_items = [it for it in line_items if it[2]]
+        # "Clip with (d)(i)": a note to markers under the row's real label, not a row of its own
+        clips = [(y, x) for y, x, t in line_items if re.match(r"Clip with\b", t)]
+        line_items = [(y0, x0, t) for y0, x0, t in line_items
+                      if not any(0 < y0 - y < 25 and abs(x0 - x) < 25 for y, x in clips)]
         # a two-digit question number wrapped in a narrow cell: "1" above "8"
         joined = []
         for y0, x0, t in line_items:
@@ -330,6 +353,7 @@ def split_scheme(path):
             joined.append((y0, x0, t))
         for y0, x0, t in joined:
             t = re.sub(r"\(\s*([a-hivx]+)\s*\)", r"(\1)", t)                 # "(c )"
+            t = re.sub(r"^\((\d{1,2})([a-h])\)$", r"\1(\2)", t)               # "(7c)", a misprint for "7(c)"
             t = re.sub(r"^\*\s*|(?<=\))\s*\*$", "", t)                      # "* (b)", "(iii)*": extended-response marker
             t = re.sub(r"^(\d{1,2})([a-h])(?=\()", r"\1(\2)", t)              # "1b(iii)"
             t = re.sub(r"^(\d{1,2})\s+([a-h])$", r"\1 (\2)", t)          # "1 a" in some years
@@ -340,6 +364,7 @@ def split_scheme(path):
             if x0 < qcol + 50:
                 t = re.sub(r"^([ivx]+)\s+[A-Z].*$", r"(\1)", t)          # "ii FIRST CHECK…"
                 t = re.sub(r"^(\([ivx]+\))\*?\s+[A-Za-z].*$", r"\1", t)     # "(ii) FIRST CHECK…": label and answer in one span
+                t = re.sub(r"^(\([a-h]\))\s+[A-Z][a-z].*$", r"\1", t)        # "(b) Model the resistance…"
             if t in ROMAN and x0 < qcol + 50:
                 t = f"({t})"
             elif re.fullmatch(r"[a-h]", t) and x0 < qcol + 20:
@@ -375,8 +400,13 @@ def split_scheme(path):
                 else:
                     rows.append([pno, y0, rows[-1][2], rows[-1][3], rn, "inherited"])
     def bottom(pno):
-        page = doc[pno]; M = page.rotation_matrix; H = page.rect.height
-        ys = [(pymupdf.Rect(b) * M).y1 for t, b, _ in _spans(page) if (pymupdf.Rect(b) * M).y1 < 0.9 * H]
+        """Below the page's last line of content: a line may start down to 92% of the page,
+        the centred page number under it is left out."""
+        page = doc[pno]; M = page.rotation_matrix; H, W = page.rect.height, page.rect.width
+        ys = [r.y1 for t, b, _ in _spans(page) if (r := pymupdf.Rect(b) * M).y0 < 0.92 * H
+              and not (re.fullmatch(r"\d{1,2}", t.strip()) and abs((r.x0 + r.x1) / 2 - W / 2) < 40 and r.y0 > 0.88 * H)]
+        ys += [r.y1 for im in page.get_image_info() if (r := pymupdf.Rect(im["bbox"]) * M).y0 < 0.92 * H
+               and r.height < 0.8 * H]                      # a picture in a row (an example table)
         return (max(ys) + 8) if ys else 0.92 * H
 
     def spans_of(pno):
@@ -443,6 +473,8 @@ def split_scheme(path):
     def row_top(pno, y0):
         """The rule just above a row's label (the label's own line if there is none)."""
         above = [y for y in rules(pno) if y0 - 22 <= y <= y0 + 3]
+        if centred_labels:
+            above = [y for y in rules(pno) if y <= y0 + 3] or above
         return max(above) - 1 if above else y0 - 3
 
     first_row = {}
@@ -461,10 +493,10 @@ def split_scheme(path):
         # The row runs on over the page: text above the next page's first label is still this row's.
         for p in table_pages[table_pages.index(pno) + 1:]:
             if p in first_row:
-                out[ref].extend(run_on(p, first_row[p]))
+                out[ref].extend(run_on(p, row_top(p, first_row[p]) + 1 if centred_labels else first_row[p]))
                 break
-            if not nxt:
-                break
+            if not nxt and not is_table(p):
+                break                 # the scheme's last row runs on only over pages of the same table
             out[ref].extend(run_on(p, bottom(p) + 3))
     return doc, out
 

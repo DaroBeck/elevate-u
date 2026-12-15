@@ -42,6 +42,8 @@ TOPIC_OVERRIDES = {
     ("H640/02", "June 2018", "7"): ["P9.5"],
     ("H640/03", "June 2018", "7"): ["P2.4", "P2.3"],
     ("H630/02", "June 2019", "1"): ["P2.1"],
+    ("H640/02", "June 2022", "2"): ["P6.3"],
+    ("H630/02", "June 2024", "1"): ["P2.4"],
 }
 
 # Expected totals, for papers whose cover does not print one OCR's splitter reads.
@@ -83,18 +85,42 @@ def reconcile(ms, refs):
     a "(ii)" the paper's splitter missed) into the part they belong to: the first
     part of the same question with no rows yet, else the part before them."""
     def fits(k):
-        return k in refs or any(r.startswith(k + "(") for r in refs) or any(k.startswith(r + "(") for r in refs)
+        return k in refs or any(r.startswith(k + "(") for r in refs)
     good = {k: list(v) for k, v in ms.items() if fits(k)}
     last = None
     for k, rows in ms.items():
         if fits(k):
             last = k
             continue
+        # A label below a part the paper does not divide ("13(c)(v)": suvat's v read
+        # as a numeral) is more of that part's rows.
+        owner = next((r for r in refs if k.startswith(r + "(")), None)
+        if owner:
+            good.setdefault(owner, []).extend(rows)
+            last = owner
+            continue
         q = re.match(r"\d+", k).group(0) if re.match(r"\d+", k) else None
         free = [r for r in refs if re.match(r"\d+", r).group(0) == q and not ocr_split.scheme_rows_for(good, r)]
         to = free[0] if free else (last if last and q and last.startswith(q) else None)
         if to:
             good.setdefault(to, []).extend(rows)
+    # A question number printed lower in its first part's row ("(c)" at the row's top,
+    # "5" mid-row) starts a row of its own that overlaps the part's: the part takes it.
+    for k in [k for k in good if k not in refs]:
+        for row in good[k]:
+            owner = next((r for r in refs if r.startswith(k + "(") and any(
+                o[0] == row[0] and min(o[2], row[2]) - max(o[1], row[1]) > 8 for o in good.get(r, []))), None)
+            if owner:
+                good[owner].append(row)
+    # Overlapping rows of one part become one.
+    for k, rows in good.items():
+        merged = []
+        for row in sorted(rows, key=lambda r: (r[0], r[1])):
+            if merged and merged[-1][0] == row[0] and row[1] < merged[-1][2]:
+                merged[-1] = (row[0], merged[-1][1], max(merged[-1][2], row[2]))
+            else:
+                merged.append(tuple(row))
+        good[k] = merged
     return good
 
 

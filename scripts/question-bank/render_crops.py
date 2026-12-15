@@ -14,6 +14,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 
 import pymupdf
@@ -24,7 +25,7 @@ ZOOM = 2.0
 
 class Pages:
     def __init__(self):
-        self.docs, self.cache = {}, {}
+        self.docs, self.cache, self.lines = {}, {}, {}
 
     def image(self, path, pno):
         key = (path, pno)
@@ -85,6 +86,57 @@ def strip(pages, path, region, kind):
         return None
     # Mark-scheme tables have full-width rules that are not page bars.
     return trim(page.crop(box), bars=kind != "scheme")
+
+
+FOOTER = re.compile(r"\*P\d{4,}[A-Z0-9]*\*|^Turn over$|^©|^END OF QUESTION PAPER$")
+
+
+def edges(pages, path, region, kind):
+    """A strip's top and bottom moved off anything they would slice: a question strip
+    stops above the page's footer (Pearson's barcode and page number, "Turn over",
+    the copyright line), and an edge that would show only a sliver of a line beyond it
+    moves to leave that line out."""
+    pno, top, bottom = region
+    page = pages.docs.setdefault(path, pymupdf.open(path))[pno]
+    M = page.rotation_matrix
+    W, H = page.rect.width, page.rect.height
+    cache = pages.lines
+    if (path, pno) not in cache:
+        found = []
+        for b in page.get_text("dict")["blocks"]:
+            for l in b.get("lines", []):
+                r = pymupdf.Rect(l["bbox"]) * M
+                text = "".join(sp["text"] for sp in l["spans"]).strip()
+                if text and r.height < 40 and r.width < 0.98 * W:
+                    found.append((r, text))
+        cache[path, pno] = found
+    lines = cache[path, pno]
+    if kind != "scheme":
+        foot = [r.y0 for r, t in lines if r.y0 > 0.85 * H and FOOTER.search(t)]
+        if foot and min(foot) < bottom:
+            bottom = min(bottom, min(foot) - 2)
+    # A sliver of the next line (its first few points) under the bottom edge, or of the
+    # line before over the top edge, is left out. Deeper cuts are left alone: a tall
+    # formula's box reaches well past its own line.
+    # A line's box has blank padding over and under its letters (about a fifth).
+    def inside(r):          # a piece of a formula on a line above (a denominator, a limit)
+        return any(q.y0 < r.y0 - 3 and q.y1 > r.y0 + 0.5 * r.height for q, _ in lines)
+    sliced = [r.y0 for r, t in lines if r.y0 + 0.22 * r.height < bottom <= r.y0 + 0.22 * r.height + 4
+              and r.y0 > top + 8 and not inside(r)]       # (a line the strip starts on is its own)
+    if sliced:
+        bottom = min(sliced) - 1
+    # A formula on the strip's own lines (a fraction, an integral) can hang below its edge:
+    # the strip reaches down to take it in.
+    if kind != "scheme":
+        hang = [r.y1 for r, t in lines if top - 2 <= r.y0 < bottom - 5 and bottom < r.y1 <= bottom + 20]
+        # ...unless that would take in the top of the next line (the next part's label)
+        if hang and not any(bottom - 3 <= r.y0 < max(hang) for r, t in lines):
+            bottom = max(hang) + 1
+    for r, t in sorted(lines, key=lambda lt: lt[0].y0) if kind == "scheme" else ():
+        ink = r.y1 - 0.22 * r.height    # (a question strip starts at its label: leave its top)
+        if ink - 4 <= top < ink:
+            top = r.y1 + 1
+    return top, bottom
 
 
 def page_frame(pages, path, pno):
@@ -181,6 +233,10 @@ def main(parts_path, out_dir, prefix):
                 rev = f"|{redrawn['rev']}" if redrawn and region[0] in redrawn["pages"] else ""
                 if os.environ.get("QP_FRAME") and kind != "scheme":
                     rev += "|frame"
+                top, bottom = edges(pages, path, region, kind)
+                if (round(top, 1), round(bottom, 1)) != (round(region[1], 1), round(region[2], 1)):
+                    rev += f"|edges {top:.1f} {bottom:.1f}"       # a new key: the old image stays as it was
+                    region = [region[0], top, bottom]
                 key = hashlib.sha1((f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}" + ("|answer" if answer else "") + rev).encode()).hexdigest()[:16]
                 file = os.path.join(out_dir, key + ".webp")
                 size_file = file + ".size"

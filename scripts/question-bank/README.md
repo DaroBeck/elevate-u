@@ -67,6 +67,20 @@ rows and rotated landscape pages. A multiple-choice answer's crop is the table's
 header row (Question, Answer, Marks…) over the answer's row, cut after the
 last column with anything in it, so it reads at question size.
 
+`render_crops.edges` moves a strip's edges before it is drawn: a question strip
+stops above the footer (Pearson's barcode, "Turn over", "©"), reaches down to
+take in a formula or table border that hangs below its own last line, and
+drops a sliver of the next line it would only just touch; a mark-scheme row
+also drops a sliver of the row above. A strip whose edges move gets a new key
+(the stored image under the old key stays as it was).
+
+Mark-scheme rows (`ocr_split.split_scheme`): the "APPENDIX" exemplar pages at
+the end of a scheme are not read as rows; a lone italic "v" or "x" in the
+answer column is maths, not a label; a label printed across two spans
+("2(d)(" + "i)") or misprinted ("(7c)") is read as one; and the last row runs
+on over every later table page. `centred_labels=True` is for Pearson's
+schemes, whose labels sit mid-row rather than at the row's top.
+
 Topic tags, difficulty and skills are ElevateU's estimates, not OCR's.
 
 ## Pearson Edexcel A Level Chemistry (9CH0/8CH0)
@@ -98,7 +112,10 @@ marks printed too faintly for OCR are listed in `FAINT_MARKS`.
 Every other paper's parts add up to its printed total, question by question.
 
 Mark schemes go through `ocr_split.split_scheme` (Pearson labels rows
-"1(b)(i)"); a row stops above the next repeated table header. Multiple-choice
+"1(b)(i)", centred in the row: `centred_labels=True`); a row stops above the
+next repeated table header, and "Clip with …" notes for markers are not
+labels. A row Pearson prints with no label of its own is moved to its part by
+hand in `UNLABELLED_ROWS`. Multiple-choice
 answers come from "The only correct answer is B", or the one letter not listed
 as "is not correct". `QP_FRAME=1` crops question strips to the box Pearson
 draws round each page, wherever it sits, and adds "|frame" to their image keys.
