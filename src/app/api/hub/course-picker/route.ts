@@ -33,6 +33,8 @@ function forLevel(level: Level) {
 export function GET(request: NextRequest) {
   const requested = request.nextUrl.searchParams.get("level");
   if (requested && !Object.hasOwn(levelLabels, requested)) return Response.json([], { status: 400 });
+  const subject = request.nextUrl.searchParams.get("subject");
+  if (subject && (!requested || subject.length > 120 || !/^[a-z0-9-]+$/.test(subject))) return Response.json([], { status: 400 });
   const levels = requested ? [requested as Level] : Object.keys(levelLabels) as Level[];
-  return Response.json(levels.flatMap(forLevel), { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=300" } });
+  return Response.json(levels.flatMap(forLevel).filter(row => !subject || row.slug === subject), { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=300" } });
 }

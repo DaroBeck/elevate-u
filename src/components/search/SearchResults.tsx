@@ -1,5 +1,7 @@
 "use client";
 
+import { RecentlyOpened } from "./RecentlyOpened";
+import { CompareBoards } from "./CompareBoards";
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -94,15 +96,13 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
 
       <div className="mt-6">
         {!query.trim() ? (
-          <p className="py-8 text-center text-sm text-secondary">
-            Start typing to find your subject across every exam level.
-          </p>
+          <><RecentlyOpened /><p className="py-4 text-sm text-secondary">Start typing to find your subject across every exam level.</p></>
         ) : matches.length === 0 ? (
           <p className="py-8 text-center text-sm text-secondary">
             No subjects match &ldquo;{query}&rdquo;. Try a different spelling,
             or{" "}
-            <Link href="/contact" className="text-accent hover:text-accent/80">
-              let us know
+            <Link href="/suggestions#suggest-qualification" className="text-accent hover:text-accent/80">
+              suggest a qualification
             </Link>{" "}
             what&apos;s missing.
           </p>
@@ -139,6 +139,8 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
                     ))
                   )}
                 </div>
+                {!entry.directHref && examBoardsFor(entry.level, entry.subject).length > 1 &&
+                  <CompareBoards level={entry.level} slug={slugify(entry.subject)} subject={entry.label} />}
               </li>
             ))}
           </ul>

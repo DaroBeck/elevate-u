@@ -1,6 +1,7 @@
 import { Lightbulb } from "lucide-react";
 import type { Metadata } from "next";
 import { SuggestionModal } from "@/components/suggestions/SuggestionModal";
+import { QualificationSuggestion } from "@/components/suggestions/QualificationSuggestion";
 
 export const metadata: Metadata = { title: "Suggestions | ElevateU" };
 
@@ -20,6 +21,7 @@ export default function SuggestionsPage() {
       <div className="mt-8">
         <SuggestionModal />
       </div>
+      <QualificationSuggestion />
     </div>
   );
 }
