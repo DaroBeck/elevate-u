@@ -73,7 +73,8 @@ def split_paper(path, faint=()):
                 totals[m.group(1)] = int(m.group(2))
                 closes.append((pno, y0))
                 if not marked:                 # a one-mark multiple-choice question: only its total
-                    events.append((pno, y0, y1, "m", int(m.group(2))))
+                    # placed just above the total line, so the part stops before it
+                    events.append((pno, y0 - 14, y0 - 12, "m", int(m.group(2))))
                     marked = True
                 continue
             if bold and x0 < 0.095 * W and (m := re.fullmatch(r"\*?(\d{1,2})", t)):
