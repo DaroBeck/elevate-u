@@ -27,7 +27,7 @@ export type PaperPdfOptions = {
 
 const A4: [number, number] = [595.28, 841.89];
 const MARGIN = 44;
-const TOP = 52;
+const TOP = 66;            // room for the running header (logo, wordmark, title)
 const BOTTOM = 60;
 const WIDTH = A4[0] - 2 * MARGIN;
 // Crops are rendered at 2x the PDF's own size, so half their pixel width is
@@ -36,6 +36,9 @@ const ZOOM = 2;
 const ink = rgb(0.07, 0.07, 0.09);
 const grey = rgb(0.38, 0.38, 0.42);
 const light = rgb(0.75, 0.75, 0.78);
+// The logo's colours, as the site's light theme prints them.
+const brain = rgb(0xb3 / 255, 0x46 / 255, 0x71 / 255);
+const cap = rgb(0x34 / 255, 0x30 / 255, 0xb5 / 255);
 
 const marksOf = (rows: BankQuestionRef[]) => rows.reduce((t, q) => t + q.marks, 0);
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -138,8 +141,10 @@ export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperP
   const doc = await PDFDocument.create();
   doc.setTitle(options.title);
   doc.setSubject(`${options.subject} · practice paper`);
+  doc.setAuthor("ElevateU");
   doc.setCreator("ElevateU");
   doc.setProducer("ElevateU");
+  doc.setKeywords(["ElevateU", options.subject, "practice paper"]);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const out = new Writer(doc, font, bold);
@@ -208,28 +213,59 @@ export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperP
   }
 
   const total = out.pages.length;
+  const logo = await embedLogo(doc);
+  const title = out.clean(options.title);
   out.pages.forEach((page, i) => {
+    header(page, logo, font, bold, title);
     page.drawLine({ start: { x: MARGIN, y: BOTTOM - 18 }, end: { x: A4[0] - MARGIN, y: BOTTOM - 18 }, thickness: 0.5, color: light });
-    page.drawText(`${options.subject} · Questions © ${options.copyright ?? "the exam board"}, from published past papers · Made with ElevateU`, { x: MARGIN, y: BOTTOM - 32, size: 7, font, color: grey });
+    page.drawText(out.clean(`${options.subject} · Questions © ${options.copyright ?? "the exam board"}, reproduced from published past papers.`),
+      { x: MARGIN, y: BOTTOM - 30, size: 7, font, color: grey });
+    page.drawText(`© ${new Date().getFullYear()} ElevateU. The selection, layout, topic tags and difficulty are ElevateU's own. For personal study only: not for resale or redistribution.`,
+      { x: MARGIN, y: BOTTOM - 40, size: 6.5, font, color: grey });
     const label = options.style === "exam" && i < questionPages - 1 ? `${i + 1}   Turn over` : `${i + 1} / ${total}`;
-    page.drawText(label, { x: A4[0] - MARGIN - bold.widthOfTextAtSize(label, 8), y: BOTTOM - 32, size: 8, font: bold, color: ink });
+    page.drawText(label, { x: A4[0] - MARGIN - bold.widthOfTextAtSize(label, 8), y: BOTTOM - 30, size: 8, font: bold, color: ink });
   });
-  await watermark(doc, out.pages);
+  watermark(out.pages, logo, bold);
   return { bytes: await doc.save(), pages: total };
 }
 
 let logoBytes: Promise<ArrayBuffer> | undefined;
+
+/** The ElevateU logo, embedded once per document (undefined if it can't be fetched). */
+async function embedLogo(doc: PDFDocument) {
+  logoBytes ??= fetch("/branding/logo.png").then(r => { if (!r.ok) throw new Error("logo"); return r.arrayBuffer(); });
+  try { return await doc.embedPng(await logoBytes); } catch { logoBytes = undefined; return undefined; }
+}
+
+/** The running header: the logo and "ElevateU" (its U in the logo's pink), the paper's title, a brand line. */
+function header(page: PDFPage, logo: PDFImage | undefined, font: PDFFont, bold: PDFFont, title: string) {
+  const top = A4[1] - 22, h = 24;
+  let x = MARGIN;
+  if (logo) {
+    const w = h * logo.width / logo.height;
+    page.drawImage(logo, { x, y: top - h, width: w, height: h });
+    x += w + 5;
+  }
+  const size = 13, base = top - h / 2 - size * 0.35;
+  page.drawText("Elevate", { x, y: base, size, font: bold, color: ink });
+  page.drawText("U", { x: x + bold.widthOfTextAtSize("Elevate", size), y: base, size, font: bold, color: brain });
+  const left = x + bold.widthOfTextAtSize("ElevateU", size) + 24, room = A4[0] - MARGIN - left;
+  let t = title;
+  while (t.length > 1 && font.widthOfTextAtSize(t, 8) > room) t = t.slice(0, -2) + "…";
+  if (font.widthOfTextAtSize(t, 8) > room) t = "";
+  page.drawText(t, { x: A4[0] - MARGIN - font.widthOfTextAtSize(t, 8), y: base + 1, size: 8, font, color: grey });
+  // The site's brand stripe: pink into cap blue.
+  const y = top - h - 6, mid = MARGIN + WIDTH * 0.5;
+  page.drawLine({ start: { x: MARGIN, y }, end: { x: mid, y }, thickness: 1.2, color: brain });
+  page.drawLine({ start: { x: mid, y }, end: { x: A4[0] - MARGIN, y }, thickness: 1.2, color: cap });
+}
 
 /**
  * The ElevateU logo, tiled faintly over every page (on top of the questions, so
  * a screenshot of any one question carries it) with the name between the tiles.
  * Faint enough that every graph and table stays easy to read.
  */
-async function watermark(doc: PDFDocument, pages: PDFPage[]) {
-  logoBytes ??= fetch("/branding/logo.png").then(r => { if (!r.ok) throw new Error("logo"); return r.arrayBuffer(); });
-  let logo: PDFImage | undefined;
-  try { logo = await doc.embedPng(await logoBytes); } catch { logoBytes = undefined; }
-  const font = await doc.embedFont(StandardFonts.HelveticaBold);
+function watermark(pages: PDFPage[], logo: PDFImage | undefined, font: PDFFont) {
   const size = 112, gapX = 190, gapY = 165;
   const height = logo ? size * logo.height / logo.width : 0;
   for (const page of pages) {
