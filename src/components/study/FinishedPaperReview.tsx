@@ -3,11 +3,12 @@
 import { useState, type FormEvent } from "react";
 import { PaperReviewActions, PaperReviewDialog } from "./PaperReviewDialog";
 import type { MistakeSource } from "./MistakeBank";
-import { notifyChecklistChanged, paperScoresKey, storePaperScoreLabel, type SavedPaperScore } from "@/lib/paperChecklist";
+import { notifyChecklistChanged, storePaperScoreLabel, type SavedPaperScore } from "@/lib/paperChecklist";
+import { recordPaperScore, type PaperMode } from "@/lib/paperScoreHistory";
 import { pastPaperKey, type PastPaper } from "@/lib/pastPapers";
 
-export function FinishedPaperReview({ archive, paper, scheme, source, onScoreSaved }: {
-  archive: string; paper?: PastPaper; scheme?: { url?: string; label?: string }; source: () => MistakeSource; onScoreSaved?: (key: string, value: string) => void;
+export function FinishedPaperReview({ archive, paper, scheme, source, onScoreSaved, mode = "timed", attemptId }: {
+  archive: string; paper?: PastPaper; scheme?: { url?: string; label?: string }; source: () => MistakeSource; mode?: PaperMode; attemptId?: string; onScoreSaved?: (key: string, value: string) => void;
 }) {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
@@ -23,10 +24,7 @@ export function FinishedPaperReview({ archive, paper, scheme, source, onScoreSav
     }
     const key = pastPaperKey(paper);
     try {
-      const storageKey = paperScoresKey(archive);
-      const current:unknown = JSON.parse(localStorage.getItem(storageKey) ?? "{}");
-      const scores = current && typeof current === "object" && !Array.isArray(current) ? current : {};
-      localStorage.setItem(storageKey, JSON.stringify({ ...scores, [key]: raw }));
+      recordPaperScore(localStorage, archive, key, raw, mode, attemptId ?? crypto.randomUUID());
       storePaperScoreLabel(archive, paper, true);
       notifyChecklistChanged();
     } catch {

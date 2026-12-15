@@ -32,3 +32,12 @@ test("the next unsat paper skips non-exam and external-only materials", () => {
   assert.equal(nextArchivePaper([real, ...excluded], new Set(), 90, p => Boolean(p.questionPaper)), real);
   assert.equal(nextArchivePaper([real], new Set(), 0, () => true), undefined);
 });
+
+test("next unfinished does not suggest an AS paper in the A Level lane", () => {
+  const baseline: PastPaper = { year: 2025, session: "June 2025", title: "Paper 1", group: "Paper 1", questionPaper: "https://example.com/", durationMinutes: 60 };
+  const as = { ...baseline, qualificationLevel: "as-level" as const };
+  const a = { ...baseline, year: 2024, session: "June 2024", qualificationLevel: "a-level" as const };
+  assert.equal(nextArchivePaper([as,a], new Set(), 60, () => true, "a-level"), a);
+  assert.equal(nextArchivePaper([as,a], new Set(), 60, () => true, "as-level"), as);
+  assert.equal(nextArchivePaper([as,a], new Set(), 59, () => true, "a-level"), undefined);
+});

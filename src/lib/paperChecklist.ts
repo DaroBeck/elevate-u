@@ -36,9 +36,10 @@ function attemptEvidence(value: unknown, now: number): Evidence {
   if (!value || typeof value !== "object") return {};
   const attempt = value as { endsAt?: unknown; finishedAt?: unknown; pausedMs?: unknown; answers?: unknown };
   const deadline = timestamp(attempt.endsAt);
-  if (!deadline || typeof attempt.answers !== "string") return {};
+  if (typeof attempt.answers !== "string") return {};
   const finishedAt = timestamp(attempt.finishedAt);
   if (finishedAt && finishedAt <= now) return { finishedAt };
+  if (!deadline) return {};
   // A paused attempt still retains its old deadline. It must not auto-complete.
   if (typeof attempt.pausedMs === "number" && Number.isFinite(attempt.pausedMs)) return {};
   return deadline <= now ? { finishedAt: deadline } : { deadline };
