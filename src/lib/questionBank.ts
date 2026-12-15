@@ -4,6 +4,7 @@ import { archivePaperGroup, archiveSittingKey, archiveYearLabel, compareArchiveS
 
 import { ocrBiologySubdivisions } from "./questionBankBiology";
 import { edexcelChemistrySubdivisions } from "./questionBankChemistry";
+import { meiMathsSubdivisions, meiMathsTopicKeys } from "./questionBankMaths";
 
 type ExamLevel = "as-level" | "a-level";
 
@@ -136,18 +137,15 @@ function foldBankOptions(groups: BankGroup[], variant: CourseOverviewVariant) {
   };
 }
 
-/** ElevateU's subdivisions under each Edexcel Chemistry topic or section ("2A.3").
- * A topic with no sections in the outline (AS "2") takes its sections' subdivisions. */
-function withChemistrySubdivisions(group: BankGroup): BankGroup {
+/** ElevateU's subdivisions under each topic: for each outline topic, the keys of
+ * the subdivision lists it takes (Edexcel Chemistry "2A"; MEI Maths "P9"). The
+ * children's display numbers ("2A.3", "P9.3") are what questions are tagged with. */
+function withSubdivisions(group: BankGroup, lists: Record<string, readonly string[]>, keysFor: (topic: BankTopic, group: BankGroup) => string[]): BankGroup {
   return {
     ...group,
     topics: group.topics.map(topic => {
       if (topic.children?.length) return topic;
-      const key = topic.displayNumber ?? (topic.id === group.id ? group.id : undefined);
-      if (!key) return topic;
-      const sections = edexcelChemistrySubdivisions[key] ? [key]
-        : Object.keys(edexcelChemistrySubdivisions).filter(k => new RegExp(`^${key}[A-E]$`).test(k));
-      const children = sections.flatMap(section => edexcelChemistrySubdivisions[section].map((title, j) => ({
+      const children = keysFor(topic, group).flatMap(section => (lists[section] ?? []).map((title, j) => ({
         id: `${topic.id}:${section}.${j + 1}`, displayNumber: `${section}.${j + 1}`, title, year: topic.year,
       })));
       return children.length ? { ...topic, children } : topic;
@@ -155,12 +153,27 @@ function withChemistrySubdivisions(group: BankGroup): BankGroup {
   };
 }
 
+/** Edexcel Chemistry: a topic or section's own list; a topic with no sections in the
+ * outline (AS "2") takes its sections' lists. */
+function chemistryKeys(topic: BankTopic, group: BankGroup) {
+  const key = topic.displayNumber ?? (topic.id === group.id ? group.id : undefined);
+  if (!key) return [];
+  return edexcelChemistrySubdivisions[key] ? [key]
+    : Object.keys(edexcelChemistrySubdivisions).filter(k => new RegExp(`^${key}[A-E]$`).test(k));
+}
+
+const meiMathsKeys = (topic: BankTopic) => {
+  const key = meiMathsTopicKeys[topic.title];
+  return key ? [key] : [];
+};
+
 export function buildBankOutline(
   variants: CourseOverviewVariant[] | undefined, level: string, subject: string, board: string, details: BankSpecDetails = {},
 ): BankOutline[] {
   const rows = (variants ?? []).filter(variant => variant.topics?.length || variant.options?.some(option => option.choices.length));
   const ocrBiology = subject === "biology" && board === "ocr-a" && ["as-level", "a-level"].includes(level);
   const edexcelChemistry = subject === "chemistry" && board === "edexcel" && ["as-level", "a-level"].includes(level);
+  const meiMaths = subject === "mathematics" && board === "ocr-b" && ["as-level", "a-level"].includes(level);
   const edexcelMaths = subject === "mathematics" && board === "edexcel";
   const isGCSENumberedMaths = level === "gcse" && edexcelMaths;
   const edexcelSixth = edexcelMaths && ["as-level", "a-level"].includes(level);
@@ -226,7 +239,8 @@ export function buildBankOutline(
       ...groups.filter(group => !core.includes(group)),
     ] : groups;
     const folded = foldBankOptions(expand(paperGroups), variant);
-    const enriched = edexcelChemistry ? folded.groups.map(withChemistrySubdivisions) : folded.groups;
+    const enriched = edexcelChemistry ? folded.groups.map(g => withSubdivisions(g, edexcelChemistrySubdivisions, chemistryKeys))
+      : meiMaths ? folded.groups.map(g => withSubdivisions(g, meiMathsSubdivisions, meiMathsKeys)) : folded.groups;
     const optionGroups = folded.optionGroups;
     const flat = enriched.length > 1 && enriched.every(g => g.topics.length === 1 && g.topics[0].id === g.id && !g.topics[0].children?.length);
     const topicGroups = flat ? [{

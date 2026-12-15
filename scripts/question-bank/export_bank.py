@@ -27,6 +27,11 @@ LABELS = {
     "9CH0/03": ("Paper 3", "General and practical principles in chemistry"),
     "8CH0/01": ("AS Paper 1", "Core inorganic and physical chemistry"),
     "8CH0/02": ("AS Paper 2", "Core organic and physical chemistry"),
+    "H640/01": ("Paper 1", "Pure mathematics and mechanics"),
+    "H640/02": ("Paper 2", "Pure mathematics and statistics"),
+    "H640/03": ("Paper 3", "Pure mathematics and comprehension"),
+    "H630/01": ("AS Paper 1", "Pure mathematics and mechanics"),
+    "H630/02": ("AS Paper 2", "Pure mathematics and statistics"),
 }
 
 

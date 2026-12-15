@@ -62,8 +62,8 @@ type Props = {
 export function MakePaperDialog({ open, close, subject, pool, rows, whole, filterInfo, topics, fixed, practise }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState<Mode>("filtered");
-  // OCR groups its specification into modules; Pearson into topics.
-  const unit = pool[0]?.boardName === "OCR" ? "Module" : "Topic";
+  // OCR's science specs are built from modules; Maths and Edexcel name topics.
+  const unit = pool[0]?.boardName === "OCR" && !pool[0]?.subjectName?.startsWith("Mathematics") ? "Module" : "Topic";
   const [component, setComponent] = useState("");
   const [fullTopics, setFullTopics] = useState<string[]>();
   const [customTopics, setCustomTopics] = useState<string[]>();
