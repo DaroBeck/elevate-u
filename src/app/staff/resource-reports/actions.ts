@@ -1,5 +1,7 @@
 "use server";
 
+import { matchingResourceRevision, resourceUndoUrl } from "@/lib/resourceHistoryPolicy";
+import { appendResourceHistory, resourceHistory, resourceHistoryInstalled } from "./history";
 import { revalidatePath } from "next/cache";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 import { coursePath, parseReport, publicReplacement, reportStates, validPaperDocument } from "@/lib/resourceInbox";
@@ -32,9 +34,12 @@ export async function publishReplacement(id:string,_previous:StaffInboxResult,da
   const expected=data.get("current");
   const operation=data.get("operation");
   const restore=operation==="restore";
+  const undo=operation==="undo";
+  const revision=data.get("revision");
   const url=publicReplacement(data.get("url"));
   if(typeof field!=="string"||typeof expected!=="string"||expected.length>2800||
-     (operation!=="publish"&&!restore)||(!restore&&(!url||data.get("reviewed")!=="yes"))) {
+     (operation!=="publish"&&!restore&&!undo)||(operation==="publish"&&(!url||data.get("reviewed")!=="yes"))||
+     (undo&&(typeof revision!=="string"||!/^\d{1,19}$/.test(revision)))) {
     return failed("Enter a public HTTPS link, preview the file and confirm it’s the correct document.");
   }
   try {
@@ -49,21 +54,38 @@ export async function publishReplacement(id:string,_previous:StaffInboxResult,da
     const target={...match.key,field};
     const result=await prisma.$transaction(async tx=>{
       const override=await tx.paperLinkOverride.findUnique({where:{level_subject_board_paperHash_field:target}});
-      if(((override?.originalUrl===(original.url??null)?override.url:original.url)??"")!==expected)return "stale";
-      if(restore){
+      const base=original.url??null;
+      const before=override?.originalUrl===base?override.url:base;
+      if((before??"")!==expected)return "stale";
+      const historyInstalled=await resourceHistoryInstalled(tx);
+      const latest=historyInstalled?(await resourceHistory(tx,match.key)).find(event=>event.field===field):undefined;
+      if(!matchingResourceRevision(typeof revision==="string"?revision:null,historyInstalled,latest))return "stale";
+      let after=restore?base:url;
+      if(undo){
+        if(!historyInstalled)return "no-history";
+        const previous=resourceUndoUrl(latest,before,base,link=>publicReplacement(link)===link);
+        if(previous===undefined)return "unsafe-history";
+        after=previous;
+      }
+      if(after===before)return "unchanged";
+      if(after===base){
         if(!override)return "stale";
         await tx.paperLinkOverride.delete({where:{level_subject_board_paperHash_field:target}});
-      } else {
-        if(url===expected)return "unchanged";
-        const change={url:url!,originalUrl:original.url??null,reportId:id,updatedBy:staff.userId};
+      }else if(after){
+        const change={url:after,originalUrl:base,reportId:id,updatedBy:staff.userId};
         await tx.paperLinkOverride.upsert({where:{level_subject_board_paperHash_field:target},update:change,create:{...target,...change}});
-      }
-      const status=restore?"open":"resolved";
+      }else return "unsafe-history";
+      if(historyInstalled)await appendResourceHistory(tx,target,{
+        before,after,operation:undo?"undo":restore?"restore":"publish",reportId:id,userId:staff.userId,
+      });
+      const status=after===base?"open":"resolved";
       await tx.resourceReportTriage.upsert({where:{reportId:id},
         create:{reportId:id,status,updatedBy:staff.userId},
         update:{status,updatedBy:staff.userId}});
       return "saved";
     },{isolationLevel:"Serializable"});
+    if(result==="no-history")return failed("Link history is not installed on this database.");
+    if(result==="unsafe-history")return failed("The earlier link cannot safely be restored against the current catalogue.");
     if(result==="stale")return failed("The current link changed. Reload this report before trying again.");
     if(result==="unchanged")return failed("This is already the current link. Nothing changed.");
     revalidatePath(inboxPath);
@@ -76,6 +98,7 @@ export async function publishReplacement(id:string,_previous:StaffInboxResult,da
       const related=coursePath({...match.key,level:"a-level"});
       revalidatePath(related);revalidatePath(related+"/past-papers");
     }
-    return success(restore?"Catalogue link restored and report reopened.":"Replacement published and report resolved.");
+    revalidatePath("/staff/resource-changes");
+    return success(undo?"Previous link restored. The rollback was added to history.":restore?"Catalogue link restored and report reopened.":"Replacement published and report resolved.");
   } catch {return failed("Couldn’t publish the change. Reload the report and try again; no partial fix was saved.");}
 }
