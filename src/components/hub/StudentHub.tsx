@@ -13,7 +13,7 @@ import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
 import { WeeklyGoal } from "./RevisionGuide";
 import { ExamRunway, RunwayTeaser } from "./ExamRunway";
-import { BankProgress, SavedQuestions } from "./BankProgress";
+import { BankProgress, BankTopicBreakdown, SavedQuestions } from "./BankProgress";
 import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
 import { QuickRevision } from "./QuickRevision";
 import { TodayStudyAction } from "./TodayStudyAction";
@@ -279,6 +279,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <StudySyncPanel />
             <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} progress={paperProgress} /></div>
+            <BankTopicBreakdown />
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
             <section className="hub-card mt-4 p-4 sm:p-6"><h3 className="font-bold">Study time this week</h3>
               <ul className="mt-4 space-y-2">{(browserTime === undefined ? [] : stats.days).map(day => <li key={day.key} className="grid grid-cols-[3.3rem_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs"><span>{day.date.toLocaleDateString("en-GB",{weekday:"short"})}</span><span className="h-3 overflow-hidden rounded-full bg-[var(--surface-strong)]"><span className="block h-full rounded-full bg-accent/80" style={{width:`${day.seconds/max*100}%`}} /></span><strong className="text-right">{formatStudyTime(day.seconds)}</strong></li>)}</ul>

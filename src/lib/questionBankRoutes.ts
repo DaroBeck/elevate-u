@@ -36,3 +36,33 @@ export function summariseBankScores(scores: Readonly<Record<string, { awarded: n
   }
   return [...out.values()].sort((a, b) => b.last - a.last || b.marked - a.marked);
 }
+
+export type BankTopicData = { codes: Readonly<Record<string, readonly string[]>>; titles: Readonly<Record<string, string>>; elsewhere?: Readonly<Record<string, string>> };
+export type TopicScore = { code: string; title: string; questions: number; awarded: number; max: number; retry: number };
+/** Fewest marked questions before a topic is judged. */
+export const TOPIC_MIN_QUESTIONS = 2;
+
+/** The student's marks in one course, per topic tag (a question tagged with two
+ *  topics counts in both). Weakest first: lowest share of marks, then most marks at stake. */
+export function topicScores(path: string, scores: Readonly<Record<string, { awarded: number; max: number }>>, data: BankTopicData): TopicScore[] {
+  const prefix = questionIdPrefix(path);
+  const out = new Map<string, TopicScore>();
+  for (const [id, s] of Object.entries(scores)) {
+    if (!id.startsWith(prefix)) continue;
+    for (const code of new Set(data.codes[id] ?? [])) {
+      const t = out.get(code) ?? { code, title: data.titles[code] ?? code, questions: 0, awarded: 0, max: 0, retry: 0 };
+      t.questions++; t.awarded += s.awarded; t.max += s.max;
+      if (s.awarded < s.max) t.retry++;
+      out.set(code, t);
+    }
+  }
+  return [...out.values()].sort((a, b) => a.awarded / a.max - b.awarded / b.max || b.max - a.max || a.code.localeCompare(b.code, undefined, { numeric: true }));
+}
+
+/** Topics worth revising: enough questions marked, and marks dropped. */
+export const weakTopics = (topics: readonly TopicScore[]) => topics.filter(t => t.questions >= TOPIC_MIN_QUESTIONS && t.awarded < t.max);
+
+/** The bank, opened on one topic (and, optionally, only the questions to retry there).
+ *  A topic this course's list lacks opens the bank that lists it (`data.elsewhere`). */
+export const topicHref = (path: string, code: string, retry = false, data?: Pick<BankTopicData, "elsewhere">) =>
+  `${data?.elsewhere?.[code] ?? path}/question-bank?topic=${encodeURIComponent(code)}${retry ? "&progress=retry" : ""}`;
