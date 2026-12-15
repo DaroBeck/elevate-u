@@ -88,6 +88,8 @@ type Crop = { image: PDFImage; w: number; h: number };
 
 const CONTENT_HEIGHT = A4[1] - TOP - BOTTOM;
 /** A crop's height on the page, as Writer.crop places it. */
+const LINE_GAP = 20;
+const rule = rgb(0.72, 0.72, 0.76);
 const printedHeight = (c: Crop, cap = 1) => c.h * Math.min(cap, WIDTH / c.w, CONTENT_HEIGHT / c.h);
 
 class Writer {
@@ -134,7 +136,21 @@ class Writer {
     this.page.drawImage(c.image, { x: MARGIN, y: this.y, width: w, height: h });
     this.y -= 4;
   }
+  /** Ruled answer lines across the text width, carried over to a new page when they run out of room. */
+  lines(count: number) {
+    for (let i = 0; i < count; i++) {
+      if (this.room() < LINE_GAP + 4) this.newPage();
+      this.y -= LINE_GAP;
+      this.page.drawLine({ start: { x: MARGIN + 18, y: this.y }, end: { x: A4[0] - MARGIN, y: this.y }, thickness: 0.5, color: rule });
+    }
+    this.y -= 10;
+  }
 }
+
+/** Answer lines for a written part whose crop has none of its own (OCR MEI answers go in a separate booklet;
+ *  Edexcel's working space is blank, so the crop's trim leaves it out): about three a mark. */
+export const answerLinesFor = (q: Pick<BankQuestionRef, "format" | "marks" | "answerLines">) =>
+  q.format === "multiple-choice" || q.answerLines ? 0 : Math.min(30, Math.max(3, q.marks * 3));
 
 /** Build the PDF and count its pages. `onProgress` gets the share of crops loaded so far (0 to 1). */
 export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperPdfOptions, onProgress?: (done: number) => void) {
@@ -156,10 +172,16 @@ export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperP
   const plan = groups.map(parts => ({
     parts,
     base: parts[0].images?.base ?? "",
-    questions: parts.flatMap(p => once(seenQ, [...(p.images?.stem ?? []), ...(p.images?.question ?? [])])),
+    // Each part's crops, then the lines to answer it on.
+    questions: parts.flatMap((p): (BankImage | number)[] => {
+      const shown = once(seenQ, [...(p.images?.stem ?? []), ...(p.images?.question ?? [])]);
+      const lines = answerLinesFor(p);
+      return lines ? [...shown, lines] : shown;
+    }),
     scheme: parts.flatMap(p => once(seenS, p.images?.scheme ?? [])),
   }));
-  const all = plan.flatMap(p => [...p.questions, ...(options.scheme ? p.scheme : [])].map(i => [p.base, i] as const));
+  const isImage = (i: BankImage | number): i is BankImage => typeof i !== "number";
+  const all = plan.flatMap(p => [...p.questions.filter(isImage), ...(options.scheme ? p.scheme : [])].map(i => [p.base, i] as const));
   let loaded = 0;
   const embedded = new Map<string, Crop>();
   await Promise.all(all.map(async ([base, [key, w, h]]) => {
@@ -179,7 +201,8 @@ export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperP
   }
 
   plan.forEach((item, n) => {
-    const first = item.questions[0] && crop(item.questions[0]);
+    const firstImage = item.questions.find(isImage);
+    const first = firstImage && crop(firstImage);
     if (options.style === "exam") {
       out.newPage();
       out.text(`Question ${n + 1}`, 12, { bold: true, gap: 3 });
@@ -189,7 +212,7 @@ export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperP
       if (first && out.room() < 14 + printedHeight(first)) out.newPage();
       out.text(source(item.parts), 8, { bold: true, color: grey, gap: 6 });
     }
-    item.questions.forEach(i => out.crop(crop(i)));
+    item.questions.forEach(i => isImage(i) ? out.crop(crop(i)) : out.lines(i));
     out.y -= options.style === "exam" ? 0 : 14;
   });
 

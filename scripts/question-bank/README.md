@@ -40,6 +40,12 @@ Checks used for the pilot: the part marks of every paper add up to the
 paper's total (all 60 papers); all 600 multiple-choice answers were read (three accept a second letter, "B ✓ ALLOW A")
 from the mark schemes; topic tags agree with 10 of 13 hand-tagged questions.
 
+Answer lines: `export_bank.py` marks a part "ln" when its own strips include
+the paper's printed answer lines (runs of dots, as OCR Biology prints them).
+The app's paper PDF (`src/lib/paperPdf.ts`) rules about three lines a mark
+under every other written part: MEI answers go in a separate booklet, and
+Edexcel's crops stop at the mark.
+
 Inserts: where a paper's figures are in a separate insert booklet, its entry
 has `insert` (mirrored under `qbank/ocr-biology-a/papers/`) and, locally,
 `insert_file`. Each question that says a figure or table is "on the insert"
@@ -149,8 +155,19 @@ Papers split with `ocr_split.py`, as Biology does. Some covers print no total
 (`TOTALS` gives it). In MEI mark schemes "(x)" is always f(x), never a part,
 and a few row labels misread in older schemes are folded into the part of the
 same question they belong to (`reconcile`). Paper 3's comprehension section
-(the questions on the insert's article) is left out: it stands on its own
-article, so only the paper's 60 pure-maths marks are in the bank.
+(Section B, the questions on the insert's article) is kept when the paper's
+entry has `insert`/`insert_file`: `article_pages` finds the article's pages
+(not the cover, the copyright page or the footer) and each Section B part
+shows them after its lead-in, as `insertRegions`. Those parts carry the skill
+`comprehension`, which the bank offers as a filter of its own.
+
+OCR's sample assessment papers (session "Sample assessment papers", year
+2017) are in both MEI banks. OCR no longer hosts them, so each is a clean copy
+of OCR's combined specimen file (question paper, mark scheme, answer booklet)
+split at the mark scheme's cover and mirrored under `qbank/<bank>/papers/`.
+The withdrawn Y415 and Y416 specimens carry OCR's diagonal "WITHDRAWN" stamp,
+drawn as a `/Watermark` artifact; it is taken out of the page content before
+cropping (the footer's "has now been withdrawn" line is left as printed).
 
 Topics are ElevateU's own subdivisions of the specification's sections
 (P1 to P11 pure, M1 to M7 mechanics, S1 to S5 statistics) in
@@ -176,6 +193,13 @@ November 2020 and 2021, then 2022 to 2025), AS Y410 to Y416 (2018 to 2025;
 Y415 and Y416 were withdrawn after 2022). Y433 June 2023 is left out: OCR's
 site has no clean copy of its mark scheme. A scheme row printed without its
 label is listed in `UNLABELLED_ROWS`.
+
+`ocr_split.py` rules met first in these papers: a part's letter and its
+roman numeral only count up within a question, so a bold cross-reference
+("parts (iii) and (iv)", "using (a)(v)") is not read as a new part; a mark
+printed as separate spans ("[", "3", "]") is joined back up; the cover's
+total may read "total number of marks"; and in a mark scheme a question
+number more than three ahead of the last is an answer, not a new row.
 
 Topics are ElevateU's subdivisions of the specification (C1 to C10 core pure,
 M mechanics, S statistics, A modelling with algorithms, N numerical methods,

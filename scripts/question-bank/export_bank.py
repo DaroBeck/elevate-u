@@ -9,14 +9,32 @@ app expands in src/lib/questionBankIndexed.ts. Image entries are
 With examiner_dir (the app's public/question-bank/examiner), each paper whose
 entry has a local examiners' report (`er_file`) gets a JSON file there of the
 report's comments by question (examiner_comments.py), fetched when a student
-opens them; each part lists the comments that are about it ("e").
+opens them; each part lists the comments that are about it ("e"). A part whose
+own strips include the paper's printed answer lines (runs of dots) is marked
+"ln"; the app's paper PDF rules answer lines under every other written part.
 """
 import json
 import os
 import re
 import sys
 
+import pymupdf
+
 from examiner_comments import comments
+
+DOTTED = re.compile(r"\.{20,}|…{8,}")
+
+
+def has_answer_lines(path, regions, docs={}):
+    """Whether a part's own strips include the paper's printed answer lines (runs of dots)."""
+    if not path:
+        return False
+    doc = docs.setdefault(path, pymupdf.open(path))
+    for pno, top, bottom in regions:
+        page = doc[pno]
+        if DOTTED.search(page.get_text(clip=pymupdf.Rect(0, top, page.rect.width, bottom))):
+            return True
+    return False
 
 LABELS = {
     "H420/01": ("Paper 1", "Biological processes"), "H420/02": ("Paper 2", "Biological diversity"),
@@ -85,6 +103,7 @@ def main(parts_path, papers_path, prefix, out_path, examiner_dir=None):
                 entry["erc"] = name
                 reports[p["qp"]] = found
         route["papers"].append(entry)
+    files = {p["qp"]: p.get("qp_file") for p in papers}
     key = lambda imgs: [[k.rsplit("/", 1)[-1].removesuffix(".webp"), w, h] for k, w, h in imgs]
     for x in parts:
         route = out[x["route"]]
@@ -95,6 +114,8 @@ def main(parts_path, papers_path, prefix, out_path, examiner_dir=None):
             "c": x["codes"], "t": x["prompt"],
             "q": key(x["own"]),
         }
+        if x["format"] != "multiple-choice" and has_answer_lines(files.get(x["qp"]), x["ownRegions"]):
+            row["ln"] = 1        # the crop has its own answer lines; the app's PDF adds lines to the rest
         if x["skills"]:
             row["s"] = x["skills"]
         if x["stem"] or x.get("insert"):

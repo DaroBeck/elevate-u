@@ -30,6 +30,8 @@ export type BankQuestionRef = {
   // (public, fetched when opened) and the headings in it that are about this part.
   examinerComments?: { file: string; keys: string[] };
   format: string;
+  // The question's crop already shows the paper's printed answer lines (else the PDF rules its own).
+  answerLines?: boolean;
   skills: string[];
   codes: string[];
   questionPage: number;

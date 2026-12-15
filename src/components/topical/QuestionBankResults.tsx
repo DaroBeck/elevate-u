@@ -19,7 +19,7 @@ import styles from "./QuestionBankFoundation.module.css";
 
 const control = "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-medium hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
 const arrow = <ExternalLink aria-hidden="true" className="size-3.5" />;
-const skills = { practical:"Practical", calculation:"Calculation", "data-interpretation":"Data and graphs", proof:"Proof", modelling:"Modelling" } as Record<string,string>;
+const skills = { practical:"Practical", calculation:"Calculation", "data-interpretation":"Data and graphs", proof:"Proof", modelling:"Modelling", comprehension:"Comprehension" } as Record<string,string>;
 const formats = { "multiple-choice":"Multiple choice", "short-answer":"Short answer", structured:"Structured question", "extended-response":"Extended response" } as Record<string,string>;
 // About the pace of a real paper (OCR A level: 135 minutes for 100 marks).
 const MINUTES_PER_MARK = 1.35;

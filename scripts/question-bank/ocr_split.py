@@ -22,24 +22,41 @@ def _spans(page):
                     yield t, s["bbox"], "Bold" in s["font"] or s["flags"] & 16
 
 
+NUMERALS = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"]
+
+
+def _glued_marks(spans):
+    """A marks token printed in pieces ("[", "3", "]") on one line, joined into "[3]"."""
+    out = []
+    for t, b, bold in spans:
+        if out and re.fullmatch(r"\[\d{0,2}", out[-1][0]) and re.fullmatch(r"\d{0,2}\]?", t) \
+                and abs(out[-1][1][1] - b[1]) < 3 and 0 <= b[0] - out[-1][1][2] < 4:
+            pt, pb, pbold = out[-1]
+            out[-1] = (pt + t, (pb[0], pb[1], b[2], max(pb[3], b[3])), pbold or bold)
+        else:
+            out.append((t, b, bold))
+    return out
+
+
 def split_paper(path):
     doc = pymupdf.open(path)
     events = []                     # (page, y0, y1, kind, value)
     total = None
     last_q = 0
     last_a = ""                     # the current question's last part letter
+    last_i = 0                      # ...and the current part's last numeral, by its place in NUMERALS
     for pno in range(doc.page_count):
         page = doc[pno]
         text = page.get_text()
         if pno == 0:
-            m = re.search(r"total mark for this paper is\s*(\d+)", text, re.I)
+            m = re.search(r"total (?:number of )?marks? for this paper is\s*(\d+)", text, re.I)
             total = int(m.group(1)) if m else None
             continue
         if SKIP_PAGE.search(text) and "[" not in text.split("ADDITIONAL ANSWER SPACE")[0][-50:]:
             if re.search(r"ADDITIONAL ANSWER SPACE|BLANK PAGE|END OF QUESTION PAPER", text) and not re.search(r"\[\d+\]", text):
                 continue
         H, W = page.rect.height, page.rect.width
-        for t, (x0, y0, x1, y1), bold in _spans(page):
+        for t, (x0, y0, x1, y1), bold in _glued_marks(list(_spans(page))):
             if y0 < 0.06 * H or y0 > 0.95 * H:
                 continue
             if y0 > 0.915 * H and not (re.fullmatch(r"[.…\s]*\[\d{1,2}\]", t) or (bold and re.fullmatch(r"\([a-h]\)\*?", t))):
@@ -70,15 +87,20 @@ def split_paper(path):
                 if al and not qn and (al < last_a or al == last_a and not rn):
                     continue                 # a bold cross-reference ("part (b)"): letters only count up
                                              # ("(b)(ii)" may repeat its letter)
+                if rn and not qn and not al and rn in NUMERALS and NUMERALS.index(rn) + 1 <= last_i:
+                    continue                 # "parts (iii) and (iv)": numerals only count up too
                 if qn:
                     events.append((pno, y0, y1, "q", qn))
                     last_q = max(last_q, int(qn))
                     last_a = ""
+                    last_i = 0
                 if al:
                     events.append((pno, y0, y1, "a", al))
                     last_a = al
+                    last_i = 0
                 if rn:
                     events.append((pno, y0, y1, "i", rn))
+                    last_i = NUMERALS.index(rn) + 1 if rn in NUMERALS else last_i
             elif x1 > 0.8 * W and (mk := re.fullmatch(r"[.…\s]*\[(\d{1,2})\]", t)) and (x0 > 0.8 * W or t[0] != "["
                                                                                      or x1 - x0 < 0.75 * W):
                 # the marks token, on its own or at the end of an answer line's dots
@@ -402,6 +424,8 @@ def split_scheme(path, centred_labels=False):
             if qn:
                 if x0 >= qcol:
                     continue
+                if rows and not al and not rn and int(qn) > int(rows[-1][2]) + 3:
+                    continue                  # "20" in a narrow answer cell after question 2: a value, not a label
                 if same and rows[-1][2] == qn and rows[-1][3] is None:
                     rows[-1][3], rows[-1][4] = al, rn
                 elif same and len(rows[-1]) > 5:

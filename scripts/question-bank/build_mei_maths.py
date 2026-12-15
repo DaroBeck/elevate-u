@@ -6,12 +6,15 @@ papers.json is as for build_ocr_biology.py. The papers are in OCR's house
 layout, so they are split by ocr_split; each part is tagged with ElevateU's own
 subdivisions of the specification (mei_maths_topics), limited to the topics its
 paper examines. Paper 3's comprehension section (questions on an article in a
-separate insert) is left out: its questions are about the article, not a topic.
+separate insert) is kept with the article's pages as each question's lead-in,
+when the paper has its insert (`insert_file`); without one it is left out.
 """
 import json
 import math
 import re
 import sys
+
+import pymupdf
 
 import ocr_split
 from build_ocr_biology import combine, difficulty, lead_ins, pick, title_for
@@ -50,12 +53,40 @@ TOPIC_OVERRIDES = {
     ("H630/02", "June 2019", "1"): ["P2.1"],
     ("H640/02", "June 2022", "2"): ["P6.3"],
     ("H630/02", "June 2024", "1"): ["P2.4"],
+    # Comprehension questions on the article, filed by what they ask.
+    ("H640/03", "June 2023", "15"): ["P6.1"],
+    ("H640/03", "June 2019", "13(a)(i)"): ["P5.2"],
+    ("H640/03", "June 2019", "13(a)(ii)"): ["P5.2"],
+    ("H640/03", "June 2019", "13(b)(i)"): ["P5.2"],
+    ("H640/03", "June 2019", "13(b)(ii)"): ["P5.2"],
+    ("H640/03", "Sample assessment papers", "1"): ["P2.5"],
+    ("H640/03", "Sample assessment papers", "4"): ["P8.2"],
+    ("H630/01", "Sample assessment papers", "1"): ["P2.1"],
 }
 
 # Expected totals, for papers whose cover does not print one OCR's splitter reads.
 TOTALS = {"H640/01": 100, "H640/02": 100, "H640/03": 75, "H630/01": 70, "H630/02": 70}
 
 COMPREHENSION = re.compile(r"refer to the article on the Insert", re.I)
+
+
+def article_pages(path):
+    """The insert's article: every page but the cover and the copyright page, down to its footer."""
+    doc = pymupdf.open(path)
+    out = []
+    for pno in range(doc.page_count):
+        page = doc[pno]; H = page.rect.height
+        text = page.get_text()
+        if re.search(r"INFORMATION FOR CANDIDATES|INSTRUCTIONS?\b", text) or re.search(r"Copyright Information", text):
+            continue
+        blocks = [b for b in page.get_text("blocks") if 0.06 * H < b[1] < 0.93 * H and b[4].strip()
+                  and not re.fullmatch(r"\s*(\d{1,2}|H640/03/I \w+|© OCR \d{4}|Turn over)\s*", b[4])]
+        boxes = [(b[1], b[3]) for b in blocks]
+        boxes += [(r.y0, r.y1) for img in page.get_images() for r in page.get_image_rects(img[0])
+                  if r.height > 20 and 0.06 * H < r.y1 and r.y0 < 0.93 * H]
+        if boxes:
+            out.append((pno, max(0.06 * H, min(t for t, _ in boxes) - 6), min(0.93 * H, max(b for _, b in boxes) + 6)))
+    return out
 CALC = re.compile(r"\bcalculat|\bfind the value|\bdetermine\b|\bgive your answer|significant figures?|decimal places?|\bevaluate\b|\bsolve\b", re.I)
 PROOF = re.compile(r"\bprove\b|\bshow that\b|\bproof\b|\bdisprove\b", re.I)
 MODEL = re.compile(r"\bmodel(led|ling)?\b|\bassumption|\brefine\b|\bcriticise\b|\bcomment on\b", re.I)
@@ -141,9 +172,14 @@ def build(papers):
             continue
         # Paper 3's comprehension section: from the page that sends candidates to the insert.
         cut = next((pno for pno in range(doc.page_count) if COMPREHENSION.search(doc[pno].get_text())), None)
+        article, first = [], None
         if cut is not None:
             first = next((x["q"] for x in parts if x["qStart"][0] >= cut), None)
-            parts = [x for x in parts if first is None or int(x["q"]) < int(first)]
+            if p.get("insert_file"):
+                article = article_pages(p["insert_file"])
+            else:
+                parts = [x for x in parts if first is None or int(x["q"]) < int(first)]
+        on_article = lambda x: bool(article) and first is not None and int(x["q"]) >= int(first)
         md, ms = ocr_split.split_scheme(p["ms_file"])
         ms = reconcile(ms, [x["ref"] for x in parts])
         shared = lead_ins(doc, parts, p)
@@ -166,6 +202,8 @@ def build(papers):
                              (topic_scores(ms_text, allowed), 0.7), (topic_scores(qtexts[x["q"]], allowed), 0.3))
             codes = TOPIC_OVERRIDES.get((p["code"], p["session"], x["ref"])) or pick(scores)
             skills = skills_of(stem_text + " " + own_text, own_text)
+            if on_article(x):
+                skills = ["comprehension", *skills]        # its own filter in the bank
             out.append({
                 "paperCode": p["code"], "session": p["session"], "year": p["year"], "route": p["route"],
                 "qp": p["qp"], "ms": p["ms"], "er": p.get("er"), "title": p.get("title"),
@@ -174,7 +212,8 @@ def build(papers):
                 "difficulty": difficulty(x["marks"], fmt, skills, ms_text, False),
                 "prompt": title_for(own_text),
                 "stemRegions": [list(r) for r in stems], "ownRegions": [list(r) for r in own],
-                "schemeRegions": [list(r) for r in rows], "insertRegions": [],
+                "schemeRegions": [list(r) for r in rows],
+                "insertRegions": [list(r) for r in article] if on_article(x) else [],
                 "text": own_text[:600],
             })
         # A part with no keyword of its own takes the topic its question's other parts share.
