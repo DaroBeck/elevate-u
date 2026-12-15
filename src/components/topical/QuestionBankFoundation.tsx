@@ -329,7 +329,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     const codes = leaves.flatMap(t => t.displayNumber ? [t.displayNumber] : []);
     return {
       key: topic.id, number: labels.topics.get(topic.id)?.number ?? "", title: labels.topics.get(topic.id)?.title ?? topic.title,
-      module: codes[0]?.split(".")[0] ?? "", moduleTitle: labels.sections.get(group.id)?.title ?? group.title,
+      module: group.id, moduleTitle: labels.sections.get(group.id)?.title ?? group.title,
       codes, ids: leaves.map(t => t.id),
     };
   })).filter(t => t.codes.length), [outline, labels]);

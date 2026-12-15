@@ -3,6 +3,7 @@ import type { PastPaper } from "./pastPapers";
 import { archivePaperGroup, archiveSittingKey, archiveYearLabel, compareArchiveSittings, compareTiers } from "./paperPractice";
 
 import { ocrBiologySubdivisions } from "./questionBankBiology";
+import { edexcelChemistrySubdivisions } from "./questionBankChemistry";
 
 type ExamLevel = "as-level" | "a-level";
 
@@ -135,11 +136,31 @@ function foldBankOptions(groups: BankGroup[], variant: CourseOverviewVariant) {
   };
 }
 
+/** ElevateU's subdivisions under each Edexcel Chemistry topic or section ("2A.3").
+ * A topic with no sections in the outline (AS "2") takes its sections' subdivisions. */
+function withChemistrySubdivisions(group: BankGroup): BankGroup {
+  return {
+    ...group,
+    topics: group.topics.map(topic => {
+      if (topic.children?.length) return topic;
+      const key = topic.displayNumber ?? (topic.id === group.id ? group.id : undefined);
+      if (!key) return topic;
+      const sections = edexcelChemistrySubdivisions[key] ? [key]
+        : Object.keys(edexcelChemistrySubdivisions).filter(k => new RegExp(`^${key}[A-E]$`).test(k));
+      const children = sections.flatMap(section => edexcelChemistrySubdivisions[section].map((title, j) => ({
+        id: `${topic.id}:${section}.${j + 1}`, displayNumber: `${section}.${j + 1}`, title, year: topic.year,
+      })));
+      return children.length ? { ...topic, children } : topic;
+    }),
+  };
+}
+
 export function buildBankOutline(
   variants: CourseOverviewVariant[] | undefined, level: string, subject: string, board: string, details: BankSpecDetails = {},
 ): BankOutline[] {
   const rows = (variants ?? []).filter(variant => variant.topics?.length || variant.options?.some(option => option.choices.length));
   const ocrBiology = subject === "biology" && board === "ocr-a" && ["as-level", "a-level"].includes(level);
+  const edexcelChemistry = subject === "chemistry" && board === "edexcel" && ["as-level", "a-level"].includes(level);
   const edexcelMaths = subject === "mathematics" && board === "edexcel";
   const isGCSENumberedMaths = level === "gcse" && edexcelMaths;
   const edexcelSixth = edexcelMaths && ["as-level", "a-level"].includes(level);
@@ -204,7 +225,9 @@ export function buildBankOutline(
       { id: "core-pure", title: "Core Pure", topics: core.flatMap(group => group.topics) },
       ...groups.filter(group => !core.includes(group)),
     ] : groups;
-    const { groups: enriched, optionGroups } = foldBankOptions(expand(paperGroups), variant);
+    const folded = foldBankOptions(expand(paperGroups), variant);
+    const enriched = edexcelChemistry ? folded.groups.map(withChemistrySubdivisions) : folded.groups;
+    const optionGroups = folded.optionGroups;
     const flat = enriched.length > 1 && enriched.every(g => g.topics.length === 1 && g.topics[0].id === g.id && !g.topics[0].children?.length);
     const topicGroups = flat ? [{
       id: "specification-topics", title: "Specification topics", topicIndex: true as const,

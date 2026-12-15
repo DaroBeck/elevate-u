@@ -8,15 +8,24 @@ export type PaperQuestions = "both" | "written" | "mcq";
 export type PaperTypeCounts = { mcq: number; one: number; short: number; medium: number; long: number };
 export const emptyTypeCounts: PaperTypeCounts = { mcq: 0, one: 0, short: 0, medium: 0, long: 0 };
 
-// Exam time per component (OCR Biology A): A level Papers 1 and 2 are 2 h 15 min,
-// Paper 3 and both AS papers 1 h 30 min.
-const MINUTES: Record<string, number> = { "H420/01": 135, "H420/02": 135, "H420/03": 90, "H020/01": 90, "H020/02": 90 };
+// Exam time per component. OCR Biology A: A level Papers 1 and 2 are 2 h 15 min,
+// Paper 3 and both AS papers 1 h 30 min. Edexcel Chemistry: A level Papers 1 and 2
+// are 1 h 45 min, Paper 3 2 h 30 min, both AS papers 1 h 30 min.
+const MINUTES: Record<string, number> = {
+  "H420/01": 135, "H420/02": 135, "H420/03": 90, "H020/01": 90, "H020/02": 90,
+  "9CH0/01": 105, "9CH0/02": 105, "9CH0/03": 150, "8CH0/01": 90, "8CH0/02": 90,
+};
 export const MINUTES_PER_MARK = 1.35;
 // Spec modules each component examines (OCR Biology A): Paper 1 modules 1, 2, 3 and 5;
 // Paper 2 modules 1, 2, 4 and 6; Paper 3 all of them; the AS papers modules 1 to 4.
 const MODULES: Record<string, string[]> = {
   "H420/01": ["1", "2", "3", "5"], "H420/02": ["1", "2", "4", "6"], "H420/03": ["1", "2", "3", "4", "5", "6"],
   "H020/01": ["1", "2", "3", "4"], "H020/02": ["1", "2", "3", "4"],
+  // Edexcel Chemistry topics: Paper 1 inorganic and physical, Paper 2 organic and physical, Paper 3 all.
+  "9CH0/01": ["1", "2", "3", "4", "5", "8", "10", "11", "12", "13", "14", "15"],
+  "9CH0/02": ["2", "3", "5", "6", "7", "9", "16", "17", "18", "19"],
+  "9CH0/03": Array.from({ length: 19 }, (_, i) => String(i + 1)),
+  "8CH0/01": ["1", "2", "3", "4", "5"], "8CH0/02": ["2", "5", "6", "7", "8", "9", "10"],
 };
 
 /** A spec topic a paper can be built from: its leaf codes are what questions are tagged with. */

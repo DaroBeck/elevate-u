@@ -4,7 +4,7 @@ import mirrorBase from "@/lib/paperArchives/mirror/base.json";
 // so the "Make a paper" PDF builder fetches them through here. Only crop
 // files (a 16-character hash) under the question-bank prefixes are passed on.
 const base = (mirrorBase as { base: string }).base.replace(/\/+$/, "");
-const PREFIXES = new Set(["ocr-biology-a"]);
+const PREFIXES = new Set(["ocr-biology-a", "edexcel-chemistry"]);
 
 export async function GET(request: Request, { params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;

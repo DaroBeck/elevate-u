@@ -54,7 +54,7 @@ export function ExaminerComments({ parts, id }: { parts: BankQuestionRef[]; id: 
     {!source ? <p>The examiners did not publish comments on each question for this series.</p>
       : loaded.failed ? <p>The examiners’ comments could not be loaded.</p>
       : !loaded.comments ? <p className="text-secondary">Loading the examiners’ comments…</p>
-      : !found.length ? <p>The examiners’ report has no comment on this question. OCR leaves out questions that were answered well.</p>
+      : !found.length ? <p>The examiners’ report has no comment on this question. Reports often leave out questions that were answered well.</p>
       : found.map(key => <section key={key} className="space-y-2">
         <h4 className="font-semibold text-diploma">The examiners on {label(key)}</h4>
         {loaded.comments![key].map((para, i) => NOTES.test(para)

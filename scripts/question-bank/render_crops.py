@@ -75,12 +75,24 @@ def strip(pages, path, region, kind):
     if kind == "scheme":
         left, right = 0.04 * W, 0.96 * W
     else:
-        left, right = 0.06 * W, 0.95 * W
+        # QP_RIGHT: Pearson frames its pages with a box at 0.94 of the width
+        left, right = 0.06 * W, float(os.environ.get("QP_RIGHT", 0.95)) * W
+        frame = page_frame(pages, path, pno) if os.environ.get("QP_FRAME") else None
+        if frame:                                   # inside the page's drawn frame, wherever it sits
+            left, right = (frame[0] + 3) * ZOOM, (frame[1] - 3) * ZOOM
     box = (int(left), int(max(0, top * ZOOM)), int(right), int(min(H, bottom * ZOOM)))
     if box[3] - box[1] < 6:
         return None
     # Mark-scheme tables have full-width rules that are not page bars.
     return trim(page.crop(box), bars=kind != "scheme")
+
+
+def page_frame(pages, path, pno):
+    """(x0, x1) of a box drawn round the page's text area, if there is one (Pearson's papers)."""
+    page = pages.docs.setdefault(path, pymupdf.open(path))[pno]
+    W, H = page.rect.width, page.rect.height
+    boxes = [d["rect"] for d in page.get_drawings() if d["rect"].height > 0.6 * H and d["rect"].width > 0.7 * W]
+    return (boxes[0].x0, boxes[0].x1) if boxes else None
 
 
 def rule_ys(page):
@@ -167,6 +179,8 @@ def main(parts_path, out_dir, prefix):
             for region in part.get(field, []):
                 redrawn = paper.get("redrawn") if kind in ("stem", "own") else None
                 rev = f"|{redrawn['rev']}" if redrawn and region[0] in redrawn["pages"] else ""
+                if os.environ.get("QP_FRAME") and kind != "scheme":
+                    rev += "|frame"
                 key = hashlib.sha1((f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}" + ("|answer" if answer else "") + rev).encode()).hexdigest()[:16]
                 file = os.path.join(out_dir, key + ".webp")
                 size_file = file + ".size"

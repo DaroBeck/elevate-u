@@ -9,6 +9,7 @@ import { groupBankQuestionRefs, questionPdfPage, type BankImage, type BankQuesti
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "./savedQuestionRefs";
 import { bankDifficultyLabels } from "@/lib/questionBankMarks";
 import { minutesForMarks } from "@/lib/questionBankPaper";
+import { copyrightHolder } from "@/lib/paperPdf";
 import { QuestionBankMarking } from "./QuestionBankMarking";
 import { useQuestionScores } from "./questionScores";
 import { ExaminerComments } from "./ExaminerComments";
@@ -20,7 +21,7 @@ const control = "inline-flex min-h-10 items-center justify-center gap-1.5 rounde
 const arrow = <ExternalLink aria-hidden="true" className="size-3.5" />;
 const skills = { practical:"Practical", calculation:"Calculation", "data-interpretation":"Data and graphs" } as Record<string,string>;
 const formats = { "multiple-choice":"Multiple choice", "short-answer":"Short answer", structured:"Structured question", "extended-response":"Extended response" } as Record<string,string>;
-// OCR's A level papers allow 135 minutes for 100 marks.
+// About the pace of a real paper (OCR A level: 135 minutes for 100 marks).
 const MINUTES_PER_MARK = 1.35;
 const sizes = [8, 16, 24, 32];
 const PAGE = 20;
@@ -271,7 +272,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} whole={whole} filterInfo={filterInfo} topics={paperTopics} fixed={paperSet}
       practise={(chosen, minutes) => start(chosen, minutes ?? false)} />}
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
-      <span>{pictured ? "Questions © OCR, from published past papers · Topics and difficulty are ElevateU’s own tagging"
+      <span>{pictured ? `Questions © ${copyrightHolder(rows[0]?.boardName) ?? "the exam board"}, from published past papers · Topics and difficulty are ElevateU’s own tagging`
         : rows.some(q=>q.indexingStage) ? "Official past-paper references · Topic tags are still being verified" : "AQA Cell biology pilot · June 2022 and 2023"} · Scores saved in this browser</span>
       <Link className="text-accent hover:underline" href={`${subjectPath}/past-papers`}>View whole past papers →</Link>
     </div>
