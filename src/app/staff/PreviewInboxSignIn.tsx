@@ -10,22 +10,22 @@ export function PreviewInboxSignIn() {
     setBusy(true);setError("");
     try {
       const token=await getToken({skipCache:true});
-      if(!token)throw new Error("Sign in to ElevateU before opening the inbox.");
+      if(!token)throw new Error("Sign in to ElevateU before opening Staff.");
       const r=await fetch("/api/staff-preview-session",{method:"POST",cache:"no-store",redirect:"error",headers:{Authorization:"Bearer "+token}});
       if(!r.ok)throw new Error("Couldn’t verify your preview sign-in.");
       window.location.reload();
     } catch(e) {
-      setError(e instanceof Error?e.message:"Couldn’t open the inbox.");
+      setError(e instanceof Error?e.message:"Couldn’t open Staff.");
       setBusy(false);
     }
   }
   const button="inline-flex min-h-11 items-center rounded-xl border border-accent px-4 text-sm font-semibold text-accent disabled:opacity-50";
   return <section className="mx-auto my-12 max-w-lg rounded-2xl border border-[var(--surface-border)] p-6">
-    <h1 className="text-2xl font-bold">Resource inbox preview</h1>
-    <p className="my-3 text-sm text-secondary">This inbox is only available to staff accounts on the private preview.</p>
+    <h1 className="text-2xl font-bold">Staff preview</h1>
+    <p className="my-3 text-sm text-secondary">Staff tools are only available on the private preview to accounts with staff access.</p>
     {!isLoaded?<p role="status">Checking your sign-in…</p>:isSignedIn?
-      <button className={button} type="button" onClick={()=>void open()} disabled={busy}>{busy?"Opening inbox…":"Open staff inbox"}</button>:
-      <SignInButton mode="modal" forceRedirectUrl="/staff/resource-reports"><button className={button} type="button">Sign in</button></SignInButton>}
+      <button className={button} type="button" onClick={()=>void open()} disabled={busy}>{busy?"Opening Staff…":"Open Staff"}</button>:
+      <SignInButton mode="modal" forceRedirectUrl="/staff"><button className={button} type="button">Sign in</button></SignInButton>}
     {error&&<p role="alert" className="mt-3 text-sm">{error}</p>}
   </section>;
 }

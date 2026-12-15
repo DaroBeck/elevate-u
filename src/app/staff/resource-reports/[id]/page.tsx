@@ -2,12 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import { canAccessStaffResources } from "@/lib/roles";
-import { previewInboxActor, staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
+import { getStaffActor, requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
+import { staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
 import { prisma, isDatabaseConfigured } from "@/lib/prisma";
 import { coursePath, parseReport, reportStates, validPaperDocument } from "@/lib/resourceInbox";
 import { findContentType } from "@/lib/subjectContent";
-import { archivedPaperForReport, getResourceReport, inboxPath, inboxStaff, isReportId, resourceReportName, validatedRoute } from "../store";
+import { archivedPaperForReport, getResourceReport, inboxPath, isReportId, resourceReportName, validatedRoute } from "../store";
 import { RepairForm, Triage } from "../ReportControls";
 
 export const metadata:Metadata={title:"Review resource report | ElevateU Staff",robots:{index:false,follow:false}};
@@ -18,8 +18,8 @@ const editors:Record<string,string>={
   "full-course":"course", "subject-mastery":"subject-mastery", "topic-practice":"topical-questions",
 };
 export default async function ResourceReportDetail({params}:{params:Promise<{id:string}>}){
-  if(await staffInboxPreviewRequest() && !canAccessStaffResources((await previewInboxActor())?.role))return null;
-  await inboxStaff();
+  if (await staffInboxPreviewRequest() && !(await getStaffActor())?.role) return null;
+  await requireStaffResourceAdmin(true);
   const {id}=await params;
   if(!isReportId(id))notFound();
   if(!isDatabaseConfigured)return <p role="status">The report database isn’t configured.</p>;

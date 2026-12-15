@@ -7,10 +7,9 @@ import {
   ROLE_DESCRIPTIONS,
   ROLE_LABELS,
   can,
-  canAccessStaffResources,
   type Capability,
 } from "@/lib/roles";
-import { getStaffRole } from "@/lib/roles.server";
+import { getStaffActor, staffAdminModeActive } from "@/lib/staffAdminMode.server";
 
 export const metadata: Metadata = { title: "Staff Overview | ElevateU" };
 
@@ -23,7 +22,8 @@ const CAP_LABELS: { cap: Capability; label: string }[] = [
 ];
 
 export default async function StaffOverviewPage() {
-  const role = await getStaffRole();
+  const role = (await getStaffActor())?.role ?? null;
+  const adminView = await staffAdminModeActive();
   // The layout already blocks non-staff, so `role` is non-null here.
 
   return (
@@ -68,7 +68,7 @@ export default async function StaffOverviewPage() {
             >
               Manage past papers →
             </Link>
-            {canAccessStaffResources(role) && <Link href="/staff/resource-reports" className="rounded-lg border border-white/10 px-4 py-3 text-sm font-medium text-foreground hover:border-accent/60 hover:bg-white/5 transition-colors">
+            {adminView && <Link href="/staff/resource-reports" className="rounded-lg border border-white/10 px-4 py-3 text-sm font-medium text-foreground hover:border-accent/60 hover:bg-white/5 transition-colors">
               Resource inbox →
             </Link>}
             <Link

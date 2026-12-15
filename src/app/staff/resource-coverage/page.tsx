@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
+import { staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { canAccessStaffResources } from "@/lib/roles";
-import { getStaffRole } from "@/lib/roles.server";
+import { getStaffActor, requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getQualificationNote } from "@/lib/currentQualifications";
@@ -18,7 +17,8 @@ const linkStyle = "inline-flex min-h-10 items-center font-semibold text-accent u
 const coveragePath = "/staff/resource-coverage";
 
 export default async function ResourceCoveragePage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
-  if (!canAccessStaffResources(await getStaffRole())) notFound();
+  if (await staffInboxPreviewRequest() && !(await getStaffActor())?.role) return null;
+  await requireStaffResourceAdmin(true);
   const params = await searchParams;
   const filter = typeof params.level === "string" ? params.level : "";
   const view = params.view === "all" ? "all" : "review";

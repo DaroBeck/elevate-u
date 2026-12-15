@@ -1,9 +1,5 @@
 import "server-only";
-import { notFound } from "next/navigation";
-import { canAccessStaffResources } from "@/lib/roles";
-import { isClerkConfigured } from "@/lib/clerk";
-import { previewInboxActor, staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
-import { currentUser } from "@clerk/nextjs/server";
+import { requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
 import { examBoardsFor, levelLabels, resolveSubjectForLevel, type Level } from "@/lib/subjects";
 import { archivePaperHash } from "@/lib/paperLinkOverrides";
 import { getOriginalDisplayPastPapers } from "@/lib/pastPapersStore";
@@ -16,15 +12,7 @@ export const inboxPath="/staff/resource-reports";
 export const resourceReportName="Resource report";
 
 export async function inboxStaff() {
-  if(await staffInboxPreviewRequest()){
-    const actor=await previewInboxActor();
-    if(!actor||!canAccessStaffResources(actor.role))notFound();
-    return {userId:actor.id};
-  }
-  const user=isClerkConfigured?await currentUser():null;
-  const role=user?.publicMetadata.role;
-  if (!user || user.banned || user.locked || !canAccessStaffResources(role)) notFound();
-  return {userId:user.id};
+  return requireStaffResourceAdmin();
 }
 export function isReportId(id:unknown):id is string {
   return typeof id==="string" && /^[a-zA-Z0-9_-]{1,70}$/.test(id);

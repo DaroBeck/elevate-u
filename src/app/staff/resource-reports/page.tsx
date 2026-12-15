@@ -2,20 +2,20 @@ import Link from "next/link";
 import { Inbox } from "lucide-react";
 import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
-import { canAccessStaffResources } from "@/lib/roles";
-import { previewInboxActor, staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
+import { getStaffActor, requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
+import { staffInboxPreviewRequest } from "@/lib/staffInboxPreviewAuth";
 import { prisma, isDatabaseConfigured } from "@/lib/prisma";
 import { reportStates } from "@/lib/resourceInbox";
 import { rankInbox, reportedFileLabel } from "@/lib/resourceInboxPriority";
-import { inboxPath, inboxStaff, resourceReportName } from "./store";
+import { inboxPath, resourceReportName } from "./store";
 
 export const metadata:Metadata={title:"Resource inbox | ElevateU Staff",robots:{index:false,follow:false}};
 const pageSize=25;
 const priorityWindow=400;
 const pill="rounded-full border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold hover:bg-[var(--surface-strong)]";
 export default async function ResourceInbox({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
-  if(await staffInboxPreviewRequest() && !canAccessStaffResources((await previewInboxActor())?.role))return null;
-  await inboxStaff();
+  if (await staffInboxPreviewRequest() && !(await getStaffActor())?.role) return null;
+  await requireStaffResourceAdmin(true);
   const params=await searchParams;
   const filter=reportStates.some(([value])=>value===params.status)?String(params.status):params.status==="all"?"all":"open";
   const query=typeof params.q==="string"?params.q.trim().slice(0,120):"";
