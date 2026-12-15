@@ -65,6 +65,13 @@ export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
   const id = params.get("room");
   try {
+    if (params.has("blocked")) {
+      if (!await collaborationReady(prisma)) return respond({blocked:null});
+      const blocked = await prisma.$queryRaw<{id:string;name:string}[]>`
+        SELECT r."id", r."name" FROM "CanopyRoomBlock" b JOIN "CanopyRoom" r ON r."id"=b."roomId"
+        WHERE b."userId"=${userId} AND r."expiresAt">now() ORDER BY lower(r."name"),r."id"`;
+      return respond({blocked});
+    }
     if (params.has("find")) {
       const query = (params.get("find") ?? "").trim().slice(0,48);
       const groups = await prisma.$queryRaw<{id:string;name:string;members:number;joined:boolean}[]>`
@@ -111,6 +118,12 @@ export async function POST(req: Request) {
   } catch { return error("Invalid request.",400); }
   const {action, room: id, code, minutes} = payload;
   try {
+    if (action === "unblock-group" && isId(id)) {
+      if (!await collaborationReady(prisma)) return error("Group block storage isn’t connected on this preview.",503);
+      await prisma.$executeRaw`DELETE FROM "CanopyRoomBlock" WHERE "roomId"=${id}::uuid AND "userId"=${userId}`;
+      // Removing a block does not create membership, return room details, or bypass invite checks.
+      return respond({unblocked:true});
+    }
     if (action === "create") {
       const name = typeof payload.name === "string" ? payload.name.trim().replace(/\s+/g," ") : "";
       if (name.length < 2 || name.length > 48 || /[\u0000-\u001f\u007f]/.test(name)) return error("Use a group name of 2–48 characters.",400);

@@ -1,20 +1,37 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { suggestQualification, type SubmitSuggestionResult } from "@/lib/actions/suggestions";
 
 export function QualificationSuggestion() {
+  const [qualification,setQualification] = useState("");
+  const [rationale,setRationale] = useState("");
+  const [copyStatus,setCopyStatus] = useState("");
   const [state, action, pending] = useActionState(
-    (_: SubmitSuggestionResult | null, data: FormData) => suggestQualification(data), null,
+    async (_: SubmitSuggestionResult | null, data: FormData) => {
+      const result = await suggestQualification(data);
+      if (result.ok) { setQualification(""); setRationale(""); setCopyStatus(""); }
+      return result;
+    }, null,
   );
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(`Qualification: ${qualification.trim()}\nReason: ${rationale.trim()}`);
+      setCopyStatus("Draft copied. It hasn’t been sent.");
+    } catch {
+      setCopyStatus("Clipboard unavailable. You can copy the text directly from the fields.");
+    }
+  }
   const field = "mt-1 block w-full rounded-lg border border-[var(--surface-border)] bg-primary p-2.5 text-foreground";
   return <section id="suggest-qualification" className="mt-10 w-full scroll-mt-36 rounded-2xl border border-[var(--surface-border)] p-5 text-left">
     <h2 className="text-lg font-bold">Suggest a qualification</h2>
     <p className="mt-1 text-sm text-secondary">What would you like to study here, and why would it help? No contact details are needed.</p>
     <form action={action} className="mt-4 space-y-3 text-sm">
-      <label className="block">Qualification or course<input name="qualification" className={field} maxLength={120} required /></label>
-      <label className="block">Why would it help?<textarea name="rationale" className={field} rows={3} maxLength={500} required /></label>
+      <label className="block">Qualification or course<input name="qualification" className={field} maxLength={120} required value={qualification} onChange={e=>{setQualification(e.target.value);setCopyStatus("");}} /></label>
+      <label className="block">Why would it help?<textarea name="rationale" className={field} rows={3} maxLength={500} required value={rationale} onChange={e=>{setRationale(e.target.value);setCopyStatus("");}} /></label>
       <button className="min-h-11 rounded-lg border border-accent/50 px-3 font-semibold text-accent" disabled={pending}>{pending ? "Saving…" : "Suggest qualification"}</button>
+      <button type="button" className="ml-2 min-h-11 rounded-lg px-2 font-semibold text-accent underline underline-offset-4 disabled:opacity-50" disabled={pending||!qualification.trim()||!rationale.trim()} onClick={copyDraft}>Copy draft</button>
+      {copyStatus && <p role="status">{copyStatus}</p>}
       {state && <p role="status">{state.ok ? "Your qualification suggestion was saved." : state.error}</p>}
     </form>
   </section>;
