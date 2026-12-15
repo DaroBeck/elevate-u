@@ -31,7 +31,11 @@ export type BankFilterOption = { id: string; label: string; level?: ExamLevel; t
 
 // Verified additions are loaded server-side for the exact route and specification variant.
 export type BankSpecNode = { code?: string; title: string; matchTitle?: string; refineOnly?: true; children?: readonly BankSpecNode[] };
-export type BankSpecDetails = Readonly<Record<string, { source: string; topics: Readonly<Record<string, readonly BankSpecNode[]>>; replaceSections?: readonly string[] }>>;
+export type BankSpecDetails = Readonly<Record<string, {
+  source: string; topics: Readonly<Record<string, readonly BankSpecNode[]>>; replaceSections?: readonly string[];
+  /** Groups the course overview doesn't list (withdrawn papers whose questions stay in the bank). */
+  extraGroups?: readonly { id: string; title: string; topics: readonly BankSpecNode[] }[];
+}>>;
 
 // Normalise only typography and existing numeric prefixes; do not conflate similarly named topics.
 export function bankTopicTitleKey(title: string) {
@@ -247,7 +251,14 @@ export function buildBankOutline(
       id: "specification-topics", title: "Specification topics", topicIndex: true as const,
       topics: enriched.flatMap(g => g.topics.map(topic => ({ ...topic, title: g.title }))),
     }] : enriched;
-    return { id: variant.id, label: sharedTier ? variant.code : variant.name, source: distinction?.source ?? variant.sources.at(-1)?.href, groups: [...topicGroups, ...optionGroups] };
+    const extra = (distinction?.extraGroups ?? []).map((group): BankGroup => {
+      const convert = (parentId: string, nodes: readonly BankSpecNode[], year?: BankTopic["year"]): BankTopic[] => nodes.map((node, index) => {
+        const id = `${parentId}~${node.code ?? bankTopicTitleKey(node.title).replace(/ /g, "-")}:${index + 1}`;
+        return { id, title: node.title, displayNumber: numberDisplay(node), year, ...(node.children?.length ? { children: convert(id, node.children) } : {}) };
+      });
+      return { id: group.id, title: group.title, topics: convert(group.id, group.topics, level === "as-level" ? "12" : undefined) };
+    });
+    return { id: variant.id, label: sharedTier ? variant.code : variant.name, source: distinction?.source ?? variant.sources.at(-1)?.href, groups: [...topicGroups, ...optionGroups, ...extra] };
   });
 }
 

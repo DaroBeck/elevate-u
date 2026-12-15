@@ -228,7 +228,10 @@ test("MEI Further Maths shows each paper once and drills into each topic", async
   assert.equal(full.groups.find(g => g.id === "Y421")?.title, "Y421 · Mechanics (Major option)");
   assert.ok(full.groups.every(g => g.topics.every(t => t.children?.length)));
   const [as] = await detailedOutline("as-level", "further-mathematics", "ocr-b");
-  assert.equal(as.groups.length, 5);
+  // Five current papers, then the withdrawn Mechanics b and Statistics b.
+  assert.equal(as.groups.length, 7);
+  assert.deepEqual(as.groups.slice(5).map(g => g.title), ["Y415 · Mechanics b (withdrawn)", "Y416 · Statistics b (withdrawn)"]);
+  assert.ok(as.groups.slice(5).every(g => g.topics.every(t => t.children?.length && t.year === "12")));
   assert.ok(as.groups[0].topics.every(t => t.year === "12"));
   assert.ok(as.groups[0].topics.find(t => t.title === "Complex numbers")?.children?.every(t => !t.title.includes("De Moivre")));
   assert.ok(full.groups[0].topics.find(t => t.title === "Complex numbers")?.children?.some(t => t.title.includes("De Moivre")));

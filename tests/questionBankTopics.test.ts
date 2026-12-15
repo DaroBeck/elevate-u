@@ -14,9 +14,9 @@ test("every topic tag in every bank has a title for the hub", async () => {
   assert.equal(bankTopicMap("/a-level/history/aqa"), undefined);
 });
 
-test("AS topics the AS list lacks open the A level bank, which lists them", async () => {
+test("the AS Further Maths list has the withdrawn papers' topics, so its own bank opens them", async () => {
   const map = await bankTopicMap("/as-level/further-mathematics/ocr-b")!;
-  assert.equal(map.elsewhere?.["M6.1"], "/a-level/further-mathematics/ocr-b");
   assert.equal(map.titles["M6.1"], "Centripetal acceleration and force");
-  assert.equal(map.elsewhere?.["M1.1"], undefined);
+  assert.ok(map.titles["S5.1"]);
+  assert.equal(map.elsewhere, undefined);
 });

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-white/10 px-4 py-20 sm:py-28 text-center">
+    <section className="relative overflow-hidden border-b border-white/10 px-4 py-16 sm:py-20 text-center">
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
@@ -20,21 +20,21 @@ export function Hero() {
         Elevate your future.
       </h1>
       <p className="mx-auto mt-6 max-w-xl text-base text-secondary sm:text-lg">
-        Exam-board-aligned notes, past papers, courses and 1-on-1 tuition —
-        everything you need to walk into your exams prepared.
+        Real past paper questions sorted by topic, with mark schemes, examiner
+        comments and a Student Hub that shows what to revise next.
       </p>
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Link
-          href="/sign-up"
+          href="#start"
           className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent/90 sm:w-auto"
         >
-          Get Started Free
+          Start practising
         </Link>
         <Link
           href="#find-exam-level"
           className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-white/10 sm:w-auto"
         >
-          Explore Subjects
+          Find your subject
         </Link>
       </div>
     </section>
