@@ -2,7 +2,9 @@ import { ReportResource } from "@/components/subjects/ReportResource";
 import { getQualificationNote } from "@/lib/currentQualifications";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
 import { ExamBoardSwitcher } from "@/components/subjects/ExamBoardSwitcher";
-import { ArrowRight, LockKeyhole } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { AccessBadge } from "@/components/subjects/AccessBadge";
+import { resourceAccessByContent } from "@/lib/resourceAccess";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,7 +20,7 @@ import { getDisplayMastery } from "@/lib/masteryStore";
 import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
 import { getDisplayTopicalQuestions } from "@/lib/topicalQuestionsStore";
 import { getDisplayCourse } from "@/lib/courseStore";
-import { getAvailableResources, hasContentBlock } from "@/lib/resourceAvailability";
+import { getAvailableResources, hasContentBlock, hasRichContent } from "@/lib/resourceAvailability";
 import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
 import { contentTypes } from "@/lib/subjectContent";
 import { hasIndexedQuestions } from "@/lib/questionBankIndexed";
@@ -32,6 +34,10 @@ import {
   ContentStructure,
   type SpecChip,
 } from "@/components/subjects/ContentStructure";
+
+function ComingSoon() {
+  return <span className="inline-flex rounded-full border border-white/15 px-2 py-1 text-xs text-secondary">Coming soon</span>;
+}
 
 function isLevel(value: string): value is Level {
   return value in levelLabels;
@@ -235,27 +241,38 @@ export default async function SubjectBoardPage({
       </section>
 
       <section className="mt-8" aria-label="Subject content">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p className="text-xs text-secondary">Locks show the planned access level. Coming soon means the resource isn’t published yet.</p>
+          <Link href="/memberships" className="text-xs font-semibold text-accent hover:underline">Compare memberships</Link>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {contentTypes.map(({ slug, label, icon: Icon, description }, i) => {
+            const { access, note: accessNote } = resourceAccessByContent[slug] ?? { access: "public" };
             const assessmentOnly = slug === "past-papers" && !resources[slug] &&
               Boolean(pastPapers?.source?.url && pastPapers?.archiveNote);
             const labelText = assessmentOnly ? "Assessment resources" : slug === "past-papers" && level === "ap" ? "Released assessment materials" : label;
             const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline." : description;
+            const tierNote = slug === "revision-notes"
+              ? resources[slug] && revisionNotes.topics.flatMap(topic => topic.subtopics).slice(0, 1).some(subtopic => hasRichContent(subtopic.html))
+                ? "Free sample · all notes with Novice"
+                : "Full collection planned for Novice"
+              : accessNote;
             if (!resources[slug] && !assessmentOnly && slug !== "question-bank") {
               const fallback = resources["past-papers"] && slug !== "past-papers"
                 ? { slug: "past-papers", text: "Practise past papers" }
                 : hasIndexedQuestions(level, subject, board) ? { slug: "question-bank", text: "Practise past paper questions" } : undefined;
               if (!fallback) return (
                 <div key={slug} className={`${cardStyle} border-white/10 bg-white/[0.02]`}>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <Icon className="size-7 text-secondary/65" aria-hidden="true" />
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2 py-1 text-xs text-secondary">
-                      <LockKeyhole className="size-3" aria-hidden="true" />
-                      In progress
-                    </span>
+                    <AccessBadge access={access} />
                   </div>
-                  <p className="mt-4 font-bold text-secondary">{label}</p>
+                  <p className="mt-4 font-bold text-foreground">{label}</p>
                   <p className="mt-1 text-sm text-secondary">{description}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <ComingSoon />
+                    {tierNote && <span className="text-xs text-secondary">{tierNote}</span>}
+                  </div>
                 </div>
               );
               return (
@@ -264,15 +281,16 @@ export default async function SubjectBoardPage({
                   href={`/${level}/${subject}/${board}/${fallback.slug}`}
                   className={`${cardStyle} group border-white/10 bg-white/[0.02] transition-colors hover:border-accent/50`}
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <Icon className="size-7 text-secondary/65" aria-hidden="true" />
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2 py-1 text-xs text-secondary">
-                      <LockKeyhole className="size-3" aria-hidden="true" />
-                      In progress
-                    </span>
+                    <AccessBadge access={access} />
                   </div>
-                  <p className="mt-4 font-bold text-secondary">{label}</p>
+                  <p className="mt-4 font-bold text-foreground">{label}</p>
                   <p className="mt-1 text-sm text-secondary">{description}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <ComingSoon />
+                    {tierNote && <span className="text-xs text-secondary">{tierNote}</span>}
+                  </div>
                   <p className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">
                     {fallback.text} instead
                     <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -289,14 +307,12 @@ export default async function SubjectBoardPage({
               >
                 <div className="flex items-center justify-between">
                   <Icon className={`size-7 ${["text-brain", "text-accent", "text-diploma"][i % 3]}`} aria-hidden="true" />
-                  <ArrowRight
-                    className="size-4 text-secondary transition-transform group-hover:translate-x-1 group-hover:text-accent"
-                    aria-hidden="true"
-                  />
+                  <AccessBadge access={access} />
                 </div>
                 <p className="mt-4 font-bold text-foreground">{labelText}</p>
                 {slug === "question-bank" && <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent">Past paper questions</span>}
                 <p className="mt-1 text-sm text-secondary">{detail}</p>
+                {tierNote && <p className="mt-2 text-xs text-secondary">{tierNote}</p>}
               </Link>
             );
           })}

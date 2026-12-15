@@ -26,7 +26,7 @@ export const contentTypes: ContentType[] = [
     slug: "past-papers",
     label: "Past Papers",
     icon: FileStack,
-    description: "The complete past-paper archive with mark schemes.",
+    description: "Official past papers and mark schemes by sitting.",
   },
   {
     slug: "question-bank",
@@ -44,17 +44,17 @@ export const contentTypes: ContentType[] = [
     slug: "revision-notes",
     label: "Revision Notes",
     icon: NotebookText,
-    description: "Concise, exam-board-aligned notes for every topic.",
+    description: "Detailed notes and explanations aligned to your exam board.",
   },
   {
     slug: "flashcards",
     label: "Flashcards",
     icon: Layers,
-    description: "Quick-fire recall cards for key facts and definitions.",
+    description: "Build recall with interactive decks and spaced review.",
   },
   {
     slug: "mindmaps",
-    label: "Mindmaps",
+    label: "Mind Maps",
     icon: Network,
     description: "Visual maps linking topics and key concepts together.",
   },
@@ -62,19 +62,19 @@ export const contentTypes: ContentType[] = [
     slug: "subject-mastery",
     label: "Subject Mastery",
     icon: BookOpen,
-    description: "A guided walkthrough of the full syllabus.",
+    description: "Get familiar with each topic through short guided steps and knowledge checks before you dive into the detailed notes.",
   },
   {
     slug: "mock-papers",
     label: "Mock Papers",
     icon: ClipboardList,
-    description: "Full-length mocks under real exam conditions.",
+    description: "Original full-length mocks with mark schemes and worked walkthroughs.",
   },
   {
     slug: "full-course",
     label: "Full Course",
     icon: GraduationCap,
-    description: "The complete self-paced course for this subject.",
+    description: "Classroom-style recorded lessons with worksheets, slides and lesson materials.",
   },
 ];
 

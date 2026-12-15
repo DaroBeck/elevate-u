@@ -8,6 +8,9 @@
   --color-secondary: #cccccc;
   --color-accent: #4a9eff;
   --color-gold: #ffd700;
+  --tier-bronze: #efb291;
+  --tier-silver: #c8d1e1;
+  --tier-gold: #ffd57b;
 
   /* ElevateU brand palette: a deep plum, and the logo's brain pink, cap blue
      and diploma cream. Sprinkle these as accents and tints; the plain navy
@@ -42,6 +45,9 @@
   --color-brain: #b34671;
   --color-cap: #3430b5;
   --color-diploma: #8a6f3e;
+  --tier-bronze: #8b4528;
+  --tier-silver: #43516b;
+  --tier-gold: #835c02;
 
   --surface: rgba(15, 18, 48, 0.04);
   --surface-strong: rgba(15, 18, 48, 0.07);
