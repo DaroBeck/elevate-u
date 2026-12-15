@@ -22,6 +22,11 @@ LABELS = {
     "H420/01": ("Paper 1", "Biological processes"), "H420/02": ("Paper 2", "Biological diversity"),
     "H420/03": ("Paper 3", "Unified biology"), "H020/01": ("AS Paper 1", "Breadth in biology"),
     "H020/02": ("AS Paper 2", "Depth in biology"),
+    "9CH0/01": ("Paper 1", "Advanced inorganic and physical chemistry"),
+    "9CH0/02": ("Paper 2", "Advanced organic and physical chemistry"),
+    "9CH0/03": ("Paper 3", "General and practical principles in chemistry"),
+    "8CH0/01": ("AS Paper 1", "Core inorganic and physical chemistry"),
+    "8CH0/02": ("AS Paper 2", "Core organic and physical chemistry"),
 }
 
 
@@ -58,7 +63,7 @@ def main(parts_path, papers_path, prefix, out_path, examiner_dir=None):
             "qp": p["qp"], "ms": p["ms"], **({"er": p["er"]} if p.get("er") else {}),
         }
         if examiner_dir and p.get("er_file"):
-            found = comments(p["er_file"])
+            found = comments(p["er_file"], pearson=p.get("board") == "pearson")
             if found:
                 name = f"{safe(p['route'])}-{safe(p['code'])}-{safe(p['session'])}.json"
                 os.makedirs(examiner_dir, exist_ok=True)

@@ -8,7 +8,7 @@ import {
   onTopics, paperComponents, topicsOf, topicsPhrase, yearsPhrase,
   type PaperQuestions, type PaperTopic, type PaperTypeCounts,
 } from "@/lib/questionBankPaper";
-import { buildPaperPdf, type PaperStyle } from "@/lib/paperPdf";
+import { buildPaperPdf, copyrightHolder, type PaperStyle } from "@/lib/paperPdf";
 
 const times = [15, 30, 45, 60, 90];
 const markSizes = [10, 20, 30, 50, 70];
@@ -23,14 +23,14 @@ const heading = "text-sm font-semibold uppercase tracking-wide text-brain";
 const plural = (n: number, w: string) => `${n.toLocaleString("en-GB")} ${w}${n === 1 ? "" : "s"}`;
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
 const fileName = (title: string) => `${title.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").slice(0, 120)}.pdf`;
-/** Whole modules by name ("Module 2"), other topics by number. */
-function topicsName(picked: PaperTopic[], all: PaperTopic[]) {
+/** Whole modules by name ("Module 2"; Pearson's "Topic 2"), other topics by number. */
+function topicsName(picked: PaperTopic[], all: PaperTopic[], unit: string) {
   const modules = [...new Set(all.map(t => t.module))].filter(m => {
     const of = all.filter(t => t.module === m);
     return of.every(t => picked.includes(t));
   });
   const rest = picked.filter(t => !modules.includes(t.module));
-  const named = modules.length ? (modules.length === 1 ? `Module ${modules[0]}` : `Modules ${list(modules)}`) : "";
+  const named = modules.length ? (modules.length === 1 ? `${unit} ${modules[0]}` : `${unit}s ${list(modules)}`) : "";
   if (!rest.length) return named;
   const topicsPart = topicsPhrase(rest.map(t => t.number));
   return named ? `${named} and ${topicsPart.replace(/^Topic/, "topic")}` : topicsPart;
@@ -62,6 +62,8 @@ type Props = {
 export function MakePaperDialog({ open, close, subject, pool, rows, whole, filterInfo, topics, fixed, practise }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState<Mode>("filtered");
+  // OCR groups its specification into modules; Pearson into topics.
+  const unit = pool[0]?.boardName === "OCR" ? "Module" : "Topic";
   const [component, setComponent] = useState("");
   const [fullTopics, setFullTopics] = useState<string[]>();
   const [customTopics, setCustomTopics] = useState<string[]>();
@@ -129,16 +131,16 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
     title = [topicsPhrase(info.topics.map(t => t.number)) || "All topics", ...info.others].join(" · ");
     details = [topicNames(info.topics), yearsPhrase(chosen), pool.length > FILTERED_LIMIT ? `The first ${FILTERED_LIMIT} of ${pool.length} question parts` : ""];
   } else if (mode === "full" && comp) {
-    title = [`${comp.label}-style paper`, sameAsComponent ? `All ${comp.label} topics` : topicsName(pickedRows, topics), kindsOnly].filter(Boolean).join(" · ");
+    title = [`${comp.label}-style paper`, sameAsComponent ? `All ${comp.label} topics` : topicsName(pickedRows, topics, unit), kindsOnly].filter(Boolean).join(" · ");
     details = [sameAsComponent ? "" : topicNames(pickedRows), `${marks} marks in ${duration(timeLimit)}`, yearsPhrase(chosen)];
   } else {
     const lead = size === "types"
       ? `${list(kinds.filter(k => counts[k.id]).map(k => k.id === "mcq" ? `${counts[k.id]} ${k.name}` : `${counts[k.id]} × ${k.name}`))} questions`
       : size === "time" ? `${duration(minutes)} paper` : `${marksWanted}-mark paper`;
-    title = [lead, allTopics ? "All topics" : topicsName(pickedRows, topics), size === "types" ? "" : kindsOnly].filter(Boolean).join(" · ");
+    title = [lead, allTopics ? "All topics" : topicsName(pickedRows, topics, unit), size === "types" ? "" : kindsOnly].filter(Boolean).join(" · ");
     details = [allTopics ? "" : topicNames(pickedRows), yearsPhrase(chosen)];
   }
-  const options = { title, details: details.filter(Boolean).join(". "), subject, style, scheme, minutes: timeLimit };
+  const options = { title, details: details.filter(Boolean).join(". "), subject, copyright: copyrightHolder(pool[0]?.boardName), style, scheme, minutes: timeLimit };
   const key = JSON.stringify([chosen.map(q => q.id), options]);
 
   // Rebuild the preview shortly after the choices settle.
@@ -241,7 +243,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
               </select>
             </label>}
 
-            {mode !== "filtered" && <TopicPicker topics={topics} rows={rows} picked={picked} set={keys => { setPicked(keys); changed(); }}
+            {mode !== "filtered" && <TopicPicker unit={unit} topics={topics} rows={rows} picked={picked} set={keys => { setPicked(keys); changed(); }}
               note={mode === "full" && comp ? `${comp.label} covers the ticked topics. Untick any you haven’t learnt yet, or add others.` : "Questions come from the ticked topics."}
               reset={mode === "full" && comp ? { label: `${comp.label}’s topics`, keys: compTopics.map(t => t.key) } : undefined} />}
 
@@ -303,7 +305,8 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
 }
 
 /** Spec topics grouped by module, each with a tick box and how many questions it has. */
-function TopicPicker({ topics, rows, picked, set, note, reset }: {
+function TopicPicker({ unit, topics, rows, picked, set, note, reset }: {
+  unit: string;
   topics: PaperTopic[]; rows: BankQuestionRef[]; picked: string[]; set: (keys: string[]) => void; note: string;
   reset?: { label: string; keys: string[] };
 }) {
@@ -329,7 +332,7 @@ function TopicPicker({ topics, rows, picked, set, note, reset }: {
             <input type="checkbox" className="size-4" aria-label={name} checked={on === items.length}
               ref={el => { if (el) el.indeterminate = on > 0 && on < items.length; }}
               onClick={e => e.stopPropagation()} onChange={e => toggle(items.map(t => t.key), e.target.checked)} />
-            <span className={`min-w-0 flex-1 font-medium ${on ? "" : "text-secondary"}`}>{items[0].module && !/^module/i.test(name) ? `Module ${items[0].module} · ` : ""}{name}</span>
+            <span className={`min-w-0 flex-1 font-medium ${on ? "" : "text-secondary"}`}>{items[0].module && !new RegExp(`^${unit}`, "i").test(name) ? `${unit} ${items[0].module} · ` : ""}{name}</span>
             <span className="text-xs text-secondary">{on}/{items.length}</span>
             <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>

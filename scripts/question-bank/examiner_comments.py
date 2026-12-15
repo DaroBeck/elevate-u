@@ -19,9 +19,12 @@ import sys
 import pymupdf
 
 HEADING = re.compile(r"^Questions?\s+(\d{1,2})\s*((?:\(\s*[a-z]+\s*\)\s*)*)\*?\s*(?:,?\s*(?:and|&|to)\b.*)?$")
+# Pearson: "Question 2aii", "Q10(b)(i)", in bold at the body's size.
+COMPACT = re.compile(r"^(?:Question|Q)\s*(\d{1,2})\s*\(?([a-h])?\)?\s*\(?(i{1,3}|iv|vi{0,3}|ix|x)?\)?\s*\*?$", re.I)
+SECTION = re.compile(r"^(General Comments?|Introduction|(Paper )?Summary|Grade Boundaries)\b", re.I)
 LEADER = re.compile(r"\.{6,}")
 RUNNING = re.compile(r"^(OCR Level \d|Examiners[’'] report$|©\s*OCR|\d{1,3}$)")
-NOISE = re.compile(r"^(Exemplar \d+.*|\[?\d+\]?)$")
+NOISE = re.compile(r"^(Exemplar \d+.*|\[?\d+\]?|Examiner (Comments?|Tips?)|Results\s*Plus.*)$")
 END = re.compile(r"^(Supporting you|Copyright information|Need to get in touch)", re.I)
 
 
@@ -49,7 +52,9 @@ def line_markup(line):
     return "".join(out).strip(), size
 
 
-def comments(path):
+def comments(path, pearson=False):
+    """pearson: Pearson's reports, whose question headings are bold at the body's
+    size ("Question 2aii") or sit in the page's top margin."""
     doc = pymupdf.open(path)
     out, current, para = {}, None, []
 
@@ -71,17 +76,31 @@ def comments(path):
     for page in doc:
         H = page.rect.height
         for b in page.get_text("dict")["blocks"]:
-            if b["type"] != 0 or b["bbox"][1] < 0.06 * H or b["bbox"][1] > 0.94 * H:
+            if b["type"] != 0 or b["bbox"][1] > 0.94 * H or (b["bbox"][1] < 0.06 * H and not pearson):
                 continue
+            edge = b["bbox"][1] < 0.06 * H                # running header: only a question heading counts there
             for line in b["lines"]:
                 text, size = line_markup(line)
                 plain = re.sub(r"</?su[bp]>", "", html.unescape(text)).strip()
+                if edge and not (COMPACT.match(plain) or HEADING.match(plain)):
+                    continue
                 if not plain or LEADER.search(plain):
                     continue
                 if END.match(plain):
                     flush(); current = None
                     continue
-                if size >= body + 0.9:                    # a heading
+                bold = all("Bold" in sp["font"] or sp["flags"] & 16 for sp in line["spans"] if sp["text"].strip())
+                if pearson and bold and len(plain) < 60 and size >= body - 0.5:
+                    m = COMPACT.match(plain) or HEADING.match(plain)
+                    if m or (size < body + 0.9 and SECTION.match(plain)):   # Pearson's headings are bold, not larger
+                        flush()
+                        current = None
+                        if m and m.re is COMPACT:
+                            current = str(int(m.group(1))) + "".join(f"({x.lower()})" for x in m.groups()[1:] if x)
+                        elif m:
+                            current = ref_of(m)
+                        continue
+                if size >= body + 0.9 and (bold or size >= body + 2.5 or not pearson):   # a heading
                     flush()
                     m = HEADING.match(plain)
                     current = ref_of(m) if m else None

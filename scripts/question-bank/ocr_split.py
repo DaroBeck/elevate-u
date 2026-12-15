@@ -278,7 +278,9 @@ def part_text(doc, regs):
     text = []
     for pno, top, bottom in regs:
         page = doc[pno]
-        text.append(page.get_text("text", clip=pymupdf.Rect(0, top, page.rect.width, bottom)))
+        # regions are in the page's displayed orientation (landscape mark schemes are rotated)
+        clip = pymupdf.Rect(0, top, page.rect.width, bottom) * page.derotation_matrix
+        text.append(page.get_text("text", clip=clip))
     return re.sub(r"\s+", " ", " ".join(text)).strip()
 
 

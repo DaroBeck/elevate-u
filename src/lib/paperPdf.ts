@@ -6,12 +6,20 @@ import { PDFDocument, StandardFonts, degrees, rgb, type PDFFont, type PDFImage, 
 import type { BankImage, BankQuestionRef } from "./questionBankIndex";
 import { duration } from "./questionBankPaper";
 
+/** The copyright line's holder for a board's questions. */
+export function copyrightHolder(board?: string) {
+  if (!board) return undefined;
+  return /edexcel|pearson/i.test(board) ? "Pearson Education Ltd" : board;
+}
+
 export type PaperStyle = "standard" | "exam";
 export type PaperPdfOptions = {
   title: string;
   /** A line under the title, such as the filters the questions came from. */
   details?: string;
   subject: string;
+  /** Who holds the questions' copyright ("OCR", "Pearson Education Ltd"). */
+  copyright?: string;
   style: PaperStyle;
   scheme: boolean;
   minutes: number;
@@ -202,7 +210,7 @@ export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperP
   const total = out.pages.length;
   out.pages.forEach((page, i) => {
     page.drawLine({ start: { x: MARGIN, y: BOTTOM - 18 }, end: { x: A4[0] - MARGIN, y: BOTTOM - 18 }, thickness: 0.5, color: light });
-    page.drawText(`${options.subject} · Questions © OCR, from published past papers · Made with ElevateU`, { x: MARGIN, y: BOTTOM - 32, size: 7, font, color: grey });
+    page.drawText(`${options.subject} · Questions © ${options.copyright ?? "the exam board"}, from published past papers · Made with ElevateU`, { x: MARGIN, y: BOTTOM - 32, size: 7, font, color: grey });
     const label = options.style === "exam" && i < questionPages - 1 ? `${i + 1}   Turn over` : `${i + 1} / ${total}`;
     page.drawText(label, { x: A4[0] - MARGIN - bold.widthOfTextAtSize(label, 8), y: BOTTOM - 32, size: 8, font: bold, color: ink });
   });

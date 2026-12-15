@@ -68,3 +68,41 @@ header row (Question, Answer, Marks…) over the answer's row, cut after the
 last column with anything in it, so it reads at question size.
 
 Topic tags, difficulty and skills are ElevateU's estimates, not OCR's.
+
+## Pearson Edexcel A Level Chemistry (9CH0/8CH0)
+
+Same steps, with the Chemistry scripts, prefix `qbank/edexcel-chemistry` and
+data file `src/lib/questionBankData/edexcel-chemistry.json`:
+
+```
+python3 build_edexcel_chemistry.py chem/papers.json chem/parts.json
+QP_FRAME=1 PAPERS=chem/papers.json python3 render_crops.py chem/parts.json chem/img qbank/edexcel-chemistry
+python3 upload_crops.py chem/img qbank/edexcel-chemistry --skip-existing
+python3 export_bank.py chem/parts.json chem/papers.json qbank/edexcel-chemistry \
+  ../../src/lib/questionBankData/edexcel-chemistry.json ../../public/question-bank/examiner
+```
+
+Each paper's entry has `"board": "pearson"` (for the examiners' reports).
+
+`pearson_split.py` reads Pearson's layout: bold question numbers at the left
+margin ("*6" marks an extended-response question), "(a)" and "(i)" at the
+start of a line, marks in bold "(3)" at the right, and "(Total for Question 3 =
+9 marks)" closing each question (a one-mark multiple-choice question has only
+its total). Pearson prints a part's marks under its question line, above its
+options, table or graph, so a part runs on to its last text, drawing or picture
+before the next label, leaving out the dotted answer lines. Older papers sit
+further right on a larger page: positions are measured from the first question
+number. A few reprinted pages are pictures only; they are read by OCR, and
+marks printed too faintly for OCR are listed in `FAINT_MARKS`.
+9CH0/02 June 2019 is published only as a scan and is left out (`"skip": true`).
+Every other paper's parts add up to its printed total, question by question.
+
+Mark schemes go through `ocr_split.split_scheme` (Pearson labels rows
+"1(b)(i)"); a row stops above the next repeated table header. Multiple-choice
+answers come from "The only correct answer is B", or the one letter not listed
+as "is not correct". `QP_FRAME=1` crops question strips to the box Pearson
+draws round each page, wherever it sits, and adds "|frame" to their image keys.
+
+Topics are ElevateU's own subdivisions of the specification's topics and
+sections (`edexcel_chemistry_topics.py`, which writes their titles to
+`src/lib/questionBankChemistry.ts`), limited to the topics each paper assesses.
