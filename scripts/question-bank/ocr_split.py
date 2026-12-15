@@ -27,6 +27,7 @@ def split_paper(path):
     events = []                     # (page, y0, y1, kind, value)
     total = None
     last_q = 0
+    last_a = ""                     # the current question's last part letter
     for pno in range(doc.page_count):
         page = doc[pno]
         text = page.get_text()
@@ -66,11 +67,16 @@ def split_paper(path):
                     continue
                 if al and not qn and x0 > 0.17 * W:
                     continue
+                if al and not qn and (al < last_a or al == last_a and not rn):
+                    continue                 # a bold cross-reference ("part (b)"): letters only count up
+                                             # ("(b)(ii)" may repeat its letter)
                 if qn:
                     events.append((pno, y0, y1, "q", qn))
                     last_q = max(last_q, int(qn))
+                    last_a = ""
                 if al:
                     events.append((pno, y0, y1, "a", al))
+                    last_a = al
                 if rn:
                     events.append((pno, y0, y1, "i", rn))
             elif x1 > 0.8 * W and (mk := re.fullmatch(r"[.…\s]*\[(\d{1,2})\]", t)) and (x0 > 0.8 * W or t[0] != "["
@@ -326,8 +332,8 @@ def split_scheme(path, centred_labels=False):
                     continue          # a variable (v, x) in the answer column, not a part's numeral
                 line_items.append((round(y0), x0, t))
         line_items.sort()
-        # a label printed in two pieces on one line: "2(d)(" then "i)"
-        heads = [k for k, (y0, x0, t) in enumerate(line_items) if re.fullmatch(r"\d{1,2}(?:\([a-h]\))?\(", t)]
+        # a label printed in two pieces on one line: "2(d)(" then "i)", or "(" then "i)"
+        heads = [k for k, (y0, x0, t) in enumerate(line_items) if re.fullmatch(r"(?:\d{1,2})?(?:\([a-h]\))?\(", t)]
         for k in heads:
             y0, x0, t = line_items[k]
             tail = next((j for j, (y, x, u) in enumerate(line_items)
@@ -335,6 +341,13 @@ def split_scheme(path, centred_labels=False):
             if tail is not None:
                 line_items[k] = (y0, x0, t + line_items[tail][2])
                 line_items[tail] = (line_items[tail][0], line_items[tail][1], "")
+        # ...or "(iii" then ")"
+        for k, (y0, x0, t) in enumerate(line_items):
+            if re.fullmatch(r"(?:\d{1,2})?(?:\([a-h]\))?\([a-hivx]+", t):
+                tail = next((j for j, (y, x, u) in enumerate(line_items) if abs(y - y0) <= 2 and 0 < x - x0 < 30 and u == ")"), None)
+                if tail is not None:
+                    line_items[k] = (y0, x0, t + ")")
+                    line_items[tail] = (line_items[tail][0], line_items[tail][1], "")
         line_items = [it for it in line_items if it[2]]
         # "Clip with (d)(i)": a note to markers under the row's real label, not a row of its own
         clips = [(y, x) for y, x, t in line_items if re.match(r"Clip with\b", t)]
@@ -355,6 +368,7 @@ def split_scheme(path, centred_labels=False):
             t = re.sub(r"\(\s*([a-hivx]+)\s*\)", r"(\1)", t)                 # "(c )"
             t = re.sub(r"^\((\d{1,2})([a-h])\)$", r"\1(\2)", t)               # "(7c)", a misprint for "7(c)"
             t = re.sub(r"^\*\s*|(?<=\))\s*\*$", "", t)                      # "* (b)", "(iii)*": extended-response marker
+            t = re.sub(r"(?<=\))\s*DR$", "", t)                              # "(b)(ii) DR": detailed reasoning
             t = re.sub(r"^(\d{1,2})([a-h])(?=\()", r"\1(\2)", t)              # "1b(iii)"
             t = re.sub(r"^(\d{1,2})\s+([a-h])$", r"\1 (\2)", t)          # "1 a" in some years
             t = re.sub(r"^(\([ivx]+\))\s+\d{1,2}$", r"\1", t)           # "(iii) 1": a numbered marking point follows
@@ -365,10 +379,12 @@ def split_scheme(path, centred_labels=False):
                 t = re.sub(r"^([ivx]+)\s+[A-Z].*$", r"(\1)", t)          # "ii FIRST CHECK…"
                 t = re.sub(r"^(\([ivx]+\))\*?\s+[A-Za-z].*$", r"\1", t)     # "(ii) FIRST CHECK…": label and answer in one span
                 t = re.sub(r"^(\([a-h]\))\s+[A-Z][a-z].*$", r"\1", t)        # "(b) Model the resistance…"
+            bare = False
             if t in ROMAN and x0 < qcol + 50:
                 t = f"({t})"
             elif re.fullmatch(r"[a-h]", t) and x0 < qcol + 20:
                 t = f"({t})"                                            # bare "a" in some years
+                bare = True
             lab = LABEL.fullmatch(t)
             if not lab or not lab.group(0).strip():
                 continue
@@ -376,11 +392,21 @@ def split_scheme(path, centred_labels=False):
             if rn and rn not in ROMAN:
                 continue
             same = rows and rows[-1][0] == pno and abs(rows[-1][1] - y0) < 4
+            if bare and same and rows[-1][3]:
+                continue                      # a letter (g) beside a row's own "10(b)": maths, not a label
+            if bare and rows and not same and al != chr(ord(rows[-1][3] or "`") + 1):
+                continue                      # "h = 5/4 a": a bare letter only labels the next part
+            if same and al and not qn and rows[-1][4] and x0 > qcol + 30:
+                continue                      # "(a)" or "(a)(v)" after a row's "(iv)" on its line: answer text
+                                              # (a letter comes first)
             if qn:
                 if x0 >= qcol:
                     continue
                 if same and rows[-1][2] == qn and rows[-1][3] is None:
                     rows[-1][3], rows[-1][4] = al, rn
+                elif same and len(rows[-1]) > 5:
+                    # its "(i)" printed a little higher was read first, as the last question's
+                    rows[-1][2:] = [qn, al, rn or rows[-1][4]]
                 else:
                     rows.append([pno, y0, qn, al, rn])
             elif al and rows:
@@ -495,8 +521,10 @@ def split_scheme(path, centred_labels=False):
             if p in first_row:
                 out[ref].extend(run_on(p, row_top(p, first_row[p]) + 1 if centred_labels else first_row[p]))
                 break
-            if not nxt and not is_table(p):
+            if not nxt and not is_table(p) and (not re.search(r"^\s*[BMAE]\d\s*$", doc[p].get_text(), re.M)
+                                                or re.search(r"\bExemplar", doc[p].get_text()[:300])):
                 break                 # the scheme's last row runs on only over pages of the same table
+                                      # (one without its header row still has the Marks column's B1, M1…)
             out[ref].extend(run_on(p, bottom(p) + 3))
     return doc, out
 

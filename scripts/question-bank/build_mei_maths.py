@@ -19,11 +19,17 @@ from mei_maths_topics import PAPER_TOPICS, TOPICS
 
 ocr_split.ROMAN.discard("x")          # "(x)" in a mark scheme is f(x), never a part
 
-COMPILED = {
-    code: [(re.compile(r"(?<![\w-])(?:" + (m.group(1) if (m := re.fullmatch(r"(.*):(\d+)", t)) else t) + r")(?![\w-])", re.I),
-            int(m.group(2)) if m else 1) for t in terms]
-    for code, terms in TOPICS.items()
-}
+
+def compile_topics(topics):
+    """{code: [(pattern, weight)]} for a {code: ["term", "term:3"]} table."""
+    return {
+        code: [(re.compile(r"(?<![\w-])(?:" + (m.group(1) if (m := re.fullmatch(r"(.*):(\d+)", t)) else t) + r")(?![\w-])", re.I),
+                int(m.group(2)) if m else 1) for t in terms]
+        for code, terms in topics.items()
+    }
+
+
+COMPILED = compile_topics(TOPICS)
 
 # Parts whose wording names no topic keyword, filed by reading the question.
 TOPIC_OVERRIDES = {
@@ -56,9 +62,9 @@ MODEL = re.compile(r"\bmodel(led|ling)?\b|\bassumption|\brefine\b|\bcriticise\b|
 DATA = re.compile(r"\b(Fig\.|Figure|Table)\s*\d|\blarge data set\b|\bspreadsheet\b|\boutput\b", re.I)
 
 
-def topic_scores(text, allowed):
+def topic_scores(text, allowed, compiled=COMPILED):
     scores = {}
-    for code, pats in COMPILED.items():
+    for code, pats in compiled.items():
         if code.split(".")[0] not in allowed:
             continue
         s = sum(w * (1 + math.log(n)) for pat, w in pats if (n := len(pat.findall(text))))
@@ -100,7 +106,8 @@ def reconcile(ms, refs):
             last = owner
             continue
         q = re.match(r"\d+", k).group(0) if re.match(r"\d+", k) else None
-        free = [r for r in refs if re.match(r"\d+", r).group(0) == q and not ocr_split.scheme_rows_for(good, r)]
+        free = [r for r in refs if re.match(r"\d+", r).group(0) == q
+                and r not in good and not any(g.startswith(r + "(") for g in good)]   # no rows of its own yet
         to = free[0] if free else (last if last and q and last.startswith(q) else None)
         if to:
             good.setdefault(to, []).extend(rows)
@@ -176,7 +183,7 @@ def build(papers):
             if not r["codes"]:
                 sib = [c for o in mine if o["q"] == r["q"] and o is not r for c in o["codes"]]
                 if sib:
-                    r["codes"] = [max(set(sib), key=sib.count)]
+                    r["codes"] = [max(sib, key=sib.count)]      # ties: the first part's
         print(p["code"], p["session"], len([x for x in out if x["qp"] == p["qp"]]), "parts", file=sys.stderr)
     return out
 

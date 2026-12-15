@@ -32,6 +32,15 @@ LABELS = {
     "H640/03": ("Paper 3", "Pure mathematics and comprehension"),
     "H630/01": ("AS Paper 1", "Pure mathematics and mechanics"),
     "H630/02": ("AS Paper 2", "Pure mathematics and statistics"),
+    "Y420/01": ("Core pure", "Core pure"), "Y421/01": ("Mechanics major", "Mechanics major"),
+    "Y422/01": ("Statistics major", "Statistics major"), "Y431/01": ("Mechanics minor", "Mechanics minor"),
+    "Y432/01": ("Statistics minor", "Statistics minor"), "Y433/01": ("Modelling with algorithms", "Modelling with algorithms"),
+    "Y434/01": ("Numerical methods", "Numerical methods"), "Y435/01": ("Extra pure", "Extra pure"),
+    "Y436/01": ("Further pure with technology", "Further pure with technology"),
+    "Y410/01": ("AS Core pure", "Core pure"), "Y411/01": ("AS Mechanics a", "Mechanics a"),
+    "Y412/01": ("AS Statistics a", "Statistics a"), "Y413/01": ("AS Modelling with algorithms", "Modelling with algorithms"),
+    "Y414/01": ("AS Numerical methods", "Numerical methods"), "Y415/01": ("AS Mechanics b", "Mechanics b"),
+    "Y416/01": ("AS Statistics b", "Statistics b"),
 }
 
 

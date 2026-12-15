@@ -1,9 +1,10 @@
 import type { BankSpecDetails, BankSpecNode } from "./questionBank";
+import { meiFurtherOutline, meiFurtherTitles } from "./questionBankFurtherMathsMei";
 
 type Branches = Record<string, string>;
 
-// Short learner-facing slices of the named OCR H645 specification outcomes.
-// Kept under their actual papers (sections 2c–2k), not textbook chapters.
+// Short learner-facing slices of further maths specification outcomes, shared by the
+// other boards' trees below (MEI's own comes from questionBankFurtherMathsMei).
 const core: Branches = {
   "proof": "Direct proof and counterexamples|Induction for sequences, series and matrices|Induction for divisibility|Proof by contradiction",
   "complex numbers": "Arithmetic and conjugates|Modulus, argument and Argand diagrams|Complex roots of real polynomials|Loci and regions|De Moivre’s theorem and trigonometry|Roots of unity",
@@ -15,14 +16,6 @@ const core: Branches = {
   "polar coordinates": "Coordinates and conversion|Sketching polar curves|Areas in polar coordinates|Tangents to polar curves",
   "hyperbolic functions": "Definitions and identities|Inverse hyperbolic functions|Differentiation and integration",
   "differential equations": "First-order equations and integrating factors|Second-order equations with constant coefficients|Modelling oscillations and damping|Coupled differential equations",
-};
-const asCore: Branches = {
-  "proof": "Direct proof and counterexamples|Induction for sequences, series and matrices",
-  "complex numbers": "Arithmetic and conjugates|Modulus, argument and Argand diagrams|Complex roots of real polynomials|Loci and regions",
-  "matrices and transformations": "Matrix arithmetic|Linear transformations and invariant sets|Composition of transformations|Determinants and inverse matrices|Solving systems of equations",
-  "vectors and 3 d space": "Scalar product and angles|Equations of planes|Intersections of planes",
-  "algebra": core.algebra,
-  "series": "Standard sums|Method of differences",
 };
 const mechanics: Branches = {
   "dimensional analysis": "Dimensions and units|Testing dimensional consistency|Building a model using dimensions",
@@ -37,56 +30,6 @@ const statistics: Branches = {
   "bivariate data": "Pearson and Spearman correlation|Testing for association|Regression lines and residuals",
   "chi squared tests": "Goodness of fit|Contingency tables and independence|Degrees of freedom and combining groups",
 };
-const algorithms: Branches = {
-  "algorithms": "Tracing algorithms|Algorithm efficiency|Sorting and packing",
-  "networks": "Graphs and network terminology|Minimum spanning trees|Shortest paths|Activity networks and critical paths|Network flows",
-  "linear programming": "Variables, constraints and objectives|Graphical optimisation|The simplex method|Matching, allocation and transportation models",
-};
-const numerical: Branches = {
-  "use of technology": "Iteration using technology|Spreadsheet formulas and calculations",
-  "errors": "Absolute and relative errors|Rounding errors|Error propagation",
-  "solution of equations": "Bracketing roots|Fixed-point iteration and convergence|Newton–Raphson iteration",
-  "numerical differentiation": "Finite-difference estimates|Choosing a step size and controlling error",
-  "numerical integration": "Trapezium rule|Midpoint and Simpson’s rules|Comparing numerical estimates",
-  "approximation to functions": "Polynomial approximations|Interpolation|Accuracy of approximations",
-};
-const fullMei: Record<string, Branches> = {
-  "core pure": core,
-  "mechanics major": {
-    ...mechanics,
-    "momentum and impulse": mechanics["momentum and impulse"] + "|Oblique collisions",
-    "centre of mass": mechanics["centre of mass"] + "|Centres of mass using integration",
-    "circular motion": "Centripetal acceleration and force|Horizontal circles|Vertical circles",
-    "hooke s law": "Elastic strings and springs|Elastic potential energy",
-    "vectors and variable forces": "Vector motion and variable acceleration|Work with a variable force|Simple harmonic motion|Projectile motion",
-  },
-  "statistics major": {
-    ...statistics,
-    "continuous random variables": "Density and distribution functions|Mean and variance|Continuous uniform and exponential distributions",
-    "inference": "Sampling distributions and the central limit theorem|Confidence intervals|Tests for means and the t-distribution|Non-parametric tests",
-    "simulation": "Generating random outcomes|Estimating probabilities through simulation",
-  },
-  "mechanics minor": mechanics,
-  "statistics minor": statistics,
-  "modelling with algorithms": algorithms,
-  "numerical methods": numerical,
-  "extra pure": {
-    "recurrence relations": "First-order recurrences|Second-order recurrences",
-    "groups": "Operations and Cayley tables|Subgroups and cyclic groups|Isomorphisms and Lagrange’s theorem",
-    "matrices": "Eigenvalues and eigenvectors|Diagonalising a matrix",
-    "multivariable calculus": "Surfaces and contour plots|Partial derivatives|Stationary points of a function of two variables",
-  },
-  "further pure with technology": {
-    "investigation of curves": "Families of curves|Exploring curves with graphing or algebra software",
-    "exploring differential equations": "Numerical solutions|Investigating solution behaviour and accuracy",
-    "number theory": "Divisibility and modular arithmetic|Algorithms for number-theory problems",
-  },
-};
-const asMei: Record<string, Branches> = {
-  "core pure": asCore, "mechanics a": mechanics, "statistics a": statistics,
-  "modelling with algorithms": algorithms, "numerical methods": numerical,
-};
-
 function branchNodes(branches: Branches): BankSpecNode[] {
   return Object.entries(branches).map(([matchTitle, children]) => ({
     title: matchTitle, matchTitle, refineOnly: true, children: leaves(children),
@@ -100,13 +43,15 @@ function leaves(titles: string): BankSpecNode[] {
 export function meiQuestionBankDetails(level: string, subject: string, board: string): BankSpecDetails {
   if (subject !== "further-mathematics" || board !== "ocr-b" || !["a-level", "as-level"].includes(level)) return {};
   const as = level === "as-level";
-  const papers = as ? asMei : fullMei;
   const id = as ? "h635" : "h645";
   const source = as
     ? "https://www.ocr.org.uk/Images/308764-specification-accredited-as-level-gce-further-mathematics-b-mei-h635.pdf"
     : "https://www.ocr.org.uk/Images/308768-specification-accredited-a-level-gce-further-mathematics-b-mei-h645.pdf";
-  const topics = Object.fromEntries(Object.entries(papers).map(([paper, branches]) => [
-    paper, branchNodes(branches),
+  // Each subdivision carries the code questions are tagged with (questionBankFurtherMathsMei).
+  const topics = Object.fromEntries(Object.entries(meiFurtherOutline[id]).map(([paper, list]) => [
+    paper, list.map(([title, codes]): BankSpecNode => ({
+      title, matchTitle: title, refineOnly: true, children: codes.map(code => ({ code, title: meiFurtherTitles[code] })),
+    })),
   ]));
   return { [id]: { source, topics } };
 }

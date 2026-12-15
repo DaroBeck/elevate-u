@@ -77,9 +77,17 @@ also drops a sliver of the row above. A strip whose edges move gets a new key
 Mark-scheme rows (`ocr_split.split_scheme`): the "APPENDIX" exemplar pages at
 the end of a scheme are not read as rows; a lone italic "v" or "x" in the
 answer column is maths, not a label; a label printed across two spans
-("2(d)(" + "i)") or misprinted ("(7c)") is read as one; and the last row runs
-on over every later table page. `centred_labels=True` is for Pearson's
-schemes, whose labels sit mid-row rather than at the row's top.
+("2(d)(" + "i)", "(" + "i)", "(iii" + ")") or misprinted ("(7c)") is read
+as one; a label met in the answer text ("By (a)(v)" beside a row's "(vi)") or a
+bare letter that does not follow on from the last part ("h = 5/4 a" after
+"(b)") is not a label; and the last row runs on over every later table page,
+a page of the table without its header row included (it still has the Marks
+column's B1, M1…). `centred_labels=True` is for Pearson's schemes, whose labels
+sit mid-row rather than at the row's top.
+
+Question papers (`ocr_split.split_paper`): within a question, part letters only
+count up, so a bold cross-reference ("your answer to part **(b)**") after the
+last part is not read as a new part.
 
 Topic tags, difficulty and skills are ElevateU's estimates, not OCR's.
 
@@ -149,3 +157,31 @@ Topics are ElevateU's own subdivisions of the specification's sections
 `mei_maths_topics.py`, which writes their titles to
 `src/lib/questionBankMaths.ts`. A part with no topic word of its own takes the
 topic of its question's other parts; the rest are listed in `TOPIC_OVERRIDES`.
+
+## OCR A Level Further Mathematics B (MEI) (H645/H635)
+
+Same steps, with prefix `qbank/ocr-mei-further-maths` and data file
+`src/lib/questionBankData/ocr-mei-further-maths.json`:
+
+```
+python3 build_mei_further.py fm/papers.json fm/parts.json
+PAPERS=fm/papers.json python3 render_crops.py fm/parts.json fm/img qbank/ocr-mei-further-maths
+python3 upload_crops.py fm/img qbank/ocr-mei-further-maths --skip-existing
+python3 export_bank.py fm/parts.json fm/papers.json qbank/ocr-mei-further-maths \
+  ../../src/lib/questionBankData/ocr-mei-further-maths.json ../../public/question-bank/examiner
+```
+
+Every component's papers from OCR's catalogue: A level Y420 to Y436 (2019,
+November 2020 and 2021, then 2022 to 2025), AS Y410 to Y416 (2018 to 2025;
+Y415 and Y416 were withdrawn after 2022). Y433 June 2023 is left out: OCR's
+site has no clean copy of its mark scheme. A scheme row printed without its
+label is listed in `UNLABELLED_ROWS`.
+
+Topics are ElevateU's subdivisions of the specification (C1 to C10 core pure,
+M mechanics, S statistics, A modelling with algorithms, N numerical methods,
+X extra pure, T further pure with technology) in `mei_further_topics.py`,
+which writes their titles and each component's outline to
+`src/lib/questionBankFurtherMathsMei.ts`. A part is only tagged with the
+topics its component examines (`PAPER_TOPICS`); Greek letters in the papers'
+text come out garbled, so the mark scheme's words count too, read through
+NFKC (its maths-italic letters).
