@@ -269,10 +269,13 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
               <Link href={hubLink("mistakes")} scroll={false} className="hub-shortcut"><Pictogram icon={NotebookPen}/><span className="min-w-0 flex-1"><strong className="block text-sm">Saved &amp; retries</strong><span className="text-xs text-secondary">{due ? `${due} ready to review` : "Review tricky questions"}</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Garden studiedDays={stats.studiedDays} compact />
             </div>
-          </div> : <details className="hub-card p-4">
-            <summary className="cursor-pointer text-sm font-semibold">Browse tools you can use without a subject</summary>
-            <div className="mt-3"><FocusTimer userId={userId} /></div>
-          </details>}
+          </div> : <>
+            <PaperRetries mistakes={workspace.mistakes} now={now} />
+            <details className="hub-card p-4">
+              <summary className="cursor-pointer text-sm font-semibold">Browse tools you can use without a subject</summary>
+              <div className="mt-3"><FocusTimer userId={userId} /></div>
+            </details>
+          </>}
         </div> : <>
           <p className="mb-3 text-xs font-bold uppercase tracking-[.19em] text-accent">Student Hub <ArrowDownRight className="inline size-3" aria-hidden="true" /></p>
           {current === "subjects" && <>

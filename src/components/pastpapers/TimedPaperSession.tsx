@@ -253,7 +253,7 @@ export function TimedPaperSession({
 
   return (
     <>
-    <dialog ref={dialog} aria-labelledby={titleId} onClose={onClose}
+    <dialog ref={dialog} aria-labelledby={titleId} onClose={event => { if (event.target === event.currentTarget) onClose(); }}
       className="m-auto h-[96dvh] max-h-none w-[min(98vw,100rem)] max-w-none overflow-y-auto rounded-2xl border border-[var(--surface-border)] bg-primary p-0 text-foreground shadow-2xl backdrop:bg-black/70 lg:overflow-hidden">
       <div className="flex min-h-full flex-col lg:h-full">
         <header className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--surface-border)] px-4 py-4 sm:px-6">
