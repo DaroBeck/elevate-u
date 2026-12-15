@@ -7,6 +7,7 @@ import { prisma, isDatabaseConfigured } from "@/lib/prisma";
 import { coursePath, parseReport, reportStates, validPaperDocument } from "@/lib/resourceInbox";
 import { findContentType } from "@/lib/subjectContent";
 import { archivedPaperForReport, getResourceReport, inboxPath, isReportId, resourceReportName, validatedRoute } from "../store";
+import { loadResourceHistory } from "../history";
 import { RepairForm, Triage } from "../ReportControls";
 
 export const metadata:Metadata={title:"Review resource report | ElevateU Staff",robots:{index:false,follow:false}};
@@ -50,6 +51,7 @@ export default async function ResourceReportDetail({params}:{params:Promise<{id:
       });
     } catch {readOnly=true;}
   }
+  const history=match&&!readOnly?await loadResourceHistory(match.key).catch(()=>undefined):undefined;
   const status=row.resourceTriage?.status??"open";
   return <div className="grid gap-4">
     <Link href={inboxPath} className={linkStyle+" justify-self-start"}><ArrowLeft size={16} aria-hidden="true"/> Back to resource inbox</Link>
@@ -77,7 +79,7 @@ export default async function ResourceReportDetail({params}:{params:Promise<{id:
         <h2 className="font-bold">Fix a paper link</h2>
         {docs?.length&&match?<>
           <p className="my-2 text-sm text-secondary">Matched to {match.paper.session} · {match.paper.title}. Publishing changes just this document on the public archive and resolves this report.</p>
-          <RepairForm id={id} docs={docs} initialField={lockedDocument}/>
+          <RepairForm id={id} docs={docs} initialField={lockedDocument} history={history?.map(event=>({...event,createdAt:event.createdAt.toISOString()}))}/>
         </>:<p className="mt-2 text-sm text-secondary">{section==="past-papers"?"This report doesn’t identify a single paper. Use the course’s staff editor or ask the student to report the exact row and file.":"This isn’t a paper-link report. Use the affected page or the relevant staff editor to check it, then update its status here."}</p>}
       </section>}
     </div>

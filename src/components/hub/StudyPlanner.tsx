@@ -32,7 +32,7 @@ export function usePlannerEntries(userId:string) {
 export function addPrepSessions(userId:string, drafts: readonly Omit<PlannerEntry,"id">[], now:number){
   try {
     const existing=snapshot(storageKey(userId));
-    const available=drafts.filter(slot=>+new Date(slot.date+"T"+slot.time)>now && !existing.some(entry=>slotsOverlap(slot,entry)));
+    const available=drafts.filter(slot=>+new Date(slot.date+"T"+slot.time)>now && !existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(slot,entry)));
     const valid=parsePlanner(JSON.stringify(available.map(slot=>({...slot,id:crypto.randomUUID()}))));
     if(valid.length){
       localStorage.setItem(storageKey(userId),JSON.stringify([...existing,...valid]));
@@ -59,7 +59,7 @@ function download(entries:PlannerEntry[],subjects:PlannerSubject[],name:string) 
   anchor.remove();
   window.setTimeout(()=>URL.revokeObjectURL(href),1000);
 }
-export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:string;subjects?:PlannerSubject[];initialDay?:string;todayIso?:string}) {
+export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,pausedPaths=[]}:{userId:string;subjects?:PlannerSubject[];initialDay?:string;todayIso?:string;busy?:boolean;pausedPaths?:readonly string[]}) {
   const entries=usePlannerEntries(userId);
   const [selected,setSelected]=useState(()=>initialDay ?? todayIso ?? dateKey(new Date()));
   const [month,setMonth]=useState(()=>selected.slice(0,7));
@@ -109,7 +109,9 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
   function save(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if(!draft)return;
-    const [valid]=parsePlanner(JSON.stringify([{...draft,title:draft.title.trim()}]));
+    const previous=snapshot(storageKey(userId)).find(e=>e.id===draft.id);
+    const moved=previous && (previous.date!==draft.date || previous.time!==draft.time);
+    const [valid]=parsePlanner(JSON.stringify([{...draft,title:draft.title.trim(),...(moved ? {status:"moved",movedFrom:previous.movedFrom??previous.date} : {})}]));
     if(!valid) {setError("Enter a session name, valid date and time, and a duration from 5 to 480 minutes.");return;}
     if(persist([...snapshot(storageKey(userId)).filter(e=>e.id!==valid.id),valid],"Study session saved.")) {
       setSelected(valid.date);
@@ -117,16 +119,23 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
       setDraft(null);
     }
   }
+  function mark(entry:PlannerEntry,status:PlannerEntry["status"]) {
+    persist(snapshot(storageKey(userId)).map(e=>e.id===entry.id?{...e,status}:e), status==="done"?"Session marked done.":status==="skipped"?"Session skipped. Nothing was moved to another day.":"Session reopened.");
+  }
+  const planSubjects=subjects.filter(s=>!pausedPaths.includes(s.key));
+  const weeklyLimit=busy?Math.min(2,weekSessions):weekSessions;
+  const weeklyMinutes=busy?Math.min(15,weekMinutes):weekMinutes;
   function previewWeek(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const next=draftRevisionWeek({subjects, existing:snapshot(storageKey(userId)), now:Date.now(),time:weekTime,duration:weekMinutes,limit:weekSessions});
+    const next=draftRevisionWeek({subjects:planSubjects, existing:snapshot(storageKey(userId)).filter(e=>e.status!=="skipped"), now:Date.now(),time:weekTime,duration:weeklyMinutes,limit:weeklyLimit});
     setWeekDraft(next);
-    setWeekNotice(next.length ? next.length<weekSessions ? "Some days are busy. Here are the available sessions." : "Review the suggested sessions below. Nothing has been added yet." : "No free slots at that time in the next seven days. Try a different time.");
+    setWeekNotice(next.length ? next.length<weeklyLimit ? "Some days are busy. Here are the available sessions." : "Review the suggested sessions below. Nothing has been added yet." : "No free slots at that time in the next seven days. Try a different time.");
   }
   function addWeek() {
     if(!weekDraft?.length) return;
+    if(weekDraft.length>weeklyLimit||weekDraft.some(e=>e.duration>weeklyMinutes||pausedPaths.includes(e.subjectKey??""))){setWeekDraft(null);setWeekNotice("Your week settings changed. Build a fresh preview.");return;}
     const existing=snapshot(storageKey(userId)), now=Date.now();
-    if(weekDraft.some(slot=>+new Date(slot.date+"T"+slot.time)<=now || existing.some(entry=>slotsOverlap(slot,entry)))) {
+    if(weekDraft.some(slot=>+new Date(slot.date+"T"+slot.time)<=now || existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(slot,entry)))) {
       setWeekDraft(null);setWeekNotice("Your calendar changed. Build a fresh preview to avoid overlaps.");return;
     }
     const additions=weekDraft.map(slot=>({...slot,id:crypto.randomUUID()}));
@@ -140,7 +149,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
       <div>
         <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-secondary"><CalendarDays size={14} aria-hidden /> Study plan</p>
         <h2 id={heading} className="mt-1 text-xl font-bold text-foreground">Make time for what matters</h2>
-        <p className="mt-1 text-sm text-secondary">Schedule study sessions and add them to your own calendar.</p>
+        <p className="mt-1 text-sm text-secondary">Schedule study sessions and add them to your own calendar. {busy && "Busy week: new suggestions use up to two 15-minute slots. Existing sessions stay put."}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {entries.length>0 && <button type="button" onClick={()=>download(entries,subjects,"elevateu-study-plan.ics")} className={control}><Download size={15} aria-hidden /> Export plan (.ics)</button>}
@@ -235,6 +244,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
               <div className="flex min-w-0 items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h4 className="break-words font-semibold">{entry.title}</h4>
+                  <p className="text-xs text-secondary">{entry.status==="done"?"Done":entry.status==="skipped"?"Skipped":entry.status==="moved"?"Moved":"Planned"}{entry.movedFrom && entry.status==="moved" ? " · from "+entry.movedFrom : ""}</p>
                   <p className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-secondary"><Clock3 size={13} aria-hidden />{view==="agenda"&&format(entry.date,{day:"numeric",month:"short"})+" · "}{entry.time} · {entry.duration} min{subject&&" · "+subject}</p>
                 </div>
                 <div className="flex shrink-0 gap-1">
@@ -243,7 +253,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
                 </div>
               </div>
               {remove===entry.id ? <div className="flex flex-wrap items-center gap-2"><p className="basis-full text-sm">Delete this study session?</p><button className={control} type="button" onClick={()=>{if(persist(snapshot(storageKey(userId)).filter(e=>e.id!==entry.id),"Study session deleted.")){setRemove(null);if(draft?.id===entry.id)setDraft(null);}}}>Delete session</button><button className={control} type="button" onClick={()=>setRemove(null)}>Keep session</button></div> :
-                <div className="flex flex-wrap gap-2"><a className={control} target="_blank" rel="noopener noreferrer" href={googleCalendarUrl(entry,subject)}>Google Calendar <ExternalLink size={12} aria-hidden /></a><button className={control} type="button" onClick={()=>download([entry],subjects,"elevateu-study-session.ics")}>Apple / .ics <Download size={13} aria-hidden /></button></div>}
+                <div className="flex flex-wrap gap-2">{entry.status==="done"||entry.status==="skipped" ? <button className={control} type="button" onClick={()=>mark(entry,entry.movedFrom?"moved":"planned")}>Reopen</button> : <><button className={control} type="button" onClick={()=>mark(entry,"done")}>Mark done</button><button className={control} type="button" onClick={()=>mark(entry,"skipped")}>Skip</button><button className={control} type="button" onClick={()=>{setDraft(entry);setError("");setRemove(null);}}>Move</button></>}{entry.status!=="done"&&entry.status!=="skipped"&&<><a className={control} target="_blank" rel="noopener noreferrer" href={googleCalendarUrl(entry,subject)}>Google Calendar <ExternalLink size={12} aria-hidden /></a><button className={control} type="button" onClick={()=>download([entry],subjects,"elevateu-study-session.ics")}>Apple / .ics <Download size={13} aria-hidden /></button></>}</div>}
             </li>;
           })}
         </ul>}

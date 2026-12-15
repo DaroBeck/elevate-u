@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown, ClipboardList, Layers3 } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ClipboardList, Layers3, Printer } from "lucide-react";
+import Link from "next/link";
 import { useId, useState } from "react";
 import type { CourseOverviewVariant } from "@/lib/courseOverview/model";
 
@@ -21,7 +22,7 @@ function durationLabel(minutes: number) {
   return [h ? h + " hr" : "", m ? m + " min" : ""].filter(Boolean).join(" ");
 }
 
-export function CourseOverviewPanel({ variants }: { variants: CourseOverviewVariant[] }) {
+export function CourseOverviewPanel({ variants, printHref }: { variants: CourseOverviewVariant[]; printHref?: string }) {
   const [picked, setPicked] = useState(variants[0]?.id);
   const prefix = useId();
   const v = variants.find(option => option.id === picked) ?? variants[0];
@@ -31,7 +32,12 @@ export function CourseOverviewPanel({ variants }: { variants: CourseOverviewVari
     <div className="space-y-6">
       <header>
         <p className="text-xs font-semibold uppercase tracking-[.16em] text-accent">Qualification {v.code}</p>
-        <h3 className="mt-1 text-xl font-bold text-foreground">Course Overview</h3>
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-xl font-bold text-foreground">Course Overview</h3>
+          {printHref && <Link href={printHref + "?variant=" + encodeURIComponent(v.id)} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:underline">
+            <Printer className="size-4" aria-hidden="true" />Print / Save as PDF
+          </Link>}
+        </div>
         {variants.length > 1 && <div role="group" aria-label="Qualification route" className="mt-3 inline-flex flex-wrap gap-1 rounded-lg border border-[var(--surface-border)] bg-primary p-1">
           {variants.map(option => (
             <button type="button" key={option.id} aria-pressed={option.id === v.id} onClick={() => setPicked(option.id)}

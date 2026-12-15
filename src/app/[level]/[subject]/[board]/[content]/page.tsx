@@ -93,6 +93,7 @@ export default async function SubjectContentPage({
   const isPastPapers = contentType.slug === "past-papers";
   const seededArchive = isPastPapers ? getPastPapers(level, subject, board) : undefined;
   const hasVerifiedArchive = Boolean(seededArchive);
+  const displayedArchive = isPastPapers ? await getDisplayPastPapers(level, subject, board) : null;
   const displayLabel = isPastPapers && level === "ap" ? "Released assessment materials"
     : seededArchive && seededArchive.papers.length === 0 ? "Assessment resources"
     : contentType.label;
@@ -162,7 +163,7 @@ export default async function SubjectContentPage({
   }
 
   return (
-    <div className="mx-auto grid max-w-[90rem] gap-5 px-4 py-8 sm:px-6 sm:py-12 xl:grid-cols-[13.5rem_minmax(0,1fr)] xl:gap-7">
+    <div className="mx-auto grid max-w-[90rem] gap-5 px-4 pt-8 pb-28 sm:px-6 sm:pt-12 xl:pb-12 xl:grid-cols-[13.5rem_minmax(0,1fr)] xl:gap-7">
       <SubjectResourceNavigation
         coursePath={studySubject.path}
         courseName={subjectName}
@@ -171,6 +172,7 @@ export default async function SubjectContentPage({
         current={contentType.slug}
         currentLabel={displayLabel}
         ap={level === "ap"}
+        hasArchiveFilters={Boolean(displayedArchive?.papers.length)}
       />
       <div className="min-w-0">
         <nav aria-label="Breadcrumb" className="mb-4 text-sm text-secondary">
@@ -192,16 +194,13 @@ export default async function SubjectContentPage({
           {displayLabel}
         </h1>
         <div className="relative mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="text-sm text-secondary sm:text-base">
-          {hasVerifiedArchive
-            ? `${examBoard.name} ${levelLabel} ${subjectName}`
-            : level === "ap"
-              ? `${subjectName} — ${contentType.description}`
-              : `${examBoard.name} ${levelLabel} ${subjectName} — ${contentType.description}`}
+          <p className="min-w-0 break-words text-sm font-semibold text-foreground sm:text-base">
+            {level === "ap" ? subjectName : `${subjectName} · ${levelLabel} · ${examBoard.name}`}
           </p>
           <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
           <SubjectStudyActions subject={studySubject} label={displayLabel} />
         </div>
+        {!isPastPapers && <p className="mt-2 text-sm text-secondary">{contentType.description}</p>}
         <ReportResource target={{ level, subject, board, section: contentType.slug }} />
 
         {isSubjectMastery && masteryPublic ? (
@@ -262,14 +261,16 @@ export default async function SubjectContentPage({
             {isClerkConfigured && (
               <ManagePapersLink level={level} subject={subject} board={board} />
             )}
-            <PastPapersView
-              data={await getDisplayPastPapers(level, subject, board)}
-              storageKey={`${level}/${subject}/${board}`}
-              relatedLink={relatedLink}
-              pilot={hasVerifiedArchive}
-              examDeskEnabled={isClerkConfigured}
-              studySubject={studySubject}
-            />
+            <div id="paper-filters" tabIndex={-1} className="scroll-mt-32 focus:outline-none">
+              <PastPapersView
+                data={displayedArchive}
+                storageKey={`${level}/${subject}/${board}`}
+                relatedLink={relatedLink}
+                pilot={hasVerifiedArchive}
+                examDeskEnabled={isClerkConfigured}
+                studySubject={studySubject}
+              />
+            </div>
           </>
         ) : isGradeBoundaries ? (
           <>

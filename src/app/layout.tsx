@@ -47,9 +47,12 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-primary text-foreground">
         <ClerkProviderGate>
           {studySyncEnabled() && <StudySyncBridge />}
+          <a href="#main-content" className="sr-only z-[100] rounded-lg border border-[var(--surface-border)] bg-primary-light px-4 py-2 font-semibold text-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:outline-2 focus:outline-accent">
+            Skip to main content
+          </a>
           <Header authEnabled={isClerkConfigured} />
           <SiteHistoryControls />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-32 focus:outline-none">{children}</main>
           <Footer />
         </ClerkProviderGate>
       </body>

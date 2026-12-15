@@ -24,7 +24,7 @@ const browseLevels = [
   ["level-3", "Additional Level 3 qualifications"],
 ] as const satisfies readonly (readonly [Level, string])[];
 
-export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
+export function MySubjects({ embedded = false, paused = [], onPause }: { embedded?: boolean; paused?: readonly string[]; onPause?: (path:string,paused:boolean)=>boolean } = {}) {
   const { subjects, recent } = useStudy();
   const latest = recent[0];
   const [editing, setEditing] = useState<StudySubject>();
@@ -104,6 +104,8 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
                     </Link>
                     {hasSubjectDefaultOptions(availability[s.path]?.defaultOptions) && <button type="button" aria-label={"Edit defaults for " + s.name} aria-haspopup="dialog"
                       onClick={() => setEditing(s)} className="min-h-11 rounded-lg px-2 text-xs font-semibold text-accent hover:underline">Edit defaults</button>}
+                    <Link href={s.path+"/learning-checklist"} className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-accent">Learning checklist</Link>
+                    {onPause && <button type="button" className="min-h-11 px-2 text-xs font-semibold" aria-pressed={paused.includes(s.path)} onClick={()=>setStatus(onPause(s.path,!paused.includes(s.path))?(paused.includes(s.path)?s.name+" is back in this week’s suggestions.":s.name+" paused until next week. Your history stays saved."):"Couldn’t save this change in the browser.")}>{paused.includes(s.path)?"Resume this week":"Not this week"}</button>}
                     <button type="button" aria-label={"Unpin " + s.name} className="flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground"
                       onClick={() => setStatus(toggleStudySubject(s) ? s.name + " unpinned." : "This browser couldn’t save that change.")}>
                       <BookmarkMinus aria-hidden="true" className="size-4" /> Unpin

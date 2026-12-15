@@ -9,7 +9,7 @@ import { allSubjectsForLevel, examBoardsFor, levelLabels, slugify, type Level } 
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (isPreviewDeployment()) return [];
-  const paths = new Set(["/", "/about", "/contact", "/faq", "/support", "/memberships"]);
+  const paths = new Set(["/", "/about", "/contact", "/faq", "/support", "/memberships", "/news"]);
   for (const level of Object.keys(levelLabels) as Level[]) {
     for (const name of allSubjectsForLevel(level)) {
       const subject = slugify(name);

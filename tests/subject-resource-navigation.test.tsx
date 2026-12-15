@@ -20,3 +20,15 @@ test("each resource shows all nine matching-course links and highlights only its
     }
   }
 });
+
+
+test("matching sidebars show planned access without gating, and archive filters have a mobile link", () => {
+  const props = {coursePath:"/gcse/biology/aqa", courseName:"Biology", examBoard:"AQA", levelLabel:"GCSE", current:"past-papers", currentLabel:"Past Papers"};
+  const published = renderToStaticMarkup(<SubjectResourceNavigation {...props} hasArchiveFilters />);
+  const unavailable = renderToStaticMarkup(<SubjectResourceNavigation {...props} />);
+  assert.match(published, /Biology · AQA · GCSE/);
+  assert.match(published, /href="#paper-filters"[^>]*>.*Paper filters/);
+  assert.doesNotMatch(unavailable, /href="#paper-filters"/);
+  for (const tier of ["Bronze","Silver","Gold"]) assert.match(published, new RegExp(tier));
+  for (const label of ["Free account","Novice · £6/month","Master · £10/month"]) assert.ok(published.includes(label), label);
+});

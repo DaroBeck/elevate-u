@@ -1,0 +1,47 @@
+import type { examEssentials } from "@/lib/examEssentials";
+
+const date = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const external = "font-semibold text-accent underline underline-offset-2";
+const card = "min-w-0 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4";
+
+export function ExamEssentials({ data }: { data: ReturnType<typeof examEssentials> }) {
+  const { officialExams, briefs, materials } = data;
+  if (!officialExams.length && !briefs.length && !materials.length) return null;
+  const timetables = [...new Set(officialExams.map(row => row.sourceUrl))];
+  return <section className="mt-8 rounded-2xl border border-[var(--surface-border)] p-4 sm:p-6" aria-labelledby="exam-essentials-heading">
+    <header>
+      <h2 id="exam-essentials-heading" className="text-lg font-bold">Exam Essentials</h2>
+      <p className="mt-1 text-sm text-secondary">Official information for this qualification. Confirm your exact start time and arrangements with your exam centre.</p>
+    </header>
+    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      {officialExams.length > 0 && <div className={card}>
+        <h3 className="font-bold">Published timetable</h3>
+        <ul className="mt-2 space-y-2 text-sm">
+          {officialExams.map(row => <li key={row.id}>
+            <p className="font-semibold">{row.title}{row.optional && <span className="font-normal text-secondary"> (option)</span>}</p>
+            <p className="text-secondary"><time dateTime={row.date}>{date.format(new Date(row.date + "T12:00:00Z"))}</time> · {row.session === "AM" ? "Morning" : "Afternoon"} · {row.codes.join(" / ")}</p>
+          </li>)}
+        </ul>
+        <div className="mt-3 space-y-1 text-sm">{timetables.map((url, i) => <p key={url}><a className={external} href={url} target="_blank" rel="noopener noreferrer">Official timetable{timetables.length > 1 ? " " + (i + 1) : ""}</a></p>)}</div>
+      </div>}
+      {materials.length > 0 && <div className={card}>
+        <h3 className="font-bold">Published exam materials</h3>
+        <p className="mt-1 text-xs text-secondary">These were issued for the named past papers. Check what will be provided or allowed for your own sitting.</p>
+        <ul className="mt-2 space-y-2 text-sm">
+          {materials.map(file => <li key={file.url}>
+            <a className={external} href={file.url} target="_blank" rel="noopener noreferrer">{file.label}</a>
+            <p className="text-secondary">{file.sitting} · {file.paper}{file.code ? " · " + file.code : ""}</p>
+          </li>)}
+        </ul>
+      </div>}
+      {briefs.length > 0 && <div className={card + " sm:col-span-2"}>
+        <h3 className="font-bold">Equipment, coursework and practical requirements</h3>
+        {briefs.map(brief => <details key={brief.id} className="mt-2 border-t border-[var(--surface-border)] pt-2">
+          <summary className="min-h-10 cursor-pointer text-sm font-semibold">{brief.name} · {brief.code}</summary>
+          <ul className="mb-2 space-y-2 text-sm text-secondary">{brief.requirements.map((item, i) => <li key={i}><strong className="text-foreground">{item.label}.</strong> {item.text}</li>)}</ul>
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs">{brief.sources.map((source, i) => <li key={i}><a className={external} href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul>
+        </details>)}
+      </div>}
+    </div>
+  </section>;
+}

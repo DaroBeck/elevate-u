@@ -42,6 +42,6 @@ export const secondaryMenu: NavItem[] = [
   { label: "FAQ's", href: "/faq" },
   { label: "Support & Volunteering", href: "/support" },
   { label: "Suggestions", href: "/suggestions" },
-  { label: "News and Updates", href: "/news" },
+  { label: "What’s new", href: "/news" },
   { label: "Privacy Policy and Terms of Service", href: "/legal" },
 ];

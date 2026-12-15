@@ -309,3 +309,8 @@ export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, fam
 export function hasRecordedScore(value: string | undefined): boolean {
   return typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value));
 }
+
+/** Supplemental answer documents are not part of a spoiler-free sitting. */
+export function isSpoilerDocument(label: string) {
+  return /\b(?:mark(?:ing)?[ -]*scheme|answer(?:ed|s)?(?![ -]+(?:book(?:let)?|sheet))|solutions?|examiner.?s?[ -]+reports?|scoring[ -]+guid(?:e|elines))\b/i.test(label);
+}
