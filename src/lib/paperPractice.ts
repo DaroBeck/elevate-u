@@ -1,3 +1,4 @@
+import { canHaveSubjectDefaults, emptySubjectDefaultOptions, studyFormats, studyTiers, type StudySubjectDefaults, type SubjectDefaultOptions } from "./studySubjectDefaults";
 import type { PastPaper } from "./pastPapers";
 
 export type ArchiveFilters = {
@@ -129,6 +130,17 @@ export function archiveTier(paper: PastPaper, profile?: ArchiveFamilyProfile): s
   return value;
 }
 
+export function archiveDefaultOptions(storageKey: string, papers: PastPaper[]): SubjectDefaultOptions {
+  if (!canHaveSubjectDefaults("/" + storageKey)) return emptySubjectDefaultOptions;
+  const legacy = defaultLegacyArchive(papers);
+  const current = papers.filter(p => !p.modified && Boolean(p.legacy) === legacy);
+  const profile = archiveFamilyProfile(storageKey, papers);
+  const available = new Set(current.map(p => archiveTier(p, profile)));
+  const tiers = studyTiers.filter(tier => available.has(tier));
+  const formats = studyFormats.filter(format => profile?.families.includes(format));
+  return { tiers: tiers.length > 1 ? tiers : [], formats: formats.length > 1 ? formats : [] };
+}
+
 // Display/filter grouping is deliberately separate from pastPaperKey; old saved
 // scores, mistake references and in-progress attempts must keep their raw keys.
 export function archivePaperGroup(paper: PastPaper, storageKey?: string): string {
@@ -221,12 +233,21 @@ export function defaultLegacyArchive(papers: PastPaper[]): boolean {
   return papers.some((paper) => paper.legacy) && !papers.some((paper) => !paper.legacy);
 }
 
-export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[], storageKey?: string, profile?: ArchiveFamilyProfile): ArchiveSelection {
+export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[], storageKey?: string, profile?: ArchiveFamilyProfile, defaults?: StudySubjectDefaults): ArchiveSelection {
   const spec = params.get("spec");
   const oldTier = params.get("tier") ?? "";
   const requestedFamily = params.get("format") ?? (profile?.kind === "cambridge" ? cambridgeGrade(oldTier) : (["linear","modular"].includes(oldTier.toLowerCase()) ? oldTier.toLowerCase() : undefined));
-  const family = profile?.families.find(option => option === requestedFamily) ?? profile?.defaultFamily;
   const legacy = spec === "legacy" || (spec !== "current" && defaultLegacyArchive(papers));
+  // Older share URLs omitted the board default. A paper/unit selector can
+  // recover the format when only one family uses that exact selector.
+  const linkedGroup = params.get("paper");
+  const groupFamilies = profile && linkedGroup ? profile.families.filter(option => papers.some(p =>
+    Boolean(p.legacy) === legacy && archiveFamily(p, profile.kind) === option && archivePaperGroup(p, storageKey) === linkedGroup)) : [];
+  const linkedFamily = !params.has("format") && !requestedFamily && groupFamilies.length === 1 ? groupFamilies[0] : undefined;
+  const savedFamily = profile && !params.has("format") && !requestedFamily && papers.some(p =>
+    Boolean(p.legacy) === legacy && !p.modified && archiveFamily(p, profile.kind) === defaults?.format)
+    ? profile.families.find(option => option === defaults?.format) : undefined;
+  const family = profile?.families.find(option => option === requestedFamily) ?? linkedFamily ?? savedFamily ?? profile?.defaultFamily;
   const pool = family && profile ? papers.filter(p => archiveFamily(p, profile.kind) === family) : papers;
   const modified = params.get("modified") === "1" && pool.some((p) => p.modified && Boolean(p.legacy) === legacy);
   const scope = pool.filter((p) => Boolean(p.legacy) === legacy && Boolean(p.modified) === modified);
@@ -241,7 +262,11 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
     /^\d{4}$/.test(requestedSitting)
       ? sittings.filter((key) => key.includes(requestedSitting)).sort((a, b) => compareArchiveSittings(a, b, "newest"))[0] ?? ""
       : "";
-  const variant = profile?.kind === "cambridge" && cambridgeGrade(oldTier) ? oldTier.split(/\s+·\s+/).slice(1).join(" · ") : oldTier;
+  const explicitTier = profile?.kind === "cambridge" && cambridgeGrade(oldTier) ? oldTier.split(/\s+·\s+/).slice(1).join(" · ") : oldTier;
+  const scopeForDefault = available.filter(p => (!group || archivePaperGroup(p, storageKey) === group) &&
+    (!year || archiveSittingKey(p) === year));
+  const variant = !params.has("tier") && defaults?.tier && scopeForDefault.some(p => archiveTier(p, profile) === defaults.tier)
+    ? defaults.tier : explicitTier;
   return {
     legacy,
     modified,
@@ -258,14 +283,14 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
   };
 }
 
-export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, family, filters }: ArchiveSelection, defaultLegacy = false, defaultFamily?: ArchiveFamily): URL {
+export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, family, filters }: ArchiveSelection, defaultLegacy = false, defaultFamily?: ArchiveFamily, keep: StudySubjectDefaults | "portable" = {}): URL {
   const next = new URL(url);
   const changes: Record<string, string> = {
-    format: family && family !== defaultFamily ? family : "",
+    format: family && (family !== defaultFamily || keep === "portable" || keep.format) ? family : "",
     spec: legacy ? "legacy" : defaultLegacy ? "current" : "",
     modified: modified ? "1" : "",
     view: groupBy === "group" ? "paper" : "",
-    tier: filters.variant,
+    tier: filters.variant || (keep === "portable" || keep.tier ? "all" : ""),
     paper: filters.group,
     year: "",
     session: filters.year,

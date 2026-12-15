@@ -9,6 +9,8 @@ import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { activityOverview, activityYear, dayKey, formatStudyTime } from "@/lib/hubActivity";
 import { mistakeIsDue, studyResumeHref, type StudySubject } from "@/lib/studyWorkspace";
 import { addStudySubject, useStudy } from "@/components/study/studyStorage";
+import { SubjectDefaultsDialog } from "@/components/study/SubjectDefaultFields";
+import { hasSubjectDefaultOptions, type StudySubjectDefaults } from "@/lib/studySubjectDefaults";
 import { StudySubjectPicker } from "@/components/study/StudySubjectPicker";
 import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
@@ -182,6 +184,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const now = browserTime ?? serverTime;
   const [message, setMessage] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [accountPin, setAccountPin] = useState<StudySubject>();
   useEffect(() => {
     const sync = () => setNow(Date.now());
     const frame = requestAnimationFrame(sync);
@@ -192,6 +195,12 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const subjects = Array.from(new Map([...workspace.subjects, ...accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path))].map(s => [s.path,s])).values());
   const paperProgress = useSubjectPaperProgress(subjects);
   const availability = useCourseAvailability(subjects);
+  const accountPinOptions = accountPin && availability[accountPin.path]?.defaultOptions;
+  function pinAccountSubject(subject: StudySubject, defaults?: StudySubjectDefaults) {
+    const ok = addStudySubject(defaults ? { ...subject, defaults } : subject);
+    setMessage(ok ? `${subject.name} pinned.` : "Couldn’t save this subject.");
+    return ok;
+  }
   const planned = subjects.map(s => ({ key:s.path, label:`${s.name} · ${s.board}` }));
   const today = browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now);
   const due = workspace.mistakes.filter(m => mistakeIsDue(m, now)).length;
@@ -270,7 +279,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
             <HHeading title="My Subjects" description="Pin subjects from any qualification and pick up where you left off." />
             {accountSubjects.length > 0 && <section className="hub-card mb-4 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">From your account setup</h3>{accountChangeAt ? <span className="text-xs text-secondary">Editable from {new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeZone:"Europe/London"}).format(accountChangeAt)}</span> : <Link className="hub-link" href="/onboarding">Edit account choices</Link>}</div><p className="mt-1 text-sm text-secondary">Account choices appear in the Hub. Pin any of them to keep them in your browser’s My Subjects list as well.</p>
-              <div className="mt-3 flex flex-wrap gap-2">{accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path)).map(s => <button key={s.path} type="button" className="hub-soft" onClick={() => setMessage(addStudySubject(s) ? `${s.name} pinned.` : "Couldn’t save this subject.")}><Plus className="size-3.5" aria-hidden="true" />{s.name} · {s.board}</button>)}</div><p role="status" className="mt-2 text-xs text-secondary">{message}</p>
+              <div className="mt-3 flex flex-wrap gap-2">{accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path)).map(s => <button key={s.path} type="button" className="hub-soft" onClick={() => hasSubjectDefaultOptions(availability[s.path]?.defaultOptions) ? setAccountPin(s) : pinAccountSubject(s)}><Plus className="size-3.5" aria-hidden="true" />{s.name} · {s.board}</button>)}</div><p role="status" className="mt-2 text-xs text-secondary">{message}</p>
             </section>}
             <MySubjects embedded />
           </>}
@@ -309,6 +318,8 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
         </>}
       </div>
     </div>
+    {accountPin && accountPinOptions && <SubjectDefaultsDialog key={accountPin.path} subject={accountPin} options={accountPinOptions}
+      onClose={() => setAccountPin(undefined)} onSave={defaults => pinAccountSubject(accountPin, defaults)} />}
     {pickerOpen && <StudySubjectPicker saved={subjects} onClose={() => setPickerOpen(false)} onAdd={() => setPickerOpen(false)} />}
   </div>;
 }

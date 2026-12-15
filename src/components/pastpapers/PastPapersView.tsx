@@ -1,5 +1,7 @@
 "use client";
 
+import { studyDataChanged } from "@/lib/accountStudyScope";
+
 import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Link2, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -10,7 +12,7 @@ import { PaperReviewDialog } from "@/components/study/PaperReviewDialog";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { TimedPaperSession } from "./TimedPaperSession";
-import { recordStudyVisit } from "@/components/study/studyStorage";
+import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
 import { nextArchivePaper } from "@/lib/nextArchivePaper";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
@@ -175,9 +177,12 @@ export function PastPapersView({
 
   useEffect(() => {
     if (!pilot || !archivePapers) return;
+    let defaultsSignature = "";
     function loadFilters() {
       if (!archivePapers) return;
-      const selection = readArchiveSelection(new URLSearchParams(window.location.search), archivePapers, storageKey, familyProfile);
+      const defaults = readPinnedSubjectDefaults("/" + storageKey);
+      defaultsSignature = JSON.stringify(defaults) ?? "";
+      const selection = readArchiveSelection(new URLSearchParams(window.location.search), archivePapers, storageKey, familyProfile, defaults);
       setFilters(selection.filters);
       setGroupBy(selection.groupBy);
       setLegacy(selection.legacy);
@@ -185,19 +190,33 @@ export function PastPapersView({
       setShowModified(selection.modified);
       setLocationReady(true);
     }
+    function handleStudyChange() {
+      const next = JSON.stringify(readPinnedSubjectDefaults("/" + storageKey)) ?? "";
+      if (next !== defaultsSignature) loadFilters();
+    }
     loadFilters();
     window.addEventListener("popstate", loadFilters);
-    return () => window.removeEventListener("popstate", loadFilters);
+    window.addEventListener(studyDataChanged, handleStudyChange);
+    return () => {
+      window.removeEventListener("popstate", loadFilters);
+      window.removeEventListener(studyDataChanged, handleStudyChange);
+    };
   }, [archivePapers, pilot, storageKey, familyProfile]);
 
   useEffect(() => {
     if (!pilot || !locationReady) return;
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily);
-    if (next.href !== window.location.href) window.history.replaceState(null, "", next);
-  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, legacy, locationReady, pilot, showModified]);
+    const url = new URL(window.location.href);
+    const defaults = readPinnedSubjectDefaults("/" + storageKey);
+    const next = writeArchiveSelection(url, { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, defaults);
+    // Opening an archive with no explicit filter should not turn a personal
+    // default into a permanent override. A copied link still records it.
+    if (!url.searchParams.has("tier") && defaults?.tier === filters.variant) next.searchParams.delete("tier");
+    if (!url.searchParams.has("format") && defaults?.format === activeFamily) next.searchParams.delete("format");
+    if (next.href !== url.href) window.history.replaceState(null, "", next);
+  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, legacy, locationReady, pilot, showModified, storageKey]);
 
   async function copyFilterLink() {
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily);
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");
     next.searchParams.delete("attempt");
     try {
       await navigator.clipboard.writeText(next.href);

@@ -3,6 +3,7 @@ import { exactMistakeKey } from "@/lib/savedRevision";
 import { useSyncExternalStore } from "react";
 import { EMPTY_STUDY, nextReview, officialPaperLink, parseStudy, studyLink, type Mistake, type StudySubject, type StudyWorkspace } from "@/lib/studyWorkspace";
 
+import { cleanSubjectDefaults, type StudySubjectDefaults } from "@/lib/studySubjectDefaults";
 import { scopedStudyKey, studyDataKey, studyDataChanged } from "@/lib/accountStudyScope";
 const eventName = studyDataChanged;
 let lastRaw: string | null = null;
@@ -44,9 +45,21 @@ function change(update: (current: StudyWorkspace) => StudyWorkspace): boolean {
 
 export function addStudySubject(subject: StudySubject) {
   const current = read();
-  if (current.subjects.some(item => item.path === subject.path)) return true;
+  if (current.subjects.some(item => item.path === subject.path)) {
+    return subject.defaults ? updateStudySubjectDefaults(subject.path, subject.defaults) : true;
+  }
   if (current.subjects.length >= 48) return false;
   return change(state => ({ ...state, subjects: [subject, ...state.subjects] }));
+}
+
+export function readPinnedSubjectDefaults(path: string) {
+  return read().subjects.find(item => item.path === path)?.defaults;
+}
+
+export function updateStudySubjectDefaults(path: string, defaults?: StudySubjectDefaults) {
+  if (!read().subjects.some(item => item.path === path)) return false;
+  const cleaned = cleanSubjectDefaults(defaults);
+  return change(s => ({ ...s, subjects: s.subjects.map(item => item.path === path ? { ...item, defaults: cleaned } : item) }));
 }
 
 export function toggleStudySubject(subject: StudySubject) {

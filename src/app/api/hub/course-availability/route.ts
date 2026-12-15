@@ -1,4 +1,5 @@
 import { getCourseOverview } from "@/lib/courseOverview";
+import { archiveDefaultOptions } from "@/lib/paperPractice";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { hasIndexedQuestions } from "@/lib/questionBankIndexed";
 import { getQuestionBankPilot } from "@/lib/questionBankPilot";
@@ -23,6 +24,7 @@ export async function GET(request: NextRequest) {
       getDisplayPastPapers(level, slug, board), getDisplayTopicalQuestions(level, slug, board),
     ]);
     available[path] = {
+      defaultOptions: archiveDefaultOptions(path.slice(1), archive?.papers ?? []),
       papers: !!archive?.papers.some(p => Boolean(p.questionPaper?.trim())),
       bank: hasIndexedQuestions(level, slug, board) || getQuestionBankPilot(level, slug, board).length > 0 ||
         getRolloutQuestionRefs(level, slug, board).length > 0 || onlyTopicalSource(questions, "past-paper").topics.length > 0,

@@ -1,3 +1,4 @@
+import type { SubjectDefaultOptions } from "./studySubjectDefaults";
 import { levelLabels, type Level } from "./subjects";
 
 export type CoursePickerBoard = { code: string; name: string; specifications: { code: string; name: string }[] };
@@ -19,7 +20,7 @@ export function matchingPickerBoards(subject: CoursePickerSubject, query: string
   });
 }
 
-export type HubCourseAvailability = { papers: boolean; bank: boolean; practice: boolean; flashcards: boolean; overview: boolean; specification: boolean };
+export type HubCourseAvailability = { papers: boolean; bank: boolean; practice: boolean; flashcards: boolean; overview: boolean; specification: boolean; defaultOptions?: SubjectDefaultOptions };
 export type HubCourseAvailabilityMap = Record<string, HubCourseAvailability>;
 
 export function courseAvailabilityLabel(course?: HubCourseAvailability): string {

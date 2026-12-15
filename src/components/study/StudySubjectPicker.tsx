@@ -3,6 +3,9 @@
 import { BookmarkPlus, Check, Search, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { matchingPickerBoards, type CoursePickerSubject } from "@/lib/studyCoursePicker";
+import { cleanSubjectDefaults, hasSubjectDefaultOptions, type StudySubjectDefaults } from "@/lib/studySubjectDefaults";
+import { SubjectDefaultFields } from "./SubjectDefaultFields";
+import { useSubjectDefaultOptions } from "./subjectDefaultOptions";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
   allSubjectsForLevel, examBoardsFor, levelLabels, OTHER_SUBJECTS_LABEL,
@@ -23,6 +26,7 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
   const [chosen, setChosen] = useState("");
   const [boardCode, setBoardCode] = useState("");
   const [message, setMessage] = useState("");
+  const [defaultsChoice, setDefaultsChoice] = useState<{ path: string; value?: StudySubjectDefaults }>();
   const [filterLevel, setFilterLevel] = useState<Level | "">(level ?? "");
   const [catalogue, setCatalogue] = useState<CoursePickerSubject[]>();
   const [metadataUnavailable, setMetadataUnavailable] = useState(false);
@@ -54,6 +58,8 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
     ? { path: `/${subject.level}/${subject.slug}/${board.code}`, name: subject.label, level: levelLabels[subject.level], board: board.name }
     : undefined;
   const alreadySaved = !!selection && saved.some(item => item.path === selection.path);
+  const { options: defaultOptions, pending: defaultsPending, failed: defaultsFailed } = useSubjectDefaultOptions(selection?.path);
+  const chosenDefaults = defaultsChoice?.path === selection?.path ? defaultsChoice?.value : undefined;
 
   useEffect(() => {
     const element = dialog.current;
@@ -133,23 +139,34 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
             ) : <p className="text-sm text-secondary">Choose a subject to see its options.</p>}
           </section>
         </div>
+        {selection && !alreadySaved && defaultOptions && hasSubjectDefaultOptions(defaultOptions) && <div className="mt-4 rounded-xl border border-[var(--surface-border)] p-3">
+          <SubjectDefaultFields options={defaultOptions} value={chosenDefaults} onChange={value => setDefaultsChoice({ path: selection.path, value })} />
+          <p className="mt-2 text-xs text-secondary">This sets your starting filters. Change the default later in My Subjects, or switch filters for a one-off.</p>
+        </div>}
+        {selection && !alreadySaved && defaultsPending && <p role="status" className="mt-3 text-xs text-secondary">Checking whether this course has tier or format options…</p>}
+        {selection && !alreadySaved && defaultsFailed && <p role="status" className="mt-3 text-xs text-secondary">Couldn’t load the default options. You can still add the subject and edit it later.</p>}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--surface-border)] pt-4">
           <div className="min-w-0 flex-1 text-sm">
             {selection && board && <><p className="font-semibold">{selection.name} · {selection.level} · {selection.board}</p>
               {board.specifications.length > 0
                 ? <ul className="mt-1 space-y-0.5 text-xs text-secondary">{board.specifications.map(spec => <li key={spec.code}>{spec.code} · {spec.name}</li>)}</ul>
                 : <p className="mt-1 text-xs text-secondary">No specification code listed for this course.</p>}
-              {board.specifications.length > 1 && <p className="mt-1 text-xs text-secondary">This saves the shared course page. Choose your specification there.</p>}
+              {board.specifications.length > 1 && <p className="mt-1 text-xs text-secondary">Both specifications stay available on the shared course page.</p>}
             </>}
             <p role="status" className="text-xs text-secondary">{message}</p>
           </div>
-          <button type="button" disabled={!selection || alreadySaved}
+          <button type="button" disabled={!selection || alreadySaved || defaultsPending}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent/40 bg-accent/15 px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
             onClick={() => {
-              if (!selection || alreadySaved) return;
-              if (addStudySubject(selection)) {
+              if (!selection || alreadySaved || defaultsPending) return;
+              const defaults = cleanSubjectDefaults({
+                tier: defaultOptions?.tiers.find(t => t === chosenDefaults?.tier),
+                format: defaultOptions?.formats.find(f => f === chosenDefaults?.format),
+              });
+              const pinned = defaults ? { ...selection, defaults } : selection;
+              if (addStudySubject(pinned)) {
                 setMessage(selection.name + " added to My Subjects.");
-                onAdd(selection);
+                onAdd(pinned);
               } else {
                 setMessage("Couldn’t add this subject. Check browser storage or remove a saved subject if you’ve reached the limit.");
               }
