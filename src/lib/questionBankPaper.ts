@@ -17,6 +17,9 @@ const MINUTES: Record<string, number> = {
   "H420/01": 135, "H420/02": 135, "H420/03": 90, "H020/01": 90, "H020/02": 90,
   "9CH0/01": 105, "9CH0/02": 105, "9CH0/03": 150, "8CH0/01": 90, "8CH0/02": 90,
   "H640/01": 120, "H640/02": 120, "H640/03": 96, "H630/01": 90, "H630/02": 90,
+  "Y420/01": 160, "Y421/01": 135, "Y422/01": 135, "Y431/01": 75, "Y432/01": 75, "Y433/01": 75,
+  "Y434/01": 75, "Y435/01": 75, "Y436/01": 105, "Y410/01": 75, "Y411/01": 75, "Y412/01": 75,
+  "Y413/01": 75, "Y414/01": 75, "Y415/01": 75, "Y416/01": 75,
 };
 export const MINUTES_PER_MARK = 1.35;
 // Spec modules each component examines (OCR Biology A): Paper 1 modules 1, 2, 3 and 5;
@@ -31,6 +34,9 @@ const MODULES: Record<string, string[]> = {
   "8CH0/01": ["1", "2", "3", "4", "5"], "8CH0/02": ["2", "5", "6", "7", "8", "9", "10"],
   // MEI Maths: 1 pure, 2 mechanics, 3 statistics.
   "H640/01": ["1", "2"], "H640/02": ["1", "3"], "H640/03": ["1"], "H630/01": ["1", "2"], "H630/02": ["1", "3"],
+  // MEI Further Maths: each component is its own group (Y415 and Y416, withdrawn, have none).
+  ...Object.fromEntries(["Y420", "Y421", "Y422", "Y431", "Y432", "Y433", "Y434", "Y435", "Y436",
+    "Y410", "Y411", "Y412", "Y413", "Y414"].map(c => [`${c}/01`, [c]])),
 };
 
 /** A spec topic a paper can be built from: its leaf codes are what questions are tagged with. */

@@ -207,7 +207,8 @@ function topicIndex(outline: BankOutline | undefined) {
       const ids = [...chain, topic.id];
       const year = topic.year ?? inherited;
       if (topic.displayNumber) {
-        above.set(topic.displayNumber, ids);
+        // A code can sit in several groups (MEI Further Maths components share topics): count it in each.
+        above.set(topic.displayNumber, [...(above.get(topic.displayNumber) ?? []), ...ids]);
         if (year) years.set(topic.displayNumber, year);
       }
       topic.children?.forEach(child => visit(child, ids, year));

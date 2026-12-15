@@ -30,7 +30,10 @@ function topicsName(picked: PaperTopic[], all: PaperTopic[], unit: string) {
     return of.every(t => picked.includes(t));
   });
   const rest = picked.filter(t => !modules.includes(t.module));
-  const named = modules.length ? (modules.length === 1 ? `${unit} ${modules[0]}` : `${unit}s ${list(modules)}`) : "";
+  // Further Maths groups are components, named by their own titles ("Y420 · Core pure").
+  const named = !modules.length ? "" : unit === "Component"
+    ? list(modules.map(m => all.find(t => t.module === m)!.moduleTitle))
+    : modules.length === 1 ? `${unit} ${modules[0]}` : `${unit}s ${list(modules)}`;
   if (!rest.length) return named;
   const topicsPart = topicsPhrase(rest.map(t => t.number));
   return named ? `${named} and ${topicsPart.replace(/^Topic/, "topic")}` : topicsPart;
@@ -62,8 +65,10 @@ type Props = {
 export function MakePaperDialog({ open, close, subject, pool, rows, whole, filterInfo, topics, fixed, practise }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState<Mode>("filtered");
-  // OCR's science specs are built from modules; Maths and Edexcel name topics.
-  const unit = pool[0]?.boardName === "OCR" && !pool[0]?.subjectName?.startsWith("Mathematics") ? "Module" : "Topic";
+  // OCR's science specs are built from modules; Maths and Edexcel name topics, MEI Further Maths components.
+  const subjectName = pool[0]?.subjectName ?? "";
+  const unit = subjectName.startsWith("Further Mathematics") ? "Component"
+    : pool[0]?.boardName === "OCR" && !subjectName.startsWith("Mathematics") ? "Module" : "Topic";
   const [component, setComponent] = useState("");
   const [fullTopics, setFullTopics] = useState<string[]>();
   const [customTopics, setCustomTopics] = useState<string[]>();
@@ -332,7 +337,7 @@ function TopicPicker({ unit, topics, rows, picked, set, note, reset }: {
             <input type="checkbox" className="size-4" aria-label={name} checked={on === items.length}
               ref={el => { if (el) el.indeterminate = on > 0 && on < items.length; }}
               onClick={e => e.stopPropagation()} onChange={e => toggle(items.map(t => t.key), e.target.checked)} />
-            <span className={`min-w-0 flex-1 font-medium ${on ? "" : "text-secondary"}`}>{items[0].module && !new RegExp(`^${unit}`, "i").test(name) ? `${unit} ${items[0].module} · ` : ""}{name}</span>
+            <span className={`min-w-0 flex-1 font-medium ${on ? "" : "text-secondary"}`}>{items[0].module && !new RegExp(`^${unit}`, "i").test(name) && !name.startsWith(items[0].module) ? `${unit} ${items[0].module} · ` : ""}{name}</span>
             <span className="text-xs text-secondary">{on}/{items.length}</span>
             <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
