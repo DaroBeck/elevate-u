@@ -21,7 +21,7 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   if (canopyPreviewIssuer()) {
     const path=request.nextUrl.pathname;
     if (["/api/canopy", "/api/canopy/study", "/api/study-sync", "/api/staff-preview-session"].includes(path)) return NextResponse.next();
-    if (["/staff", "/staff/resource-coverage", staffAdminModePath, staffInboxPreviewPath].includes(path) || path.startsWith(staffInboxPreviewPath + "/")) {
+    if (["/staff", "/staff/resource-coverage", "/staff/resource-changes", staffAdminModePath, staffInboxPreviewPath].includes(path) || path.startsWith(staffInboxPreviewPath + "/")) {
       const headers=new Headers(request.headers);
       headers.set(staffInboxPreviewHeader,"1");
       return NextResponse.next({request:{headers}});

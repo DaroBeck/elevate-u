@@ -37,6 +37,24 @@ export default async function StaffOverviewPage() {
         . {role ? ROLE_DESCRIPTIONS[role] : ""}
       </p>
 
+      {adminView && (
+        <section aria-labelledby="admin-resources" className="mt-6 space-y-3">
+          <h2 id="admin-resources" className="font-bold text-foreground">Admin resource tools</h2>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              ["/staff/resource-reports", "Resource Inbox", "Triage reports and repair links."],
+              ["/staff/resource-coverage", "Resource Coverage", "Spot missing files on core courses."],
+              ["/staff/resource-changes", "Resource Changes", "Find recent fixes and reviewed reports."],
+            ].map(([href, label, detail]) => (
+              <Link key={href} href={href} className="rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-accent/60">
+                <span className="block font-semibold text-accent">{label} →</span>
+                <span className="mt-1 block text-sm text-secondary">{detail}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <section className="rounded-2xl border border-white/10 bg-white/5 p-5">
           <h2 className="font-bold text-foreground">What you can do</h2>
@@ -68,9 +86,6 @@ export default async function StaffOverviewPage() {
             >
               Manage past papers →
             </Link>
-            {adminView && <Link href="/staff/resource-reports" className="rounded-lg border border-white/10 px-4 py-3 text-sm font-medium text-foreground hover:border-accent/60 hover:bg-white/5 transition-colors">
-              Resource inbox →
-            </Link>}
             <Link
               href="/dashboard/staff/suggestions"
               className="rounded-lg border border-white/10 px-4 py-3 text-sm font-medium text-foreground hover:border-accent/60 hover:bg-white/5 transition-colors"

@@ -14,7 +14,7 @@ import { StaffContinueBar } from "./StaffContinueBar";
 const staffNavGroups: { heading: string | null; items: { href: string; label: string; adminOnly?: boolean }[] }[] = [
   {
     heading: null,
-    items: [{ href: "/staff", label: "Overview" }, { href: "/staff/resource-reports", label: "Resource inbox", adminOnly: true }, { href: "/staff/resource-coverage", label: "Resource coverage", adminOnly: true }],
+    items: [{ href: "/staff", label: "Overview" }, { href: "/staff/resource-reports", label: "Resource inbox", adminOnly: true }, { href: "/staff/resource-coverage", label: "Resource coverage", adminOnly: true }, { href: "/staff/resource-changes", label: "Resource Changes", adminOnly: true }],
   },
   {
     heading: "Subject content",
