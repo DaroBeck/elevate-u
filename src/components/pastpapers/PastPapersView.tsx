@@ -738,7 +738,7 @@ function PaperTable({
   // Compact widths keep the text, forms and checkboxes usable in every cell.
   // Larger module/variant catalogues use the same cards with sitting headings.
   const matrix = columns.length > 0;
-  const card = (paper: PastPaper, showYear: boolean, column?: string) => {
+  const card = (paper: PastPaper, showYear: boolean, column?: string, distinguish = false) => {
     const key = pastPaperKey(paper);
     return <PaperRow
       key={key}
@@ -747,6 +747,7 @@ function PaperTable({
       onToggleDone={done => onToggleDone(paper, done)}
       showYear={showYear}
       column={column}
+      distinguish={distinguish}
       showQualification={showQualifications}
       value={scores[key] ?? ""}
       dirty={(scores[key] ?? "") !== (saved[key] ?? "")}
@@ -791,7 +792,9 @@ function PaperTable({
                 const items = buckets.get(column);
                 return items?.length
                   ? <td key={column} role="cell" className="block min-w-0 px-2 py-1.5 last:pb-2 lg:table-cell lg:px-1.5 lg:py-2">
-                      <ul className="space-y-1.5">{items.map(paper => card(paper, false, column))}</ul>
+                      <ul className="space-y-1.5">{items.map(paper => card(paper, false, column, items.some(other =>
+                        other !== paper && paperCellTitle(other.title, column) === paperCellTitle(paper.title, column) &&
+                        other.variant === paper.variant && other.modificationLabel === paper.modificationLabel && other.code !== paper.code)))}</ul>
                     </td>
                   : <td key={column} role="cell" className="hidden px-3 py-4 text-secondary/60 lg:table-cell">
                       <span aria-hidden="true">—</span><span className="sr-only">No {column} shown for {archiveYearLabel(heading)}</span>
@@ -820,13 +823,14 @@ function PaperTable({
 const action = "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
 
 function PaperRow({
-  paper, done, onToggleDone, showYear, showQualification, column, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
+  paper, done, onToggleDone, showYear, showQualification, column, distinguish, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
 }: {
   paper: PastPaper;
   done: boolean;
   onToggleDone: (done: boolean) => void;
   showYear: boolean;
   column?: string;
+  distinguish?: boolean;
   showQualification?: boolean;
   value: string;
   dirty: boolean;
@@ -851,7 +855,7 @@ function PaperRow({
   const metadata = [
     showQualification && paper.qualificationLevel ? (paper.qualificationLevel === "as-level" ? "AS Level" : "A Level") : null,
     showYear ? paper.session : null,
-    !column ? paper.code : null,
+    !column || distinguish ? paper.code : null,
     paper.variant?.toLowerCase() !== cellTitle.toLowerCase() ? paper.variant : undefined,
     paper.modified ? (paper.modificationLabel ?? "Modified format") : null,
     !column && onSit && paper.durationMinutes ? `${paper.durationMinutes} min` : null,
