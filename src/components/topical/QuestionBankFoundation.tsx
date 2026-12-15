@@ -25,6 +25,7 @@ const control = `min-h-10 rounded-xl border ${line} bg-primary-light px-2.5 py-1
 const fieldLabel = `shrink-0 ${styles.fieldLabel}`;
 const skillNames: Record<string, string> = {
   calculation: "Calculations", practical: "Practicals", "data-interpretation": "Data and graphs", "source-analysis": "Source analysis",
+  proof: "Proof", modelling: "Modelling",
 };
 
 /** A sitting's exam year ("June 2024"); undated sets (sample, practice papers) sort after every dated one. */

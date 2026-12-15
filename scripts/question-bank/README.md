@@ -106,3 +106,29 @@ draws round each page, wherever it sits, and adds "|frame" to their image keys.
 Topics are ElevateU's own subdivisions of the specification's topics and
 sections (`edexcel_chemistry_topics.py`, which writes their titles to
 `src/lib/questionBankChemistry.ts`), limited to the topics each paper assesses.
+
+## OCR A Level Mathematics B (MEI) (H640/H630)
+
+Same steps, with prefix `qbank/ocr-mei-maths` and data file
+`src/lib/questionBankData/ocr-mei-maths.json`:
+
+```
+python3 build_mei_maths.py math/papers.json math/parts.json
+PAPERS=math/papers.json python3 render_crops.py math/parts.json math/img qbank/ocr-mei-maths
+python3 upload_crops.py math/img qbank/ocr-mei-maths --skip-existing
+python3 export_bank.py math/parts.json math/papers.json qbank/ocr-mei-maths \
+  ../../src/lib/questionBankData/ocr-mei-maths.json ../../public/question-bank/examiner
+```
+
+Papers split with `ocr_split.py`, as Biology does. Some covers print no total
+(`TOTALS` gives it). In MEI mark schemes "(x)" is always f(x), never a part,
+and a few row labels misread in older schemes are folded into the part of the
+same question they belong to (`reconcile`). Paper 3's comprehension section
+(the questions on the insert's article) is left out: it stands on its own
+article, so only the paper's 60 pure-maths marks are in the bank.
+
+Topics are ElevateU's own subdivisions of the specification's sections
+(P1 to P11 pure, M1 to M7 mechanics, S1 to S5 statistics) in
+`mei_maths_topics.py`, which writes their titles to
+`src/lib/questionBankMaths.ts`. A part with no topic word of its own takes the
+topic of its question's other parts; the rest are listed in `TOPIC_OVERRIDES`.

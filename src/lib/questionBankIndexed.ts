@@ -3,6 +3,7 @@ import type { BankDifficulty } from "./questionBankMarks";
 import mirrorBase from "./paperArchives/mirror/base.json";
 import edexcelChemistry from "./questionBankData/edexcel-chemistry.json";
 import ocrBiologyA from "./questionBankData/ocr-biology-a.json";
+import ocrMeiMaths from "./questionBankData/ocr-mei-maths.json";
 
 // Past-paper questions split into parts, with crops of the question and its
 // mark-scheme rows (scripts/question-bank). Topic tags, difficulty and skills
@@ -17,12 +18,14 @@ type IndexedRoute = { prefix: string; papers: Paper[]; parts: Part[] };
 const indexed: Record<string, IndexedRoute> = {
   ...(ocrBiologyA as unknown as Record<string, IndexedRoute>),
   ...(edexcelChemistry as unknown as Record<string, IndexedRoute>),
+  ...(ocrMeiMaths as unknown as Record<string, IndexedRoute>),
 };
 const base = (mirrorBase as { base: string }).base.replace(/\/+$/, "");
 // Keyed by subject and board slug.
 const boards: Record<string, { board: string; subject: string }> = {
   "biology/ocr-a": { board: "OCR", subject: "Biology A" },
   "chemistry/edexcel": { board: "Pearson Edexcel", subject: "Chemistry" },
+  "mathematics/ocr-b": { board: "OCR", subject: "Mathematics B (MEI)" },
 };
 const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 

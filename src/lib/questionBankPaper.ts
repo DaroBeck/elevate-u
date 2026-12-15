@@ -10,10 +10,13 @@ export const emptyTypeCounts: PaperTypeCounts = { mcq: 0, one: 0, short: 0, medi
 
 // Exam time per component. OCR Biology A: A level Papers 1 and 2 are 2 h 15 min,
 // Paper 3 and both AS papers 1 h 30 min. Edexcel Chemistry: A level Papers 1 and 2
-// are 1 h 45 min, Paper 3 2 h 30 min, both AS papers 1 h 30 min.
+// are 1 h 45 min, Paper 3 2 h 30 min, both AS papers 1 h 30 min. MEI Maths: A level
+// papers 2 h, AS papers 1 h 30 min; the bank holds only Paper 3's 60 pure marks (of 75),
+// so its time is scaled to match.
 const MINUTES: Record<string, number> = {
   "H420/01": 135, "H420/02": 135, "H420/03": 90, "H020/01": 90, "H020/02": 90,
   "9CH0/01": 105, "9CH0/02": 105, "9CH0/03": 150, "8CH0/01": 90, "8CH0/02": 90,
+  "H640/01": 120, "H640/02": 120, "H640/03": 96, "H630/01": 90, "H630/02": 90,
 };
 export const MINUTES_PER_MARK = 1.35;
 // Spec modules each component examines (OCR Biology A): Paper 1 modules 1, 2, 3 and 5;
@@ -26,6 +29,8 @@ const MODULES: Record<string, string[]> = {
   "9CH0/02": ["2", "3", "5", "6", "7", "9", "16", "17", "18", "19"],
   "9CH0/03": Array.from({ length: 19 }, (_, i) => String(i + 1)),
   "8CH0/01": ["1", "2", "3", "4", "5"], "8CH0/02": ["2", "5", "6", "7", "8", "9", "10"],
+  // MEI Maths: 1 pure, 2 mechanics, 3 statistics.
+  "H640/01": ["1", "2"], "H640/02": ["1", "3"], "H640/03": ["1"], "H630/01": ["1", "2"], "H630/02": ["1", "3"],
 };
 
 /** A spec topic a paper can be built from: its leaf codes are what questions are tagged with. */
