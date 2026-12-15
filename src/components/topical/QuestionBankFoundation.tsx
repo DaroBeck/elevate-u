@@ -264,6 +264,21 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
 
   const displayOutlines = examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
+  // "?topic=2.1.5": the Student Hub's link to practise one topic. Select it, and open its group.
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("topic");
+    if (!code) return;
+    const find = (topics: readonly BankTopic[]): BankTopic | undefined => {
+      for (const t of topics) { const hit = t.displayNumber === code ? t : find(t.children ?? []); if (hit) return hit; }
+    };
+    for (const o of outlines) for (const group of o.groups) {
+      const topic = find(group.topics);
+      if (!topic) continue;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
+      setSpec(o.id); setChosen(new Set(bankLeafIds(topic))); setOpenGroups([group.id]);
+      return;
+    }
+  }, [outlines]);
   const indexed = questionRefs.length > 0;
   const pictured = questionRefs.some(q => q.images);
   const labelsForFormat: Record<string,string> = {
