@@ -861,6 +861,180 @@ const enrichment = {
       "Multiply compatible matrices in the stated order",
       "Use the product to represent successive transformations and check the order"
     ]
+  },
+  "gcse/mathematics/aqa": {
+    "[\"aqa-8300\",\"1\",\"1~structure-and-calculation:1\"]": [
+      "Use prime factorisation to determine HCF and LCM",
+      "Compare values written in standard form"
+    ],
+    "[\"aqa-8300\",\"1\",\"1~fractions-decimals-and-percentages:2\"]": [
+      "Convert a terminating decimal into a simplified fraction",
+      "Calculate the original price before a percentage increase"
+    ],
+    "[\"aqa-8300\",\"1\",\"1~measures-and-accuracy:3\"]": [
+      "Write an error interval for a measurement rounded to a stated precision",
+      "Compare maximum and minimum possible values for a rounded measurement"
+    ],
+    "[\"aqa-8300\",\"2\",\"2~notation-vocabulary-and-manipulation:1\"]": [
+      "Factorise a quadratic and expand to check the result",
+      "Make a different variable the subject of a formula"
+    ],
+    "[\"aqa-8300\",\"2\",\"2~graphs:2\"]": [
+      "Find the gradient and intercept from two points on a line",
+      "Interpret gradient and area in a distance or velocity graph as appropriate"
+    ],
+    "[\"aqa-8300\",\"2\",\"2~solving-equations-and-inequalities:3\"]": [
+      "Solve simultaneous linear equations and explain the point of intersection",
+      "Represent a linear inequality on a number line"
+    ],
+    "[\"aqa-8300\",\"2\",\"2~sequences:4\"]": [
+      "Find and use the nth term of a linear sequence",
+      "Test whether a value belongs to a stated sequence"
+    ],
+    "[\"aqa-8300\",\"3\",\"3~ratio-and-scale:1\"]": [
+      "Divide a quantity in a given ratio",
+      "Convert between dimensions on a scale drawing and real distances"
+    ],
+    "[\"aqa-8300\",\"3\",\"3~proportion-and-change:2\"]": [
+      "Construct a direct proportion equation from a pair of values",
+      "Calculate compound percentage change over several periods"
+    ],
+    "[\"aqa-8300\",\"4\",\"4~properties-and-constructions:1\"]": [
+      "Use a perpendicular bisector to construct a region satisfying two constraints",
+      "Explain an angle calculation using named geometric facts"
+    ],
+    "[\"aqa-8300\",\"4\",\"4~mensuration-and-calculation:2\"]": [
+      "Choose between Pythagoras and trigonometry in a right-angled problem",
+      "Calculate an arc length or sector area from its fraction of a circle"
+    ],
+    "[\"aqa-8300\",\"4\",\"4~vectors:3\"]": [
+      "Describe a route as a sum of scaled vectors",
+      "Use vectors to justify that points are collinear"
+    ],
+    "[\"aqa-8300\",\"5\",\"5~probability-models:1\"]": [
+      "Compare experimental relative frequency with theoretical probability",
+      "Identify all outcomes in a systematic sample space"
+    ],
+    "[\"aqa-8300\",\"5\",\"5~combined-events:2\"]": [
+      "Complete a tree for dependent events and calculate a path probability",
+      "Use a Venn diagram to distinguish a union from an intersection"
+    ],
+    "[\"aqa-8300\",\"6\",\"6~collecting-and-displaying-data:1\"]": [
+      "Choose an appropriate graph for the data type",
+      "Explain why a particular sampling method may produce bias"
+    ],
+    "[\"aqa-8300\",\"6\",\"6~summarising-data:2\"]": [
+      "Compare two distributions using a measure of centre and spread",
+      "Estimate a mean from grouped frequencies and explain why it is an estimate"
+    ]
+  },
+  "gcse/business/aqa": {
+    "[\"aqa-8132\",\"1\",\"1~3.1.2:2\"]": [
+      "Compare sole trader and limited company ownership for a named business",
+      "Explain how limited liability affects an owner’s decision"
+    ],
+    "[\"aqa-8132\",\"1\",\"1~3.1.4:4\"]": [
+      "Explain a conflict between two stakeholder groups in a business decision",
+      "Judge which stakeholder is affected most using the case evidence"
+    ],
+    "[\"aqa-8132\",\"3\",\"3~3.3.1:1\"]": [
+      "Recommend job or flow production for a given product and market",
+      "Explain a possible benefit and risk of just-in-time stock control"
+    ],
+    "[\"aqa-8132\",\"3\",\"3~3.3.2:2\"]": [
+      "Compare suppliers on price, quality and reliability rather than price alone"
+    ],
+    "[\"aqa-8132\",\"3\",\"3~3.3.3:3\"]": [
+      "Distinguish quality control from quality assurance",
+      "Link poor quality to costs and repeat customers"
+    ],
+    "[\"aqa-8132\",\"4\",\"4~3.4.3:3\"]": [
+      "Compare a financial incentive with a non-financial way to motivate employees",
+      "Explain how motivation might affect productivity"
+    ],
+    "[\"aqa-8132\",\"4\",\"4~3.4.4:4\"]": [
+      "Compare on-the-job and off-the-job training for a specific role"
+    ],
+    "[\"aqa-8132\",\"5\",\"5~3.5.2:2\"]": [
+      "Identify a target segment and explain how it affects the marketing decision"
+    ],
+    "[\"aqa-8132\",\"5\",\"5~3.5.3:3\"]": [
+      "Compare primary and secondary research for a specific decision",
+      "Explain how an unrepresentative sample can distort a conclusion"
+    ],
+    "[\"aqa-8132\",\"6\",\"6~3.6.1:1\"]": [
+      "Choose a source of finance for a particular purpose and justify its suitability"
+    ],
+    "[\"aqa-8132\",\"6\",\"6~3.6.2:2\"]": [
+      "Calculate net cash flow and update the closing balance",
+      "Explain why a profitable business can still run short of cash"
+    ],
+    "[\"aqa-8132\",\"6\",\"6~3.6.3:3\"]": [
+      "Calculate contribution and identify the break-even output",
+      "Read the margin of safety from a break-even chart"
+    ],
+    "[\"aqa-8132\",\"6\",\"6~3.6.4:4\"]": [
+      "Calculate and interpret a profit margin from figures",
+      "Explain why two businesses with equal revenue can differ in profitability"
+    ]
+  },
+  "a-level/economics/aqa": {
+    "[\"aqa-7136\",\"specification-topics\",\"1\"]": [
+      "Use a production possibility diagram to illustrate opportunity cost",
+      "Distinguish positive claims from normative judgements"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"2\"]": [
+      "Explain how bounded rationality can lead to a decision that departs from the standard model",
+      "Compare a nudge with a financial incentive"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"3\"]": [
+      "Explain how a demand or supply shift changes equilibrium price and quantity",
+      "Use an elasticity estimate to predict the effect of a price change on total revenue"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"4\"]": [
+      "Calculate marginal cost from total cost and output data",
+      "Distinguish economies of scale from diminishing returns"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"5\"]": [
+      "Use a monopoly diagram to identify profit-maximising output and price",
+      "Explain why contestability depends on entry and exit barriers rather than a firm count alone"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"6\"]": [
+      "Explain why labour demand is derived demand",
+      "Compare a minimum wage in competitive and monopsonistic labour markets"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"7\"]": [
+      "Distinguish income from wealth in evidence about inequality",
+      "Compare measures of absolute and relative poverty"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"8\"]": [
+      "Draw a negative externality diagram and identify the welfare loss",
+      "Compare regulation and an indirect tax for the same market failure"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"9\"]": [
+      "Distinguish real GDP growth from nominal GDP growth",
+      "Explain a limitation of unemployment or inflation statistics"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"10\"]": [
+      "Trace how an injection can affect national income through the multiplier",
+      "Distinguish movement along aggregate demand from a shift of the curve"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"11\"]": [
+      "Compare the causes and policy implications of demand-pull and cost-push inflation",
+      "Explain why unemployment and inflation may move differently across the economic cycle"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"12\"]": [
+      "Trace how a policy interest-rate change can affect spending, investment and exchange rates",
+      "Explain how quantitative easing may influence bond yields"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"13\"]": [
+      "Distinguish a budget deficit from the national debt",
+      "Compare a fiscal stimulus with a supply-side response to weak growth"
+    ],
+    "[\"aqa-7136\",\"specification-topics\",\"14\"]": [
+      "Use opportunity-cost data to identify comparative advantage",
+      "Explain why a depreciation might initially worsen a trade balance"
+    ]
   }
 } satisfies Record<string, Record<string, readonly string[]>>;
 
