@@ -13,6 +13,8 @@ import json
 import re
 import sys
 
+import pymupdf
+
 import aqa_split
 import ocr_split
 from build_mei_maths import compile_topics, topic_scores
@@ -55,6 +57,17 @@ def science_skills(qtext, own):
     return out
 
 
+def geography_skills(qtext, own):
+    out = []
+    if re.search(r"\bcalculate\b|\bwork out\b|\bpercentage\b|\bmedian\b|\bmean\b|\binterquartile\b|\bhow many times\b|\bshow your working\b", own, re.I):
+        out.append("calculation")
+    if re.search(r"\b(?:Figure|Table)\s+\d|\bgrid reference\b|\bOS map\b|\bgraph\b|\bphotograph\b", qtext, re.I):
+        out.append("data-interpretation")
+    if re.search(r"\bfieldwork\b|\benquiry\b|\bdata collection\b|\bsampling\b", own, re.I):
+        out.append("practical")
+    return out
+
+
 def paper_number(code):
     """"1" for 8461/1H."""
     m = re.search(r"/(\d)", code)
@@ -66,7 +79,41 @@ BANKS = {
     "biology": {"topics": "aqa_biology_topics", "skills": science_skills},
     "chemistry": {"topics": "aqa_chemistry_topics", "skills": science_skills},
     "physics": {"topics": "aqa_physics_topics", "skills": science_skills},
+    "geography": {"topics": "aqa_geography_topics", "skills": geography_skills, "optional": True},
 }
+
+MARK_TOKEN = re.compile(r"\[\s*(\d{1,2})\s*marks?\s*\]", re.I)
+
+
+def mark_tokens(doc):
+    """Every "[n marks]" printed after the cover: a paper with optional questions prints no total for them all."""
+    return [int(m) for pno in range(1, doc.page_count) for m in MARK_TOKEN.findall(doc[pno].get_text())]
+
+
+BOOKLET_REF = re.compile(r"\bFigures?\s+(\d+)(?:\s*(?:,|and)\s*(\d+))?[^.?]{0,60}?\b(?:resources booklet|insert)\b", re.I)
+
+
+def booklet_labels(text):
+    """The figures a lead-in sends the reader to: "Study Figure 2 in the resources booklet"."""
+    return {n for m in BOOKLET_REF.finditer(text) for n in m.groups() if n}
+
+
+def booklet_pages(path, labels):
+    """Pages of a resources booklet (Geography Paper 3) holding the given figures:
+    "Figure 2" and "Figure 2 continued" each fill a page. (page, top, bottom) above the page's foot."""
+    if not labels:
+        return []
+    doc = pymupdf.open(path)
+    out = []
+    for pno in range(1, doc.page_count):
+        page = doc[pno]; H = page.rect.height
+        if not any(re.search(rf"(?m)^\s*Figure {l}(?:\s+continued)?\s*$", page.get_text()) for l in labels):
+            continue
+        boxes = [(b[1], b[3]) for b in page.get_text("blocks") if 0.05 * H < b[1] < 0.93 * H and not re.search(r"Turn over|Copyright|©|^\s*\d+\s*$", b[4])]
+        boxes += [(r.y0, r.y1) for img in page.get_images() for r in page.get_image_rects(img[0]) if r.height > 20]
+        if boxes:
+            out.append((pno, max(0.04 * H, min(t for t, _ in boxes) - 6), min(0.93 * H, max(b for _, b in boxes) + 6)))
+    return out
 
 # Questions AQA withdrew after the exam: no mark scheme, so not in the bank.
 WITHDRAWN = {
@@ -91,6 +138,20 @@ def build(subject, papers):
             total -= sum(x["marks"] for x in parts if x["q"] in gone)
             parts = [x for x in parts if x["q"] not in gone]
         got = sum(x["marks"] for x in parts)
+        if cfg.get("optional") and total is None and parts:
+            # optional questions: no printed total covers them all, so every "[n marks]" must be a part's
+            # and every part must have its scheme row (checked below, before the paper is kept)
+            toks = mark_tokens(doc)
+            for x in parts:     # "Either (hot deserts) … [9 marks] Or (cold environments) … [9 marks]": one is answered
+                own = ocr_split.part_text(doc, ocr_split.regions(doc, x["start"], x["end"]))
+                if re.search(r"\bEither\b.{0,200}\[\s*\d+\s*marks?\s*\].{0,40}\bOr\b", own, re.S | re.I) and x["marks"] % 2 == 0:
+                    x["marks"] //= 2
+                    toks.remove(x["marks"])
+            got = sum(x["marks"] for x in parts)
+            _, ms_refs = aqa_split.split_scheme(p["ms_file"], science=True)
+            refs = [x["ref"] for x in parts]
+            # a label can carry two prompts of a mark each (8035/2 June 2025 04.3), so marks are compared in sum
+            total = got if (sum(toks) == got and sorted(refs) == sorted(ms_refs)) else -1
         if not parts or got != total:
             skipped.append((p["code"], p["session"], got, total))
             print("skipped:", p["code"], p["session"], got, "of", total, file=sys.stderr)
@@ -109,6 +170,10 @@ def build(subject, papers):
             qp = [x for x in parts if x["q"] == q]
             qtexts[q] = ocr_split.part_text(doc, ocr_split.regions(doc, qp[0]["qStart"], qp[-1]["end"]))
         mine = []
+        figs, figs_q, figs_seen = set(), None, None
+        # where the paper sends the reader to the booklet: (page, y, figures), in reading order
+        leads = [((pno, b[1]), booklet_labels(b[4])) for pno in range(doc.page_count) for b in doc[pno].get_text("blocks")
+                 if p.get("insert_file") and booklet_labels(b[4])]
         for x in parts:
             own = ocr_split.regions(doc, x["start"], x["end"])
             stems = ocr_split.join_strips(
@@ -123,6 +188,22 @@ def build(subject, papers):
             scores = combine((topic_scores(own_text, allowed, paper_compiled), 1.6), (topic_scores(stem_text, allowed, paper_compiled), 0.6),
                              (topic_scores(ms_text, allowed, paper_compiled), 0.5), (topic_scores(qtexts[x["q"]], allowed, paper_compiled), 0.3))
             codes = overrides.get((p["code"], p["session"], x["ref"])) or pick(scores)
+            section = getattr(mod, "section_code", None)
+            fixed = section and section(p["code"], x["q"])
+            if fixed:                   # the paper's section names the topic (Geography Paper 3)
+                codes = [fixed] + [c for c in codes if c != fixed and not c.startswith(fixed.rsplit(".", 1)[0] + ".")][:1]
+            if p.get("insert_file"):
+                # a lead-in's "Study Figure 2 in the resources booklet" serves the parts after it, up to the
+                # next one; "use evidence from the resources booklet" (the whole booklet) adds no figure
+                if x["q"] != figs_q:
+                    figs, figs_q = set(), x["q"]
+                before = [labels for at, labels in leads if at <= tuple(x["start"])]
+                if before and before[-1] is not figs_seen:
+                    figs = figs_seen = before[-1]
+                figs = booklet_labels(own_text) or figs
+                booklet = booklet_pages(p["insert_file"], figs)
+            else:
+                booklet = []
             skills = cfg["skills"](stem_text + " " + own_text, own_text)
             row = {
                 "paperCode": p["code"], "session": p["session"], "year": p["year"], "route": p["route"],
@@ -132,10 +213,17 @@ def build(subject, papers):
                 "difficulty": difficulty(x["marks"], fmt, skills, ms_text, False),
                 "prompt": re.sub(r"^box\s+", "", aqa_split.MARKS.sub("", title_for(own_text))).strip(),
                 "stemRegions": [list(r) for r in stems], "ownRegions": [list(r) for r in own],
-                "schemeRegions": [list(r) for r in rows], "insertRegions": [],
+                "schemeRegions": [list(r) for r in rows], "insertRegions": [list(r) for r in booklet],
                 "text": own_text[:600],
             }
             mine.append(row)
+        skill_only = getattr(mod, "SKILL_PREFIX", None)
+        if skill_only:          # a part filed under skills alone (a median, a plot) also takes its question's topic
+            for r in mine:
+                if r["codes"] and all(c.startswith(skill_only) for c in r["codes"]):
+                    sib = [c for o in mine if o["q"] == r["q"] for c in o["codes"] if not c.startswith(skill_only)]
+                    if sib:
+                        r["codes"] = [max(sib, key=sib.count)] + r["codes"][:1]
         fallback = getattr(mod, "FALLBACK", None)
         for r in mine:          # a part with no keyword of its own takes its question's commonest topic
             if not r["codes"]:

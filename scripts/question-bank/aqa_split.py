@@ -20,7 +20,7 @@ import pymupdf
 import ocr_split
 
 MARKS = re.compile(r"\[\s*(\d{1,2})\s*marks?\s*(?:\]|$)", re.I)
-SCIENCE = re.compile(r"(\d)\s+(\d)(?:\s*\.?\s*(\d)(?:\s+(\d))?)?")          # "0 1" / "0 1 . 2" / "1 0 . 1 2"
+SCIENCE = re.compile(r"(\d)\s+(\d)(?:\s*\.?\s*(\d)(?:\s*(\d))?)?")          # "0 1" / "0 1 . 2" / "1 0 . 1 2" / "0 2 . 10"
 NUMBERED = re.compile(r"(\d{1,2})(?:\s*\(([a-h])\))?(?:\s*\(([ivx]+)\))?")   # "4", "4 (a)", "4(a)(i)"
 PART = re.compile(r"\(([a-h])\)(?:\s*\(([ivx]+)\))?|\(([ivx]+)\)")
 SKIP = re.compile(r"There are no questions printed on this page|Additional page, if required|"
@@ -77,11 +77,13 @@ def split_paper(path, first_page=1):
             continue
         W, H = page.rect.width, page.rect.height
         for t, (x0, y0, x1, y1), bold in spans(page):
-            if y0 < 0.06 * H or y0 > 0.915 * H:
+            if y0 < 0.06 * H or y0 > 0.93 * H:
                 continue
             mk = MARKS.search(t)
             if mk and x1 > 0.7 * W and re.search(r"marks?\s*\]?\s*$", t):     # "[1 mark" with its "]" drawn apart
                 events.append((pno, y0, y1, "m", int(mk.group(1))))
+                continue
+            if y0 > 0.915 * H:          # below the last line of text: only a mark (specimen 8035/2) sits this low
                 continue
             if not bold or x0 > 0.2 * W:
                 continue
@@ -303,6 +305,27 @@ def scheme_label(t, science=False):
 HEADER = re.compile(r"Q|Qu|Question|Questions?\s*number", re.I)
 
 
+def box_labels(page):
+    """Labels printed in two plain cells, "01" and "6" (Geography): (y0, y1, x0, "01.6");
+    a question with no parts has only its "03"."""
+    W, H = page.rect.width, page.rect.height
+    cells = [(t.strip(), b) for b in page.get_text("dict")["blocks"] for l in b.get("lines", [])
+             for sp in l["spans"] if (t := sp["text"]).strip() for b in [sp["bbox"]]]
+    out = []
+    for t, (x0, y0, x1, y1) in cells:
+        t = re.sub(r"^[a-z](?=\d\d$)", "", t)        # "s03": a stray letter typed into the cell (8035/3 November 2021)
+        if not (re.fullmatch(r"\d{1,2}", t) and x0 < 0.16 * W and 0.05 * H < y0 < 0.93 * H):
+            continue
+        # the part's cell, just right of the question's; "1     Credit statements…" when the row's text shares it (specimen 8035/3)
+        part = [m.group(1) for u, c in cells if x1 < c[0] < x1 + 0.1 * W and abs(c[1] - y0) < 3
+                for m in [re.fullmatch(r"(\d{1,2})(?:\s{3,}\S.*)?", u)] if m]
+        if not part and (len(t) == 1 or x0 >= 0.12 * W):
+            continue
+        t = t.zfill(2)                  # "5" for "05" beside its "2" (specimen 8035/1)
+        out.append((y0, y1, x0, f"{t}.{part[0]}" if part else t))
+    return out
+
+
 def split_scheme(path, science=None):
     """(doc, {ref: [(page, top, bottom)]}): each part's rows, across pages.
 
@@ -317,11 +340,16 @@ def split_scheme(path, science=None):
     top_q = 0
     if science is None:
         science = len(re.findall(r"(?m)^\s*0\d\s*\.\s*\d\s*$", "".join(pg.get_text() for pg in doc))) >= 3
+    boxed = sum(len([l for l in box_labels(pg) if "." in l[3]]) for pg in doc) >= 3
     for pno in range(doc.page_count):
         page = doc[pno]
         W, H = page.rect.width, page.rect.height
         labels, heads = [], []
-        for t, (x0, y0, x1, y1), bold in spans(page, join=False):
+        if boxed:
+            labels = box_labels(page)
+            for y0, y1, x0, ref in labels:
+                top_q = max(top_q, int(ref[:2]))
+        for t, (x0, y0, x1, y1), bold in ([] if boxed else spans(page, join=False)):
             if y0 < 0.05 * H or y0 > 0.93 * H or x0 > 0.16 * W:
                 continue
             s = t.strip()

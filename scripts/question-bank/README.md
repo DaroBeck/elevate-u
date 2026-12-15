@@ -209,3 +209,107 @@ which writes their titles and each component's outline to
 topics its component examines (`PAPER_TOPICS`); Greek letters in the papers'
 text come out garbled, so the mark scheme's words count too, read through
 NFKC (its maths-italic letters).
+
+## AQA GCSE Mathematics, Biology, Chemistry and Physics (8300, 8461, 8462, 8463)
+
+One build script for all four, named by subject, with prefixes
+`qbank/aqa-gcse-maths`, `-biology`, `-chemistry`, `-physics` and data files
+`src/lib/questionBankData/aqa-gcse-<subject>.json`:
+
+```
+python3 build_aqa.py maths maths/papers.json maths/parts.json
+QP_FRAME=1 PAPERS=maths/papers.json python3 render_crops.py maths/parts.json maths/img qbank/aqa-gcse-maths
+python3 upload_crops.py maths/img qbank/aqa-gcse-maths --skip-existing
+python3 export_bank.py maths/parts.json maths/papers.json qbank/aqa-gcse-maths \
+  ../../src/lib/questionBankData/aqa-gcse-maths.json ../../public/question-bank/examiner
+```
+
+Each paper's entry carries `label` ("Paper 1"), `tier` ("foundation" or
+"higher": a paper filter, not a second topic list) and `paperTitle`.
+
+`aqa_split.py` reads AQA's layout. Maths labels its questions "4" and parts
+"(a)", "(i)"; the sciences print "0 1 . 2" in boxes, which arrives as pieces
+("0 8" and ". 2", or "0", "4 . 1"), joined back by position. A part ends with
+"[2 marks]" at the right, printed after its instruction: it runs on over what
+follows (options, a table) to the first answer space (an "Answer" band, or
+writing lines) and, in the sciences, to a gap of more than 60pt. A lead-in for
+the next part ("Figure 8 shows…") between one part's answer space and the next
+label becomes that part's stem; so does an earlier lead-in of the question
+that shows the Figure or Table the part names. A paper's parts add up to its
+printed total ("There are N marks available" on specimens).
+
+Mark schemes are split by `aqa_split.split_scheme`: science labels are
+"03.1" (misprints "3.1", a bare "4", or "01.3" printed for "08.3" are read as
+the question they sit in). A scheme row ends at its last line, so it never
+runs into the next page's AQA notice about withdrawn questions. Withdrawn
+questions are left out (`WITHDRAWN`: 8461/1H June 2018 question 6, which has
+no scheme). 8462/2F June 2018 is published only as a scan: `"scan_file"` holds
+its OCR (`ocr_scan.py`), and `split_scanned` pairs each "[n marks]" with the
+scheme's next label, in order, as there are exactly as many of each.
+
+Maths topics are the specification's skills, numbered per strand ("N1.2",
+`aqa_maths_topics.py`, titles in `src/lib/questionBankFurtherMaths.ts`); the
+sciences use the specification's own numbers ("4.2.2.2",
+`aqa_biology_topics.py` etc.), limited to the topics each paper examines
+(`PAPER_TOPICS`), and every one of them is a leaf of the course's outline in
+`src/lib/questionBankSpecData/gcse.json`. Examiners' reports are read for
+"01.1" (bold) and "Question 3 (standard demand)" headings.
+
+## Pearson Edexcel A Level Mathematics (9MA0)
+
+```
+python3 build_edexcel_maths.py emaths/papers.json emaths/parts.json
+QP_FRAME=1 PAPERS=emaths/papers.json python3 render_crops.py emaths/parts.json emaths/img qbank/edexcel-maths
+python3 upload_crops.py emaths/img qbank/edexcel-maths --skip-existing
+python3 export_bank.py emaths/parts.json emaths/papers.json qbank/edexcel-maths \
+  ../../src/lib/questionBankData/edexcel-maths.json ../../public/question-bank/examiner
+```
+
+Paper 3 is published as two booklets, 9MA0/31 (statistics) and 9MA0/32
+(mechanics), except in 2018 (9MA0/3). Question papers go through
+`pearson_split.py` (numbers "1.", totals "(Total for Question 1 is 5 marks)",
+answer lines of underscores). A part marked once across its "(i)" and "(ii)"
+takes its parent's label ("2(a)"); a paper that numbers unusually ("13(i)",
+then "13(ii)(a)") is put right in `REF_FIXES`. The June 2019 Paper 3 booklets
+are scans: `"scan_file"` holds their OCR and every OCR span counts as bold.
+
+Mark schemes go through `pearson_maths_scheme.py`: each question's table
+("Question | Scheme | Marks | AOs", or "Qu 1", or "Question 10 (i)") with its
+labels in the Question column, closed by "(8 marks)", then its notes. A part's
+scheme is its rows and its own notes section ("(a)(i)", "1b"), or all the
+question's notes when they have no sections. A row running onto the next page
+resumes under the repeated header; notes printed between parts end where the
+table's next label appears.
+
+Topics are ElevateU's codes for the leaves of the 9MA0 outline (P1–P10 pure,
+S1–S5 statistics, M1–M4 mechanics, in `edexcel_maths_topics.py`, written into
+`src/lib/questionBankSpecData/a-level.json`), limited to the topics each paper
+examines.
+
+## AQA GCSE Geography (8035)
+
+```
+python3 build_aqa.py geography geog/papers.json geog/parts.json
+QP_FRAME=1 PAPERS=geog/papers.json python3 render_crops.py geog/parts.json geog/img qbank/aqa-gcse-geography
+python3 upload_crops.py geog/img qbank/aqa-gcse-geography --skip-existing
+python3 export_bank.py geog/parts.json geog/papers.json qbank/aqa-gcse-geography \
+  ../../src/lib/questionBankData/aqa-gcse-geography.json ../../public/question-bank/examiner
+```
+
+Papers 1 and 2 have optional questions, so no printed total covers every
+question: a paper is kept when its parts add up to every "[n marks]" printed
+in it and its labels are exactly the mark scheme's. An "Either … Or …" pair
+(two 9-mark choices under one label) counts once. Mark schemes print a label
+in two cells, "01" and "6" (`aqa_split.box_labels`).
+
+Paper 3's Section A (questions 1–3) is filed under Issue evaluation and
+Section B under Fieldwork. Where AQA publishes the pre-release resources
+booklet (`insert_file`; June 2025 and November 2020), each Section A part
+shows the booklet figure its lead-in names ("Study Figure 2 in the resources
+booklet"). The other years' booklets are not published (copyright), and the
+"inserts" of Papers 1 and 2 are only the OS map key, so they are not used.
+
+Topics are the specification's numbers (3.1.1.1 Natural hazards …), with
+ElevateU's 3.2.1a–d and 3.2.2a–d for the unnumbered key ideas of Urban issues
+and The changing economic world (`aqa_geography_topics.py`). A part filed only
+under a skill (3.4.x) also takes its question's topic.

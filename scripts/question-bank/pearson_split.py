@@ -16,7 +16,7 @@ ROMAN = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"}
 SKIP_PAGE = re.compile(r"BLANK PAGE|Periodic Table of Elements", re.I)
 PART = re.compile(r"\*?\s*\(([a-h])\)\*?(?=\s|$)")
 SUB = re.compile(r"\*?\s*\(([ivx]+)\)\*?(?=\s|$)")
-TOTAL = re.compile(r"\(Total\s+for\s+Question\s+(\d+)\s*=\s*(\d+)\s*marks?\)", re.I)
+TOTAL = re.compile(r"\(Total\s+for\s+Question\s+(\d+)\s*(?:=|is)\s*(\d+)\s*marks?\)", re.I)
 
 
 # Marks printed so faintly on a picture-only page that OCR cannot read them:
@@ -26,9 +26,12 @@ FAINT_MARKS = {
 }
 
 
-def page_spans(page):
+def page_spans(page, ocr=False):
     """The page's text spans, read by OCR when the page is only a picture
-    (a few reprinted pages are). OCR knows no bold: every span counts as bold."""
+    (a few reprinted pages are). OCR knows no bold: every span counts as bold.
+    ocr: the paper is a scan given a text layer (ocr_scan.py)."""
+    if ocr:
+        return [(t, b, True) for t, b, _ in _spans(page)], True
     spans = list(_spans(page))
     if spans or not page.get_images():
         return spans, False
@@ -42,10 +45,11 @@ def page_spans(page):
     return out, True
 
 
-def split_paper(path, faint=()):
+def split_paper(path, faint=(), ocr=False, run_on=True):
     """(doc, parts, paper total, {question: its printed total}).
 
-    faint: FAINT_MARKS entries for this paper."""
+    faint: FAINT_MARKS entries for this paper. run_on: a part runs on past its
+    marks (content_end); maths papers print the marks last, so need not."""
     doc = pymupdf.open(path)
     events, totals, closes = [], {}, []        # closes: "(Total for Question n = m marks)" lines
     total = None
@@ -55,14 +59,14 @@ def split_paper(path, faint=()):
     for pno in range(doc.page_count):
         page = doc[pno]
         text = page.get_text()
-        if (m := re.search(r"total mark for this paper is\s*(\d+)|TOTAL FOR PAPER\s*=\s*(\d+)", text, re.I)):
+        if (m := re.search(r"total mark for this (?:paper|section) is\s*(\d+)|TOTAL FOR (?:PAPER|STATISTICS|MECHANICS|SECTION [AB])\s*(?:=|IS)\s*(\d+)", text, re.I)):
             total = total or int(m.group(1) or m.group(2))
         if pno == 0 or (SKIP_PAGE.search(text) and "(Total for Question" not in text):
             continue
         H, W = page.rect.height, page.rect.width
-        spans, scanned = page_spans(page)
+        spans, scanned = page_spans(page, ocr)
         if dx is None:                         # older papers sit further right on the page
-            lefts = [b[0] for t, b, bold in spans if bold and re.fullmatch(r"\*?\d{1,2}", t)
+            lefts = [b[0] for t, b, bold in spans if bold and re.fullmatch(r"\*?\d{1,2}\.?", t)
                      and 0.05 * H < b[1] < 0.9 * H and b[0] < 0.2 * W]
             dx = min(lefts) - 43 if lefts else None
         for t, (x0, y0, x1, y1), bold in spans:
@@ -77,7 +81,7 @@ def split_paper(path, faint=()):
                     events.append((pno, y0 - 14, y0 - 12, "m", int(m.group(2))))
                     marked = True
                 continue
-            if bold and x0 < 0.095 * W and (m := re.fullmatch(r"\*?(\d{1,2})", t)):
+            if bold and x0 < 0.095 * W and (m := re.fullmatch(r"\*?(\d{1,2})\.?", t)):
                 if int(m.group(1)) == last_q + 1:
                     events.append((pno, y0, y1, "q", m.group(1)))
                     last_q, marked = int(m.group(1)), False
@@ -103,12 +107,12 @@ def split_paper(path, faint=()):
         events.append((pno, y, y + 1, "m", marks))
     bounds = sorted([(e[0], e[1]) for e in events if e[3] in "qai"] + closes)
     parts = assemble(events)
-    for x in parts:
+    for x in parts if run_on else ():
         x["end"] = content_end(doc, x["end"], next((b for b in bounds if b > tuple(x["end"])), None))
     return doc, parts, total, totals
 
 
-DOTS = re.compile(r"[.\s…\uf000-\uf8ff]*")
+DOTS = re.compile(r"[._\s…\uf000-\uf8ff]*")
 
 
 def content_end(doc, mark, bound):
