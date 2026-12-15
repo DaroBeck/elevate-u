@@ -100,6 +100,20 @@ def comments(path, pearson=False):
                         elif m:
                             current = ref_of(m)
                         continue
+                # AQA's science reports: "Question 1 (low demand)", then each part "01.1" in bold
+                first = next((sp for sp in line["spans"] if sp["text"].strip()), None)
+                if first and ("Bold" in first["font"] or first["flags"] & 16) and size >= body - 0.5 \
+                        and (m := re.match(r"(\d\d)\s*\.\s*(\d{1,2})(?=\s|$)", plain)) and m.end() <= len(first["text"].strip()) + 1:
+                    flush()
+                    current = f"{m.group(1)}.{int(m.group(2))}"
+                    rest = re.sub(r"^\s*(?:<[^>]+>)*\s*\d\d\s*\.\s*\d{1,2}\s*", "", text)
+                    if rest.strip():
+                        para.append(rest)          # the comment starts on the label's line
+                    continue
+                if (bold or size >= body + 0.9) and (m := re.match(r"Questions?\s+(\d{1,2})\s*\((?:[a-z ]*demand|[a-z ]*tier)[^)]*\)\s*$", plain, re.I)):
+                    flush()
+                    current = f"{int(m.group(1)):02d}"
+                    continue
                 if size >= body + 0.9 and (bold or size >= body + 2.5 or not pearson):   # a heading
                     flush()
                     m = HEADING.match(plain)

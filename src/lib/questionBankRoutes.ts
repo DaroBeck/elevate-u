@@ -10,6 +10,7 @@ export const questionBankRoutes = [
   { path: "/as-level/mathematics/ocr-b", name: "Mathematics B (MEI)", level: "AS Level", board: "OCR" },
   { path: "/a-level/further-mathematics/ocr-b", name: "Further Mathematics B (MEI)", level: "A Level", board: "OCR" },
   { path: "/as-level/further-mathematics/ocr-b", name: "Further Mathematics B (MEI)", level: "AS Level", board: "OCR" },
+  { path: "/gcse/mathematics/aqa", name: "Mathematics", level: "GCSE", board: "AQA" },
 ] as const;
 export type QuestionBankRoute = (typeof questionBankRoutes)[number];
 

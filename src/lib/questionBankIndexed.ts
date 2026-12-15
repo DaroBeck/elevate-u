@@ -1,6 +1,7 @@
 import type { BankImage, BankQuestionRef } from "./questionBankIndex";
 import type { BankDifficulty } from "./questionBankMarks";
 import mirrorBase from "./paperArchives/mirror/base.json";
+import aqaGcseMaths from "./questionBankData/aqa-gcse-maths.json";
 import edexcelChemistry from "./questionBankData/edexcel-chemistry.json";
 import ocrBiologyA from "./questionBankData/ocr-biology-a.json";
 import ocrMeiFurtherMaths from "./questionBankData/ocr-mei-further-maths.json";
@@ -9,7 +10,7 @@ import ocrMeiMaths from "./questionBankData/ocr-mei-maths.json";
 // Past-paper questions split into parts, with crops of the question and its
 // mark-scheme rows (scripts/question-bank). Topic tags, difficulty and skills
 // are ElevateU's own classification, not the exam board's.
-type Paper = { code: string; sitting: string; year: number; label: string; title: string; qp: string; ms: string; er?: string; erc?: string };
+type Paper = { code: string; sitting: string; year: number; label: string; title: string; qp: string; ms: string; er?: string; erc?: string; tier?: string };
 type Part = {
   p: number; ref: string; m: number; f: string; d: string; c: string[]; t: string;
   q: BankImage[]; st?: BankImage[]; ms?: BankImage[]; s?: string[]; a?: string; e?: string[]; ln?: 1;
@@ -21,6 +22,7 @@ const indexed: Record<string, IndexedRoute> = {
   ...(edexcelChemistry as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiFurtherMaths as unknown as Record<string, IndexedRoute>),
+  ...(aqaGcseMaths as unknown as Record<string, IndexedRoute>),
 };
 const base = (mirrorBase as { base: string }).base.replace(/\/+$/, "");
 // Keyed by subject and board slug.
@@ -29,6 +31,7 @@ const boards: Record<string, { board: string; subject: string }> = {
   "chemistry/edexcel": { board: "Pearson Edexcel", subject: "Chemistry" },
   "mathematics/ocr-b": { board: "OCR", subject: "Mathematics B (MEI)" },
   "further-mathematics/ocr-b": { board: "OCR", subject: "Further Mathematics B (MEI)" },
+  "mathematics/aqa": { board: "AQA", subject: "Mathematics" },
 };
 const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
@@ -55,7 +58,7 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
     return {
       id: [safe(route), paper.year, safe(paper.sitting), safe(paper.code), safe(part.ref)].join("-"),
       paperId: `:${paper.label}`, paperCode: paper.code, year: paper.year, sitting: paper.sitting,
-      qualLevel, paperLabel: paper.label, paperTitle: paper.title,
+      qualLevel, paperLabel: paper.label, paperTitle: paper.title, ...(paper.tier ? { tier: paper.tier } : {}),
       boardName: names?.board, subjectName: names?.subject,
       ref: part.ref, marks: part.m, difficulty: part.d as BankDifficulty,
       objective: letters?.length === part.m

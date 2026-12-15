@@ -88,11 +88,13 @@ def main(parts_path, papers_path, prefix, out_path, examiner_dir=None):
         if not any(x["qp"] == p["qp"] for x in parts):
             continue
         route = out.setdefault(p["route"], {"prefix": prefix, "papers": [], "parts": []})
-        label, title = LABELS[p["code"]]
+        # AQA and other boards' papers carry their label (the archive's paper group) and title
+        label, title = LABELS.get(p["code"]) or (p["label"], p.get("paperTitle") or p["label"])
         index[p["qp"]] = len(route["papers"])
         entry = {
             "code": p["code"], "sitting": p["session"], "year": p["year"], "label": label, "title": title,
             "qp": p["qp"], "ms": p["ms"], **({"er": p["er"]} if p.get("er") else {}),
+            **({"tier": p["tier"]} if p.get("tier") else {}),
         }
         if examiner_dir and p.get("er_file"):
             found = comments(p["er_file"], pearson=p.get("board") == "pearson")

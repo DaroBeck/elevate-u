@@ -226,37 +226,41 @@ export function gcseMathsQuestionBankDetails(level: string, subject: string, boa
     : board === "ocr" ? "https://www.ocr.org.uk/qualifications/gcse/mathematics-j560-from-2015/specification-at-a-glance/"
     : undefined;
   if (!source) return {};
-  const branch = (title: string, text: string): BankSpecNode => ({ title, children: leaves(text) });
+  // Each skill has a code ("N1.2": Number, first section, second skill) that
+  // question-bank questions are tagged with (scripts/question-bank/aqa_maths_topics.py).
+  const branch = (title: string, text: string, key: string): BankSpecNode => ({
+    title, children: leaves(text).map((node, i) => ({ ...node, code: `${key}.${i + 1}` })),
+  });
   const number = [
-    branch("Structure and calculation", "Ordering and the four operations|Prime factors and multiples|Powers and roots|Indices and standard form|Exact calculations with fractions and surds"),
-    branch("Fractions, decimals and percentages", "Converting between forms|Comparing quantities|Fractions and percentages as operators"),
-    branch("Measures and accuracy", "Rounding and estimation|Units of measure|Limits of accuracy"),
+    branch("Structure and calculation", "Ordering and the four operations|Prime factors and multiples|Powers and roots|Indices and standard form|Exact calculations with fractions and surds", "N1"),
+    branch("Fractions, decimals and percentages", "Converting between forms|Comparing quantities|Fractions and percentages as operators", "N2"),
+    branch("Measures and accuracy", "Rounding and estimation|Units of measure|Limits of accuracy", "N3"),
   ];
   const algebra = [
-    branch("Notation, vocabulary and manipulation","Algebraic notation and substitution|Expanding and factorising|Rearranging formulae and algebraic reasoning"),
-    branch("Graphs","Coordinates and straight lines|Quadratic and other graphs|Transformations and real-life graphs"),
-    branch("Solving equations and inequalities","Linear and quadratic equations|Simultaneous equations|Representing inequalities"),
-    branch("Sequences","Term-to-term and position-to-term rules|Recognising sequences|Finding an nth term"),
+    branch("Notation, vocabulary and manipulation","Algebraic notation and substitution|Expanding and factorising|Rearranging formulae and algebraic reasoning", "A1"),
+    branch("Graphs","Coordinates and straight lines|Quadratic and other graphs|Transformations and real-life graphs", "A2"),
+    branch("Solving equations and inequalities","Linear and quadratic equations|Simultaneous equations|Representing inequalities", "A3"),
+    branch("Sequences","Term-to-term and position-to-term rules|Recognising sequences|Finding an nth term", "A4"),
   ];
   const topics = {
     "number": number, "number and calculation": number,
     "algebra": algebra, "algebra and graphs": algebra,
     "ratio proportion and rates of change": [
-      branch("Ratio and scale", "Ratio notation and sharing|Scale drawings and maps|Comparing lengths, areas and volumes"),
-      branch("Proportion and change", "Direct and inverse proportion|Percentage change|Growth and decay|Compound units and rates"),
+      branch("Ratio and scale", "Ratio notation and sharing|Scale drawings and maps|Comparing lengths, areas and volumes", "R1"),
+      branch("Proportion and change", "Direct and inverse proportion|Percentage change|Growth and decay|Compound units and rates", "R2"),
     ],
     "geometry and measures": [
-      branch("Properties and constructions","Angles and polygons|Constructions and loci|Congruence and similarity|Transformations and circle geometry"),
-      branch("Mensuration and calculation","Perimeter and area|Volume and surface area|Pythagoras and trigonometry"),
-      branch("Vectors","Vector notation and arithmetic|Geometric reasoning with vectors"),
+      branch("Properties and constructions","Angles and polygons|Constructions and loci|Congruence and similarity|Transformations and circle geometry", "G1"),
+      branch("Mensuration and calculation","Perimeter and area|Volume and surface area|Pythagoras and trigonometry", "G2"),
+      branch("Vectors","Vector notation and arithmetic|Geometric reasoning with vectors", "G3"),
     ],
     "probability": [
-      branch("Probability models","The probability scale|Experimental and theoretical probability|Mutually exclusive outcomes"),
-      branch("Combined events","Sample spaces and tables|Tree diagrams|Independent and dependent events"),
+      branch("Probability models","The probability scale|Experimental and theoretical probability|Mutually exclusive outcomes", "P1"),
+      branch("Combined events","Sample spaces and tables|Tree diagrams|Independent and dependent events", "P2"),
     ],
     "statistics": [
-      branch("Collecting and displaying data","Sampling|Tables and frequency diagrams|Scatter graphs and correlation"),
-      branch("Summarising data","Averages and spread|Comparing distributions|Interpreting grouped data"),
+      branch("Collecting and displaying data","Sampling|Tables and frequency diagrams|Scatter graphs and correlation", "S1"),
+      branch("Summarising data","Averages and spread|Comparing distributions|Interpreting grouped data", "S2"),
     ],
   };
   const ids = board === "aqa" ? ["aqa-8300"] : board === "edexcel" ? ["F", "H"] : ["foundation", "higher"];
