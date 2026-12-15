@@ -26,3 +26,31 @@ export function sittingMatrixLayout(visible: readonly PastPaper[], filtered: rea
   const columnPapers = filtered.filter(paper => isExamSitting(archiveSittingKey(paper)) === regularOnly);
   return { columns: sittingMatrixColumns(columnPapers, route), regularOnly };
 }
+
+const qualificationLabels = [
+  ["a-level", "A Level exams"],
+  ["as-level", "AS Level exams"],
+  [undefined, "Other papers and materials"],
+] as const;
+
+/** Keep explicit levels apart on combined archives. Untagged papers never inherit a level. */
+export function paperQualificationSections(visible: readonly PastPaper[], filtered: readonly PastPaper[], route?: string) {
+  if (!route?.startsWith("a-level/") || !filtered.some(p => p.qualificationLevel === "as-level")) return [];
+  const sections = qualificationLabels.flatMap(([level, label]) => {
+    const totals = filtered.filter(p => p.qualificationLevel === level);
+    return totals.length ? [{ label, totals, papers: visible.filter(p => p.qualificationLevel === level) }] : [];
+  });
+  return sections.length > 1 ? sections : [];
+}
+
+/** The column labels the paper number; retain meaningful subtitle, option or tier. */
+export function paperCellTitle(title: string, column?: string) {
+  const clean = title.trim();
+  if (!column) return clean;
+  const normal = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
+  if (normal(clean) === normal(column)) return "";
+  const numberedColumn = column.trim().match(/^(?:paper|component|unit)\s+(\d+[a-z]?)$/i);
+  const titlePrefix = clean.match(/^(?:paper|component|unit)\s+(\d+[a-z]?)(?=$|[\s:–—-])/i);
+  if (!numberedColumn || !titlePrefix || numberedColumn[1].toLowerCase() !== titlePrefix[1].toLowerCase()) return clean;
+  return clean.slice(titlePrefix[0].length).replace(/^[\s:–—-]+/, "");
+}

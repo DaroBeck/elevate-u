@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getExactPastPapers, getPastPapers } from "../src/lib/paperCatalog";
 import { archiveSittingKey } from "../src/lib/paperPractice";
-import { papersByMatrixColumn, sittingMatrixColumns, sittingMatrixLayout } from "../src/lib/pastPaperMatrix";
+import { paperQualificationSections, papersByMatrixColumn, paperCellTitle, sittingMatrixColumns, sittingMatrixLayout } from "../src/lib/pastPaperMatrix";
 
 test("AQA Biology and OCR Biology A align groups across sittings and retain every variant in its cell", () => {
   for (const [level, subject, board, expected] of [
@@ -41,4 +41,29 @@ test("specimens do not add redundant columns to the complete OCR Biology archive
   assert.deepEqual(sittingMatrixLayout(current, current, route), {columns, regularOnly:true});
   const displayed = current.filter(p => p.code !== "H420/03");
   assert.deepEqual(sittingMatrixLayout(displayed, current, route).columns, columns);
+});
+
+test("combined Edexcel Chemistry archive gives A Level and AS separate sections and preserves unlabelled papers", () => {
+  const route = "a-level/chemistry/edexcel";
+  const papers = getPastPapers("a-level", "chemistry", "edexcel")?.papers.filter(p => !p.legacy && !p.modified) ?? [];
+  assert.ok(papers.length > 0);
+  const unclassified = { ...papers[0], qualificationLevel: undefined };
+  const totals = [...papers, unclassified];
+  const hidden = papers.find(p => p.qualificationLevel === "a-level");
+  assert.ok(hidden);
+  const sections = paperQualificationSections(totals.filter(p => p !== hidden), totals, route);
+  assert.deepEqual(sections.map(section => section.label), ["A Level exams", "AS Level exams", "Other papers and materials"]);
+  assert.equal(sections[0].totals.length, sections[0].papers.length + 1);
+  assert.ok(sections[0].papers.every(p => p.qualificationLevel === "a-level"));
+  assert.ok(sections[1].papers.every(p => p.qualificationLevel === "as-level"));
+  assert.deepEqual(sections[2].papers, [unclassified]);
+  assert.deepEqual(paperQualificationSections(sections[1].papers, sections[1].totals, route), []);
+});
+
+test("generic titles can use the column label, but tier and option names are retained", () => {
+  assert.equal(paperCellTitle("Paper 1", "Paper 1"), "");
+  assert.equal(paperCellTitle("Paper 1", "Component 1"), "");
+  assert.equal(paperCellTitle("Paper 1 Foundation", "Paper 1"), "Foundation");
+  assert.equal(paperCellTitle("Paper 1R", "Paper 1"), "Paper 1R");
+  assert.equal(paperCellTitle("Biological processes", "Component 1"), "Biological processes");
 });
