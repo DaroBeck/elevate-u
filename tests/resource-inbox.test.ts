@@ -41,3 +41,22 @@ test("overrides only the selected file while preserving progress and never apply
   assert.equal(pastPaperKey(edited),pastPaperKey(paper));
   assert.equal(replacePaperDocuments({...paper,markScheme:"https://www.aqa.org.uk/latest.pdf"},edits).markScheme,"https://www.aqa.org.uk/latest.pdf");
 });
+
+test("staff leaderboard priorities use repeat reports for the exact file before editorial picks",async()=>{
+  const {exactReportTarget,rankInbox,reportedFileLabel}=await import("../src/lib/resourceInboxPriority");
+  const canonical=prefix+"\nArchive reference: "+hash(pastPaperKey(paper));
+  const row=(id:string,header:string,file:string,time:number)=>({
+    id,createdAt:new Date(time),message:header+(file?"\nFile: "+file:"")+"\n\nThe document link does not load.",
+  });
+  const core=row("core",canonical,"questionPaper",15000);
+  const a=row("older",canonical.replace("/gcse/biology/aqa/","/gcse/biology/ocr-a/"),"markScheme",5000);
+  const b=row("newer",canonical.replace("/gcse/biology/aqa/","/gcse/biology/ocr-a/"),"markScheme",6000);
+  const c=row("different-file",canonical,"examinerReport",7000);
+  const unknown=row("no-file",canonical,"",20000);
+  const result=rankInbox([core,a,b,c,unknown],"priority");
+  assert.deepEqual(result.map(x=>x.row.id),["newer","older","core","different-file","no-file"]);
+  assert.deepEqual(result.map(x=>x.reports),[2,2,1,1,0]);
+  assert.equal(rankInbox([a,b,unknown],"newest")[0].row.id,"no-file");
+  assert.equal(exactReportTarget(parseReport(unknown.message)),null);
+  assert.equal(reportedFileLabel("markScheme"),"Mark scheme");
+});

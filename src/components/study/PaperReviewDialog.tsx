@@ -6,7 +6,10 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { MistakeSource } from "./MistakeBank";
 import { addStudyMistake } from "./studyStorage";
 import { dateKey } from "@/lib/studyPlanner";
-import { paperRetryHref, paperReviewDocument, parsePaperRetryDate } from "@/lib/paperReview";
+import { paperRetryHref, paperReviewDocument, paperReviewRecommendation, parsePaperRetryDate } from "@/lib/paperReview";
+
+import { nextVerifiedBoundary } from "@/lib/paperScoreTrends";
+import type { SavedPaperScore } from "@/lib/paperChecklist";
 
 export type PaperReviewAction = "mistake" | "retry";
 type Scheme = { url?: string; label?: string };
@@ -27,8 +30,8 @@ export function PaperReviewActions({ scheme, choose }: { scheme?: Scheme; choose
   </div>;
 }
 
-export function PaperReviewDialog({ source, scheme, close, initialAction, scoreSaved }: {
-  source: MistakeSource; scheme?: Scheme; close: () => void; initialAction?: PaperReviewAction; scoreSaved?: boolean;
+export function PaperReviewDialog({ source, scheme, close, initialAction, scoreSaved, scoreContext }: {
+  source: MistakeSource; scheme?: Scheme; close: () => void; initialAction?: PaperReviewAction; scoreSaved?: boolean; scoreContext?: { archive:string; score:SavedPaperScore };
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const formHeading = useRef<HTMLHeadingElement>(null);
@@ -42,6 +45,10 @@ export function PaperReviewDialog({ source, scheme, close, initialAction, scoreS
   const scheduled = action === "retry" || wantDate;
   useEffect(() => { if (!dialog.current?.open) dialog.current?.showModal(); }, []);
   useEffect(() => { if (action) formHeading.current?.focus(); }, [action]);
+  const recorded = scoreContext?.score;
+  const boundary = scoreContext && nextVerifiedBoundary(scoreContext.archive,scoreContext.score);
+  const nextStep = paperReviewRecommendation(scheme?.url);
+  function recommend() { setError(""); setWantDate(nextStep.action === "mistake"); setAction(nextStep.action); }
   function choose(next: PaperReviewAction) { setError(""); setWantDate(false); setAction(next); }
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,12 +76,27 @@ export function PaperReviewDialog({ source, scheme, close, initialAction, scoreS
         <button type="button" className="min-h-11 px-2 text-sm" onClick={() => dialog.current?.close()}>{saved ? "Done" : "Close"}</button>
       </div>
       <p className="mb-4 break-words text-sm text-secondary">{source.title}</p>
+      {scoreSaved && !saved && <div className="mb-4 space-y-2 rounded-xl border border-[var(--surface-border)] p-3 text-sm">
+        {recorded && <p><strong>Your score:</strong> {recorded.value}{recorded.max !== undefined ? ` / ${recorded.max}` : ""}</p>}
+        {boundary?.gap !== undefined ? <p>{boundary.gap} {boundary.gap === 1 ? "mark" : "marks"} to the next published {boundary.kind === "notional" ? "paper threshold" : "qualification threshold"} ({boundary.grade}).</p> :
+          boundary ? <p>You’re at or above the highest published threshold on this mark scale.</p> :
+          <p>No verified boundary is available for this exact paper, sitting and tier.</p>}
+        {boundary?.kind === "notional" && <p className="text-xs text-secondary">This paper threshold is a guide, not your final qualification grade.</p>}
+        {boundary && <a href={boundary.source} className="inline-flex min-h-10 items-center text-xs font-semibold text-accent" target="_blank" rel="noopener noreferrer">Exam board’s published thresholds <ArrowUpRight className="ml-1 size-3" aria-hidden="true" /></a>}
+      </div>}
       {saved ? <div role="status" className="space-y-2 text-sm">
         <p>{saved === "retry" ? "Retry scheduled. You’ll find it on Student Hub → Today." : "Question saved to your Mistake Bank."}</p>
         <Link href={saved === "retry" ? "/hub#paper-retries" : paperRetryHref()} className="inline-flex min-h-11 items-center font-semibold text-accent">
           {saved === "retry" ? "See my paper retries" : "Open Mistake Bank"}
         </Link>
-      </div> : !action ? <PaperReviewActions scheme={scheme} choose={choose} /> : <form className="space-y-3" onSubmit={save}>
+      </div> : !action ? (scoreSaved ? <div className="space-y-3">
+        <p className="text-sm"><strong>Next step:</strong> {nextStep.instruction}</p>
+        <PaperReviewActions scheme={scheme} />
+        <button className={actionClass} type="button" onClick={recommend}>
+          <NotebookPen className="size-4 shrink-0 text-accent" aria-hidden="true" />
+          {nextStep.action === "mistake" ? "Save one question and set a retry date" : "Schedule a retry"}
+        </button>
+      </div> : <PaperReviewActions scheme={scheme} choose={choose} />) : <form className="space-y-3" onSubmit={save}>
         <div className="flex flex-wrap items-center justify-between gap-x-3">
           <h3 ref={formHeading} tabIndex={-1} className="font-semibold">{action === "retry" ? "Schedule a retry" : "Save a question I got wrong"}</h3>
           {!initialAction && <button type="button" className="min-h-11 text-sm text-accent" onClick={() => { setAction(undefined); setError(""); }}>Back to choices</button>}

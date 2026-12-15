@@ -25,6 +25,8 @@ export default async function StaffSuggestionsPage() {
   let loadError = false;
   try {
     suggestions = await prisma.suggestion.findMany({
+      // Resource reports belong exclusively to the admin inbox.
+      where: { OR: [{ name: null }, { name: { not: "Resource report" } }] },
       orderBy: { createdAt: "desc" },
     });
   } catch {
@@ -40,7 +42,7 @@ export default async function StaffSuggestionsPage() {
         Suggestions Log
       </h1>
       <p className="mt-2 text-sm text-secondary sm:text-base">
-        Suggestions and resource reports submitted by visitors.
+        Suggestions submitted by visitors.
       </p>
 
 

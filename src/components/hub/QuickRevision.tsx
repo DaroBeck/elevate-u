@@ -64,7 +64,7 @@ export function QuickRevision({userId,subjects,visits,mistakes,now,today}:{
   }
   return <section className="hub-card p-4 sm:p-5" aria-labelledby="quick-revision-title">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 id="quick-revision-title" className="flex items-center gap-2 font-bold"><Sparkles className="size-4 text-accent" aria-hidden="true"/> What should I do now?</h2>
+      <h2 id="quick-revision-title" className="flex items-center gap-2 font-bold"><Sparkles className="size-4 text-accent" aria-hidden="true"/> Quick session</h2>
       <Link href="/hub?view=plan" className="hub-link">See Study Plan</Link>
     </div>
     <p className="mt-1 text-sm text-secondary">Pick how much time you’ve got.</p>

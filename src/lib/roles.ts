@@ -64,3 +64,8 @@ export function can(role: StaffRole | null, capability: Capability): boolean {
 export function roleAtLeast(role: StaffRole | null, min: StaffRole): boolean {
   return role != null && RANK[role] >= RANK[min];
 }
+
+/** Resource reports and coverage are limited to the exact Admin role. */
+export function canAccessStaffResources(role: unknown): role is "admin" {
+  return role === "admin";
+}

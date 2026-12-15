@@ -1,3 +1,4 @@
+import { getStudyAccountScope, scopedStudyKey } from "./accountStudyScope";
 import { examDeskEditionForPaper } from "./examDesk";
 import { pastPaperKey, type PastPaper } from "./pastPapers";
 import { hasRecordedScore } from "./paperPractice";
@@ -20,7 +21,7 @@ function stored(storage: StorageReader, key: string): unknown {
 }
 
 function records(storage: StorageReader, archive: string): Records {
-  const value = stored(storage, checklistKey(archive));
+  const value = stored(storage, scopedStudyKey(checklistKey(archive)));
   return value && typeof value === "object" && !Array.isArray(value) ? value as Records : {};
 }
 
@@ -63,14 +64,15 @@ export function checklistSnapshot(storage: StorageReader, archive: string, paper
     for (const d of candidates) nextDeadline = nextDeadline === undefined ? d : Math.min(nextDeadline, d);
     const finished = Math.max(timed.finishedAt ?? 0,
       timestamp(interactive.finishedAt) ?? 0, interactiveDeadline && interactiveDeadline <= now ? interactiveDeadline : 0);
-    if (finished > (timestamp(history[key]?.automaticAt) ?? 0)) automatic[key] = finished;
+    // Signed-in sync records are written on actual timer completion, not imported from old browser history.
+    if (!getStudyAccountScope() && finished > (timestamp(history[key]?.automaticAt) ?? 0)) automatic[key] = finished;
     if (isPaperDone(history[key], finished, hasRecordedScore(scores[key]))) done.add(key);
   }
   return { done, nextDeadline, automatic };
 }
 
 function saveRecords(archive: string, value: Records) {
-  try { window.localStorage.setItem(checklistKey(archive), JSON.stringify(value)); return true; }
+  try { window.localStorage.setItem(scopedStudyKey(checklistKey(archive)), JSON.stringify(value)); return true; }
   catch { return false; }
 }
 
@@ -83,7 +85,8 @@ export function storeAutomaticCompletions(archive: string, automatic: Record<str
       Object.defineProperty(next, key, { value: { ...history[key], automaticAt: at }, enumerable: true, configurable: true });
     }
   }
-  saveRecords(archive, next);
+  if (!Object.keys(automatic).some(key => next[key] !== history[key])) return;
+  if (saveRecords(archive, next) && getStudyAccountScope()) notifyChecklistChanged();
 }
 
 export function markPaperManually(archive: string, key: string, done: boolean): boolean {
@@ -150,6 +153,15 @@ export function rememberPaperScoreLabels(archive: string, papers: readonly PastP
 }
 
 /** Remember only the small set of interactive editions, not the full paper catalogue. */
+/** Record only a completed desk marker for a paper matched by its exact archive edition. */
+export function storeSyncedDeskCompletion(edition: string, at: number) {
+  if (!getStudyAccountScope() || !timestamp(at)) return;
+  const archive = "igcse/biology/cambridge";
+  const rows = storedObject(window.localStorage, deskPapersKey(archive));
+  const match = Object.entries(rows).find(([, id]) => id === edition);
+  if (match) storeAutomaticCompletions(archive, { [match[0]]: at });
+}
+
 export function rememberDeskPapers(archive: string, papers: readonly PastPaper[]) {
   if (archive !== "igcse/biology/cambridge") return;
   try {

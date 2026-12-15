@@ -41,3 +41,17 @@ export function summariseCoverage(
     paper.year >= year - 2 && !resourceLink(paper.questionPaper) && resourceLink(paper.markScheme));
   return { spec, specCount: linked.length, latest, recentCount: recentPapers.length, missingSchemes, missingPapers };
 }
+
+// Editorial starter list, not a claim about visits or entries. Every route is resolved through public catalogue rules.
+export const coreResourceCourses = [
+  ["gcse","mathematics","edexcel"], ["gcse","mathematics","aqa"], ["gcse","english-language","aqa"],
+  ["gcse","english-language","edexcel"], ["gcse","english-literature","aqa"],
+  ["gcse","biology","aqa"], ["gcse","chemistry","aqa"], ["gcse","physics","aqa"],
+  ["gcse","combined-science","aqa"], ["gcse","computer-science","ocr"], ["gcse","history","edexcel"],
+  ["gcse","geography","aqa"], ["igcse","mathematics","edexcel-a"], ["igcse","mathematics","cambridge"],
+  ["igcse","biology","cambridge"], ["igcse","chemistry","edexcel"], ["igcse","english-first-language","edexcel"],
+  ["a-level","mathematics","edexcel"], ["a-level","mathematics","ocr-b"],
+  ["a-level","further-mathematics","edexcel"], ["a-level","biology","ocr-a"],
+  ["a-level","biology","aqa"], ["a-level","chemistry","edexcel"], ["a-level","chemistry","aqa"],
+  ["a-level","physics","aqa"], ["a-level","psychology","aqa"], ["a-level","economics","edexcel-a"],
+] as const;

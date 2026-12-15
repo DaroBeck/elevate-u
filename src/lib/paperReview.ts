@@ -26,3 +26,9 @@ export function listPaperRetries(mistakes: readonly Mistake[], now: number) {
     .sort((a, b) => a.dueAt - b.dueAt || b.createdAt - a.createdAt);
   return { entries, due: entries.filter(m => mistakeIsDue(m, now)).length };
 }
+
+export function paperReviewRecommendation(schemeUrl: string | undefined) {
+  return paperReviewDocument(schemeUrl)
+    ? { instruction:"Open this paper’s mark scheme, pick one question where you dropped marks, then save it and set a retry date.", action:"mistake" as const }
+    : { instruction:"Use your marked work to pick one question to try again. If you don’t have marked work, schedule a fresh attempt instead.", action:"retry" as const };
+}

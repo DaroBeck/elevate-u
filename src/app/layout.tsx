@@ -5,6 +5,8 @@ import { Header } from "@/components/header/Header";
 import { SiteHistoryControls } from "@/components/header/SiteHistoryControls";
 import { Footer } from "@/components/layout/Footer";
 import { ClerkProviderGate } from "@/components/providers/ClerkProviderGate";
+import { StudySyncBridge } from "@/components/study/StudySync";
+import { studySyncEnabled } from "@/lib/canopyConfig";
 import { isClerkConfigured } from "@/lib/clerk";
 import "./globals.css";
 
@@ -44,6 +46,7 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-primary text-foreground">
         <ClerkProviderGate>
+          {studySyncEnabled() && <StudySyncBridge />}
           <Header authEnabled={isClerkConfigured} />
           <SiteHistoryControls />
           <main className="flex-1">{children}</main>
