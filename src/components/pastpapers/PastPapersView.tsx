@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Check, ChevronDown, Clock3, FileText, Flag, Link2, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Link2, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
+import { papersByMatrixColumn, sittingMatrixLayout } from "@/lib/pastPaperMatrix";
 import { checklistChange, checklistSnapshot, markPaperManually, notifyChecklistChanged, paperAttemptKey, paperScoresKey, rememberDeskPapers, rememberPaperScoreLabels, storeAutomaticCompletions, storePaperScoreLabel } from "@/lib/paperChecklist";
 import { PaperReviewDialog } from "@/components/study/PaperReviewDialog";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
@@ -268,8 +269,8 @@ export function PastPapersView({
   const matchedPapers = pilot ? filterArchive(pilotScope, filters, storageKey, familyProfile) : [];
   const doneCount = matchedPapers.filter(p => checked.has(pastPaperKey(p))).length;
   const archiveResult = hideCompleted ? matchedPapers.filter(p => !checked.has(pastPaperKey(p))) : matchedPapers;
-  const showPaper = (p: PastPaper) => (!hideCompleted || !checked.has(pastPaperKey(p))) &&
-    (!filters.query || paperMatchesSearch(p, filters.query, storageKey));
+  const searchMatches = (p: PastPaper) => !filters.query || paperMatchesSearch(p, filters.query, storageKey);
+  const showPaper = (p: PastPaper) => (!hideCompleted || !checked.has(pastPaperKey(p))) && searchMatches(p);
   const combinedLevel = storageKey.startsWith("a-level/") && allPapers.some((paper) => paper.qualificationLevel === "as-level");
   const availableQualifications = [...new Set(pilotScope.flatMap((p) => p.qualificationLevel ? [p.qualificationLevel] : []))];
   const selectionScope = filters.qualification ? pilotScope.filter((p) => p.qualificationLevel === filters.qualification) : pilotScope;
@@ -518,7 +519,7 @@ export function PastPapersView({
           </section>
         )}
         {archiveResult.length > 0 ? (
-          <PaperGroups papers={archiveResult} order={filters.order} {...groupProps} />
+          <PaperGroups papers={archiveResult} totalsPapers={matchedPapers} order={filters.order} {...groupProps} />
         ) : (
           <p className="mt-6 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-6 text-center text-sm text-secondary">
             {!pilotScope.length ? (legacy ? "No verified legacy papers are linked here yet." : "No verified current papers are linked here yet.") : hideCompleted && matchedPapers.length ? "You’ve completed every paper in this view." : "No papers match these filters."}
@@ -592,7 +593,7 @@ export function PastPapersView({
           </p>
         </div>
       ) : (
-        currentPapers.some(showPaper) ? <PaperGroups papers={currentPapers.filter(showPaper)} {...groupProps} /> :
+        currentPapers.some(showPaper) ? <PaperGroups papers={currentPapers.filter(showPaper)} totalsPapers={currentPapers.filter(searchMatches)} {...groupProps} /> :
           <p className="mt-6 text-sm text-secondary">No current papers match this view.</p>
       )}
 
@@ -605,7 +606,7 @@ export function PastPapersView({
             These papers are from a withdrawn specification and may not match the
             current course.
           </p>
-          <PaperGroups papers={legacyPapers.filter(showPaper)} {...groupProps} />
+          <PaperGroups papers={legacyPapers.filter(showPaper)} totalsPapers={legacyPapers.filter(searchMatches)} {...groupProps} />
         </div>
       )}
     </div>
@@ -658,6 +659,7 @@ function ToggleButton({
 
 type GroupProps = {
   papers: PastPaper[];
+  totalsPapers?: PastPaper[];
   groupBy: GroupBy;
   storageKey?: string;
   order?: ArchiveFilters["order"];
@@ -676,6 +678,7 @@ type GroupProps = {
 
 function PaperGroups({
   papers,
+  totalsPapers = papers,
   groupBy,
   storageKey,
   order = "newest",
@@ -691,6 +694,8 @@ function PaperGroups({
   onReview,
   onRemove,
 }: GroupProps) {
+  const headingFor = (paper: PastPaper) => groupBy === "year" ? archiveSittingKey(paper)
+    : archivePaperGroup(paper, storageKey) || archiveYearLabel(archiveSittingKey(paper));
   const groups = useMemo(() => {
     const map = new Map<string, PastPaper[]>();
     for (const paper of papers) {
@@ -706,47 +711,71 @@ function PaperGroups({
     return entries;
   }, [papers, groupBy, order, storageKey]);
 
-  return (
-    <div className="mt-5 space-y-5">
-      {groups.map(([heading, groupPapers]) => {
-        const completed = groupPapers.filter(p => checked.has(pastPaperKey(p))).length;
-        return (
-          <section key={heading} className="overflow-hidden rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-b border-[var(--surface-border)] bg-[var(--surface-strong)] px-3 py-2.5 sm:px-4">
-              <h3 className="text-base font-bold text-foreground">{groupBy === "year" ? archiveYearLabel(heading) : heading}</h3>
-              <span className="text-xs tabular-nums text-secondary">
-                {completed} / {groupPapers.length} done
-              </span>
-            </div>
-            <ul className="divide-y divide-[var(--surface-border)]">
-              {groupPapers.map((paper) => {
-                const key = pastPaperKey(paper);
-                return (
-                  <PaperRow
-                    key={key}
-                    paper={paper}
-                    done={checked.has(key)}
-                    onToggleDone={done => onToggleDone(paper, done)}
-                    showYear={groupBy === "group" || !isExamSitting(heading)}
-                    showQualification={showQualifications}
-                    value={scores[key] ?? ""}
-                    dirty={(scores[key] ?? "") !== (saved[key] ?? "")}
-                    hasSaved={(saved[key] ?? "") !== ""}
-                    onChange={(v) => onScore(paper, v)}
-                    onSave={() => onSave(paper)}
-                    onReview={() => onReview(paper)}
-                    onRemove={() => onRemove(paper)}
-                    onReport={onReport ? () => onReport(paper) : undefined}
-                    onSit={onSit && writtenPaper(paper) ? () => onSit(paper) : undefined}
-                  />
-                );
-              })}
-            </ul>
-          </section>
-        );
-      })}
-    </div>
-  );
+  // Hiding finished cards should not change the paper columns or a sitting's
+  // done/total count. Other filters still scope both the layout and progress.
+  const { columns, regularOnly } = useMemo(() => groupBy === "year"
+    ? sittingMatrixLayout(papers, totalsPapers, storageKey)
+    : {columns: [], regularOnly: false}, [groupBy, papers, totalsPapers, storageKey]);
+  const completionByHeading = new Map<string, { done: number; total: number }>();
+  for (const paper of totalsPapers) {
+    const heading = headingFor(paper);
+    const tally = completionByHeading.get(heading) ?? { done: 0, total: 0 };
+    tally.total++;
+    if (checked.has(pastPaperKey(paper))) tally.done++;
+    completionByHeading.set(heading, tally);
+  }
+  // Compact widths keep the text, forms and checkboxes usable in every cell.
+  // Larger module/variant catalogues use the same cards with sitting headings.
+  const matrix = columns.length > 0;
+  const columnsStyle = matrix ? { "--paper-columns": `minmax(7rem, .68fr) repeat(${columns.length}, minmax(0, 1fr))` } as React.CSSProperties : undefined;
+  const card = (paper: PastPaper, showYear: boolean) => {
+    const key = pastPaperKey(paper);
+    return <PaperRow
+      key={key}
+      paper={paper}
+      done={checked.has(key)}
+      onToggleDone={done => onToggleDone(paper, done)}
+      showYear={showYear}
+      showQualification={showQualifications}
+      value={scores[key] ?? ""}
+      dirty={(scores[key] ?? "") !== (saved[key] ?? "")}
+      hasSaved={(saved[key] ?? "") !== ""}
+      onChange={value => onScore(paper, value)}
+      onSave={() => onSave(paper)}
+      onReview={() => onReview(paper)}
+      onRemove={() => onRemove(paper)}
+      onReport={onReport ? () => onReport(paper) : undefined}
+      onSit={onSit && writtenPaper(paper) ? () => onSit(paper) : undefined}
+    />;
+  };
+
+  return <div style={columnsStyle} className={"mt-5 min-w-0 " + (matrix
+    ? "overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]" : "space-y-4")}>
+    {matrix && <div aria-hidden="true" className="hidden items-center gap-2 border-b border-[var(--surface-border)] bg-[var(--surface-strong)] px-3 py-3 text-xs font-semibold uppercase tracking-wide text-secondary lg:grid lg:grid-cols-(--paper-columns)">
+      <span>Sitting</span>{columns.map(column => <span className="min-w-0 break-words px-1" key={column}>{column}</span>)}
+    </div>}
+    {groups.map(([heading, groupPapers]) => {
+      const counts = completionByHeading.get(heading) ?? { done: 0, total: groupPapers.length };
+      const rowInMatrix = matrix && isExamSitting(heading) === regularOnly;
+      const buckets = rowInMatrix ? papersByMatrixColumn(groupPapers, storageKey) : undefined;
+      return <section key={heading} className={rowInMatrix
+        ? "border-b border-[var(--surface-border)] last:border-b-0 lg:grid lg:grid-cols-(--paper-columns) lg:items-start lg:gap-2 lg:px-3 lg:py-2.5"
+        : matrix ? "min-w-0 border-b border-[var(--surface-border)] last:border-b-0" : "min-w-0 overflow-hidden rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]"}>
+        <div className={"flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-3 py-2.5 " + (rowInMatrix
+          ? "bg-[var(--surface-strong)] lg:block lg:bg-transparent lg:px-0"
+          : "border-b border-[var(--surface-border)] bg-[var(--surface-strong)]")}>
+          <h3 className="break-words text-sm font-bold text-foreground">{groupBy === "year" ? archiveYearLabel(heading) : heading}</h3>
+          <span className="text-xs tabular-nums text-secondary">{counts.done} / {counts.total} done</span>
+        </div>
+        {buckets ? columns.map(column => {
+          const items = buckets.get(column);
+          return items?.length
+            ? <ul key={column} className="min-w-0 space-y-2 px-2 pb-2 first-of-type:pt-2 lg:px-0 lg:pb-0 lg:first-of-type:pt-0">{items.map(paper => card(paper, !isExamSitting(heading)))}</ul>
+            : <div key={column} className="hidden items-center self-stretch px-2 text-secondary/60 lg:flex"><span aria-hidden="true">—</span><span className="sr-only">No {column} shown for {archiveYearLabel(heading)}</span></div>;
+        }) : <ul className="grid min-w-0 gap-2 p-2 sm:grid-cols-2 xl:grid-cols-3">{groupPapers.map(paper => card(paper, groupBy === "group" || !isExamSitting(heading)))}</ul>}
+      </section>;
+    })}
+  </div>;
 }
 
 const action = "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
@@ -785,68 +814,69 @@ function PaperRow({
     paper.modified ? (paper.modificationLabel ?? "Modified format") : null,
     onSit && paper.durationMinutes ? `${paper.durationMinutes} min` : null,
   ].filter(Boolean);
-  const secondaryDocs = paper.examinerReport || paper.extras?.length || onReport;
+  const secondaryDocs = paper.examinerReport || paper.extras?.length;
   return (
-    <li className="grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)] gap-x-1 px-2 py-2.5 sm:gap-x-2 sm:px-3 lg:grid-cols-[2.25rem_minmax(9rem,1fr)_minmax(0,4fr)] lg:items-start">
-      <label className="inline-flex min-h-10 cursor-pointer items-center justify-center self-start" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
-        <input type="checkbox" checked={done} onChange={event => onToggleDone(event.target.checked)}
-          aria-label={`Done: ${paper.title}, ${paper.session}${paper.code ? `, ${paper.code}` : ""}`}
-          className="size-5 cursor-pointer rounded accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
-      </label>
-      <div className="min-w-0 self-center">
-        <p className="break-words text-sm font-semibold leading-snug text-foreground">{paper.title}</p>
-        {(metadata.length > 0 || done) && (
-          <p className="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-xs leading-relaxed text-secondary">
-            {metadata.length > 0 && <span>{metadata.join(" · ")}</span>}
-            {done && <span className="inline-flex items-center gap-0.5 font-semibold text-accent"><Check className="size-3" aria-hidden="true" /> Done</span>}
-          </p>
-        )}
+    <li className="min-w-0 rounded-xl border border-[var(--surface-border)] bg-primary/40 px-3 pb-2 pt-1.5">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0 pt-1">
+          {paper.questionPaper
+            ? <a href={paper.questionPaper} target="_blank" rel="noopener noreferrer"
+                aria-label={`${qp}: ${title}`}
+                className="inline-flex min-h-11 max-w-full items-center gap-1.5 break-words rounded text-sm lg:min-h-8 font-bold leading-tight text-foreground underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+                <FileText className="size-3.5 shrink-0 text-accent" aria-hidden="true" /> <span>{qp}</span>
+              </a>
+            : <p className="py-2 text-sm font-bold">Supporting material</p>}
+          <p className="break-words text-xs leading-tight text-secondary">{paper.group && !paper.title.toLowerCase().startsWith(paper.group.toLowerCase()) && <span className="font-semibold lg:hidden">{paper.group} · </span>}{paper.title}</p>
+          {metadata.length > 0 && <p className="mt-0.5 break-words text-[11px] leading-tight text-secondary">{metadata.join(" · ")}</p>}
+        </div>
+        <label className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[var(--surface-strong)]" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
+          <input type="checkbox" checked={done} onChange={event => onToggleDone(event.target.checked)}
+            aria-label={`Done: ${paper.title}, ${paper.session}${paper.code ? `, ${paper.code}` : ""}`}
+            className="size-5 cursor-pointer rounded accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
+        </label>
       </div>
-      <div className="col-span-2 mt-2 min-w-0 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:mt-0">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <PaperButton href={paper.questionPaper} primary>{qp}</PaperButton>
-          <PaperButton href={paper.markScheme}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
-          {onSit && (
-            <button type="button" onClick={onSit} className={action + " border-accent/30 bg-accent/10 text-accent"}>
-              <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit paper"}
-            </button>
-          )}
+      {(paper.markScheme || secondaryDocs) && <div className="flex min-w-0 flex-wrap items-center gap-x-2" role="group" aria-label={`Supporting documents for ${title}`}>
+        <PaperButton href={paper.markScheme} secondary>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
+        <PaperButton href={paper.examinerReport} secondary>Examiner’s report</PaperButton>
+        {paper.extras?.map(extra => <PaperButton key={extra.label + extra.url} href={extra.url} secondary>{extra.label}</PaperButton>)}
+      </div>}
+      <div className="flex min-w-0 flex-wrap items-center gap-x-2">
+        {onSit && <button type="button" onClick={onSit} className={secondaryAction + " font-semibold !text-accent"}>
+          <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit paper"}
+        </button>}
+        {onReport && <button type="button" onClick={onReport} className={secondaryAction}
+          aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
+          <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
+        </button>}
+      </div>
+      <div className="mt-1 flex min-w-0 flex-wrap items-center gap-1 border-t border-[var(--surface-border)] pt-1">
           <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (dirty && canSave) onSave(); }}
-            className="col-span-2 flex min-h-10 min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 rounded-md border border-[var(--surface-border)] px-2 py-0.5 text-xs">
+            className="flex min-h-8 min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
             <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary">
               <span>Score</span>
               <input type="number" inputMode="decimal" step="any" min={0} max={paper.maxMarks} value={value} placeholder="—"
                 onChange={event => onChange(event.target.value)} aria-label={`Your score for ${title}`}
-                className="h-8 w-14 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
+                className="h-11 w-14 lg:h-8 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
               {paper.maxMarks ? <span>/ {paper.maxMarks}</span> : null}
             </label>
             <button type="submit" disabled={!dirty || !canSave}
-              className="min-h-8 rounded px-1 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
+              className="min-h-11 rounded px-1 lg:min-h-8 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
               {hasSaved && !dirty ? "Saved" : "Save score"}
             </button>
             {hasSaved && !dirty && pct !== null && <span className="text-secondary">{pct}%</span>}
             {hasSaved && <button type="button" onClick={onRemove} title="Remove score" aria-label={`Remove score for ${title}`}
-              className="grid size-8 shrink-0 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
+              className="grid size-11 shrink-0 lg:size-8 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
               <X className="size-3.5" aria-hidden="true" />
             </button>}
           </form>
           {hasSaved && onReview && <button type="button" onClick={onReview} className={action}
             aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
         </div>
-        {secondaryDocs && <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0" role="group" aria-label="Additional files and reporting">
-          <PaperButton href={paper.examinerReport} secondary>Examiner’s report</PaperButton>
-          {paper.extras?.map(extra => <PaperButton key={extra.label + extra.url} href={extra.url} secondary>{extra.label}</PaperButton>)}
-          {onReport && <button type="button" onClick={onReport} className={secondaryAction}
-            aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
-            <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
-          </button>}
-        </div>}
-      </div>
     </li>
   );
 }
 
-const secondaryAction = "inline-flex min-h-9 max-w-full items-center gap-1 rounded px-0.5 text-xs text-secondary underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent";
+const secondaryAction = "inline-flex min-h-11 lg:min-h-8 max-w-full items-center gap-1 break-words rounded px-0.5 text-xs text-secondary underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent";
 
 function PaperButton({ href, primary = false, secondary = false, children }: { href?: string; primary?: boolean; secondary?: boolean; children: React.ReactNode }) {
   if (!href) return null;
