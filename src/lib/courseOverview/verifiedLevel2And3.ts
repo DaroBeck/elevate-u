@@ -1,9 +1,9 @@
+import { ocrFsmqSpecification as ocrPdf, ocrFsmqTopics } from "../ocrFsmqTopics";
 import type { CourseOverviewVariant, OverviewAssessment, OverviewLink, OverviewTopic } from "./model";
 
 const aqa = "https://www.aqa.org.uk/subjects/mathematics/aqa-certificate/mathematics-8365";
 const aqaPdf = "https://cdn.sanity.io/files/p28bar15/green/8d9f2cf8d59a544142d1f4597ac83d58570f4973.pdf";
 const ocr = "https://www.ocr.org.uk/qualifications/fsmq/additional-mathematics/";
-const ocrPdf = "https://www.ocr.org.uk/Images/457916-specification-from-2018-.pdf";
 const wjec = "https://www.wjec.co.uk/qualifications/criminology-level-3/";
 const wjecCertificate = "https://www.wjec.co.uk/media/idud4xvm/wjec-applied-certificate-in-criminology-spec.pdf";
 const wjecDiploma = "https://www.wjec.co.uk/media/mwbpppfn/wjec-applied-diploma-in-criminology-spec.pdf";
@@ -45,23 +45,17 @@ export const ocrLevel3FsmqAdditionalMathematics: CourseOverviewVariant[] = [{
   assessments:[
     {id:"paper-1",label:"Paper 1 · Calculator",code:"6993/01",minutes:120,marks:100,weight:"100%",summary:"Answer every question. Shorter and extended responses combine techniques, reasoning and problem solving across the specification."},
   ],
-  topics:[
-    ["Algebra",["Algebraic manipulation","Equations and inequalities","Recurrence relationships"]],
-    ["Enumeration",["Binomial expansion","Permutations and combinations"]],
-    ["Coordinate geometry",["Lines and circles","Graphs and linear programming"]],
-    ["Pythagoras and trigonometry",["Trigonometric ratios, identities and equations","Modelling"]],
-    ["Calculus",["Differentiation and integration","Applications to motion"]],
-    ["Numerical methods",["Approximating roots, gradients and areas","Numerical methods in context"]],
-    ["Exponentials and logarithms",["Exponential and logarithmic functions","Linearising relationships","Solving equations"]],
-  ].map(([title,subtopics],i)=>({number:String(i+1),title:title as string,subtopics:subtopics as string[],assessedIn:["paper-1"]})),
-  topicNote:"All seven areas may be assessed together. The examples shown are not an exhaustive list of syllabus statements.",
+  topics:ocrFsmqTopics.map(({title,topics},i)=>({
+    number:`${i+1}.0`,title,subtopics:topics.map(topic=>topic.title),assessedIn:["paper-1"],
+  })),
+  topicNote:"All seven sections may be assessed together on Paper 1. The Question Bank breaks each topic down into individual skills.",
   requirements:[
     {label:"Calculator and formula sheet",text:"A permitted scientific or graphical calculator can be used. OCR includes a formula sheet at the front of the paper. Show the working needed to justify your answers."},
     {label:"Award",text:"The qualification is assessed by this one written paper and awards grades A to E."},
   ],
   sources:[
     {label:"Cambridge OCR qualification page",href:ocr},
-    {label:"OCR specification v2.0 (June 2026) · seven topics and assessment",href:ocrPdf+"#page=8"},
+    {label:"OCR specification · content and assessment",href:ocrPdf+"#page=8"},
     {label:"OCR specification · question format and calculator rules",href:ocrPdf+"#page=20"},
   ],
 }];
