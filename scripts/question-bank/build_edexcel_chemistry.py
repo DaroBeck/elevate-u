@@ -96,6 +96,10 @@ def mcq_answer(ms_text):
     return m.group(1) if m else None
 
 
+# Scheme rows with no question label: (paper, session, part) -> (labelled row above, its region).
+UNLABELLED_ROWS = {("8CH0/02", "June 2024", "8(b)"): ("8(a)(iii)", 1)}
+
+
 def build(papers):
     out = []
     for p in papers:
@@ -107,7 +111,17 @@ def build(papers):
         if not parts or got != total:
             print("skipped:", p["code"], p["session"], "marks", got, "of", total, file=sys.stderr)
             continue
-        md, ms = ocr_split.split_scheme(p["ms_file"])
+        md, ms = ocr_split.split_scheme(p["ms_file"], centred_labels=True)
+        # A first part whose "(a)" the splitter missed: "4" beside "4(b)(i)…" when the scheme has "4(a)".
+        for x in parts:
+            q = x["q"]
+            if (x["ref"] == q and f"{q}(a)" in ms and any(y["q"] == q and y is not x for y in parts)
+                    and not any(y["ref"].startswith(f"{q}(a)") for y in parts)):
+                x["ref"] = f"{q}(a)"
+        # Rows Pearson printed without their label, filed under the row above them.
+        for (code, session, ref), (above, index) in UNLABELLED_ROWS.items():
+            if (code, session) == (p["code"], p["session"]) and ref not in ms:
+                ms[ref] = [ms[above].pop(index)]
         shared = lead_ins(doc, parts, p)
         allowed = PAPER_TOPICS[p["code"]]
         qtexts, q_ms = {}, {}
