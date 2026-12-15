@@ -11,6 +11,10 @@ test("only the student's own study keys are synced", () => {
   assert.equal(isSyncedKey("elevateu:focus:v2:user_a", "user_a"), false);
   assert.equal(isSyncedKey("eu-qbank-practice:/a-level/biology/ocr-a", "user_a"), false);
   assert.equal(isSyncedKey("elevateu:bad key", "user_a"), false);
+  // Study Sync's data is left to Study Sync.
+  assert.equal(isSyncedKey("elevateu:study-workspace:v1", "user_a"), false);
+  assert.equal(isSyncedKey("elevateu:study-account:v1:user_a:elevateu:study-workspace:v1", "user_a"), false);
+  assert.equal(isSyncedKey("elevateu:paper-checklist:v1:a-level/biology/ocr-a", "user_a"), false);
 });
 
 test("a guest's keys move to the account's own key", () => {

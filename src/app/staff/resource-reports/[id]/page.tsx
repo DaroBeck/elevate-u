@@ -2,10 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import { requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
 import { prisma, isDatabaseConfigured } from "@/lib/prisma";
-import { coursePath, parseReport, reportStates } from "@/lib/resourceInbox";
+import { coursePath, parseReport, reportStates, validPaperDocument } from "@/lib/resourceInbox";
 import { findContentType } from "@/lib/subjectContent";
-import { archivedPaperForReport, getResourceReport, inboxPath, inboxStaff, isReportId, resourceReportName, validatedRoute } from "../store";
+import { archivedPaperForReport, getResourceReport, inboxPath, isReportId, resourceReportName, validatedRoute } from "../store";
 import { RepairForm, Triage } from "../ReportControls";
 
 export const metadata:Metadata={title:"Review resource report | ElevateU Staff",robots:{index:false,follow:false}};
@@ -16,7 +17,7 @@ const editors:Record<string,string>={
   "full-course":"course", "subject-mastery":"subject-mastery", "topic-practice":"topical-questions",
 };
 export default async function ResourceReportDetail({params}:{params:Promise<{id:string}>}){
-  const staff=await inboxStaff();
+  await requireStaffResourceAdmin(true);
   const {id}=await params;
   if(!isReportId(id))notFound();
   if(!isDatabaseConfigured)return <p role="status">The report database isn’t configured.</p>;
@@ -37,12 +38,13 @@ export default async function ResourceReportDetail({params}:{params:Promise<{id:
   const section=route?.section ?? (report.section==="Specification / syllabus"?"specification":report.section==="Course overview"?"overview":undefined);
   const editor=route&&section&&Object.hasOwn(editors,section)?"/staff/"+editors[section]+"?"+
     new URLSearchParams({level:route.level,subject:route.subject,board:route.board}):undefined;
-  const match=staff.canPublish&&!readOnly?await archivedPaperForReport(report):undefined;
-  let docs;
-  if(match){
+  const match=await archivedPaperForReport(report);
+  const lockedDocument=report.document&&validPaperDocument(report.document)?report.document:undefined;
+  let docs: {field:string;label:string;url?:string;override:boolean}[]|undefined;
+  if(match&&!readOnly){
     try {
       const overrides=await prisma.paperLinkOverride.findMany({where:match.key,select:{field:true,url:true,originalUrl:true}});
-      docs=match.documents.map(doc=>{
+      docs=match.documents.filter(doc=>!lockedDocument||doc.field===lockedDocument).map(doc=>{
         const override=overrides.find(row=>row.field===doc.field&&row.originalUrl===(doc.url??null));
         return {...doc,url:override?.url??doc.url,override:Boolean(override)};
       });
@@ -62,22 +64,21 @@ export default async function ResourceReportDetail({params}:{params:Promise<{id:
         {report.item&&<p className="mt-2 break-words text-sm"><strong>Document or sitting:</strong> {report.item}</p>}
         <p className="my-3 whitespace-pre-wrap break-words text-sm text-secondary">{report.details||"No extra details."}</p>
         <div className="flex flex-wrap gap-x-4">
-          {publicPage&&<Link className={linkStyle} href={publicPage} target="_blank" rel="noopener noreferrer">Open affected page <ArrowUpRight size={14} aria-hidden="true"/></Link>}
+          {(match?.filteredPage||publicPage)&&<Link className={linkStyle} href={match?.filteredPage||publicPage!} target="_blank" rel="noopener noreferrer">{match?.filteredPage?"Open exact sitting in archive":"Open affected page"} <ArrowUpRight size={14} aria-hidden="true"/></Link>}
           {editor&&<Link className={linkStyle} href={editor}>Open staff editor <ArrowUpRight size={14} aria-hidden="true"/></Link>}
         </div>
       </section>
       <section className={card}>
         <h2 className="mb-3 font-bold">Triage</h2>
         {readOnly?<p className="text-sm text-secondary">Report history is available. Status changes and publishing need the inbox database tables.</p>
-          :staff.canEdit?<Triage key={row.resourceTriage?.updatedAt.toISOString()??"initial"} id={id} status={status} note={row.resourceTriage?.note??""}/>
-          :<p className="text-sm text-secondary">An editor or admin can update this report.{row.resourceTriage?.note&&<span className="mt-2 block whitespace-pre-wrap break-words">{row.resourceTriage.note}</span>}</p>}
+          :<Triage key={row.resourceTriage?.updatedAt.toISOString()??"initial"} id={id} status={status} note={row.resourceTriage?.note??""}/>}
       </section>
-      {!readOnly&&staff.canPublish&&<section className={card+" md:col-span-2"}>
+      {!readOnly&&<section id="repair-file" className={card+" scroll-mt-32 md:col-span-2"}>
         <h2 className="font-bold">Fix a paper link</h2>
-        {docs&&match?<>
-          <p className="my-2 text-sm text-secondary">Matched to {match.paper.session} · {match.paper.title}. Publishing changes just the selected document on the public archive and resolves this report.</p>
-          <RepairForm id={id} docs={docs} initialField={report.document}/>
-        </>:<p className="mt-2 text-sm text-secondary">{section==="past-papers"?"This report doesn’t identify a single paper. Use the course’s staff editor or ask the student to report the exact row.":"This isn’t a paper-link report. Use the affected page or the relevant staff editor to check it, then update its status here."}</p>}
+        {docs?.length&&match?<>
+          <p className="my-2 text-sm text-secondary">Matched to {match.paper.session} · {match.paper.title}. Publishing changes just this document on the public archive and resolves this report.</p>
+          <RepairForm id={id} docs={docs} initialField={lockedDocument}/>
+        </>:<p className="mt-2 text-sm text-secondary">{section==="past-papers"?"This report doesn’t identify a single paper. Use the course’s staff editor or ask the student to report the exact row and file.":"This isn’t a paper-link report. Use the affected page or the relevant staff editor to check it, then update its status here."}</p>}
       </section>}
     </div>
   </div>;

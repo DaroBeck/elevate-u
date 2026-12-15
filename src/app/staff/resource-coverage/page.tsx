@@ -1,41 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getStaffRole } from "@/lib/roles.server";
+import { requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getSpecificationDocs } from "@/lib/specifications";
 import { getQualificationNote } from "@/lib/currentQualifications";
-import { levelLabels, resolveSubjectForLevel, examBoardsFor, type Level } from "@/lib/subjects";
-import { summariseCoverage } from "@/lib/staffCoverage";
+import { levelLabels, resolveSubjectForLevel, examBoardsFor } from "@/lib/subjects";
+import { coreResourceCourses, summariseCoverage } from "@/lib/staffCoverage";
 import { pastPaperKey } from "@/lib/pastPapers";
 
 export const metadata: Metadata = { title: "Resource coverage | Staff | ElevateU", robots: { index: false, follow: false } };
 
-// Editorial starter list, not a claim about visits or entries. Every route is resolved through public catalogue rules.
-const starter = [
-  ["gcse","mathematics","edexcel"], ["gcse","mathematics","aqa"], ["gcse","english-language","aqa"],
-  ["gcse","english-language","edexcel"], ["gcse","english-literature","aqa"],
-  ["gcse","biology","aqa"], ["gcse","chemistry","aqa"], ["gcse","physics","aqa"],
-  ["gcse","combined-science","aqa"], ["gcse","computer-science","ocr"], ["gcse","history","edexcel"],
-  ["gcse","geography","aqa"], ["igcse","mathematics","edexcel-a"], ["igcse","mathematics","cambridge"],
-  ["igcse","biology","cambridge"], ["igcse","chemistry","edexcel"], ["igcse","english-first-language","edexcel"],
-  ["a-level","mathematics","edexcel"], ["a-level","mathematics","ocr-b"],
-  ["a-level","further-mathematics","edexcel"], ["a-level","biology","ocr-a"],
-  ["a-level","biology","aqa"], ["a-level","chemistry","edexcel"], ["a-level","chemistry","aqa"],
-  ["a-level","physics","aqa"], ["a-level","psychology","aqa"], ["a-level","economics","edexcel-a"],
-] as const satisfies readonly (readonly [Level,string,string])[];
 
 const panel = "rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 sm:p-5";
 const linkStyle = "inline-flex min-h-10 items-center font-semibold text-accent underline underline-offset-4";
 const coveragePath = "/staff/resource-coverage";
 
 export default async function ResourceCoveragePage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
-  if (!(await getStaffRole())) notFound();
+  await requireStaffResourceAdmin(true);
   const params = await searchParams;
   const filter = typeof params.level === "string" ? params.level : "";
   const view = params.view === "all" ? "all" : "review";
   const year = new Date().getUTCFullYear();
-  const validRoutes = starter.flatMap(([level,subject,board], rank) => {
+  const validRoutes = coreResourceCourses.flatMap(([level,subject,board], rank) => {
     const name = resolveSubjectForLevel(level,subject);
     const examBoard = name && examBoardsFor(level,name).find(candidate => candidate.code === board);
     return name && examBoard ? [{level,subject,board,name,examBoard,rank}] : [];

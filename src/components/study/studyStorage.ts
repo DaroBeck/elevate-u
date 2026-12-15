@@ -2,14 +2,14 @@
 import { useSyncExternalStore } from "react";
 import { EMPTY_STUDY, nextReview, officialPaperLink, parseStudy, studyLink, type Mistake, type StudySubject, type StudyWorkspace } from "@/lib/studyWorkspace";
 
-const storageKey = "elevateu:study-workspace:v1";
-const eventName = "elevateu:study-changed";
+import { scopedStudyKey, studyDataKey, studyDataChanged } from "@/lib/accountStudyScope";
+const eventName = studyDataChanged;
 let lastRaw: string | null = null;
 let lastState = EMPTY_STUDY;
 
 function read(): StudyWorkspace {
   try {
-    const raw = window.localStorage.getItem(storageKey);
+    const raw = window.localStorage.getItem(scopedStudyKey(studyDataKey));
     if (lastRaw !== raw) {
       lastRaw = raw;
       lastState = parseStudy(raw);
@@ -19,7 +19,7 @@ function read(): StudyWorkspace {
 }
 
 function subscribe(callback: () => void) {
-  const listener = (event: StorageEvent) => { if (event.key === storageKey || event.key === null) callback(); };
+  const listener = (event: StorageEvent) => { if (event.key === scopedStudyKey(studyDataKey) || event.key === null) callback(); };
   window.addEventListener("storage", listener);
   window.addEventListener(eventName, callback);
   return () => {
@@ -33,7 +33,7 @@ function change(update: (current: StudyWorkspace) => StudyWorkspace): boolean {
   const next = update(read());
   try {
     const raw = JSON.stringify(next);
-    window.localStorage.setItem(storageKey, raw);
+    window.localStorage.setItem(scopedStudyKey(studyDataKey), raw);
     lastRaw = raw;
     lastState = next;
     window.dispatchEvent(new Event(eventName));
@@ -67,7 +67,7 @@ export function recordStudyVisit(subject: StudySubject, url: string, label: stri
   });
 }
 
-export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "question" | "notes" | "href" | "paperUrl">, retryAt?: number) {
+export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "question" | "notes" | "href" | "paperUrl" | "paperRetry">, retryAt?: number) {
   const title = input.title.trim().slice(0, 150);
   if (!title) return false;
   const now = Date.now();

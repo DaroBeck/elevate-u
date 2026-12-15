@@ -3,7 +3,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Play, Plus, Sprout, Sun, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Play, Plus, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { activityOverview, activityYear, dayKey, formatStudyTime } from "@/lib/hubActivity";
@@ -16,7 +16,11 @@ import { ExamRunway, RunwayTeaser } from "./ExamRunway";
 import { BankProgress, SavedQuestions } from "./BankProgress";
 import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
 import { QuickRevision } from "./QuickRevision";
+import { TodayStudyAction } from "./TodayStudyAction";
 import { PaperScoreTrends } from "./PaperScoreTrends";
+import { StudySyncPanel } from "@/components/study/StudySync";
+import { PaperRetries } from "./PaperRetries";
+import { Canopy } from "@/components/canopy/Canopy";
 import { FocusTimer } from "./FocusTimer";
 import { StudyPlanner, usePlannerEntries } from "./StudyPlanner";
 import { useSubjectPaperProgress } from "./paperProgressStorage";
@@ -31,11 +35,11 @@ const sections = [
   ["practice", "Practice", Pencil], ["papers", "Past papers", FileText], ["cards", "Flashcards", Layers],
   ["mistakes", "Mistake Bank", NotebookPen], ["saved", "Saved questions", Bookmark],
   ["progress", "Progress", BarChart3], ["garden", "Garden", Sprout],
-  ["lab", "Lab", FlaskConical],
+  ["lab", "Lab", FlaskConical], ["canopy", "Canopy", Trees],
 ] as const;
-/** The sidebar, in groups. Lab stays reachable by link but is left out until it has experiments. */
+/** The sidebar, in groups. Lab stays reachable by link but is left out until it has experiments; Canopy shows only in preview. */
 const navGroups: readonly (readonly [string | undefined, readonly Section[]])[] = [
-  [undefined, ["today", "daily", "subjects"]],
+  [undefined, ["today", "daily", "subjects", "canopy"]],
   ["Plan", ["plan", "exams"]],
   ["Revision", ["practice", "papers", "cards", "mistakes", "saved"]],
   ["Progress", ["progress", "garden"]],
@@ -114,7 +118,7 @@ function PaperProgress({ subjects, progress }: { subjects: StudySubject[]; progr
       <h3 id="subject-paper-progress" className="font-bold">Paper progress by subject</h3>
       <Internal view="papers">Find past papers</Internal>
     </div>
-    <p className="mt-1 text-xs text-secondary">Tick a paper off in its archive, or finish a timed attempt. Saving a score is optional. Progress stays in this browser.</p>
+    <p className="mt-1 text-xs text-secondary">Tick a paper off in its archive, or finish a timed attempt. Saving a score is optional. Paper scores stay in this browser.</p>
     {subjects.length ? <ul className="mt-3 divide-y divide-[var(--surface-border)]">
       {subjects.map(subject => {
         const result = progress[subject.path.slice(1)];
@@ -156,9 +160,9 @@ function SubjectLinks({ view, subjects, progress, onAdd }: { view: "practice" | 
   </section>;
 }
 
-export function StudentHub({ firstName, userId, accountSubjects, view, initialDay, initialReview, serverTime, accountChangeAt }: { firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; serverTime: number; accountChangeAt?: number }) {
+export function StudentHub({ firstName, userId, accountSubjects, view, initialDay, initialReview, serverTime, accountChangeAt, canopyPreview, canopyAvailable, canopyRoom }: { firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; serverTime: number; accountChangeAt?: number; canopyPreview?: boolean; canopyAvailable?: boolean; canopyRoom?: string }) {
   const router = useRouter();
-  const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
+  const current: Section = sections.some(([id]) => id === view && (id !== "canopy" || canopyPreview)) ? view as Section : "today";
   const workspace = useStudy();
   const syncStatus = useSyncStatus();
   const time = useHubActivity();
@@ -191,7 +195,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
         <nav aria-label="Student Hub" className="flex items-center gap-1 overflow-x-auto px-1 pb-1 lg:grid lg:grid-cols-1 lg:items-stretch lg:overflow-visible lg:px-0 lg:pb-0">
           {navGroups.map(([heading, ids]) => <Fragment key={heading ?? "main"}>
             {heading && <p className="shrink-0 px-2 text-[10px] font-bold uppercase tracking-[.16em] text-secondary lg:mt-3 lg:pb-0.5">{heading}</p>}
-            {ids.map(id => { const [, label, Icon] = sections.find(s => s[0] === id)!;
+            {ids.filter(id => id !== "canopy" || canopyPreview).map(id => { const [, label, Icon] = sections.find(s => s[0] === id)!;
               return <Link key={id} href={hubLink(id)} scroll={false} aria-current={current === id ? "page" : undefined} className="hub-nav shrink-0 whitespace-nowrap lg:whitespace-normal">
                 <Icon className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0">{label}</span>
               </Link>; })}
@@ -200,7 +204,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
         <p className="mt-4 hidden border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary lg:block">{syncStatusText(syncStatus)}</p>
       </aside>
       <div className="min-w-0">
-        {current === "today" ? <div className="space-y-4">
+        {current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
           <section className="hub-hero" aria-labelledby="hub-resume">
             <HeroIllustration />
             <div className="relative z-10 max-w-[36rem]">
@@ -219,6 +223,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
           </section>
           <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(16rem,1fr)]">
             <div className="min-w-0 space-y-4">
+              <TodayStudyAction userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} />
               <section className="hub-card p-4 sm:p-5" aria-labelledby="hub-my-subjects">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="hub-my-subjects" className="font-bold">My Subjects</h2><Internal view="subjects">Manage subjects</Internal></div>
                 {subjects.length ? <ul className="mt-3 grid gap-2 sm:grid-cols-2">{subjects.slice(0,6).map((s,i) => <li key={s.path} className={`hub-subject hub-course-card ${cardColors[i%4]}`}>
@@ -233,6 +238,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 <Link className="hub-link mt-3" href={pinHref}><Plus className="size-4" aria-hidden="true" /> Add a subject</Link>
               </section>
               <RunwayTeaser userId={userId} subjects={subjects} today={today} />
+              <PaperRetries mistakes={workspace.mistakes} now={now} />
               <BankProgress subjects={subjects} now={now} />
               <QuickRevision userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} />
               <p className="px-1 text-sm italic text-secondary">“{prompts[browserTime === undefined ? 0 : new Date(now).getDay()]}”</p>
@@ -269,8 +275,9 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} />}
           {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {current === "saved" && <><HHeading title="Saved questions" description="Questions you bookmarked in a question bank, by course." /><SavedQuestions /></>}
-          {current === "mistakes" && <><HHeading title="Mistake Bank" description={`Save tricky questions and come back to them. ${syncStatus === "saved" || syncStatus === "saving" ? "Your notes are saved to your account." : "Your notes stay in this browser."}`} /><MistakeBank key={initialReview??"all"} initialReview={initialReview} /></>}
+          {current === "mistakes" && <><HHeading title="Mistake Bank" description="Save tricky questions and come back to them. Your notes stay in this browser." /><MistakeBank key={initialReview??"all"} initialReview={initialReview} /></>}
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
+            <StudySyncPanel />
             <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} progress={paperProgress} /></div>
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
             <section className="hub-card mt-4 p-4 sm:p-6"><h3 className="font-bold">Study time this week</h3>

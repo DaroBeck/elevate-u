@@ -1,13 +1,13 @@
 import { auth } from "@clerk/nextjs/server";
-import { isClerkConfigured } from "@/lib/clerk";
-import { isDatabaseConfigured, prisma } from "@/lib/prisma";
+import { accountSyncEnabled } from "@/lib/accountSyncConfig";
+import { prisma } from "@/lib/prisma";
 import { MAX_KEYS, isSyncedKey, parsePush, type SyncResult } from "@/lib/accountSync";
 
 const headers = { "Cache-Control": "private, no-store" };
 const off = () => Response.json({ enabled: false }, { headers });
 
 async function signedIn() {
-  if (!isClerkConfigured || !isDatabaseConfigured) return;
+  if (!accountSyncEnabled()) return;
   const { userId } = await auth();
   return userId ?? undefined;
 }

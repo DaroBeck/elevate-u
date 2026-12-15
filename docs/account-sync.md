@@ -13,6 +13,12 @@ those keys to the `UserStore` table, so they follow the student to any device.
   version it was based on; if another device has saved since, the account's
   value comes back, the browser merges the two (lists and records keep both
   sides' entries; the device wins a clash) and sends the result.
+- Left alone: what Study Sync (`src/components/study/StudySync.tsx`, behind
+  `STUDY_SYNC_ENABLED`) owns: the study workspace (subjects, mistakes) and
+  past-paper completions, plain or under `elevateu:study-account:`. Account
+  sync covers everything else: question-bank scores, saved questions, hub
+  activity, the planner, exam countdown, daily challenge, weekly goal and
+  past-paper attempts.
 - Kept on the device: `elevateu:staff…`, `elevateu:focus…` (the running
   timer) and a guest's `…:visitor` keys, which are copied to the account's own
   key the first time a student signs in on that browser.
@@ -22,7 +28,8 @@ those keys to the `UserStore` table, so they follow the student to any device.
 
 ## Turning it on
 
-It needs Clerk and `DATABASE_URL`, and the `UserStore` table. The repo has no
+It needs Clerk, `DATABASE_URL`, the `UserStore` table and
+`ACCOUNT_SYNC_ENABLED=1` (`src/lib/accountSyncConfig.ts`). The repo has no
 migration baseline (see `docs/resource-inbox.md`), so apply the additive,
 idempotent patch to each environment's own database once:
 
@@ -30,5 +37,6 @@ idempotent patch to each environment's own database once:
 npx prisma db execute --file prisma/patches/user-store.sql --schema prisma/schema.prisma
 ```
 
-Until then the endpoint answers `{ enabled: false }` and everything stays in
-the browser as before; the Hub's sidebar says which is the case.
+then set `ACCOUNT_SYNC_ENABLED=1`. Until then the endpoint answers
+`{ enabled: false }` and everything stays in the browser as before; the Hub's
+sidebar says which is the case.

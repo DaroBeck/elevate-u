@@ -12,7 +12,6 @@ import { TimedPaperSession } from "./TimedPaperSession";
 import { recordStudyVisit } from "@/components/study/studyStorage";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
-  gradeForScore,
   pastPaperKey,
   type PastPaper,
   type SubjectPastPapers,
@@ -224,7 +223,7 @@ export function PastPapersView({
     }
     storePaperScoreLabel(storageKey, paper, true);
     setSaved(next);
-    if (writtenPaper(paper)) setReviewPaper(paper);
+    setReviewPaper(paper);
     notifyChecklistChanged();
     setChecklistFeedback("");
   }
@@ -475,9 +474,9 @@ export function PastPapersView({
 
         {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog source={{
-        title: [reviewPaper.title, reviewPaper.session, reviewPaper.code].filter(Boolean).join(" · "),
-        subject: studySubject?.name ?? "",
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+        title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
+        subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}
@@ -498,9 +497,9 @@ export function PastPapersView({
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">{search}{hideCompletedControl}</div>
       {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog source={{
-        title: [reviewPaper.title, reviewPaper.session, reviewPaper.code].filter(Boolean).join(" · "),
-        subject: studySubject?.name ?? "",
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+        title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
+        subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}
@@ -698,7 +697,7 @@ function PaperGroups({
                     hasSaved={(saved[key] ?? "") !== ""}
                     onChange={(v) => onScore(paper, v)}
                     onSave={() => onSave(paper)}
-                    onReview={writtenPaper(paper) ? () => onReview(paper) : undefined}
+                    onReview={() => onReview(paper)}
                     onRemove={() => onRemove(paper)}
                     onReport={onReport ? () => onReport(paper) : undefined}
                     onSit={onSit && writtenPaper(paper) ? () => onSit(paper) : undefined}
@@ -737,7 +736,6 @@ function PaperRow({
   const canSave = Number.isFinite(num) && num >= 0 && (paper.maxMarks === undefined || num <= paper.maxMarks);
   const title = [paper.title, paper.session, paper.code].filter(Boolean).join(", ");
   const pct = paper.maxMarks && canSave ? Math.round((num / paper.maxMarks) * 100) : null;
-  const grade = Number.isFinite(num) ? gradeForScore(num, paper.gradeBoundaries) : null;
   const freeResponse = paper.assessmentType === "free-response";
   const qp = paper.questionPaperLabel ?? (/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ?
     "Exam materials (ZIP)" : /\.docx?(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Question paper (Word)" :
@@ -794,7 +792,7 @@ function PaperRow({
               className="min-h-8 rounded px-1 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
               {hasSaved && !dirty ? "Saved" : "Save score"}
             </button>
-            {hasSaved && !dirty && pct !== null && <span className="text-secondary">{pct}%{grade ? ` · Grade ${grade}` : ""}</span>}
+            {hasSaved && !dirty && pct !== null && <span className="text-secondary">{pct}%</span>}
             {hasSaved && <button type="button" onClick={onRemove} title="Remove score" aria-label={`Remove score for ${title}`}
               className="grid size-8 shrink-0 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
               <X className="size-3.5" aria-hidden="true" />

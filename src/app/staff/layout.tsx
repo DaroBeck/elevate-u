@@ -1,4 +1,3 @@
-import { currentUser } from "@clerk/nextjs/server";
 import { ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -6,13 +5,14 @@ import { Suspense } from "react";
 import { AuthNotConfigured } from "@/components/auth/AuthNotConfigured";
 import { isClerkConfigured } from "@/lib/clerk";
 import { ROLE_LABELS } from "@/lib/roles";
-import { getStaffRole } from "@/lib/roles.server";
+import { getStaffActor, staffAdminModeActive } from "@/lib/staffAdminMode.server";
+import { AdminViewControl } from "@/components/header/StaffViewButton";
 import { StaffContinueBar } from "./StaffContinueBar";
 
-const staffNavGroups: { heading: string | null; items: { href: string; label: string }[] }[] = [
+const staffNavGroups: { heading: string | null; items: { href: string; label: string; adminOnly?: boolean }[] }[] = [
   {
     heading: null,
-    items: [{ href: "/staff", label: "Overview" }, { href: "/staff/resource-reports", label: "Resource inbox" }, { href: "/staff/resource-coverage", label: "Resource coverage" }],
+    items: [{ href: "/staff", label: "Overview" }, { href: "/staff/resource-reports", label: "Resource inbox", adminOnly: true }, { href: "/staff/resource-coverage", label: "Resource coverage", adminOnly: true }, { href: "/staff/resource-changes", label: "Resource Changes", adminOnly: true }],
   },
   {
     heading: "Subject content",
@@ -51,10 +51,10 @@ export default async function StaffLayout({
     );
   }
 
-  const user = await currentUser();
+  const user = await getStaffActor();
   if (!user) redirect("/sign-in");
 
-  const role = await getStaffRole();
+  const role = user.role;
   if (!role) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center px-4 py-24 text-center">
@@ -74,20 +74,22 @@ export default async function StaffLayout({
     );
   }
 
+  const adminView = await staffAdminModeActive();
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-brain">
-            Staff Area
+            {adminView ? "Admin View" : "Staff Area"}
           </p>
           <h2 className="mt-1 text-xl font-bold text-foreground">
             {user.firstName ? `Hi, ${user.firstName}` : "Welcome"}
           </h2>
         </div>
-        <span className="rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-secondary">
-          {ROLE_LABELS[role]}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-secondary">{ROLE_LABELS[role]}</span>
+          {adminView && <AdminViewControl exit />}
+        </div>
       </div>
 
       <nav className="mt-4 space-y-3">
@@ -99,7 +101,7 @@ export default async function StaffLayout({
               </p>
             )}
             <div className="flex flex-wrap gap-1">
-              {group.items.map((item) => (
+              {group.items.filter(item => !item.adminOnly || adminView).map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

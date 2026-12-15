@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
-import { coursePath, parseReport, publicReplacement, reportStates } from "@/lib/resourceInbox";
+import { coursePath, parseReport, publicReplacement, reportStates, validPaperDocument } from "@/lib/resourceInbox";
 import { archivedPaperForReport, getResourceReport, inboxPath, inboxStaff, isReportId } from "./store";
 
 export type StaffInboxResult={ok:boolean;message:string}|null;
@@ -11,7 +11,6 @@ const success=(message:string):StaffInboxResult=>({ok:true,message});
 
 export async function updateReport(id:string,_previous:StaffInboxResult,data:FormData):Promise<StaffInboxResult> {
   const staff=await inboxStaff();
-  if (!staff.canEdit) return failed("Only editors and admins can update reports.");
   const status=reportStates.find(([value])=>value===data.get("status"))?.[0];
   const note=data.get("note");
   if(!isReportId(id)||!status||typeof note!=="string"||note.length>1000)return failed("Choose a status and keep your note under 1,000 characters.");
@@ -28,7 +27,6 @@ export async function updateReport(id:string,_previous:StaffInboxResult,data:For
 
 export async function publishReplacement(id:string,_previous:StaffInboxResult,data:FormData):Promise<StaffInboxResult>{
   const staff=await inboxStaff();
-  if(!staff.canPublish)return failed("Only editors and admins can publish fixes.");
   if(!isReportId(id)||!isDatabaseConfigured)return failed("The report or database is unavailable.");
   const field=data.get("field");
   const expected=data.get("current");
@@ -41,7 +39,11 @@ export async function publishReplacement(id:string,_previous:StaffInboxResult,da
   }
   try {
     const report=await getResourceReport(id);
-    const match=report&&await archivedPaperForReport(parseReport(report.message));
+    const parsed=report&&parseReport(report.message);
+    if(parsed?.document&&validPaperDocument(parsed.document)&&parsed.document!==field) {
+      return failed("This report identifies a different file. Open the report for the file you want to replace.");
+    }
+    const match=parsed&&await archivedPaperForReport(parsed);
     const original=match?.documents.find(x=>x.field===field);
     if(!match||!original)return failed("This report no longer matches one specific paper and file. No changes were made.");
     const target={...match.key,field};

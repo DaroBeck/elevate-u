@@ -5,8 +5,11 @@
 // follow the student to any device.
 
 export const SYNC_PREFIX = "elevateu:";
-/** Kept on the device: staff tools, and the focus timer's running clock. */
-const LOCAL_ONLY = ["elevateu:staff", "elevateu:focus"];
+/** Not mirrored here: staff tools, the focus timer's running clock, and what
+ *  Study Sync (src/components/study/StudySync.tsx) owns: the study workspace
+ *  (subjects, mistakes) and past-paper completions, plain and account-scoped.
+ *  Two systems writing the same keys would undo each other's merges. */
+const LOCAL_ONLY = ["elevateu:staff", "elevateu:focus", "elevateu:study-account:", "elevateu:study-workspace:", "elevateu:paper-checklist:"];
 export const MAX_VALUE_LENGTH = 200_000;
 export const MAX_KEYS = 300;
 export const MAX_BATCH = 40;

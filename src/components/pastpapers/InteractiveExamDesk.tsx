@@ -1,6 +1,7 @@
 "use client";
 
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
+import { PaperReviewActions, PaperReviewDialog, type PaperReviewAction } from "@/components/study/PaperReviewDialog";
 import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
 import { examActiveSeconds } from "@/lib/hubActivity";
@@ -9,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download, NotebookPen, PenLine, Pause, Play, Square, Type } from "lucide-react";
 import { advanceClock, choices, clockLeft, examDocumentHref, isExamExtraPercent, pilotArchive, readyClock, type ExamEdition } from "@/lib/examDesk";
 import { emptyResponse, hasExamResponse, isExamQuestionAnswered, newExamWork, parseExamWork, type ExamResponse, type ExamWork } from "@/lib/examDeskWork";
-import { storeDeskProgress } from "@/lib/paperChecklist";
+import { storeDeskProgress, storeSyncedDeskCompletion } from "@/lib/paperChecklist";
 import { ExamMarkup } from "./ExamMarkup";
 import { ExamCalculator } from "./ExamCalculator";
 import { ExtraTimePicker } from "./ExtraTimePicker";
@@ -26,6 +27,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
   const [exportOpen,setExportOpen]=useState(false),[exporting,setExporting]=useState(false),[notice,setNotice]=useState("");
   const [extraInvalid,setExtraInvalid]=useState(false);
   const [mistakeSource,setMistakeSource]=useState<MistakeSource|null>(null);
+  const [review,setReview]=useState<{ source: MistakeSource; action: PaperReviewAction }>();
   const [original,setOriginal]=useState<Uint8Array<ArrayBuffer>>();
   const live=useRef<ExamWork|null>(null),heading=useRef<HTMLHeadingElement>(null);
   const state=work??newExamWork(exam), clock=state.clock, remaining=clockLeft(clock,now);
@@ -67,6 +69,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
     if (status === "running" && clock.deadline !== null) {
       const deadline = clock.deadline;
       storeDeskProgress(exam.id, finished ? { finishedAt: deadline } : { deadline });
+      if (finished) storeSyncedDeskCompletion(exam.id, deadline);
       if (finished) saveHubActivity({ id: `desk:${exam.id}:${deadline}`, kind: "paper",
         endedAt: deadline, seconds: clock.total, questions: totalAnswered });
     } else {
@@ -89,6 +92,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
     if (previous.status !== "finished" && next.status === "finished") {
       const endedAt = previous.deadline !== null && previous.deadline <= time ? previous.deadline : time;
       storeDeskProgress(exam.id, { finishedAt: endedAt });
+      storeSyncedDeskCompletion(exam.id, endedAt);
       saveHubActivity({ id: `desk:${exam.id}:${endedAt}`, kind: "paper", endedAt,
         seconds: examActiveSeconds(previous.total, clockLeft(previous, time)), questions: totalAnswered });
     }
@@ -209,14 +213,23 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
             </div>
           </div>
 
-          <button type="button" className={button+" w-full"} onClick={()=>setMistakeSource({
+          {finished ? <section className={surface+" space-y-2 p-3"} aria-label="After the paper">
+            <h2 className="text-sm font-semibold">What next?</h2>
+            <PaperReviewActions scheme={{url:exam.markScheme}} choose={action=>setReview({action,source:{
+              title: `June 2024 · ${exam.code} · ${exam.title}`,
+              subject: "Cambridge IGCSE Biology",
+              href: pilotArchive,
+              question: action==="mistake"&&active ? String(active.number) : undefined,
+              paperUrl: active && action==="mistake" ? `${exam.source}#page=${active.page}` : exam.source,
+            }})}/>
+          </section> : <button type="button" className={button+" w-full"} onClick={()=>setMistakeSource({
             title: `${exam.code} · ${exam.title}${active ? ` · Question ${active.number}` : ""}`,
             subject: "Cambridge IGCSE Biology",
             href: pilotArchive,
             paperUrl: active ? `${exam.source}#page=${active.page}` : exam.source,
           })}>
             <NotebookPen className="size-4" aria-hidden="true"/>Add to Mistake Bank
-          </button>
+          </button>}
 
           <nav className={surface+" p-4"} aria-label="Questions">
             <div className="flex flex-wrap items-baseline justify-between gap-1"><h2 className="font-bold">Questions</h2><p role="status" className="text-xs font-semibold text-accent">{totalAnswered} of {exam.questions.length} answered</p></div>
@@ -232,6 +245,7 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
           <details className={surface+" p-3"}><summary className="cursor-pointer px-1 py-1 text-sm font-semibold">Open calculator</summary><div className="mt-2"><ExamCalculator /></div></details>
         </aside>
       </div>
+      {review && <PaperReviewDialog source={review.source} initialAction={review.action} close={()=>setReview(undefined)} />}
       {mistakeSource && <PaperMistakeDialog source={mistakeSource} close={()=>setMistakeSource(null)} />}
     </div>
   );
