@@ -1,0 +1,12 @@
+.watermark,.printRating,.filtered { display:none; }
+@media print {
+  :global(body):has(.sheet) :global(body > header), :global(body):has(.sheet) :global(body > footer) { display:none !important; }
+  :global(body):has(.sheet) :global([aria-label="Site history"]) { display:none !important; }
+  .sheet { color:#171e35 !important; background:white !important; }
+  .sheet * { color:inherit !important; box-shadow:none !important; }
+  .screenOnly { display:none !important; }
+  .row { display:grid !important; grid-template-columns:minmax(0,1fr) 9rem; break-inside:avoid; border-color:#ccd1dd; }
+  .printRating { display:block; text-align:right; }
+  .watermark { display:block; position:fixed; inset:45% 0 auto; text-align:center; transform:rotate(-25deg); font-weight:900; font-size:72pt; opacity:.09; }
+  .sheet h2 { break-after:avoid; }
+}
