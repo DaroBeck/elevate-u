@@ -25,7 +25,7 @@ const control = `min-h-10 rounded-xl border ${line} bg-primary-light px-2.5 py-1
 const fieldLabel = `shrink-0 ${styles.fieldLabel}`;
 const skillNames: Record<string, string> = {
   calculation: "Calculations", practical: "Practicals", "data-interpretation": "Data and graphs", "source-analysis": "Source analysis",
-  proof: "Proof", modelling: "Modelling",
+  proof: "Proof", modelling: "Modelling", comprehension: "Comprehension",
 };
 
 /** A sitting's exam year ("June 2024"); undated sets (sample, practice papers) sort after every dated one. */
@@ -313,7 +313,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       if (value) next[skill.id] = value; else delete next[skill.id];
       return next;
     })} />;
-  const mainSkills = ["calculation", "practical"];
+  const mainSkills = ["calculation", "practical", "comprehension"];
 
   const showLevel = aLevel || level === "as-level";
   const activeTiers = indexed ? tiers.filter(t => questionRefs.some(q => q.tier === t.id)) : tiers;
@@ -494,7 +494,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
             : <FilterChips label="Marks" items={indexed ? indexedMarkBands : markBands} selected={bands} change={id => setBands(previous => toggle(previous, id))} />}
           <Segments label="Show" items={[{id:"parts",label:"Each part"},{id:"whole",label:"Whole questions"}]} value={show} change={setShow} />
         </div>
-        {knownSkills.filter(sk => sk.id === "practical").map(skillRule)}
+        {knownSkills.filter(sk => sk.id === "practical" || sk.id === "comprehension").map(skillRule)}
         {(moreSkills.length > 0 || !pictured) && <details className="group">
           <summary className={`inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded px-1 text-sm font-semibold ${styles.action} ${focus}`}>
             More filters {moreActive > 0 && <span className="rounded-full bg-accent/20 px-1.5 text-xs">{moreActive}</span>}
