@@ -24,11 +24,13 @@ export function ContentStructure({
   variants,
   startOpen = false,
   manage,
+  printHref,
 }: {
   chips: SpecChip[];
   blocks: Block[];
   variants?: CourseOverviewVariant[];
   startOpen?: boolean;
+  printHref?: string;
   manage?: { level: string; subject: string; board: string };
 }) {
   const [open, setOpen] = useState(startOpen);
@@ -97,7 +99,7 @@ export function ContentStructure({
       {hasOverview && (
         <div id={panelId} hidden={!open} className="mt-4 rounded-2xl border border-[var(--surface-border)] bg-primary-light p-3 sm:p-6">
           {manage && <StaffEditLink {...manage} />}
-          {variants?.length ? <CourseOverviewPanel variants={variants} /> : null}
+          {variants?.length ? <CourseOverviewPanel variants={variants} printHref={printHref} /> : printHref ? <Link href={printHref} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">Print / Save as PDF</Link> : null}
           {blocks.length > 0 && <div className={variants?.length ? "mt-6 border-t border-[var(--surface-border)] pt-4" : undefined}><ContentBlocks blocks={blocks} /></div>}
         </div>
       )}

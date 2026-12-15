@@ -1,3 +1,6 @@
+import { ExamEssentials } from "@/components/subjects/ExamEssentials";
+import { examEssentials } from "@/lib/examEssentials";
+import { getExactPastPapers } from "@/lib/paperCatalog";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { getQualificationNote } from "@/lib/currentQualifications";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
@@ -195,6 +198,9 @@ export default async function SubjectBoardPage({
   ];
   const cardStyle = "flex flex-col rounded-2xl border p-5";
   const qualificationNote = getQualificationNote(level, subject, board);
+  const courseVariants = getCourseOverview(level, subject, board);
+  // The exact archive keeps AS and A Level, and board-specific resources, separate.
+  const resourcesForExam = examEssentials(studySubject.path, courseVariants ?? [], getExactPastPapers(level, subject, board)?.papers ?? []);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
@@ -232,11 +238,14 @@ export default async function SubjectBoardPage({
         <ContentStructure
           chips={chips}
           blocks={contentBlocks}
-          variants={getCourseOverview(level, subject, board)}
+          variants={courseVariants}
+          printHref={studySubject.path + "/course-overview"}
           startOpen={query.overview === "1"}
           manage={isClerkConfigured ? { level, subject, board } : undefined}
         />
       </section>
+
+      <ExamEssentials data={resourcesForExam} />
 
       <section className="mt-8" aria-label="Subject content">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
