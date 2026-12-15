@@ -66,3 +66,24 @@ export const weakTopics = (topics: readonly TopicScore[]) => topics.filter(t => 
  *  A topic this course's list lacks opens the bank that lists it (`data.elsewhere`). */
 export const topicHref = (path: string, code: string, retry = false, data?: Pick<BankTopicData, "elsewhere">) =>
   `${data?.elsewhere?.[code] ?? path}/question-bank?topic=${encodeURIComponent(code)}${retry ? "&progress=retry" : ""}`;
+
+/** Start with the question that dropped the most marks, then use up to two
+ * questions with no recorded mark. IDs come from the verified course bank. */
+export function topicRecoveryIds(code: string, data: BankTopicData, scores: Readonly<Record<string, { awarded: number; max: number; at?: number }>>) {
+  const candidates = Object.keys(data.codes).filter(id => data.codes[id].includes(code));
+  const missed = (id: string) => scores[id].max - scores[id].awarded;
+  const repeat = candidates.filter(id => scores[id] && missed(id) > 0)
+    .sort((a, b) => missed(b) - missed(a) || (scores[b].at ?? 0) - (scores[a].at ?? 0) || a.localeCompare(b))[0];
+  const fresh = candidates.filter(id => !Object.hasOwn(scores, id)).slice(0, 2);
+  return { repeat, fresh };
+}
+
+export function topicRecoveryHref(path: string, ids: readonly string[]) {
+  const params = new URLSearchParams();
+  ids.forEach(id => params.append("refocus", id));
+  return `${path}/question-bank?${params}`;
+}
+
+export function readTopicRecoveryIds(params: URLSearchParams, knownIds: ReadonlySet<string>) {
+  return [...new Set(params.getAll("refocus").slice(0, 3))].filter(id => knownIds.has(id));
+}

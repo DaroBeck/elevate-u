@@ -43,7 +43,7 @@ export default async function StaffOverviewPage() {
           <div className="grid gap-3 sm:grid-cols-3">
             {[
               ["/staff/resource-reports", "Resource Inbox", "Triage reports and repair links."],
-              ["/staff/resource-coverage", "Resource Coverage", "Spot missing files on core courses."],
+              ["/staff/resource-coverage", "Resource Coverage", "Fix first: missing files, broken links and verified release gaps."],
               ["/staff/resource-changes", "Resource Changes", "Find recent fixes and reviewed reports."],
             ].map(([href, label, detail]) => (
               <Link key={href} href={href} className="rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-accent/60">

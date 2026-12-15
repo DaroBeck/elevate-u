@@ -44,14 +44,15 @@ export function summariseCoverage(
 
 // Editorial starter list, not a claim about visits or entries. Every route is resolved through public catalogue rules.
 export const coreResourceCourses = [
+  ["a-level","biology","ocr-a"], ["a-level","chemistry","edexcel"],
+  ["a-level","mathematics","ocr-b"], ["a-level","further-mathematics","ocr-b"],
   ["gcse","mathematics","edexcel"], ["gcse","mathematics","aqa"], ["gcse","english-language","aqa"],
   ["gcse","english-language","edexcel"], ["gcse","english-literature","aqa"],
   ["gcse","biology","aqa"], ["gcse","chemistry","aqa"], ["gcse","physics","aqa"],
   ["gcse","combined-science","aqa"], ["gcse","computer-science","ocr"], ["gcse","history","edexcel"],
   ["gcse","geography","aqa"], ["igcse","mathematics","edexcel-a"], ["igcse","mathematics","cambridge"],
   ["igcse","biology","cambridge"], ["igcse","chemistry","edexcel"], ["igcse","english-first-language","edexcel"],
-  ["a-level","mathematics","edexcel"], ["a-level","mathematics","ocr-b"],
-  ["a-level","further-mathematics","edexcel"], ["a-level","biology","ocr-a"],
-  ["a-level","biology","aqa"], ["a-level","chemistry","edexcel"], ["a-level","chemistry","aqa"],
+  ["a-level","mathematics","edexcel"], ["a-level","further-mathematics","edexcel"],
+  ["a-level","biology","aqa"], ["a-level","chemistry","aqa"],
   ["a-level","physics","aqa"], ["a-level","psychology","aqa"], ["a-level","economics","edexcel-a"],
 ] as const;

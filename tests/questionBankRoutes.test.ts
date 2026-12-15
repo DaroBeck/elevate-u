@@ -44,3 +44,25 @@ test("marks are summed per topic, weakest first", async () => {
   assert.deepEqual(weakTopics(list).map(t => t.code), ["2.1.1", "2.1.2"]);
   assert.equal(topicHref(p, "2.1.1", true), "/a-level/biology/ocr-a/question-bank?topic=2.1.1&progress=retry");
 });
+
+test("topic review starts with one repeat and adds only up to two unmarked verified questions", async () => {
+  const { topicRecoveryIds, topicRecoveryHref, readTopicRecoveryIds } = await import("../src/lib/questionBankRoutes");
+  const path = "/a-level/biology/ocr-a";
+  const ids = getIndexedQuestionRefs("a-level", "biology", "ocr-a");
+  const first = ids.find(q => q.codes.length && q.marks >= 2)!;
+  const code = first.codes[0];
+  const data = { codes: Object.fromEntries(ids.map(q => [q.id, q.codes])), titles: {} };
+  const candidates = ids.filter(q => q.codes.includes(code) && q.id !== first.id);
+  assert.ok(candidates.length >= 3);
+  const scores = { [first.id]: { awarded: 0, max: first.marks }, [candidates[0].id]: { awarded: 1, max: 1 } };
+  const result = topicRecoveryIds(code, data, scores);
+  assert.equal(result.repeat, first.id);
+  assert.deepEqual(result.fresh, candidates.slice(1, 3).map(q => q.id));
+  const href = new URL(topicRecoveryHref(path, [first.id, ...result.fresh]), "https://example.test");
+  assert.equal(href.pathname, path + "/question-bank");
+  assert.deepEqual(readTopicRecoveryIds(href.searchParams, new Set(ids.map(q => q.id))), [first.id, ...result.fresh]);
+  const bad = new URLSearchParams({ refocus: "missing" });
+  bad.append("refocus", first.id);
+  bad.append("refocus", first.id);
+  assert.deepEqual(readTopicRecoveryIds(bad, new Set([first.id])), [first.id]);
+});

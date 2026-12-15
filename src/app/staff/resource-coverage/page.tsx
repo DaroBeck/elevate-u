@@ -7,6 +7,11 @@ import { getQualificationNote } from "@/lib/currentQualifications";
 import { levelLabels, resolveSubjectForLevel, examBoardsFor } from "@/lib/subjects";
 import { coreResourceCourses, summariseCoverage } from "@/lib/staffCoverage";
 import { pastPaperKey } from "@/lib/pastPapers";
+import { archivePaperHash } from "@/lib/paperLinkOverrides";
+import { isDatabaseConfigured, prisma } from "@/lib/prisma";
+import { collectResourceGaps, verifiedStaffReleases, type BrokenCheck } from "@/lib/staffResourceGaps";
+import linkChecks from "@/lib/staffGapData/link-checks.json";
+import { inboxPath, resourceReportName } from "../resource-reports/store";
 
 export const metadata: Metadata = { title: "Resource coverage | Staff | ElevateU", robots: { index: false, follow: false } };
 
@@ -14,6 +19,16 @@ export const metadata: Metadata = { title: "Resource coverage | Staff | ElevateU
 const panel = "rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 sm:p-5";
 const linkStyle = "inline-flex min-h-10 items-center font-semibold text-accent underline underline-offset-4";
 const coveragePath = "/staff/resource-coverage";
+const labels = { unlisted: "Officially released · not listed", missing: "Missing file", broken: "Confirmed broken link", reported: "Reported · needs verification" };
+const queuePageSize = 30;
+async function readRecentReports() {
+  if (!isDatabaseConfigured) return null;
+  const rows = await prisma.suggestion.findMany({
+    where: { name: resourceReportName }, orderBy: [{createdAt:"desc"},{id:"desc"}], take: 400,
+    select: { id: true, message: true, resourceTriage: {select: {status: true}} },
+  }).catch(() => null);
+  return rows?.map(row => ({ id: row.id, message: row.message, status: row.resourceTriage?.status })) ?? null;
+}
 
 export default async function ResourceCoveragePage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
   await requireStaffResourceAdmin(true);
@@ -21,6 +36,9 @@ export default async function ResourceCoveragePage({searchParams}:{searchParams:
   const filter = typeof params.level === "string" ? params.level : "";
   const view = params.view === "all" ? "all" : "review";
   const year = new Date().getUTCFullYear();
+  const kind = typeof params.gap === "string" && Object.hasOwn(labels, params.gap) ? params.gap : "";
+  const page = typeof params.page === "string" && /^\d{1,3}$/.test(params.page) ? Math.max(1, Number(params.page)) : 1;
+  const reportsPromise = readRecentReports();
   const validRoutes = coreResourceCourses.flatMap(([level,subject,board], rank) => {
     const name = resolveSubjectForLevel(level,subject);
     const examBoard = name && examBoardsFor(level,name).find(candidate => candidate.code === board);
@@ -33,7 +51,7 @@ export default async function ResourceCoveragePage({searchParams}:{searchParams:
       const papers = (archive?.papers ?? []).filter(paper => level !== "a-level" || paper.qualificationLevel !== "as-level");
       const coverage = summariseCoverage(docs,papers,year);
       const note = getQualificationNote(level,subject,board)?.text ?? archive?.archiveNote;
-      return { ...route, ...coverage, note, key:`/${level}/${subject}/${board}` };
+      return { ...route, ...coverage, papers, source: archive?.source?.url, note, key:`/${level}/${subject}/${board}` };
   }
   const rows: Awaited<ReturnType<typeof loadRow>>[] = [];
   // Limit concurrent catalogue reads on small database pools.
@@ -43,6 +61,15 @@ export default async function ResourceCoveragePage({searchParams}:{searchParams:
   const matches = rows.filter(row => !filter || row.level === filter);
   const needsReview = (row:typeof rows[number]) => !row.spec || !row.recentCount || row.missingSchemes.length > 0 || row.missingPapers.length > 0;
   const visible = matches.filter(row => view === "all" || needsReview(row)).sort((a,b) => Number(needsReview(b)) - Number(needsReview(a)) || a.rank - b.rank);
+  const reports = await reportsPromise;
+  const checkedFailures: {url:string; status:number}[] = linkChecks.broken;
+  const broken = checkedFailures.filter((x): x is BrokenCheck => x.status === 404 || x.status === 410);
+  const queue = collectResourceGaps(matches, verifiedStaffReleases, broken, reports ?? [], archivePaperHash, year)
+    .filter(item => !kind || item.kind === kind);
+  const queuePageCount = Math.max(1, Math.ceil(queue.length / queuePageSize));
+  const shownPage = Math.min(page, queuePageCount);
+  const shownGaps = queue.slice((shownPage - 1) * queuePageSize, shownPage * queuePageSize);
+  const nextHref = (target: number) => coveragePath + "?" + new URLSearchParams({level:filter, view, gap:kind, page:String(target)}) + "#fix-first";
   return (
     <div className="space-y-5">
       <header>
@@ -50,7 +77,7 @@ export default async function ResourceCoveragePage({searchParams}:{searchParams:
         <h1 className="mt-1 text-3xl font-extrabold">Resource coverage</h1>
         <p className="mt-2 max-w-3xl text-sm text-secondary">See what ElevateU links for {rows.length} core GCSE, IGCSE and A Level courses. This is an editorial shortlist, not a traffic ranking.</p>
       </header>
-      <p className={panel + " text-sm text-secondary"}>Recent means {year-2} onward. The check uses learner-facing catalogue links, not an exam-board release calendar or link-health scan. It excludes specimens, legacy and modified papers, and does not assume an unlisted sitting has been released. A course page instead of a direct PDF may be intentional.</p>
+      <p className={panel + " text-sm text-secondary"}>Recent means {year-2} onward. Checks exclude specimens, legacy and modified papers. Only explicitly verified releases can be flagged as an unlisted sitting; catalogue presence is not proof a link works. A course page instead of a direct PDF may be intentional.</p>
       <form action={coveragePath} className="flex flex-wrap items-end gap-3">
         <label className="grid gap-1 text-sm font-semibold">Qualification
           <select name="level" defaultValue={filter} className="min-h-11 rounded-xl border border-[var(--surface-border)] bg-primary px-3 text-base">
@@ -63,12 +90,50 @@ export default async function ResourceCoveragePage({searchParams}:{searchParams:
             <option value="review">Needs review</option><option value="all">All checked courses</option>
           </select>
         </label>
+        <label className="grid gap-1 text-sm font-semibold">Gap type
+          <select name="gap" defaultValue={kind} className="min-h-11 rounded-xl border border-[var(--surface-border)] bg-primary px-3 text-base">
+            <option value="">All gap types</option>
+            {Object.entries(labels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </select>
+        </label>
         <button className="min-h-11 rounded-xl border border-[var(--surface-border)] px-3 text-sm font-semibold hover:border-accent">Apply filters</button>
       </form>
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         {[[matches.length,"Courses checked"],[matches.filter(x=>!x.spec).length,"No direct PDF identified"],[matches.filter(x=>x.missingSchemes.length).length,"Courses with missing schemes"],[matches.filter(x=>!x.recentCount).length,"No recent papers linked"]].map(([count,label])=>
           <div key={label} className={panel}><strong className="block text-2xl tabular-nums">{count}</strong><span className="text-sm text-secondary">{label}</span></div>)}
       </div>
+      <section id="fix-first" className="space-y-3" aria-labelledby="gaps-heading">
+        <div className="flex flex-wrap items-center justify-between gap-1">
+          <h2 className="text-xl font-bold" id="gaps-heading">Fix first · {queue.length}</h2>
+          <Link href={inboxPath} className={linkStyle + " text-sm"}>Resource Inbox</Link>
+        </div>
+        <p className="text-sm text-secondary">Flagship courses first. Release checks cover {verifiedStaffReleases.length} publicly listed OCR components across June 2024 and June 2025.
+          {linkChecks.checkedAt ? ` The ${linkChecks.checkedAt.slice(0,10)} link sample checked ${linkChecks.checked} June 2025 publisher PDFs; ${linkChecks.uncertain} could not be verified.` : " No publisher-link check is recorded yet."}
+          {reports === null ? " Report history isn’t available here right now." : " Exact matches include the latest 400 reports and their triage states."}
+        </p>
+        {shownGaps.length ? <ul className="grid gap-2">{shownGaps.map(item => {
+          const [level, subject, board] = item.route.slice(1).split("/");
+          const papersQuery = new URLSearchParams({ session: item.session, ...(item.code ? { q:item.code } : {}) });
+          const searchQuery = new URLSearchParams({ level, subject, board });
+          return <li key={item.key} className={panel}>
+            <p className="text-xs font-semibold uppercase tracking-wide text-accent">{labels[item.kind]}</p>
+            <h3 className="mt-1 font-bold">{item.name} · {item.session}{item.code ? " · " + item.code : ""}</h3>
+            <p className="text-sm text-secondary">{item.label}{item.httpStatus ? ` · HTTP ${item.httpStatus} on two checks` : ""}</p>
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {item.url && <a className={linkStyle} href={item.url} target="_blank" rel="noopener noreferrer">Current file ↗</a>}
+              {item.source && <a className={linkStyle} href={item.source} target="_blank" rel="noopener noreferrer">Exam board source ↗</a>}
+              <Link className={linkStyle} href={item.route + "/past-papers?" + papersQuery}>Check learner listing</Link>
+              <Link className={linkStyle} href={"/staff/past-papers?" + searchQuery}>Manage course papers</Link>
+              {item.reports.map(report => <Link key={report.id} className={linkStyle} href={inboxPath + "/" + report.id + "#repair-file"}>Report ({report.status.replaceAll("-", " ")})</Link>)}
+            </div>
+          </li>;
+        })}</ul> : <p className={panel + " text-sm text-secondary"}>No gaps flagged in this scope. This is not a complete archive or link-health audit.</p>}
+        {queuePageCount > 1 && <nav className="flex flex-wrap items-center gap-4 text-sm" aria-label="Fix first pages">
+          <span>Page {shownPage} of {queuePageCount}</span>
+          {shownPage > 1 && <Link className={linkStyle} href={nextHref(shownPage - 1)}>Previous</Link>}
+          {shownPage < queuePageCount && <Link className={linkStyle} href={nextHref(shownPage + 1)}>Next</Link>}
+        </nav>}
+      </section>
       <h2 className="font-bold">{view === "all" ? "Checked courses" : "Review queue"} · {visible.length}</h2>
       {visible.length ? <ul className="grid gap-3">{visible.map(row=>{
         const queue = [

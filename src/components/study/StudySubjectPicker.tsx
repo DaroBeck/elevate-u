@@ -2,6 +2,7 @@
 
 import { BookmarkPlus, Check, Search, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { matchingPickerBoards, type CoursePickerSubject } from "@/lib/studyCoursePicker";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
   allSubjectsForLevel, examBoardsFor, levelLabels, OTHER_SUBJECTS_LABEL,
@@ -9,12 +10,8 @@ import {
 } from "@/lib/subjects";
 import { addStudySubject } from "./studyStorage";
 
-function searchKey(value: string) {
-  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-}
-
 export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
-  level: Level;
+  level?: Level;
   saved: readonly StudySubject[];
   onClose: () => void;
   onAdd: (subject: StudySubject) => void;
@@ -26,16 +23,35 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
   const [chosen, setChosen] = useState("");
   const [boardCode, setBoardCode] = useState("");
   const [message, setMessage] = useState("");
-  const subjects = useMemo(() => allSubjectsForLevel(level)
-    .filter(name => name !== OTHER_SUBJECTS_LABEL)
-    .map(name => ({ name, label: subjectDisplayLabel(level, name), boards: examBoardsFor(level, name) }))
-    .filter(item => item.boards.length > 0), [level]);
-  const normalized = searchKey(query);
-  const visible = subjects.filter(item => searchKey(item.label).includes(normalized) || searchKey(item.name).includes(normalized));
-  const subject = subjects.find(item => item.name === chosen);
+  const [filterLevel, setFilterLevel] = useState<Level | "">(level ?? "");
+  const [catalogue, setCatalogue] = useState<CoursePickerSubject[]>();
+  const [metadataUnavailable, setMetadataUnavailable] = useState(false);
+  const levels = Object.entries(levelLabels) as [Level, string][];
+  const key = (item: CoursePickerSubject) => item.level + "/" + item.slug;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/hub/course-picker" + (level ? "?level=" + level : ""), { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error("Course picker unavailable");
+        return response.json() as Promise<CoursePickerSubject[]>;
+      })
+      .then(rows => { if (!controller.signal.aborted) setCatalogue(rows); })
+      .catch(() => { if (!controller.signal.aborted) setMetadataUnavailable(true); });
+    return () => controller.abort();
+  }, [level]);
+
+  const fallback = useMemo(() => metadataUnavailable ? (level ? [level] : Object.keys(levelLabels) as Level[]).flatMap(current =>
+    allSubjectsForLevel(current).filter(name => name !== OTHER_SUBJECTS_LABEL).map(name => ({
+      slug: slugify(name), level: current, label: subjectDisplayLabel(current, name),
+      boards: examBoardsFor(current, name).map(board => ({ ...board, specifications: [] })),
+    })).filter(item => item.boards.length)) : [], [metadataUnavailable, level]);
+  const visible = (catalogue ?? fallback).filter(item => !filterLevel || item.level === filterLevel)
+    .map(item => ({ ...item, boards: matchingPickerBoards(item, query) })).filter(item => item.boards.length > 0);
+  const subject = visible.find(item => key(item) === chosen);
   const board = subject?.boards.find(item => item.code === boardCode);
   const selection = subject && board
-    ? { path: `/${level}/${slugify(subject.name)}/${board.code}`, name: subject.label, level: levelLabels[level], board: board.name }
+    ? { path: `/${subject.level}/${subject.slug}/${board.code}`, name: subject.label, level: levelLabels[subject.level], board: board.name }
     : undefined;
   const alreadySaved = !!selection && saved.some(item => item.path === selection.path);
 
@@ -61,8 +77,8 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
       <div className="p-4 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id={id + "-title"} className="text-xl font-bold">Add a subject · {levelLabels[level]}</h2>
-            <p id={id + "-help"} className="mt-1 text-sm text-secondary">Choose a subject and exam board, then add it to My Subjects.</p>
+            <h2 id={id + "-title"} className="text-xl font-bold">Add a subject{level ? " · " + levelLabels[level] : ""}</h2>
+            <p id={id + "-help"} className="mt-1 text-sm text-secondary">Find the exact course by name, exam board or specification code.</p>
           </div>
           <button type="button" onClick={onClose} aria-label="Close subject picker" className="flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--surface-strong)]">
             <X className="size-5" aria-hidden="true" />
@@ -71,35 +87,45 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
         <label className="mt-4 block text-sm font-semibold" htmlFor={id + "-search"}>Search subjects</label>
         <div className="relative mt-1">
           <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-3.5 size-4 text-secondary" />
-          <input type="search" ref={search} id={id + "-search"} value={query} placeholder="Type a subject name"
+          <input type="search" ref={search} id={id + "-search"} value={query} placeholder="e.g. OCR MEI Further Maths or H645"
             onChange={event => { setQuery(event.target.value); setChosen(""); setBoardCode(""); setMessage(""); }}
             className="min-h-11 w-full rounded-xl border border-[var(--surface-border-strong)] bg-primary pl-9 pr-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
         </div>
+        {!level && <label className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+          Qualification <select value={filterLevel} onChange={event => { setFilterLevel(event.target.value as Level | ""); setChosen(""); setBoardCode(""); setMessage(""); }}
+            className="min-h-11 rounded-lg border border-[var(--surface-border-strong)] bg-primary px-2">
+            <option value="">Any qualification</option>
+            {levels.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+          </select>
+        </label>}
+        {!catalogue && !metadataUnavailable && <p className="mt-3 text-sm text-secondary" role="status">Loading courses…</p>}
+        {metadataUnavailable && <p className="mt-3 text-sm text-secondary" role="status">Specification codes aren’t available right now. You can still search by subject and exam board.</p>}
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <section aria-labelledby={id + "-subjects"}>
             <h3 id={id + "-subjects"} className="mb-2 text-sm font-bold">Subjects <span className="font-normal text-secondary">({visible.length})</span></h3>
             {visible.length ? (
               <ul className="max-h-52 space-y-1.5 overflow-y-auto p-1">
-                {visible.map(item => (
-                  <li key={item.name}>
-                    <button type="button" aria-pressed={chosen === item.name} className={optionClass + " " + (chosen === item.name ? selected : idle)}
-                      onClick={() => { setChosen(item.name); setBoardCode(item.boards.length === 1 ? item.boards[0].code : ""); setMessage(""); }}>
-                      {item.label}{chosen === item.name && <Check className="size-4 shrink-0 text-accent" aria-hidden="true" />}
+                {visible.slice(0, 60).map(item => (
+                  <li key={key(item)}>
+                    <button type="button" aria-pressed={chosen === key(item)} className={optionClass + " " + (chosen === key(item) ? selected : idle)}
+                      onClick={() => { setChosen(key(item)); setBoardCode(item.boards.length === 1 ? item.boards[0].code : ""); setMessage(""); }}>
+                      <span>{item.label}{!level && <span className="block text-xs text-secondary">{levelLabels[item.level]}</span>}</span>{chosen === key(item) && <Check className="size-4 shrink-0 text-accent" aria-hidden="true" />}
                     </button>
                   </li>
                 ))}
               </ul>
-            ) : <p role="status" className="text-sm text-secondary">No subjects match that search.</p>}
+            ) : (catalogue || metadataUnavailable) && <p role="status" className="text-sm text-secondary">No courses match. Try a shorter search or a different qualification.</p>}
+            {visible.length > 60 && <p className="mt-2 text-xs text-secondary">Showing the first 60 courses. Search or choose a qualification to narrow the list.</p>}
           </section>
           <section aria-labelledby={id + "-boards"}>
-            <h3 id={id + "-boards"} className="mb-2 text-sm font-bold">{level === "ib" ? "IB level" : "Exam board"}</h3>
+            <h3 id={id + "-boards"} className="mb-2 text-sm font-bold">{subject?.level === "ib" || level === "ib" ? "IB level" : "Exam board and specification"}</h3>
             {subject ? (
               <ul className="max-h-52 space-y-1.5 overflow-y-auto p-1">
                 {subject.boards.map(item => (
                   <li key={item.code}>
                     <button type="button" aria-pressed={boardCode === item.code} className={optionClass + " " + (boardCode === item.code ? selected : idle)}
                       onClick={() => { setBoardCode(item.code); setMessage(""); }}>
-                      {item.name}{boardCode === item.code && <Check className="size-4 shrink-0 text-accent" aria-hidden="true" />}
+                      <span>{item.name}{item.specifications.length > 0 && <span className="mt-0.5 block text-xs text-secondary">{item.specifications.map(spec => spec.code).join(" · ")}</span>}</span>{boardCode === item.code && <Check className="size-4 shrink-0 text-accent" aria-hidden="true" />}
                     </button>
                   </li>
                 ))}
@@ -108,7 +134,15 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
           </section>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--surface-border)] pt-4">
-          <p role="status" className="text-sm text-secondary">{message || (selection ? selection.name + " · " + selection.board : " ")}</p>
+          <div className="min-w-0 flex-1 text-sm">
+            {selection && board && <><p className="font-semibold">{selection.name} · {selection.level} · {selection.board}</p>
+              {board.specifications.length > 0
+                ? <ul className="mt-1 space-y-0.5 text-xs text-secondary">{board.specifications.map(spec => <li key={spec.code}>{spec.code} · {spec.name}</li>)}</ul>
+                : <p className="mt-1 text-xs text-secondary">No specification code listed for this course.</p>}
+              {board.specifications.length > 1 && <p className="mt-1 text-xs text-secondary">This saves the shared course page. Choose your specification there.</p>}
+            </>}
+            <p role="status" className="text-xs text-secondary">{message}</p>
+          </div>
           <button type="button" disabled={!selection || alreadySaved}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent/40 bg-accent/15 px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
             onClick={() => {

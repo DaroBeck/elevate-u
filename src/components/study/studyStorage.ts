@@ -1,4 +1,5 @@
 "use client";
+import { exactMistakeKey } from "@/lib/savedRevision";
 import { useSyncExternalStore } from "react";
 import { EMPTY_STUDY, nextReview, officialPaperLink, parseStudy, studyLink, type Mistake, type StudySubject, type StudyWorkspace } from "@/lib/studyWorkspace";
 
@@ -67,21 +68,31 @@ export function recordStudyVisit(subject: StudySubject, url: string, label: stri
   });
 }
 
-export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "question" | "notes" | "href" | "paperUrl" | "paperRetry">, retryAt?: number) {
+export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "question" | "notes" | "href" | "paperUrl" | "paperRetry">, retryAt?: number, retried = false) {
   const title = input.title.trim().slice(0, 150);
   if (!title) return false;
   const now = Date.now();
   const item: Mistake = {
     ...input, title, notes: input.notes.trim().slice(0, 800), subject: input.subject.trim().slice(0, 120),
     question: input.question.trim().slice(0, 40), href: studyLink(input.href), paperUrl: officialPaperLink(input.paperUrl),
-    id: crypto.randomUUID(), createdAt: now, dueAt: retryAt !== undefined && Number.isFinite(retryAt) && retryAt >= 0 ? retryAt : now,
+    id: crypto.randomUUID(), createdAt: now, reviewedAt: retried ? now : undefined, dueAt: retryAt !== undefined && Number.isFinite(retryAt) && retryAt >= 0 ? retryAt : now,
   };
-  return change(s => s.mistakes.length < 250 ? { ...s, mistakes: [item, ...s.mistakes] } : s) && read().mistakes.some(x => x.id === item.id);
+  const key = exactMistakeKey(item);
+  return change(s => {
+    const existing = key && s.mistakes.find(m => exactMistakeKey(m) === key);
+    // Keep the original storage ID and notes for compatibility with synced workspaces.
+    if (existing) {
+      const notes = [existing.notes, item.notes].filter((note, i, all) => note && all.indexOf(note) === i).join("\n").slice(0, 800);
+      return { ...s, mistakes: s.mistakes.map(m => m.id === existing.id ?
+        { ...m, notes, reviewedAt: item.reviewedAt, dueAt: item.dueAt, paperRetry: m.paperRetry || item.paperRetry } : m) };
+    }
+    return s.mistakes.length < 250 ? { ...s, mistakes: [item, ...s.mistakes] } : s;
+  }) && read().mistakes.some(x => x.id === item.id || Boolean(key && exactMistakeKey(x) === key));
 }
 
 export function reviewStudyMistake(id: string, reviewed: boolean) {
   return change(s => ({
-    ...s, mistakes: s.mistakes.map(m => m.id === id ? nextReview(m, Date.now(), reviewed ? 3 : 1, reviewed) : m),
+    ...s, mistakes: s.mistakes.map(m => m.id === id ? nextReview(reviewed ? m : { ...m, reviewedAt: undefined }, Date.now(), reviewed ? 3 : 1, reviewed) : m),
   }));
 }
 export function removeStudyMistake(id: string) {

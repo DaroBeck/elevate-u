@@ -46,6 +46,17 @@ export function mergeRunway(state:Runway, rows:readonly BoardExam[], savedPaths:
   }):[];
   return [...manual,...automatic].sort((a,b)=>(a.exam.date+(a.exam.time??(a.official?nominalBoardTime(a.official):""))).localeCompare(b.exam.date+(b.exam.time??(b.official?nominalBoardTime(b.official):""))) || a.exam.title.localeCompare(b.exam.title));
 }
+export type RunwayEntry = ReturnType<typeof mergeRunway>[number];
+export function runwayOrigin({exam,official}:RunwayEntry) {
+  return !official ? "manual" : exam.detailsEdited ? "adjusted" : "board";
+}
+export function restoreBoardExam(state:Runway,id:string):Runway {
+  const overrides=state.overrides.flatMap(exam=>exam.id!==id?[exam]:exam.done.length?[{
+    ...exam,detailsEdited:false,
+  }]:[]);
+  return {...state,overrides,hidden:state.hidden.filter(value=>value!==id)};
+}
+
 function dayNumber(iso:string){return Date.parse(iso+"T12:00:00Z") / 86_400_000;}
 export function examDaysLeft(date:string,today:string){return dayNumber(date)-dayNumber(today);}
 export function finalWeek(exam:Exam,today:string,time="17:00", priorityTopic?:string) {

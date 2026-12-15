@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Bookmark, BookmarkMinus, Compass, NotebookPen, Play, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { useCourseAvailability } from "@/components/hub/courseAvailability";
+import { courseAvailabilityLabel } from "@/lib/studyCoursePicker";
 import { levelLabels, type Level } from "@/lib/subjects";
 import { studyResumeHref } from "@/lib/studyWorkspace";
 import { StudySubjectPicker } from "./StudySubjectPicker";
@@ -24,7 +26,8 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
   const { subjects, recent } = useStudy();
   const latest = recent[0];
   const [status, setStatus] = useState("");
-  const [browseLevel, setBrowseLevel] = useState<Level | null>(null);
+  const [browseLevel, setBrowseLevel] = useState<Level | "all" | null>(null);
+  const availability = useCourseAvailability(subjects);
 
   return (
     <div className="space-y-9 sm:space-y-11">
@@ -85,6 +88,7 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
                     <div className="min-w-0">
                       <Link href={s.path} className="break-words font-bold hover:text-accent hover:underline">{s.name}</Link>
                       <p className="mt-1 text-sm text-secondary">{s.level} · {s.board}</p>
+                      <p className="mt-2 text-xs text-secondary">{courseAvailabilityLabel(availability[s.path])}</p>
                     </div>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 border-t border-[var(--surface-border)] pt-1">
@@ -117,6 +121,7 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
           <Compass className="size-5 shrink-0 text-accent" aria-hidden="true" /> Browse qualifications
         </h2>
         <p className="mt-1 text-sm text-secondary">Find your subject and exam board across all levels.</p>
+        <button type="button" aria-haspopup="dialog" onClick={() => setBrowseLevel("all")} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-accent/40 bg-accent/12 px-4 text-sm font-semibold hover:bg-accent/20">Search all qualifications <ArrowRight className="size-4" aria-hidden="true" /></button>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {browseLevels.map(([level, description]) => (
             <li key={level}>
@@ -132,7 +137,7 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
         </ul>
         <p className="mt-4 text-sm text-secondary">Looking for another subject? <Link href="/search" className="font-semibold text-accent hover:underline">Search all subjects</Link>.</p>
       </section>
-      {browseLevel && <StudySubjectPicker key={browseLevel} level={browseLevel} saved={subjects} onClose={() => setBrowseLevel(null)} onAdd={subject => setStatus(subject.name + " added to My Subjects.")} />}
+      {browseLevel && <StudySubjectPicker key={browseLevel} level={browseLevel === "all" ? undefined : browseLevel} saved={subjects} onClose={() => setBrowseLevel(null)} onAdd={subject => setStatus(subject.name + " added to My Subjects.")} />}
     </div>
   );
 }

@@ -10,6 +10,7 @@ import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { recordStudyVisit } from "@/components/study/studyStorage";
+import { nextArchivePaper } from "@/lib/nextArchivePaper";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
   pastPaperKey,
@@ -54,6 +55,8 @@ export function PastPapersView({
   const [locationReady, setLocationReady] = useState(false);
   const [shareFeedback, setShareFeedback] = useState("");
   const [manualLink, setManualLink] = useState("");
+  const [availableMinutes, setAvailableMinutes] = useState("");
+  const [checklistReady, setChecklistReady] = useState(false);
   const [hideCompleted, setHideCompleted] = useState(false);
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
   const [checklistFeedback, setChecklistFeedback] = useState("");
@@ -113,7 +116,7 @@ export function PastPapersView({
         if (snapshot.nextDeadline !== undefined) {
           timer = window.setTimeout(refresh, Math.min(2_147_483_647, Math.max(0, snapshot.nextDeadline - now + 25)));
         }
-      } catch { /* Storage can be disabled; the rest of the archive still works. */ }
+      } catch { /* Storage can be disabled; the rest of the archive still works. */ } finally { setChecklistReady(true); }
     }
     timer = window.setTimeout(refresh, 0);
     window.addEventListener(checklistChange, refresh);
@@ -345,6 +348,10 @@ export function PastPapersView({
       setShowModified(false);
       setFilters(defaultFilters);
     };
+    const needsTier = !filters.variant && availableTiers.some(t => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(t));
+    const recommendation = checklistReady && !needsTier
+      ? nextArchivePaper(matchedPapers, checked, Number(availableMinutes), writtenPaper)
+      : undefined;
     return (
       <div className="mt-6">
         <div className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 sm:px-5">
@@ -480,6 +487,36 @@ export function PastPapersView({
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}
+        {pilotScope.some(p => !p.assessmentType && writtenPaper(p) && p.durationMinutes) && (
+          <section aria-label="Next unsat paper" className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold text-foreground">My next unsat paper</h2>
+              <label className="flex items-center gap-2 text-xs text-secondary">
+                Time available (min)
+                <input type="number" inputMode="numeric" min={1} step={1} value={availableMinutes} placeholder="e.g. 90"
+                  className="h-10 w-20 rounded-md border border-[var(--surface-border)] bg-primary px-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent"
+                  onChange={event => setAvailableMinutes(event.target.value)} />
+              </label>
+            </div>
+            <div aria-live="polite">
+              {recommendation ? (
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm text-secondary">
+                    <strong className="text-foreground">{recommendation.title}</strong>
+                    {" · "}{archiveYearLabel(archiveSittingKey(recommendation))}{" · "}{recommendation.durationMinutes} min
+                  </p>
+                  <button type="button" className={action + " border-accent/30 bg-accent/10 text-accent"}
+                    onClick={() => setActivePaper(recommendation)}>Sit paper</button>
+                </div>
+              ) : <p className="mt-1 text-xs text-secondary">
+                {needsTier ? "Choose your tier above so the suggestion matches your exam."
+                  : !availableMinutes ? "Enter how much time you have for a full paper."
+                  : !checklistReady ? "Checking which papers you’ve completed…"
+                  : "No unsat paper in this view has a confirmed duration that fits. Try changing your time or filters."}
+              </p>}
+            </div>
+          </section>
+        )}
         {archiveResult.length > 0 ? (
           <PaperGroups papers={archiveResult} order={filters.order} {...groupProps} />
         ) : (
@@ -748,6 +785,7 @@ function PaperRow({
     paper.modified ? (paper.modificationLabel ?? "Modified format") : null,
     onSit && paper.durationMinutes ? `${paper.durationMinutes} min` : null,
   ].filter(Boolean);
+  const secondaryDocs = paper.examinerReport || paper.extras?.length || onReport;
   return (
     <li className="grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)] gap-x-1 px-2 py-2.5 sm:gap-x-2 sm:px-3 lg:grid-cols-[2.25rem_minmax(9rem,1fr)_minmax(0,4fr)] lg:items-start">
       <label className="inline-flex min-h-10 cursor-pointer items-center justify-center self-start" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
@@ -765,20 +803,14 @@ function PaperRow({
         )}
       </div>
       <div className="col-span-2 mt-2 min-w-0 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:mt-0">
-        <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center">
+        <div className="flex flex-wrap items-center gap-1.5">
           <PaperButton href={paper.questionPaper} primary>{qp}</PaperButton>
           <PaperButton href={paper.markScheme}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
-          <PaperButton href={paper.examinerReport}>Examiner’s report</PaperButton>
-          {paper.extras?.map(extra => <PaperButton key={extra.label + extra.url} href={extra.url}>{extra.label}</PaperButton>)}
           {onSit && (
             <button type="button" onClick={onSit} className={action + " border-accent/30 bg-accent/10 text-accent"}>
               <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit paper"}
             </button>
           )}
-          {onReport && <button type="button" onClick={onReport} className={action + " text-secondary"}
-            aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
-            <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
-          </button>}
           <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (dirty && canSave) onSave(); }}
             className="col-span-2 flex min-h-10 min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 rounded-md border border-[var(--surface-border)] px-2 py-0.5 text-xs">
             <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary">
@@ -801,16 +833,26 @@ function PaperRow({
           {hasSaved && onReview && <button type="button" onClick={onReview} className={action}
             aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
         </div>
+        {secondaryDocs && <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0" role="group" aria-label="Additional files and reporting">
+          <PaperButton href={paper.examinerReport} secondary>Examiner’s report</PaperButton>
+          {paper.extras?.map(extra => <PaperButton key={extra.label + extra.url} href={extra.url} secondary>{extra.label}</PaperButton>)}
+          {onReport && <button type="button" onClick={onReport} className={secondaryAction}
+            aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
+            <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
+          </button>}
+        </div>}
       </div>
     </li>
   );
 }
 
-function PaperButton({ href, primary = false, children }: { href?: string; primary?: boolean; children: React.ReactNode }) {
+const secondaryAction = "inline-flex min-h-9 max-w-full items-center gap-1 rounded px-0.5 text-xs text-secondary underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent";
+
+function PaperButton({ href, primary = false, secondary = false, children }: { href?: string; primary?: boolean; secondary?: boolean; children: React.ReactNode }) {
   if (!href) return null;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer"
-      className={action + (primary ? " bg-[var(--surface-strong)]" : "")}>
+      className={secondary ? secondaryAction : action + (primary ? " bg-[var(--surface-strong)]" : "")}>
       {primary && <FileText className="size-3.5 shrink-0 text-accent" aria-hidden="true" />}
       {children}
     </a>

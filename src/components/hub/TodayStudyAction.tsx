@@ -1,29 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Clock3, Compass } from "lucide-react";
+import { ArrowRight, Clock3, Plus } from "lucide-react";
+import { hubFirstStep } from "@/lib/hubFirstStep";
+import type { HubCourseAvailabilityMap } from "@/lib/studyCoursePicker";
 import { todayStudyAction } from "@/lib/todayStudyAction";
 import type { Mistake, StudySubject, StudyVisit } from "@/lib/studyWorkspace";
 import { useQuickRunway } from "./ExamRunway";
 
-export function TodayStudyAction({userId,subjects,visits,mistakes,now,today}:{
-  userId:string; subjects:readonly StudySubject[]; visits:readonly StudyVisit[]; mistakes:readonly Mistake[]; now:number; today:string;
-}){
-  const guide=useQuickRunway(userId,subjects);
-  const action=todayStudyAction({subjects,visits,mistakes,now,today,...guide});
-  return <section className="hub-card p-4 sm:p-5" aria-labelledby="today-action-title">
-    <h2 id="today-action-title" className="flex items-center gap-2 font-bold"><Compass className="size-5 text-accent" aria-hidden="true"/> What should I do today?</h2>
-    {action ? <div className="mt-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="min-w-0 break-words font-bold">{action.title}</h3>
-        {action.minutes&&<span className="flex items-center gap-1 text-xs text-secondary"><Clock3 className="size-3.5" aria-hidden="true"/> About {action.minutes} min</span>}
-      </div>
-      <p className="mt-1 break-words text-sm text-secondary">{action.reason}</p>
-      <p className="mt-2 text-sm">{action.instruction}</p>
-      <Link className="hub-primary mt-3" href={action.href}>{action.button}<ArrowRight className="size-4" aria-hidden="true"/></Link>
-    </div> : <>
-      <p className="mt-2 text-sm text-secondary">Add a subject to get one next step based on your timetable, topic confidence and due retries.</p>
-      <Link className="hub-link mt-2" href="/hub?view=subjects#browse-qualifications">Add a subject<ArrowRight className="size-4" aria-hidden="true"/></Link>
-    </>}
-  </section>;
+export function TodayStudyAction({ userId, subjects, visits, mistakes, now, today, availability, onAdd }: {
+  userId: string; subjects: readonly StudySubject[]; visits: readonly StudyVisit[]; mistakes: readonly Mistake[]; now: number; today: string;
+  availability: HubCourseAvailabilityMap; onAdd: () => void;
+}) {
+  const guide = useQuickRunway(userId, subjects);
+  const step = hubFirstStep({ subjects, latest: visits[0], availability,
+    recommendation: todayStudyAction({ subjects, visits, mistakes, now, today, ...guide }) });
+  if (step.kind === "add") return <>
+    <h2 id="today-action-title" className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">Start with one subject</h2>
+    <p className="mt-2 text-sm text-secondary">Pick your course and exam board to get a useful next step.</p>
+    <button className="hub-primary mt-4" type="button" onClick={onAdd} aria-haspopup="dialog"><Plus className="size-4" aria-hidden="true" />Add a subject</button>
+  </>;
+
+  return <>
+    <h2 id="today-action-title" className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">{step.title}</h2>
+    <p className="mt-2 break-words text-sm text-secondary">{step.context}</p>
+    {step.detail && <p className="mt-2 text-sm">{step.detail}</p>}
+    {step.minutes && <p className="mt-2 flex items-center gap-1 text-xs text-secondary"><Clock3 className="size-3.5" aria-hidden="true" />About {step.minutes} min</p>}
+    <Link className="hub-primary mt-4" href={step.href}><span className="min-w-0 break-words">{step.label}</span><ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
+  </>;
 }
