@@ -20,12 +20,12 @@ export function AuthControls({
 }) {
   const signUpClass =
     variant === "desktop"
-      ? "hidden sm:inline-flex whitespace-nowrap rounded-full border border-white/30 px-4 py-1.5 text-sm font-semibold text-foreground hover:bg-white/10 transition-colors"
+      ? "hidden sm:inline-flex whitespace-nowrap rounded-full border border-white/30 px-3 xl:px-4 py-1.5 text-sm font-semibold text-foreground hover:bg-white/10 transition-colors"
       : "flex-1 whitespace-nowrap rounded-full border border-white/30 px-4 py-2 text-center text-sm font-semibold text-foreground hover:bg-white/10 transition-colors";
 
   const signInClass =
     variant === "desktop"
-      ? "hidden sm:inline-flex whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
+      ? "hidden sm:inline-flex whitespace-nowrap rounded-full bg-accent px-3 xl:px-4 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 transition-colors"
       : "flex-1 whitespace-nowrap rounded-full bg-accent px-4 py-2 text-center text-sm font-semibold text-white hover:bg-accent/90 transition-colors";
 
   const authLinks = (

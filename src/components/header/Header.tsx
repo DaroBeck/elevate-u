@@ -43,12 +43,12 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
 
   return (
     <header className="sticky top-0 z-50 bg-primary">
-      <div className="flex h-28 items-center gap-2 pl-6 sm:pl-12 pr-2 sm:pr-4">
+      <div className="flex h-28 items-center gap-2 pl-6 sm:pl-12 lg:pl-6 xl:pl-12 pr-2 sm:pr-4">
         <Logo />
 
         <nav
           aria-label="Exam levels"
-          className="hidden lg:flex items-center gap-0.5 ml-10"
+          className="hidden lg:flex items-center gap-0.5 ml-2 xl:ml-10"
         >
           {levelNav.map((item) => (
             <NavDropdown key={item.href} label={item.label}>
@@ -60,7 +60,8 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
           </NavDropdown>
         </nav>
 
-        <div className="hidden lg:block ml-4 w-44 xl:w-56">
+        {/* Below xl the search box doesn't fit beside the levels; it moves into the menu (DesktopSecondaryMenu). */}
+        <div className="hidden xl:block ml-4 w-56">
           <SearchBar />
         </div>
 
