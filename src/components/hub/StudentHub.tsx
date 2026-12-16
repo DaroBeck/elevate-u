@@ -15,6 +15,7 @@ import { StudySubjectPicker } from "@/components/study/StudySubjectPicker";
 import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
 import { StreakCard, WeeklyGoals, type WeekStats } from "./StreakGoals";
+import { Garden } from "./Garden";
 import { ExamRunway, RunwayTeaser, useQuickRunway } from "./ExamRunway";
 import { BankProgress, BankTopicBreakdown } from "./BankProgress";
 import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
@@ -92,26 +93,6 @@ function WeekPlan({ now, entries }: { now: number; entries: PlannerEntry[] }) {
     {upcoming.length ? <ul className="mt-3 divide-y divide-[var(--surface-border)]">
       {upcoming.map(entry => <li key={entry.id} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="min-w-0 break-words font-semibold">{entry.title}</span><span className="shrink-0 text-xs text-secondary">{dayAt(entry.date).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · {entry.time}</span></li>)}
     </ul> : <p className="mt-3 text-xs text-secondary">Nothing scheduled yet. Add your next revision session to your plan.</p>}
-  </section>;
-}
-function Garden({ studiedDays, compact = false }: { studiedDays: number; compact?: boolean }) {
-  const stage = studiedDays >= 10 ? 3 : studiedDays >= 5 ? 2 : studiedDays ? 1 : 0;
-  const milestones = ["Seed", "Sprout", "Leaves", "Bloom"];
-  const next = [1,5,10][stage];
-  return <section className={`hub-garden hub-card ${compact ? "p-4 sm:p-5" : "p-6 sm:p-8"}`}>
-    <div className="flex flex-wrap items-start gap-4">
-      <div className="flex-1"><p className="text-xs font-bold uppercase tracking-[.18em] text-secondary">Your study garden</p><h2 className="mt-2 text-2xl font-bold">{milestones[stage]}</h2>
-      <p className="mt-1 text-sm leading-relaxed text-secondary">{next ? `Log study on ${next - studiedDays} more ${next - studiedDays === 1 ? "day" : "days"} to grow your garden.` : "Your first plant is in bloom. Every study day still counts toward your progress."}</p></div>
-      <svg aria-hidden="true" className={compact ? "w-20" : "w-32 sm:w-44"} viewBox="0 0 140 140" fill="none">
-        <ellipse cx="70" cy="123" rx="55" ry="11" fill="#65d4a0" opacity=".20"/>
-        <path d="M51 89h38l-6 31H57Z" fill="#9a83df"/><rect x="46" y="83" width="48" height="10" rx="5" fill="#bcb0f4"/>
-        {stage===0?<ellipse cx="70" cy="81" rx="8" ry="4" fill="#d0b3eb"/>:<path d="M70 84c2-12 1-20 2-34" stroke="#67c49c" strokeWidth="5" strokeLinecap="round"/>}
-        {stage>0&&<path d="M70 71C48 72 47 55 48 51c12 0 20 2 22 20Zm2-5c2-16 15-19 25-15-3 10-10 16-25 15Z" fill="#74d8a3"/>}
-        {stage>1&&<path d="M72 54C57 51 53 40 56 31c10 3 17 10 16 23Zm0-6c3-12 11-18 19-17 3 11-5 18-19 17Z" fill="#91e1ba"/>}
-        {stage>2&&<><path d="M72 49V30" stroke="#67c49c" strokeWidth="4"/><circle cx="72" cy="28" r="13" fill="#f2c2f0"/><circle cx="72" cy="28" r="5" fill="#ffd78e"/></>}
-      </svg>
-    </div>
-    {compact ? <div className="mt-3"><Internal view="garden">Open garden</Internal></div> : <ol aria-label="Garden milestones" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">{milestones.map((label, index) => <li key={label} className="hub-soft flex-col items-start" aria-current={stage === index ? "step" : undefined}><span className="font-bold">{label}</span><span className="text-xs text-secondary">{[0,1,5,10][index]} study days</span></li>)}</ol>}
   </section>;
 }
 function progressLabel(progress?: SubjectPaperProgress) {
@@ -302,7 +283,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <FocusTimer userId={userId} />
               <Link href={hubLink("cards")} scroll={false} className="hub-shortcut"><Pictogram icon={Layers}/><span className="min-w-0 flex-1"><strong className="block text-sm">Flashcards</strong><span className="text-xs text-secondary">Browse decks by subject</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Link href={hubLink("mistakes")} scroll={false} className="hub-shortcut"><Pictogram icon={NotebookPen}/><span className="min-w-0 flex-1"><strong className="block text-sm">Saved &amp; retries</strong><span className="text-xs text-secondary">{due ? `${due} ready to review` : "Review tricky questions"}</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
-              <Garden studiedDays={stats.studiedDays} compact />
+              <Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={canopyPreview} compact />
             </div>
           </div> : <>
             <PaperRetries mistakes={workspace.mistakes} now={now} />
@@ -367,7 +348,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <p className="mt-2 text-xs text-secondary">{stats.studiedDays} recorded {stats.studiedDays === 1 ? "study day" : "study days"} on this browser.</p>
             </section>}
           </>}
-          {current === "garden" && <><HHeading title="Garden" description="Plant a little progress. Your plant grows with the days you study, not the days you sign in." /><Garden studiedDays={stats.studiedDays} /></>}
+          {current === "garden" && <><HHeading title="Garden" description="Plant a little progress. Your plant grows with the days you study, not the days you sign in, and every week adds a flower." /><Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={canopyPreview} /></>}
           {current === "lab" && <section className="hub-card p-5 sm:p-8"><Pictogram icon={FlaskConical} /><div className="mt-4"><HHeading title="Virtual Lab" description="Coming later: simulated science practicals. There aren’t any experiments to run yet." /></div><Internal view="today">Back to Today</Internal></section>}
         </>}
       </div>
