@@ -19,7 +19,7 @@ import {
 } from "@/app/settings/actions";
 import type { BillingInfo } from "@/lib/billing";
 import {
-  parseMembershipTier,
+  membershipFromMetadata,
   TIER_LABELS,
   type MembershipTier,
 } from "@/lib/membership";
@@ -277,7 +277,7 @@ function useBilling() {
 
 export function MembershipProfilePage() {
   const { user } = useUser();
-  const tier = parseMembershipTier(user?.publicMetadata?.membership);
+  const tier = membershipFromMetadata(user?.publicMetadata).tier;
   const { billing, loading } = useBilling();
   const sub = billing?.subscription ?? null;
   const Icon = TIER_ICON[tier];
@@ -332,7 +332,9 @@ export function MembershipProfilePage() {
           <p className="mt-4 text-sm text-[#9aa0b4]">Loading billing…</p>
         ) : sub ? (
           <p className="mt-4 text-sm text-[#9aa0b4]">
-            {sub.cancelAtPeriodEnd
+            {sub.status === "trialing" && !sub.cancelAtPeriodEnd
+              ? `Free trial${renews ? ` until ${renews}, then your first payment` : ""}. Downloads and exports unlock once your plan starts.`
+              : sub.cancelAtPeriodEnd
               ? `Your plan is set to cancel${renews ? ` on ${renews}` : ""}. You'll keep access until then.`
               : renews
                 ? `Renews on ${renews}.`

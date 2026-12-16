@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StaffUserSubjectsEditor } from "@/components/staff/StaffUserSubjectsEditor";
-import { parseMembershipTier, TIER_LABELS } from "@/lib/membership";
+import { membershipFromMetadata, TIER_LABELS } from "@/lib/membership";
 import { parseSelections, subjectChangeStatus } from "@/lib/onboarding";
 
 export const metadata = { title: "Edit user | Staff | ElevateU" };
@@ -28,7 +28,7 @@ export default async function StaffUserEditPage({
     user.username ||
     "Unnamed user";
   const email = user.emailAddresses[0]?.emailAddress ?? "—";
-  const tier = parseMembershipTier(user.publicMetadata?.membership);
+  const tier = membershipFromMetadata(user.publicMetadata).tier;
   const subjects = parseSelections(user.publicMetadata?.subjects);
   const updatedAt = user.publicMetadata?.subjectsUpdatedAt;
   const { locked, nextChangeAt } = subjectChangeStatus(

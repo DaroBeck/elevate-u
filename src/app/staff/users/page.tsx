@@ -2,7 +2,7 @@ import { clerkClient } from "@clerk/nextjs/server";
 import { ChevronRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { levelLabels } from "@/lib/subjects";
-import { parseMembershipTier, TIER_LABELS } from "@/lib/membership";
+import { membershipFromMetadata, TIER_LABELS } from "@/lib/membership";
 import {
   parseSelections,
   subjectChangeStatus,
@@ -41,7 +41,7 @@ export default async function StaffUsersPage() {
       <div className="mt-6 flex flex-col divide-y divide-white/10 rounded-2xl border border-white/10">
         {users.map((u) => {
           const email = u.emailAddresses[0]?.emailAddress ?? "—";
-          const tier = parseMembershipTier(u.publicMetadata?.membership);
+          const tier = membershipFromMetadata(u.publicMetadata).tier;
           const subjects = parseSelections(u.publicMetadata?.subjects);
           const updatedAt = u.publicMetadata?.subjectsUpdatedAt;
           const { locked } = subjectChangeStatus(

@@ -100,3 +100,21 @@ export function flattenSubtopics(notes: RevisionNotes) {
   }
   return flat;
 }
+
+// What a student may receive: subtopics their plan can't open lose their
+// content, and PDF links are only sent to plans that can download them, so
+// neither reaches the browser for a locked student or a Gold trial.
+export function notesForMember(notes: RevisionNotes, canView: (globalIndex: number) => boolean, canDownload: boolean): RevisionNotes {
+  let index = 0;
+  return {
+    ...notes,
+    topics: notes.topics.map(topic => ({
+      ...topic,
+      subtopics: topic.subtopics.map(sub => {
+        const open = canView(index++);
+        const { pdfUrl, ...rest } = sub;
+        return open ? { ...rest, ...(canDownload && pdfUrl ? { pdfUrl } : {}) } : { ...rest, html: "" };
+      }),
+    })),
+  };
+}

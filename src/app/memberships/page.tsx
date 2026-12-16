@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Layers3, Play } from "lucide-react";
-import { MembershipTiers } from "@/components/memberships/MembershipTiers";
+import { MembershipTiers } from "@/components/memberships/MembershipCheckout";
+import { paymentsLive } from "@/lib/stripe";
 import { isClerkConfigured } from "@/lib/clerk";
 
 export const metadata: Metadata = {
@@ -18,11 +19,12 @@ export default function MembershipsPage() {
           Free helps you find and practise. Bronze saves and tracks your work. Silver helps you learn the content. Gold guides you to a grade. The coloured locks on subject pages show which plan a feature is for.
         </p>
         <p className="mt-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
-          Silver and Gold are planned tiers. Resources roll out by subject and exam board, and a lock does not mean the resource is ready yet.
+          {paymentsLive() ? "Resources roll out by subject and exam board, and a lock does not mean the resource is ready yet."
+            : "Silver and Gold are planned tiers. Resources roll out by subject and exam board, and a lock does not mean the resource is ready yet."}
         </p>
       </header>
 
-      <div className="mt-8"><MembershipTiers authEnabled={isClerkConfigured} /></div>
+      <div className="mt-8"><MembershipTiers authEnabled={isClerkConfigured} onSale={paymentsLive()} /></div>
 
       <section aria-labelledby="ways-to-learn" className="mt-10">
         <h2 id="ways-to-learn" className="text-xl font-bold">Subject Mastery or Full Course?</h2>

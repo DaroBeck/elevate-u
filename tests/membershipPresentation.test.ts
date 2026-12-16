@@ -34,3 +34,20 @@ test("the parent/tutor progress link sits in Bronze, not Gold", () => {
   assert.match(bronze, /parent or tutor/);
   assert.doesNotMatch(gold, /parent or tutor/);
 });
+
+test("when memberships are on sale, signed-in students can choose a plan or start the Gold trial", () => {
+  const checkout = { signedIn: true, trialUsed: false, seasonPass: false, pending: false, start: () => {}, manage: () => {} };
+  const page = renderToStaticMarkup(createElement(MembershipPlanCards, { authEnabled: true, currentTier: "free", checkout }));
+  assert.match(page, /Choose Silver/);
+  assert.match(page, /Start 7-day free trial/);
+  assert.match(page, /Buy the pass/);
+  assert.doesNotMatch(page, /Planned tier · not on sale/);
+  const used = renderToStaticMarkup(createElement(MembershipPlanCards, { authEnabled: true, currentTier: "free", checkout: { ...checkout, trialUsed: true } }));
+  assert.match(used, /Choose Gold/);
+  assert.match(used, /already used your free trial/);
+  const visitor = renderToStaticMarkup(createElement(MembershipPlanCards, { authEnabled: true, checkout: { ...checkout, signedIn: false } }));
+  assert.match(visitor, /Create a free account to start/);
+  const member = renderToStaticMarkup(createElement(MembershipPlanCards, { authEnabled: true, currentTier: "novice", checkout }));
+  assert.match(member, /Manage plan/);
+  assert.match(member, /Change plan/);
+});
