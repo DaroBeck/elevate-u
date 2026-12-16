@@ -36,7 +36,8 @@ export function canViewSubtopic(
   return globalIndex === 0 || TIER_RANK[tier] >= TIER_RANK.novice;
 }
 
-// Only Master can download or copy the notes.
-export function canDownloadNotes(tier: MembershipTier): boolean {
-  return TIER_RANK[tier] >= TIER_RANK.master;
+// Only Gold (master) can download or copy the notes, and not during the free
+// Gold trial: downloads unlock with the first payment (see goldTrial).
+export function canDownloadNotes(tier: MembershipTier, onTrial = false): boolean {
+  return !onTrial && TIER_RANK[tier] >= TIER_RANK.master;
 }

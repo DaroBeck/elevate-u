@@ -5,7 +5,7 @@ import { isClerkConfigured } from "@/lib/clerk";
 
 export const metadata: Metadata = {
   title: "Memberships | ElevateU",
-  description: "Compare ElevateU’s Bronze, Silver and Gold plans, from free past papers to full recorded courses.",
+  description: "Compare ElevateU’s Free, Bronze, Silver and Gold plans: find and practise, save and track, learn the content, and be guided to a grade.",
 };
 
 export default function MembershipsPage() {
@@ -15,7 +15,7 @@ export default function MembershipsPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-accent">ElevateU memberships</p>
         <h1 className="brand-underline mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Find your level of support</h1>
         <p className="mt-4 leading-relaxed text-secondary">
-          Past papers and the Question Bank stay free. The coloured locks on subject pages tell you which account or plan a feature is intended for.
+          Free helps you find and practise. Bronze saves and tracks your work. Silver helps you learn the content. Gold guides you to a grade. The coloured locks on subject pages show which plan a feature is for.
         </p>
         <p className="mt-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
           Silver and Gold are planned tiers. Resources roll out by subject and exam board, and a lock does not mean the resource is ready yet.
@@ -28,7 +28,7 @@ export default function MembershipsPage() {
         <h2 id="ways-to-learn" className="text-xl font-bold">Subject Mastery or Full Course?</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <article className="rounded-2xl border border-[var(--surface-border)] p-5">
-            <h3 className="flex items-center gap-2 font-bold"><Layers3 className="size-5 text-accent" aria-hidden="true" />Subject Mastery · Free account</h3>
+            <h3 className="flex items-center gap-2 font-bold"><Layers3 className="size-5 text-accent" aria-hidden="true" />Subject Mastery · Bronze</h3>
             <p className="mt-2 text-sm leading-relaxed text-secondary">Start here when the topic feels unfamiliar. Build up the essentials a step at a time, check your understanding as you go, then move on to detailed notes and exam practice.</p>
           </article>
           <article className="rounded-2xl border border-[var(--surface-border)] p-5">

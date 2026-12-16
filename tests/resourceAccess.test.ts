@@ -13,3 +13,15 @@ test("all twelve subject tiles have planned access levels; papers and the questi
   assert.match(resourceAccessLabels.master, /£10\/month/);
   assert.match(resourceAccessByContent.flashcards.note ?? "", /exports planned for Gold/);
 });
+
+test("the Gold trial allows no downloads; the exam season pass is a one-off Gold pass", async () => {
+  const { goldTrial, examSeasonPass } = await import("../src/lib/resourceAccess");
+  const { canDownloadNotes } = await import("../src/lib/membership");
+  assert.equal(goldTrial.days, 7);
+  assert.equal(goldTrial.downloadsDuringTrial, 0);
+  assert.equal(canDownloadNotes("master"), true);
+  assert.equal(canDownloadNotes("master", true), false);
+  assert.equal(canDownloadNotes("novice"), false);
+  assert.equal(examSeasonPass.tier, "master");
+  assert.equal(examSeasonPass.price, 30);
+});

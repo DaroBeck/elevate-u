@@ -1,7 +1,9 @@
 "use client";
 
 import { Check, Copy, Share2 } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
+import { AccessBadge } from "@/components/subjects/AccessBadge";
 import { scopedStudyKey } from "@/lib/accountStudyScope";
 import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { encodeSnapshot, type SharedSubject } from "@/lib/progressShare";
@@ -18,6 +20,21 @@ function checklistCounts(path: string): SharedSubject["checklist"] {
     for (const rating of ratings) if (rating === "confident" || rating === "learning" || rating === "practice") counts[rating]++;
     return counts.confident + counts.learning + counts.practice ? counts : undefined;
   } catch { return undefined; }
+}
+
+// The parent/tutor link is a Bronze (free account) feature. Visitors see what it does and how to get it.
+export function ShareProgressLocked() {
+  return <section className="hub-card p-4 sm:p-5" aria-labelledby="share-progress-heading">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h2 id="share-progress-heading" className="flex items-center gap-2 font-bold"><Share2 className="size-4 text-accent" aria-hidden="true" /> Share your progress with a parent or tutor</h2>
+      <AccessBadge access="account" />
+    </div>
+    <p className="mt-1 text-sm text-secondary">Make a read-only link showing your streak, this week’s study and how each subject is going. Create a free account to share your progress.</p>
+    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+      <Link href="/sign-up" className="inline-flex min-h-10 items-center rounded-lg bg-accent px-3 font-semibold text-white hover:opacity-90">Create free account</Link>
+      <Link href="/sign-in" className="inline-flex min-h-10 items-center font-semibold text-accent hover:underline">Sign in</Link>
+    </div>
+  </section>;
 }
 
 export function ShareProgress({ stats, subjects, progress, firstName }: { stats: Stats; subjects: StudySubject[]; progress: Record<string, SubjectPaperProgress>; firstName?: string }) {
