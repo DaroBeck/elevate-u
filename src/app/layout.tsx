@@ -8,6 +8,7 @@ import { ClerkProviderGate } from "@/components/providers/ClerkProviderGate";
 import { StudySyncBridge } from "@/components/study/StudySync";
 import { studySyncEnabled } from "@/lib/canopyConfig";
 import { isClerkConfigured } from "@/lib/clerk";
+import { AccountStatusProvider } from "@/components/auth/AccountStatus";
 import "./globals.css";
 
 // Theme is stored in a cookie so it can be applied during SSR — no flash, no
@@ -50,10 +51,12 @@ export default async function RootLayout({
           <a href="#main-content" className="sr-only z-[100] rounded-lg border border-[var(--surface-border)] bg-primary-light px-4 py-2 font-semibold text-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:outline-2 focus:outline-accent">
             Skip to main content
           </a>
+          <AccountStatusProvider enabled={isClerkConfigured}>
           <Header authEnabled={isClerkConfigured} />
           <SiteHistoryControls />
           <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-32 focus:outline-none">{children}</main>
           <Footer />
+          </AccountStatusProvider>
         </ClerkProviderGate>
       </body>
     </html>
