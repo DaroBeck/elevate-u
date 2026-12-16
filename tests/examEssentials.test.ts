@@ -73,3 +73,14 @@ test("all imported standard International GCSE rows match a current catalogue ro
     assert.ok(name && examBoardsFor("igcse",name).some(b=>b.code===board),row.subjectPath);
   }
 });
+
+test("board-published 2027 formula sheets are separate from older exam materials and exact to the course", () => {
+  for (const [level, subject, board, code] of [
+    ["gcse", "mathematics", "aqa", "8300"], ["level-3", "additional-maths", "ocr", "6993"],
+  ]) {
+    const variants = getCourseOverview(level, subject, board) ?? [];
+    assert.ok(examEssentials(`/${level}/${subject}/${board}`, variants, []).currentMaterials.some(s => s.code === code && s.sitting.includes("2027")),code);
+    assert.equal(examEssentials(`/${level}/${subject}/edexcel`, variants, []).currentMaterials.length,0);
+  }
+  assert.equal(examEssentials("/gcse/biology/aqa", getCourseOverview("gcse", "biology", "aqa") ?? [], []).currentMaterials.length,0);
+});

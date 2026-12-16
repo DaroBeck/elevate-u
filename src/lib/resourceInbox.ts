@@ -1,3 +1,4 @@
+import { isSpoilerDocument } from "./paperPractice";
 import { pastPaperKey, type PastPaper } from "./pastPapers";
 
 export const reportStates = [["open","Open"],["in-review","In review"],["resolved","Resolved"],["dismissed","Dismissed"]] as const;
@@ -28,11 +29,11 @@ export function parseReport(message:string):ParsedReport {
 export function paperReportLabel(paper:PastPaper) {
   return [paper.session,paper.title,paper.code].filter(Boolean).join(" · ").slice(0,120);
 }
-export function paperDocuments(paper:PastPaper) {
+export function paperDocuments(paper:PastPaper, hideSpoilers = false) {
   return [
     ...docFields.map(([field,label])=>({field,label,url:paper[field]})),
     ...(paper.extras??[]).map(({label,url},index)=>({field:`extra-${index}`,label,url})),
-  ];
+  ].filter(doc => !hideSpoilers || (doc.field !== "markScheme" && doc.field !== "examinerReport" && !isSpoilerDocument(doc.label)));
 }
 export function validPaperDocument(field:string) {
   return docFields.some(([id])=>id===field) || /^extra-\d{1,2}$/.test(field);

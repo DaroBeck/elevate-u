@@ -15,7 +15,7 @@ import { ReportResource } from "@/components/subjects/ReportResource";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { PaperPackDownloads, PaperPackLink } from "./PaperPackDownloads";
 import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
-import { paperModes, isPaperMode, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore, type PaperMode, type PaperScoreAttempt, type PaperScoreHistory } from "@/lib/paperScoreHistory";
+import { comparablePaperScores, paperModes, isPaperMode, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore, type PaperMode, type PaperScoreAttempt, type PaperScoreHistory } from "@/lib/paperScoreHistory";
 import { isSpoilerDocument } from "@/lib/paperPractice";
 import { nextArchivePaper } from "@/lib/nextArchivePaper";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -102,10 +102,11 @@ export function PastPapersView({
         if (isPaperMode(e.target.value)) { setScoreMode(e.target.value); saveView({ scoreMode: e.target.value }); }
       }}>{Object.entries(paperModes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
     </label>
-    {noSpoilers && <span>Answers and reports are hidden in this archive.</span>}
+    {noSpoilers && <span>Mark schemes and reports appear after you finish a practice session. Paper packs stay hidden.</span>}
   </div>;
   const [checklistReady, setChecklistReady] = useState(false);
   const [hideCompleted, setHideCompleted] = useState(false);
+  const [finishedSessions, setFinishedSessions] = useState<Set<string>>(() => new Set());
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
   const [checklistFeedback, setChecklistFeedback] = useState("");
   const [activePaper, setActivePaper] = useState<PastPaper | null>(null);
@@ -126,7 +127,7 @@ export function PastPapersView({
         <h2 id={reportHeading} className="text-base font-bold">Report a missing or broken resource</h2>
         <button type="button" aria-label="Close resource report" className="grid size-11 shrink-0 place-items-center rounded-lg border border-[var(--surface-border)]" onClick={() => reportDialog.current?.close()}><X className="size-4" aria-hidden="true" /></button>
       </div>
-      <ReportResource key={pastPaperKey(reportPaper)} target={{...reportTarget, level:reportPaper.qualificationLevel??reportTarget.level, paperKey:pastPaperKey(reportPaper)}} initialItem={paperReportLabel(reportPaper)} documents={paperDocuments(reportPaper)} inline />
+      <ReportResource key={pastPaperKey(reportPaper)} target={{...reportTarget, level:reportPaper.qualificationLevel??reportTarget.level, paperKey:pastPaperKey(reportPaper)}} initialItem={paperReportLabel(reportPaper)} documents={paperDocuments(reportPaper, noSpoilers && !finishedSessions.has(pastPaperKey(reportPaper)))} inline />
     </dialog>
   );
   // `scores` = current (possibly-unsaved) values; `saved` = what's persisted.
@@ -162,6 +163,7 @@ export function PastPapersView({
         const snapshot = checklistSnapshot(window.localStorage, storageKey, archivePapers ?? [], saved, now);
         storeAutomaticCompletions(storageKey, snapshot.automatic);
         setChecked(snapshot.done);
+        setFinishedSessions(snapshot.finishedSessions);
         if (snapshot.nextDeadline !== undefined) {
           timer = window.setTimeout(refresh, Math.min(2_147_483_647, Math.max(0, snapshot.nextDeadline - now + 25)));
         }
@@ -383,7 +385,7 @@ export function PastPapersView({
   }
 
   const groupProps = {
-    noSpoilers, density, scoreHistory,
+    noSpoilers, finishedSessions, density, scoreHistory,
     groupBy,
     storageKey,
     scores,
@@ -560,16 +562,16 @@ export function PastPapersView({
         {!noSpoilers && <div className="mt-3"><PaperPackDownloads course={storageKey} papers={data.papers} /></div>}
         {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
         title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
         subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}
         {pilotScope.some(p => !p.assessmentType && writtenPaper(p) && p.durationMinutes) && (
-          <section aria-label="Next unsat paper" className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
+          <section aria-label="Next unfinished paper" className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-foreground">My next unsat paper</h2>
+              <h2 className="text-sm font-semibold text-foreground">Next unfinished paper</h2>
               <label className="flex items-center gap-2 text-xs text-secondary">
                 Time budget (min)
                 <input type="number" inputMode="numeric" min={1} step={1} value={availableMinutes} placeholder="e.g. 90"
@@ -592,7 +594,7 @@ export function PastPapersView({
                 {needsTier ? "Choose your tier above so the suggestion matches your exam."
                   : !availableMinutes ? "Enter how much time you have for a full paper."
                   : !checklistReady ? "Checking which papers you’ve completed…"
-                  : "No unsat paper in this view has a confirmed duration that fits. Try changing your time or filters."}
+                  : "No unfinished paper in this view has a confirmed duration that fits. Try changing your time or filters."}
               </p>}
             </div>
           </section>
@@ -614,7 +616,7 @@ export function PastPapersView({
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 focus-visible:outline-accent">{search}{hideCompletedControl}</div>
       {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
         title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
         subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
@@ -741,6 +743,7 @@ type GroupProps = {
   papers: PastPaper[];
   totalsPapers?: PastPaper[];
   noSpoilers: boolean;
+  finishedSessions: ReadonlySet<string>;
   density: "compact" | "comfortable";
   scoreHistory: PaperScoreHistory;
   groupBy: GroupBy;
@@ -772,7 +775,7 @@ function PaperGroups(props: GroupProps) {
 function PaperTable({
   papers,
   totalsPapers = papers,
-  noSpoilers, density, scoreHistory,
+  noSpoilers, finishedSessions, density, scoreHistory,
   label,
   groupBy,
   storageKey,
@@ -832,7 +835,7 @@ function PaperTable({
       onToggleDone={done => onToggleDone(paper, done)}
       showYear={showYear}
       column={column}
-      noSpoilers={noSpoilers} compact={density === "compact"} history={scoreHistory[key] ?? []}
+      noSpoilers={noSpoilers && !finishedSessions.has(key)} hidePack={noSpoilers} compact={density === "compact"} history={scoreHistory[key] ?? []}
       distinguish={distinguish}
       showQualification={showQualifications}
       value={scores[key] ?? ""}
@@ -909,12 +912,13 @@ function PaperTable({
 const action = "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
 
 function PaperRow({
-  paper, course, done, noSpoilers, compact, history, onToggleDone, showYear, showQualification, column, distinguish, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
+  paper, course, done, noSpoilers, hidePack, compact, history, onToggleDone, showYear, showQualification, column, distinguish, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
 }: {
   paper: PastPaper;
   course?: string;
   done: boolean;
   noSpoilers: boolean;
+  hidePack: boolean;
   compact: boolean;
   history: PaperScoreAttempt[];
   onToggleDone: (done: boolean) => void;
@@ -954,7 +958,7 @@ function PaperRow({
   const examinerReport = noSpoilers ? undefined : paper.examinerReport;
   const extras = paper.extras?.filter(doc => !noSpoilers || !isSpoilerDocument(doc.label));
   const secondaryDocs = examinerReport || extras?.length;
-  const first = history[0], latest = history.at(-1);
+  const comparisons = comparablePaperScores(history);
   return (
     <li className={"min-w-0 rounded-xl border border-[var(--surface-border)] bg-primary/40 px-3 py-1.5 " + (compact ? "lg:px-2 lg:py-0.5" : "")}>
       <div className="flex items-start justify-between gap-2">
@@ -985,7 +989,7 @@ function PaperRow({
         {onSit && <button type="button" onClick={onSit} className={secondaryAction + " font-semibold !text-accent"}>
           <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit it"}
         </button>}
-        {!noSpoilers && course && (paper.questionPaper || markScheme || secondaryDocs) && <PaperPackLink course={course} paper={paper} />}
+        {!hidePack && course && (paper.questionPaper || markScheme || secondaryDocs) && <PaperPackLink course={course} paper={paper} />}
         {onReport && <button type="button" onClick={onReport} className={secondaryAction}
           aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
           <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
@@ -1014,9 +1018,11 @@ function PaperRow({
           {hasSaved && onReview && <button type="button" onClick={onReview} className={action}
             aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
         </div>
-      {latest && <details className="text-xs text-secondary">
+      {history.length > 0 && <details className="text-xs text-secondary">
         <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent lg:min-h-7">Score history · {history.length}</summary>
-        {first && latest !== first && <p>First: {first.value} · Latest: {latest.value} ({Number(latest.value) >= Number(first.value) ? "+" : ""}{Math.round((Number(latest.value) - Number(first.value)) * 100) / 100} marks)</p>}
+        {comparisons.map(({ mode, first, latest, change }) => <p key={mode}>
+          {paperModes[mode]}: first {first.value} · latest {latest.value} ({change >= 0 ? "+" : ""}{change} marks)
+        </p>)}
         <ol className="space-y-0.5 pb-2 pl-4">{history.map(attempt => <li key={attempt.id}>
           {attempt.value}{paper.maxMarks !== undefined ? ` / ${paper.maxMarks}` : ""} · {attempt.mode ? paperModes[attempt.mode] : "Earlier score"}
         </li>)}</ol>

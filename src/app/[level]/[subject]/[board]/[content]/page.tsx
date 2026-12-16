@@ -1,3 +1,5 @@
+import { ExamEssentials } from "@/components/subjects/ExamEssentials";
+import { examEssentials } from "@/lib/examEssentials";
 import { checklistExtras } from "@/lib/checklistOutlines";
 import { ElevatePrintDocument } from "@/components/subjects/ElevatePrintDocument";
 import type { BankTopic } from "@/lib/questionBank";
@@ -297,6 +299,7 @@ export default async function SubjectContentPage({
             {isClerkConfigured && (
               <ManagePapersLink level={level} subject={subject} board={board} />
             )}
+            <ExamEssentials data={examEssentials(studySubject.path, getCourseOverview(level, subject, board) ?? [], seededArchive?.papers ?? [])} />
             <div id="paper-filters" tabIndex={-1} className="scroll-mt-32 focus:outline-none">
               <PastPapersView
                 data={displayedArchive}

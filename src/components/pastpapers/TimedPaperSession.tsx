@@ -36,7 +36,7 @@ function loadLayout(key: string): DocumentLayout {
   return defaultLayout;
 }
 
-type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number; totalSeconds?: number; pausedMs?: number; mode?: PaperMode; startedAt?: number };
+type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number; totalSeconds?: number; pausedMs?: number; mode?: PaperMode; startedAt?: number; noSpoilers?: boolean };
 const empty: Attempt = { endsAt: null, finishedAt: null, answers: "" };
 
 function loadAttempt(key: string): Attempt {
@@ -48,6 +48,7 @@ function loadAttempt(key: string): Attempt {
       return {
         endsAt: saved.endsAt, finishedAt: saved.finishedAt, answers: saved.answers,
         mode: isPaperMode(saved.mode) ? saved.mode : undefined,
+        noSpoilers: typeof saved.noSpoilers === "boolean" ? saved.noSpoilers : undefined,
         startedAt: Number.isFinite(saved.startedAt) && saved.startedAt > 0 ? saved.startedAt : undefined,
         extraPercent: Number.isFinite(saved.extraPercent) && saved.extraPercent >= 0 && saved.extraPercent <= 200 ? saved.extraPercent : undefined,
         totalSeconds: Number.isFinite(saved.totalSeconds) && saved.totalSeconds > 0 && saved.totalSeconds <= 108000 ? saved.totalSeconds : undefined,
@@ -106,7 +107,7 @@ export function TimedPaperSession({
   const [attempt, setAttempt] = useState(() => loadAttempt(key));
   const [now, setNow] = useState(Date.now);
   const [mode, setMode] = useState<PaperMode>("timed");
-  const [sessionNoSpoilers, setSessionNoSpoilers] = useState(noSpoilers);
+  const [sessionNoSpoilers, setSessionNoSpoilers] = useState(attempt.noSpoilers ?? noSpoilers);
   const activeMode = attempt.mode ?? (attempt.endsAt !== null ? "timed" : mode);
   const started = attempt.endsAt !== null || attempt.startedAt !== undefined;
   const [storageFailed, setStorageFailed] = useState(false);
@@ -199,10 +200,10 @@ export function TimedPaperSession({
     if (activeMode === "timed" && (!duration || extraPercent === null)) return;
     setNow(time);
     if (activeMode !== "timed") {
-      saveAttempt({ ...attempt, mode: activeMode, startedAt: time, endsAt: null, finishedAt: null });
+      saveAttempt({ ...attempt, mode: activeMode, noSpoilers: sessionNoSpoilers, startedAt: time, endsAt: null, finishedAt: null });
       return;
     }
-    saveAttempt({ ...attempt, mode: "timed", startedAt: time, extraPercent: extraPercent ?? 0, totalSeconds: duration, endsAt: time + duration * 1000, finishedAt: null, pausedMs: undefined });
+    saveAttempt({ ...attempt, mode: "timed", noSpoilers: sessionNoSpoilers, startedAt: time, extraPercent: extraPercent ?? 0, totalSeconds: duration, endsAt: time + duration * 1000, finishedAt: null, pausedMs: undefined });
   }
 
   function pauseOrResume() {
@@ -318,7 +319,10 @@ export function TimedPaperSession({
                 </select>
               </label>}
               <label className="inline-flex min-h-11 items-center gap-2 text-sm">
-                <input type="checkbox" checked={sessionNoSpoilers} className="size-4 accent-accent" onChange={e => setSessionNoSpoilers(e.target.checked)} /> No spoilers
+                <input type="checkbox" checked={sessionNoSpoilers} className="size-4 accent-accent" onChange={e => {
+                  setSessionNoSpoilers(e.target.checked);
+                  if (started) saveAttempt({ ...attempt, noSpoilers: e.target.checked });
+                }} /> No spoilers
               </label>
               {activeMode === "timed" ? <PracticeClock remaining={remaining} total={total} state={clockState}
                 detail={[hasPublishedTime ? `${paper.durationMinutes} min standard` : "Custom base time", paper.maxMarks ? `${paper.maxMarks} marks` : ""].filter(Boolean).join(" · ")} />
@@ -392,7 +396,7 @@ export function TimedPaperSession({
                   </section>
                 : <div className={card + " p-3"}><p className="text-xs leading-relaxed text-secondary">Finish to reveal marking resources.</p></div>)}
               {subject && <ReportResource target={{ level:paper.qualificationLevel??level, subject: subjectSlug, board, section: "past-papers", paperKey }}
-                initialItem={paperReportLabel(paper)} documents={paperDocuments(paper)} />}
+                initialItem={paperReportLabel(paper)} documents={paperDocuments(paper, !complete && (sessionNoSpoilers || !started || activeMode !== "open-book"))} />}
               {subject && (
                 <Link href={subject.path} className={resourceClass} onClick={() => dialog.current?.close()}>
                   <BookOpen className="size-4 shrink-0 text-accent" aria-hidden="true" />{subject.name} resources

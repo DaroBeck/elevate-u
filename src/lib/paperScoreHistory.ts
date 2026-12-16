@@ -19,7 +19,21 @@ function scoreIsValid(value: unknown): value is string {
   return typeof value === "string" && value.length <= 32 && value.trim() !== "" && Number.isFinite(Number(value)) && Number(value) >= 0;
 }
 function bounded(list: PaperScoreAttempt[]) {
-  return list.length > 40 ? [list[0], ...list.slice(-39)] : list;
+  if (list.length <= 40) return list;
+  const firstByMode = new Map<PaperMode | undefined, PaperScoreAttempt>();
+  for (const attempt of list) if (!firstByMode.has(attempt.mode)) firstByMode.set(attempt.mode, attempt);
+  return [...new Set([...firstByMode.values(), ...list.slice(-40 + firstByMode.size)])]
+    .sort((a, b) => list.indexOf(a) - list.indexOf(b));
+}
+
+/** Compare the first and latest recorded scores within each explicitly labelled mode. */
+export function comparablePaperScores(history: readonly PaperScoreAttempt[]) {
+  return (Object.keys(paperModes) as PaperMode[]).flatMap(mode => {
+    const attempts = history.filter(attempt => attempt.mode === mode);
+    if (attempts.length < 2) return [];
+    const first = attempts[0], latest = attempts[attempts.length - 1];
+    return [{ mode, first, latest, change: Math.round((Number(latest.value) - Number(first.value)) * 100) / 100 }];
+  });
 }
 export function readPaperScoreHistory(storage: Pick<Storage, "getItem">, archive: string): PaperScoreHistory {
   const history = Object.fromEntries(Object.entries(object(storage, paperScoreHistoryKey(archive))).flatMap(([paper, rows]) => {
