@@ -4,9 +4,8 @@ import { useRouter } from "next/navigation";
 import { useActionState, useState } from "react";
 import { type Block } from "@/lib/contentOverview";
 import { overviewDiff } from "@/lib/contentOverviewDiff";
-import { hasContentBlock } from "@/lib/resourceAvailability";
 import { BlocksEditor } from "@/components/subjects/BlocksEditor";
-import { ContentBlocks } from "@/components/subjects/ContentBlocks";
+import { OverviewPublishPreview } from "./OverviewPublishPreview";
 import { restoreOverviewVersion, saveContentOverview, type OverviewResult } from "./actions";
 import type { OverviewHistoryItem } from "./history";
 
@@ -51,8 +50,7 @@ export function ContentOverviewEditor({
 
   const diff = overviewDiff(published, blocks);
   const hasChanges = !!(diff.added.length || diff.edited.length || diff.removed.length || diff.reordered);
-  const preview = blocks.filter(hasContentBlock);
-  const route = `/${level}/${subjectSlug}/${boardCode}/course-overview`;
+  const route = `/${level}/${subjectSlug}/${boardCode}?overview=1`;
   const hiddenTarget = <>
     <input type="hidden" name="level" value={level} />
     <input type="hidden" name="subjectSlug" value={subjectSlug} />
@@ -71,11 +69,9 @@ export function ContentOverviewEditor({
 
         <h3 className="mt-6 text-sm font-semibold text-foreground">Changes to published content</h3>
         <Changes diff={diff} />
-        <h3 className="mt-5 text-sm font-semibold text-foreground">Preview of additional content</h3>
+        <h3 className="mt-5 text-sm font-semibold text-foreground">{showHistory ? "Compare before publishing" : "Preview of additional content"}</h3>
         <p className="mt-1 text-sm text-secondary">This shows only the editable section. The <a href={route} className="text-accent underline">current Course Overview</a> has the exam-board summary and topics separately. Publishing replaces the additional section immediately.</p>
-        <div className="mt-2 rounded-2xl border border-white/10 bg-white/5 p-6">
-          {preview.length > 0 ? <ContentBlocks blocks={preview} /> : <p className="text-sm text-secondary">No additional content will be shown.</p>}
-        </div>
+        <OverviewPublishPreview published={published} draft={blocks} adminView={showHistory} />
         <label className="mt-5 flex items-start gap-2 text-sm text-foreground">
           <input type="checkbox" className="mt-1" name="reviewed" value="yes" required checked={reviewed}
             onChange={event => setReviewed(event.target.checked)} disabled={!canPublish || !hasChanges || pending} />

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Download, ExternalLink, Pencil, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { useCallback, useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import { busyWeekSlots } from "@/lib/hubWeek";
 import { draftRevisionWeek, slotsOverlap } from "@/lib/revisionGuide";
 import { calendarDays, dateKey, dayAt, googleCalendarUrl, parsePlanner, studyCalendarFile, type PlannerEntry, type PlannerSubject } from "@/lib/studyPlanner";
 
@@ -59,7 +60,7 @@ function download(entries:PlannerEntry[],subjects:PlannerSubject[],name:string) 
   anchor.remove();
   window.setTimeout(()=>URL.revokeObjectURL(href),1000);
 }
-export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,pausedPaths=[]}:{userId:string;subjects?:PlannerSubject[];initialDay?:string;todayIso?:string;busy?:boolean;pausedPaths?:readonly string[]}) {
+export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,onToggleBusy,pausedPaths=[]}:{userId:string;subjects?:PlannerSubject[];initialDay?:string;todayIso?:string;busy?:boolean;onToggleBusy?:()=>void;pausedPaths?:readonly string[]}) {
   const entries=usePlannerEntries(userId);
   const [selected,setSelected]=useState(()=>initialDay ?? todayIso ?? dateKey(new Date()));
   const [month,setMonth]=useState(()=>selected.slice(0,7));
@@ -111,7 +112,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
     if(!draft)return;
     const previous=snapshot(storageKey(userId)).find(e=>e.id===draft.id);
     const moved=previous && (previous.date!==draft.date || previous.time!==draft.time);
-    const [valid]=parsePlanner(JSON.stringify([{...draft,title:draft.title.trim(),...(moved ? {status:"moved",movedFrom:previous.movedFrom??previous.date} : {})}]));
+    const [valid]=parsePlanner(JSON.stringify([{...draft,title:draft.title.trim(),...(previous ? {originalDuration:previous.originalDuration??previous.duration} : {}),...(moved ? {status:previous.status==="done"||previous.status==="skipped"?previous.status:"moved",movedFrom:previous.movedFrom??previous.date} : {})}]));
     if(!valid) {setError("Enter a session name, valid date and time, and a duration from 5 to 480 minutes.");return;}
     if(persist([...snapshot(storageKey(userId)).filter(e=>e.id!==valid.id),valid],"Study session saved.")) {
       setSelected(valid.date);
@@ -120,21 +121,28 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
     }
   }
   function mark(entry:PlannerEntry,status:PlannerEntry["status"]) {
-    persist(snapshot(storageKey(userId)).map(e=>e.id===entry.id?{...e,status}:e), status==="done"?"Session marked done.":status==="skipped"?"Session skipped. Nothing was moved to another day.":"Session reopened.");
+    persist(snapshot(storageKey(userId)).map(e=>e.id===entry.id?{...e,status,completedOn:status==="done"?dateKey(new Date()):undefined}:e), status==="done"?"Session marked done.":status==="skipped"?"Session skipped. Nothing was moved to another day.":"Session reopened.");
   }
   const planSubjects=subjects.filter(s=>!pausedPaths.includes(s.key));
-  const weeklyLimit=busy?Math.min(2,weekSessions):weekSessions;
   const weeklyMinutes=busy?Math.min(15,weekMinutes):weekMinutes;
   function previewWeek(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const next=draftRevisionWeek({subjects:planSubjects, existing:snapshot(storageKey(userId)).filter(e=>e.status!=="skipped"), now:Date.now(),time:weekTime,duration:weeklyMinutes,limit:weeklyLimit});
+    const now=Date.now(), existing=snapshot(storageKey(userId));
+    const busySlots=busy?busyWeekSlots(existing, dateKey(new Date(now))):undefined;
+    const limit=busySlots?.remaining??weekSessions;
+    const next=draftRevisionWeek({subjects:planSubjects, existing:existing.filter(e=>e.status!=="skipped"), now,time:weekTime,duration:weeklyMinutes,limit,before:busySlots?.before});
     setWeekDraft(next);
-    setWeekNotice(next.length ? next.length<weeklyLimit ? "Some days are busy. Here are the available sessions." : "Review the suggested sessions below. Nothing has been added yet." : "No free slots at that time in the next seven days. Try a different time.");
+    setWeekNotice(next.length ? "Review the suggested sessions below. Nothing has been added yet." :
+      !planSubjects.length ? "All your saved subjects are paused this week." :
+      busySlots && !limit ? "You’ve already planned at least two sessions this week. Nothing extra was added." :
+      busy ? "No spare slot before Monday. It’s fine to leave this week as it is." :
+      "No free slots at that time in the next seven days. Try a different time.");
   }
   function addWeek() {
     if(!weekDraft?.length) return;
-    if(weekDraft.length>weeklyLimit||weekDraft.some(e=>e.duration>weeklyMinutes||pausedPaths.includes(e.subjectKey??""))){setWeekDraft(null);setWeekNotice("Your week settings changed. Build a fresh preview.");return;}
     const existing=snapshot(storageKey(userId)), now=Date.now();
+    const busySlots=busy?busyWeekSlots(existing,dateKey(new Date(now))):undefined;
+    if(weekDraft.length>(busySlots?.remaining??weekSessions)||weekDraft.some(e=>e.duration>weeklyMinutes||pausedPaths.includes(e.subjectKey??"")||Boolean(busySlots&&e.date>=busySlots.before))){setWeekDraft(null);setWeekNotice("Your week settings changed. Build a fresh preview.");return;}
     if(weekDraft.some(slot=>+new Date(slot.date+"T"+slot.time)<=now || existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(slot,entry)))) {
       setWeekDraft(null);setWeekNotice("Your calendar changed. Build a fresh preview to avoid overlaps.");return;
     }
@@ -152,6 +160,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
         <p className="mt-1 text-sm text-secondary">Schedule study sessions and add them to your own calendar. {busy && "Busy week: new suggestions use up to two 15-minute slots. Existing sessions stay put."}</p>
       </div>
       <div className="flex flex-wrap gap-2">
+        {onToggleBusy && <button type="button" className={control} aria-pressed={busy} onClick={onToggleBusy}>Busy week</button>}
         {entries.length>0 && <button type="button" onClick={()=>download(entries,subjects,"elevateu-study-plan.ics")} className={control}><Download size={15} aria-hidden /> Export plan (.ics)</button>}
         <button type="button" onClick={newSession} className={primary}><Plus size={16} aria-hidden /> New session</button>
       </div>
@@ -160,13 +169,13 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
     <details className={frame+" px-4 sm:px-5"}>
       <summary className="flex min-h-12 cursor-pointer items-center gap-2 py-3 text-sm font-bold"><Sparkles size={17} className="text-accent" aria-hidden /> Build my revision week <ChevronRight size={16} className="ml-auto text-accent" aria-hidden /></summary>
       <div className="space-y-3 pb-4">
-        <p className="text-sm text-secondary">Spread revision across your saved subjects over the next seven days. The draft skips times already booked in this planner.</p>
+        <p className="text-sm text-secondary">{busy ? "Keep this week to two planned sessions. Suggestions are 15 minutes or less, stop on Sunday and skip subjects you’ve paused." : "Spread revision across your saved subjects over the next seven days. The draft skips times already booked in this planner."}</p>
         {subjects.length ? <>
           <form onSubmit={previewWeek} className="space-y-3">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <label className="min-w-0 space-y-1 text-sm font-medium">Preferred start<input className={input} type="time" required value={weekTime} onChange={e=>{setWeekTime(e.target.value);setWeekDraft(null);setWeekNotice("");}} /></label>
-              <label className="min-w-0 space-y-1 text-sm font-medium">Session length<select className={input} value={weekMinutes} onChange={e=>{setWeekMinutes(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[15,25,45].map(n=><option key={n} value={n}>{n} min</option>)}</select></label>
-              <label className="min-w-0 space-y-1 text-sm font-medium">Sessions<select className={input} value={weekSessions} onChange={e=>{setWeekSessions(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[2,3,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+              <label className="min-w-0 space-y-1 text-sm font-medium">Session length<select className={input} value={weeklyMinutes} disabled={busy} onChange={e=>{setWeekMinutes(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[15,25,45].map(n=><option key={n} value={n}>{n} min</option>)}</select></label>
+              {!busy && <label className="min-w-0 space-y-1 text-sm font-medium">Sessions<select className={input} value={weekSessions} onChange={e=>{setWeekSessions(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[2,3,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
             </div>
             <button type="submit" className={control}>Preview week</button>
           </form>
@@ -244,7 +253,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
               <div className="flex min-w-0 items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h4 className="break-words font-semibold">{entry.title}</h4>
-                  <p className="text-xs text-secondary">{entry.status==="done"?"Done":entry.status==="skipped"?"Skipped":entry.status==="moved"?"Moved":"Planned"}{entry.movedFrom && entry.status==="moved" ? " · from "+entry.movedFrom : ""}</p>
+                  <p className="text-xs text-secondary">{entry.status==="done"?"Done":entry.status==="skipped"?"Skipped":entry.status==="moved"?"Moved":"Planned"}{entry.movedFrom ? " · moved from "+format(entry.movedFrom,{day:"numeric",month:"short"}) : ""}</p>
                   <p className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-secondary"><Clock3 size={13} aria-hidden />{view==="agenda"&&format(entry.date,{day:"numeric",month:"short"})+" · "}{entry.time} · {entry.duration} min{subject&&" · "+subject}</p>
                 </div>
                 <div className="flex shrink-0 gap-1">

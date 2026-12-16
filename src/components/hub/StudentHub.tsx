@@ -19,7 +19,7 @@ import { ExamRunway, RunwayTeaser } from "./ExamRunway";
 import { BankProgress, BankTopicBreakdown } from "./BankProgress";
 import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
 import { QuickRevision } from "./QuickRevision";
-import { weekReview, weekStart } from "@/lib/hubWeek";
+import { shiftWeek, weekReview, weekStart, weeklyTrackedSeconds } from "@/lib/hubWeek";
 import { useWeekPreferences } from "./WeekPreferences";
 import { TodayStudyAction } from "./TodayStudyAction";
 import { PaperScoreTrends } from "./PaperScoreTrends";
@@ -209,7 +209,12 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const activeSubjects = subjects.filter(s=>!prefs.paused.includes(s.path));
   const activeVisits = workspace.recent.filter(v=>!prefs.paused.includes(v.subject.path));
   const activeMistakes = workspace.mistakes.filter(m=>!prefs.paused.some(path=>m.href===path||m.href?.startsWith(path+"/")));
-  const week = weekReview(entries,today,stats.weekSeconds);
+  const [reviewLastWeek, setReviewLastWeek] = useState(false);
+  const reviewFrom = shiftWeek(today, reviewLastWeek ? -1 : 0);
+  const sunday = new Date(reviewFrom+"T12:00:00");
+  sunday.setDate(sunday.getDate()+6);
+  const reviewLabel = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).formatRange(new Date(reviewFrom+"T12:00:00"),sunday);
+  const week = weekReview(entries,reviewFrom,weeklyTrackedSeconds(time,reviewFrom,now),today);
   function toggleBusy() { setMessage(prefs.setBusy(!prefs.busy) ? "" : "Couldn’t save week settings in this browser."); }
   const due = workspace.mistakes.filter(m => mistakeIsDue(m, now)).length;
   const hour = new Date(now).getHours();
@@ -305,13 +310,16 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} />}
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} />}
-          {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} busy={prefs.busy} pausedPaths={prefs.paused} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
+          {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} busy={prefs.busy} onToggleBusy={toggleBusy} pausedPaths={prefs.paused} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {(current === "saved" || current === "mistakes") && <><HHeading title="Saved & retries" description="Bookmarks, questions to retry, and questions you’ve retried. Use the filters to switch views." /><MistakeBank key={current + (initialReview ?? "all")} initialReview={initialReview} initialFilter={current === "saved" ? "saved" : "all"} /></>}
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <StudySyncPanel />
             <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby="weekly-review">
-              <h2 id="weekly-review" className="font-bold">Weekly Review</h2>
-              <p className="mt-1 text-sm text-secondary">Monday to Sunday · Plan check-ins and tracked study time are counted separately.</p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="weekly-review" className="font-bold">Weekly Review</h2>
+                <button type="button" className="hub-soft min-h-11" onClick={() => setReviewLastWeek(!reviewLastWeek)}>{reviewLastWeek ? "See this week" : "See last week"}</button>
+              </div>
+              <p className="mt-1 text-sm text-secondary">{reviewLastWeek ? "Last week" : "This week"} · {reviewLabel}. Tracked study and sessions marked done are shown separately.</p>
               <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
                 <div><dt className="text-secondary">Planned</dt><dd className="font-semibold">{week.planned} · {week.plannedMinutes} min</dd></div>
                 <div><dt className="text-secondary">Marked done</dt><dd className="font-semibold">{week.done}</dd></div>
@@ -319,7 +327,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 <div><dt className="text-secondary">Moved</dt><dd className="font-semibold">{week.moved}</dd></div>
                 <div><dt className="text-secondary">Skipped</dt><dd className="font-semibold">{week.skipped}</dd></div>
               </dl>
-              <p className="mt-3 text-sm"><strong>One change:</strong> {week.suggestion}</p>
+              <p className="mt-3 text-sm"><strong>One change for {reviewLastWeek ? "this week" : "next week"}:</strong> {week.suggestion}</p>
               <Internal view="plan">Open study plan</Internal>
             </section>
             <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} progress={paperProgress} /></div>
