@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Check, ChevronDown, Clock3, FileText, Flag, Link2, Search, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Clock3, FileText, Flag, Headphones, Link2, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
@@ -9,6 +9,7 @@ import { PaperReviewDialog } from "@/components/study/PaperReviewDialog";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { TimedPaperSession } from "./TimedPaperSession";
+import { isPlayableAudio } from "@/lib/paperAudio";
 import { recordStudyVisit } from "@/components/study/studyStorage";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
@@ -737,6 +738,8 @@ function PaperRow({
   const title = [paper.title, paper.session, paper.code].filter(Boolean).join(", ");
   const pct = paper.maxMarks && canSave ? Math.round((num / paper.maxMarks) * 100) : null;
   const freeResponse = paper.assessmentType === "free-response";
+  const [playing, setPlaying] = useState<string>();
+  const listening = paper.extras?.find(extra => extra.url === playing);
   const qp = paper.questionPaperLabel ?? (/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ?
     "Exam materials (ZIP)" : /\.docx?(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Question paper (Word)" :
     freeResponse ? "Free-response questions" : paper.assessmentType === "coursework" ||
@@ -769,7 +772,13 @@ function PaperRow({
           <PaperButton href={paper.questionPaper} primary>{qp}</PaperButton>
           <PaperButton href={paper.markScheme}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
           <PaperButton href={paper.examinerReport}>Examiner’s report</PaperButton>
-          {paper.extras?.map(extra => <PaperButton key={extra.label + extra.url} href={extra.url}>{extra.label}</PaperButton>)}
+          {paper.extras?.map(extra => isPlayableAudio(extra.url)
+            ? <button key={extra.label + extra.url} type="button" aria-pressed={playing === extra.url} aria-controls={playing === extra.url ? `audio-${extra.url}` : undefined}
+                onClick={() => setPlaying(playing === extra.url ? undefined : extra.url)}
+                className={action + (playing === extra.url ? " border-accent/60 bg-accent/10 text-accent" : "")}>
+                <Headphones className="size-3.5 shrink-0 text-accent" aria-hidden="true" /> {extra.label}
+              </button>
+            : <PaperButton key={extra.label + extra.url} href={extra.url}>{extra.label}</PaperButton>)}
           {onSit && (
             <button type="button" onClick={onSit} className={action + " border-accent/30 bg-accent/10 text-accent"}>
               <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit paper"}
@@ -801,6 +810,11 @@ function PaperRow({
           {hasSaved && onReview && <button type="button" onClick={onReview} className={action}
             aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
         </div>
+        {listening && <div className="mt-2 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-2">
+          <p className="mb-1.5 text-xs font-semibold text-secondary">{listening.label}</p>
+          <audio id={`audio-${listening.url}`} controls autoPlay preload="metadata" src={listening.url} className="w-full"
+            aria-label={`${listening.label} for ${title}`} />
+        </div>}
       </div>
     </li>
   );
