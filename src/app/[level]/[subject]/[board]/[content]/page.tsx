@@ -235,7 +235,7 @@ export default async function SubjectContentPage({
           <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
           <SubjectStudyActions subject={studySubject} label={displayLabel} specs={setupSpecs} />
         </SubjectPageHeading>
-        <ReportResource target={{ level, subject, board, section: contentType.slug }} />
+        {!isPastPapers && <ReportResource target={{ level, subject, board, section: contentType.slug }} />}
 
         {isSubjectMastery && masteryPublic ? (
           <MasteryView
@@ -308,6 +308,7 @@ export default async function SubjectContentPage({
                 studySubject={studySubject}
               />
             </div>
+            <ReportResource target={{ level, subject, board, section: contentType.slug }} />
           </>
         ) : isGradeBoundaries ? (
           <>

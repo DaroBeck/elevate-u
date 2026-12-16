@@ -4,7 +4,7 @@ import { DocumentLink } from "@/components/shared/DocumentLink";
 import { studyDataChanged } from "@/lib/accountStudyScope";
 import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
 
-import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Headphones, Link2, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Headphones, Link2, MoreHorizontal, Search, SlidersHorizontal, X } from "lucide-react";
 import { isPlayableAudio } from "@/lib/paperAudio";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -403,10 +403,10 @@ export function PastPapersView({
   };
 
   const search = (
-    <label className="relative block min-w-0 flex-[1_1_15rem]">
+    <label className="relative block min-w-0 flex-[2_1_14rem]">
       <span className="sr-only">Find a paper</span>
       <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary" aria-hidden="true" />
-      <input type="search" value={filters.query ?? ""} maxLength={100} placeholder="Find a paper by name, code or sitting"
+      <input type="search" value={filters.query ?? ""} maxLength={100} placeholder="Search papers, codes or sittings"
         onChange={event => setFilters({ ...filters, query: event.target.value })}
         className="min-h-11 w-full rounded-xl border border-[var(--surface-border-strong)] bg-primary-light pl-9 pr-3 text-sm text-foreground placeholder:text-secondary focus-visible:outline-2 focus-visible:outline-accent" />
     </label>
@@ -414,7 +414,7 @@ export function PastPapersView({
   const hideCompletedControl = (
     <label className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm text-secondary">
       <input type="checkbox" className="size-4 accent-accent" checked={hideCompleted} onChange={event => setHideCompleted(event.target.checked)} />
-      Hide completed papers
+      Hide done
     </label>
   );
   const checklistStatus = checklistFeedback && <p className="mt-2 text-sm text-secondary" role="status">{checklistFeedback}</p>;
@@ -432,86 +432,43 @@ export function PastPapersView({
     const recommendation = checklistReady && !needsTier
       ? nextArchivePaper(matchedPapers, checked, Number(availableMinutes), writtenPaper, nextQualification)
       : undefined;
+    const timeBudget = <label className="flex items-center gap-2 text-xs text-secondary">
+                Time I have (min)
+                <input type="number" inputMode="numeric" min={1} step={1} value={availableMinutes} placeholder="e.g. 90"
+                  className="h-10 w-20 rounded-md border border-[var(--surface-border)] bg-primary px-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent"
+                  onChange={event => { setAvailableMinutes(event.target.value); saveView({ minutes: event.target.value }); }} />
+              </label>;
+    const tierChoices = availableTiers.filter(t => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(t));
+    const donePct = matchedPapers.length ? Math.round(doneCount / matchedPapers.length * 100) : 0;
+    const sourceLinks = (data.source || data.hostedCopyNote || officialCollections) && (
+      <section aria-label="Sources" className="mt-8 rounded-2xl border border-[var(--surface-border)] p-4 text-sm text-secondary">
+        <h2 className="text-sm font-semibold text-foreground">Sources</h2>
+        {data.source && <p className="mt-1">
+          <DocumentLink href={data.source.url} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">
+            {data.source.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </DocumentLink>
+        </p>}
+        {data.hostedCopyNote && <p className="mt-2 text-xs">{data.hostedCopyNote}</p>}
+        {officialCollections}
+      </section>
+    );
     return (
-      <div className="mt-6">
-        <div className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 sm:px-5">
-          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="mt-6 space-y-3">
+        <div className="z-30 rounded-2xl border border-[var(--surface-border)] bg-primary-light/95 p-2.5 shadow-lg shadow-black/20 backdrop-blur lg:sticky lg:top-[var(--paper-filter-top,7.75rem)]">
+          <div className="flex flex-wrap items-center gap-2">
             {search}
-            {hideCompletedControl}
-          </div>
-          {viewControls}
-          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <span className="text-xs font-medium text-secondary">Specification</span>
-              <div aria-label="Specification" role="group" className={quietToggleGroup}>
-                <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>Current</ToggleButton>
-                <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>Legacy</ToggleButton>
-              </div>
-            </div>
-            {familyProfile && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span className="text-xs font-medium text-secondary">{familyProfile.kind === "edexcel" ? "Course format" : "Grading scale"}</span>
-                <div aria-label={familyProfile.kind === "edexcel" ? "Course format" : "Grading scale"} role="group" className={quietToggleGroup}>
-                  {familyProfile.families.map(option => (
-                    <ToggleButton key={option} quiet active={activeFamily === option} onClick={() => {
-                      setFamily(option);
-                      setShowModified(false);
-                      setFilters({ ...defaultFilters, order: filters.order });
-                    }}>{archiveFamilyLabels[option]}</ToggleButton>
-                  ))}
-                </div>
-              </div>
-            )}
-            {data.source && (
-              <DocumentLink href={data.source.url} className="inline-flex items-center gap-1.5 rounded-md text-sm text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                {data.source.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </DocumentLink>
-            )}
-          </div>
-          {legacy && (
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-secondary">
-              <p>Older papers may differ in content and format.</p>
-              {data.legacySource && (
-                <DocumentLink href={data.legacySource.url} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">
-                  {data.legacySource.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </DocumentLink>
-              )}
-            </div>
-          )}
-          {data.archiveNote && <p className="mt-3 text-sm text-secondary">{data.archiveNote}</p>}
-          {data.hostedCopyNote && <p className="mt-2 text-xs text-secondary">{data.hostedCopyNote}</p>}
-          {officialCollections}
-          {(combinedLevel || relatedLink) && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              {combinedLevel && (
-                <div role="group" aria-label="Qualification" className={quietToggleGroup}>
-                  <ToggleButton quiet active={!filters.qualification} onClick={() => setFilters({ ...defaultFilters, order: filters.order })}>
-                    All qualifications
-                  </ToggleButton>
-                  {(["a-level", "as-level"] as const).filter((option) => availableQualifications.includes(option)).map((option) => (
-                    <ToggleButton key={option} quiet active={filters.qualification === option}
-                      onClick={() => setFilters({ ...defaultFilters, order: filters.order, qualification: option })}>
-                      {option === "as-level" ? "AS Level" : "A Level"}
-                    </ToggleButton>
-                  ))}
-                </div>
-              )}
-              {relatedLink && <Link href={relatedLink.href} className="text-sm font-medium text-accent hover:underline">{relatedLink.label}</Link>}
-            </div>
-          )}
-          <div className={`mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-4 ${availableTiers.length ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
             {availableTiers.length > 0 && (
-              <ArchiveSelect label={tierLabel} value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
+              <ArchiveSelect compact label={tierLabel} value={filters.variant} onChange={(variant) => setFilters({ ...filters, variant })}>
                 <option value="">{tierLabel === "Tier" ? "All tiers" : "All variants"}</option>
                 {availableTiers.map((tier) => <option key={tier}>{tier}</option>)}
               </ArchiveSelect>
             )}
-            <ArchiveSelect label={isAp ? "Section / task" : "Paper / unit"} value={filters.group} onChange={(group) => setFilters({ ...filters, group })}>
+            <ArchiveSelect compact label={isAp ? "Section / task" : "Paper / unit"} value={filters.group} onChange={(group) => setFilters({ ...filters, group })}>
               <option value="">{isAp ? "All sections and tasks" : "All papers"}</option>
               {availableGroups.map((group) => <option key={group}>{group}</option>)}
             </ArchiveSelect>
-            <ArchiveSelect label="Exam sitting / material" value={filters.year} onChange={(year) => setFilters({ ...filters, year })}>
-              <option value="">All sittings and materials</option>
+            <ArchiveSelect compact label="Exam sitting / material" value={filters.year} onChange={(year) => setFilters({ ...filters, year })}>
+              <option value="">All sittings</option>
               {availableYears.some(isExamSitting) && (
                 <optgroup label="Exam sittings">
                   {availableYears.filter(isExamSitting).map((year) => <option key={year} value={year}>{year}</option>)}
@@ -523,42 +480,99 @@ export function PastPapersView({
                 </optgroup>
               )}
             </ArchiveSelect>
-            <ArchiveSelect label="Sort" value={filters.order} onChange={(order) => setFilters({ ...filters, order: order === "oldest" ? "oldest" : "newest" })}>
+            <ArchiveSelect compact label="Sort" value={filters.order} onChange={(order) => setFilters({ ...filters, order: order === "oldest" ? "oldest" : "newest" })}>
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
             </ArchiveSelect>
-          </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--surface-border)] pt-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <div role="group" aria-label="Group papers" className={quietToggleGroup}>
-                <ToggleButton quiet active={groupBy === "year"} onClick={() => setGroupBy("year")}>By Sitting</ToggleButton>
-                <ToggleButton quiet active={groupBy === "group"} onClick={() => setGroupBy("group")}>By Paper / Unit</ToggleButton>
-              </div>
-              {hasModified && (
-                <label className="flex items-center gap-2 text-sm text-secondary">
-                  <input type="checkbox" checked={showModified} onChange={(event) => { setShowModified(event.target.checked); setFilters(defaultFilters); }} />
-                  Modified papers only
+            <Popover label="Options" icon={<SlidersHorizontal className="size-4" aria-hidden="true" />}>
+              <div className="grid gap-1 text-sm">
+                <TableDensityControl value={density} />
+                <label className="inline-flex min-h-11 items-center gap-2 text-secondary">
+                  <input type="checkbox" checked={noSpoilers} className="size-4 accent-accent" onChange={e => {
+                    const value = e.target.checked; setNoSpoilers(value); saveView({ noSpoilers: value });
+                  }} /> No spoilers
                 </label>
-              )}
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="text-sm tabular-nums text-secondary" role="status">
-                {doneCount} of {matchedPapers.length} done{hideCompleted ? ` · ${archiveResult.length} shown` : ""}
-              </p>
-              {hasFilters && <button type="button" className="text-sm font-medium text-accent underline-offset-4 hover:underline" onClick={() => { setFilters(defaultFilters); setHideCompleted(false); }}>Reset filters</button>}
-              <button type="button" onClick={copyFilterLink} className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-accent underline-offset-4 hover:underline" onBlur={() => { if (!manualLink) setShareFeedback(""); }}>
-                <Link2 className="size-4" aria-hidden="true" /> Copy filter link
-              </button>
-              <span className="text-xs text-secondary" role="status">{shareFeedback}</span>
-            </div>
+                {noSpoilers && <p className="text-xs text-secondary">Mark schemes and reports appear after you finish a practice session. Paper packs stay hidden.</p>}
+                <label className="inline-flex min-h-11 items-center gap-2 text-secondary">Log scores as
+                  <select value={scoreMode} className="min-h-11 rounded-md border border-[var(--surface-border)] bg-primary px-2 text-foreground" onChange={e => {
+                    if (isPaperMode(e.target.value)) { setScoreMode(e.target.value); saveView({ scoreMode: e.target.value }); }
+                  }}>{Object.entries(paperModes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
+                </label>
+                {hasModified && (
+                  <label className="inline-flex min-h-11 items-center gap-2 text-secondary">
+                    <input type="checkbox" className="size-4 accent-accent" checked={showModified} onChange={(event) => { setShowModified(event.target.checked); setFilters(defaultFilters); }} />
+                    Modified papers only
+                  </label>
+                )}
+                <button type="button" onClick={copyFilterLink} className="inline-flex min-h-11 items-center gap-2 text-left font-medium text-accent" onBlur={() => { if (!manualLink) setShareFeedback(""); }}>
+                  <Link2 className="size-4" aria-hidden="true" /> Copy link to this view
+                </button>
+                <span className="text-xs text-secondary" role="status">{shareFeedback}</span>
+              </div>
+            </Popover>
           </div>
           {manualLink && (
-            <input className="mt-3 w-full rounded-md border border-[var(--surface-border)] bg-primary-light p-2 text-sm"
+            <input className="mt-2 w-full rounded-md border border-[var(--surface-border)] bg-primary p-2 text-sm"
               aria-label="Filter link" value={manualLink} readOnly onFocus={(event) => event.target.select()} />
           )}
         </div>
 
-        {!noSpoilers && <div className="mt-3"><PaperPackDownloads course={storageKey} papers={data.papers} /></div>}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <div role="group" aria-label="Group papers" className={quietToggleGroup}>
+              <ToggleButton quiet active={groupBy === "year"} onClick={() => setGroupBy("year")}>By sitting</ToggleButton>
+              <ToggleButton quiet active={groupBy === "group"} onClick={() => setGroupBy("group")}>By paper</ToggleButton>
+            </div>
+            <div aria-label="Specification" role="group" className={quietToggleGroup}>
+              <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>Current spec</ToggleButton>
+              <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>Legacy</ToggleButton>
+            </div>
+            {familyProfile && (
+              <div aria-label={familyProfile.kind === "edexcel" ? "Course format" : "Grading scale"} role="group" className={quietToggleGroup}>
+                {familyProfile.families.map(option => (
+                  <ToggleButton key={option} quiet active={activeFamily === option} onClick={() => {
+                    setFamily(option);
+                    setShowModified(false);
+                    setFilters({ ...defaultFilters, order: filters.order });
+                  }}>{archiveFamilyLabels[option]}</ToggleButton>
+                ))}
+              </div>
+            )}
+            {combinedLevel && (
+              <div role="group" aria-label="Qualification" className={quietToggleGroup}>
+                <ToggleButton quiet active={!filters.qualification} onClick={() => setFilters({ ...defaultFilters, order: filters.order })}>
+                  All
+                </ToggleButton>
+                {(["a-level", "as-level"] as const).filter((option) => availableQualifications.includes(option)).map((option) => (
+                  <ToggleButton key={option} quiet active={filters.qualification === option}
+                    onClick={() => setFilters({ ...defaultFilters, order: filters.order, qualification: option })}>
+                    {option === "as-level" ? "AS Level" : "A Level"}
+                  </ToggleButton>
+                ))}
+              </div>
+            )}
+            {relatedLink && <Link href={relatedLink.href} className="inline-flex min-h-11 items-center px-1 text-sm font-medium text-accent hover:underline">{relatedLink.label}</Link>}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex items-center gap-2" role="status">
+              <span aria-hidden="true" className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--surface-strong)]">
+                <span className="block h-full rounded-full bg-accent" style={{ width: `${donePct}%` }} />
+              </span>
+              <span className="text-sm tabular-nums text-secondary">{doneCount} of {matchedPapers.length} done{hideCompleted ? ` · ${archiveResult.length} shown` : ""}</span>
+            </div>
+            {hideCompletedControl}
+            {hasFilters && <button type="button" className="min-h-11 text-sm font-medium text-accent underline-offset-4 hover:underline" onClick={() => { setFilters(defaultFilters); setHideCompleted(false); }}>Reset</button>}
+          </div>
+        </div>
+        {(legacy || data.archiveNote) && (
+          <div className="space-y-1 px-1 text-sm text-secondary">
+            {legacy && <p>Older papers may differ in content and format.{data.legacySource && <> {" "}
+              <DocumentLink href={data.legacySource.url} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">
+                {data.legacySource.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </DocumentLink></>}</p>}
+            {data.archiveNote && <p>{data.archiveNote}</p>}
+          </div>
+        )}
         {checklistStatus}
       {paperReport}
       {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
@@ -568,33 +582,37 @@ export function PastPapersView({
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}
         {pilotScope.some(p => !p.assessmentType && writtenPaper(p) && p.durationMinutes) && (
-          <section aria-label="Next unfinished paper" className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-foreground">Next unfinished paper</h2>
-              <label className="flex items-center gap-2 text-xs text-secondary">
-                Time budget (min)
-                <input type="number" inputMode="numeric" min={1} step={1} value={availableMinutes} placeholder="e.g. 90"
-                  className="h-10 w-20 rounded-md border border-[var(--surface-border)] bg-primary px-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent"
-                  onChange={event => { setAvailableMinutes(event.target.value); saveView({ minutes: event.target.value }); }} />
-              </label>
-            </div>
-            <div aria-live="polite">
-              {recommendation ? (
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <section aria-label="Next unfinished paper" className="rounded-2xl border border-accent/30 bg-gradient-to-r from-accent/12 via-accent/5 to-transparent p-4">
+            <div aria-live="polite" className="flex flex-wrap items-center justify-between gap-3">
+              {recommendation ? <>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent">Up next</p>
+                  <p className="mt-0.5 break-words text-base font-bold text-foreground">{recommendation.title}</p>
                   <p className="text-sm text-secondary">
-                    <strong className="text-foreground">{recommendation.title}</strong>
-                    {" · "}{archiveYearLabel(archiveSittingKey(recommendation))}{" · "}{recommendation.durationMinutes} min
+                    {archiveYearLabel(archiveSittingKey(recommendation))}{" · "}{recommendation.durationMinutes} min
+                    {recommendation.maxMarks ? ` · ${recommendation.maxMarks} marks` : ""}
                     {combinedLevel && recommendation.qualificationLevel === "a-level" ? " · A Level" : combinedLevel && recommendation.qualificationLevel === "as-level" ? " · AS Level" : ""}
                   </p>
-                  <button type="button" className={action + " border-accent/30 bg-accent/10 text-accent"}
-                    onClick={() => setActivePaper(recommendation)}>Sit next unfinished</button>
                 </div>
-              ) : <p className="mt-1 text-xs text-secondary">
-                {needsTier ? "Choose your tier above so the suggestion matches your exam."
-                  : !availableMinutes ? "Enter how much time you have for a full paper."
+                <div className="flex flex-wrap items-center gap-3">
+                <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  onClick={() => setActivePaper(recommendation)}><Clock3 className="size-4" aria-hidden="true" /> Sit next unfinished</button>
+                {timeBudget}
+                </div>
+              </> : needsTier ? <>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent">Up next</p>
+                  <p className="mt-0.5 text-sm text-foreground">Which tier are you sitting? We’ll suggest your next paper.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">{tierChoices.map(tier =>
+                  <button key={tier} type="button" onClick={() => setFilters({ ...filters, variant: tier })}
+                    className="min-h-11 rounded-lg border border-accent/40 px-4 text-sm font-semibold text-accent hover:bg-accent/10">{tier}</button>)}
+                </div>
+              </> : <><p className="text-sm text-secondary">
+                {!availableMinutes ? "Enter how much time you have for a full paper."
                   : !checklistReady ? "Checking which papers you’ve completed…"
-                  : "No unfinished paper in this view has a confirmed duration that fits. Try changing your time or filters."}
-              </p>}
+                  : "No unfinished paper in this view fits your time. Try a longer time or other filters."}
+              </p>{timeBudget}</>}
             </div>
           </section>
         )}
@@ -605,10 +623,13 @@ export function PastPapersView({
             {!pilotScope.length ? (legacy ? "No verified legacy papers are linked here yet." : "No verified current papers are linked here yet.") : hideCompleted && matchedPapers.length ? "You’ve completed every paper in this view." : "No papers match these filters."}
           </p>
         )}
+        {!noSpoilers && <div className="mt-8"><PaperPackDownloads course={storageKey} papers={data.papers} /></div>}
+        {sourceLinks}
         {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }
+
 
   return (
     <div className="mt-6">
@@ -695,20 +716,21 @@ export function PastPapersView({
 }
 
 function ArchiveSelect({
-  label, value, onChange, children,
+  label, value, onChange, children, compact = false,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   children: React.ReactNode;
+  compact?: boolean;
 }) {
   const id = useId();
   return (
-    <div className="min-w-0">
-      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-secondary">{label}</label>
+    <div className={compact ? "min-w-0 flex-[1_1_8.5rem]" : "min-w-0"}>
+      <label htmlFor={id} className={compact ? "sr-only" : "mb-1.5 block text-xs font-medium text-secondary"}>{label}</label>
       <div className="relative">
         <select id={id} value={value} onChange={(event) => onChange(event.target.value)}
-          className="min-h-10 w-full appearance-none rounded-xl border border-[var(--surface-border-strong)] bg-primary-light px-3.5 pr-10 text-sm text-foreground outline-none transition-colors hover:border-accent/45 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20">
+          className="min-h-11 w-full appearance-none rounded-xl border border-[var(--surface-border-strong)] bg-primary-light px-3.5 pr-10 text-sm text-foreground outline-none transition-colors hover:border-accent/45 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20">
           {children}
         </select>
         <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-secondary" />
@@ -858,12 +880,12 @@ function PaperTable({
     {matrix && <div className="overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]">
       <table role="table" aria-label={label ?? "Past papers by sitting"} className="block w-full table-fixed border-collapse lg:table" data-density={density}>
         <colgroup className="hidden lg:table-column-group">
-          <col className="w-[clamp(7rem,19%,12rem)]" />
+          <col className="w-[clamp(6.5rem,13%,9rem)]" />
           {columns.map(column => <col key={column} />)}
         </colgroup>
         <thead role="rowgroup" className="hidden border-b border-[var(--surface-border)] bg-[var(--surface-strong)] text-xs font-semibold uppercase tracking-wide text-secondary lg:table-header-group">
           <tr role="row">
-            <th scope="col" className="px-3 py-3 text-left">Sitting</th>
+            <th scope="col" className="px-3 py-3 text-left lg:w-32 xl:w-36">Sitting</th>
             {columns.map(column => <th scope="col" className="break-words px-3 py-3 text-left" key={column}>{column}</th>)}
           </tr>
         </thead>
@@ -908,7 +930,7 @@ function PaperTable({
   </section>;
 }
 
-const action = "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
+const chip = "inline-flex min-h-11 max-w-full items-center gap-1 break-words rounded-md border border-[var(--surface-border)] px-2 text-xs font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent lg:min-h-8";
 
 function PaperRow({
   paper, course, done, noSpoilers, hidePack, compact, history, onToggleDone, showYear, showQualification, column, distinguish, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
@@ -945,13 +967,19 @@ function PaperRow({
     freeResponse ? "Free-response questions" : paper.assessmentType === "coursework" ||
       /externally set|non.exam assessment|coursework/i.test(paper.title) ? "Official assessment task" : "Question paper");
   const cellTitle = paperCellTitle(paper.title, column);
+  // In the sitting table the column already says "Paper 1", so the card names what differs (tier, variant).
+  // A bare code such as "31" (Edexcel's Paper 3, option 1) reads better with its column word.
+  const bare = column && /^\d+[a-z]?$/i.test(cellTitle) ? column.match(/^(paper|component|unit)\s+(\d+[a-z]?)$/i) : null;
+  const named = bare ? (bare[2].toLowerCase() === cellTitle.toLowerCase() ? column! : `${bare[1]} ${cellTitle}`) : cellTitle;
+  const name = named || (column ? (paper.variant ?? column) : paper.title);
   const metadata = [
     showQualification && paper.qualificationLevel ? (paper.qualificationLevel === "as-level" ? "AS Level" : "A Level") : null,
     showYear ? paper.session : null,
     !column || distinguish ? paper.code : null,
-    paper.variant?.toLowerCase() !== cellTitle.toLowerCase() ? paper.variant : undefined,
+    paper.variant && !name.toLowerCase().includes(paper.variant.toLowerCase()) ? paper.variant : undefined,
     paper.modified ? (paper.modificationLabel ?? "Modified format") : null,
-    !column && onSit && paper.durationMinutes ? `${paper.durationMinutes} min` : null,
+    paper.durationMinutes ? `${paper.durationMinutes} min` : null,
+    paper.maxMarks ? `${paper.maxMarks} marks` : null,
   ].filter(Boolean);
   const markScheme = noSpoilers ? undefined : paper.markScheme;
   const examinerReport = noSpoilers ? undefined : paper.examinerReport;
@@ -960,78 +988,79 @@ function PaperRow({
   const comparisons = comparablePaperScores(history);
   const [playing, setPlaying] = useState<string>();
   const listening = extras?.find(extra => extra.url === playing);
+  const pack = !hidePack && course && (paper.questionPaper || markScheme || secondaryDocs);
+  const savedPct = hasSaved && !dirty && pct !== null ? pct : null;
   return (
-    <li className={"min-w-0 rounded-xl border border-[var(--surface-border)] bg-primary/40 " + (compact ? "px-2 py-1" : "px-3 py-3")}>
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          {column && <p className="break-words pt-1 text-xs font-bold text-secondary lg:hidden">{column}</p>}
-          {paper.questionPaper
-            ? <DocumentLink href={paper.questionPaper}
-                aria-label={`${qp}: ${title}`}
-                className="inline-flex min-h-11 max-w-full items-center gap-1.5 break-words rounded text-sm font-bold leading-tight text-foreground underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
-                <span>{qp === "Question paper" && column ? "Paper" : qp}</span><ArrowUpRight className="size-3 shrink-0 text-secondary" aria-hidden="true" />
-              </DocumentLink>
-            : <p className="py-2 text-sm font-bold">Supporting material</p>}
-          {cellTitle && <p className="break-words text-xs leading-tight text-secondary">{cellTitle}</p>}
-          {metadata.length > 0 && <p className="mt-0.5 break-words text-[11px] leading-tight text-secondary">{metadata.join(" · ")}</p>}
-        </div>
-        <label className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[var(--surface-strong)]" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
+    <li className={"min-w-0 rounded-xl border bg-primary/40 transition-colors " + (done ? "border-accent/35 " : "border-[var(--surface-border)] ") + (compact ? "p-1.5" : "p-2.5")}>
+      <div className="flex items-start gap-1">
+        <label className="-m-1 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[var(--surface-strong)]" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
           <input type="checkbox" checked={done} onChange={event => onToggleDone(event.target.checked)}
             aria-label={`Done: ${paper.title}, ${paper.session}${paper.code ? `, ${paper.code}` : ""}`}
             className="size-5 cursor-pointer rounded accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
         </label>
+        <div className="min-w-0 flex-1 pt-0.5">
+          {column && <p className="break-words text-[11px] font-semibold uppercase tracking-wide text-secondary lg:hidden">{column}</p>}
+          <p className={"break-words text-sm font-semibold leading-snug " + (done ? "text-secondary line-through decoration-accent/60" : "text-foreground")}>{name}</p>
+          {metadata.length > 0 && <p className="break-words text-[11px] leading-snug text-secondary">{metadata.join(" · ")}</p>}
+        </div>
+        {savedPct !== null && <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-accent" title="Latest saved score">{savedPct}%</span>}
+        {(pack || onReport) && <Popover label={`More for ${title}`} icon={<MoreHorizontal className="size-4" aria-hidden="true" />} small>
+          <div className="grid gap-1">
+            {pack && <PaperPackLink course={course} paper={paper} />}
+            {onReport && <button type="button" onClick={onReport} className="inline-flex min-h-11 items-center gap-1.5 px-1.5 text-left text-sm text-secondary hover:text-accent"
+              aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
+              <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
+            </button>}
+          </div>
+        </Popover>}
       </div>
-      {(markScheme || secondaryDocs) && <div className="flex min-w-0 flex-wrap items-center gap-x-2" role="group" aria-label={`Supporting documents for ${title}`}>
-        <PaperButton href={markScheme} secondary label={`${paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}: ${title}`}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
-        <PaperButton href={examinerReport} secondary label={`Examiner’s report: ${title}`}>{column ? "Report" : "Examiner’s report"}</PaperButton>
+      <div className="mt-1.5 flex min-w-0 flex-wrap items-center gap-1" role="group" aria-label={`Documents and actions for ${title}`}>
+        {paper.questionPaper
+          ? <DocumentLink href={paper.questionPaper} aria-label={`${qp}: ${title}`} className={chip + " border-accent/40 bg-accent/10 font-semibold text-accent"}>
+              <FileText className="size-3.5 shrink-0" aria-hidden="true" />{qp === "Question paper" ? "Paper" : qp}
+            </DocumentLink>
+          : <span className="px-1 text-xs font-semibold text-secondary">Supporting material</span>}
+        <PaperButton href={markScheme} label={`${paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}: ${title}`}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
+        <PaperButton href={examinerReport} label={`Examiner’s report: ${title}`}>{column ? "Report" : "Examiner’s report"}</PaperButton>
         {extras?.map(extra => isPlayableAudio(extra.url)
           ? <button key={extra.label + extra.url} type="button" aria-pressed={playing === extra.url} aria-controls={playing === extra.url ? `audio-${extra.url}` : undefined}
+              aria-label={`${extra.label}: ${title}`}
               onClick={() => setPlaying(playing === extra.url ? undefined : extra.url)}
-              className={secondaryAction + (playing === extra.url ? " !text-accent" : "")}>
-              <Headphones className="size-3.5 shrink-0 text-accent" aria-hidden="true" /> {extra.label}
+              className={chip + (playing === extra.url ? " border-accent/60 bg-accent/10 text-accent" : "")}>
+              <Headphones className="size-3.5 shrink-0 text-accent" aria-hidden="true" /> Audio
             </button>
-          : <PaperButton key={extra.label + extra.url} href={extra.url} secondary>{extra.label}</PaperButton>)}
-      </div>}
-      {listening && <div className="rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-2">
+          : <PaperButton key={extra.label + extra.url} href={extra.url}>{extra.label}</PaperButton>)}
+        {onSit && <button type="button" onClick={onSit} className={chip + " font-semibold text-accent"}>
+          <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit it"}
+        </button>}
+      </div>
+      {listening && <div className="mt-1.5 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-2">
         <p className="mb-1.5 text-xs font-semibold text-secondary">{listening.label}</p>
         <audio id={`audio-${listening.url}`} controls autoPlay preload="metadata" src={listening.url} className="w-full"
           aria-label={`${listening.label} for ${title}`} />
       </div>}
-      <div className="flex min-w-0 flex-wrap items-center gap-x-2">
-        {onSit && <button type="button" onClick={onSit} className={secondaryAction + " font-semibold !text-accent"}>
-          <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit it"}
+      <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (canSave) onSave(); }}
+        className="mt-1.5 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 border-t border-[var(--surface-border)] pt-1.5 text-xs">
+        <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary">
+          <span>Score</span>
+          <input type="number" inputMode="decimal" step="any" min={0} max={paper.maxMarks} value={value} placeholder="—"
+            onChange={event => onChange(event.target.value)} aria-label={`Your score for ${title}`}
+            className="h-11 w-14 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent lg:h-8" />
+          {paper.maxMarks ? <span>/ {paper.maxMarks}</span> : null}
+        </label>
+        <button type="submit" aria-label={hasSaved ? `Log another score for ${title}` : `Save score for ${title}`} disabled={!canSave}
+          className="min-h-11 min-w-11 rounded px-1 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline lg:min-h-8">
+          {hasSaved ? "Log attempt" : "Save"}
+        </button>
+        {hasSaved && <button type="button" onClick={onRemove} title="Remove latest saved attempt" aria-label={`Remove latest score for ${title}`}
+          className="grid size-11 shrink-0 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent lg:size-8">
+          <X className="size-3.5" aria-hidden="true" />
         </button>}
-        {!hidePack && course && (paper.questionPaper || markScheme || secondaryDocs) && <PaperPackLink course={course} paper={paper} />}
-        {onReport && <button type="button" onClick={onReport} className={secondaryAction}
-          aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
-          <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
-        </button>}
-      </div>
-      <div className="mt-1 flex min-w-0 flex-wrap items-center gap-1 border-t border-[var(--surface-border)] pt-1">
-          <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (canSave) onSave(); }}
-            className="flex min-h-8 min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
-            <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary">
-              <span>Score</span>
-              <input type="number" inputMode="decimal" step="any" min={0} max={paper.maxMarks} value={value} placeholder="—"
-                onChange={event => onChange(event.target.value)} aria-label={`Your score for ${title}`}
-                className="h-11 w-14 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
-              {paper.maxMarks ? <span>/ {paper.maxMarks}</span> : null}
-            </label>
-            <button type="submit" aria-label={hasSaved ? `Log another score for ${title}` : `Save score for ${title}`} disabled={!canSave}
-              className="min-h-11 min-w-11 rounded px-1 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
-              {hasSaved ? "Log attempt" : column ? "Save" : "Save score"}
-            </button>
-            {hasSaved && !dirty && pct !== null && <span className="text-secondary">{pct}%</span>}
-            {hasSaved && <button type="button" onClick={onRemove} title="Remove latest saved attempt" aria-label={`Remove latest score for ${title}`}
-              className="grid size-11 shrink-0 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
-              <X className="size-3.5" aria-hidden="true" />
-            </button>}
-          </form>
-          {hasSaved && onReview && <button type="button" onClick={onReview} className={action}
-            aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
-        </div>
+        {hasSaved && onReview && <button type="button" onClick={onReview} className="min-h-11 rounded px-1 font-medium text-accent hover:underline lg:min-h-8"
+          aria-haspopup="dialog" aria-label={`Review ${title}`}>Review</button>}
+      </form>
       {history.length > 0 && <details className="text-xs text-secondary">
-        <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent">Score history · {history.length}</summary>
+        <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent lg:min-h-8 lg:py-1">Score history · {history.length}</summary>
         {comparisons.map(({ mode, first, latest, change }) => <p key={mode}>
           {paperModes[mode]}: first {first.value} · latest {latest.value} ({change >= 0 ? "+" : ""}{change} marks)
         </p>)}
@@ -1043,15 +1072,32 @@ function PaperRow({
   );
 }
 
-const secondaryAction = "inline-flex min-h-11 min-w-11 max-w-full items-center gap-1 break-words rounded px-1.5 text-xs text-secondary underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent";
-
-function PaperButton({ href, primary = false, secondary = false, label, children }: { href?: string; primary?: boolean; secondary?: boolean; label?: string; children: React.ReactNode }) {
-  if (!href) return null;
-  return (
-    <DocumentLink href={href} aria-label={label}
-      className={secondary ? secondaryAction : action + (primary ? " bg-[var(--surface-strong)]" : "")}>
-      {primary && <FileText className="size-3.5 shrink-0 text-accent" aria-hidden="true" />}
+// A small click-to-open menu; closes on outside click, Escape, or choosing an item.
+function Popover({ label, icon, small = false, children }: { label: string; icon: React.ReactNode; small?: boolean; children: React.ReactNode }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (event: Event) => {
+      const el = ref.current;
+      if (!el?.open) return;
+      if (event instanceof KeyboardEvent ? event.key === "Escape" : !el.contains(event.target as Node)) el.open = false;
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
+  }, []);
+  return <details ref={ref} className="relative">
+    <summary aria-label={small ? label : undefined} title={small ? label : undefined}
+      className={"flex cursor-pointer list-none items-center gap-1.5 rounded-md border border-[var(--surface-border)] text-sm text-secondary transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden " +
+        (small ? "min-h-11 min-w-11 justify-center lg:min-h-8 lg:min-w-8" : "min-h-11 px-3 font-medium")}>
+      {icon}{!small && label}
+    </summary>
+    <div className="absolute right-0 z-40 mt-1 w-max max-w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-[var(--surface-border-strong)] bg-primary-light p-2 shadow-xl shadow-black/40">
       {children}
-    </DocumentLink>
-  );
+    </div>
+  </details>;
+}
+
+function PaperButton({ href, label, children }: { href?: string; label?: string; children: React.ReactNode }) {
+  if (!href) return null;
+  return <DocumentLink href={href} aria-label={label} className={chip}>{children}</DocumentLink>;
 }

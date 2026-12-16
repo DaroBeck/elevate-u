@@ -50,7 +50,7 @@ export function paperCellTitle(title: string, column?: string) {
   const normal = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
   if (normal(clean) === normal(column)) return "";
   const numberedColumn = column.trim().match(/^(?:paper|component|unit)\s+(\d+[a-z]?)$/i);
-  const titlePrefix = clean.match(/^(?:paper|component|unit)\s+(\d+[a-z]?)(?=$|[\s:–—-])/i);
+  const titlePrefix = clean.match(/^(?:paper|component|unit)\s+(\d+[a-z]?)(?=$|[\s:–—·-])/i);
   if (!numberedColumn || !titlePrefix || numberedColumn[1].toLowerCase() !== titlePrefix[1].toLowerCase()) return clean;
-  return clean.slice(titlePrefix[0].length).replace(/^[\s:–—-]+/, "");
+  return clean.slice(titlePrefix[0].length).replace(/^[\s:–—·-]+/, "");
 }
