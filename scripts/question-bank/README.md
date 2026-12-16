@@ -272,6 +272,10 @@ answer lines of underscores). A part marked once across its "(i)" and "(ii)"
 takes its parent's label ("2(a)"); a paper that numbers unusually ("13(i)",
 then "13(ii)(a)") is put right in `REF_FIXES`. The June 2019 Paper 3 booklets
 are scans: `"scan_file"` holds their OCR and every OCR span counts as bold.
+The specimen papers ("Sample assessment materials", 9MA0/1, /2 and /3) are
+Pearson's own Sample Assessment Materials, which Pearson no longer hosts; the
+copies used are the unmarked per-paper extracts on papers.tryplumi.app. Their
+pages also carry boxes drawn off the page, which `page_frame` ignores.
 
 Mark schemes go through `pearson_maths_scheme.py`: each question's table
 ("Question | Scheme | Marks | AOs", or "Qu 1", or "Question 10 (i)") with its

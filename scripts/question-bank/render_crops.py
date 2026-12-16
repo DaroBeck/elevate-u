@@ -144,7 +144,9 @@ def page_frame(pages, path, pno):
     page = pages.docs.setdefault(path, pymupdf.open(path))[pno]
     W, H = page.rect.width, page.rect.height
     drawings = page.get_drawings()
-    boxes = [d["rect"] for d in drawings if d["rect"].height > 0.6 * H and d["rect"].width > 0.7 * W]
+    # on the page: the Sample Assessment Materials also carry boxes drawn off it (9MA0 specimens)
+    boxes = [d["rect"] for d in drawings if d["rect"].height > 0.6 * H and d["rect"].width > 0.7 * W
+             and d["rect"].x0 > -2 and d["rect"].x1 < W + 2]
     if boxes:
         return (boxes[0].x0, boxes[0].x1)
     # AQA draws the frame as four separate rules: its two tall sides.
