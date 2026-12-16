@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Plus, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, Layers, NotebookPen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 import { courseAvailabilityLabel, type HubCourseAvailabilityMap } from "@/lib/studyCoursePicker";
 import { bestRecordedStudyDay } from "@/lib/hubDisplay";
@@ -16,7 +16,9 @@ import { hasSubjectDefaultOptions, type StudySubjectDefaults } from "@/lib/study
 import { StudySubjectPicker } from "@/components/study/StudySubjectPicker";
 import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
-import { WeeklyGoal } from "./RevisionGuide";
+import { StreakCard, WeeklyGoals, type WeekStats } from "./StreakGoals";
+import { Garden } from "./Garden";
+import { ShareProgress } from "./ShareProgress";
 import { ExamRunway, RunwayTeaser, useQuickRunway } from "./ExamRunway";
 import { BankProgress, BankTopicBreakdown } from "./BankProgress";
 import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
@@ -97,26 +99,6 @@ function WeekPlan({ now, entries }: { now: number; entries: PlannerEntry[] }) {
     {upcoming.length ? <ul className="mt-3 divide-y divide-[var(--surface-border)]">
       {upcoming.map(entry => <li key={entry.id} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="min-w-0 break-words font-semibold">{entry.title}</span><span className="shrink-0 text-xs text-secondary">{dayAt(entry.date).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · {entry.time}</span></li>)}
     </ul> : <p className="mt-3 text-xs text-secondary">Nothing scheduled yet. Add your next revision session to your plan.</p>}
-  </section>;
-}
-function Garden({ studiedDays, compact = false }: { studiedDays: number; compact?: boolean }) {
-  const stage = studiedDays >= 10 ? 3 : studiedDays >= 5 ? 2 : studiedDays ? 1 : 0;
-  const milestones = ["Seed", "Sprout", "Leaves", "Bloom"];
-  const next = [1,5,10][stage];
-  return <section className={`hub-garden hub-card ${compact ? "p-4 sm:p-5" : "p-6 sm:p-8"}`}>
-    <div className="flex flex-wrap items-start gap-4">
-      <div className="flex-1"><p className="text-xs font-bold uppercase tracking-[.18em] text-secondary">Your study garden</p><h2 className="mt-2 text-2xl font-bold">{milestones[stage]}</h2>
-      <p className="mt-1 text-sm leading-relaxed text-secondary">{next ? `Log study on ${next - studiedDays} more ${next - studiedDays === 1 ? "day" : "days"} to grow your garden.` : "Your first plant is in bloom. Every study day still counts toward your progress."}</p></div>
-      <svg aria-hidden="true" className={compact ? "w-20" : "w-32 sm:w-44"} viewBox="0 0 140 140" fill="none">
-        <ellipse cx="70" cy="123" rx="55" ry="11" fill="#65d4a0" opacity=".20"/>
-        <path d="M51 89h38l-6 31H57Z" fill="#9a83df"/><rect x="46" y="83" width="48" height="10" rx="5" fill="#bcb0f4"/>
-        {stage===0?<ellipse cx="70" cy="81" rx="8" ry="4" fill="#d0b3eb"/>:<path d="M70 84c2-12 1-20 2-34" stroke="#67c49c" strokeWidth="5" strokeLinecap="round"/>}
-        {stage>0&&<path d="M70 71C48 72 47 55 48 51c12 0 20 2 22 20Zm2-5c2-16 15-19 25-15-3 10-10 16-25 15Z" fill="#74d8a3"/>}
-        {stage>1&&<path d="M72 54C57 51 53 40 56 31c10 3 17 10 16 23Zm0-6c3-12 11-18 19-17 3 11-5 18-19 17Z" fill="#91e1ba"/>}
-        {stage>2&&<><path d="M72 49V30" stroke="#67c49c" strokeWidth="4"/><circle cx="72" cy="28" r="13" fill="#f2c2f0"/><circle cx="72" cy="28" r="5" fill="#ffd78e"/></>}
-      </svg>
-    </div>
-    {compact ? <div className="mt-3"><Internal view="garden">Open garden</Internal></div> : <ol aria-label="Garden milestones" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">{milestones.map((label, index) => <li key={label} className="hub-soft flex-col items-start" aria-current={stage === index ? "step" : undefined}><span className="font-bold">{label}</span><span className="text-xs text-secondary">{[0,1,5,10][index]} study days</span></li>)}</ol>}
   </section>;
 }
 function progressLabel(progress?: SubjectPaperProgress) {
@@ -201,6 +183,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
     return () => { cancelAnimationFrame(frame); window.clearInterval(interval); };
   }, []);
   const stats = activityOverview(time, now);
+  const weekStats: WeekStats = { ...stats, todayKey: dayKey(now) };
   const bestDay = current === "progress" ? bestRecordedStudyDay(time, now) : 0;
   const subjects = Array.from(new Map([...workspace.subjects, ...accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path))].map(s => [s.path,s])).values());
   const paperProgress = useSubjectPaperProgress(subjects);
@@ -222,10 +205,9 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const reviewFrom = shiftWeek(today, reviewLastWeek ? -1 : 0);
   const sunday = new Date(reviewFrom+"T12:00:00");
   sunday.setDate(sunday.getDate()+6);
-  // Node and browsers can use different Unicode spacing for Intl date ranges.
-  // The browser can format the local range after the server snapshot hydrates.
-  const reviewLabel = browserTime === undefined ? "" : new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short"})
-    .formatRange(new Date(reviewFrom+"T12:00:00"), sunday);
+  // Two plain dates rather than formatRange, whose spacing differs between Node and browsers (a hydration mismatch).
+  const shortDate = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"});
+  const reviewLabel = `${shortDate.format(new Date(reviewFrom+"T12:00:00"))} – ${shortDate.format(sunday)}`;
   const week = weekReview(entries,reviewFrom,weeklyTrackedSeconds(time,reviewFrom,now),today);
   function toggleBusy() { setMessage(prefs.setBusy(!prefs.busy) ? "" : "Couldn’t save week settings in this browser."); }
   const due = workspace.mistakes.filter(m => mistakeIsDue(m, now)).length;
@@ -305,15 +287,17 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
             </div>
             <div className="min-w-0 space-y-3">
               <div className="grid grid-cols-2 gap-2">
-                {([[Flame,"Streak",`${stats.streak} ${stats.streak === 1 ? "day" : "days"}`],[Clock,"Studied today",formatStudyTime(stats.todaySeconds)],[BarChart3,"This week",formatStudyTime(stats.weekSeconds)],[Pencil,"Questions today",String(stats.todayQuestions)]] as const).filter(([, label]) => label !== "Streak" || !display.hideStreak).map(([Icon,label,value]) =>
+                {([[Clock,"Studied today",formatStudyTime(stats.todaySeconds)],[BarChart3,"This week",formatStudyTime(stats.weekSeconds)],[Pencil,"Questions today",String(stats.todayQuestions)],[FileText,"Papers this week",String(stats.weekPapers)]] as const).map(([Icon,label,value]) =>
                   <Link key={label} href={hubLink("progress")} scroll={false} className="hub-card hub-stat p-3"><span className="flex flex-wrap items-center gap-1 text-[11px] font-semibold text-secondary"><Icon className="size-4 text-accent" aria-hidden="true"/>{label}</span><strong className="mt-1 block text-xl tabular-nums">{value}</strong></Link>)}
               </div>
               <Link href={hubLink("daily")} scroll={false} className="hub-shortcut"><Pictogram icon={Trophy}/><span className="min-w-0 flex-1"><strong className="block text-sm">Daily Challenge</strong><span className="text-xs text-secondary">{display.hidePoints || display.hideStreak ? "Two difficulties, with fresh questions each day." : "Two difficulties. Earn points and build a streak."}</span></span><ArrowRight className="size-4 shrink-0" aria-hidden="true"/></Link>
-              <WeeklyGoal userId={userId} seconds={stats.weekSeconds} />
+              {!display.hideStreak && <StreakCard stats={weekStats} />}
+              <WeeklyGoals userId={userId} stats={weekStats} />
               <FocusTimer userId={userId} />
+              <Link href="/hub?view=progress#share-progress" scroll={false} className="hub-shortcut"><Pictogram icon={Share2}/><span className="min-w-0 flex-1"><strong className="block text-sm">Share your progress</strong><span className="text-xs text-secondary">A read-only link for a parent or tutor</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Link href={hubLink("cards")} scroll={false} className="hub-shortcut"><Pictogram icon={Layers}/><span className="min-w-0 flex-1"><strong className="block text-sm">Flashcards</strong><span className="text-xs text-secondary">Browse decks by subject</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Link href={hubLink("mistakes")} scroll={false} className="hub-shortcut"><Pictogram icon={NotebookPen}/><span className="min-w-0 flex-1"><strong className="block text-sm">Saved &amp; retries</strong><span className="text-xs text-secondary">{due ? `${due} ready to review` : "Review tricky questions"}</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
-              <Garden studiedDays={stats.studiedDays} compact />
+              <Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={canopyPreview} compact />
             </div>
           </div> : <>
             <FocusTimer userId={userId} />
@@ -335,6 +319,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {(current === "saved" || current === "mistakes") && <><HHeading title="Saved & retries" description="Bookmarks, questions to retry, and questions you’ve retried. Use the filters to switch views." /><MistakeBank key={current + (initialReview ?? "all")} initialReview={initialReview} initialFilter={current === "saved" ? "saved" : "all"} /></>}
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <StudySyncPanel />
+            <div className="mb-4" id="share-progress"><ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} /></div>
             <PortableProgressPanel />
             <HubDisplayPreferences userId={userId} />
             <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby="weekly-review">
@@ -354,10 +339,10 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <ApplyPlanChange userId={userId} review={week} />
               <Internal view="plan">Open study plan</Internal>
             </section>
-            <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} /></div>
+            <div className="mb-4 grid gap-3"><div className={"grid gap-3"+(display.hideStreak?"":" md:grid-cols-2")}>{!display.hideStreak && <StreakCard stats={weekStats} />}<WeeklyGoals userId={userId} stats={weekStats} /></div><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} /></div>
             <TopicsToRevisit subjects={subjects} now={now} runway={runway} confidence={confidence} paused={prefs.paused} />
             <BankTopicBreakdown />
-            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].filter(([, label]) => label !== "Current streak" || !display.hideStreak).map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
+            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.bestStreak} ${stats.bestStreak === 1 ? "day" : "days"}`,"Best streak"],[String(stats.weekPapers),"Papers finished this week"]].filter(([, label]) => label !== "Best streak" || !display.hideStreak).map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
             <section className="hub-card mt-4 p-4 sm:p-6"><h3 className="font-bold">Study time this week</h3>
               <ul className="mt-4 space-y-2">{(browserTime === undefined ? [] : stats.days).map(day => <li key={day.key} className="grid grid-cols-[3.3rem_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs"><span>{day.date.toLocaleDateString("en-GB",{weekday:"short"})}</span><span className="h-3 overflow-hidden rounded-full bg-[var(--surface-strong)]"><span className="block h-full rounded-full bg-accent/80" style={{width:`${day.seconds/max*100}%`}} /></span><strong className="text-right">{formatStudyTime(day.seconds)}</strong></li>)}</ul>
               <p className="mt-4 text-xs text-secondary">{stats.todaySessions} {stats.todaySessions === 1 ? "session" : "sessions"} and {stats.todayQuestions} {stats.todayQuestions === 1 ? "question" : "questions"} recorded today.</p>
@@ -379,7 +364,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <p className="mt-2 text-xs text-secondary">{stats.studiedDays} recorded {stats.studiedDays === 1 ? "study day" : "study days"} on this browser.</p>
             </section>}
           </>}
-          {current === "garden" && <><HHeading title="Garden" description="Plant a little progress. Your plant grows with the days you study, not the days you sign in." /><Garden studiedDays={stats.studiedDays} /></>}
+          {current === "garden" && <><HHeading title="Garden" description="Plant a little progress. Your plant grows with the days you study, not the days you sign in, and every week adds a flower." /><Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={canopyPreview} /></>}
           {current === "lab" && <section className="hub-card p-5 sm:p-8"><Pictogram icon={FlaskConical} /><div className="mt-4"><HHeading title="Virtual Lab" description="Coming later: simulated science practicals. There aren’t any experiments to run yet." /></div><Internal view="today">Back to Today</Internal></section>}
         </>}
       </div>

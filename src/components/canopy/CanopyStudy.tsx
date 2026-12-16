@@ -1,7 +1,7 @@
 "use client";
 
 import { Activity, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock, Heart, LockKeyhole, Plus, Sprout, Target, Users } from "lucide-react";
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { canopyActivities, runningSeconds, studyDestination, studyWeekSummary, type GroupStudy, type StudyWeek, type StudyActivity, type StudyLog } from "@/lib/canopyStudy";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
@@ -13,6 +13,54 @@ type Props = {
 const soft="hub-soft min-h-11 justify-center";
 const input="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--surface-border)] bg-primary-light px-3 text-sm";
 const seatName=(seat:number,you:boolean)=>you?"You":seat===1?"Host":`Study buddy ${seat-1}`;
+type SeatNamer=(seat:number,you:boolean)=>string;
+// Nicknames for group members stay on this browser: only you see them, and nothing is sent to the group.
+const nicknameKey=(room:string)=>"elevateu:canopy-nicknames:v1:"+room;
+const nicknameEvent="elevateu:canopy-nicknames";
+function nicknameSubscribe(callback:()=>void) {
+  window.addEventListener("storage",callback);window.addEventListener(nicknameEvent,callback);
+  return ()=>{window.removeEventListener("storage",callback);window.removeEventListener(nicknameEvent,callback);};
+}
+function useNicknames(room:string) {
+  const raw=useSyncExternalStore(nicknameSubscribe,()=>{try{return localStorage.getItem(nicknameKey(room))??"{}";}catch{return "{}";}},()=>"{}");
+  let names:Record<string,string>={};
+  try{const value:unknown=JSON.parse(raw);if(value&&typeof value==="object"&&!Array.isArray(value))names=Object.fromEntries(Object.entries(value).filter(([,v])=>typeof v==="string"&&v.length<=20)) as Record<string,string>;}catch{/* none saved */}
+  const name:SeatNamer=(seat,you)=>you?"You":names[seat]?.trim()||seatName(seat,false);
+  function rename(seat:number,value:string) {
+    const next:Record<string,string>={...names,[seat]:value.slice(0,20)};
+    if(!value.trim())delete next[seat];
+    try{localStorage.setItem(nicknameKey(room),JSON.stringify(next));window.dispatchEvent(new Event(nicknameEvent));}catch{/* optional */}
+  }
+  return {names,name,rename};
+}
+const medals=["🥇","🥈","🥉"];
+function Leaderboard({data,room}:{data:GroupStudy;room:string}) {
+  const {names,name,rename}=useNicknames(room);
+  const [editing,setEditing]=useState(false);
+  const ranked=[...data.totals].sort((a,b)=>b.week-a.week||b.today-a.today||a.seat-b.seat);
+  return <section className="hub-card p-5" aria-labelledby={"leaderboard-"+room}>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 id={"leaderboard-"+room} className="flex items-center gap-2 font-bold"><Users className="size-5" aria-hidden="true"/> This week’s leaderboard</h3>
+      <button type="button" className="hub-link min-h-10 text-xs" aria-expanded={editing} onClick={()=>setEditing(!editing)}>{editing?"Done":"Nicknames"}</button>
+    </div>
+    <p className="mt-1 text-sm text-secondary">Shared study time since Monday. Drop in with your own stopwatch any time.</p>
+    {editing&&<div className="mt-3 grid gap-2 rounded-xl border border-[var(--surface-border)] p-3">
+      {ranked.filter(row=>!row.you).map(row=><label key={row.seat} className="flex items-center justify-between gap-2 text-xs">{seatName(row.seat,false)}
+        <input className="min-h-9 w-40 rounded-lg border border-[var(--surface-border)] bg-primary-light px-2 text-sm" maxLength={20} placeholder="Add a nickname" defaultValue={names[row.seat]??""} onBlur={e=>rename(row.seat,e.target.value)}/>
+      </label>)}
+      <p className="text-xs text-secondary">Only you can see these nicknames. They stay on this browser and aren’t shared with the group.</p>
+    </div>}
+    <ol className="mt-4 space-y-2">{ranked.map((row,i)=><li key={row.seat} className={"flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm "+(row.you?"bg-accent/10":"border border-[var(--surface-border)]")}>
+      <span className="flex min-w-0 items-center gap-3">
+        <span className="w-6 shrink-0 text-center font-semibold text-secondary">{row.week>0&&i<3?<span role="img" aria-label={`Rank ${i+1}`}>{medals[i]}</span>:i+1}</span>
+        <span className="min-w-0"><span className="block break-words font-semibold">{name(row.seat,row.you)}</span>
+          <span className={"block text-xs "+(row.active?"text-emerald-500":"text-secondary")}>{row.active?"● Focusing now":`${format(row.today)} today`}</span></span>
+      </span>
+      <strong className="shrink-0 tabular-nums">{format(row.week)}</strong>
+    </li>)}</ol>
+    <p className="mt-3 text-xs text-secondary">Only shared activity counts. It’s here to keep each other going, not to compare.</p>
+  </section>;
+}
 const format=(seconds:number)=>{
   const mins=Math.floor(seconds/60), hours=Math.floor(mins/60);
   return hours ? `${hours}h ${mins % 60}m` : mins ? `${mins} min` : `${seconds}s`;
@@ -61,7 +109,7 @@ function WeekSummary({week,offset,onChange}:{week:StudyWeek;offset:number;onChan
 }
 
 type StudyWrite=(payload:Record<string,unknown>,message?:string)=>Promise<boolean>;
-function WeeklyGoal({data,busy,write}:{data:GroupStudy;busy:boolean;write:StudyWrite}) {
+function WeeklyGoal({data,busy,write,name}:{data:GroupStudy;busy:boolean;write:StudyWrite;name:SeatNamer}) {
   const {goal,totals,canManageGoal}=data;
   const [editing,setEditing]=useState(false);
   const [subject,setSubject]=useState("");
@@ -83,7 +131,7 @@ function WeeklyGoal({data,busy,write}:{data:GroupStudy;busy:boolean;write:StudyW
     {goal&&<div className="mt-3">
       <div className="flex flex-wrap items-center justify-between gap-1 text-sm"><span>{progress} of {goal.sessions} sessions</span>{progress>=goal.sessions&&<strong className="text-emerald-600">Goal reached!</strong>}</div>
       <progress className="mt-1 block h-3 w-full accent-emerald-600" aria-label="Weekly group goal progress" value={Math.min(progress,goal.sessions)} max={goal.sessions}/>
-      <ul className="mt-3 flex flex-wrap gap-2" aria-label="Member contributions">{totals.map(row=><li key={row.seat} className="rounded-full bg-primary-light px-3 py-1 text-xs">{seatName(row.seat,row.you)} · {row.goalCount}</li>)}</ul>
+      <ul className="mt-3 flex flex-wrap gap-2" aria-label="Member contributions">{totals.map(row=><li key={row.seat} className="rounded-full bg-primary-light px-3 py-1 text-xs">{name(row.seat,row.you)} · {row.goalCount}</li>)}</ul>
       <p className="mt-3 text-xs text-secondary">Only matching shared sessions count. Progress resets every Monday, UK time.</p>
     </div>}
     {editing&&<form className="mt-4 flex flex-wrap items-end gap-2" onSubmit={save}>
@@ -112,6 +160,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
   const [remove,setRemove]=useState<string>();
   const [weekOffset,setWeekOffset]=useState(0);
   const [correction,setCorrection]=useState<{id:string;minutes:string;seconds:string}>();
+  const {name}=useNicknames(room);
 
   const saved=subjects.map(s=>({value:"course:"+s.path,label:s.name,name:s.name,meta:[s.level,s.board].filter(Boolean).join(" · ")}));
   const extras=(data?.custom??[]).map(s=>({value:"custom:"+s,label:s,name:s,meta:"Personal"}));
@@ -220,7 +269,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
     {problem && <div role="alert" className="hub-card flex flex-wrap items-center gap-3 p-4 text-sm">{problem}<button className={soft} type="button" onClick={()=>void refresh()}>Retry</button></div>}
     {notice && <p className="text-sm font-semibold" role="status">{notice}</p>}
     {!data ? (!problem&&<p role="status" className="hub-card p-5 text-sm">Loading study activity…</p>) : view==="board" ? <>
-      <WeeklyGoal data={data} busy={busy} write={write}/>
+      <WeeklyGoal data={data} busy={busy} write={write} name={name}/>
       <div className="grid gap-4 xl:grid-cols-[1.2fr_.8fr]">
         <section className="hub-card p-5">
           <h3 className="flex items-center gap-2 text-lg font-bold"><Activity className="size-5" aria-hidden="true"/> Group feed</h3>
@@ -228,7 +277,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
           {!data.feed.length ? <p className="mt-5 rounded-xl border border-dashed border-[var(--surface-border)] p-4 text-sm text-secondary">No shared activity yet. Log a session and choose to share it to start the feed.</p> : <ol className="mt-4 space-y-2">
             {data.feed.map(entry=><li key={entry.id} className="rounded-xl border border-[var(--surface-border)] p-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0"><p className="break-words text-sm font-semibold">{seatName(entry.seat,entry.you)} · {entry.subject}</p>
+                <div className="min-w-0"><p className="break-words text-sm font-semibold">{name(entry.seat,entry.you)} · {entry.subject}</p>
                 <p className="text-xs text-secondary">{canopyActivities[entry.activity]} · {format(entry.seconds)} · {entry.source==="manual"?"Manual log":"Stopwatch"}</p>
                 {entry.completedAt&&<time className="text-xs text-secondary" dateTime={entry.completedAt}>{when.format(new Date(entry.completedAt))}</time>}</div>
                 {!entry.you ? <button type="button" aria-pressed={entry.cheered} className={soft+" text-xs"} disabled={busy} onClick={()=>void write({action:"cheer",id:entry.id,cheered:!entry.cheered})}><Heart className={"size-4 "+(entry.cheered?"fill-current text-pink-400":"")} aria-hidden="true"/> {entry.kudos} {entry.cheered?"Cheered":"Cheer"}</button> :
@@ -237,15 +286,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
             </li>)}
           </ol>}
         </section>
-        <section className="hub-card p-5">
-          <h3 className="flex items-center gap-2 font-bold"><Users className="size-5" aria-hidden="true"/> Studying together</h3>
-          <p className="mt-1 text-sm text-secondary">Drop in and start your own stopwatch. You don’t need to wait for a group timer.</p>
-          <ul className="mt-4 space-y-3">{data.totals.map(row=><li className="flex justify-between gap-2 border-b border-[var(--surface-border)] pb-2 text-sm" key={row.seat}>
-            <div><p className="font-semibold">{seatName(row.seat,row.you)}</p><p className={"text-xs "+(row.active?"text-emerald-500":"text-secondary")}>{row.active?"● Focusing now":"Not sharing a live session"}</p></div>
-            <div className="shrink-0 text-right"><p>{format(row.today)} today</p><p className="text-xs text-secondary">{format(row.week)} this week</p></div>
-          </li>)}</ul>
-          <p className="mt-3 text-xs text-secondary">These totals only include shared activity. Larger totals are not a competition.</p>
-        </section>
+        <Leaderboard data={data} room={room}/>
       </div></> : <>
       <WeekSummary week={data.studyWeek} offset={weekOffset} onChange={setWeekOffset}/>
       <div className="grid gap-4 xl:grid-cols-2">

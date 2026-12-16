@@ -110,6 +110,7 @@ export function LearningChecklist({coursePath,outlines,indexedTopicCodes=[], ext
         </div>
         <p className="text-xs text-secondary">Tap R, A or G for each topic. Tap it again to clear.</p>
       </div>
+      {count(all,"practice")>0 && <p className="mt-3 text-sm text-secondary">Stuck on a red topic? <Link className="font-semibold text-accent underline" href={"/tuition?"+new URLSearchParams({course:coursePath,topics:all.filter(row=>ratings[row.id]==="practice").slice(0,5).map(row=>row.title).join(", ")})}>Ask about tuition</Link> with a subject specialist.</p>}
       {saveError && <p role="alert" className="mt-2 text-sm">This browser couldn’t save your rating.</p>}
     </div>
     {filter!=="all" && !all.some(shows) && <p role="status" className="text-sm text-secondary">{filter==="work" ? "Nothing marked red or amber yet." : "Every topic has a rating."}</p>}

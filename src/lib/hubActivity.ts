@@ -31,20 +31,31 @@ export function activityOverview(rows: HubActivity[], now: number) {
     return { key: dayKey(+date), date, seconds: 0 };
   });
   const totals = new Map<string, number>();
-  let todayQuestions = 0, weekPapers = 0, todaySessions = 0;
+  let todayQuestions = 0, weekPapers = 0, todaySessions = 0, weekQuestions = 0;
   for (const row of rows) {
     if (row.endedAt > now) continue;
     const day = dayKey(row.endedAt);
     if (row.seconds > 0 || row.questions || row.kind === "paper") totals.set(day, (totals.get(day) ?? 0) + row.seconds);
     if (row.endedAt >= +today) { todayQuestions += row.questions ?? 0; todaySessions++; }
     if (row.endedAt >= +weekStart && row.kind === "paper") weekPapers++;
+    if (row.endedAt >= +weekStart) weekQuestions += row.questions ?? 0;
   }
   let streak = 0;
   const cursor = new Date(today);
   if (!totals.has(dayKey(+cursor))) cursor.setDate(cursor.getDate() - 1);
   while (totals.has(dayKey(+cursor))) { streak++; cursor.setDate(cursor.getDate() - 1); }
   for (const day of days) day.seconds = totals.get(day.key) ?? 0;
-  return {days, streak, todayQuestions, weekPapers, todaySessions, studiedDays: totals.size,
+  // The longest run of consecutive study days on record.
+  let bestStreak = 0, run = 0, previous = "";
+  for (const key of [...totals.keys()].sort()) {
+    const [y, m, d] = previous.split("-").map(Number);
+    const expected = previous && dayKey(+new Date(y, m - 1, d + 1));
+    run = key === expected ? run + 1 : 1;
+    bestStreak = Math.max(bestStreak, run);
+    previous = key;
+  }
+  return {days, streak, bestStreak: Math.max(bestStreak, streak), studiedToday: totals.has(dayKey(now)), todayQuestions, weekPapers, weekQuestions,
+    weekDays: days.filter(day => totals.has(day.key)).length, studiedKeys: new Set(days.filter(day => totals.has(day.key)).map(day => day.key)), todaySessions, studiedDays: totals.size,
     todaySeconds: totals.get(dayKey(now)) ?? 0, weekSeconds: days.reduce((total, day) => total + day.seconds, 0)};
 }
 

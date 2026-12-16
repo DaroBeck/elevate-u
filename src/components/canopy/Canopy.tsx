@@ -3,8 +3,10 @@
 import { CanopyBlockedGroups, CanopyPlan, CanopySafety } from "./CanopyCollaboration";
 
 import { CanopyStudy } from "./CanopyStudy";
+import { plantGroveTree, useGrove } from "@/components/hub/groveStorage";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { SignInButton, useAuth } from "@clerk/nextjs";
+import Link from "next/link";
 import { Check, Link2, LockKeyhole, Sprout, Trees, Users } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { canopyDurations, canopyInvitePattern, remainingTime, visibleTimer, type CanopyDirectoryGroup, type CanopyListItem, type CanopyRoom, type TimerAction } from "@/lib/canopy";
@@ -194,6 +196,12 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
   const timer=room && visibleTimer(room,now);
   const inviteHref=invite && typeof window!=="undefined" ? location.origin+roomUrl()+"#invite="+invite : "";
   const planted=timer?.status==="finished" && timer.remainingMs===0 && (room?.members.length ?? 0)>1;
+  const grove=useGrove();
+  const roomTrees=room ? grove.filter(tree=>tree.room===room.id).length : 0;
+  // A full shared session with a friend plants a tree in this student's Garden grove.
+  useEffect(()=>{
+    if(planted && room) plantGroveTree(room.id,room.name,Date.now()+skew.current);
+  },[planted,room]);
   async function copy() {
     try { await navigator.clipboard.writeText(inviteHref); setNotice("Invite link copied."); }
     catch {setNotice("Select the invite link above to copy it.");}
@@ -244,6 +252,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
             <header className="hub-card p-4 sm:p-5">
               <p className="text-xs font-semibold text-secondary">{room.publicGroup?"PUBLIC STUDY GROUP · PREVIEW":"INVITE-ONLY STUDY GROUP"}</p>
               <h3 className="mt-1 break-words text-2xl font-bold">{room.name}</h3>
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary"><Trees className="size-4 text-emerald-500" aria-hidden="true"/>{roomTrees ? `${roomTrees} ${roomTrees===1?"tree":"trees"} grown together` : "Finish a shared focus session together to grow your first tree"} · <Link className="hub-link text-sm" href="/hub?view=garden" scroll={false}>See your grove</Link></p>
               <nav className="mt-3 flex flex-wrap gap-2" aria-label="Study group sections">
                 {([["board","Activity"],["log","My study"],["timer","Shared timer"],["members","Members & invite"],["safety","Safety & exit"]] as const).map(([key,title])=><button type="button" key={key} className={button+(groupView===key?" border-emerald-500/60 bg-emerald-500/10":"")} aria-pressed={groupView===key} onClick={()=>setGroupView(key)}>{title}</button>)}
               </nav>
@@ -275,7 +284,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
                 {timer.status!=="ready" && <button className={button} onClick={()=>run("finish")} disabled={busy}>Finish early</button>}
               </div> : !room.host && timer.status!=="finished" && <p className="text-sm text-secondary">The host controls the shared timer.</p>}
               {timer.status==="finished" && <><p className="flex items-center justify-center gap-2 text-sm font-semibold"><Check className="size-4" aria-hidden="true"/> Focus session ended</p>{room.host&&<button type="button" className={button+" mt-3"} onClick={()=>run("reset")} disabled={busy}>Set up another session</button>}</>}
-              <div className="mt-5 flex items-center justify-center gap-2 text-sm text-secondary"><Sprout className="size-5 text-emerald-500" aria-hidden="true"/>{planted?"You grew a tree together!":"Finish the full countdown with a friend to grow a tree."}</div>
+              <div className="mt-5 flex items-center justify-center gap-2 text-sm text-secondary"><Sprout className="size-5 text-emerald-500" aria-hidden="true"/>{planted?"You grew a tree together! It’s been planted in your Garden’s grove.":"Finish the full countdown with a friend to grow a tree for your Garden."}</div>
             </section>}
             {groupView==="safety"&&<CanopySafety key={room.id} room={room} busy={busy} mutate={mutate} />}
             {groupView==="members"&&<section className="hub-card min-w-0 p-5" aria-label="Group members">

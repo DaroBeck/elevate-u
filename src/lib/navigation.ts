@@ -33,6 +33,7 @@ export const studyMenu: NavItem[] = [
   { label: "Student Hub", href: "/hub" },
   { label: "My Subjects", href: "/my-subjects" },
   { label: "Mistake Bank", href: "/mistake-bank" },
+  { label: "Book tuition", href: "/tuition" },
 ];
 
 export const secondaryMenu: NavItem[] = [
