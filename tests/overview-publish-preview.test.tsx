@@ -20,3 +20,9 @@ test("Admin View makes removal visible while regular edit mode keeps its draft-o
   assert.doesNotMatch(regular, /Live heading|Before: currently published/);
   assert.match(regular, /Draft heading/);
 });
+
+test("rollback preview distinguishes what is live from what would be restored", () => {
+  const html = renderToStaticMarkup(<OverviewPublishPreview adminView isRollback published={[heading("Current")]} draft={[heading("Previous")]} />);
+  assert.match(html, /aria-label="Before: currently published".*?Current.*?<\/section>/);
+  assert.match(html, /aria-label="After: restored version, not published".*?Previous.*?<\/section>/);
+});

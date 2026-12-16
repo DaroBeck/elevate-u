@@ -27,7 +27,7 @@ function readTarget(form: FormData): OverviewTarget | null {
 }
 
 async function persistOverview(form: FormData, options: { userId: string; blocks: Block[] } &
-  ({ operation: "publish" } | { operation: "restore"; revision: string })): Promise<OverviewResult> {
+  ({ operation: "publish"; requireHistory?: boolean } | { operation: "restore"; revision: string })): Promise<OverviewResult> {
   if (!isDatabaseConfigured) return invalid("Connect a database to save content.");
   const target = readTarget(form);
   const expected = form.get("version");
@@ -35,7 +35,7 @@ async function persistOverview(form: FormData, options: { userId: string; blocks
   try {
     const result = await prisma.$transaction(tx => writeOverviewRevision(tx, target, { ...options, expected }));
     if (result.status === "stale") return stale();
-    if (result.status === "unavailable") return invalid("Version history is not installed on this database.");
+    if (result.status === "unavailable") return invalid("Version history is not installed on this database. Nothing was published.");
     if (result.status === "missing") return invalid("That version does not belong to this course or is unavailable.");
     if (result.status === "unchanged") return invalid("That version matches the published content. No changes were made.");
     const course = `/${target.level}/${target.subjectSlug}/${target.boardCode}`;
@@ -68,7 +68,9 @@ export async function saveContentOverview(form: FormData): Promise<OverviewResul
   } catch {
     return invalid("Couldn't read the content. Please retry.");
   }
-  return persistOverview(form, { userId: actor.id, blocks, operation: "publish" });
+  const adminView = actor.role === "admin" && await staffAdminModeActive();
+  if (form.get("adminReview") === "yes" && !adminView) return invalid("Admin View was closed. Enter Admin View again before publishing this draft.");
+  return persistOverview(form, { userId: actor.id, blocks, operation: "publish", requireHistory: adminView });
 }
 
 export async function restoreOverviewVersion(form: FormData): Promise<OverviewResult> {
