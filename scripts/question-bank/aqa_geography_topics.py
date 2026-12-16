@@ -97,7 +97,7 @@ SKILL_PREFIX = "3.4."     # skills only: such a part also takes its question's t
 TOPIC_OVERRIDES = {}
 
 
-def section_code(code, q):
+def section_code(code, q, **_):
     """Paper 3: Section A (questions 1–3) is the issue evaluation, Section B (3 on) fieldwork."""
     if code.endswith("/3"):
         return "3.3.1" if int(q) <= 3 else "3.3.2"

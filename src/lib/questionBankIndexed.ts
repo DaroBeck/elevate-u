@@ -4,6 +4,9 @@ import mirrorBase from "./paperArchives/mirror/base.json";
 import aqaGcseMaths from "./questionBankData/aqa-gcse-maths.json";
 import aqaGcseBiology from "./questionBankData/aqa-gcse-biology.json";
 import aqaGcseGeography from "./questionBankData/aqa-gcse-geography.json";
+import aqaGcseHistory from "./questionBankData/aqa-gcse-history.json";
+import aqaGcseEnglishLanguage from "./questionBankData/aqa-gcse-english-language.json";
+import aqaGcseEnglishLiterature from "./questionBankData/aqa-gcse-english-literature.json";
 import aqaGcseChemistry from "./questionBankData/aqa-gcse-chemistry.json";
 import aqaGcsePhysics from "./questionBankData/aqa-gcse-physics.json";
 import edexcelChemistry from "./questionBankData/edexcel-chemistry.json";
@@ -33,6 +36,9 @@ const indexed: Record<string, IndexedRoute> = {
   ...(aqaGcseChemistry as unknown as Record<string, IndexedRoute>),
   ...(aqaGcsePhysics as unknown as Record<string, IndexedRoute>),
   ...(aqaGcseGeography as unknown as Record<string, IndexedRoute>),
+  ...(aqaGcseHistory as unknown as Record<string, IndexedRoute>),
+  ...(aqaGcseEnglishLanguage as unknown as Record<string, IndexedRoute>),
+  ...(aqaGcseEnglishLiterature as unknown as Record<string, IndexedRoute>),
 };
 const base = (mirrorBase as { base: string }).base.replace(/\/+$/, "");
 // Keyed by subject and board slug.
@@ -47,6 +53,9 @@ const boards: Record<string, { board: string; subject: string }> = {
   "chemistry/aqa": { board: "AQA", subject: "Chemistry" },
   "physics/aqa": { board: "AQA", subject: "Physics" },
   "geography/aqa": { board: "AQA", subject: "Geography" },
+  "history/aqa": { board: "AQA", subject: "History" },
+  "english-language/aqa": { board: "AQA", subject: "English Language" },
+  "english-literature/aqa": { board: "AQA", subject: "English Literature" },
 };
 const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 

@@ -317,3 +317,69 @@ Topics are the specification's numbers (3.1.1.1 Natural hazards …), with
 ElevateU's 3.2.1a–d and 3.2.2a–d for the unnumbered key ideas of Urban issues
 and The changing economic world (`aqa_geography_topics.py`). A part filed only
 under a skill (3.4.x) also takes its question's topic.
+
+## AQA GCSE History (8145)
+
+```
+python3 build_aqa.py history hist/papers.json hist/parts.json
+QP_FRAME=1 PAPERS=hist/papers.json python3 render_crops.py hist/parts.json hist/img qbank/aqa-gcse-history
+python3 upload_crops.py hist/img qbank/aqa-gcse-history --skip-existing
+python3 export_bank.py hist/parts.json hist/papers.json qbank/aqa-gcse-history \
+  ../../src/lib/questionBankData/aqa-gcse-history.json ../../public/question-bank/examiner
+```
+
+Each option is a paper of its own (8145/1AA … 8145/2BD). Printed totals of 44
+count 4 marks for spelling, punctuation and grammar that no question shows as
+its own, so a paper is kept when its questions make 40 (`spag` in `BANKS`).
+Mark schemes print a question's label in two cells, "0" and "1"
+(`aqa_split.box_labels`).
+
+Every paper has its Sources or Interpretations booklet (`insert_file`): AQA's
+own where the archive lists it, else Plumi's clean copy (the June 2025 2BA and
+1BB papers, and the 2015 specimen booklets, which AQA does not publish). A
+question shows the booklet page holding each source it names ("Study Sources B
+and C"). Some booklets say a source "cannot be reproduced" for copyright; AQA
+prints a summary in its place, and those questions stay in the bank.
+
+Topics are each option's specification parts (1AA.1 …), with terms drawn from
+the part's own content and the years it covers (`aqa_history_topics.py`). A
+question is filed only under its own option, and a British depth study's
+question 04 is its historic environment (part four).
+
+## AQA GCSE English Language (8700)
+
+```
+python3 build_aqa.py english-language englang/papers.json englang/parts.json
+```
+
+(then render, upload and export as above, with `qbank/aqa-gcse-english-language`.)
+
+Each question assesses one skill, so its paper and number file it (1.1.2 is
+Paper 1 question 2, language analysis; `aqa_english_language_topics.py`). The
+mark scheme runs each question on over pages from its bold "0 1"
+(`aqa_split.split_scheme_flow`). Reading questions show the insert's source
+pages, a source that runs on over pages included (`BOOKLET_RUNS`).
+
+AQA did not reproduce some Paper 1 sources (June 2022, November 2022, November
+2023, November 2025) or the November 2025 Paper 2 Source A, for copyright: the
+reading questions on them are left out (`WITHHELD`) and the writing tasks
+kept. The 2026 specimen Paper 1 has no published insert; its source is the
+June 2023 insert's (the same extract, line for line).
+
+## AQA GCSE English Literature (8702)
+
+```
+python3 build_aqa.py english-literature englit/papers.json englit/parts.json
+```
+
+(then render, upload and export as above, with `qbank/aqa-gcse-english-literature`.)
+
+Every question is optional, so a paper is kept when its questions add up to
+every "[n marks]" it prints (AO4's 4 marks included) and match the mark
+scheme's "Question 7" headings (`aqa_split.HEADED_LABEL`). Each question's
+scheme is its own indicative content page; the shared level descriptors are
+not repeated. A question is filed under the set text it names (its title is a
+heading above the question), and the last question's two parts under Unseen
+poetry. The 2021 and 2022 papers were adapted (1M, 1N, 1P and a Paper 2 of
+Shakespeare and unseen poetry); `topic_limits` reads a paper's sections from
+its code and sitting.
