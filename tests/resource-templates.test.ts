@@ -6,6 +6,7 @@ import { revisionReaderData, type RevisionNotes } from "../src/lib/revisionNotes
 import { activeResourceChapter, resourceChapters } from "../src/lib/resourceChapters";
 import { buildBankOutline } from "../src/lib/questionBank";
 import { getCourseOverview } from "../src/lib/courseOverview";
+import { getBankSpecificationDetails } from "../src/lib/questionBankSpecDetails";
 import { getSpecificationDocs } from "../src/lib/specifications";
 
 const bundle = {id:"df1561b0-ccda-444e-a067-3af257115285",pages:2};
@@ -31,7 +32,7 @@ test("page props never contain original note URLs or object keys and omit locked
   assert.doesNotMatch(JSON.stringify(data),/secret-original|df1561b0|Members only/);
 });
 
-test("the outline keeps nested syllabus chapters, maps an exact notes title and retains unmatched authored lessons", () => {
+test("the outline keeps nested syllabus chapters, maps an exact notes title and retains unmatched authored lessons", async () => {
   const chapters=resourceChapters([{id:"path",label:"Test",groups:[
     {id:"cb",title:"Cell biology",topics:[{id:"1",title:"Cell structure",children:[{id:"detail",title:"Cell size"}]}]},
   ]}],notes);
@@ -40,8 +41,10 @@ test("the outline keeps nested syllabus chapters, maps an exact notes title and 
   assert.equal(activeResourceChapter(chapters,undefined,0)?.title,"Cell structure");
   assert.equal(activeResourceChapter(chapters,undefined,1)?.title,"Cell division");
   assert.equal(chapters[1].label,"Additional notes");
-  const actual=resourceChapters(buildBankOutline(getCourseOverview("gcse","biology","aqa"),"gcse","biology","aqa"));
-  assert.ok(actual.length && actual[0].chapters.some(x=>/cell biology/i.test(x.title)));
+  const actual=resourceChapters(buildBankOutline(getCourseOverview("gcse","biology","aqa"),"gcse","biology","aqa",await getBankSpecificationDetails("gcse","biology","aqa")));
+  const cells = actual[0]?.chapters.find(x=>/cell biology/i.test(x.title));
+  assert.equal(cells?.number,"1.0");
+  assert.equal(cells?.children?.[0].number,"1.1");
 });
 
 test("the WJEC legacy Numeracy route has the direct PDF, and either unit can test each topic", () => {

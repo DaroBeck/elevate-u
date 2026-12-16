@@ -1,4 +1,4 @@
-import { bankTopicTitleKey, type BankOutline, type BankTopic } from "./questionBank";
+import { bankTopicTitleKey, getBankPickerLabels, type BankOutline, type BankTopic } from "./questionBank";
 import { flattenSubtopics, type RevisionNotes } from "./revisionNotes";
 
 export type ResourceChapter = {
@@ -10,28 +10,33 @@ export type ResourceChapter = {
 };
 export type ResourceChapterSection = { id: string; label: string; chapters: ResourceChapter[] };
 
-function fromTopic(topic: BankTopic, id: string): ResourceChapter {
+type PickerTopics = ReturnType<typeof getBankPickerLabels>["topics"];
+function fromTopic(topic: BankTopic, id: string, labels: PickerTopics): ResourceChapter {
+  const label = labels.get(topic.id);
   return {
-    id, title: topic.title, number: topic.displayNumber,
-    ...(topic.children?.length ? { children: topic.children.map((child, i) => fromTopic(child, id + "." + i)) } : {}),
+    id, title: label?.title ?? topic.title, number: label?.number,
+    ...(topic.children?.length ? { children: topic.children.map((child, i) => fromTopic(child, id + "." + i, labels)) } : {}),
   };
 }
 
 export function resourceChapters(outlines: BankOutline[], notes?: RevisionNotes): ResourceChapterSection[] {
-  const sections = outlines.filter(outline => outline.groups.length).map((outline, i) => ({
-    id: `spec-${i}`, label: outline.label,
-    chapters: outline.groups.flatMap((group, g): ResourceChapter | ResourceChapter[] => {
-      const id = `spec-${i}.${g}`;
-      if (outline.groups.length === 1 && bankTopicTitleKey(group.title) === "specification topics") {
-        return group.topics.map((topic,n) => fromTopic(topic, id + "." + n));
-      }
-      if (group.topics.length === 1 && group.topics[0].id === group.id &&
-          bankTopicTitleKey(group.title) === bankTopicTitleKey(group.topics[0].title)) {
-        return fromTopic(group.topics[0], id);
-      }
-      return {id, title: group.title, children: group.topics.map((topic, n) => fromTopic(topic, id + "." + n))};
-    }),
-  }));
+  const sections = outlines.filter(outline => outline.groups.length).map((outline, i) => {
+    const labels = getBankPickerLabels(outline.groups);
+    return {
+      id: `spec-${i}`, label: outline.label,
+      chapters: outline.groups.flatMap((group, g): ResourceChapter | ResourceChapter[] => {
+        const id = `spec-${i}.${g}`;
+        if (group.topicIndex || (outline.groups.length === 1 && bankTopicTitleKey(group.title) === "specification topics")) {
+          return group.topics.map((topic,n) => fromTopic(topic, id + "." + n, labels.topics));
+        }
+        if (group.topics.length === 1 && group.topics[0].id === group.id &&
+            bankTopicTitleKey(group.title) === bankTopicTitleKey(group.topics[0].title)) {
+          return fromTopic(group.topics[0], id, labels.topics);
+        }
+        return {id, title: labels.sections.get(group.id)?.title ?? group.title, number: labels.sections.get(group.id)?.number, children: group.topics.map((topic, n) => fromTopic(topic, id + "." + n, labels.topics))};
+      }),
+    };
+  });
   if (!notes?.topics.length) return sections;
 
   const nodes = (list: ResourceChapter[]): ResourceChapter[] => list.flatMap(node => [node, ...nodes(node.children ?? [])]);
