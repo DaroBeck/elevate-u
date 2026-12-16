@@ -9,6 +9,14 @@ export const membershipPrices = {
   master: { monthly: 10, yearly: 100 },
 } as const satisfies Record<MembershipTier, { monthly: number; yearly: number }>;
 
+// One-off Gold for the run-up to summer exams. Display-only until payments go live.
+export const examSeasonPass = { price: 30, from: "March", to: "June", tier: "master" } as const;
+
+// Free 7-day Gold trial: one per account, everything viewable online, but no
+// downloads or exports until the first payment, so a trial can't be used to
+// bulk-download notes, worksheets, slides or flashcard decks.
+export const goldTrial = { days: 7, downloadsDuringTrial: 0, perAccount: 1 } as const;
+
 export const resourceAccessMetals = { account: "Bronze", novice: "Silver", master: "Gold" } as const;
 
 export const resourceAccessLabels: Record<ResourceAccess, string> = {

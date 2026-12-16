@@ -18,7 +18,7 @@ import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
 import { StreakCard, WeeklyGoals, type WeekStats } from "./StreakGoals";
 import { Garden } from "./Garden";
-import { ShareProgress } from "./ShareProgress";
+import { ShareProgress, ShareProgressLocked } from "./ShareProgress";
 import { ExamRunway, RunwayTeaser, useQuickRunway } from "./ExamRunway";
 import { BankProgress, BankTopicBreakdown } from "./BankProgress";
 import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
@@ -319,7 +319,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {(current === "saved" || current === "mistakes") && <><HHeading title="Saved & retries" description="Bookmarks, questions to retry, and questions you’ve retried. Use the filters to switch views." /><MistakeBank key={current + (initialReview ?? "all")} initialReview={initialReview} initialFilter={current === "saved" ? "saved" : "all"} /></>}
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <StudySyncPanel />
-            <div className="mb-4" id="share-progress"><ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} /></div>
+            <div className="mb-4" id="share-progress">{userId === "visitor" && accountsEnabled ? <ShareProgressLocked /> : <ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} />}</div>
             <PortableProgressPanel />
             <HubDisplayPreferences userId={userId} />
             <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby="weekly-review">
