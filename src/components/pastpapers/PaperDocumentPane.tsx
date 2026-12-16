@@ -1,6 +1,8 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, GripVertical } from "lucide-react";
+import { PaperPdfView } from "./PaperPdfView";
 import { useId, useRef, useState } from "react";
 
 export type PaperDocument = { label: string; url: string; inline: boolean };
@@ -35,7 +37,15 @@ export function PaperDocumentPane({ documents, label, onReorder }: {
 
   return (
     <section aria-label={label} className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]">
-      <div role="tablist" aria-label={label + " tabs"} className="flex min-w-0 shrink-0 flex-wrap gap-1 border-b border-[var(--surface-border)] p-1.5">
+      {documents.length > 1 && (
+        <label className="flex min-w-0 flex-col gap-1 border-b border-[var(--surface-border)] p-2 text-xs font-semibold sm:hidden">
+          Switch document
+          <select className="min-h-11 min-w-0 w-full rounded-md border border-[var(--surface-border)] bg-primary px-2 text-sm" value={active} onChange={event => choose(Number(event.target.value))}>
+            {documents.map((doc, index) => <option key={doc.url} value={index}>{doc.label}</option>)}
+          </select>
+        </label>
+      )}
+      <div role="tablist" aria-label={label + " tabs"} className={`${documents.length > 1 ? "hidden sm:flex" : "flex"} min-w-0 shrink-0 flex-wrap gap-1 border-b border-[var(--surface-border)] p-1.5`}>
         {documents.map((doc, index) => (
           <button key={doc.url} type="button" id={`${id}-tab-${index}`} role="tab" aria-selected={active === index}
             aria-controls={`${id}-panel-${index}`} tabIndex={active === index ? 0 : -1} draggable={documents.length > 1}
@@ -85,10 +95,10 @@ export function PaperDocumentPane({ documents, label, onReorder }: {
         <div key={doc.url} role="tabpanel" id={`${id}-panel-${index}`} aria-labelledby={`${id}-tab-${index}`}
           hidden={active !== index} className="min-h-0 flex-1 [&:not([hidden])]:flex [&:not([hidden])]:flex-col">
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-[var(--surface-border)] bg-primary px-2.5 py-1.5">
-            <a href={doc.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${doc.label} in browser`}
+            <DocumentLink href={doc.url} aria-label={`Open ${doc.label} in browser`}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-accent/10 px-2.5 text-xs font-bold text-accent hover:bg-accent/20 hover:underline">
               <ArrowUpRight className="size-4" aria-hidden="true" />{doc.inline ? "Open PDF in browser" : "Open document in browser"}
-            </a>
+            </DocumentLink>
             {documents.length > 1 && <div role="group" aria-label="Reorder selected tab" className="flex gap-1">
               <button type="button" className={tabControl} aria-label="Move selected tab left" title="Move selected tab left" disabled={index === 0}
                 onClick={() => move(doc.url, documents[index - 1].url)}><ArrowLeft className="size-4" aria-hidden="true" /></button>
@@ -97,9 +107,7 @@ export function PaperDocumentPane({ documents, label, onReorder }: {
             </div>}
           </div>
           {doc.inline ? (
-            <div className="relative min-h-[48dvh] flex-1 bg-[var(--surface-strong)] lg:min-h-0">
-              {(active === index || opened.has(doc.url)) && <iframe src={doc.url} title={label + ": " + doc.label} className="absolute inset-0 block h-full w-full border-0" referrerPolicy="no-referrer" />}
-            </div>
+            (active === index || opened.has(doc.url)) && <PaperPdfView url={doc.url} label={label + ": " + doc.label} />
           ) : (
             <div className="grid min-h-32 flex-1 content-center justify-items-center gap-2 p-5 text-center">
               <FileText className="size-6 text-accent" aria-hidden="true" />

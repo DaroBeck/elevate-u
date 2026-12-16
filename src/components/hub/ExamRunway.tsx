@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Clock3, Pencil, Plus, X } from "lucide-react";
 import { useCallback, useState, useSyncExternalStore, type FormEvent } from "react";
@@ -129,7 +130,7 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
           <p className="text-xs font-semibold text-accent">{originLabel[origin]}{boardSubject?` · ${boardSubject.level} · ${boardSubject.board}`:""}</p>
           <h3 className="mt-1 break-words text-lg font-bold">{exam.title}</h3>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary"><Clock3 className="size-4 shrink-0" aria-hidden="true" />{dateAndTime(match)}</p>
-          {official && <p className="mt-1 text-xs text-secondary">{official.codes.join(" / ")} · <a className="font-semibold text-accent underline" href={sources[official.source]} target="_blank" rel="noopener noreferrer">Official timetable</a></p>}
+          {official && <p className="mt-1 text-xs text-secondary">{official.codes.join(" / ")} · <DocumentLink className="font-semibold text-accent underline" href={sources[official.source]}>Official timetable</DocumentLink></p>}
           {official && origin==="adjusted" && <p className="mt-1 text-xs text-secondary">Published: {dateAndTime({exam:{...exam,date:official.date,time:undefined},official})}. Your adjustment is used in the countdown and calendar.</p>}
         </div>
         <button className="hub-soft" type="button" onClick={()=>startForm(match)} aria-label={`Edit ${exam.title}`}><Pencil className="size-4" aria-hidden="true" /> Edit</button>

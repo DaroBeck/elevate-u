@@ -1,3 +1,4 @@
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { officialIbSubjectList } from "@/lib/ibLanguageRoutes";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -93,16 +94,16 @@ export default async function LevelPage({
         </p>
         <div className="mt-4 flex flex-wrap gap-3 text-sm font-medium text-accent">
           <a href="#ib-named-languages" className="hover:underline">Browse named languages</a>
-          <a href={officialIbSubjectList} target="_blank" rel="noopener noreferrer" className="hover:underline">Official IB subject and level list</a>
+          <DocumentLink href={officialIbSubjectList} className="hover:underline">Official IB subject and level list</DocumentLink>
         </div>
 
         <section className="mt-6 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4" aria-labelledby="ib-systems-pilot">
           <h2 id="ib-systems-pilot" className="text-sm font-bold text-foreground">Systems Transformation · limited school pilot</h2>
           <p className="mt-1 text-sm text-secondary">Counts as two SL courses, not a standalone SL or HL option.</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-accent">
-            <a href="https://www.ibo.org/programmes/collaborative-review-of-the-dp-and-cp/systems-transformation/" target="_blank" rel="noopener noreferrer" className="hover:underline">IB pilot details</a>
-            <a href="https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp_uwc-atlantic-ib_subjectbrief_en.pdf" target="_blank" rel="noopener noreferrer" className="hover:underline">UWC Atlantic brief</a>
-            <a href="https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp_uwcsea_subjectbrief_en.pdf" target="_blank" rel="noopener noreferrer" className="hover:underline">UWC South East Asia brief</a>
+            <a href="https://www.ibo.org/programmes/collaborative-review-of-the-dp-and-cp/systems-transformation/" className="hover:underline">IB pilot details</a>
+            <DocumentLink href="https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp_uwc-atlantic-ib_subjectbrief_en.pdf" className="hover:underline">UWC Atlantic brief</DocumentLink>
+            <DocumentLink href="https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/dp_uwcsea_subjectbrief_en.pdf" className="hover:underline">UWC South East Asia brief</DocumentLink>
           </div>
         </section>
         <div className="mt-8 space-y-8">
@@ -186,7 +187,7 @@ export default async function LevelPage({
       <p className="mt-2 text-sm text-secondary sm:text-base">
         {level === "level-2" || level === "level-3" ? (
           <>Browse school and college qualifications. For other regulated awards, check the{" "}
-            <a href="https://www.gov.uk/find-a-regulated-qualification" target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">official qualifications register</a>.
+            <a href="https://www.gov.uk/find-a-regulated-qualification" className="font-medium text-accent hover:underline">official qualifications register</a>.
           </>
         ) : "Choose a subject, then pick your exam board to see notes and past papers."}
       </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { ChevronDown, Download, FileText, Loader2, Minus, Plus, RefreshCw, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { groupBankQuestionRefs, type BankQuestionRef } from "@/lib/questionBankIndex";
@@ -292,7 +293,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
           <div className="flex items-center gap-2 border-b border-[var(--bank-border)] px-4 py-2 text-sm">
             <span className="font-semibold">Preview</span>
             <span className="text-secondary">{building ? `Building… ${Math.round(building.done * 100)}%` : ready ? plural(pdf.pages, "page") : ""}</span>
-            {ready && <a href={pdf.url} target="_blank" rel="noopener noreferrer" className="ml-auto text-accent hover:underline">Open in a new tab</a>}
+            {ready && <DocumentLink href={pdf.url} documentType="pdf" className="ml-auto text-accent hover:underline">Open in a new tab</DocumentLink>}
           </div>
           <div className="relative min-h-0 flex-1">
             {!chosen.length ? <p className="grid h-full place-items-center p-6 text-center text-sm text-secondary">

@@ -346,6 +346,13 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     // eslint-disable-next-line react-hooks/set-state-in-effect -- restore a course default once, without restricting the selector
     if (format) setSpec(format);
   }, [preferenceOutlineIds, savedFormat, subjectPath]);
+  function updateCourseFilter(key: "tier" | "format", value: string) {
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
+    if (key === "format") url.searchParams.delete("specCode");
+    for (const name of ["item", "topicId", "topic", "spec", "group"]) url.searchParams.delete(name);
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+  }
   const unfilteredGroups = useMemo(() => outline?.groups ?? [], [outline]);
   const labels = useMemo(() => getBankPickerLabels(unfilteredGroups), [unfilteredGroups]);
   const resultTags = getBankResultTags(outline, labels);
@@ -439,9 +446,9 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           </span>
         </div>}
         {showTier && <Segments label="Tier" items={[{id:"all",label:"All tiers"}, ...activeTiers, ...extraTiers]} value={tier}
-          change={id => { if (id !== tier) { setTier(id); setPaper("all"); clearTopics(); } }} />}
+          change={id => { if (id !== tier) { setTier(id); updateCourseFilter("tier", id); setPaper("all"); clearTopics(); } }} />}
         {displayOutlines.length > 1 && <SelectFilter label="Course specification" value={outline?.id ?? ""}
-          options={displayOutlines.map(o => ({id:o.id,label:o.label}))} onChange={id => { setSpec(id); clearTopics(); }} />}
+          options={displayOutlines.map(o => ({id:o.id,label:o.label}))} onChange={id => { setSpec(id); updateCourseFilter("format", id === "linear" || id === "modular" ? id : ""); clearTopics(); }} />}
       </div>}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">

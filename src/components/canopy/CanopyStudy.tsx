@@ -259,7 +259,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className={soft} disabled={busy} onClick={()=>void write({action:session.runningAt?"pause":"resume",id:session.id})}>{session.runningAt?"Pause":"Resume"}</button>
               <button type="button" className={soft} disabled={busy} onClick={()=>void write({action:"finish",id:session.id},"Study time saved.")}>Finish & save</button>
-              {destination&&subject===session.subject&&draft.activity===session.activity&&<a className={soft} href={destination} target="_blank" rel="noreferrer">Open {canopyActivities[session.activity].toLowerCase()}</a>}
+              {destination&&subject===session.subject&&draft.activity===session.activity&&<a className={soft} href={destination}>Open {canopyActivities[session.activity].toLowerCase()}</a>}
             </div>
             {logActions(session)}
           </div>}

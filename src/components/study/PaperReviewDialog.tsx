@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, FileText, NotebookPen } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -19,10 +20,10 @@ const actionClass = "flex min-h-11 w-full items-center gap-2 rounded-xl border b
 export function PaperReviewActions({ scheme, choose }: { scheme?: Scheme; choose?: (action: PaperReviewAction) => void }) {
   const url = paperReviewDocument(scheme?.url);
   return <div className="grid gap-2">
-    {url ? <a className={actionClass} href={url} target="_blank" rel="noopener noreferrer">
+    {url ? <DocumentLink className={actionClass} href={url}>
       <FileText className="size-4 shrink-0 text-accent" aria-hidden="true" />
       Open {scheme?.label ? scheme.label.toLowerCase() : "mark scheme"} <ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true" />
-    </a> : <p className="text-xs text-secondary">No mark scheme is linked for this paper yet.</p>}
+    </DocumentLink> : <p className="text-xs text-secondary">No mark scheme is linked for this paper yet.</p>}
     {choose && <>
       <button type="button" className={actionClass} onClick={() => choose("mistake")}><NotebookPen className="size-4 shrink-0 text-accent" aria-hidden="true" />Save a question I got wrong</button>
       <button type="button" className={actionClass} onClick={() => choose("retry")}><CalendarDays className="size-4 shrink-0 text-accent" aria-hidden="true" />Schedule a retry</button>
@@ -82,7 +83,7 @@ export function PaperReviewDialog({ source, scheme, close, initialAction, scoreS
           boundary ? <p>You’re at or above the highest published threshold on this mark scale.</p> :
           <p>No verified boundary is available for this exact paper, sitting and tier.</p>}
         {boundary?.kind === "notional" && <p className="text-xs text-secondary">This paper threshold is a guide, not your final qualification grade.</p>}
-        {boundary && <a href={boundary.source} className="inline-flex min-h-10 items-center text-xs font-semibold text-accent" target="_blank" rel="noopener noreferrer">Exam board’s published thresholds <ArrowUpRight className="ml-1 size-3" aria-hidden="true" /></a>}
+        {boundary && <DocumentLink href={boundary.source} className="inline-flex min-h-10 items-center text-xs font-semibold text-accent">Exam board’s published thresholds <ArrowUpRight className="ml-1 size-3" aria-hidden="true" /></DocumentLink>}
       </div>}
       {saved ? <div role="status" className="space-y-2 text-sm">
         <p>{saved === "retry" ? "Retry scheduled. You’ll find it on Student Hub → Today." : "Question saved to your Mistake Bank."}</p>

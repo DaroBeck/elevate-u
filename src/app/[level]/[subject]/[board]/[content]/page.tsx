@@ -1,3 +1,7 @@
+import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
+import { DocumentLink } from "@/components/shared/DocumentLink";
+import { CourseContext } from "@/components/study/CourseContext";
+import { Suspense } from "react";
 import { BlurtMode } from "@/components/subjects/BlurtMode";
 import { TopicFrequency } from "@/components/subjects/TopicFrequency";
 import { blurtTopics } from "@/lib/blurtMode";
@@ -209,9 +213,11 @@ export default async function SubjectContentPage({
     }
   }
 
+  const setupSpecs = [...new Map((getCourseOverview(level, subject, board) ?? []).filter(v => v.code).map(v => [v.code, { code: v.code, name: v.name }])).values()];
+
   return (
     <div className="mx-auto grid max-w-[90rem] gap-5 px-4 pt-8 pb-28 sm:px-6 sm:pt-12 xl:pb-12 xl:grid-cols-[13.5rem_minmax(0,1fr)] xl:gap-7">
-      <SubjectResourceNavigation
+      <Suspense fallback={null}><SubjectResourceNavigation
         coursePath={studySubject.path}
         courseName={subjectName}
         examBoard={examBoard.name}
@@ -220,34 +226,15 @@ export default async function SubjectContentPage({
         currentLabel={displayLabel}
         ap={level === "ap"}
         hasArchiveFilters={Boolean(displayedArchive?.papers.length)}
-      />
+      /></Suspense>
       <div className="min-w-0">
-        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-secondary">
-          <Link href={`/${level}`} className="hover:text-foreground">
-            {levelLabel}
-          </Link>
-          <span className="mx-2">/</span>
-          <Link
-            href={`/${level}/${subject}/${board}`}
-            className="hover:text-foreground"
-          >
-            {level === "ap" ? subjectName : `${subjectName} — ${examBoard.name}`}
-          </Link>
-          <span className="mx-2">/</span>
-          <span className="text-foreground">{displayLabel}</span>
-        </nav>
-
-        <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {displayLabel}
-        </h1>
-        <div className="relative mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="min-w-0 break-words text-sm font-semibold text-foreground sm:text-base">
-            {level === "ap" ? subjectName : `${subjectName} · ${levelLabel} · ${examBoard.name}`}
-          </p>
+        <SubjectPageHeading resource levelHref={`/${level}`} levelLabel={levelLabel} courseHref={studySubject.path}
+          courseName={level === "ap" ? subjectName : `${subjectName} · ${examBoard.name}`}
+          title={displayLabel} description={isPastPapers ? "" : contentType.description}
+          context={<Suspense fallback={null}><CourseContext coursePath={studySubject.path} specs={setupSpecs} /></Suspense>}>
           <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
-          <SubjectStudyActions subject={studySubject} label={displayLabel} />
-        </div>
-        {!isPastPapers && <p className="mt-2 text-sm text-secondary">{contentType.description}</p>}
+          <SubjectStudyActions subject={studySubject} label={displayLabel} specs={setupSpecs} />
+        </SubjectPageHeading>
         <ReportResource target={{ level, subject, board, section: contentType.slug }} />
 
         {isSubjectMastery && masteryPublic ? (
@@ -337,11 +324,9 @@ export default async function SubjectContentPage({
             {gradeBoundaryDocs.length > 0 ? (
               <div className="mt-6 flex flex-col gap-2">
                 {gradeBoundaryDocs.map((doc, i) => (
-                  <a
+                  <DocumentLink
                     key={doc.id}
                     href={doc.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
                   >
                     <span className="flex items-center gap-2">
@@ -351,7 +336,7 @@ export default async function SubjectContentPage({
                         : "Grade Boundaries"}
                     </span>
                     <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </a>
+                  </DocumentLink>
                 ))}
               </div>
             ) : !gradeBoundarySeries ? (
@@ -360,11 +345,10 @@ export default async function SubjectContentPage({
                   {gradeBoundaryNotice?.message ?? `Grade boundaries for ${subjectName} are coming soon.`}
                 </p>
                 {gradeBoundaryNotice && (
-                  <a className="mt-3 inline-block text-sm text-accent underline underline-offset-2"
-                    href={gradeBoundaryNotice.action.href}
-                    {...(gradeBoundaryNotice.action.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                  <DocumentLink className="mt-3 inline-block text-sm text-accent underline underline-offset-2"
+                    href={gradeBoundaryNotice.action.href}>
                     {gradeBoundaryNotice.action.label}
-                  </a>
+                  </DocumentLink>
                 )}
               </div>
             ) : null}

@@ -1,3 +1,4 @@
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
@@ -81,7 +82,7 @@ export default async function ResourceChanges({ searchParams }: { searchParams: 
                   <p className="text-sm text-secondary">{[report?.item, changeFileLabel(row.field), time.format(row.updatedAt)].filter(Boolean).join(" · ")}</p>
                   <div className="flex flex-wrap gap-x-4 text-sm">
                     {report && <Link href={inboxPath + "/" + row.reportId} className={rowLink}>Original report</Link>}
-                    {url && <a href={url} target="_blank" rel="noopener noreferrer" className={rowLink}>Open replacement ↗</a>}
+                    {url && <DocumentLink href={url} className={rowLink}>Open replacement ↗</DocumentLink>}
                   </div>
                 </li>;
               })}

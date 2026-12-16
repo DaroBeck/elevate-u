@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { FinishedPaperReview } from "@/components/study/FinishedPaperReview";
@@ -78,10 +79,10 @@ function publicDoc(label: string, value: string, outboundOnly = false): PaperDoc
 
 function ResourceLink({ url, children }: { url: string; children: React.ReactNode }) {
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className={resourceClass}>
+    <DocumentLink href={url} className={resourceClass}>
       <FileText className="size-4 shrink-0 text-accent" aria-hidden="true" />{children}
       <ArrowUpRight className="ml-auto size-4 shrink-0 text-secondary" aria-hidden="true" />
-    </a>
+    </DocumentLink>
   );
 }
 

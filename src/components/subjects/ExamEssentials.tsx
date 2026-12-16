@@ -1,3 +1,4 @@
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import type { examEssentials } from "@/lib/examEssentials";
 
 const date = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -21,13 +22,13 @@ export function ExamEssentials({ data }: { data: ReturnType<typeof examEssential
             <p className="text-secondary"><time dateTime={row.date}>{date.format(new Date(row.date + "T12:00:00Z"))}</time> · {row.session === "AM" ? "Morning" : "Afternoon"} · {row.codes.join(" / ")}</p>
           </li>)}
         </ul>
-        <div className="mt-3 space-y-1 text-sm">{timetables.map((url, i) => <p key={url}><a className={external} href={url} target="_blank" rel="noopener noreferrer">Official timetable{timetables.length > 1 ? " " + (i + 1) : ""}</a></p>)}</div>
+        <div className="mt-3 space-y-1 text-sm">{timetables.map((url, i) => <p key={url}><DocumentLink className={external} href={url}>Official timetable{timetables.length > 1 ? " " + (i + 1) : ""}</DocumentLink></p>)}</div>
       </div>}
       {currentMaterials.length > 0 && <div className={card}>
         <h3 className="font-bold">Formula and data sheets for upcoming exams</h3>
         <ul className="mt-2 space-y-2 text-sm">
           {currentMaterials.map(file => <li key={file.code + file.url}>
-            <a className={external} href={file.url} target="_blank" rel="noopener noreferrer">{file.label}</a>
+            <DocumentLink className={external} href={file.url}>{file.label}</DocumentLink>
             <p className="text-secondary">{file.sitting} · {file.code}</p>
           </li>)}
         </ul>
@@ -37,7 +38,7 @@ export function ExamEssentials({ data }: { data: ReturnType<typeof examEssential
         <p className="mt-1 text-xs text-secondary">These were issued for the named past papers. Check what will be provided or allowed for your own sitting.</p>
         <ul className="mt-2 space-y-2 text-sm">
           {materials.map(file => <li key={file.code + file.url}>
-            <a className={external} href={file.url} target="_blank" rel="noopener noreferrer">{file.label}</a>
+            <DocumentLink className={external} href={file.url}>{file.label}</DocumentLink>
             <p className="text-secondary">{file.sitting} · {file.paper}{file.code ? " · " + file.code : ""}</p>
           </li>)}
         </ul>
@@ -47,7 +48,7 @@ export function ExamEssentials({ data }: { data: ReturnType<typeof examEssential
         {briefs.map(brief => <details key={brief.id} className="mt-2 border-t border-[var(--surface-border)] pt-2">
           <summary className="min-h-10 cursor-pointer text-sm font-semibold">{brief.name} · {brief.code}</summary>
           <ul className="mb-2 space-y-2 text-sm text-secondary">{brief.requirements.map((item, i) => <li key={i}><strong className="text-foreground">{item.label}.</strong> {item.text}</li>)}</ul>
-          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs">{brief.sources.map((source, i) => <li key={i}><a className={external} href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul>
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs">{brief.sources.map((source, i) => <li key={i}><DocumentLink className={external} href={source.href}>{source.label}</DocumentLink></li>)}</ul>
         </details>)}
       </div>}
     </div>

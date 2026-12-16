@@ -1,3 +1,4 @@
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ElevatePrintDocument } from "@/components/subjects/ElevatePrintDocument";
@@ -73,7 +74,7 @@ export default async function PrintableOverview({ params, searchParams }: Props)
           </div>}
           {course.sources.length > 0 && <div>
             <h3 className="font-bold">Official exam board sources</h3>
-            <ul className="ml-5 list-disc">{course.sources.map((source, i) => <li key={i}><a target="_blank" rel="noopener noreferrer" href={source.href}>{source.label}</a></li>)}</ul>
+            <ul className="ml-5 list-disc">{course.sources.map((source, i) => <li key={i}><DocumentLink href={source.href}>{source.label}</DocumentLink></li>)}</ul>
           </div>}
         </section>;
       })}

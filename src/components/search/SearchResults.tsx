@@ -4,6 +4,7 @@ import { RecentlyOpened } from "./RecentlyOpened";
 import { CompareBoards } from "./CompareBoards";
 import { Search } from "lucide-react";
 import Link from "next/link";
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { useEffect, useMemo, useState } from "react";
 import {
   allSubjectsForLevel,
@@ -16,7 +17,7 @@ import {
   type Level,
 } from "@/lib/subjects";
 
-import { qualificationSearchCode, type CoursePickerSubject } from "@/lib/studyCoursePicker";
+import { discoveryCode, type DiscoveryCodeResult } from "@/lib/discoveryCode";
 
 type SearchEntry = {
   level: Level;
@@ -71,15 +72,15 @@ const MAX_RESULTS = 50;
 export function SearchResults({ initialQuery }: { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery);
 
-  const code = qualificationSearchCode(query);
-  const [codeResult, setCodeResult] = useState<{ code: string; matches: CoursePickerSubject[]; failed?: boolean }>();
+  const code = discoveryCode(query);
+  const [codeResult, setCodeResult] = useState<{ code: string; matches: DiscoveryCodeResult[]; failed?: boolean }>();
   useEffect(() => {
     if (!code) return;
     const controller = new AbortController();
-    fetch(`/api/hub/course-picker?code=${encodeURIComponent(code)}`, {signal:controller.signal})
+    fetch(`/api/search/discovery?code=${encodeURIComponent(code)}`, {signal:controller.signal})
       .then(response => {
         if (!response.ok) throw new Error("Could not look up code");
-        return response.json() as Promise<CoursePickerSubject[]>;
+        return response.json() as Promise<DiscoveryCodeResult[]>;
       })
       .then(matches => { if (!controller.signal.aborted) setCodeResult({code, matches}); })
       .catch(() => { if (!controller.signal.aborted) setCodeResult({code, matches:[], failed:true}); });
@@ -106,7 +107,7 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search for a subject or code, e.g. Biology or 8461"
+          placeholder="Search for a subject or code, e.g. Biology, 8461 or 8461/1H"
           aria-label="Search for a subject"
           className="w-full bg-transparent text-sm text-foreground placeholder:text-secondary focus:outline-none"
         />
@@ -116,18 +117,19 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
         {!query.trim() ? (
           <><RecentlyOpened /><p className="py-4 text-sm text-secondary">Start typing to find your subject across every exam level.</p></>
         ) : currentCode?.matches.length ? (
-          <ul aria-label="Exact qualification code matches" className="flex flex-col divide-y divide-white/10 rounded-2xl border border-white/10">
-            {currentCode.matches.flatMap(course => course.boards.map(board => (
-              <li key={`${course.level}/${course.slug}/${board.code}`} className="px-4 py-4">
-                <Link href={`/${course.level}/${course.slug}/${board.code}`} className="font-semibold text-accent hover:underline">
-                  {course.label} · {levelLabels[course.level]} · {board.name}
-                </Link>
-                <p className="mt-0.5 text-xs text-secondary">{currentCode.code} · {board.specifications.map(spec => spec.name).join(" / ")}</p>
+          <ul aria-label="Best exact code matches" className="flex flex-col divide-y divide-white/10 rounded-2xl border border-white/10">
+            {currentCode.matches.map(course => (
+              <li key={course.path} className="px-4 py-4">
+                <Link href={course.path} className="font-semibold text-accent hover:underline">{course.heading}</Link>
+                <p className="mt-0.5 text-xs text-secondary">{currentCode.code} · {course.matches.join(" / ")}</p>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                  {course.shortcuts.map((shortcut, index) => <DocumentLink key={index} href={shortcut.href} className="text-xs font-semibold text-accent underline underline-offset-2">{shortcut.label}</DocumentLink>)}
+                </div>
               </li>
-            )))}
+            ))}
           </ul>
         ) : code && !currentCode && !matches.length ? (
-          <p role="status" className="py-8 text-center text-sm text-secondary">Looking up qualification code {code}…</p>
+          <p role="status" className="py-8 text-center text-sm text-secondary">Looking up exam code {code}…</p>
         ) : currentCode?.failed && !matches.length ? (
           <p role="status" className="py-8 text-center text-sm text-secondary">Couldn’t look up this code right now. Try the subject name instead.</p>
         ) : matches.length === 0 ? (
@@ -172,7 +174,7 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
                     ))
                   )}
                 </div>
-                {!entry.directHref && examBoardsFor(entry.level, entry.subject).length > 1 &&
+                {!entry.directHref && examBoardsFor(entry.level, entry.subject).length > 0 &&
                   <CompareBoards level={entry.level} slug={slugify(entry.subject)} subject={entry.label} />}
               </li>
             ))}

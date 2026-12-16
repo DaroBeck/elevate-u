@@ -1,3 +1,4 @@
+import { normaliseRichLinkTargets } from "@/lib/navigationTarget";
 import type { Block, BlockSize, HeadingSize } from "@/lib/contentOverview";
 
 const headingClass: Record<HeadingSize, string> = {
@@ -44,7 +45,7 @@ export function ContentBlocks({ blocks }: { blocks: Block[] }) {
                 key={block.id}
                 // Staff-authored rich text (trusted roles only).
                 className="text-sm leading-relaxed text-secondary [&_a]:text-accent [&_a]:underline [&_h1]:mt-2 [&_h1]:text-xl [&_h1]:font-bold [&_h1]:text-foreground [&_h2]:mt-2 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mt-2 [&_h3]:font-semibold [&_h3]:text-foreground [&_li]:my-0.5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5"
-                dangerouslySetInnerHTML={{ __html: block.html }}
+                dangerouslySetInnerHTML={{ __html: normaliseRichLinkTargets(block.html) }}
               />
             ) : null;
           case "image":

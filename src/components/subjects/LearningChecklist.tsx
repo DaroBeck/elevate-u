@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { checklistPracticeHref, checklistTopicCodes } from "@/lib/checklistPractice";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { rememberExactStudy } from "@/components/study/ExactResume";
 import { ChevronDown } from "lucide-react";
 import { scopedStudyKey, studyScopeChanged } from "@/lib/accountStudyScope";
 import type { ChecklistExtras } from "@/lib/checklistOutlines";
@@ -34,6 +35,19 @@ export function LearningChecklist({coursePath,outlines,indexedTopicCodes=[], ext
 }) {
   const indexedCodes=new Set(indexedTopicCodes);
   const [selected,setSelected]=useState(outlines[0]?.id ?? "");
+  const [resumeTopic,setResumeTopic]=useState("");
+  useEffect(()=>{
+    const id=new URLSearchParams(window.location.search).get("topic");
+    const option=id&&outlines.find(o=>sections(o,extras).some(group=>group.rows.some(row=>row.id===id)));
+    if(option&&id){
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- exact selection is a browser URL parameter
+      setSelected(option.id);
+      setResumeTopic(id);
+      requestAnimationFrame(()=>document.getElementById("checklist-"+id)?.scrollIntoView({block:"center"}));
+    }
+  // Only hydrate the exact resume target once; manual selection remains in control.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[]);
   const [review,setReview]=useState(false);
   const [saveError,setSaveError]=useState(false);
   const key=()=>scopedStudyKey("elevateu:subject-checklist:v1:"+coursePath);
@@ -57,7 +71,7 @@ export function LearningChecklist({coursePath,outlines,indexedTopicCodes=[], ext
   return <section className="mt-6 grid gap-4" aria-label="Your checklist">
     <div className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
       {outlines.length>1 && <label className="mb-3 grid max-w-md gap-1 text-sm font-medium">Course option
-        <select className="min-h-11 w-full rounded-lg border border-[var(--surface-border)] bg-primary-light px-3" value={outline.id} onChange={e=>{setSelected(e.target.value);setReview(false);}}>
+        <select className="min-h-11 w-full rounded-lg border border-[var(--surface-border)] bg-primary-light px-3" value={outline.id} onChange={e=>{setSelected(e.target.value);setResumeTopic("");setReview(false);}}>
           {outlines.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}
         </select>
       </label>}
@@ -71,7 +85,7 @@ export function LearningChecklist({coursePath,outlines,indexedTopicCodes=[], ext
     {groups.map(group=>{
       const visible=review ? group.rows.filter(r=>ratings[r.id]==="practice") : group.rows;
       if(!visible.length)return null;
-      return <details key={outline.id+group.id+review} open={review || undefined} className="group rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]">
+      return <details key={outline.id+group.id+review} open={review || visible.some(r=>r.id===resumeTopic) || undefined} className="group rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]">
         <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 p-3 font-semibold [&::-webkit-details-marker]:hidden">
           <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
           <span className="flex-1">{group.title}</span>
@@ -80,9 +94,9 @@ export function LearningChecklist({coursePath,outlines,indexedTopicCodes=[], ext
         <ul className="divide-y divide-[var(--surface-border)] border-t border-[var(--surface-border)]">
           {visible.map(row=>{
             const href=ratings[row.id]==="practice" ? checklistPracticeHref(coursePath,outline.id,row.groupId,row.topicId,row.codes,indexedCodes) : undefined;
-            return <li key={row.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2">
+            return <li key={row.id} id={"checklist-"+row.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2">
             <span className={row.depth ? "min-w-0 border-l border-accent/40 pl-3 text-sm" : "min-w-0 text-sm font-medium"}>{row.title}</span>
-            <select aria-label={row.title+" confidence"} className="min-h-10 max-w-full rounded-lg border border-[var(--surface-border)] bg-primary-light px-2 text-sm" value={ratings[row.id]??""} onChange={e=>rate(row.id,e.target.value)}>
+            <select aria-label={row.title+" confidence"} className="min-h-10 max-w-full rounded-lg border border-[var(--surface-border)] bg-primary-light px-2 text-sm" value={ratings[row.id]??""} onChange={e=>{rate(row.id,e.target.value);rememberExactStudy("checklist",coursePath+"/learning-checklist",row.id,row.title+" checklist");}}>
               <option value="">Not rated</option><option value="practice">Needs practice</option><option value="confident">Confident</option>
             </select>
             {href ? <Link className="min-h-10 content-center text-sm font-semibold text-accent underline" href={href}>Practise this topic<span className="sr-only">: {row.title}</span></Link> :

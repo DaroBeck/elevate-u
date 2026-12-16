@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { useStudyItem } from "@/components/study/useStudyItem";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
@@ -153,18 +154,16 @@ export function CourseView({
           {current.lesson.resources.length > 0 ? (
             <div className="mt-3 flex flex-col gap-2">
               {current.lesson.resources.map((res) => (
-                <a
+                <DocumentLink
                   key={res.label + res.url}
                   href={res.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
                 >
                   <span className="flex items-center gap-2">
                     <Download className="size-4" aria-hidden="true" />
                     {res.label}
                   </span>
-                </a>
+                </DocumentLink>
               ))}
             </div>
           ) : (
