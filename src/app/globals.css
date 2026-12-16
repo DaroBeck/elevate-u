@@ -74,7 +74,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 7.5rem;
 }
 
 body {
@@ -174,4 +174,16 @@ body {
   body:has([data-subject-resource-bar]) {
     padding-bottom: calc(4rem + env(safe-area-inset-bottom));
   }
+}
+
+/* Shared keyboard focus, including controls that suppress the mouse outline. */
+:where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline-color: Highlight; }
+}
+@media (width < 80rem) {
+  html:has([data-subject-resource-bar]) { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 }

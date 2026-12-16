@@ -28,7 +28,7 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
       }
     }
     function onEscape(e: KeyboardEvent) {
-      if (e.key === "Escape" && hamburgerWrapRef.current?.querySelector("button")?.getAttribute("aria-expanded") === "true") {
+      if (!e.defaultPrevented && e.key === "Escape" && hamburgerWrapRef.current?.querySelector("button")?.getAttribute("aria-expanded") === "true") {
         setMenuOpen(false);
         hamburgerWrapRef.current.querySelector("button")?.focus();
       }
