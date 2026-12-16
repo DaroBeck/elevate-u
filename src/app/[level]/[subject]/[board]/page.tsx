@@ -1,3 +1,4 @@
+import { formulaSheetFor } from "@/lib/studySheets/data";
 import { CourseResourceLink } from "@/components/subjects/CourseResourceLink";
 import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
 import { DocumentLink } from "@/components/shared/DocumentLink";
@@ -201,6 +202,9 @@ export default async function SubjectBoardPage({
     ...specChips.map((chip) => ({ ...chip, kind: "link" as const })),
     { label: "Course Overview", kind: "content" },
     { label: "Grade Boundaries", href: gradeBoundariesHref, kind: "link" },
+    // Branded ElevateU sheets that open straight as PDFs.
+    ...(formulaSheetFor(level, subject) ? [{ label: "Formula Sheet", href: `${studySubject.path}/sheets/formula-sheet.pdf`, kind: "link" as const }] : []),
+    { label: "Command Words", href: `${studySubject.path}/sheets/command-words.pdf`, kind: "link" },
   ];
   const cardStyle = "flex flex-col rounded-2xl border p-5";
   const qualificationNote = getQualificationNote(level, subject, board);

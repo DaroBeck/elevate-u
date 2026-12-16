@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The study-sheet PDFs read their fonts and logo from disk at request time.
+  outputFileTracingIncludes: {
+    "/\\[level\\]/\\[subject\\]/\\[board\\]/sheets/\\[sheet\\]": ["./src/lib/studySheets/fonts/*.ttf", "./public/branding/logo.png"],
+  },
   experimental: {
     serverActions: {
       // Staff upload past-paper PDFs (question paper + mark scheme +
