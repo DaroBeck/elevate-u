@@ -25,9 +25,11 @@ export function RevisionNotesView({
   subjectName,
   boardName,
   studySubject,
+  onTrial = false,
 }: {
   notes: RevisionNotes;
   tier: MembershipTier;
+  onTrial?: boolean;
   subjectName: string;
   boardName: string;
   studySubject?: StudySubject;
@@ -41,7 +43,7 @@ export function RevisionNotesView({
 
   const current = flat[selected];
   const viewable = current ? canViewSubtopic(current.globalIndex, tier) : false;
-  const canCopy = canDownloadNotes(tier);
+  const canCopy = canDownloadNotes(tier, onTrial);
 
   // Copy/print deterrent for non-Master users: block copy/cut events and the
   // common copy / select-all / save / print keyboard shortcuts while viewing.

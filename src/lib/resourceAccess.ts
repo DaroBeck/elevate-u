@@ -9,6 +9,16 @@ export const membershipPrices = {
   master: { monthly: 10, yearly: 100 },
 } as const satisfies Record<MembershipTier, { monthly: number; yearly: number }>;
 
+// Without an account the Question Bank shows this many questions for each set
+// of filters; a free (Bronze) account opens the rest.
+export const bankTasterQuestions = 10;
+
+// Only a visitor (accounts on, not signed in) is held to the taster.
+export function bankTaster<T>(items: readonly T[], status: "off" | "loading" | "visitor" | "signed-in") {
+  const shown = status === "visitor" ? items.slice(0, bankTasterQuestions) : [...items];
+  return { shown, locked: items.length - shown.length };
+}
+
 // One-off Gold for the run-up to summer exams. Display-only until payments go live.
 export const examSeasonPass = { price: 30, from: "March", to: "June", tier: "master" } as const;
 

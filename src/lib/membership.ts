@@ -41,3 +41,32 @@ export function canViewSubtopic(
 export function canDownloadNotes(tier: MembershipTier, onTrial = false): boolean {
   return !onTrial && TIER_RANK[tier] >= TIER_RANK.master;
 }
+
+// What a user can use right now, from their Clerk public metadata (written by
+// the Stripe webhook):
+//   membership        "free" | "novice" | "master"   the subscription's tier
+//   membershipTrial   true while a Gold subscription is in its free trial
+//   goldTrialUsed     true once an account has started a Gold trial
+//   seasonPassEndsAt  ms timestamp; an Exam Season Pass gives Gold until then
+export type MembershipStatus = { tier: MembershipTier; onTrial: boolean; seasonPass: boolean };
+
+export function membershipFromMetadata(meta: unknown, now = Date.now()): MembershipStatus {
+  const m = (meta && typeof meta === "object" ? meta : {}) as Record<string, unknown>;
+  const tier = parseMembershipTier(m.membership);
+  const passEnds = typeof m.seasonPassEndsAt === "number" ? m.seasonPassEndsAt : 0;
+  if (passEnds > now) return { tier: "master", onTrial: false, seasonPass: true };
+  return { tier, onTrial: tier === "master" && m.membershipTrial === true, seasonPass: false };
+}
+
+export function hasUsedGoldTrial(meta: unknown): boolean {
+  return Boolean(meta && typeof meta === "object" && (meta as Record<string, unknown>).goldTrialUsed === true);
+}
+
+// The Exam Season Pass is sold from 1 March to 15 June and runs to the end of
+// June (UTC), so it can't be bought in the autumn as cheap year-round Gold.
+export function seasonPassWindow(now = new Date()): { onSale: boolean; endsAt: number } {
+  const year = now.getUTCFullYear();
+  const opens = Date.UTC(year, 2, 1), closes = Date.UTC(year, 5, 16), endsAt = Date.UTC(year, 6, 1);
+  const t = now.getTime();
+  return { onSale: t >= opens && t < closes, endsAt };
+}

@@ -1,10 +1,14 @@
-import { Bookmark, LayoutDashboard, NotebookPen } from "lucide-react";
+import { Bookmark, LayoutDashboard, NotebookPen, Search } from "lucide-react";
 import Link from "next/link";
 import { secondaryMenu, studyMenu } from "@/lib/navigation";
 
 export function DesktopSecondaryMenu({ onClose }: { onClose: () => void }) {
   return (
     <nav id="desktop-utility-menu" aria-label="More navigation" className="absolute right-0 top-full z-40 mt-2 hidden max-h-[calc(100dvh-8rem)] w-64 overflow-y-auto rounded-xl border border-[var(--surface-border-strong)] bg-primary-light p-2 shadow-xl shadow-black/40 lg:block">
+      <Link href="/search" onClick={onClose} className="mb-2 flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-2.5 text-sm text-secondary hover:border-accent hover:text-foreground xl:hidden">
+        <Search className="size-4" aria-hidden="true" />
+        Search subjects, topics…
+      </Link>
       <div className="mb-2 rounded-lg border border-accent/25 bg-accent/8 p-1">
         <p className="px-2.5 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wider text-secondary">Study</p>
         {studyMenu.map((item) => {

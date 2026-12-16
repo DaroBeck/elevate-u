@@ -1,12 +1,11 @@
 "use client";
 
-import { useUser } from "@clerk/nextjs";
 import { ArrowRight, CalendarRange, Check, Clock, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { AccessBadge } from "@/components/subjects/AccessBadge";
 import { examSeasonPass, goldTrial, membershipPrices, resourceAccessLabels, type ResourceAccess } from "@/lib/resourceAccess";
-import { parseMembershipTier, type MembershipTier } from "@/lib/membership";
+import type { MembershipTier } from "@/lib/membership";
 
 type PlanKey = "guest" | MembershipTier;
 
@@ -84,19 +83,24 @@ const plans = [
   features: readonly { title: string; detail: string }[];
 }[];
 
-// Only call the Clerk hook when the app actually has a provider.
-export function MembershipTiers({ authEnabled }: { authEnabled: boolean }) {
-  return authEnabled ? <AccountPlans /> : <MembershipPlanCards authEnabled={false} />;
-}
+// Set when memberships are on sale (MembershipCheckout); without it the paid
+// plans show as planned and nothing can be bought.
+export type CheckoutControls = {
+  signedIn: boolean;
+  trialUsed: boolean;
+  seasonPass: boolean;
+  pending: boolean;
+  message?: string;
+  start: (plan: "novice" | "master" | "season-pass", yearly: boolean) => void;
+  manage: () => void;
+};
 
-function AccountPlans() {
-  const { isLoaded, isSignedIn, user } = useUser();
-  const currentTier = isLoaded && isSignedIn ? parseMembershipTier(user?.publicMetadata?.membership) : undefined;
-  return <MembershipPlanCards authEnabled currentTier={currentTier} />;
-}
+const buyClass = "mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60";
+const softClass = "mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--surface-border)] px-3 text-sm font-semibold text-foreground hover:bg-accent/10 disabled:opacity-60";
 
-export function MembershipPlanCards({ authEnabled, currentTier }: { authEnabled: boolean; currentTier?: MembershipTier }) {
+export function MembershipPlanCards({ authEnabled, currentTier, checkout }: { authEnabled: boolean; currentTier?: MembershipTier; checkout?: CheckoutControls }) {
   const [yearly, setYearly] = useState(false);
+  const paidNow = currentTier === "novice" || currentTier === "master";
   return (
     <>
       <div role="group" aria-label="Price period" className="mx-auto flex w-fit gap-1 rounded-full border border-[var(--surface-border)] bg-[var(--surface)] p-1">
@@ -110,6 +114,7 @@ export function MembershipPlanCards({ authEnabled, currentTier }: { authEnabled:
         </button>
       </div>
       {yearly && <p className="mt-3 text-center text-sm font-semibold text-accent">Pay yearly and get 2 months free</p>}
+      {checkout?.message && <p role="status" className="mx-auto mt-4 max-w-xl rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-center text-sm">{checkout.message}</p>}
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {plans.map(plan => {
           const price = plan.tier === "guest" ? 0 : membershipPrices[plan.tier][yearly ? "yearly" : "monthly"];
@@ -137,7 +142,16 @@ export function MembershipPlanCards({ authEnabled, currentTier }: { authEnabled:
                   </li>
                 ))}
               </ul>
-              {currentTier === plan.tier ? <p className="mt-6 text-center text-sm font-semibold text-accent">Your current plan</p>
+              {currentTier === plan.tier ? <div className="mt-6 text-center">
+                  <p className="text-sm font-semibold text-accent">Your current plan{plan.tier === "master" && checkout?.seasonPass ? " · Exam Season Pass" : ""}</p>
+                  {checkout && paid && !checkout.seasonPass && <button type="button" className={softClass} disabled={checkout.pending} onClick={checkout.manage}>Manage plan</button>}
+                </div>
+                : paid && checkout ? (!checkout.signedIn
+                  ? <Link href="/sign-up" className={buyClass}>Create a free account to start</Link>
+                  : paidNow ? <button type="button" className={softClass} disabled={checkout.pending} onClick={checkout.manage}>Change plan</button>
+                  : <button type="button" className={buyClass} disabled={checkout.pending} onClick={() => checkout.start(plan.tier as "novice" | "master", yearly)}>
+                      {plan.tier === "master" && !checkout.trialUsed ? `Start ${goldTrial.days}-day free trial` : `Choose ${plan.name}`}
+                    </button>)
                 : paid ? <p className="mt-6 rounded-xl border border-[var(--surface-border)] px-4 py-3 text-center text-sm font-semibold text-secondary">Planned tier · not on sale</p>
                 : plan.tier === "guest" ? <Link href="/"
                     className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--surface-border)] px-3 text-sm font-semibold text-foreground hover:bg-accent/10">
@@ -151,19 +165,23 @@ export function MembershipPlanCards({ authEnabled, currentTier }: { authEnabled:
           );
         })}
       </div>
-      <MembershipExtras />
+      <MembershipExtras checkout={checkout} />
     </>
   );
 }
 
-function MembershipExtras() {
+function MembershipExtras({ checkout }: { checkout?: CheckoutControls }) {
   return (
     <div className="mt-6 grid gap-4 lg:grid-cols-3">
       <section aria-labelledby="exam-season-pass" className="rounded-3xl border border-amber-400/45 bg-[var(--surface)] p-5 sm:p-6">
         <h2 id="exam-season-pass" className="flex items-center gap-2 text-lg font-bold"><CalendarRange className="size-5 text-[var(--tier-gold)]" aria-hidden="true" />Exam Season Pass</h2>
         <p className="mt-2"><span className="text-3xl font-extrabold tabular-nums">£{examSeasonPass.price}</span><span className="ml-1 text-sm text-secondary">one-off</span></p>
         <p className="mt-2 text-sm leading-relaxed text-secondary">Everything in Gold from {examSeasonPass.from} to the end of {examSeasonPass.to}, for the final push before summer exams. No subscription and nothing to cancel.</p>
-        <p className="mt-4 text-xs font-semibold text-secondary">Planned · not on sale yet</p>
+        {!checkout ? <p className="mt-4 text-xs font-semibold text-secondary">Planned · not on sale yet</p>
+          : checkout.seasonPass ? <p className="mt-4 text-sm font-semibold text-accent">You have this season’s pass</p>
+          : !checkout.signedIn ? <Link href="/sign-up" className={buyClass}>Create a free account to buy</Link>
+          : <><button type="button" className={buyClass} disabled={checkout.pending} onClick={() => checkout.start("season-pass", false)}>Buy the pass</button>
+            <p className="mt-2 text-xs text-secondary">On sale from 1 March to 15 June.</p></>}
       </section>
       <section aria-labelledby="gold-trial" className="rounded-3xl border border-amber-400/45 bg-[var(--surface)] p-5 sm:p-6">
         <h2 id="gold-trial" className="flex items-center gap-2 text-lg font-bold"><Clock className="size-5 text-[var(--tier-gold)]" aria-hidden="true" />Free {goldTrial.days}-day Gold trial</h2>
@@ -173,7 +191,7 @@ function MembershipExtras() {
           <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />Downloads and exports unlock once your plan starts.</li>
           <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />One trial per account.</li>
         </ul>
-        <p className="mt-4 text-xs font-semibold text-secondary">Planned · not available yet</p>
+        <p className="mt-4 text-xs font-semibold text-secondary">{checkout ? (checkout.trialUsed ? "You’ve already used your free trial." : "Start it from the Gold plan above. Cancel before day 7 and you won’t be charged.") : "Planned · not available yet"}</p>
       </section>
       <section aria-labelledby="schools" className="rounded-3xl border border-[var(--surface-border)] bg-[var(--surface)] p-5 sm:p-6">
         <h2 id="schools" className="flex items-center gap-2 text-lg font-bold"><GraduationCap className="size-5 text-cap" aria-hidden="true" />Students and schools</h2>

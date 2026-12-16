@@ -4,7 +4,9 @@ import { DocumentLink } from "@/components/shared/DocumentLink";
 import { rememberExactStudy } from "@/components/study/ExactResume";
 import { readTopicRecoveryIds } from "@/lib/questionBankRoutes";
 import Link from "next/link";
-import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, ExternalLink, FileText, Play, RotateCcw, Shuffle } from "lucide-react";
+import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, ExternalLink, FileText, LockKeyhole, Play, RotateCcw, Shuffle } from "lucide-react";
+import { useAccountStatus } from "@/components/auth/AccountStatus";
+import { bankTaster, bankTasterQuestions } from "@/lib/resourceAccess";
 import { useEffect, useState } from "react";
 import { BankMistakeActions } from "./BankMistakeActions";
 import { groupBankQuestionRefs, questionPdfPage, type BankImage, type BankQuestionRef, type BankResultTag } from "@/lib/questionBankIndex";
@@ -150,7 +152,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const savedHere = rows.filter(q => saved.includes(q.id));
   const setRows = setIds.flatMap(id => rowsById.get(id) ?? []);
   const focused = focusedId ? rowsById.get(focusedId) : undefined;
-  const display = (focused ? [focused] : matches).filter(q => {
+  const allMatching = (focused ? [focused] : matches).filter(q => {
     if (focused) return true;
     if (savedOnly && !saved.includes(q.id)) return false;
     const s = scores[q.id];
@@ -158,6 +160,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     return progressFilter === "all" || (progressFilter === "unmarked" && !marked) ||
       (progressFilter === "marked" && marked) || (progressFilter === "retry" && marked && s.awarded < s.max);
   });
+  // Visitors get a taster of each filtered list; a free account opens the whole bank.
+  const { shown: display, locked: lockedCount } = bankTaster(allMatching, useAccountStatus());
   const order = new Map(shuffled.map((id,index) => [id,index]));
   if (order.size) display.sort((a,b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
   const groups = groupBankQuestionRefs(display, whole);
@@ -463,6 +467,15 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         </article>;
       })}
     </div>
+    {lockedCount > 0 && <div className="rounded-xl border border-[#bd805e]/65 bg-[#bd805e]/10 p-4 text-sm">
+      <p className="flex items-center gap-2 font-semibold"><LockKeyhole className="size-4 text-[var(--tier-bronze)]" aria-hidden="true" />
+        {lockedCount} more {lockedCount === 1 ? "question matches" : "questions match"} these filters</p>
+      <p className="mt-1 text-secondary">You’re seeing the first {bankTasterQuestions}. Create a free account to open the whole Question Bank, save questions and keep your scores on every device.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <Link href="/sign-up" className="inline-flex min-h-10 items-center rounded-lg bg-accent px-3 font-semibold text-white hover:opacity-90">Create free account</Link>
+        <Link href="/sign-in" className="inline-flex min-h-10 items-center font-semibold text-accent hover:underline">Sign in</Link>
+      </div>
+    </div>}
     {cards.length > limit && <div className="flex justify-center">
       <button type="button" className={control} onClick={() => setLimit(limit + PAGE)}>
         Show {Math.min(PAGE, cards.length - limit)} more · {cards.length - limit} left

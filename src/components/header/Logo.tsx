@@ -14,9 +14,9 @@ export function Logo() {
         width={64}
         height={54}
         priority
-        className="h-14 w-auto sm:h-16"
+        className="h-14 w-auto sm:h-16 lg:h-14 xl:h-16"
       />
-      <span className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+      <span className="text-xl sm:text-2xl lg:text-xl xl:text-2xl font-bold tracking-tight text-foreground">
         Elevate<span className="text-brain">U</span>
       </span>
     </Link>

@@ -45,7 +45,9 @@ import {
   getUserXp,
 } from "@/lib/masteryStore";
 import { toPublicMastery } from "@/lib/mastery";
-import { getMembershipTier } from "@/lib/membership.server";
+import { getMembershipStatus } from "@/lib/membership.server";
+import { canDownloadNotes, canViewSubtopic } from "@/lib/membership";
+import { notesForMember } from "@/lib/revisionNotes";
 import { currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
 import { CourseView } from "@/components/course/CourseView";
@@ -159,8 +161,9 @@ export default async function SubjectContentPage({
   const masteryXp = isSubjectMastery
     ? await getUserXp(masteryUser?.id ?? null)
     : { total: 0, weekly: 0 };
-  const membershipTier =
-    isRevisionNotes || isSubjectMastery ? await getMembershipTier() : "free";
+  const membership =
+    isRevisionNotes || isSubjectMastery ? await getMembershipStatus() : { tier: "free" as const, onTrial: false };
+  const membershipTier = membership.tier;
   // Strip answers + tier-locked questions before anything reaches the browser.
   const masteryPublic =
     isSubjectMastery && mastery
@@ -263,8 +266,9 @@ export default async function SubjectContentPage({
           />
         ) : isRevisionNotes && revisionNotes ? (
           <RevisionNotesView
-            notes={revisionNotes}
+            notes={notesForMember(revisionNotes, index => canViewSubtopic(index, membershipTier), canDownloadNotes(membershipTier, membership.onTrial))}
             tier={membershipTier}
+            onTrial={membership.onTrial}
             studySubject={studySubject}
             subjectName={subjectName}
             boardName={level === "ap" ? "" : examBoard.name}
