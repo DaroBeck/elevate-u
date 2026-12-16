@@ -49,6 +49,7 @@ export function PastPapersView({
   pilot = false,
   examDeskEnabled = false,
   studySubject,
+  initialSharedPaper = null,
 }: {
   data: SubjectPastPapers | null;
   storageKey: string;
@@ -56,6 +57,7 @@ export function PastPapersView({
   pilot?: boolean;
   examDeskEnabled?: boolean;
   studySubject?: StudySubject;
+  initialSharedPaper?: string | null;
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("year");
   const [variant, setVariant] = useState<string | null>(
@@ -67,12 +69,11 @@ export function PastPapersView({
   const [family, setFamily] = useState<ArchiveFamily>();
   const [filters, setFilters] = useState(defaultFilters);
   const [locationReady, setLocationReady] = useState(false);
-  const [sharedKey, setSharedKey] = useState<string | null>(null);
+  const [sharedKey, setSharedKey] = useState(initialSharedPaper);
   useEffect(() => {
     const readKey = () => setSharedKey(new URLSearchParams(window.location.search).get(sharedPaperParam));
-    const frame = requestAnimationFrame(readKey);
     window.addEventListener("popstate", readKey);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("popstate", readKey); };
+    return () => window.removeEventListener("popstate", readKey);
   }, []);
   const sharedPaper = data && findSharedPaper(data.papers, sharedKey);
   function clearSharedPaper() {
