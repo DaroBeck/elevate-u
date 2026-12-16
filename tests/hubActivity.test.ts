@@ -23,3 +23,23 @@ test("hub rejects malformed history and doesn't fabricate study time", () => {
   assert.equal(examActiveSeconds(500, 650), 0);
   assert.equal(formatStudyTime(45), "<1 min");
 });
+
+test("weekly goal stats: best streak, study days and questions this week", () => {
+  const at = (y: number, m: number, d: number, h = 12) => +new Date(y, m - 1, d, h);
+  const now = at(2026, 12, 16, 18); // a Wednesday
+  const rows = [
+    // An older five-day run across a month end.
+    ...[28, 29, 30].map(d => ({ id: "n" + d, kind: "focus" as const, endedAt: at(2026, 11, d), seconds: 600 })),
+    ...[1, 2].map(d => ({ id: "d" + d, kind: "focus" as const, endedAt: at(2026, 12, d), seconds: 600 })),
+    { id: "mon", kind: "questions" as const, endedAt: at(2026, 12, 14), seconds: 0, questions: 12 },
+    { id: "tue", kind: "paper" as const, endedAt: at(2026, 12, 15), seconds: 3600 },
+    { id: "last-week", kind: "questions" as const, endedAt: at(2026, 12, 12), seconds: 0, questions: 40 },
+  ];
+  const stats = activityOverview(rows, now);
+  assert.equal(stats.bestStreak, 5);
+  assert.equal(stats.streak, 2);
+  assert.equal(stats.studiedToday, false);
+  assert.equal(stats.weekDays, 2);
+  assert.equal(stats.weekQuestions, 12);
+  assert.equal(stats.weekPapers, 1);
+});
