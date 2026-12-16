@@ -25,8 +25,11 @@ test("curated mastery rows extend exact existing official parents with unique ke
     }
     assert.ok(counts[route], route);
   }
-  assert.equal(Object.keys(counts).length, 42);
-  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0), 667);
+  assert.equal(Object.keys(counts).length, 45);
+  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0), 731);
+  assert.equal(counts["gcse/french/aqa"], 18);
+  assert.equal(counts["gcse/spanish/aqa"], 18);
+  assert.equal(counts["a-level/biology/aqa"], 28);
   assert.equal(counts["gcse/geography/edexcel-a"], 18);
   assert.equal(counts["gcse/geography/edexcel-b"], 18);
   console.log("Added checklist rows by exact course:", counts);

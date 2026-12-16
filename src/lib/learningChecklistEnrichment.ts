@@ -1,6 +1,136 @@
 // Original mastery prompts mapped to exact IDs from the linked awarding-body outlines.
 // Existing topic keys are untouched. Add a curated skill beneath its verified parent only.
 const enrichment = {
+  "gcse/french/aqa": {
+    "[\"aqa-8652-foundation\",\"specification-topics\",\"1\"]": [
+      "Introduce a family member and say how you get on",
+      "Describe one healthy habit and give a reason for it",
+      "Describe a typical school day in time order"
+    ],
+    "[\"aqa-8652-foundation\",\"specification-topics\",\"2\"]": [
+      "Give an opinion about a sport and justify it",
+      "Say what you did at a recent celebration",
+      "Describe a public figure and say why you admire them"
+    ],
+    "[\"aqa-8652-foundation\",\"specification-topics\",\"3\"]": [
+      "Ask about train times and confirm the ticket price",
+      "Say how you use your phone to keep in touch",
+      "Describe your area and suggest one environmental improvement"
+    ],
+    "[\"aqa-8652-higher\",\"specification-topics\",\"1\"]": [
+      "Contrast a past routine with a change you want to make",
+      "Compare two career ideas and justify your preference",
+      "Explain what helped resolve a disagreement with a friend"
+    ],
+    "[\"aqa-8652-higher\",\"specification-topics\",\"2\"]": [
+      "Compare two celebrations using specific details",
+      "Explain how a role model influenced a choice",
+      "Justify your opinion of a hobby while acknowledging a drawback"
+    ],
+    "[\"aqa-8652-higher\",\"specification-topics\",\"3\"]": [
+      "Explain the trade-offs of using social media every day",
+      "Compare two ways to reach a destination and justify your choice",
+      "Explain a local environmental problem and propose a workable response"
+    ]
+  },
+  "gcse/spanish/aqa": {
+    "[\"aqa-8692-foundation\",\"specification-topics\",\"1\"]": [
+      "Describe a close friend and explain why you get on",
+      "Give two details about your diet and one simple reason",
+      "Describe a favourite class and what you do in it"
+    ],
+    "[\"aqa-8692-foundation\",\"specification-topics\",\"2\"]": [
+      "Describe a music activity and give an opinion about it",
+      "Say how you celebrated a special occasion with your family",
+      "Name a person you admire and describe what they do"
+    ],
+    "[\"aqa-8692-foundation\",\"specification-topics\",\"3\"]": [
+      "Ask for directions and check how long the journey takes",
+      "Say what you use an app for and how often",
+      "Describe your town and suggest one way to reduce waste"
+    ],
+    "[\"aqa-8692-higher\",\"specification-topics\",\"1\"]": [
+      "Compare a past school routine with your current one",
+      "Explain a future training or career plan and one alternative",
+      "Describe a friendship difficulty and say how you dealt with it"
+    ],
+    "[\"aqa-8692-higher\",\"specification-topics\",\"2\"]": [
+      "Use specific details to compare two cultural events",
+      "Explain how a public figure changed your view of something",
+      "Justify an opinion of a leisure activity and weigh a drawback"
+    ],
+    "[\"aqa-8692-higher\",\"specification-topics\",\"3\"]": [
+      "Discuss advantages and downsides of sharing information online",
+      "Compare two holiday plans and justify the option you prefer",
+      "Explain the consequences of a local environmental issue and propose a response"
+    ]
+  },
+  "a-level/biology/aqa": {
+    "[\"aqa-7402\",\"1\",\"1~3.1.1:1\"]": [
+      "Distinguish condensation from hydrolysis using a named bond"
+    ],
+    "[\"aqa-7402\",\"1\",\"1~3.1.4:4\"]": [
+      "Explain the link between protein structure and enzyme activity",
+      "Interpret initial-rate data at different substrate concentrations"
+    ],
+    "[\"aqa-7402\",\"1\",\"1~3.1.3:3\"]": [
+      "Link triglyceride structure to its role in energy storage"
+    ],
+    "[\"aqa-7402\",\"2\",\"2~3.2.1:1\"]": [
+      "Compare the structures of prokaryotic and eukaryotic cells",
+      "Calculate actual size using a micrograph scale bar"
+    ],
+    "[\"aqa-7402\",\"2\",\"2~3.2.3:3\"]": [
+      "Distinguish facilitated diffusion from active transport"
+    ],
+    "[\"aqa-7402\",\"2\",\"2~3.2.4:4\"]": [
+      "Explain the role of memory cells in a secondary immune response"
+    ],
+    "[\"aqa-7402\",\"3\",\"3~3.3.2:2\"]": [
+      "Relate exchange-surface features to diffusion distance and rate"
+    ],
+    "[\"aqa-7402\",\"3\",\"3~3.3.4:4\"]": [
+      "Interpret a shift in an oxygen dissociation curve at a higher carbon dioxide concentration",
+      "Explain how water loss at the leaf helps maintain water movement through xylem"
+    ],
+    "[\"aqa-7402\",\"3\",\"3~3.3.3:3\"]": [
+      "Describe how a sodium ion gradient enables glucose co-transport in the ileum"
+    ],
+    "[\"aqa-7402\",\"4\",\"4~3.4.2:2\"]": [
+      "Infer the effect of a base substitution on a polypeptide"
+    ],
+    "[\"aqa-7402\",\"4\",\"4~3.4.3:3\"]": [
+      "Distinguish a change in DNA base sequence from a change in chromosome number after non-disjunction"
+    ],
+    "[\"aqa-7402\",\"4\",\"4~3.4.7:7\"]": [
+      "Use data to compare genetic diversity in two populations"
+    ],
+    "[\"aqa-7402\",\"4\",\"4~3.4.5:5\"]": [
+      "Interpret a branching diagram using shared ancestry"
+    ],
+    "[\"aqa-7402\",\"5\",\"5\"]": [
+      "Link the products of the light-dependent reactions to carbon fixation",
+      "Explain how regenerating NAD allows glycolysis to continue without oxygen",
+      "Calculate efficiency of biomass transfer from paired data"
+    ],
+    "[\"aqa-7402\",\"6\",\"6\"]": [
+      "Interpret a graph showing phases of an action potential",
+      "Explain how feedback regulates blood glucose concentration",
+      "Relate calcium ions to the sliding-filament mechanism"
+    ],
+    "[\"aqa-7402\",\"7\",\"7~3.7.2:2\"]": [
+      "Use allele frequencies to calculate an expected genotype frequency",
+      "Distinguish selection from genetic drift"
+    ],
+    "[\"aqa-7402\",\"7\",\"7~3.7.4:4\"]": [
+      "Justify a sampling design for estimating population size"
+    ],
+    "[\"aqa-7402\",\"8\",\"8\"]": [
+      "Explain how a transcription factor can change gene expression in a cell",
+      "Explain how DNA methylation can alter expression without changing base sequence",
+      "Interpret a DNA fragment pattern in a genetic screening context"
+    ]
+  },
   "gcse/geography/edexcel-a": {
     "[\"1ga0\",\"specification-topics\",\"1\"]": [
       "Explain how geology influences a named UK landscape",
