@@ -64,6 +64,7 @@ test("generic titles can use the column label, but tier and option names are ret
   assert.equal(paperCellTitle("Paper 1", "Paper 1"), "");
   assert.equal(paperCellTitle("Paper 1", "Component 1"), "");
   assert.equal(paperCellTitle("Paper 1 Foundation", "Paper 1"), "Foundation");
+  assert.equal(paperCellTitle("Paper 1 · Foundation", "Paper 1"), "Foundation");
   assert.equal(paperCellTitle("Paper 1R", "Paper 1"), "Paper 1R");
   assert.equal(paperCellTitle("Biological processes", "Component 1"), "Biological processes");
 });

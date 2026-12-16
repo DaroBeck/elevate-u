@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import type { examEssentials } from "@/lib/examEssentials";
 
@@ -9,9 +10,9 @@ export function ExamEssentials({ data }: { data: ReturnType<typeof examEssential
   const { officialExams, briefs, materials, currentMaterials } = data;
   if (!officialExams.length && !briefs.length && !materials.length && !currentMaterials.length) return null;
   const timetables = [...new Set(officialExams.map(row => row.sourceUrl))];
-  return <section className="mt-8 rounded-2xl border border-[var(--surface-border)] p-4 sm:p-6" aria-labelledby="exam-essentials-heading">
-    <details>
-    <summary id="exam-essentials-heading" className="min-h-11 cursor-pointer rounded-lg py-2 text-lg font-bold">Exam Essentials</summary>
+  return <section className="mt-6 rounded-xl border border-[var(--surface-border)] px-3 sm:px-4" aria-labelledby="exam-essentials-heading">
+    <details className="group">
+    <summary id="exam-essentials-heading" className="flex min-h-11 cursor-pointer list-none items-center gap-2 py-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">Exam Essentials <span className="hidden font-normal text-secondary sm:inline">· timetable, formula sheets and requirements</span><ChevronDown className="ml-auto size-4 shrink-0 text-secondary transition-transform group-open:rotate-180" aria-hidden="true" /></summary>
     <p className="mt-1 text-sm text-secondary">Official information for this qualification. Confirm your start time and arrangements with your exam centre.</p>
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
       {officialExams.length > 0 && <div className={card}>
@@ -52,6 +53,7 @@ export function ExamEssentials({ data }: { data: ReturnType<typeof examEssential
         </details>)}
       </div>}
     </div>
+    <div className="pb-4" />
     </details>
   </section>;
 }
