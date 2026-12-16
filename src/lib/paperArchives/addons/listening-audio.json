@@ -1,0 +1,4172 @@
+{
+"a-level/arabic/edexcel": {
+"papers": [
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Arabic/2018/Exam-materials/9aa0-03-que-20230614.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/arabic/edexcel/d34dc530d9-9aa0-03-recording-tracked-2306-full.mp3"
+}
+]
+}
+]
+},
+"a-level/chinese/edexcel": {
+"papers": [
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Chinese/2017/Exam-materials/9cn0-01-que-20250521.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/chinese/edexcel/688c99e368-9cn0-01-cantonese-recording-tracked-2506-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Chinese/2017/Exam-materials/9cn0-01-que-20230525.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/chinese/edexcel/c6b8581494-9cn0-01-cantonese-recording-tracked-2306-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Chinese/2017/Exam-materials/9cn0-01-que-20220527.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/chinese/edexcel/b66f393a2e-9cn0-01-cantonese-recording-tracked-2206-full.mp3"
+}
+]
+}
+]
+},
+"a-level/french/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoKoJwC/a8b023e3cf60d84723cd717dc10c83d3fccd4422.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/b8c048a0300b5b5916e586206fb3dbaf9b06fb14.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPGZje/f70bfadb5dcca64dd3a4cdd1386475a489fab91e.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/b8c048a0300b5b5916e586206fb3dbaf9b06fb14.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-76521-QP-JUN24-MQP36A3_PDF/05c94e7104008c02db8744b2cc1c9e3527fcecd1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/1a3632281d14a448ae6926ee5717842eda69bc58.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-76521-QP-JUN24-MQP18A4_PDF/6d1b9ac09efc5fad359c47853a3ea91551f2dfc5.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/1a3632281d14a448ae6926ee5717842eda69bc58.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-76521-QP-MQP36A3-JUN23_PDF/06aaea6d7de89899370e643a1f88fdbeb8349974.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/33224a94191c90aa0d0512c4857aeeac7c71d796.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-76521-QP-MQP18A4-JUN23_PDF/62d91e2f60286e05631ff1b4d8caeefebedf2d80.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/33224a94191c90aa0d0512c4857aeeac7c71d796.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76521-QP-MQP36A3-JUN22_PDF/a9b04bff8e3ebe0601e310d1c07fcc8618b50aae.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/b4a01c262415f08e42a929382114eff8d6f458e5.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76521-QP-MQP18A4-JUN22_PDF/b08509655761e8acb6fe73b622d280f0fdea5f69.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/b4a01c262415f08e42a929382114eff8d6f458e5.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-76521-QP-MQP18A4-NOV21_PDF/9db981d03501f4296f85493cd5f8bf6e2021d09f.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/02b9782571828f5060b52606b0babbc81bc34702.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-76521-QP-MQP36A3-NOV20_PDF/a4749894e3e87b9f09d23a2f60c38947381f2499.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/ea2300c71f4d22cff1381fe5140ef81d99451bec.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-76521-QP-MQP18A4-NOV20_PDF/8a4e2b7a48b572c65e640c4427d97642c67f9ce4.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/ea2300c71f4d22cff1381fe5140ef81d99451bec.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "Specimen set 1",
+"year": 0,
+"questionPaper": "https://www.aqa.org.uk/files/resources.french.AQA-76521-SQP-CR_PDF/706c944607d9e301ae82920c7b336e22024eeab2.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/117c2356e2e86d39c0062b7e54b1dbac03b05d7d.mp3"
+}
+]
+}
+]
+},
+"a-level/french/edexcel": {
+"papers": [
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2016/Exam-materials/9fr0-01-que-20250607.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/french/edexcel/2cbed6afaf-9fr0-01-recording-tracked-2506-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2016/Exam-materials/9fr0-01-que-20240611.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/french/edexcel/aa2b1291f4-9fr0-01-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2016/Exam-materials/9fr0-01-que-20230613.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/french/edexcel/76ef142cab-9fr0-01-recording-tracked-2306-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2016/Exam-materials/9fr0-01-que-20220627.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/french/edexcel/ebd751280f-9fr0-01-recording-tracked-2206-full.mp3"
+}
+]
+}
+]
+},
+"a-level/french/edexcel-ial": {
+"papers": [
+{
+"title": "Unit 4",
+"group": "Unit 4",
+"session": "January 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/French/2016/Exam-materials/wfr04-01-que-20250111.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/french/edexcel-ial/42e1c27794-wfr04-tracked-recording-2501-full.mp3"
+}
+]
+},
+{
+"title": "Unit 4",
+"group": "Unit 4",
+"session": "January 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/French/2016/Exam-materials/wfr04-01-que-20240118.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/french/edexcel-ial/8e46930c52-wfr04-tracked-recording-2401-full.mp3"
+}
+]
+},
+{
+"title": "Unit 4",
+"group": "Unit 4",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/French/2016/Exam-materials/wfr04-01-que-20240611.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/french/edexcel-ial/b6313748bf-wfr04-recording-tracked-2406-full.mp3"
+}
+]
+}
+]
+},
+"a-level/french/eduqas": {
+"papers": [
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2018",
+"year": 2018,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s18-8801-02-18-mlp.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S18/s18-A800U20-1-resource.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/A21/a21-A800U20-1-Tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/A21/a21-A800U20-1.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-A800U20-1-MLP-A4-18.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-A800U20-1.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-A800U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-A800U20-1.mp3"
+}
+]
+}
+]
+},
+"a-level/french/wjec": {
+"papers": [
+{
+"title": "Unit 4: Listening, Reading and Translation",
+"group": "Unit 4",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S23/s23-1800u40-1-mlp-a4-18.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S23/s23-1800U40-1.mp3"
+}
+]
+},
+{
+"title": "Unit 4: Listening, Reading and Translation",
+"group": "Unit 4",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-1800U40-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-1800U40-1.mp3"
+}
+]
+},
+{
+"title": "Unit 4: Listening, Reading and Translation",
+"group": "Unit 4",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-1800U40-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-1800U40-1.mp3"
+}
+]
+}
+]
+},
+"a-level/german/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoKoj7Z/6eb1fedb0887ff83d38b425d5ac3c9f5ac01f99b.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/a10b94a597cfcbc05cb3cabd2f3c12bd4d56ee82.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoKoika/e19bbce49f0892ffcd71507fcea416152f7179bc.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/a10b94a597cfcbc05cb3cabd2f3c12bd4d56ee82.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-76621-QP-JUN24-MQP36A3_PDF/3cbe078f2dad8495512fd1cfa3e2d186067fe428.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/f7e354097f7db1239d81157e8489509f046fcd1d.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-76621-QP-JUN24-MQP18A4_PDF/a41cf3a25dec53fb59b14037e8bcdf370d29c3d1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/f7e354097f7db1239d81157e8489509f046fcd1d.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-76621-QP-MQP36A3-JUN23_PDF/ee5dfe140bb6a28decc92e9f1f91972eddefe8e0.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/70435a18a5207e4be11fa2a049584780f1be7633.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-76621-QP-MQP18A4-JUN23_PDF/9ceb330193936b3afccb07a386d5469b15fe02bc.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/70435a18a5207e4be11fa2a049584780f1be7633.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76621-QP-MQP36A3-JUN22_PDF/17f70e229ea589d3fd73446a5bf92983919ab29d.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/241ed15556ba50bc8eb3e53838e683ddd9590dd6.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76621-QP-MQP18A4-JUN22_PDF/7efc54d3af939e3c45ad687df020f41978733cc9.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/241ed15556ba50bc8eb3e53838e683ddd9590dd6.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-76621-QP-MQP18A4-NOV20_PDF/8291b90490f5b69b8981ff29b5d2c5c3a523ab3e.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/ebb06e2568c5913e3a7ed35149e324d6ad3491a8.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "Specimen set 1",
+"year": 0,
+"questionPaper": "https://www.aqa.org.uk/files/resources.german.AQA-76621-SQP_PDF/2928e681139f6b83c2d693abe80628e338ef84c2.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/54efd6ddeaa330d8a7be623933858b0c18868417.mp3"
+}
+]
+}
+]
+},
+"a-level/german/edexcel": {
+"papers": [
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2016/Exam-materials/9gn0-01-que-20230607.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/german/edexcel/99dd43d5c8-9gn0-01-recording-tracked-2306-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2016/Exam-materials/9gn0-01-que-20220610.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/german/edexcel/42ce0546db-9gn0-01-recording-tracked-2206-full.mp3"
+}
+]
+}
+]
+},
+"a-level/german/edexcel-ial": {
+"papers": [
+{
+"title": "Unit 4",
+"group": "Unit 4",
+"session": "January 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/German/2016/Exam-materials/wgn04-01-que-20250115.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/german/edexcel-ial/f7f74571f3-wgn04-tracked-recording-2501-full.mp3"
+}
+]
+},
+{
+"title": "Unit 4",
+"group": "Unit 4",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/German/2016/Exam-materials/wgn04-01-que-20230527.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/german/edexcel-ial/c443f3112b-wgn04-tracked-recording-2306-full.mp3"
+}
+]
+}
+]
+},
+"a-level/german/eduqas": {
+"papers": [
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-A820U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-A820U20-1.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-A820U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-A820U20-1.mp3"
+}
+]
+}
+]
+},
+"a-level/german/wjec": {
+"papers": [
+{
+"title": "Unit 4: Listening, Reading and Translation",
+"group": "Unit 4",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-1820U40-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-1820U40-1.mp3"
+}
+]
+},
+{
+"title": "Unit 4: Listening, Reading and Translation",
+"group": "Unit 4",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-1820U40-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-1820U40-1.mp3"
+}
+]
+}
+]
+},
+"a-level/greek/edexcel": {
+"papers": [
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Greek/2018/Exam-materials/9gk0-03-que-20220614.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/greek/edexcel/746923af4b-9gk0-03-recording-tracked-2206-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Greek/2018/Exam-materials/9gk0-03-que-20240612.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/greek/edexcel/5648b06029-9gk0-03-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Greek/2018/Exam-materials/9gk0-03-que-20250614.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/greek/edexcel/ae2bbf8566-9gk0-03-recording-tracked-2506-full.mp3"
+}
+]
+}
+]
+},
+"a-level/gujarati/edexcel": {
+"papers": [
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Gujarati/2018/Exam-materials/9gu0-03-que-20220618.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/gujarati/edexcel/74e75362d1-9gu0-03-recording-tracked-2206-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Gujarati/2018/Exam-materials/9gu0-03-que-20230614.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/gujarati/edexcel/12fc1109da-9gu0-03-recording-tracked-2306-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Gujarati/2018/Exam-materials/9gu0-03-que-20250613.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/gujarati/edexcel/0787857137-9gu0-03-recording-tracked-2506-full.mp3"
+}
+]
+}
+]
+},
+"a-level/italian/edexcel": {
+"papers": [
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Italian/2017/Exam-materials/9in0-01-que-20240615.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/italian/edexcel/95100c640c-9in0-01-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Italian/2017/Exam-materials/9in0-01-que-20220615.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/italian/edexcel/cfd3924faf-9in0-01-recording-tracked-2206-full.mp3"
+}
+]
+}
+]
+},
+"a-level/japanese/edexcel": {
+"papers": [
+{
+"title": "Paper 3",
+"group": "Paper 3",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Japanese/2018/Exam-materials/9ja0-03-que-20250613.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/japanese/edexcel/ffd085515d-9ja0-03-recording-tracked-2506-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3",
+"group": "Paper 3",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Japanese/2018/Exam-materials/9ja0-03-que-20240612.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/japanese/edexcel/7976a6866e-9ja0-03-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3",
+"group": "Paper 3",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Japanese/2018/Exam-materials/9ja0-03-que-20230613.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/japanese/edexcel/a5dabe61c2-9ja0-03-recording-tracked-2306-full.mp3"
+}
+]
+}
+]
+},
+"a-level/music/aqa": {
+"papers": [
+{
+"title": "Component 1 Appraising music",
+"group": "Component 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvP0ZJq/4fff442e720257812917d0a554b0e9de63af613a.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/music/aqa/68845a8096-904998d1db05f0c16371ce92e38656b38b6a3c1a-full.mp3"
+}
+]
+}
+]
+},
+"a-level/panjabi/aqa": {
+"papers": [
+{
+"title": "Paper 3 Listening, reading and writing",
+"group": "Paper 3",
+"session": "Specimen set 1",
+"year": 0,
+"questionPaper": "https://www.aqa.org.uk/files/resources.panjabi.AQA-76823-SQP-CR_PDF/e7a0f402a0b07a74ad5de0cc551634217d58f456.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/e3ebfd5380406fcf1601fdbd737d5c4a085a7d6f.mp3"
+}
+]
+}
+]
+},
+"a-level/persian/edexcel": {
+"papers": [
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Persian/2018/Exam-materials/9pn0-03-que-20220616.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/persian/edexcel/783f979e6c-9pn0-03-recording-tracked-2206-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Persian/2018/Exam-materials/9pn0-03-que-20240618.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/persian/edexcel/f921aa2269-9pn0-03-recording-tracked-2406-full.mp3"
+}
+]
+}
+]
+},
+"a-level/polish/aqa": {
+"papers": [
+{
+"title": "Paper 3 Listening, reading and writing",
+"group": "Paper 3",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9I79tB/1f5b340b4610d8f15a2b77b3e1a3748f4a5a8019.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/7a6c06b052ab6ceac53cf4c05023937f3a6d8fdd.mp3"
+}
+]
+},
+{
+"title": "Paper 3 Listening, reading and writing",
+"group": "Paper 3",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-76873-QP-MQP18A4-NOV21_PDF/5f4ae7fc8a639f825b96d18d2c71ceff2e988b4e.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/cca00a6a169f49dbf38bcf26462aa90ce66c50a8.mp3"
+}
+]
+}
+]
+},
+"a-level/portuguese/edexcel": {
+"papers": [
+{
+"title": "Paper 3",
+"group": "Paper 3",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Portuguese/2018/Exam-materials/9pg0-03-que-20240614.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/portuguese/edexcel/573903dacb-9pg0-03-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3",
+"group": "Paper 3",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Portuguese/2018/Exam-materials/9pg0-03-que-20230614.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/portuguese/edexcel/34bba16d3a-9pg0-03-recording-tracked-2306-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3",
+"group": "Paper 3",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Portuguese/2018/Exam-materials/9pg0-03-que-20220615.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/portuguese/edexcel/9d87d9a282-9pg0-03-recording-tracked-2206-full.mp3"
+}
+]
+}
+]
+},
+"a-level/russian/edexcel": {
+"papers": [
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Russian/2017/Exam-materials/9ru0-01-que-20250524.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/russian/edexcel/9f9ac168de-9ru0-01-recording-tracked-2506-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Russian/2017/Exam-materials/9ru0-01-que-20240524.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/russian/edexcel/d4d8d8263c-9ru0-01-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Russian/2017/Exam-materials/9ru0-01-que-20230525.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/russian/edexcel/e93a7df55d-9ru0-01-recording-tracked-2306-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Russian/2017/Exam-materials/9ru0-01-que-20220527.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/russian/edexcel/076a0f3c98-9ru0-01-recording-tracked-2206-full.mp3"
+}
+]
+}
+]
+},
+"a-level/spanish/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPKYSA/85d25e84f9f2e35aa1ccebc256c60b1f4479d119.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/060c794acc0a77df4f01b3099817639effa4d4be.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPKXaS/acb4e50dc145934555a56721b334b9b667def6d6.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/060c794acc0a77df4f01b3099817639effa4d4be.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-76921-QP-JUN24-MQP36A3_PDF/fdfc686033719ff286256ae66de9621aa3859396.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/b6e7250eb4f6e06607a6c4da3e2ba4ef326a5f98.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-76921-QP-JUN24-MQP18A4_PDF/b4f7def9fa50ced92a644b5174cea154d63ce576.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/b6e7250eb4f6e06607a6c4da3e2ba4ef326a5f98.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-76921-QP-MQP36A3-JUN23_PDF/e753a525b989a1b4f99f288f57a4842645f61990.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/11edb16f3ece0b274dc2fcd6a703a4c582c464db.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-76921-QP-MQP18A4-JUN23_PDF/64707223ab3751734cc6b0471b2c53772cfd3ec1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/11edb16f3ece0b274dc2fcd6a703a4c582c464db.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76921-QP-MQP36A3-JUN22_PDF/dbadc20d7913c4a4e896b8acbcff0eafd500e81b.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/6558ec03537186df9870d8c2b1f718146f0137ee.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76921-QP-MQP18A4-JUN22_PDF/dcc9f19b21197aa7be230d1a91c85c63b1541d7b.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/6558ec03537186df9870d8c2b1f718146f0137ee.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2021.november.AQA-76921-QP-MQP18A4-NOV21_PDF/ace0b23eaa904999307f03c54bdeacff8cd7a834.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/8178b06ce73803d0fb38ee77cb39ff6011a633fe.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-76921-QP-MQP36A3-NOV20_PDF/f3b8603e492525f67d9214a4055e3b755db46413.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/b2ea4fa9d585cb4824b46e6f952faeade79d9a47.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-76921-QP-MQP18A4-NOV20_PDF/8f534ff19ba9ba2f8f2484ea3e0634ed64e8286e.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/b2ea4fa9d585cb4824b46e6f952faeade79d9a47.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "Specimen set 1",
+"year": 0,
+"questionPaper": "https://www.aqa.org.uk/files/resources.spanish.AQA-76921-SQP_PDF/ffc4147571ca209b59c77b6161fc020be942c80b.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/95d816d04d5bd456d3d37c2e9129f689ca040a01.mp3"
+}
+]
+}
+]
+},
+"a-level/spanish/edexcel": {
+"papers": [
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2016/Exam-materials/9sp0-01-que-20250604.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/spanish/edexcel/5425dc4ff7-9sp0-01-recording-tracked-2506-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2016/Exam-materials/9sp0-01-que-20240608.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/spanish/edexcel/8f955244a1-9sp0-01-recording-tracked-2406-full.mp3"
+}
+]
+}
+]
+},
+"a-level/spanish/edexcel-ial": {
+"papers": [
+{
+"title": "Unit 4",
+"group": "Unit 4",
+"session": "January 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/Spanish/2016/Exam-materials/wsp04-01-que-20250125.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/spanish/edexcel-ial/9fc2396513-wsp04-tracked-recording-2501-full.mp3"
+}
+]
+}
+]
+},
+"a-level/spanish/eduqas": {
+"papers": [
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2018",
+"year": 2018,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s18-8811-02-18-mlp.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S18/s18-A810U20-1-resource.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2018",
+"year": 2018,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s18-8811-02-36-mlpa3.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S18/s18-A810U20-1-resource.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/A21/a21-A810U20-1-Tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/A21/a21-A810U20-1.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-A810U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-A810U20-1.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-A810U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-A810U20-1.mp3"
+}
+]
+}
+]
+},
+"a-level/spanish/wjec": {
+"papers": [
+{
+"title": "Unit 4: Listening, Reading and Translation",
+"group": "Unit 4",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-1810U40-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-1810U40-1.mp3"
+}
+]
+},
+{
+"title": "Unit 4: Listening, Reading and Translation",
+"group": "Unit 4",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-1810U40-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-1810U40-1.mp3"
+}
+]
+}
+]
+},
+"a-level/turkish/edexcel": {
+"papers": [
+{
+"title": "Paper 3",
+"group": "Paper 3",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Turkish/2018/Exam-materials/9tu0-03-que-20250613.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/turkish/edexcel/6c3a41852e-9tu0-03-recording-tracked-2506-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3",
+"group": "Paper 3",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Turkish/2018/Exam-materials/9tu0-03-que-20240614.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/turkish/edexcel/8bc41390b1-9tu0-03-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3",
+"group": "Paper 3",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Turkish/2018/Exam-materials/9tu0-03-que-20230615.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/turkish/edexcel/62bad65fb1-9tu0-03-recording-tracked-2306-full.mp3"
+}
+]
+}
+]
+},
+"a-level/urdu/edexcel": {
+"papers": [
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Urdu/2018/Exam-materials/9ur0-03-que-20230614.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/urdu/edexcel/e06c48a7db-9ur0-03-recording-tracked-2306-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Urdu/2018/Exam-materials/9ur0-03-que-20240612.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/urdu/edexcel/8493f9109f-9ur0-03-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 3 · 3",
+"group": "Paper 3",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Urdu/2018/Exam-materials/9ur0-03-que-20250614.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/a-level/urdu/edexcel/063088b796-9ur0-03-recording-tracked-2506-full.mp3"
+}
+]
+}
+]
+},
+"ap/ap-chinese-language-and-culture/collegeboard": {
+"papers": [
+{
+"title": "Free-Response Questions",
+"group": "Free-Response",
+"session": "AP Exam Administration",
+"year": 2026,
+"questionPaper": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-chinese-language.pdf",
+"extras": [
+{
+"label": "Conversation 1 Sample A",
+"url": "https://secure-media.collegeboard.org/apc/ap25_apc_chinese_conversation_1a.mp3"
+}
+]
+}
+]
+},
+"ap/ap-french-language-and-culture/collegeboard": {
+"papers": [
+{
+"title": "Free-Response Questions",
+"group": "Free-Response",
+"session": "AP Exam Administration",
+"year": 2026,
+"questionPaper": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-french-language.pdf",
+"extras": [
+{
+"label": "Student Sample 3A",
+"url": "https://secure-media.collegeboard.org/apc/ap25-apc-french-sample-3a.mp3"
+}
+]
+}
+]
+},
+"ap/ap-german-language-and-culture/collegeboard": {
+"papers": [
+{
+"title": "Free-Response Questions",
+"group": "Free-Response",
+"session": "AP Exam Administration",
+"year": 2026,
+"questionPaper": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-german-language.pdf",
+"extras": [
+{
+"label": "Student Sample 3A",
+"url": "https://secure-media.collegeboard.org/apc/ap25-apc-german-sample-3a.mp3"
+}
+]
+}
+]
+},
+"ap/ap-italian-language-and-culture/collegeboard": {
+"papers": [
+{
+"title": "Free-Response Questions",
+"group": "Free-Response",
+"session": "AP Exam Administration",
+"year": 2026,
+"questionPaper": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-italian-language.pdf",
+"extras": [
+{
+"label": "Student Sample 3A",
+"url": "https://secure-media.collegeboard.org/apc/ap25-apc-italian-sample-3a.mp3"
+}
+]
+}
+]
+},
+"ap/ap-japanese-language-and-culture/collegeboard": {
+"papers": [
+{
+"title": "Free-Response Questions",
+"group": "Free-Response",
+"session": "AP Exam Administration",
+"year": 2026,
+"questionPaper": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-japanese-language.pdf",
+"extras": [
+{
+"label": "Conversation 1 Sample A",
+"url": "https://secure-media.collegeboard.org/apc/ap25-apc-japanese-conversation-1a.mp3"
+}
+]
+}
+]
+},
+"ap/ap-spanish-language-and-culture/collegeboard": {
+"papers": [
+{
+"title": "Free-Response Questions",
+"group": "Free-Response",
+"session": "AP Exam Administration",
+"year": 2026,
+"questionPaper": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-spanish-language.pdf",
+"extras": [
+{
+"label": "Student Sample 3A",
+"url": "https://secure-media.collegeboard.org/apc/ap25-apc-spanish-sample-3a.mp3"
+}
+]
+}
+]
+},
+"as-level/french/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-76511-QP-JUN24-MQP18A4_PDF/0ec5e85e2376196408a6c0c68a44b5d159420459.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/662faeeaa4c740ab2ad97231d9d80a87fdfd0652.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-76511-QP-MQP18A4-JUN23_PDF/7da26bc7337b23e4ef25abb034992cb570312e0b.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/20f51e14a9e4bb87d8ba6af78a5c35174e47d19d.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76511-QP-MQP18A4-JUN22-CR_PDF/2ba8c7dcee8d6073e57ab7f7fbc4ef43ca67a775.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/ffceae56ff7e17cc2e3b7e75d569d34ba638c2ca.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-76511-QP-MQP18A4-NOV20_PDF/9d29be9881519eb695ead06c5411d17444f980db.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/3f96575cc6f17dd5910f58b2aa7e2575078a551a.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "Specimen set 1",
+"year": 0,
+"questionPaper": "https://www.aqa.org.uk/files/resources.french.AQA-76511-SQP-CR_PDF/69eb51ab8abf5edde52f22345e3a953f533a9916.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/9146d966e82b395f04f58020036e6d01fbbcceff.mp3"
+}
+]
+}
+]
+},
+"as-level/french/edexcel-ial": {
+"papers": [
+{
+"title": "Unit 2",
+"group": "Unit 2",
+"session": "January 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/French/2016/Exam-materials/wfr02-01-que-20250118.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/french/edexcel-ial/c9a74c7ee8-wfr02-tracked-recording-2501-full.mp3"
+}
+]
+},
+{
+"title": "Unit 2",
+"group": "Unit 2",
+"session": "January 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/French/2016/Exam-materials/wfr02-01-que-20240111.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/french/edexcel-ial/2e2e240e6d-wfr02-tracked-recording-2401-full.mp3"
+}
+]
+},
+{
+"title": "Unit 2",
+"group": "Unit 2",
+"session": "June 2019",
+"year": 2019,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/french/2016/Exam-materials/WFR02_01_que_20190626.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/french/edexcel-ial/8b9fa4db87-wfr02-unit-2-understanding-and-written-response-june-2019-full.mp3"
+}
+]
+}
+]
+},
+"as-level/french/eduqas": {
+"papers": [
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-B800U20-1-MLP-A4-18.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-B800U20-1.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-B800U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-B800U20-1.mp3"
+}
+]
+}
+]
+},
+"as-level/french/wjec": {
+"papers": [
+{
+"title": "Unit 2: Listening, Reading, Translation and Critical Response",
+"group": "Unit 2",
+"session": "June 2017",
+"year": 2017,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s17-2806-01-18-mlp.pdf",
+"extras": [
+{
+"label": "Audio Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S17/s17-2800U20-1-audio.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening, Reading, Translation and Critical Response",
+"group": "Unit 2",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/Z22/z22-2806-01-mlp-a3-36.pdf",
+"extras": [
+{
+"label": "Audio Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S22/s22-2800U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening, Reading, Translation and Critical Response",
+"group": "Unit 2",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/Z22/z22-2806-01-mlp-a4-18.pdf",
+"extras": [
+{
+"label": "Audio Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S22/s22-2800U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening, Reading, Translation and Critical Response",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-2800U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-2800U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening, Reading, Translation and Critical Response",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-2800U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-2800U20-1.mp3"
+}
+]
+}
+]
+},
+"as-level/german/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoKoWai/3230173891d6912db8b74b597a7070e6ba61445e.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/cfe798501d3768d540d242afe1a5fce556eef401.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9I2ScF/3baa8114a23c228868b5dd0539fd4bddc4d07fef.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/cfe798501d3768d540d242afe1a5fce556eef401.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-76611-QP-JUN24-MQP36A3_PDF/345de8690bbd2c9625813564864cb84a03dbc716.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/1f4f18517ac8533ebc421f63b05fa4130648e341.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-76611-QP-JUN24-MQP18A4_PDF/63913daab20174339b14f9a014422ab55b8df7f9.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/1f4f18517ac8533ebc421f63b05fa4130648e341.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76611-QP-MQP36A3-JUN22_PDF/cc8904c6b42d4f0fd75194d7019a4b738cb3642f.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/f6e7985eec521c54a7242ec568b25e68f03927d9.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76611-QP-MQP18A4-JUN22_PDF/12ea5183a1c79a09398d2ae1d118b379fdfbaf77.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/f6e7985eec521c54a7242ec568b25e68f03927d9.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "Specimen set 1",
+"year": 0,
+"questionPaper": "https://www.aqa.org.uk/files/resources.german.AQA-76611-SQP_PDF/703e8a3cc8e012fe5dbe860f32c551d216d1339f.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/c772ba2c1c8b6cf08aafdc117250d80599ccd619.mp3"
+}
+]
+}
+]
+},
+"as-level/german/edexcel-ial": {
+"papers": [
+{
+"title": "Unit 2",
+"group": "Unit 2",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/german/2016/Exam-materials/wgn02-01-que-20230714.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/german/edexcel-ial/90e7a25a95-wgn02-tracked-recording-2306-full.mp3"
+}
+]
+}
+]
+},
+"as-level/german/eduqas": {
+"papers": [
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-B820U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-B820U20-1.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-B820U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-B820U20-1.mp3"
+}
+]
+}
+]
+},
+"as-level/german/wjec": {
+"papers": [
+{
+"title": "Unit 2: Listening, Reading, Translation & Critical Response",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-2820U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-2820U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening, Reading, Translation & Critical Response",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-2820U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-2820U20-1.mp3"
+}
+]
+}
+]
+},
+"as-level/music/cambridge": {
+"papers": [
+{
+"title": "2019 Specimen Paper 1",
+"group": "Paper 1",
+"session": "Specimen (2019)",
+"year": 2019,
+"questionPaper": "https://www.cambridgeinternational.org/Images/751192-2019-specimen-paper-1.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/music/cambridge/2d1599e3e9-751206-2019-specimen-paper-audio-file-full.mp3"
+}
+]
+}
+]
+},
+"as-level/spanish/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76911-QP-MQP36A3-JUN22_PDF/dbac23dbfe62fa3fa2e793c4770771ca6d7a9ac9.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/ba502008f87f52dc9c21899aa91b51f7ae21d220.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-76911-QP-MQP18A4-JUN22_PDF/e094aafb1963bac4f279a0ec88c84a1295b075e5.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/ba502008f87f52dc9c21899aa91b51f7ae21d220.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-76911-QP-MQP36A3-NOV20_PDF/c85555a47ac87004e7788c1843bdbf439a78179d.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/99bcf83bc6e2f6dc8c1d7659b33b29360aff7aad.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2020.november.AQA-76911-QP-MQP18A4-NOV20_PDF/62351a63948eeca038d6642934411155318184f3.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/99bcf83bc6e2f6dc8c1d7659b33b29360aff7aad.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening, reading and writing",
+"group": "Paper 1",
+"session": "Specimen set 1",
+"year": 0,
+"questionPaper": "https://www.aqa.org.uk/files/resources.spanish.AQA-76911-SQP-CR_PDF/a5229e2ff6a9138d4536f8a7a778ba706d846696.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/1f721598078ad9c6a2e5947ed800c43b58f20fb1.mp3"
+}
+]
+}
+]
+},
+"as-level/spanish/edexcel-ial": {
+"papers": [
+{
+"title": "Unit 2",
+"group": "Unit 2",
+"session": "January 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/Spanish/2016/Exam-materials/wsp02-01-que-20250111.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/spanish/edexcel-ial/69bc274a29-wsp02-tracked-recording-2501-full.mp3"
+}
+]
+},
+{
+"title": "Unit 2",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/Spanish/2016/Exam-materials/wsp02-01-que-20250515.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/spanish/edexcel-ial/9b87198453-wsp02-recording-tracked-2506-full.mp3"
+}
+]
+},
+{
+"title": "Unit 2",
+"group": "Unit 2",
+"session": "January 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/Spanish/2016/Exam-materials/wsp02-01-que-20240116.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/spanish/edexcel-ial/29f0824f5d-wsp02-tracked-recording-2401-full.mp3"
+}
+]
+},
+{
+"title": "Unit 2",
+"group": "Unit 2",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/Spanish/2016/Exam-materials/wsp02-01-que-20240516.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/spanish/edexcel-ial/863511dee4-wsp02-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Unit 2",
+"group": "Unit 2",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/Spanish/2016/Exam-materials/wsp02-01-que-20230523.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/as-level/spanish/edexcel-ial/e101a90877-wsp02-tracked-recording-2306-full.mp3"
+}
+]
+}
+]
+},
+"as-level/spanish/eduqas": {
+"papers": [
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2018",
+"year": 2018,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s18-8810-02-18-mlp.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S18/s18-B810U20-1-resource.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-B810U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-B810U20-1.mp3"
+}
+]
+},
+{
+"title": "Component 2: Listening, Reading and Translation",
+"group": "Component 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-B810U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-B810U20-1.mp3"
+}
+]
+}
+]
+},
+"as-level/spanish/wjec": {
+"papers": [
+{
+"title": "Unit 2: Listening, Reading, Translation and Critical Response",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-2810U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-2810U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening, Reading, Translation and Critical Response",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-2810U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-2810U20-1.mp3"
+}
+]
+}
+]
+},
+"gcse/arabic/edexcel": {
+"papers": [
+{
+"title": "Paper 1 · Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2019",
+"year": 2019,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Arabic/2017/exam-materials/1AA0_1F_que_20190611.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/arabic/edexcel/b94ad88e14-1906-1AA0-1F-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1 · Listening · Higher",
+"group": "Paper 1",
+"session": "June 2019",
+"year": 2019,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Arabic/2017/exam-materials/1AA0_1H_que_20190611.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/arabic/edexcel/1fd003376a-1906-1AA0-1H-full.mp3"
+}
+]
+}
+]
+},
+"gcse/bengali/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9JBFXD/17ba7d83a1a2bc07a8f3b2cb883e6a08d5202e6d.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/0f564ad8c990c9f344c3c871ac1cdbdcc23dac91.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvQ5org/5ae655d90c8dbd0f522c7e08e6a180cf8ffcd554.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/329d0b8efe2e965aab6ab763aa3e95c326b1632c.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8638LF-QP-JUN24_PDF/2fb0cceee0206d152d91b65c95369a4787b9cda8.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/41595abd93a2238511e4ddbdc9c53e8b0ba71967.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8638LH-QP-JUN24_PDF/d1fa06833069f4a26355a1584ffbfd6c2649adcd.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/592a948e50b00deec14f49d087b908861f505fd1.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8638LF-QP-JUN22_PDF/01c413110a8f8c06f8d78654d2c595abfa64dce3.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/1720809f76af8cb28ed0e439323cc6e4bd824fe5.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8638LH-QP-JUN22_PDF/310d8af052c835d016c1cdfb519648ad2f937f0e.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/ccdfdf0b417fd42e171c32173b33eaf17230ba05.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638LF-QP-JUN23.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/3fcdc7a5eafb7666461a47c943d264fa78e4325b.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638LH-QP-JUN23.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/e863e17a0a3d21c2c551f050f7e50ffe311dc9bd.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation",
+"group": "Paper 1",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638LF-QP-NOV21.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/56dee6bc45de3b8568d019a44eead15653f81d9d.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638LF-QP-NOV20.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/dd83f48d2464164b88b8e04e71aab01b782c2c77.mp3"
+}
+]
+}
+]
+},
+"gcse/chinese/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvQCQVC/69d9a18be6c7410b618db7b6b7b6e9889d6c1d61.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/fc6dea8ac7ef249055995561c7d466d7d86aed95.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9JLj1p/ecfa2c6c7968eb33dcb110e77e9cf04fcb5712bb.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/e67d10206228ef59c167cc7510e352f65d084b00.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8673LF-QP-JUN24_PDF/4e1ed8243d5e9e1403387da477e3da6bc362f1ce.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/44cbe47f55edb3313b791689294957569213067e.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8673LH-QP-JUN24_PDF/360ae3dc1c87418e5c6c5b4226b0254f1fd68d26.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/a7eebbe9c5bf9194019f498bd8e49f46d7293249.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8673LF-QP-JUN23_PDF/84fc5541bbfe206241896de34bab454360ffe5f4.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/dd1d70a92e7c7338a0fc496bbba9d672854df843.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8673LH-QP-JUN23_PDF/e3eb4576f687b14f8ef6d5edbc0402d8be9d8bb6.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/141057f04f5149e2e5ddb86921139f7fea9d1b1d.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8673LF-QP-JUN22_PDF/07fbfe932cb59813cc0e47b09f190aee6c6d6019.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/98d1bcdf9c8ac75e69519b6545d1f46fb15af692.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8673LH-QP-JUN22_PDF/978f14a249befb464d854b1b106a69dff51be134.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/983a781f01c5a22cc7bb8007680335db4eddf481.mp3"
+}
+]
+}
+]
+},
+"gcse/chinese/edexcel": {
+"papers": [
+{
+"title": "Paper 1 · 1F",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Chinese/2017/Exam-materials/1cn0-1f-que-20220521.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/chinese/edexcel/8150fd5b78-1cn0-1f-mandarin-recording-tracked-2206-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1 · 1H",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Chinese/2017/Exam-materials/1cn0-1h-que-20220521.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/chinese/edexcel/425dc4e6da-1cn0-1h-cantonese-recording-tracked-2206-full.mp3"
+}
+]
+}
+]
+},
+"gcse/french/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LF-QP-JUN25.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lf-jun25-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LH-QP-JUN25.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lh-jun25-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LF-QP-JUN24.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lf-jun24-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LH-QP-JUN24.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lh-jun24-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LF-QP-JUN23.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lf-jun23-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LH-QP-JUN23.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lh-jun23-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LF-QP-JUN22.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lf-jun22-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LH-QP-JUN22.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lh-jun22-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LF-QP-NOV21.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lf-nov21-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LH-QP-NOV21.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lh-nov21-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LF-QP-NOV20.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lf-nov20-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LH-QP-NOV20.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/aqa/aqa-8658lh-nov20-listening.mp3"
+}
+]
+}
+]
+},
+"gcse/french/edexcel": {
+"papers": [
+{
+"title": "Paper 2 · Listening and Understanding · Foundation · Specimen",
+"group": "Paper 2",
+"session": "Specimen (2024 specification)",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2024/specification-and-sample-assessments/2-collated-gcse-french-sams-paper-2-foundation-1.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/edexcel/f3ce9ac7b5-gcse-french-paper-2-listening-foundation-audio-recording-full.mp3"
+}
+]
+},
+{
+"title": "Paper 2 · Listening and Understanding · Higher · Specimen",
+"group": "Paper 2",
+"session": "Specimen (2024 specification)",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2024/specification-and-sample-assessments/2-collated-gcse-french-sams-paper-2-higher.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/french/edexcel/fee0574b50-gcse-french-paper-2-listening-higher-audio-recording-full.mp3"
+}
+]
+}
+]
+},
+"gcse/french/wjec": {
+"papers": [
+{
+"title": "Unit 2: Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S23/s23-3800u20-1-tape.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S23/s23-3800U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UB0-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UB0-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UB0-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UB0-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2018",
+"year": 2018,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3802-01-18-mlp.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S18/S18-3800U20-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2019",
+"year": 2019,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s19-3802-01-mlp-a3-36.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S19/S19-3800U20-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2019",
+"year": 2019,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s19-3802-01-mlp-a4-18.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S19/S19-3800U20-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Higher",
+"group": "Unit 2",
+"session": "June 2019",
+"year": 2019,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s19-3802-02-mlp-a3-36.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S19/S19-3800UB0-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/Z22/z22-3802-01-mlp-a4-18.pdf",
+"extras": [
+{
+"label": "Audio Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S22/s22-3800U20-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Higher",
+"group": "Unit 2",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/Z22/z22-3802-02-mlp-a4-18.pdf",
+"extras": [
+{
+"label": "Audio Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S22/s22-3800UB0-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S23/s23-3800u20-1-mlp-a3-36.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S23/s23-3800U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U20-1-MLP-A3-36.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U20-1-MLP-A4-18.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UB0-1-MLP-A3-36.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UB0-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Higher",
+"group": "Unit 2",
+"session": "June 2019",
+"year": 2019,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s19-3802-02-mlp-a4-18.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S19/S19-3800UB0-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UB0-1-MLP-A4-18.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UB0-1.mp3"
+}
+]
+}
+]
+},
+"gcse/german/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LF-QP-JUN25.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lf-jun25-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LH-QP-JUN25.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lh-jun25-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LF-QP-JUN24.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lf-jun24-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LH-QP-JUN24.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lh-jun24-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LF-QP-JUN23.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lf-jun23-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LH-QP-JUN23.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lh-jun23-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LF-QP-JUN22.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lf-jun22-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LH-QP-JUN22.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lh-jun22-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LF-QP-NOV21.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lf-nov21-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LH-QP-NOV21.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lh-nov21-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LF-QP-NOV20.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lf-nov20-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LH-QP-NOV20.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/aqa/aqa-8668lh-nov20-listening.mp3"
+}
+]
+}
+]
+},
+"gcse/german/edexcel": {
+"papers": [
+{
+"title": "Paper 2 · Listening and Understanding · Foundation · Specimen",
+"group": "Paper 2",
+"session": "Specimen (2024 specification)",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/German/2024/specification-and-sample-assessments/2-collated-gcse-german-sams-paper-2-foundation.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/edexcel/d3aa09d0e7-gcse-german-paper-2-listening-foundation-audio-recording-full.mp3"
+}
+]
+},
+{
+"title": "Paper 2 · Listening and Understanding · Higher · Specimen",
+"group": "Paper 2",
+"session": "Specimen (2024 specification)",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/German/2024/specification-and-sample-assessments/6-collated-gcse-german-sams-paper-2-higher.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/german/edexcel/b4c076d927-gcse-german-paper-2-listening-higher-audio-recording-full.mp3"
+}
+]
+}
+]
+},
+"gcse/german/wjec": {
+"papers": [
+{
+"title": "Unit 2: Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3820U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3820U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3820U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3820U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3820UB0-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3820UB0-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3820UB0-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3820UB0-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Higher",
+"group": "Unit 2",
+"session": "June 2018",
+"year": 2018,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3822-02-18-mlp.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S18/S18-3820UB0-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2018",
+"year": 2018,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3822-01-18-mlp.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S18/S18-3820U20-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3820UB0-1-MLP-A4-18.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3820UB0-1.mp3"
+}
+]
+}
+]
+},
+"gcse/hebrew-modern/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoLDwiT/acb752b006aba55d5537485f18d2fe19207d4fc9.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/38a2fe941f89989b94ef45dfa3ce601b16e5f16d.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9JNEit/013025fc6523fe413c08918e8728287c591d5c0f.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/2682f90828b4511d2fa2439a696dc94dc6ce5d75.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8678LF-QP-JUN24_PDF/8eaf654bacd099f73155e2dfb11c9a4de29110b4.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/55aa1ae0ba3e6f350f026ccbf7ac800bd526d92c.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8678LH-QP-JUN24_PDF/b46b0cbdb3ac09568d31990c15c3cb332d1dbb9e.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/aca817aa8f6cbbf45493ef5e46063970a8dc7186.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8678LH-QP-JUN23_PDF/d246b19660101eb53e45a266c90605d17b728acf.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/1a10762a83459ecc1f0b45d2c526845b672afe26.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8678LF-QP-JUN22_PDF/8c388fd09ccae90f767a69684f7021b1a3fe7499.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/fa32583ff4ce20973969cff85adebeb260bc237b.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8678LH-QP-JUN22_PDF/0c3265f92f78821c4fbcbd509e38bc71746963d5.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/4690d1c09ced507382ff118d24b60b7d39cae448.mp3"
+}
+]
+}
+]
+},
+"gcse/italian/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoLAvAA/099a59c8add5abd10d706bb57a72ac0cfbc5326f.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/52542f728aeddea0086fb90c5459a38305ba2dd7.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoLAxSf/51eacefcb19c5793d40b3782439f42f666304805.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/ad0bc322d551a3fe9dac36dc6ced5c217f93e802.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8633LF-QP-JUN24_PDF/fa74337a95282c10ab1127282d81b4a061a8e1a0.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/59bfca0b595c972d3cbe2154df0653a3df023927.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8633LH-QP-JUN24_PDF/4eb7f97d51c016bcf74cd6946321a9f1cfe6c990.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/9588b7658aff02dddca5e8125a4cb24cd4e0bb5c.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8633LF-QP-JUN23_PDF/89d41f05d41c2465e769b8613c712ce05ab3f534.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/c13b24fa75265b062fe52c42b1fd2a61bdd484e4.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8633LH-QP-JUN23_PDF/22e5f894bb6a0db9b3e0d1fd370f85f5eea6567c.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/0be72d16659edfea1c554bcbadeb3cb748adf36a.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening: Scope of study: listening · Foundation",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8633LF-QP-JUN22_PDF/f277a7f0c4a3f532e3f82834730bc93bbe305a95.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/2192efabb71dedbb65ee4e9775663136a082c9dd.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening: Scope of study: listening · Higher",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8633LH-QP-JUN22_PDF/60be690bd1aaf8eea1f99e0f003839dbccfe4dc1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/95f41a7ea370d1e4c74b3e1a8c8ccdef96baf07a.mp3"
+}
+]
+}
+]
+},
+"gcse/italian/edexcel": {
+"papers": [
+{
+"title": "Paper 1 · 1F",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Italian/2017/Exam-materials/1in0-1f-que-20240510.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/italian/edexcel/c4185ffdd5-1in0-1f-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1 · 1F",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Italian/2017/Exam-materials/1in0-1f-que-20250603.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/italian/edexcel/0fb0af73da-1in0-1f-recording-tracked-2506-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1 · 1H",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Italian/2017/Exam-materials/1in0-1h-que-20240510.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/italian/edexcel/81fc9a384c-1in0-1h-recording-tracked-2406-full.mp3"
+}
+]
+}
+]
+},
+"gcse/panjabi/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9JPZbT/90fa24ee4fc1a042d8edbdeaecc70a80d1abf2b3.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/a26600f7c7e691d170f866c6ab8baa19e6c30a45.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9JPe3r/ab7ecb666fd6be4357fdbea8c5e72265685e46fa.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/e6d2613ba32188c29d404f4b838014abcdb64230.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8683LF-QP-JUN24_PDF/901c2013946729e1cbea0aa61ec3d267cddd0b33.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/445ab06739fd54b457484915bfab2872c746116b.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8683LH-QP-JUN24_PDF/c125eecfbed58cf13bddac288e87eed43ed45bc7.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/36e6029d69a59b1481f999de1e9e09dbd55c5f08.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8683LF-QP-JUN23_PDF/6f2b890f31a33359eac0b086775df568012e0e96.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/4a833c8ad958f0cec37003659c92690310a717d3.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8683LH-QP-JUN23_PDF/ce671113047c025c775d5555b009e9dac50da14e.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/b3ea36df49f0b7e961aba845656364e7eaa56e3c.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8683LF-QP-JUN22_PDF/5235e33207bca34086dc57559c2c7f60d66e9a89.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/4916bdc0a0be18a718cde7767573b81b913607c6.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8683LH-QP-JUN22_PDF/2c230c9e57459ad691e548ca22deb1e5fb9d14a7.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/853bad65506ebd8434b8b6f1f140418cc84f740c.mp3"
+}
+]
+}
+]
+},
+"gcse/polish/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoLFHGD/bf80186a42d98b1b42ebe84e3cee20afc7ebb622.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/d4760a3f5597125f183cdb1bbb7f175faa911a43.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvQGdFo/b2a1a18e443f260513ac3f80fefae8124a3668b8.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/651ac7c4c7afab4364401fcc43a76ad679f9d914.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8688LF-QP-JUN24_PDF/0071c787f4adfebfa69ce08704ed6ff72f95381b.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/9b744c63cbf845e0538b4c77aedd576c17d6a088.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8688LH-QP-JUN24_PDF/e991f974149c692e4dde5e74d984b4b2bea0014d.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/a3be3edaf800b1dee6975eb73aaa1efb0ce7fc05.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8688LF-QP-JUN23_PDF/6a0947c706559ab8bb4261eefd8e8f2419850d60.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/5bf29afe4af2b1ac73eaed8092054dff74e54274.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8688LH-QP-JUN23_PDF/b1f17bde52e1d3a7001bb527b030568c46ac6305.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/615c23e1c9b9d4ec2dbc0eb2c452c7d9ab8bc448.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8688LF-QP-JUN22_PDF/6ded1ece32850c9188570bf1338b67fd1a458441.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/dee77f5664b890d940f81697a2e9e437ae831565.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8688LH-QP-JUN22_PDF/af18d076d50d33d55a67b946c87e84eb027072f5.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/058863f89621aa59f5b4b9eab65cc43e41f40308.mp3"
+}
+]
+}
+]
+},
+"gcse/portuguese/edexcel": {
+"papers": [
+{
+"title": "Paper 1 · 1F",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Portuguese/2018/Exam-materials/1pg0-1f-que-20240613.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/portuguese/edexcel/bdb3338f53-1pg0-1f-recording-tracked-2406-full.mp3"
+}
+]
+},
+{
+"title": "Paper 1 · 1F",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Portuguese/2018/Exam-materials/1pg0-1f-que-20250604.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/portuguese/edexcel/22d7b54716-1pg0-1f-recording-tracked-2506-full.mp3"
+}
+]
+}
+]
+},
+"gcse/spanish/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LF-QP-JUN25.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lf-jun25-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LH-QP-JUN25.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lh-jun25-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LF-QP-JUN24.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lf-jun24-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LH-QP-JUN24.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lh-jun24-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LF-QP-JUN23.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lf-jun23-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LH-QP-JUN23.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lh-jun23-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LF-QP-JUN22.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lf-jun22-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LH-QP-JUN22.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lh-jun22-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LF-QP-NOV21.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lf-nov21-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2021",
+"year": 2021,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LH-QP-NOV21.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lh-nov21-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LF-QP-NOV20.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lf-nov20-listening.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening Higher: 2018 to 2025 format",
+"group": "Paper 1",
+"session": "November 2020",
+"year": 2020,
+"questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LH-QP-NOV20.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/aqa/aqa-8698lh-nov20-listening.mp3"
+}
+]
+}
+]
+},
+"gcse/spanish/edexcel": {
+"papers": [
+{
+"title": "Paper 2 · Listening and Understanding · Foundation · Specimen",
+"group": "Paper 2",
+"session": "Specimen (2024 specification)",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Spanish/2024/specification-and-sample-assessments/3-collated-gcse-spanish-sams-paper-2-foundation.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/edexcel/867696bc37-gcse-spanish-paper-2-listening-foundation-audio-recording-full.mp3"
+}
+]
+},
+{
+"title": "Paper 2 · Listening and Understanding · Higher · Specimen",
+"group": "Paper 2",
+"session": "Specimen (2024 specification)",
+"year": 2024,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Spanish/2024/specification-and-sample-assessments/4-collated-gcse-spanish-sams-paper-2-higher.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/spanish/edexcel/b84ba2eae7-gcse-spanish-paper-2-listening-higher-audio-recording-full.mp3"
+}
+]
+}
+]
+},
+"gcse/spanish/wjec": {
+"papers": [
+{
+"title": "Unit 2: Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U20-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U20-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UB0-1-tapescript.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UB0-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UB0-1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UB0-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2018",
+"year": 2018,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3812-01-18-mlp.pdf",
+"extras": [
+{
+"label": "Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S18/S18-3810U20-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/Z22/z22-3812-01-mlp-a3-36.pdf",
+"extras": [
+{
+"label": "Audio Resource",
+"url": "https://pastpapers.download.wjec.co.uk/S22/s22-3810U20-1-Resource.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U20-1-MLP-A3-36.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Foundation",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U20-1-MLP-A4-18.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U20-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UB0-1-MLP-A3-36.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UB0-1.mp3"
+}
+]
+},
+{
+"title": "Unit 2: Listening:Listening - Higher",
+"group": "Unit 2",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UB0-1-MLP-A4-18.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UB0-1.mp3"
+}
+]
+}
+]
+},
+"gcse/urdu/aqa": {
+"papers": [
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvQ7Cng/66da55669669a0d7325efcd3f35be23060e2d8e5.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/c1a84f760d73775b8b2858e76f6a7fb98352c4f7.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2025",
+"year": 2025,
+"questionPaper": "https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvQ83dy/bc1ebefb4176e340d263e4cdc74d6e9783d3f689.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/cf44c09f16c9fe15bc1ec2d3501a353cb0684977.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8648LF-QP-JUN24_PDF/27591c8dd039cc030bf7eab1e50a1ea3e849ec38.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/f08030281bfce348c785088fe3f408660ff7d0c0.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2024",
+"year": 2024,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8648LH-QP-JUN24_PDF/9857bf899b479e7592264255a970e7da4c8caba8.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/25190d4417b030216e1ab0378bd0ad5b01c4d46d.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8648LF-QP-JUN23_PDF/1c672e9126fc2ad698e9086dc1ebc29d611f3caf.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/6bd73d41b1c39a3f3c80ce152ab28262b4904b9e.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8648LH-QP-JUN23_PDF/70b2bb1dca50983f0eb55281442448843f287466.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/586497b308db48e40d74697d5d8b589afe54611c.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Foundation",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8648LF-QP-JUN22_PDF/7fc9204cbeb7b87f9c762699518d776fdd148e2b.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/3fffc26e010ae012716864c2407184149c1a211a.mp3"
+}
+]
+},
+{
+"title": "Paper 1 Listening · Higher",
+"group": "Paper 1",
+"session": "June 2022",
+"year": 2022,
+"questionPaper": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8648LH-QP-JUN22_PDF/23a28cddb0e46b255c0b27032cb2676ff56d27a1.pdf",
+"extras": [
+{
+"label": "Listening audio",
+"url": "https://cdn.sanity.io/files/p28bar15/green/5c0aa60e5f2c4f4a6e8f6927800d637bd7bef393.mp3"
+}
+]
+}
+]
+},
+"gcse/urdu/edexcel": {
+"papers": [
+{
+"title": "Paper 1 · 1F",
+"group": "Paper 1",
+"session": "June 2023",
+"year": 2023,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Urdu/2017/Exam-materials/1ur0-1f-que-20230517.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/gcse/urdu/edexcel/c963c35e7a-1ur0-1f-recording-tracked-2306-full.mp3"
+}
+]
+}
+]
+},
+"igcse/chinese-mandarin-foreign-language/edexcel": {
+"papers": [
+{
+"title": "International GCSE Chinese Sample Assessment Materials",
+"group": "Sample materials",
+"session": "Sample (2017 specification)",
+"year": 2017,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Chinese/2017/specification-and-sample-assessments/international-gcse-chinese-web-97814469375630-cs.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/igcse/chinese-mandarin-foreign-language/edexcel/95f7ed3d77-Listening-Examination-audio-file---Chinese-Cantonese-full.mp3"
+}
+]
+}
+]
+},
+"igcse/french/edexcel": {
+"papers": [
+{
+"title": "International GCSE in French Sample assessment materials",
+"group": "Sample materials",
+"session": "Sample (2017 specification)",
+"year": 2017,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/French/2017/specification-and-sample-assessments/MFL-French-SAM-Collation-9781446932612.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/igcse/french/edexcel/2de3f49e17-international-gcse-french-listening-paper-full.mp3"
+}
+]
+}
+]
+},
+"igcse/german/edexcel": {
+"papers": [
+{
+"title": "International GCSE German Sample Assessment Materials",
+"group": "Sample materials",
+"session": "Sample (2017 specification)",
+"year": 2017,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/German/2017/specification-and-sample-assessments/International-GCSE-German-SAM.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/igcse/german/edexcel/d115106c2c-international-gcse-German-listening-paper-full.mp3"
+}
+]
+}
+]
+},
+"igcse/spanish-foreign-language/edexcel": {
+"papers": [
+{
+"title": "Question paper - Paper 1 - June 2014",
+"group": "Paper 1",
+"session": "June 2014",
+"year": 2014,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Edexcel%20Certificate/Spanish/2011/Exam-materials/Question-paper-Paper-1-June-2014.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/igcse/spanish-foreign-language/edexcel/8df00ac6cc-2014_Listening_exam_MP3_spanish-full.mp3"
+}
+]
+},
+{
+"title": "International GCSE Spanish Sample Assessment Materials",
+"group": "Sample materials",
+"session": "Sample (2017 specification)",
+"year": 2017,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Spanish/2017/specification-and-sample-assessments/international-gcse-mfl-spanish-sam.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/igcse/spanish-foreign-language/edexcel/6d57370e8b-international-gcse-spanish-listening-paper-full.mp3"
+}
+]
+}
+]
+},
+"igcse/swahili/edexcel": {
+"papers": [
+{
+"title": "International GCSE Swahili Sample Assessment Materials",
+"group": "Sample materials",
+"session": "Sample (2017 specification)",
+"year": 2017,
+"questionPaper": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Swahili/2017/specification-and-sample-assessments/international-gcse-swahili-sams.pdf",
+"extras": [
+{
+"label": "Listening audio (full recording)",
+"url": "https://pub-9cbd9a39dfb24e608473afa2de2fbbcc.r2.dev/papers/igcse/swahili/edexcel/09bb08f157-Swahili-Listening-sample-assessment-audio-file-full.mp3"
+}
+]
+}
+]
+}
+}

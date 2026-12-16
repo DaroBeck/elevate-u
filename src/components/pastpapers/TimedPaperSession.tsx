@@ -22,6 +22,7 @@ import { isPaperMode, paperModes, type PaperMode } from "@/lib/paperScoreHistory
 import { isSpoilerDocument } from "@/lib/paperPractice";
 import { PracticeClock } from "./PracticeClock";
 import { ExtraTimePicker } from "./ExtraTimePicker";
+import { isPlayableAudio, paperAudio } from "@/lib/paperAudio";
 
 type DocumentLayout = { order: string[]; split: boolean; swapped: boolean };
 const defaultLayout: DocumentLayout = {order: [], split: false, swapped: false};
@@ -132,7 +133,9 @@ export function TimedPaperSession({
   const question = paper.questionPaper && publicDoc(paper.assessmentType === "free-response" ? "Free-response questions" : "Question paper", paper.questionPaper, paper.questionPaperOutboundOnly);
   const allDocuments = new Map<string, PaperDocument>();
   if (question) allDocuments.set(question.url, question);
+  const recordings = paperAudio(paper.extras);
   for (const extra of paper.extras ?? []) {
+    if (isPlayableAudio(extra.url)) continue;     // played in the side panel, not opened as a document
     if (!complete && (sessionNoSpoilers || !started || activeMode !== "open-book") && isSpoilerDocument(extra.label)) continue;
     const doc = publicDoc(extra.label, extra.url);
     if (doc && !allDocuments.has(doc.url)) allDocuments.set(doc.url, doc);
@@ -312,6 +315,13 @@ export function TimedPaperSession({
           </div>
 
           <aside aria-label="Timer and paper resources" className="min-w-0 space-y-4 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
+            {recordings.length > 0 && <section aria-label="Listening audio" className={card + " space-y-3 p-4"}>
+              <p className="text-xs font-semibold text-secondary">Listening audio</p>
+              {recordings.map(track => <div key={track.url} className="space-y-1">
+                {recordings.length > 1 && <p className="text-xs text-secondary">{track.label}</p>}
+                <audio controls preload="metadata" src={track.url} className="w-full" aria-label={track.label} />
+              </div>)}
+            </section>}
             <section id={timerId} tabIndex={-1} aria-label="Practice timer" className={card + " space-y-3 p-4 focus-visible:outline-accent"}>
               {!started && <label className="grid gap-1 text-xs text-secondary">Practice mode
                 <select className={selectClass} value={activeMode} onChange={e => { if (isPaperMode(e.target.value)) setMode(e.target.value); }}>

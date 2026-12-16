@@ -3,7 +3,8 @@
 import { studyDataChanged } from "@/lib/accountStudyScope";
 import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
 
-import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Link2, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Headphones, Link2, Search, X } from "lucide-react";
+import { isPlayableAudio } from "@/lib/paperAudio";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
@@ -955,6 +956,8 @@ function PaperRow({
   const extras = paper.extras?.filter(doc => !noSpoilers || !isSpoilerDocument(doc.label));
   const secondaryDocs = examinerReport || extras?.length;
   const comparisons = comparablePaperScores(history);
+  const [playing, setPlaying] = useState<string>();
+  const listening = extras?.find(extra => extra.url === playing);
   return (
     <li className={"min-w-0 rounded-xl border border-[var(--surface-border)] bg-primary/40 " + (compact ? "px-2 py-1" : "px-3 py-3")}>
       <div className="flex items-start justify-between gap-2">
@@ -979,7 +982,18 @@ function PaperRow({
       {(markScheme || secondaryDocs) && <div className="flex min-w-0 flex-wrap items-center gap-x-2" role="group" aria-label={`Supporting documents for ${title}`}>
         <PaperButton href={markScheme} secondary label={`${paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}: ${title}`}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
         <PaperButton href={examinerReport} secondary label={`Examiner’s report: ${title}`}>{column ? "Report" : "Examiner’s report"}</PaperButton>
-        {extras?.map(extra => <PaperButton key={extra.label + extra.url} href={extra.url} secondary>{extra.label}</PaperButton>)}
+        {extras?.map(extra => isPlayableAudio(extra.url)
+          ? <button key={extra.label + extra.url} type="button" aria-pressed={playing === extra.url} aria-controls={playing === extra.url ? `audio-${extra.url}` : undefined}
+              onClick={() => setPlaying(playing === extra.url ? undefined : extra.url)}
+              className={secondaryAction + (playing === extra.url ? " !text-accent" : "")}>
+              <Headphones className="size-3.5 shrink-0 text-accent" aria-hidden="true" /> {extra.label}
+            </button>
+          : <PaperButton key={extra.label + extra.url} href={extra.url} secondary>{extra.label}</PaperButton>)}
+      </div>}
+      {listening && <div className="rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-2">
+        <p className="mb-1.5 text-xs font-semibold text-secondary">{listening.label}</p>
+        <audio id={`audio-${listening.url}`} controls autoPlay preload="metadata" src={listening.url} className="w-full"
+          aria-label={`${listening.label} for ${title}`} />
       </div>}
       <div className="flex min-w-0 flex-wrap items-center gap-x-2">
         {onSit && <button type="button" onClick={onSit} className={secondaryAction + " font-semibold !text-accent"}>
