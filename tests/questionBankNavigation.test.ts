@@ -6,12 +6,12 @@ import { getAvailableResources } from "../src/lib/resourceAvailability";
 
 test("the subject grid shows ten cards in the approved order", () => {
   assert.deepEqual(contentTypes.map(c => c.slug), [
-    "past-papers", "question-bank", "topic-practice",
+    "learning-checklist", "past-papers", "question-bank", "topic-practice",
     "revision-notes", "flashcards", "mindmaps",
-    "learning-checklist", "subject-mastery", "mock-papers",
+    "subject-mastery", "mock-papers",
     "full-course",
   ]);
-  assert.equal(contentTypes[1].description, "Past paper questions organised by topic.");
+  assert.equal(findContentType("question-bank")?.description, "Past paper questions organised by topic.");
   assert.equal(findContentType("subject-mastery")?.label, "Subject Mastery");
   assert.equal(findContentType("topical-questions")?.slug, "question-bank");
 });

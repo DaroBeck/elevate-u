@@ -1,3 +1,6 @@
+import { checklistExtras } from "@/lib/checklistOutlines";
+import { ElevatePrintDocument } from "@/components/subjects/ElevatePrintDocument";
+import type { BankTopic } from "@/lib/questionBank";
 import { LearningChecklist } from "@/components/subjects/LearningChecklist";
 import { SubjectResourceNavigation } from "@/components/subjects/SubjectResourceNavigation";
 import { ReportResource } from "@/components/subjects/ReportResource";
@@ -80,9 +83,10 @@ export async function generateMetadata({
 }
 
 export default async function SubjectContentPage({
-  params,
+  params, searchParams,
 }: {
   params: Promise<PageParams>;
+  searchParams: Promise<{ print?: string | string[]; variant?: string | string[] }>;
 }) {
   const { level, subject, board, content } = await params;
   const resolved = resolveParams(await params);
@@ -104,6 +108,35 @@ export default async function SubjectContentPage({
   const isQuestionBank = contentType.slug === "question-bank";
   const isChecklist = contentType.slug === "learning-checklist";
   const isTopicPractice = contentType.slug === "topic-practice";
+  const checklistOutlines = isChecklist
+    ? buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, await getBankSpecificationDetails(level, subject, board))
+    : [];
+  const extras=isChecklist ? checklistExtras([level,subject,board].join("/"),checklistOutlines) : undefined;
+  if (isChecklist) {
+    const query=await searchParams;
+    if(query.print==="1") {
+      const outline=checklistOutlines.find(item=>item.id===query.variant) ?? checklistOutlines[0];
+      if(!outline?.groups.some(group=>group.topics.length)) notFound();
+      function printTopic(topic:BankTopic, parent:string[]) {
+        const key=[...parent,topic.id];
+        const skills=extras?.[JSON.stringify(key)]??[];
+        return <li key={topic.id} className="my-1">
+          <span aria-hidden="true">□ </span>{topic.title}
+          {(!!topic.children?.length || skills.length>0) && <ul className="ml-4">
+            {topic.children?.map(child=>printTopic(child,key))}
+            {skills.map(skill=><li key={skill.id} className="my-1"><span aria-hidden="true">□ </span>{skill.title}</li>)}
+          </ul>}
+        </li>;
+      }
+      return <ElevatePrintDocument title={subjectName+" · Learning Checklist"}
+        eyebrow={outline.label} description="A blank copy to mark up as you revise."
+        backHref={studySubject.path+"/learning-checklist"} backLabel="Back to Learning Checklist">
+        {outline.groups.map(group=><section key={group.id} className="mb-4">
+          <h2 className="font-bold">{group.title}</h2><ul>{group.topics.map(topic=>printTopic(topic,[outline.id,group.id]))}</ul>
+        </section>)}
+      </ElevatePrintDocument>;
+    }
+  }
   if (content === "topical-questions") redirect(`/${level}/${subject}/${board}/question-bank`);
   const isSubjectMastery = contentType.slug === "subject-mastery";
   const gradeBoundaryDocs = isGradeBoundaries
@@ -119,6 +152,10 @@ export default async function SubjectContentPage({
     ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
     : null;
   const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
+  const currentRefs = isChecklist || isQuestionBank
+    ? hasIndexedQuestions(level, subject, board) ? getIndexedQuestionRefs(level, subject, board)
+      : [...getQuestionBankPilot(level, subject, board), ...getRolloutQuestionRefs(level, subject, board)]
+    : [];
   const bankCourses = isQuestionBank ? getCourseOverview(level, subject, board) : undefined;
   const bankArchive = isQuestionBank ? getPastPapers(level, subject, board)?.papers ?? [] : [];
 
@@ -217,8 +254,8 @@ export default async function SubjectContentPage({
             signedIn={Boolean(masteryUser)}
           />
         ) : isChecklist ? (
-          <LearningChecklist coursePath={studySubject.path}
-            outlines={buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, await getBankSpecificationDetails(level, subject, board))} />
+          <LearningChecklist coursePath={studySubject.path} extras={extras} indexedTopicCodes={[...new Set(currentRefs.flatMap(question=>question.codes))]}
+            outlines={checklistOutlines} />
         ) : isQuestionBank ? (
           <QuestionBankFoundation
             outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}
@@ -226,14 +263,8 @@ export default async function SubjectContentPage({
             level={level}
             hasAs={bankAs}
             subjectPath={studySubject.path}
-            questionRefs={hasIndexedQuestions(level, subject, board) ? [
-              ...getIndexedQuestionRefs(level, subject, board),
-              ...(bankAs ? getIndexedQuestionRefs("as-level", subject, board) : []),
-            ] : [
-              ...getQuestionBankPilot(level, subject, board),
-              ...getRolloutQuestionRefs(level, subject, board),
-              ...(bankAs ? getRolloutQuestionRefs("as-level", subject, board) : []),
-            ]}
+            questionRefs={bankAs ? [...currentRefs, ...(hasIndexedQuestions(level, subject, board)
+              ? getIndexedQuestionRefs("as-level", subject, board) : getRolloutQuestionRefs("as-level", subject, board))] : currentRefs}
             questionStyles={buildBankQuestionStyles(subject, bankCourses, bankArchive)}
             {...buildBankPaperFilters(bankArchive, `${level}/${subject}/${board}`, bankCourses)}
           />

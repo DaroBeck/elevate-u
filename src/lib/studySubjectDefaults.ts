@@ -32,7 +32,7 @@ export function questionBankDefaultTier(params: URLSearchParams, available: read
 
 /** Apply format only where the bank exposes both matching specification outlines. */
 export function questionBankDefaultFormat(params: URLSearchParams, outlineIds: readonly string[], saved?: StudyFormat) {
-  if (params.has("topic") || params.has("item") || !studyFormats.every(format => outlineIds.includes(format))) return;
+  if (params.has("topicId") || params.has("topic") || params.has("item") || !studyFormats.every(format => outlineIds.includes(format))) return;
   const picked = params.has("format") ? params.get("format") : saved;
   return studyFormats.find(format => format === picked);
 }

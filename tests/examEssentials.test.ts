@@ -34,3 +34,13 @@ test("materials omit legacy, modified, cross-qualification, nonofficial and unof
   assert.deepEqual(result.officialExams, []);
   assert.deepEqual(result.briefs, []);
 });
+
+test("next sitting is exact, sourced and rolls over by the UK exam date", async () => {
+  const {nextOfficialSitting}=await import("../src/lib/examEssentials");
+  const path="/gcse/biology/aqa";
+  assert.equal(nextOfficialSitting(path,new Date("2026-12-16T08:00:00Z"))?.date,"2027-05-11");
+  assert.equal(nextOfficialSitting(path,new Date("2027-05-11T22:59:59Z"))?.date,"2027-05-11");
+  assert.equal(nextOfficialSitting(path,new Date("2027-05-11T23:00:00Z"))?.date,"2027-06-10");
+  assert.equal(nextOfficialSitting(path,new Date("2027-06-11T12:00:00Z")),undefined);
+  assert.equal(nextOfficialSitting("/gcse/biology/no-such-board"),undefined);
+});

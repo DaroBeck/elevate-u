@@ -1,6 +1,4 @@
-import { ExamEssentials } from "@/components/subjects/ExamEssentials";
-import { examEssentials } from "@/lib/examEssentials";
-import { getExactPastPapers } from "@/lib/paperCatalog";
+import { nextOfficialSitting } from "@/lib/examEssentials";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { getQualificationNote } from "@/lib/currentQualifications";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
@@ -200,7 +198,10 @@ export default async function SubjectBoardPage({
   const qualificationNote = getQualificationNote(level, subject, board);
   const courseVariants = getCourseOverview(level, subject, board);
   // The exact archive keeps AS and A Level, and board-specific resources, separate.
-  const resourcesForExam = examEssentials(studySubject.path, courseVariants ?? [], getExactPastPapers(level, subject, board)?.papers ?? []);
+  const nextSitting = nextOfficialSitting(studySubject.path);
+  const sittingDate = nextSitting && new Intl.DateTimeFormat("en-GB", {
+    dateStyle:"long", timeZone:"Europe/London",
+  }).format(new Date(nextSitting.date+"T12:00:00Z"));
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
@@ -242,7 +243,11 @@ export default async function SubjectBoardPage({
         />
       </section>
 
-      <ExamEssentials data={resourcesForExam} />
+      <p className="mt-4 text-sm text-secondary">
+        <strong className="text-foreground">Next sitting:</strong>{" "}
+        {nextSitting && sittingDate ? <a href={nextSitting.sourceUrl} target="_blank" rel="noopener noreferrer"
+          className="font-semibold text-accent underline-offset-4 hover:underline"><time dateTime={nextSitting.date}>{sittingDate}</time></a> : "No verified date yet"}
+      </p>
 
       <section className="mt-8" aria-label="Subject content">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

@@ -48,3 +48,9 @@ export function examEssentials(path: string, variants: readonly CourseOverviewVa
   }
   return { officialExams, briefs, materials: [...links.values()].slice(0, 5) };
 }
+
+/** Earliest future date on the published timetable for this exact course. */
+export function nextOfficialSitting(path: string, now: Date = new Date()) {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone:"Europe/London", year:"numeric", month:"2-digit", day:"2-digit" }).format(now);
+  return officialExamsForPath(path).find(exam => exam.date >= today);
+}

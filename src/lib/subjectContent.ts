@@ -24,6 +24,12 @@ export type ContentType = {
 // fixed order. Each links to /[level]/[subject]/[board]/[content].
 export const contentTypes: ContentType[] = [
   {
+    slug: "learning-checklist",
+    label: "Learning Checklist",
+    icon: ClipboardCheck,
+    description: "Track which syllabus topics you know and which still need practice.",
+  },
+  {
     slug: "past-papers",
     label: "Past Papers",
     icon: FileStack,
@@ -58,12 +64,6 @@ export const contentTypes: ContentType[] = [
     label: "Mind Maps",
     icon: Network,
     description: "Visual maps linking topics and key concepts together.",
-  },
-  {
-    slug: "learning-checklist",
-    label: "Learning Checklist",
-    icon: ClipboardCheck,
-    description: "Track which syllabus topics you know and which still need practice.",
   },
   {
     slug: "subject-mastery",
