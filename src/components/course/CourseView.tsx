@@ -6,15 +6,17 @@ import type { StudySubject } from "@/lib/studyWorkspace";
 
 import { ChevronDown, Download, PlayCircle } from "lucide-react";
 import { useMemo, useState } from "react";
-import { flattenCourseLessons, toEmbedUrl, type Course } from "@/lib/course";
+import { flattenCourseLessons, isCourseAttachmentUrl, toEmbedUrl, type Course } from "@/lib/course";
 
 export function CourseView({
   course,
+  locked = false,
   subjectName,
   boardName,
   studySubject,
 }: {
   course: Course;
+  locked?: boolean;
   subjectName: string;
   boardName: string;
   studySubject?: StudySubject;
@@ -37,23 +39,16 @@ export function CourseView({
     });
   }
 
-  if (flat.length === 0) {
-    return (
-      <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
-        <p className="text-sm text-secondary">
-          The course for this subject is being built — check back soon.
-        </p>
-      </div>
-    );
-  }
-
-  const embedUrl = toEmbedUrl(current.lesson.videoUrl);
+  const embedUrl = toEmbedUrl(current?.lesson.videoUrl);
+  const resources = current?.lesson.resources.filter(resource => isCourseAttachmentUrl(resource.url)) ?? [];
 
   return (
-    <div className="mt-6 grid gap-6 lg:grid-cols-[300px_1fr]">
+    <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(215px,275px)]">
       {/* Topic → subtopic → lesson tree */}
-      <aside className="lg:sticky lg:top-6 lg:self-start">
+      <aside aria-label="Course chapters" className="xl:col-start-2 xl:row-start-1 xl:sticky xl:top-6 xl:self-start">
+        <h2 className="mb-3 text-sm font-semibold text-foreground">Course chapters</h2>
         <div className="rounded-2xl border border-white/10 bg-white/5 p-2">
+          {!course.topics.length && <p className="p-3 text-sm text-secondary">{locked ? "Chapters are available to Gold members." : "No chapters published yet."}</p>}
           {course.topics.map((topic) => {
             const open = openTopics.has(topic.id);
             return (
@@ -72,10 +67,10 @@ export function CourseView({
                 </button>
                 {open &&
                   topic.subtopics.map((subtopic) => (
-                    <div key={subtopic.id} className="mb-1 pl-2">
-                      <p className="px-2 py-1 text-xs font-semibold uppercase tracking-wider text-secondary/80">
+                    <details key={subtopic.id} open={subtopic.id === current?.subtopic.id} className="mb-1 pl-2">
+                      <summary className="cursor-pointer px-2 py-1 text-xs font-semibold text-secondary">
                         {subtopic.title}
-                      </p>
+                      </summary>
                       <ul className="space-y-0.5 border-l border-white/10 pl-2">
                         {subtopic.lessons.map((lesson) => {
                           const entry = flat.find((f) => f.lesson === lesson)!;
@@ -85,6 +80,7 @@ export function CourseView({
                               <button
                                 type="button"
                                 onClick={() => setSelected(entry.globalIndex)}
+                                aria-current={isActive ? "true" : undefined}
                                 className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                                   isActive
                                     ? "bg-accent/15 font-medium text-accent"
@@ -101,7 +97,7 @@ export function CourseView({
                           );
                         })}
                       </ul>
-                    </div>
+                    </details>
                   ))}
               </div>
             );
@@ -110,7 +106,8 @@ export function CourseView({
       </aside>
 
       {/* Lesson pane */}
-      <div>
+      <div className="min-w-0 xl:col-start-1 xl:row-start-1">
+        {current ? <>
         <p className="text-xs font-semibold uppercase tracking-wider text-secondary/80">
           {current.topic.title} · {current.subtopic.title}
         </p>
@@ -124,13 +121,14 @@ export function CourseView({
         {embedUrl ? (
           <div
             className="mt-5 aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black"
-            onContextMenu={(e) => e.preventDefault()}
           >
             <iframe
               src={embedUrl}
               title={current.lesson.title}
               className="h-full w-full"
               loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              sandbox="allow-same-origin allow-scripts allow-presentation"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
@@ -149,11 +147,11 @@ export function CourseView({
 
         <div className="mt-6">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-secondary">
-            Resources
+            Worksheets, slides and lesson attachments
           </h3>
-          {current.lesson.resources.length > 0 ? (
+          {resources.length > 0 ? (
             <div className="mt-3 flex flex-col gap-2">
-              {current.lesson.resources.map((res) => (
+              {resources.map((res) => (
                 <DocumentLink
                   key={res.label + res.url}
                   href={res.url}
@@ -172,6 +170,11 @@ export function CourseView({
             </p>
           )}
         </div>
+        </> : <section className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <p className="text-xs font-semibold uppercase tracking-wider text-secondary">Full Course</p>
+          <h2 className="mt-2 text-2xl font-bold">{locked ? "Recorded lessons with Gold" : "Lessons coming soon"}</h2>
+          <p className="mt-2 text-sm text-secondary">{locked ? "Gold members can view the lessons and their attachments here." : "Recorded lessons, worksheets and slides will appear here once they’re published."}</p>
+        </section>}
       </div>
     </div>
   );

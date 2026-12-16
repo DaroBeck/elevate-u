@@ -28,12 +28,14 @@ function moveInArray<T>(arr: T[], i: number, dir: -1 | 1): T[] {
 }
 
 export function CourseEditor({
+  version,
   level,
   subjectSlug,
   boardCode,
   initialTopics,
   schemeNodes,
 }: {
+  version: string;
   level: string;
   subjectSlug: string;
   boardCode: string;
@@ -45,6 +47,7 @@ export function CourseEditor({
   const [selectedId, setSelectedId] = useState<string | null>(
     initialTopics[0]?.subtopics[0]?.lessons[0]?.id ?? null,
   );
+  const [reviewed, setReviewed] = useState(false);
   const [syncMsg, setSyncMsg] = useState("");
 
   const [state, formAction, pending] = useActionState(
@@ -89,7 +92,9 @@ export function CourseEditor({
   }
 
   return (
-    <form action={formAction} className="mt-4">
+    <form action={formAction} className="mt-4" onChange={() => setReviewed(false)}>
+      <input type="hidden" name="version" value={version} />
+      <input type="hidden" name="reviewed" value={reviewed ? "yes" : "no"} />
       <input type="hidden" name="level" value={level} />
       <input type="hidden" name="subjectSlug" value={subjectSlug} />
       <input type="hidden" name="boardCode" value={boardCode} />
@@ -251,13 +256,19 @@ export function CourseEditor({
         </div>
       </div>
 
+      <p className="mt-4 text-xs text-secondary">Uploaded files get a shareable URL immediately. Lesson changes are not visible until you publish.</p>
+      <div className="mt-6 rounded-xl border border-white/10 p-4">
+        <h2 className="font-semibold">Review chapter order</h2>
+        {topics.length ? <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">{topics.map(topic => <li key={topic.id}>{topic.title}<ul className="pl-4 text-secondary">{topic.subtopics.map(section => <li key={section.id}>{section.title}: {section.lessons.map(lesson => lesson.title).join(", ") || "No lessons"}</li>)}</ul></li>)}</ol> : <p className="text-sm text-secondary">An empty course will display as coming soon.</p>}
+        <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={reviewed} onChange={e => { e.stopPropagation(); setReviewed(e.target.checked); }} /> I’ve reviewed this course and want to publish it.</label>
+      </div>
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || !reviewed}
           className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-primary hover:bg-accent/90 disabled:opacity-60 transition-colors"
         >
-          {pending ? "Saving…" : "Save course"}
+          {pending ? "Publishing…" : "Publish course"}
         </button>
         {state && !state.ok && (
           <span className="text-sm text-gold" role="status">{state.message}</span>
@@ -387,6 +398,7 @@ function ResourceRow({
   onChange: (changes: Partial<CourseResource>) => void;
   onRemove: () => void;
 }) {
+  const [uploadError, setUploadError] = useState("");
   const [uploading, setUploading] = useState(false);
 
   async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
@@ -394,14 +406,18 @@ function ResourceRow({
     e.target.value = "";
     if (!file) return;
     setUploading(true);
+    setUploadError("");
     const fd = new FormData();
     fd.set("file", file);
     fd.set("level", level);
     fd.set("subjectSlug", subjectSlug);
     fd.set("boardCode", boardCode);
-    const result = await uploadCourseResource(fd);
-    setUploading(false);
-    if (result.ok && result.url) onChange({ url: result.url, label: res.label || file.name });
+    try {
+      const result = await uploadCourseResource(fd);
+      if (result.ok && result.url) onChange({ url: result.url, label: res.label || file.name });
+      else setUploadError(result.message);
+    } catch { setUploadError("Upload failed. Try a smaller file or use a link."); }
+    finally { setUploading(false); }
   }
 
   return (
@@ -411,8 +427,9 @@ function ResourceRow({
       <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors">
         <Upload className="size-3.5" aria-hidden="true" />
         {uploading ? "…" : "Upload"}
-        <input type="file" onChange={onPick} disabled={uploading} className="hidden" />
+        <input type="file" accept=".pdf,.pptx,.docx,.xlsx" onChange={onPick} disabled={uploading} className="hidden" />
       </label>
+      {uploadError && <p role="status" className="text-xs text-gold sm:col-span-full">{uploadError}</p>}
       <button type="button" onClick={onRemove} aria-label="Remove resource" className="rounded-full p-1.5 text-secondary hover:bg-red-400/10 hover:text-red-400 transition-colors">
         <X className="size-4" aria-hidden="true" />
       </button>

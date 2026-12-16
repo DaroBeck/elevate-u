@@ -1,6 +1,7 @@
+import { legacyNotesLink, parseNoteBundle, type NoteBundle } from "./revisionNoteAssets";
+
 // Revision notes are organised as Topics → Subtopics, each subtopic holding
-// rich HTML content. Shown in a two-pane reader (topic tree on the left, notes
-// on the right) and authored by staff at /staff/revision-notes.
+// rich HTML content. Shown in a two-pane reader (notes on the left, topics on the right) and authored by staff at /staff/revision-notes.
 
 export type RnSubtopic = {
   id: string;
@@ -9,6 +10,7 @@ export type RnSubtopic = {
   html: string;
   // The downloadable PDF version (R2 / external link).
   pdfUrl?: string;
+  bundle?: NoteBundle;
 };
 export type RnTopic = { id: string; title: string; subtopics: RnSubtopic[] };
 export type RevisionNotes = {
@@ -42,9 +44,11 @@ export function parseRevisionTopics(value: unknown): RnTopic[] {
       for (const rawSub of t.subtopics) {
         if (!rawSub || typeof rawSub !== "object") continue;
         const s = rawSub as Record<string, unknown>;
+        const bundle = parseNoteBundle(s.bundle);
         subs.push({
           id: typeof s.id === "string" ? s.id : nextId("s"),
           title: String(s.title ?? ""),
+          ...(bundle ? {bundle} : {}),
           html: String(s.html ?? ""),
           ...(typeof s.pdfUrl === "string" && s.pdfUrl
             ? { pdfUrl: s.pdfUrl }
@@ -112,9 +116,20 @@ export function notesForMember(notes: RevisionNotes, canView: (globalIndex: numb
       ...topic,
       subtopics: topic.subtopics.map(sub => {
         const open = canView(index++);
-        const { pdfUrl, ...rest } = sub;
+        const { pdfUrl, bundle: _privateBundle, ...rest } = sub;
+        void _privateBundle;
         return open ? { ...rest, ...(canDownload && pdfUrl ? { pdfUrl } : {}) } : { ...rest, html: "" };
       }),
     })),
   };
+}
+
+/** Information needed for the viewer, without any bucket keys or source links. */
+export function revisionReaderData(notes: RevisionNotes, canView: (index: number) => boolean) {
+  return flattenSubtopics(notes).map(({sub, globalIndex}) => ({
+    title: sub.title,
+    html: canView(globalIndex) ? sub.html : "",
+    pages: canView(globalIndex) ? sub.bundle?.pages ?? 0 : 0,
+    hasDownload: canView(globalIndex) && Boolean(sub.bundle || legacyNotesLink(sub.pdfUrl)),
+  }));
 }

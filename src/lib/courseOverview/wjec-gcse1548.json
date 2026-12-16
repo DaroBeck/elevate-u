@@ -3766,28 +3766,34 @@
       "topics": [
         {
           "number": "1",
-          "title": "Unit 1 · Non-calculator",
+          "title": "Number and finance",
           "assessedIn": [
-            "u1"
-          ],
-          "subtopics": [
-            "Number and finance",
-            "Measures and geometry",
-            "Handling data",
-            "Problem solving"
+            "u1",
+            "u2"
           ]
         },
         {
           "number": "2",
-          "title": "Unit 2 · Calculator-allowed",
+          "title": "Measures and geometry",
           "assessedIn": [
+            "u1",
             "u2"
-          ],
-          "subtopics": [
-            "Number and finance",
-            "Measures and geometry",
-            "Handling data",
-            "Problem solving"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Handling data",
+          "assessedIn": [
+            "u1",
+            "u2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Problem solving",
+          "assessedIn": [
+            "u1",
+            "u2"
           ]
         }
       ],
@@ -3795,6 +3801,10 @@
         {
           "label": "Check your specification",
           "text": "Summer 2026 was the final full assessment. January and June 2027 resits are subject to demand. The separate Mathematics and Numeracy Double Award is for new cohorts."
+        },
+        {
+          "label": "Both units cover the whole syllabus",
+          "text": "Every topic can be tested in either unit. Take both units at the same tier, in the same exam series."
         }
       ],
       "sources": [
@@ -3830,28 +3840,34 @@
       "topics": [
         {
           "number": "1",
-          "title": "Unit 1 · Non-calculator",
+          "title": "Number and finance",
           "assessedIn": [
-            "u1"
-          ],
-          "subtopics": [
-            "Number and finance",
-            "Measures and geometry",
-            "Handling data",
-            "Problem solving"
+            "u1",
+            "u2"
           ]
         },
         {
           "number": "2",
-          "title": "Unit 2 · Calculator-allowed",
+          "title": "Measures and geometry",
           "assessedIn": [
+            "u1",
             "u2"
-          ],
-          "subtopics": [
-            "Number and finance",
-            "Measures and geometry",
-            "Handling data",
-            "Problem solving"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Handling data",
+          "assessedIn": [
+            "u1",
+            "u2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Problem solving",
+          "assessedIn": [
+            "u1",
+            "u2"
           ]
         }
       ],
@@ -3859,6 +3875,10 @@
         {
           "label": "Check your specification",
           "text": "Summer 2026 was the final full assessment. January and June 2027 resits are subject to demand. The separate Mathematics and Numeracy Double Award is for new cohorts."
+        },
+        {
+          "label": "Both units cover the whole syllabus",
+          "text": "Every topic can be tested in either unit. Take both units at the same tier, in the same exam series."
         }
       ],
       "sources": [
@@ -3894,28 +3914,34 @@
       "topics": [
         {
           "number": "1",
-          "title": "Unit 1 · Non-calculator",
+          "title": "Number and finance",
           "assessedIn": [
-            "u1"
-          ],
-          "subtopics": [
-            "Number and finance",
-            "Measures and geometry",
-            "Handling data",
-            "Problem solving"
+            "u1",
+            "u2"
           ]
         },
         {
           "number": "2",
-          "title": "Unit 2 · Calculator-allowed",
+          "title": "Measures and geometry",
           "assessedIn": [
+            "u1",
             "u2"
-          ],
-          "subtopics": [
-            "Number and finance",
-            "Measures and geometry",
-            "Handling data",
-            "Problem solving"
+          ]
+        },
+        {
+          "number": "3",
+          "title": "Handling data",
+          "assessedIn": [
+            "u1",
+            "u2"
+          ]
+        },
+        {
+          "number": "4",
+          "title": "Problem solving",
+          "assessedIn": [
+            "u1",
+            "u2"
           ]
         }
       ],
@@ -3923,6 +3949,10 @@
         {
           "label": "Check your specification",
           "text": "Summer 2026 was the final full assessment. January and June 2027 resits are subject to demand. The separate Mathematics and Numeracy Double Award is for new cohorts."
+        },
+        {
+          "label": "Both units cover the whole syllabus",
+          "text": "Every topic can be tested in either unit. Take both units at the same tier, in the same exam series."
         }
       ],
       "sources": [

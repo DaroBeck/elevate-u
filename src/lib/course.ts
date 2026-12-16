@@ -164,25 +164,31 @@ export function toEmbedUrl(url: string | undefined): string | null {
   if (!u) return null;
   try {
     const parsed = new URL(u);
+    if (parsed.protocol !== "https:" || parsed.username || parsed.password) return null;
     const host = parsed.hostname.replace(/^www\./, "");
-    if (host === "youtu.be") {
-      return `https://www.youtube.com/embed/${parsed.pathname.slice(1)}`;
-    }
-    if (host === "youtube.com" || host === "m.youtube.com") {
-      const v = parsed.searchParams.get("v");
-      if (v) return `https://www.youtube.com/embed/${v}`;
-      if (parsed.pathname.startsWith("/embed/")) return u;
-    }
-    if (host === "vimeo.com") {
-      const id = parsed.pathname.split("/").filter(Boolean)[0];
+    const youtubeId = host === "youtu.be" ? parsed.pathname.slice(1)
+      : ["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)
+        ? parsed.searchParams.get("v") ?? parsed.pathname.match(/^\/(?:embed|shorts)\/([^/]+)$/)?.[1] : null;
+    if (youtubeId && /^[\w-]{11}$/.test(youtubeId)) return `https://www.youtube-nocookie.com/embed/${youtubeId}`;
+    if (["vimeo.com", "player.vimeo.com"].includes(host)) {
+      const id = parsed.pathname.match(/^\/(?:video\/)?(\d+)\/?$/)?.[1];
       if (id) return `https://player.vimeo.com/video/${id}`;
     }
     if (host === "drive.google.com") {
-      const m = parsed.pathname.match(/\/file\/d\/([^/]+)/);
-      if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+      const id = parsed.pathname.match(/^\/file\/d\/([\w-]+)(?:\/|$)/)?.[1];
+      if (id) return `https://drive.google.com/file/d/${id}/preview`;
     }
-    return u;
+    return null;
   } catch {
     return null;
   }
+}
+
+export function isCourseAttachmentUrl(value: unknown): value is string {
+  if (typeof value !== "string" || value.length > 2048 || /[\\\s]/.test(value)) return false;
+  if (value.startsWith("/") && !value.startsWith("//")) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password;
+  } catch { return false; }
 }

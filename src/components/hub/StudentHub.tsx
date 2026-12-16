@@ -364,7 +364,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <p className="mt-2 text-xs text-secondary">{stats.studiedDays} recorded {stats.studiedDays === 1 ? "study day" : "study days"} on this browser.</p>
             </section>}
           </>}
-          {current === "garden" && <><HHeading title="Garden" description="Plant a little progress. Your plant grows with the days you study, not the days you sign in, and every week adds a flower." /><Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={canopyPreview} /></>}
+          {current === "garden" && <><HHeading title="Garden" description="Grow a plant with the days you study. Take breaks without losing your progress." /><Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={canopyPreview} /></>}
           {current === "lab" && <section className="hub-card p-5 sm:p-8"><Pictogram icon={FlaskConical} /><div className="mt-4"><HHeading title="Virtual Lab" description="Coming later: simulated science practicals. There aren’t any experiments to run yet." /></div><Internal view="today">Back to Today</Internal></section>}
         </>}
       </div>

@@ -18,10 +18,12 @@ import {
   type RnSubtopic,
   type RnTopic,
 } from "@/lib/revisionNotes";
+import { legacyNotesLink, noteUploadMaxBytes } from "@/lib/revisionNoteAssets";
+import { renderNotePreview } from "@/components/revision/renderNotePreview.client";
 import { RichTextEditor } from "../content-overview/RichTextEditor";
 import {
   saveRevisionNotes,
-  uploadRevisionPdf,
+  uploadRevisionAsset,
   type ActionResult,
 } from "../actions";
 
@@ -180,7 +182,7 @@ export function RevisionNotesEditor({
                         }`}
                       >
                         {sub.title || "Untitled"}
-                        {sub.pdfUrl && (
+                        {(sub.pdfUrl || sub.bundle) && (
                           <FileText
                             className="ml-1 inline size-3 text-secondary/70"
                             aria-hidden="true"
@@ -264,7 +266,7 @@ export function RevisionNotesEditor({
                 level={level}
                 subjectSlug={subjectSlug}
                 boardCode={boardCode}
-                onChange={(pdfUrl) => patchSub(selected.id, { pdfUrl })}
+                onChange={(changes) => patchSub(selected.id, changes)}
               />
 
               <div>
@@ -320,29 +322,41 @@ function PdfSection({
   level: string;
   subjectSlug: string;
   boardCode: string;
-  onChange: (pdfUrl: string | undefined) => void;
+  onChange: (changes: Pick<RnSubtopic, "bundle" | "pdfUrl">) => void;
 }) {
   const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState("");
+  const legacy = legacyNotesLink(subtopic.pdfUrl);
 
   async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    if (file.size > noteUploadMaxBytes) return setMsg("The PDF must be under 4 MB. Try compressing it or splitting it by subtopic.");
     setUploading(true);
-    setMsg("");
-    const fd = new FormData();
-    fd.set("file", file);
-    fd.set("level", level);
-    fd.set("subjectSlug", subjectSlug);
-    fd.set("boardCode", boardCode);
-    const res = await uploadRevisionPdf(fd);
-    setUploading(false);
-    if (res.ok && res.url) {
-      onChange(res.url);
-      setMsg("PDF uploaded.");
-    } else {
-      setMsg(res.message);
+    setMsg("Preparing the PDF…");
+    const id = crypto.randomUUID();
+    async function upload(asset: string, blob: Blob, filename: string) {
+      const fd = new FormData();
+      fd.set("file", blob, filename);
+      fd.set("level", level);
+      fd.set("subjectSlug", subjectSlug);
+      fd.set("boardCode", boardCode);
+      fd.set("bundle", id);
+      fd.set("asset", asset);
+      const response = await uploadRevisionAsset(fd);
+      if (!response.ok) throw new Error(response.message);
+    }
+    try {
+      const pages = await renderNotePreview(file, (page, image) => upload("p" + page, image, "p" + page + ".webp"),
+        (page,count) => setMsg(`Preparing preview page ${page} of ${count}…`));
+      await upload("original", file, file.name);
+      onChange({bundle:{id,pages}, pdfUrl:undefined});
+      setMsg("Preview and original uploaded. Save the notes to make them available.");
+    } catch (error) {
+      setMsg(error instanceof Error ? error.message : "Could not prepare that PDF.");
+    } finally {
+      setUploading(false);
     }
   }
 
@@ -350,21 +364,21 @@ function PdfSection({
     <div>
       <p className="mb-2 text-sm font-semibold text-foreground">
         PDF notes{" "}
-        <span className="font-normal text-secondary">(downloadable version)</span>
+        <span className="font-normal text-secondary">(on-site preview and Gold download)</span>
       </p>
       <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-        {subtopic.pdfUrl ? (
+        {subtopic.bundle || legacy ? (
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <DocumentLink
-              href={subtopic.pdfUrl}
+            {legacy && !subtopic.bundle ? <DocumentLink
+              href={legacy}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
             >
               <FileText className="size-4" aria-hidden="true" /> Current PDF
               <ExternalLink className="size-3.5" aria-hidden="true" />
-            </DocumentLink>
+            </DocumentLink> : <span className="text-sm text-accent">Private PDF · {subtopic.bundle?.pages} preview pages</span>}
             <button
               type="button"
-              onClick={() => onChange(undefined)}
+              onClick={() => onChange({bundle:undefined,pdfUrl:undefined})}
               className="inline-flex items-center gap-1 text-xs text-secondary/70 hover:text-red-400 transition-colors"
             >
               <X className="size-3.5" aria-hidden="true" /> Remove
@@ -385,14 +399,9 @@ function PdfSection({
               className="hidden"
             />
           </label>
-          <input
-            value={subtopic.pdfUrl ?? ""}
-            onChange={(e) => onChange(e.target.value || undefined)}
-            placeholder="…or paste a PDF link (e.g. Google Drive)"
-            className={field}
-          />
+          <p className="self-center text-xs text-secondary">PDF only, up to 4 MB. Include typed notes below for a selectable reading alternative.</p>
         </div>
-        {msg && <p className="mt-2 text-xs text-secondary">{msg}</p>}
+        {msg && <p role="status" className="mt-2 text-xs text-secondary">{msg}</p>}
       </div>
     </div>
   );

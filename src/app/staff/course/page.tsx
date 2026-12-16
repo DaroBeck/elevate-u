@@ -3,8 +3,8 @@ import { parseCourseTopics } from "@/lib/course";
 import { parseRevisionTopics } from "@/lib/revisionNotes";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 import { toSchemeNodes, type SchemeNode } from "@/lib/schemeSync";
-import { can } from "@/lib/roles";
-import { getStaffRole } from "@/lib/roles.server";
+import { requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
+import { courseTarget } from "@/lib/courseEditorial";
 import { PaperTargetPicker } from "../past-papers/PaperTargetPicker";
 import { CourseEditor } from "./CourseEditor";
 
@@ -15,16 +15,17 @@ export default async function StaffCoursePage({
 }: {
   searchParams: Promise<{ level?: string; subject?: string; board?: string }>;
 }) {
-  const role = await getStaffRole();
+  await requireStaffResourceAdmin(true);
   const sp = await searchParams;
   const level = (sp.level ?? "").trim();
   const subjectSlug = (sp.subject ?? "").trim();
   const boardCode = (sp.board ?? "").trim();
-  const hasTarget = Boolean(level && subjectSlug && boardCode);
+  const hasTarget = Boolean(courseTarget(level, subjectSlug, boardCode));
 
   let initialTopics: ReturnType<typeof parseCourseTopics> = [];
   let schemeNodes: SchemeNode[] = [];
   let dbError = false;
+  let version = "new";
   if (hasTarget && isDatabaseConfigured) {
     try {
       const [course, scheme, rn] = await Promise.all([
@@ -45,6 +46,7 @@ export default async function StaffCoursePage({
         }),
       ]);
       initialTopics = parseCourseTopics(course?.topics);
+      version = course?.updatedAt.toISOString() ?? "new";
       schemeNodes = toSchemeNodes(parseRevisionTopics(scheme?.topics ?? rn?.topics));
     } catch {
       dbError = true;
@@ -55,8 +57,7 @@ export default async function StaffCoursePage({
     <div>
       <h1 className="text-2xl font-bold text-foreground">Manage Course</h1>
       <p className="mt-1 text-sm text-secondary">
-        Pick a level, subject and board, then build the course as Topics →
-        Lessons. Each lesson has an embedded video and resources.
+        Pick a level, subject and board, then build the course as Chapters → sections → lessons. Each lesson has an embedded video and resources.
       </p>
 
       <PaperTargetPicker
@@ -83,8 +84,10 @@ export default async function StaffCoursePage({
           <h2 className="text-sm font-semibold uppercase tracking-wider text-secondary">
             {level} / {subjectSlug} / {boardCode}
           </h2>
-          {can(role, "edit") ? (
+          {isDatabaseConfigured && !dbError ? (
             <CourseEditor
+              key={`${level}/${subjectSlug}/${boardCode}/${version}`}
+              version={version}
               level={level}
               subjectSlug={subjectSlug}
               boardCode={boardCode}
@@ -93,7 +96,7 @@ export default async function StaffCoursePage({
             />
           ) : (
             <p className="mt-4 rounded-xl border border-white/10 bg-white/5 px-4 py-6 text-sm text-secondary">
-              You need editor or admin access to change the course.
+              The editor needs a working database before it can save or publish.
             </p>
           )}
         </div>

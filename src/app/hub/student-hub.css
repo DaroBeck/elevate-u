@@ -93,3 +93,31 @@
 .hub-primary, .hub-soft, .hub-nav { min-height: 2.75rem; }
 .hub-primary { max-width: 100%; }
 .hub-course-card { flex-direction: column; align-items: stretch; }
+
+/* The Garden: keep colour in the illustration so controls read like the Hub. */
+.garden-habitat {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--hub-mint) 24%, var(--surface)), var(--surface) 70%);
+}
+.garden-growth {
+  appearance: none;
+  display: block;
+  height: .55rem;
+  border-radius: 1rem;
+  border: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--hub-mint) 20%, var(--surface));
+}
+.garden-growth::-webkit-progress-bar { background: transparent; }
+.garden-growth::-webkit-progress-value { background: #32966f; border-radius: 1rem; }
+.garden-growth::-moz-progress-bar { background: #32966f; border-radius: 1rem; }
+.garden-choice[aria-pressed="true"], .garden-choice[aria-current="step"] {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--surface));
+}
+button.garden-choice[aria-disabled="true"] { cursor: not-allowed; }
+button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--color-accent); }
+.garden-day-watered {
+  color: var(--foreground);
+  border-color: #32966f;
+  background: color-mix(in srgb, #32966f 21%, var(--surface));
+}

@@ -1,0 +1,67 @@
+import { bankTopicTitleKey, type BankOutline, type BankTopic } from "./questionBank";
+import { flattenSubtopics, type RevisionNotes } from "./revisionNotes";
+
+export type ResourceChapter = {
+  id: string;
+  title: string;
+  number?: string;
+  children?: ResourceChapter[];
+  notesIndex?: number;
+};
+export type ResourceChapterSection = { id: string; label: string; chapters: ResourceChapter[] };
+
+function fromTopic(topic: BankTopic, id: string): ResourceChapter {
+  return {
+    id, title: topic.title, number: topic.displayNumber,
+    ...(topic.children?.length ? { children: topic.children.map((child, i) => fromTopic(child, id + "." + i)) } : {}),
+  };
+}
+
+export function resourceChapters(outlines: BankOutline[], notes?: RevisionNotes): ResourceChapterSection[] {
+  const sections = outlines.filter(outline => outline.groups.length).map((outline, i) => ({
+    id: `spec-${i}`, label: outline.label,
+    chapters: outline.groups.flatMap((group, g): ResourceChapter | ResourceChapter[] => {
+      const id = `spec-${i}.${g}`;
+      if (outline.groups.length === 1 && bankTopicTitleKey(group.title) === "specification topics") {
+        return group.topics.map((topic,n) => fromTopic(topic, id + "." + n));
+      }
+      if (group.topics.length === 1 && group.topics[0].id === group.id &&
+          bankTopicTitleKey(group.title) === bankTopicTitleKey(group.topics[0].title)) {
+        return fromTopic(group.topics[0], id);
+      }
+      return {id, title: group.title, children: group.topics.map((topic, n) => fromTopic(topic, id + "." + n))};
+    }),
+  }));
+  if (!notes?.topics.length) return sections;
+
+  const nodes = (list: ResourceChapter[]): ResourceChapter[] => list.flatMap(node => [node, ...nodes(node.children ?? [])]);
+  const extras = new Map<string, ResourceChapter>();
+  for (const { topic, sub, globalIndex } of flattenSubtopics(notes)) {
+    const title = bankTopicTitleKey(sub.title);
+    const matches = sections.flatMap(section => nodes(section.chapters)).filter(chapter => bankTopicTitleKey(chapter.title) === title);
+    const exact = matches.length === 1 ? matches[0] : undefined;
+    if (exact && exact.notesIndex === undefined) {
+      exact.notesIndex = globalIndex;
+    } else {
+      const existing = extras.get(topic.id) ?? { id: "notes-" + topic.id, title: topic.title, children: [] };
+      existing.children!.push({ id: "notes-" + globalIndex, title: sub.title, notesIndex: globalIndex });
+      extras.set(topic.id, existing);
+    }
+  }
+  if (extras.size) sections.push({ id: "authored", label: sections.length ? "Additional notes" : "Topics", chapters: [...extras.values()] });
+  return sections;
+}
+
+export function activeResourceChapter(sections: ResourceChapterSection[], id: string | undefined, notesIndex: number | undefined) {
+  function find(nodes: ResourceChapter[]): ResourceChapter | undefined {
+    for (const node of nodes) {
+      if (id !== undefined ? node.id === id : notesIndex !== undefined && node.notesIndex === notesIndex) return node;
+      const found = find(node.children ?? []);
+      if (found) return found;
+    }
+  }
+  for (const section of sections) {
+    const chapter = find(section.chapters);
+    if (chapter) return chapter;
+  }
+}

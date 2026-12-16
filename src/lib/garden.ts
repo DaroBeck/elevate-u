@@ -60,3 +60,38 @@ export function parseGrove(raw: string | null): GroveTree[] {
       && typeof t.name === "string" && typeof t.at === "number").slice(0, 500);
   } catch { return []; }
 }
+
+export const gardenSeeds = [
+  { id: "blossom", name: "Cherry blossom", days: 0, leaf: "#26956e", edge: "#54bc91", light: "#8dd7aa", bloom: "#ff99bd", shade: "#e9628b", centre: "#ffdf83" },
+  { id: "amber", name: "Amber maple", days: 0, leaf: "#be6035", edge: "#df8656", light: "#f7b66f", bloom: "#ffd879", shade: "#ea9d48", centre: "#fff2bd" },
+  { id: "lavender", name: "Lavender tree", days: 0, leaf: "#3c8876", edge: "#72b8a6", light: "#a2dec9", bloom: "#c5a5f0", shade: "#a079cc", centre: "#fff1be" },
+  { id: "moon", name: "Moonflower", days: 14, leaf: "#407e9f", edge: "#72acbf", light: "#a4cdd8", bloom: "#ede4ff", shade: "#a9a0ef", centre: "#ffdc93" },
+  { id: "gold", name: "Golden wattle", days: 35, leaf: "#4c8262", edge: "#72ae72", light: "#a5cc8c", bloom: "#ffd677", shade: "#ebac35", centre: "#fff19a" },
+] as const;
+
+export type SeedId = typeof gardenSeeds[number]["id"];
+
+export function gardenSeed(id: string | null, studiedDays: number) {
+  return gardenSeeds.find(seed => seed.id === id && studiedDays >= seed.days) ?? gardenSeeds[0];
+}
+
+export function gardenGrowth(studiedDays: number) {
+  const days = Number.isFinite(studiedDays) ? Math.max(0, Math.trunc(studiedDays)) : 0;
+  const stage = plantStage(days);
+  const from = plantStages[stage.index].days;
+  const next = plantStages[stage.index + 1];
+  const interval = next ? next.days - from : 0;
+  return { ...stage, days, progress: interval ? (days - from) / interval : 1 };
+}
+
+/** Marks each day as complete, not yet studied, or in the future, without changing the historical totals. */
+export function gardenWeekDays(rows: HubActivity[], start: Date, now: number) {
+  const today = dayKey(now);
+  const studied = new Set(rows.filter(row => row.endedAt <= now && (row.seconds > 0 || (row.questions ?? 0) > 0 || row.kind === "paper")).map(row => dayKey(row.endedAt)));
+  return Array.from({length: 7}, (_, i) => {
+    const date = new Date(start);
+    date.setDate(start.getDate() + i);
+    const key = dayKey(+date);
+    return { key, date, complete: studied.has(key), future: key > today };
+  });
+}

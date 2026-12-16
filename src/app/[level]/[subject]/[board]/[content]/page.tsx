@@ -36,7 +36,9 @@ import { ManageGradeBoundariesLink } from "@/components/pastpapers/ManageGradeBo
 import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
 import { PastPapersView } from "@/components/pastpapers/PastPapersView";
 import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
-import { getDisplayCourse } from "@/lib/courseStore";
+import FullCourseWorkspace from "@/components/course/FullCourseWorkspace";
+import { ResourceOutlineView } from "@/components/resources/ResourceOutlineView";
+import { resourceChapters } from "@/lib/resourceChapters";
 import { getDisplayTopicalQuestions } from "@/lib/topicalQuestionsStore";
 import { onlyTopicalSource } from "@/lib/topicalQuestions";
 import {
@@ -46,11 +48,10 @@ import {
 } from "@/lib/masteryStore";
 import { toPublicMastery } from "@/lib/mastery";
 import { getMembershipStatus } from "@/lib/membership.server";
-import { canDownloadNotes, canViewSubtopic } from "@/lib/membership";
-import { notesForMember } from "@/lib/revisionNotes";
+import { canViewSubtopic } from "@/lib/membership";
+import { flattenSubtopics, revisionReaderData } from "@/lib/revisionNotes";
 import { currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
-import { CourseView } from "@/components/course/CourseView";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from "@/lib/questionBank";
@@ -117,6 +118,7 @@ export default async function SubjectContentPage({
   const isGradeBoundaries = contentType.slug === "grade-boundaries";
   const isRevisionNotes = contentType.slug === "revision-notes";
   const isCourse = contentType.slug === "full-course";
+  const isOutlineResource = contentType.slug === "flashcards" || contentType.slug === "mindmaps";
   const isQuestionBank = contentType.slug === "question-bank";
   const isChecklist = contentType.slug === "learning-checklist";
   const isBlurt = contentType.slug === "blurt-mode";
@@ -138,7 +140,10 @@ export default async function SubjectContentPage({
   const revisionNotes = isRevisionNotes || isBlurt
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
-  const course = isCourse ? await getDisplayCourse(level, subject, board) : null;
+  const chapterSections = isRevisionNotes || isOutlineResource
+    ? resourceChapters(buildBankOutline(getCourseOverview(level, subject, board), level, subject, board,
+        await getBankSpecificationDetails(level, subject, board)), revisionNotes ?? undefined)
+    : [];
   const topicalQuestions = isTopicPractice
     ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
     : null;
@@ -257,22 +262,20 @@ export default async function SubjectContentPage({
             label={contentType.label}
             emptyMessage="Original exam-style practice questions are coming soon for this course."
           />
-        ) : isCourse && course ? (
-          <CourseView
-            course={course}
-            studySubject={studySubject}
-            subjectName={subjectName}
-            boardName={level === "ap" ? "" : examBoard.name}
-          />
+        ) : isCourse ? (
+          <FullCourseWorkspace courseKey={`${level}/${subject}/${board}`} studySubject={studySubject}
+            subjectName={subjectName} boardName={level === "ap" ? "" : examBoard.name} />
         ) : isRevisionNotes && revisionNotes ? (
           <RevisionNotesView
-            notes={notesForMember(revisionNotes, index => canViewSubtopic(index, membershipTier), canDownloadNotes(membershipTier, membership.onTrial))}
+            sections={chapterSections}
+            reader={revisionReaderData(revisionNotes, index => canViewSubtopic(index, membershipTier))}
+            itemIds={flattenSubtopics(revisionNotes).map(({topic, sub}) => topic.id + "/" + sub.id)}
             tier={membershipTier}
             onTrial={membership.onTrial}
             studySubject={studySubject}
-            subjectName={subjectName}
-            boardName={level === "ap" ? "" : examBoard.name}
           />
+        ) : isOutlineResource ? (
+          <ResourceOutlineView sections={chapterSections} label={contentType.label} />
         ) : isPastPapers ? (
           <>
             {isClerkConfigured && (
