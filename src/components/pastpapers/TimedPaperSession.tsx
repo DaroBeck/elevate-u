@@ -1,5 +1,6 @@
 "use client";
 
+import { cleanPaperHref } from "@/lib/cleanRetry";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
@@ -87,7 +88,7 @@ function ResourceLink({ url, children }: { url: string; children: React.ReactNod
 }
 
 export function TimedPaperSession({
-  paper, storageKey, subject, examDeskEnabled, onClose, onRemember, onScoreSaved, noSpoilers = false,
+  paper, storageKey, subject, examDeskEnabled, onClose, onRemember, onScoreSaved, noSpoilers = false, freshRetry = false, retryQuestion,
 }: {
   paper: PastPaper;
   storageKey: string;
@@ -95,6 +96,8 @@ export function TimedPaperSession({
   subject?: StudySubject;
   examDeskEnabled?: boolean;
   noSpoilers?: boolean;
+  freshRetry?: boolean;
+  retryQuestion?: string;
   onClose: () => void;
   onRemember?: (started: boolean) => void;
 }) {
@@ -106,10 +109,10 @@ export function TimedPaperSession({
   const notesId = useId();
   const timerId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [attempt, setAttempt] = useState(() => loadAttempt(key));
+  const [attempt, setAttempt] = useState(() => freshRetry ? empty : loadAttempt(key));
   const [now, setNow] = useState(Date.now);
   const [mode, setMode] = useState<PaperMode>("timed");
-  const [sessionNoSpoilers, setSessionNoSpoilers] = useState(attempt.noSpoilers ?? noSpoilers);
+  const [sessionNoSpoilers, setSessionNoSpoilers] = useState(freshRetry || (attempt.noSpoilers ?? noSpoilers));
   const activeMode = attempt.mode ?? (attempt.endsAt !== null ? "timed" : mode);
   const started = attempt.endsAt !== null || attempt.startedAt !== undefined;
   const [storageFailed, setStorageFailed] = useState(false);
@@ -171,15 +174,19 @@ export function TimedPaperSession({
 
   useEffect(() => {
     if (expired && attempt.endsAt !== null && attempt.totalSeconds) {
+      if (freshRetry) storeAutomaticCompletions(storageKey, { [paperKey]: attempt.endsAt });
       saveHubActivity({ id: `paper:${storageKey}:${paperKey}:${attempt.endsAt}`.slice(0, 300),
         kind: "paper", endedAt: attempt.endsAt, seconds: attempt.totalSeconds });
     }
-  }, [expired, attempt.endsAt, attempt.totalSeconds, storageKey, paperKey]);
+  }, [expired, attempt.endsAt, attempt.totalSeconds, storageKey, paperKey, freshRetry]);
 
   function saveAttempt(next: Attempt) {
     setAttempt(next);
     try {
-      if (next === empty) {
+      if (freshRetry) {
+        // Keep this clean run separate; never overwrite the regular active attempt.
+        if (next.finishedAt !== null) storeAutomaticCompletions(storageKey, { [paperKey]: next.finishedAt });
+      } else if (next === empty) {
         const finishedAt = attempt.finishedAt ?? (expired ? attempt.endsAt : null);
         if (finishedAt !== null) storeAutomaticCompletions(storageKey, { [paperKey]: finishedAt });
         localStorage.removeItem(key);
@@ -261,7 +268,7 @@ export function TimedPaperSession({
     return {
       title: [paper.title, paper.session, paper.code].filter(Boolean).join(" · "),
       subject: subject ? [subject.level, subject.name, subject.board].filter(Boolean).join(" · ") : "",
-      href: url.pathname + url.search,
+      href: cleanPaperHref(subject?.path ?? storageKey,paperKey) ?? url.pathname + url.search,
       paperUrl: paper.questionPaper,
     };
   }
@@ -281,6 +288,7 @@ export function TimedPaperSession({
             <p className="text-xs font-semibold text-accent">{subject ? [subject.level, subject.board, subject.name].filter(Boolean).join(" · ") : "Timed practice"}</p>
             <h2 id={titleId} className="mt-1 break-words text-lg font-bold sm:text-xl">{paper.title}</h2>
             <p className="mt-1 text-xs text-secondary">{[paper.session, paper.code].filter(Boolean).join(" · ")}</p>
+            {retryQuestion && <p className="mt-1 text-sm font-semibold">Retry question {retryQuestion}</p>}
           </div>
           <button type="button" aria-label="Close timed practice" className="grid size-11 shrink-0 place-items-center rounded-lg border border-[var(--surface-border)] text-secondary hover:text-foreground" onClick={() => dialog.current?.close()}>
             <X className="size-5" aria-hidden="true" />
@@ -324,6 +332,7 @@ export function TimedPaperSession({
               </div>)}
             </section>}
             <section id={timerId} tabIndex={-1} aria-label="Practice timer" className={card + " space-y-3 p-4 focus-visible:outline-accent"}>
+              {freshRetry && !started && <p className="text-xs text-secondary">Fresh retry. Your previous work stays saved. This timer and your new draft stay on this page until you close it.</p>}
               {!started && <label className="grid gap-1 text-xs text-secondary">Practice mode
                 <select className={selectClass} value={activeMode} onChange={e => { if (isPaperMode(e.target.value)) setMode(e.target.value); }}>
                   {Object.entries(paperModes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
@@ -355,9 +364,9 @@ export function TimedPaperSession({
                 <>
                   {Boolean(attempt.extraPercent) && <p className="text-xs font-medium text-accent">+{attempt.extraPercent}% extra time applied</p>}
                   <p className="text-xs leading-relaxed text-secondary" role="status">
-                    {expired ? "Time is up. Your saved answers are available below." :
-                      complete ? "Attempt finished. Download or mark your answers below." : paused ? "Pause is saved. Pick up here whenever you’re ready." :
-                      activeMode === "timed" ? "The clock keeps running if you close without pausing." : "No countdown is running. Finish when you’re ready."}
+                    {expired ? (freshRetry ? "Time is up. Your answers are available below." : "Time is up. Your saved answers are available below.") :
+                      complete ? "Attempt finished. Download or mark your answers below." : paused ? (freshRetry ? "Paused for this visit. Resume when you’re ready." : "Pause is saved. Pick up here whenever you’re ready.") :
+                      activeMode === "timed" ? (freshRetry ? "Closing ends this practice timer." : "The clock keeps running if you close without pausing.") : "No countdown is running. Finish when you’re ready."}
                   </p>
                   {!complete ? (
                     <div className="flex flex-wrap gap-2">

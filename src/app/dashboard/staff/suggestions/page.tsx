@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthNotConfigured } from "@/components/auth/AuthNotConfigured";
 import { isClerkConfigured } from "@/lib/clerk";
+import { QualificationRequestPriorities } from "@/components/staff/QualificationRequestPriorities";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Suggestions Log | ElevateU Staff" };
@@ -46,6 +47,8 @@ export default async function StaffSuggestionsPage() {
       </p>
 
 
+      {!loadError && <QualificationRequestPriorities submissions={suggestions} />}
+
       <div className="mt-8">
         {loadError ? (
           <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
@@ -67,7 +70,8 @@ export default async function StaffSuggestionsPage() {
             {suggestions.map((suggestion) => (
               <li
                 key={suggestion.id}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5"
+                id={`suggestion-${suggestion.id}`}
+                className="scroll-mt-28 rounded-2xl border border-white/10 bg-white/5 p-5"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <p className="text-sm font-bold text-foreground">

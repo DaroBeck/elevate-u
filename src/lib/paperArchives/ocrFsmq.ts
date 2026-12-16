@@ -1,6 +1,7 @@
 import type { PastPaper, SubjectPastPapers } from "../pastPapers";
 
 const hub = "https://www.ocr.org.uk/qualifications/fsmq/additional-mathematics/assessment/";
+const june2026 = { state: "not-released", source: hub, checkedOn: "2026-12-16" } as const;
 const pdf = (file: string) => `https://www.ocr.org.uk/Images/${file}.pdf`;
 
 type Series = [year: number, question: string, markScheme?: string, report?: string, extra?: [label: string, file: string, page?: number]];
@@ -55,6 +56,12 @@ export const ocrFsmq: SubjectPastPapers = {
   legacySource: { label: "OCR legacy specification", url: "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/fsmq-amendment-240118/" },
   papers: [
     ...papers(current),
+    {
+      year: 2026, session: "June 2026", title: "Additional Mathematics", group: "Paper 1", code: "6993/01",
+      durationMinutes: 120, maxMarks: 100,
+      extras: [{ label: "Formulae sheet", url: pdf("742418-formulae-sheet") }],
+      documentAvailability: { questionPaper: june2026, markScheme: june2026, examinerReport: june2026 },
+    },
     ...papers(legacy, true),
     ...modifiedPapers,
     {

@@ -1,3 +1,5 @@
+import type { PaperDocument, VerifiedDocumentStatus } from "./paperDocumentAvailability";
+
 // Per-subject past-paper records can link to official public source files or
 // to files the site has permission to host. The static archive is a fallback
 // for deployments without published staff-managed records.
@@ -58,6 +60,8 @@ export type PastPaper = {
   savedProgressKey?: string;
   markScheme?: string;
   examinerReport?: string;
+  // Use only for exact document/edition availability backed by a publisher source.
+  documentAvailability?: Partial<Record<PaperDocument, VerifiedDocumentStatus>>;
   // Any extra files that come with the paper (formulae sheet, insert, etc.).
   extras?: PaperResource[];
   // Raw-mark grade boundaries for this paper (added later).

@@ -71,12 +71,10 @@ export function Footer() {
 
       <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center gap-3 border-t border-white/10 pt-6 text-xs text-secondary sm:flex-row sm:justify-between">
         <p>&copy; {new Date().getFullYear()} ElevateU. All rights reserved.</p>
-        <Link
-          href="/contact"
-          className="font-semibold text-accent hover:text-accent/80"
-        >
-          Missing Something? Let us know →
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/resource-report" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Report a resource</Link>
+          <Link href="/contact" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Contact us</Link>
+        </div>
       </div>
     </footer>
   );

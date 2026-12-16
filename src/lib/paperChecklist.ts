@@ -117,7 +117,7 @@ export function notifyChecklistChanged() { window.dispatchEvent(new Event(checkl
 export const paperScoresKey = (archive: string) => `elevateu:pastpapers:${archive}`;
 const paperScoreLabelsKey = (archive: string) => `elevateu:paper-score-labels:v1:${archive}`;
 const deskPapersKey = (archive: string) => `elevateu:paper-checklist-editions:v1:${archive}`;
-export type SavedPaperScore = { key: string; label: string; value: string; max?: number; at?: number };
+export type SavedPaperScore = { key: string; label: string; value: string; max?: number; at?: number; mode?: import("./paperScoreHistory").PaperMode };
 export type SubjectPaperProgress = { completed: number; scores: SavedPaperScore[] };
 type StorageIndex = Pick<Storage, "getItem" | "key" | "length">;
 
