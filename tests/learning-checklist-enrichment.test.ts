@@ -25,8 +25,8 @@ test("curated mastery rows extend exact existing official parents with unique ke
     }
     assert.ok(counts[route], route);
   }
-  assert.equal(Object.keys(counts).length, 34);
-  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0), 519);
+  assert.equal(Object.keys(counts).length, 37);
+  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0), 570);
   console.log("Added checklist rows by exact course:", counts);
 });
 

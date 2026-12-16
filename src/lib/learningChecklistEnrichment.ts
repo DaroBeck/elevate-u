@@ -1,6 +1,97 @@
 // Original mastery prompts mapped to exact IDs from the linked awarding-body outlines.
 // Existing topic keys are untouched. Add a curated skill beneath its verified parent only.
 const enrichment = {
+  "gcse/english-language/edexcel": {
+    "[\"1EN0\",\"1\",\"1:1\"]": [
+      "Trace a shift in what the narrator notices",
+      "Explain how a short quotation supports an inference about a character",
+      "Evaluate an interpretation using evidence from more than one point in the extract"
+    ],
+    "[\"1EN0\",\"2\",\"2:1\"]": [
+      "Plan an opening, turning point and ending for the chosen prompt",
+      "Use paragraph breaks to shift time, place or viewpoint",
+      "Edit sentence boundaries without losing the intended voice"
+    ],
+    "[\"1EN0\",\"3\",\"3:1\"]": [
+      "Draw a supported inference from each non-fiction text",
+      "Compare how two writers frame the same issue",
+      "Test an evaluation against details from the specified text"
+    ],
+    "[\"1EN0\",\"4\",\"4:1\"]": [
+      "Set a clear purpose and adapt the register to the named reader",
+      "Shape paragraphs to develop a position rather than repeat it",
+      "Revise a transactional opening so the form and audience are immediately clear"
+    ],
+    "[\"1EN2\",\"specification-topics\",\"1\"]": [
+      "Use sentence context to infer the meaning of an unfamiliar expression in older non-fiction",
+      "Support an inference with one precise detail from the specified source",
+      "Evaluate a writer’s choice of evidence or example"
+    ],
+    "[\"1EN2\",\"specification-topics\",\"2\"]": [
+      "Distinguish the audience’s likely concerns from the writer’s goal",
+      "Arrange a transactional response so each paragraph advances the purpose",
+      "Edit pronoun reference and punctuation where they obscure the message"
+    ],
+    "[\"1EN2\",\"specification-topics\",\"3\"]": [
+      "Distinguish how a narrator and a first-person witness present experience",
+      "Compare how two writers shape different impressions of a shared theme",
+      "Explain how a structural shift changes the reader’s expectations"
+    ],
+    "[\"1EN2\",\"specification-topics\",\"4\"]": [
+      "Turn a writing prompt into one manageable scene",
+      "Use setting details to convey a viewpoint without explaining it directly",
+      "Choose a sentence pattern to change pace and check the resulting punctuation"
+    ]
+  },
+  "gcse/english-language/ocr": {
+    "[\"gcse\",\"specification-topics\",\"1\"]": [
+      "Separate a writer’s explicit claim from an implied attitude",
+      "Compare how two non-fiction texts build credibility",
+      "Support a synthesis with a precise detail from each text"
+    ],
+    "[\"gcse\",\"specification-topics\",\"2\"]": [
+      "Identify the purpose, form and audience before planning the response",
+      "Order reasons so the most convincing detail supports the intended outcome",
+      "Choose examples and register suited to the reader"
+    ],
+    "[\"gcse\",\"specification-topics\",\"3\"]": [
+      "Explain how narrative viewpoint limits what the reader knows",
+      "Trace a change in tension across the passage",
+      "Compare how writers use openings or endings to shape an impression"
+    ],
+    "[\"gcse\",\"specification-topics\",\"4\"]": [
+      "Plan a scene around a change in situation or understanding",
+      "Vary descriptive focus and sentence length to control pace",
+      "Revise a paragraph for a consistent tense and viewpoint"
+    ]
+  },
+  "gcse/english-literature/edexcel": {
+    "[\"linear\",\"specification-topics\",\"1\"]": [
+      "Analyse stage dialogue or action in a supplied Shakespeare extract",
+      "Build a whole-play argument using a moment outside the extract",
+      "Connect a relevant contextual detail to an interpretation of the play"
+    ],
+    "[\"linear\",\"specification-topics\",\"2\"]": [
+      "Select moments from the studied post-1914 text that test a thematic argument",
+      "Explain how the chosen genre shapes meaning, using dialogue, narration or dramatic action as appropriate",
+      "Check expression and literary vocabulary when editing an essay"
+    ],
+    "[\"linear\",\"specification-topics\",\"3\"]": [
+      "Analyse how the nineteenth-century novelist makes a detail significant in the extract",
+      "Trace a theme across an early and a late moment in the novel",
+      "Use contextual knowledge only where it deepens the interpretation"
+    ],
+    "[\"linear\",\"specification-topics\",\"4\"]": [
+      "Select a second anthology poem that offers a useful contrast",
+      "Pair quotations around a shared idea instead of writing separate mini-essays",
+      "Compare how form or structure shapes a voice, mood or theme"
+    ],
+    "[\"linear\",\"specification-topics\",\"5\"]": [
+      "Infer who speaks, who is addressed and what changes in an unfamiliar poem",
+      "Build a comparison around an effect rather than a list of techniques",
+      "Support a contrast between two unfamiliar poems using details from both"
+    ]
+  },
   "gcse/biology/aqa": {
     "[\"gcse\",\"1\",\"1~4.1.1:1\",\"1~4.1.1:1~4.1.1.5:5\"]": [
       "Convert between millimetres and micrometres",
