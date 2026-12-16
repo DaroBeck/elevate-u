@@ -57,7 +57,7 @@ const percent = (t: Pick<TopicScore, "awarded" | "max">) => Math.round(t.awarded
 function WeakestTopics({ path, data, topics, scores }: { path: string; data: BankTopicData; topics: TopicScore[]; scores: Readonly<Record<string, BankQuestionScore>> }) {
   if (!topics.length) return null;
   return <div className="mt-2">
-    <p className="text-[11px] font-bold uppercase tracking-[.14em] text-secondary">Topics to revisit</p>
+    <p className="text-[11px] font-bold uppercase tracking-[.14em] text-secondary">Topic history</p>
     <p className="mt-1 text-xs text-secondary">Based on marks saved in the bank, including self-marked answers. Not a grade prediction.</p>
     <ul className="mt-1 grid gap-2">{topics.map(t => {
       const { repeat, fresh } = topicRecoveryIds(t.code, data, scores);

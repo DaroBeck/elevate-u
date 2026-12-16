@@ -68,7 +68,7 @@ export function RunwayTeaser({userId,subjects,today}:{userId:string;subjects:rea
     <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
   </Link>;
 }
-export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:readonly StudySubject[];today:string;now:number}) {
+export function ExamRunway({userId,subjects,today,now,calendarExport}:{userId:string;subjects:readonly StudySubject[];today:string;now:number;calendarExport?:React.ReactNode}) {
   const state=useRunway(userId);
   const planner=usePlannerEntries(userId);
   const [draft,setDraft]=useState<Exam|null>(null);
@@ -190,8 +190,9 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
       </section>}
       {next ? <p className="mt-2 break-words text-sm text-secondary"><strong className="mr-2 text-foreground">{countdown(examDaysLeft(next.exam.date,today))}</strong>{next.exam.title} · {dateAndTime(next)} <span className="block text-xs">{originLabel[runwayOrigin(next)]}</span></p> : <p className="mt-2 text-sm text-secondary">See what’s coming up, tick off each paper’s preparation, and make a final-week plan.</p>}
       <button type="button" className="hub-primary mt-3" onClick={()=>startForm()}><Plus className="size-4" aria-hidden="true" /> Add exam manually</button>
-      <ExamTimetableTools entries={upcoming} />
+      <ExamTimetableTools entries={upcoming} hideCalendar={Boolean(calendarExport)} />
     </header>
+    {calendarExport}
     <section className={section}>
       <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-bold"><input type="checkbox" className="size-4 accent-accent" checked={state.auto}
         onChange={e=>write(s=>({...s,auto:e.target.checked}))} /> Automatically show exams for My Subjects</label>

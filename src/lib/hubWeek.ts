@@ -1,3 +1,4 @@
+import type { PreviewAdjustment } from "./realisticPlan";
 import { dayKey, type HubActivity } from "./hubActivity";
 import { dateKey, dayAt, type PlannerEntry } from "./studyPlanner";
 
@@ -35,7 +36,8 @@ export function weekReview(entries:readonly PlannerEntry[], day:string, seconds:
     done > 0 || seconds > 0 ? "Keep the slot that worked and use it to retry one tricky question." :
     !original.length ? "Put one 15-minute session in your plan to give yourself a starting point." :
     "Make the next session easier to start: pick the exact question or resource beforehand.";
-  return { planned:original.length, plannedMinutes:original.reduce((sum,e)=>sum+(e.originalDuration??e.duration),0), done, skipped, moved, loggedMinutes:Math.floor(Math.max(0,seconds)/60), suggestion };
+  const adjustment: PreviewAdjustment = skipped + passed >= 2 ? "shorter" : moved >= 2 ? "protect" : done > 0 || seconds > 0 ? "retry" : !original.length ? "starter" : "specific";
+  return { adjustment, planned:original.length, plannedMinutes:original.reduce((sum,e)=>sum+(e.originalDuration??e.duration),0), done, skipped, moved, loggedMinutes:Math.floor(Math.max(0,seconds)/60), suggestion };
 }
 
 /** Busy weeks end on Sunday. Old sessions aren't rolled forward or replaced. */

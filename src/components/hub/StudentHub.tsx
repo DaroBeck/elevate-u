@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, Flame, FlaskConical, Layers, NotebookPen, Pencil, Plus, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 import { courseAvailabilityLabel, type HubCourseAvailabilityMap } from "@/lib/studyCoursePicker";
+import { bestRecordedStudyDay } from "@/lib/hubDisplay";
+import { HubDisplayPreferences, useHubDisplay } from "./HubDisplayPreferences";
 import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { activityOverview, activityYear, dayKey, formatStudyTime } from "@/lib/hubActivity";
 import { mistakeIsDue, studyResumeHref, type StudySubject } from "@/lib/studyWorkspace";
@@ -24,11 +26,14 @@ import { useWeekPreferences } from "./WeekPreferences";
 import { ExactResumeLink } from "@/components/study/ExactResume";
 import { TodayStudyAction } from "./TodayStudyAction";
 import { PaperScoreTrends } from "./PaperScoreTrends";
+import { PortableProgressPanel } from "@/components/study/PortableProgressPanel";
 import { StudySyncPanel } from "@/components/study/StudySync";
-import { PaperRetries } from "./PaperRetries";
+import { ReviewQueue, TopicsToRevisit } from "./ReviewQueue";
 import { Canopy } from "@/components/canopy/Canopy";
+import { HubCalendarExport } from "./HubCalendarExport";
 import { FocusTimer } from "./FocusTimer";
 import { StudyPlanner, usePlannerEntries } from "./StudyPlanner";
+import { ApplyPlanChange } from "./PlanPreferences";
 import { useCourseAvailability } from "./courseAvailability";
 import { useSubjectPaperProgress } from "./paperProgressStorage";
 import { useHubActivity } from "./hubActivityStorage";
@@ -181,6 +186,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const current: Section = sections.some(([id]) => id === view && (id !== "canopy" || canopyPreview)) ? view as Section : "today";
   const workspace = useStudy();
   const syncStatus = useSyncStatus();
+  const { display } = useHubDisplay(userId);
   const time = useHubActivity();
   const entries = usePlannerEntries(userId);
   const [browserTime, setNow] = useState<number>();
@@ -195,6 +201,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
     return () => { cancelAnimationFrame(frame); window.clearInterval(interval); };
   }, []);
   const stats = activityOverview(time, now);
+  const bestDay = current === "progress" ? bestRecordedStudyDay(time, now) : 0;
   const subjects = Array.from(new Map([...workspace.subjects, ...accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path))].map(s => [s.path,s])).values());
   const paperProgress = useSubjectPaperProgress(subjects);
   const availability = useCourseAvailability(subjects);
@@ -207,7 +214,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const planned = subjects.map(s => ({ key:s.path, label:`${s.name} · ${s.board}` }));
   const today = browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now);
   const prefs = useWeekPreferences(userId,weekStart(today));
-  const {runway} = useQuickRunway(userId,subjects);
+  const {runway, confidence} = useQuickRunway(userId,subjects);
   const activeSubjects = subjects.filter(s=>!prefs.paused.includes(s.path));
   const activeVisits = workspace.recent.filter(v=>!prefs.paused.includes(v.subject.path));
   const activeMistakes = workspace.mistakes.filter(m=>!prefs.paused.some(path=>m.href===path||m.href?.startsWith(path+"/")));
@@ -215,10 +222,15 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const reviewFrom = shiftWeek(today, reviewLastWeek ? -1 : 0);
   const sunday = new Date(reviewFrom+"T12:00:00");
   sunday.setDate(sunday.getDate()+6);
-  const reviewLabel = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).formatRange(new Date(reviewFrom+"T12:00:00"),sunday);
+  // Node and browsers can use different Unicode spacing for Intl date ranges.
+  // The browser can format the local range after the server snapshot hydrates.
+  const reviewLabel = browserTime === undefined ? "" : new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short"})
+    .formatRange(new Date(reviewFrom+"T12:00:00"), sunday);
   const week = weekReview(entries,reviewFrom,weeklyTrackedSeconds(time,reviewFrom,now),today);
   function toggleBusy() { setMessage(prefs.setBusy(!prefs.busy) ? "" : "Couldn’t save week settings in this browser."); }
   const due = workspace.mistakes.filter(m => mistakeIsDue(m, now)).length;
+  const calendarExport = (current === "exams" || current === "plan") ? <HubCalendarExport
+    key={current} exams={runway} entries={entries} subjects={planned} today={today} initialScope={current === "exams" ? "exams" : "plan"} /> : undefined;
   const hour = new Date(now).getHours();
   const greeting = browserTime === undefined ? "Welcome back" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const max = Math.max(1800, ...stats.days.map(x => x.seconds));
@@ -239,6 +251,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
         <p className="mt-4 hidden border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary lg:block">{syncStatusText(syncStatus)}</p>
       </aside>
       <div className="min-w-0">
+        {current !== "today" && <FocusTimer key={userId} userId={userId} compact />}
         {current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
           <section className="hub-hero" aria-labelledby="today-action-title">
             <HeroIllustration />
@@ -248,6 +261,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
               <ExactResumeLink now={now} />
             </div>
           </section>
+          <ReviewQueue entries={entries} mistakes={workspace.mistakes} today={today} now={now} paused={prefs.paused} busy={prefs.busy} />
           {subjects.length>0&&<div className="hub-card flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4">
             <p className="text-sm"><strong>Busy week</strong> <span className="text-secondary">Shorter suggestions through Sunday. Nothing is rescheduled or carried over.</span></p>
             <button type="button" aria-pressed={prefs.busy} className="hub-soft" onClick={toggleBusy}>{prefs.busy?"Turn off busy week":"Turn on busy week"}</button>
@@ -270,7 +284,6 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 </li>)}</ul>
               </section>
               <RunwayTeaser userId={userId} subjects={subjects} today={today} />
-              <PaperRetries mistakes={workspace.mistakes} now={now} />
               <BankProgress subjects={subjects} now={now} />
               <details className="hub-card p-4"><summary className="cursor-pointer text-sm font-semibold">Choose my own session length</summary>
                 <QuickRevision userId={userId} subjects={activeSubjects} visits={activeVisits} mistakes={activeMistakes} now={now} today={today} />
@@ -283,10 +296,10 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
             </div>
             <div className="min-w-0 space-y-3">
               <div className="grid grid-cols-2 gap-2">
-                {([[Flame,"Streak",`${stats.streak} ${stats.streak === 1 ? "day" : "days"}`],[Clock,"Studied today",formatStudyTime(stats.todaySeconds)],[BarChart3,"This week",formatStudyTime(stats.weekSeconds)],[Pencil,"Questions today",String(stats.todayQuestions)]] as const).map(([Icon,label,value]) =>
+                {([[Flame,"Streak",`${stats.streak} ${stats.streak === 1 ? "day" : "days"}`],[Clock,"Studied today",formatStudyTime(stats.todaySeconds)],[BarChart3,"This week",formatStudyTime(stats.weekSeconds)],[Pencil,"Questions today",String(stats.todayQuestions)]] as const).filter(([, label]) => label !== "Streak" || !display.hideStreak).map(([Icon,label,value]) =>
                   <Link key={label} href={hubLink("progress")} scroll={false} className="hub-card hub-stat p-3"><span className="flex flex-wrap items-center gap-1 text-[11px] font-semibold text-secondary"><Icon className="size-4 text-accent" aria-hidden="true"/>{label}</span><strong className="mt-1 block text-xl tabular-nums">{value}</strong></Link>)}
               </div>
-              <Link href={hubLink("daily")} scroll={false} className="hub-shortcut"><Pictogram icon={Trophy}/><span className="min-w-0 flex-1"><strong className="block text-sm">Daily Challenge</strong><span className="text-xs text-secondary">Two difficulties. Earn points and build a streak.</span></span><ArrowRight className="size-4 shrink-0" aria-hidden="true"/></Link>
+              <Link href={hubLink("daily")} scroll={false} className="hub-shortcut"><Pictogram icon={Trophy}/><span className="min-w-0 flex-1"><strong className="block text-sm">Daily Challenge</strong><span className="text-xs text-secondary">{display.hidePoints || display.hideStreak ? "Two difficulties, with fresh questions each day." : "Two difficulties. Earn points and build a streak."}</span></span><ArrowRight className="size-4 shrink-0" aria-hidden="true"/></Link>
               <WeeklyGoal userId={userId} seconds={stats.weekSeconds} />
               <FocusTimer userId={userId} />
               <Link href={hubLink("cards")} scroll={false} className="hub-shortcut"><Pictogram icon={Layers}/><span className="min-w-0 flex-1"><strong className="block text-sm">Flashcards</strong><span className="text-xs text-secondary">Browse decks by subject</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
@@ -294,11 +307,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
               <Garden studiedDays={stats.studiedDays} compact />
             </div>
           </div> : <>
-            <PaperRetries mistakes={workspace.mistakes} now={now} />
-            <details className="hub-card p-4">
-              <summary className="cursor-pointer text-sm font-semibold">Browse tools you can use without a subject</summary>
-              <div className="mt-3"><FocusTimer userId={userId} /></div>
-            </details>
+            <FocusTimer userId={userId} />
           </>}
         </div> : <>
           <p className="mb-3 text-xs font-bold uppercase tracking-[.19em] text-accent">Student Hub <ArrowDownRight className="inline size-3" aria-hidden="true" /></p>
@@ -311,18 +320,20 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
             <MySubjects embedded paused={prefs.paused} onPause={prefs.setPaused} />
           </>}
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
-          {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} />}
-          {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} />}
-          {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} busy={prefs.busy} onToggleBusy={toggleBusy} pausedPaths={prefs.paused} examDates={runway.map(r=>r.exam.date)} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
+          {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} display={display} />}
+          {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} calendarExport={calendarExport} />}
+          {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} busy={prefs.busy} onToggleBusy={toggleBusy} pausedPaths={prefs.paused} runway={runway} calendarExport={calendarExport} examDates={runway.map(r=>r.exam.date)} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {(current === "saved" || current === "mistakes") && <><HHeading title="Saved & retries" description="Bookmarks, questions to retry, and questions you’ve retried. Use the filters to switch views." /><MistakeBank key={current + (initialReview ?? "all")} initialReview={initialReview} initialFilter={current === "saved" ? "saved" : "all"} /></>}
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <StudySyncPanel />
+            <PortableProgressPanel />
+            <HubDisplayPreferences userId={userId} />
             <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby="weekly-review">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 id="weekly-review" className="font-bold">Weekly Review</h2>
                 <button type="button" className="hub-soft min-h-11" onClick={() => setReviewLastWeek(!reviewLastWeek)}>{reviewLastWeek ? "See this week" : "See last week"}</button>
               </div>
-              <p className="mt-1 text-sm text-secondary">{reviewLastWeek ? "Last week" : "This week"} · {reviewLabel}. Tracked study and sessions marked done are shown separately.</p>
+              <p className="mt-1 text-sm text-secondary">{reviewLastWeek ? "Last week" : "This week"}{reviewLabel ? " · " + reviewLabel : ""}. Tracked study and sessions marked done are shown separately.</p>
               <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
                 <div><dt className="text-secondary">Planned</dt><dd className="font-semibold">{week.planned} · {week.plannedMinutes} min</dd></div>
                 <div><dt className="text-secondary">Marked done</dt><dd className="font-semibold">{week.done}</dd></div>
@@ -331,11 +342,13 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 <div><dt className="text-secondary">Skipped</dt><dd className="font-semibold">{week.skipped}</dd></div>
               </dl>
               <p className="mt-3 text-sm"><strong>One change for {reviewLastWeek ? "this week" : "next week"}:</strong> {week.suggestion}</p>
+              <ApplyPlanChange userId={userId} review={week} />
               <Internal view="plan">Open study plan</Internal>
             </section>
             <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} progress={paperProgress} /></div>
+            <TopicsToRevisit subjects={subjects} now={now} runway={runway} confidence={confidence} paused={prefs.paused} />
             <BankTopicBreakdown />
-            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
+            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].filter(([, label]) => label !== "Current streak" || !display.hideStreak).map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
             <section className="hub-card mt-4 p-4 sm:p-6"><h3 className="font-bold">Study time this week</h3>
               <ul className="mt-4 space-y-2">{(browserTime === undefined ? [] : stats.days).map(day => <li key={day.key} className="grid grid-cols-[3.3rem_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs"><span>{day.date.toLocaleDateString("en-GB",{weekday:"short"})}</span><span className="h-3 overflow-hidden rounded-full bg-[var(--surface-strong)]"><span className="block h-full rounded-full bg-accent/80" style={{width:`${day.seconds/max*100}%`}} /></span><strong className="text-right">{formatStudyTime(day.seconds)}</strong></li>)}</ul>
               <p className="mt-4 text-xs text-secondary">{stats.todaySessions} {stats.todaySessions === 1 ? "session" : "sessions"} and {stats.todayQuestions} {stats.todayQuestions === 1 ? "question" : "questions"} recorded today.</p>
@@ -343,6 +356,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
             {browserTime !== undefined && <section className="hub-card mt-4 p-4 sm:p-6" aria-labelledby="year-activity">
               <h3 id="year-activity" className="font-bold">Your study year</h3>
               <p className="mt-1 text-xs text-secondary">The last 52 weeks. Brighter squares mean more time studying that day.</p>
+              {bestDay > 0 && <p className="mt-2 text-sm"><strong>Most study time in a day:</strong> {formatStudyTime(bestDay)}</p>}
               <div className="mt-4 overflow-x-auto pb-2" tabIndex={0} role="region" aria-label="Scrollable 52-week study calendar">
                 <div className="grid w-max grid-flow-col grid-rows-7 gap-[3px]">
                   {activityYear(time, now).map(day => {

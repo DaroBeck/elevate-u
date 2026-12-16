@@ -2,10 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { countBankQuestion } from "@/components/hub/hubActivityStorage";
-import { parseBankScores, type BankQuestionScore } from "@/lib/questionBankMarks";
+import { bankScoreStorageKey as key, bankScoresChanged as eventName, parseBankScores, type BankQuestionScore } from "@/lib/questionBankMarks";
 
-const key = "elevateu:question-scores:v1";
-const eventName = "elevateu:question-scores-changed";
 const empty: Readonly<Record<string,BankQuestionScore>> = {};
 let previous: string | null = null;
 let saved = empty;
