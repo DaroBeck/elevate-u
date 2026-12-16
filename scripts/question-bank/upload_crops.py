@@ -1,4 +1,4 @@
-"""Upload rendered question-bank crops to the R2 bucket through Cloudflare's API.
+"""Upload rendered question-bank crops (and listening audio) to the R2 bucket through Cloudflare's API.
 
     python3 upload_crops.py img_dir prefix [--skip-existing]
 
@@ -40,7 +40,8 @@ def main(img_dir, prefix, *flags):
     account = json.loads(body)["result"][0]["id"]
     bucket = os.environ.get("R2_BUCKET_NAME", "elevateu-papers")
     base = f"/accounts/{account}/r2/buckets/{bucket}/objects/"
-    files = sorted(f for f in os.listdir(img_dir) if f.endswith(".webp"))
+    types = {".webp": "image/webp", ".mp3": "audio/mpeg"}     # crops, and MFL listening recordings
+    files = sorted(f for f in os.listdir(img_dir) if os.path.splitext(f)[1] in types)
     done_file = os.path.join(img_dir, ".uploaded")
     done = set(open(done_file).read().split()) if os.path.exists(done_file) else set()
     todo = [f for f in files if f not in done]
@@ -51,7 +52,7 @@ def main(img_dir, prefix, *flags):
         for attempt in range(14):
             slot()
             try:
-                call(base + prefix + "/" + name, "PUT", data, {"Content-Type": "image/webp"})
+                call(base + prefix + "/" + name, "PUT", data, {"Content-Type": types[os.path.splitext(name)[1]]})
                 return name
             except urllib.error.HTTPError as e:
                 if e.code == 429:

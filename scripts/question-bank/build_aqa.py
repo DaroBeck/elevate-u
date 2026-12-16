@@ -75,6 +75,53 @@ def history_skills(qtext, own):
     return out
 
 
+def french_skills(qtext, own):
+    return ["translation"] if re.search(r"\btranslat(?:e|ion)\b", own, re.I) else []
+
+
+def mfl_scheme(path):
+    """MFL writing schemes run on from each "Question 02" heading; listening and reading are tables."""
+    return "headed" if re.search(r"/W[FH]\b", pymupdf.open(path)[0].get_text()) else None
+
+
+BOILER = re.compile(r"turn over|do not write|outside the|^box$|^\*\d+\*$|^\d+$|^[A-Z]{2}/[A-Z]/\w+/\d+/\w+$", re.I)
+
+
+INSTRUCTION = re.compile(r"(?:Answer|Complete|Write|Choose|Tick|Fill|Put|Listen|Read|Répondez|Complétez|Écrivez|Ecrivez|Choisissez|"
+                         r"Cochez|Écoutez|Lisez|Turn over|Do not write|outside the|box\b|\d+\s*$|\*\d+\*|[A-Z]{2}/[A-Z]/)", re.I)
+
+
+def lead_regions(doc, a, b):
+    """The strips between a question's end and the next question's number that hold more than page furniture."""
+    out = []
+    for r in ocr_split.regions(doc, a, b, pad_top=0, pad_bottom=-2):
+        page = doc[r[0]]
+        lines = [l.strip() for blk in page.get_text("blocks") if r[1] - 1 <= blk[1] and blk[3] <= r[2] + 1
+                 for l in blk[4].splitlines() if l.strip()]
+        if any(not BOILER.search(l) for l in lines):
+            out.append(r)
+    return out
+
+
+def page_lines(page):
+    """(top, text) for each line of a page."""
+    return [(ln["bbox"][1], "".join(sp["text"] for sp in ln["spans"]).strip()) for blk in page.get_text("dict")["blocks"]
+            for ln in blk.get("lines", [])]
+
+
+def cut_answer_line(doc, regs):
+    """A set's lead without its closing "Answer both parts of question 4." (and what follows)."""
+    out = []
+    for pno, top, bottom in regs:
+        hit = [y for y, t in page_lines(doc[pno]) if top <= y <= bottom and re.search(r"\bAnswer (?:both|all) (?:parts|questions)\b|^\s*Répondez", t, re.I)]
+        if hit:
+            if min(hit) - 4 - top > 8:
+                out.append((pno, top, min(hit) - 4))
+            return out
+        out.append((pno, top, bottom))
+    return out
+
+
 def paper_number(code):
     """"1" for 8461/1H."""
     m = re.search(r"/(\d)", code)
@@ -90,6 +137,9 @@ BANKS = {
     "english-language": {"topics": "aqa_english_language_topics", "skills": lambda qtext, own: [], "total": 80, "scheme": "flow"},
     "english-literature": {"topics": "aqa_english_literature_topics", "skills": lambda qtext, own: [], "optional": "always", "scheme": "headed", "lead_topics": 3},
     "history": {"topics": "aqa_history_topics", "skills": history_skills, "spag": 4, "booklet_topics": 0.4},
+    # Writing papers offer a choice of tasks, so their questions add up to more than the printed total
+    "french": {"topics": "aqa_french_topics", "skills": french_skills, "optional": "over", "scheme": mfl_scheme,
+               "lead_topics": 2, "carry_lead": True, "lead_stems": True},
 }
 
 MARK_TOKEN = re.compile(r"\[\s*(\d{1,2})\s*marks?\s*\]", re.I)
@@ -144,6 +194,8 @@ WITHDRAWN = {
 
 
 def scheme_of(cfg, path, science):
+    if callable(cfg.get("scheme")):
+        cfg = {**cfg, "scheme": cfg["scheme"](path)}
     if cfg.get("scheme") == "flow":
         return aqa_split.split_scheme_flow(path)
     if cfg.get("scheme") == "headed":
@@ -178,7 +230,17 @@ def build(subject, papers):
         got = sum(x["marks"] for x in parts)
         if cfg.get("spag") and parts and total == got + cfg["spag"]:
             total = got          # History: the printed total counts 4 marks for SPaG, which no part shows as its own
-        if cfg.get("optional") and (total is None or cfg["optional"] == "always") and parts:
+        if cfg.get("optional") == "over" and parts and got > total:
+            # a choice of tasks (MFL writing): a question's parts of 16 marks or more, all alike, are
+            # alternatives, so one of them counts; every "[n marks]" must be a part's, every question schemed
+            choice = {}
+            for x in parts:
+                choice.setdefault(x["q"], []).append(x["marks"])
+            answered = sum(ms[0] if len(ms) > 1 and len(set(ms)) == 1 and ms[0] >= 16 else sum(ms) for ms in choice.values())
+            _, ms_refs = scheme_of(cfg, p["ms_file"], True)
+            schemed = all(x["ref"] in ms_refs or x["ref"].split(".")[0] in ms_refs for x in parts)
+            total = got if (answered == total and sum(mark_tokens(doc)) == got and schemed) else -1
+        elif cfg.get("optional") and (total is None or cfg["optional"] == "always") and parts:
             # optional questions: no printed total covers them all, so every "[n marks]" must be a part's
             # and every part must have its scheme row (checked below, before the paper is kept)
             toks = mark_tokens(doc)
@@ -198,7 +260,8 @@ def build(subject, papers):
             continue
         md, ms = scheme_of(cfg, p["ms_file"], any("." in x["ref"] for x in parts))
         refs = [x["ref"] for x in parts]
-        if cfg.get("scheme") in ("flow", "headed"):     # one scheme for a question printed in parts (specimen 8700/1 01.1–01.4)
+        kind = cfg["scheme"](p["ms_file"]) if callable(cfg.get("scheme")) else cfg.get("scheme")
+        if kind in ("flow", "headed"):     # one scheme for a question printed in parts (specimen 8700/1 01.1–01.4)
             ms.update({r: ms[r.split(".")[0]] for r in refs if r not in ms and r.split(".")[0] in ms})
         no_rows = [r for r in refs if not ocr_split.scheme_rows_for(ms, r)]
         if no_rows:
@@ -216,6 +279,8 @@ def build(subject, papers):
             qp = [x for x in parts if x["q"] == q]
             qtexts[q] = ocr_split.part_text(doc, ocr_split.regions(doc, qp[0]["qStart"], qp[-1]["end"]))
         mine = []
+        carried = (None, {})
+        set_lead = (None, [], [])
         figs, figs_q, figs_seen = set(), None, None
         # where the paper sends the reader to the booklet: (page, y, figures), in reading order
         leads = [((pno, b[1]), labels_of(b[4])) for pno in range(doc.page_count) for b in doc[pno].get_text("blocks")
@@ -224,8 +289,20 @@ def build(subject, papers):
         leads = [(at, labels) for at, labels in leads if not any(tuple(x["start"]) <= at < tuple(x["end"]) for x in split_parts)]
         for x in parts:
             own = ocr_split.regions(doc, x["start"], x["end"])
+            if cfg.get("lead_stems") and "/L" in p["code"] and x["q"] != set_lead[0]:
+                # MFL: a set's heading and scenario ("A charity / You watch a documentary…") stand above its first
+                # question number; every question of the set shows them, without the first's "Answer both parts of question 4"
+                prev = max([tuple(o["end"]) for o in split_parts if int(o["q"]) < int(x["q"])],
+                           default=(x["qStart"][0], ocr_split.page_top(doc[x["qStart"][0]])))
+                lead = lead_regions(doc, list(prev), x["qStart"]) if tuple(prev) < tuple(x["qStart"]) else []
+                said = [t for pno, top, bottom in lead for y, t in page_lines(doc[pno]) if top <= y <= bottom and t and not INSTRUCTION.match(t)]
+                if len(" ".join(said).split()) >= 2:       # a heading or scenario of its own, not just "Complete the sentences…"
+                    set_lead = (x["q"], lead, cut_answer_line(doc, lead))
+                else:
+                    set_lead = (x["q"], set_lead[2] + lead, set_lead[2])
             stems = ocr_split.join_strips(
-                [r for a, b in shared.get(x["q"], []) for r in ocr_split.regions(doc, a, b, pad_top=0, pad_bottom=-2)]
+                (set_lead[1] if cfg.get("lead_stems") else [])
+                + [r for a, b in shared.get(x["q"], []) for r in ocr_split.regions(doc, a, b, pad_top=0, pad_bottom=-2)]
                 + [r for a, b in x["stems"] for r in ocr_split.regions(doc, a, b, pad_bottom=-2)])
             own_text = clean(ocr_split.part_text(doc, own))
             stem_text = clean(ocr_split.part_text(doc, stems))
@@ -239,7 +316,12 @@ def build(subject, papers):
             if cfg.get("lead_topics"):     # the set text's title, printed as a heading above its question (English Literature)
                 prev = max([tuple(o["end"]) for o in split_parts if int(o["q"]) < int(x["q"])], default=(x["qStart"][0], 0))
                 lead = clean(ocr_split.part_text(doc, ocr_split.regions(doc, list(prev), x["qStart"]))) if tuple(prev) < tuple(x["qStart"]) else ""
-                scores = combine((scores, 1), (topic_scores(lead, allowed, paper_compiled), cfg["lead_topics"]))
+                lead_scores = topic_scores(lead, allowed, paper_compiled)
+                if cfg.get("carry_lead"):   # MFL: a set's heading and scenario ("A charity", "You watch…") serve its questions to the next
+                    if lead_scores and x["q"] != carried[0]:
+                        carried = (x["q"], lead_scores)
+                    lead_scores = carried[1]
+                scores = combine((scores, 1), (lead_scores, cfg["lead_topics"]))
             codes = overrides.get((p["code"], p["session"], x["ref"])) or pick(scores)
             section = getattr(mod, "section_code", None)
             fixed = section and section(p["code"], x["q"], ref=x["ref"], session=p["session"])
@@ -275,6 +357,8 @@ def build(subject, papers):
                 "schemeRegions": [list(r) for r in rows], "insertRegions": [list(r) for r in booklet],
                 "text": own_text[:600],
             }
+            if p.get("audio"):          # MFL listening: the question's recording ({"01": "8658-lf-june-2022-q01.mp3"})
+                row["audio"] = p["audio"][f"{int(x['q']):02d}"]
             mine.append(row)
         skill_only = getattr(mod, "SKILL_PREFIX", None)
         if skill_only:          # a part filed under skills alone (a median, a plot) also takes its question's topic

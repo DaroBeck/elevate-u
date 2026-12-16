@@ -518,7 +518,7 @@ def split_scheme_flow(path, label=FLOW_LABEL):
     bold "0 1" (English Language) or "Question 7" (English Literature) at the margin to the next: no
     table rows to follow. A run stops at a section's own guidance (a page headed "Section B …")."""
     doc = pymupdf.open(path)
-    marks = []
+    marks, first = [], None
     for pno in range(doc.page_count):
         page = doc[pno]
         W, H = page.rect.width, page.rect.height
@@ -531,6 +531,10 @@ def split_scheme_flow(path, label=FLOW_LABEL):
                 ref = f"{int(m.group(1)):02d}" + (f".{m.group(2)}" if m.group(2) else "")
                 if not marks or ref > marks[-1][2]:
                     marks.append((pno, y0, ref))
+            elif not marks and bold and re.match(r"Part 2\s*[–-]\s*Marking guidance", t):
+                first = (pno, y0)       # MFL writing: question 01's guidance can start with no heading of its own (8658/WF November 2020)
+    if marks and marks[0][2] != "01" and first:
+        marks.insert(0, (first[0], first[1], "01"))
     out = {}
     for n, (pno, y0, ref) in enumerate(marks):
         end_p, end_y = (marks[n + 1][0], marks[n + 1][1]) if n + 1 < len(marks) else (doc.page_count - 1, None)

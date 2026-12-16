@@ -129,6 +129,8 @@ def main(parts_path, papers_path, prefix, out_path, examiner_dir=None):
             row["ms"] = key(x["scheme"])
         if x["answer"]:
             row["a"] = x["answer"]
+        if x.get("audio"):
+            row["au"] = x["audio"]        # a listening question's recording, uploaded under the prefix's audio/
         e = comment_keys(x["ref"], reports.get(x["qp"], {}))
         if e:
             row["e"] = e

@@ -355,6 +355,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         const inMistakes = mistakes.some(m => m.paperUrl === mistakeKey && m.question === q.ref);
         const marks = parts.reduce((t, p) => t + p.marks, 0);
         const images = q.images ? questionImages(parts) : [];
+        const recordings = [...new Set(parts.flatMap(part => part.audio ? [part.audio] : []))];
         const scheme = q.images ? schemeImages(parts) : [];
         const reportOpen = reportFor.includes(q.id);
         const hasReport = Boolean(q.examinerComments || q.examinerPdf);
@@ -380,6 +381,10 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 · {bars !== undefined && <Bars n={bars} />}{bankDifficultyLabels[q.difficulty]}</span>}
               {!isWhole && q.skills.map(s => <span key={s} className="rounded-full border border-[var(--surface-border)] px-2 py-0.5 text-xs text-secondary">{skills[s] ?? s}</span>)}
             </header>
+            {recordings.map(src => <div key={src} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-secondary">Recording</p>
+              <audio controls preload="none" src={src} className="w-full" aria-label={`Recording for question ${number}`} />
+            </div>)}
             <div className="relative">
               {images.length ? <Crops base={q.images!.base} images={images} label={`Question ${number}: ${q.title}`} />
                 : <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
