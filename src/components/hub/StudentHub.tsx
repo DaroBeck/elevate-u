@@ -15,7 +15,7 @@ import { StudySubjectPicker } from "@/components/study/StudySubjectPicker";
 import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
 import { WeeklyGoal } from "./RevisionGuide";
-import { ExamRunway, RunwayTeaser } from "./ExamRunway";
+import { ExamRunway, RunwayTeaser, useQuickRunway } from "./ExamRunway";
 import { BankProgress, BankTopicBreakdown } from "./BankProgress";
 import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
 import { QuickRevision } from "./QuickRevision";
@@ -206,6 +206,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const planned = subjects.map(s => ({ key:s.path, label:`${s.name} · ${s.board}` }));
   const today = browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now);
   const prefs = useWeekPreferences(userId,weekStart(today));
+  const {runway} = useQuickRunway(userId,subjects);
   const activeSubjects = subjects.filter(s=>!prefs.paused.includes(s.path));
   const activeVisits = workspace.recent.filter(v=>!prefs.paused.includes(v.subject.path));
   const activeMistakes = workspace.mistakes.filter(m=>!prefs.paused.some(path=>m.href===path||m.href?.startsWith(path+"/")));
@@ -305,7 +306,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} />}
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} />}
-          {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} busy={prefs.busy} pausedPaths={prefs.paused} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
+          {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} busy={prefs.busy} pausedPaths={prefs.paused} examDates={runway.map(r=>r.exam.date)} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {(current === "saved" || current === "mistakes") && <><HHeading title="Saved & retries" description="Bookmarks, questions to retry, and questions you’ve retried. Use the filters to switch views." /><MistakeBank key={current + (initialReview ?? "all")} initialReview={initialReview} initialFilter={current === "saved" ? "saved" : "all"} /></>}
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <StudySyncPanel />
