@@ -77,7 +77,7 @@ export function ChatWidget() {
           <p className="text-xs text-secondary">
             {status === "ready"
               ? "We'll reply as soon as we're online"
-              : "Live support"}
+              : "Messages for signed-in users"}
           </p>
         </div>
       </div>
@@ -104,8 +104,7 @@ export function ChatWidget() {
 
         {status === "unavailable" && (
           <p className="rounded-2xl bg-primary px-4 py-3 text-sm text-secondary">
-            Live chat isn&apos;t available right now — please use the contact
-            form and we&apos;ll get back to you by email.
+            Chat isn&apos;t available right now. See the contact options above.
           </p>
         )}
 

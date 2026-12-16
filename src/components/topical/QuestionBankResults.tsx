@@ -6,8 +6,7 @@ import { readTopicRecoveryIds } from "@/lib/questionBankRoutes";
 import Link from "next/link";
 import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, ExternalLink, FileText, Play, RotateCcw, Shuffle } from "lucide-react";
 import { useEffect, useState } from "react";
-import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
-import { useStudy } from "@/components/study/studyStorage";
+import { BankMistakeActions } from "./BankMistakeActions";
 import { groupBankQuestionRefs, questionPdfPage, type BankImage, type BankQuestionRef, type BankResultTag } from "@/lib/questionBankIndex";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "./savedQuestionRefs";
 import { bankDifficultyLabels } from "@/lib/questionBankMarks";
@@ -124,12 +123,10 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const saved = useSavedQuestionRefs();
   const scores = useQuestionScores();
   const [progressFilter, setProgressFilter] = useState("all");
-  const { mistakes } = useStudy();
   const [focusedId, setFocusedId] = useState<string>();
   const [freshRetry, setFreshRetry] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
   const [status, setStatus] = useState("");
-  const [mistake, setMistake] = useState<BankQuestionRef>();
   const [answers, setAnswers] = useState<Record<string,string>>({});
   const [answerFor, setAnswerFor] = useState<string[]>([]);
   const [reportFor, setReportFor] = useState<string[]>([]);
@@ -251,6 +248,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       <p className="font-semibold">Fresh retry · No spoilers</p>
       <p className="text-xs text-secondary">Your previous marks are still saved. No timer starts, and any checking here is for this visit only.</p>
       <a className={control+" mt-2"} href={subjectPath+"/question-bank"}>Return to the question bank</a>
+      <Link className={control+" mt-2 ml-2"} href="/hub?view=mistakes">Record how it went in Mistake Bank</Link>
     </div> : <>
     {recoveryIds.length > 0 && !practice && <div className="rounded-xl border border-[var(--surface-border)] p-3">
       <p className="text-sm font-semibold">Topic review</p>
@@ -366,8 +364,6 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         const inSet = parts.every(part => setIds.includes(part.id));
         const details = [...new Set(parts.flatMap(part => part.codes))].flatMap(code => tags.get(code) ?? []);
         const official = questionPdfPage(q.questionPdf,isWhole ? q.contextPage : q.questionPage);
-        const mistakeKey = questionPdfPage(q.questionPdf,q.questionPage);
-        const inMistakes = mistakes.some(m => m.paperUrl === mistakeKey && m.question === q.ref);
         const marks = parts.reduce((t, p) => t + p.marks, 0);
         const images = q.images ? questionImages(parts) : [];
         const recordings = [...new Set(parts.flatMap(part => part.audio ? [part.audio] : []))];
@@ -432,15 +428,17 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               <details className="relative">
                 <summary className={control+" cursor-pointer list-none"}>More <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
                 <div className="absolute left-0 z-10 mt-1 grid min-w-56 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
-                  <button type="button" className={control+" justify-start"} disabled={inMistakes} onClick={e=>{setMistake(q);closeMenu(e.currentTarget);}}>
-                    {inMistakes ? "Already in Mistake Bank" : isWhole ? `Add Q${number} to Mistake Bank` : "Add to Mistake Bank"}
-                  </button>
                   <DocumentLink className={control+" justify-start"} href={q.questionPdf}>Original paper {arrow}</DocumentLink>
                   {(!freshRetry || open) && <DocumentLink className={control+" justify-start"} href={q.schemePdf}>Whole mark scheme {arrow}</DocumentLink>}
                   {(!freshRetry || open) && q.examinerPdf && <DocumentLink className={control+" justify-start"} href={q.examinerPdf}>Full examiners’ report {arrow}</DocumentLink>}
                 </div>
               </details>
             </div>
+            {!freshRetry && (parts.length===1 ? <BankMistakeActions question={q} coursePath={subjectPath} control={control}/> :
+              <details className="rounded-lg border border-[var(--surface-border)] px-2 py-1">
+                <summary className="min-h-10 cursor-pointer py-2 text-sm font-medium">Save a question part to Mistake Bank</summary>
+                <ul className="space-y-2">{parts.map(part=><li key={part.id} className="flex flex-wrap items-center gap-2"><span className="text-sm">Q{part.ref}</span><BankMistakeActions question={part} coursePath={subjectPath} control={control}/></li>)}</ul>
+              </details>)}
             <div id={`mark-${q.id}`} hidden={!open} className="space-y-2">
               {open && (scheme.length ? <Crops base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} full={q.format === "multiple-choice" ? QUESTION_WIDTH : SCHEME_WIDTH} />
                 : <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--surface-border)] p-2 text-sm text-secondary">
@@ -470,9 +468,5 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         Show {Math.min(PAGE, cards.length - limit)} more · {cards.length - limit} left
       </button>
     </div>}
-    {mistake && <PaperMistakeDialog source={{
-      title: `Q${mistake.ref}: ${mistake.title}`, subject: [mistake.boardName,mistake.subjectName,mistake.sitting,mistake.paperCode].filter(Boolean).join(" · "),
-      question: mistake.ref, href: `${subjectPath}/question-bank?item=${encodeURIComponent(mistake.id)}`, paperUrl: questionPdfPage(mistake.questionPdf,mistake.questionPage),
-    }} close={() => setMistake(undefined)} onSaved={() => setStatus("Added to Mistake Bank.")} />}
   </section>;
 }

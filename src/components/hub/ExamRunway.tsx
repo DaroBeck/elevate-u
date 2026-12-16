@@ -2,10 +2,10 @@
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Check, Clock3, Pencil, Plus, X } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Pencil, Plus, X } from "lucide-react";
 import { useCallback, useState, useSyncExternalStore, type FormEvent } from "react";
 import data from "@/lib/examRunway2027.json";
-import { cleanExam, emptyRunway, examDaysLeft, examPrep, finalWeek, mergeRunway, nominalBoardTime, parseRunway, restoreBoardExam, runwayOrigin, type BoardExam, type Exam, type Runway } from "@/lib/examRunway";
+import { cleanExam, emptyRunway, examDaysLeft, examPrep, finalWeek, mergeRunway, nominalBoardTime, parseRunway, personalTimingChanged, restoreBoardExam, runwayOrigin, type BoardExam, type Exam, type Runway } from "@/lib/examRunway";
 import { dayAt } from "@/lib/studyPlanner";
 import { slotsOverlap } from "@/lib/revisionGuide";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -97,7 +97,8 @@ export function ExamRunway({userId,subjects,today,now,calendarExport}:{userId:st
   }
   function save(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const value=cleanExam(draft&&{...draft,detailsEdited:draftOfficial});
+    const published=rows.find(r=>r.id===draft?.id);
+    const value=cleanExam(draft&&{...draft,detailsEdited:draftOfficial&&personalTimingChanged(draft,published)});
     if(!value){setMessage("Enter an exam name, a valid date and an optional start time.");return;}
     if(write(previous=>{
       const source=draftOfficial?"overrides":"manual";
@@ -129,12 +130,27 @@ export function ExamRunway({userId,subjects,today,now,calendarExport}:{userId:st
         <div className="min-w-0">
           <p className="text-xs font-semibold text-accent">{originLabel[origin]}{boardSubject?` · ${boardSubject.level} · ${boardSubject.board}`:""}</p>
           <h3 className="mt-1 break-words text-lg font-bold">{exam.title}</h3>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary"><Clock3 className="size-4 shrink-0" aria-hidden="true" />{dateAndTime(match)}</p>
-          {official && <p className="mt-1 text-xs text-secondary">{official.codes.join(" / ")} · <DocumentLink className="font-semibold text-accent underline" href={sources[official.source]}>Official timetable</DocumentLink></p>}
-          {official && origin==="adjusted" && <p className="mt-1 text-xs text-secondary">Published: {dateAndTime({exam:{...exam,date:official.date,time:undefined},official})}. Your adjustment is used in the countdown and calendar.</p>}
+
         </div>
         <button className="hub-soft" type="button" onClick={()=>startForm(match)} aria-label={`Edit ${exam.title}`}><Pencil className="size-4" aria-hidden="true" /> Edit</button>
       </div>
+      <dl aria-label="Personal exam-day card" className="mt-3 grid min-w-0 gap-2 sm:grid-cols-3">
+        <div className="min-w-0 rounded-xl border border-[var(--surface-border)] px-3 py-2">
+          <dt className="text-xs font-bold">Official exam board</dt>
+          <dd className="mt-1 break-words text-sm text-secondary">{official ? <><span className="block">{headingDate(official.date)} · {official.session} · {nominalBoardTime(official)} UK published start</span><span className="block text-xs">{official.codes.join(" / ")} · <DocumentLink className="font-semibold text-accent underline" href={sources[official.source]}>Official timetable</DocumentLink></span></> : "No linked board timetable."}</dd>
+        </div>
+        <div className="min-w-0 rounded-xl border border-[var(--surface-border)] px-3 py-2">
+          <dt className="text-xs font-bold">School details</dt>
+          <dd className="mt-1 break-words text-sm text-secondary">
+            {exam.school ? <>{exam.school.venue&&<span className="block">Room / venue: {exam.school.venue}</span>}{exam.school.seat&&<span className="block">Seat: {exam.school.seat}</span>}{exam.school.arrival&&<span className="block">Arrive by {exam.school.arrival}</span>}</> : "No room, seat or arrival time entered."}
+            <span className="block text-xs">Check with your school or exam centre.</span>
+          </dd>
+        </div>
+        <div className="min-w-0 rounded-xl border border-[var(--surface-border)] px-3 py-2">
+          <dt className="text-xs font-bold">Your timetable entry</dt>
+          <dd className="mt-1 break-words text-sm text-secondary">{origin==="board"?"Using the published board date and time.":<>{dateAndTime(match)}<span className="block text-xs">{official?"Your edit, used for countdown and export.":"Added by you. It isn’t a verified board entry."}</span></>}</dd>
+        </div>
+      </dl>
       <details className="mt-3 border-t border-[var(--surface-border)] pt-1">
         <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold"><Check className="size-4 text-accent" aria-hidden="true" /> Paper checklist <span className="text-xs font-normal text-secondary">{exam.done.length} / {examPrep.length}</span></summary>
         <div className="grid gap-1 pb-2 sm:grid-cols-2">
@@ -214,6 +230,15 @@ export function ExamRunway({userId,subjects,today,now,calendarExport}:{userId:st
         <label className="grid gap-1 text-xs font-semibold">Exam date<input type="date" className={input} required value={draft.date} onChange={e=>setDraft({...draft,date:e.target.value})} /></label>
         <label className="grid gap-1 text-xs font-semibold">Your actual start time (optional)<input type="time" className={input} value={draft.time??""} onChange={e=>setDraft({...draft,time:e.target.value||undefined})} /></label>
       </div>
+      <fieldset className="rounded-xl border border-[var(--surface-border)] p-3">
+        <legend className="px-1 text-sm font-bold">School details (optional)</legend>
+        <p className="mb-2 text-xs text-secondary">Copy these from your school timetable. They don’t change the published date or your exported start time.</p>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <label className="grid min-w-0 gap-1 text-xs font-semibold">Room or venue<input className={input} maxLength={80} value={draft.school?.venue??""} onChange={e=>setDraft({...draft,school:{...draft.school,venue:e.target.value}})} /></label>
+          <label className="grid min-w-0 gap-1 text-xs font-semibold">Seat<input className={input} maxLength={24} value={draft.school?.seat??""} onChange={e=>setDraft({...draft,school:{...draft.school,seat:e.target.value}})} /></label>
+          <label className="grid min-w-0 gap-1 text-xs font-semibold">Arrive by<input className={input} type="time" value={draft.school?.arrival??""} onChange={e=>setDraft({...draft,school:{...draft.school,arrival:e.target.value}})} /></label>
+        </div>
+      </fieldset>
       <div className="flex flex-wrap gap-2"><button type="submit" className="hub-primary">Save exam</button>
         {draftOfficial && draft.detailsEdited && <button type="button" className="hub-soft" onClick={()=>{if(write(s=>restoreBoardExam(s,draft.id),"Official timetable details restored."))setDraft(null);}}>Use official date and time</button>}
         {draftOfficial ? <button type="button" className="hub-soft" onClick={()=>{if(write(s=>({...s,hidden:[...new Set([...s.hidden,draft.id])]}),"Board exam hidden. You can restore it above."))setDraft(null);}}>Hide this board exam</button> :

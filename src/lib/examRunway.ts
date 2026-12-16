@@ -7,7 +7,8 @@ export const examPrep = [
   ["mistakes","Review mistakes and weak topics"],
   ["kit","Check your start time, venue and equipment"],
 ] as const;
-export type Exam = { id:string; title:string; date:string; time?:string; subjectPath?:string; done:string[]; detailsEdited?:boolean };
+export type SchoolExamDetails = { venue?:string; seat?:string; arrival?:string };
+export type Exam = { school?:SchoolExamDetails; id:string; title:string; date:string; time?:string; subjectPath?:string; done:string[]; detailsEdited?:boolean };
 export type BoardExam = { id:string; title:string; date:string; session:"AM"|"PM"; subjectPath:string; codes:string[]; source:string; optional?:boolean };
 export type Runway = { manual:Exam[]; overrides:Exam[]; hidden:string[]; selected:string[]; auto:boolean; confidence:Ratings };
 export const emptyRunway:Runway = {manual:[],overrides:[],hidden:[],selected:[],auto:true,confidence:{}};
@@ -17,12 +18,21 @@ const idPattern=/^[a-zA-Z0-9-]{1,120}$/;
 export function validExamDate(date:string) {
   return /^20\d{2}-\d{2}-\d{2}$/.test(date) && Number.isFinite(+dayAt(date)) && dateKey(dayAt(date))===date;
 }
+function cleanSchool(value: unknown): SchoolExamDetails | undefined {
+  if (!value || typeof value!=="object") return;
+  const v=value as Partial<SchoolExamDetails>;
+  const trim=(v:unknown,size:number)=>typeof v==="string"?v.trim().slice(0,size)||undefined:undefined;
+  const venue=trim(v.venue,80),seat=trim(v.seat,24);
+  const arrival=typeof v.arrival==="string"&&timePattern.test(v.arrival)?v.arrival:undefined;
+  if(venue||seat||arrival)return {venue,seat,arrival};
+}
 export function cleanExam(value: unknown): Exam | undefined {
   if(!value || typeof value!=="object") return;
   const v=value as Partial<Exam>;
   if(typeof v.id!=="string" || !idPattern.test(v.id) || typeof v.title!=="string" || !v.title.trim() || v.title.length>100 ||
      typeof v.date!=="string" || !validExamDate(v.date) || (v.time && !timePattern.test(v.time))) return;
-  return {id:v.id,title:v.title.trim(),date:v.date,time:v.time||undefined,subjectPath:typeof v.subjectPath==="string"&&subjectPattern.test(v.subjectPath)?v.subjectPath:undefined,
+  const school=cleanSchool(v.school);
+  return {...(school?{school}:{}),id:v.id,title:v.title.trim(),date:v.date,time:v.time||undefined,subjectPath:typeof v.subjectPath==="string"&&subjectPattern.test(v.subjectPath)?v.subjectPath:undefined,
     detailsEdited:v.detailsEdited===true,done:examPrep.flatMap(([key])=>Array.isArray(v.done)&&v.done.includes(key)?[key]:[])};
 }
 export function parseRunway(raw:string|null):Runway {
@@ -42,7 +52,7 @@ export function mergeRunway(state:Runway, rows:readonly BoardExam[], savedPaths:
   const manual=state.manual.map(exam=>({exam,official:undefined as BoardExam|undefined}));
   const automatic=state.auto?rows.filter(row=>paths.has(row.subjectPath)&&!hidden.has(row.id)&&(!row.optional||selected.has(row.id))).map(row=>{
     const edit=overrides.get(row.id);
-    return {exam:edit?.detailsEdited?edit:{id:row.id,title:row.title,date:row.date,subjectPath:row.subjectPath,done:edit?.done??[]},official:row};
+    return {exam:edit?.detailsEdited?edit:{id:row.id,title:row.title,date:row.date,subjectPath:row.subjectPath,done:edit?.done??[],...(edit?.school?{school:edit.school}:{})},official:row};
   }):[];
   return [...manual,...automatic].sort((a,b)=>(a.exam.date+(a.exam.time??(a.official?nominalBoardTime(a.official):""))).localeCompare(b.exam.date+(b.exam.time??(b.official?nominalBoardTime(b.official):""))) || a.exam.title.localeCompare(b.exam.title));
 }
@@ -50,8 +60,12 @@ export type RunwayEntry = ReturnType<typeof mergeRunway>[number];
 export function runwayOrigin({exam,official}:RunwayEntry) {
   return !official ? "manual" : exam.detailsEdited ? "adjusted" : "board";
 }
+export function personalTimingChanged(exam:Exam, official:BoardExam | undefined) {
+  if (!official) return true;
+  return exam.title!==official.title || exam.date!==official.date || Boolean(exam.time);
+}
 export function restoreBoardExam(state:Runway,id:string):Runway {
-  const overrides=state.overrides.flatMap(exam=>exam.id!==id?[exam]:exam.done.length?[{
+  const overrides=state.overrides.flatMap(exam=>exam.id!==id?[exam]:(exam.done.length||exam.school)?[{
     ...exam,detailsEdited:false,
   }]:[]);
   return {...state,overrides,hidden:state.hidden.filter(value=>value!==id)};

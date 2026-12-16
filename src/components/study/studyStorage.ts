@@ -85,10 +85,11 @@ export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "ques
   const title = input.title.trim().slice(0, 150);
   if (!title) return false;
   const now = Date.now();
+  const reviewOutcome = retried ? "got-it" as const : retryAt !== undefined ? "not-yet" as const : undefined;
   const item: Mistake = {
     ...input, title, notes: input.notes.trim().slice(0, 800), subject: input.subject.trim().slice(0, 120),
     question: input.question.trim().slice(0, 40), href: studyLink(input.href), paperUrl: officialPaperLink(input.paperUrl),
-    id: crypto.randomUUID(), createdAt: now, reviewedAt: retried ? now : undefined, dueAt: retryAt !== undefined && Number.isFinite(retryAt) && retryAt >= 0 ? retryAt : now,
+    id: crypto.randomUUID(), createdAt: now, reviewedAt: retried ? now : undefined, reviewOutcome, dueAt: retryAt !== undefined && Number.isFinite(retryAt) && retryAt >= 0 ? retryAt : now,
   };
   const key = exactMistakeKey(item);
   return change(s => {
@@ -97,7 +98,7 @@ export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "ques
     if (existing) {
       const notes = [existing.notes, item.notes].filter((note, i, all) => note && all.indexOf(note) === i).join("\n").slice(0, 800);
       return { ...s, mistakes: s.mistakes.map(m => m.id === existing.id ?
-        { ...m, notes, reviewedAt: item.reviewedAt, dueAt: item.dueAt, paperRetry: m.paperRetry || item.paperRetry } : m) };
+        { ...m, notes, reviewedAt: item.reviewedAt ?? m.reviewedAt, reviewOutcome: item.reviewOutcome, dueAt: item.dueAt, paperRetry: m.paperRetry || item.paperRetry } : m) };
     }
     return s.mistakes.length < 250 ? { ...s, mistakes: [item, ...s.mistakes] } : s;
   }) && read().mistakes.some(x => x.id === item.id || Boolean(key && exactMistakeKey(x) === key));
@@ -105,9 +106,20 @@ export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "ques
 
 export function reviewStudyMistake(id: string, reviewed: boolean) {
   return change(s => ({
-    ...s, mistakes: s.mistakes.map(m => m.id === id ? nextReview(reviewed ? m : { ...m, reviewedAt: undefined }, Date.now(), reviewed ? 3 : 1, reviewed) : m),
+    ...s, mistakes: s.mistakes.map(m => m.id === id ? { ...nextReview(m, Date.now(), reviewed ? 3 : 1, reviewed), reviewOutcome: reviewed ? "got-it" : "not-yet" } : m),
   }));
 }
+export function appendStudyMistakeReason(id: string, input: string) {
+  const reason = input.trim().slice(0,160);
+  const item = read().mistakes.find(m=>m.id===id);
+  if (!item || !reason) return false;
+  const notes = item.notes.split("\n");
+  if (notes.includes(reason)) return true;
+  const next = [item.notes,reason].filter(Boolean).join("\n");
+  if(next.length>800)return false;
+  return change(s=>({ ...s, mistakes:s.mistakes.map(m=>m.id===id ? {...m,notes:next} : m) }));
+}
+
 export function removeStudyMistake(id: string) {
   return change(s => ({ ...s, mistakes: s.mistakes.filter(m => m.id !== id) }));
 }

@@ -5,7 +5,7 @@ export type StudySubject = { path: string; name: string; level: string; board: s
 export type StudyVisit = { subject: StudySubject; href: string; label: string; at: number };
 export type Mistake = {
   id: string; title: string; subject: string; question: string; notes: string;
-  href?: string; paperUrl?: string; createdAt: number; dueAt: number; reviewedAt?: number; paperRetry?: boolean;
+  href?: string; paperUrl?: string; createdAt: number; dueAt: number; reviewedAt?: number; reviewOutcome?: "not-yet" | "got-it"; paperRetry?: boolean;
 };
 export type StudyWorkspace = { subjects: StudySubject[]; recent: StudyVisit[]; mistakes: Mistake[] };
 export const EMPTY_STUDY: StudyWorkspace = { subjects: [], recent: [], mistakes: [] };
@@ -80,7 +80,8 @@ export function parseStudy(raw: string | null): StudyWorkspace {
       if (!id || !title || !positiveDate(x?.createdAt) || !positiveDate(x?.dueAt)) continue;
       mistakes.push({ id, title, subject: field(x.subject, 120), question: field(x.question, 40), notes: field(x.notes, 800),
         href: studyLink(x.href), paperUrl: officialPaperLink(x.paperUrl), createdAt: x.createdAt, dueAt: x.dueAt,
-        reviewedAt: positiveDate(x.reviewedAt) ? x.reviewedAt : undefined, paperRetry: x.paperRetry === true ? true : undefined });
+        reviewedAt: positiveDate(x.reviewedAt) ? x.reviewedAt : undefined,
+        reviewOutcome: x.reviewOutcome === "not-yet" || x.reviewOutcome === "got-it" ? x.reviewOutcome : undefined, paperRetry: x.paperRetry === true ? true : undefined });
     }
     return { subjects, recent, mistakes };
   } catch { return EMPTY_STUDY; }
