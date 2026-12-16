@@ -64,16 +64,23 @@ def total_marks(doc):
     return None
 
 
+WITHHELD_PAGE = re.compile(r"\b(?:cannot|not)\s+(?:be\s+|been\s+)?reproduced\s+here\s+due\s+to\s+third[-\s]party\s+copyright", re.I)
+
+
 def split_paper(path, first_page=1):
     """(doc, parts, total). Each part: q, a, i, ref, marks, start, end, stems, qStart (as ocr_split)."""
     doc = pymupdf.open(path)
     events = []
     science = False
     last_q, last_a, last_i = 0, "", 0
+    gap_ok = False
     for pno in range(first_page, doc.page_count):
         page = doc[pno]
         text = page.get_text()
         if SKIP.search(text) and not MARKS.search(text):
+            continue
+        if WITHHELD_PAGE.search(text) and not MARKS.search(text):
+            gap_ok = True            # a page AQA withheld for copyright may have carried the next label (8700/1 Nov 2022 02)
             continue
         W, H = page.rect.width, page.rect.height
         for t, (x0, y0, x1, y1), bold in spans(page):
@@ -92,6 +99,8 @@ def split_paper(path, first_page=1):
             if sc and x0 < 0.12 * W:
                 qn = str(int(sc.group(1) + sc.group(2)))
                 part = (sc.group(3) or "") + (sc.group(4) or "")
+                if gap_ok and int(qn) == last_q + 2 and not part:
+                    last_q, gap_ok = last_q + 1, False
                 if int(qn) not in (last_q, last_q + 1) or (part and int(qn) == last_q and last_a and int(part) <= int(last_a)):
                     continue
                 science = True
@@ -105,7 +114,8 @@ def split_paper(path, first_page=1):
             nb = NUMBERED.fullmatch(t)
             if nb and x0 < 0.12 * W:
                 qn, al, rn = nb.group(1), nb.group(2), nb.group(3)
-                if int(qn) == last_q + 1:
+                if int(qn) == last_q + 1 or (gap_ok and int(qn) == last_q + 2):
+                    gap_ok = False
                     events.append((pno, y0, y1, "q", qn))
                     last_q, last_a, last_i = int(qn), "", 0
                 elif int(qn) != last_q:
@@ -321,6 +331,9 @@ def box_labels(page):
                 for m in [re.fullmatch(r"(\d{1,2})(?:\s{3,}\S.*)?", u)] if m]
         if not part and (len(t) == 1 or x0 >= 0.12 * W):
             continue
+        if t == "0" and part and len(part[0]) == 1:
+            out.append((y0, y1, x0, t + part[0], "split"))     # "0" and "1": question 01 with no parts (History)
+            continue
         t = t.zfill(2)                  # "5" for "05" beside its "2" (specimen 8035/1)
         out.append((y0, y1, x0, f"{t}.{part[0]}" if part else t))
     return out
@@ -340,13 +353,13 @@ def split_scheme(path, science=None):
     top_q = 0
     if science is None:
         science = len(re.findall(r"(?m)^\s*0\d\s*\.\s*\d\s*$", "".join(pg.get_text() for pg in doc))) >= 3
-    boxed = sum(len([l for l in box_labels(pg) if "." in l[3]]) for pg in doc) >= 3
+    boxed = sum(len([l for l in box_labels(pg) if "." in l[3] or len(l) > 4]) for pg in doc) >= 3
     for pno in range(doc.page_count):
         page = doc[pno]
         W, H = page.rect.width, page.rect.height
         labels, heads = [], []
         if boxed:
-            labels = box_labels(page)
+            labels = [l[:4] for l in box_labels(page)]
             for y0, y1, x0, ref in labels:
                 top_q = max(top_q, int(ref[:2]))
         for t, (x0, y0, x1, y1), bold in ([] if boxed else spans(page, join=False)):
@@ -493,3 +506,47 @@ def split_scanned(path, scheme_refs):
         p["end"] = run_on(doc, p["end"], next((l for l in starts if l > p["end"]), (doc.page_count, 0)), SCIENCE_GAP)
     add_lead_ins(doc, parts)
     return doc, parts, total_marks(doc)
+
+
+FLOW_LABEL = re.compile(r"0\s?([1-9])(?:\s*\.\s*([1-9]))?")
+HEADED_LABEL = re.compile(r"Question\s+(\d{1,2})(?:\s*\.\s*(\d))?")
+SECTION_HEAD = re.compile(r"^\s*Section [A-C]\b")
+
+
+def split_scheme_flow(path, label=FLOW_LABEL):
+    """(doc, {ref: [(page, top, bottom)]}) for a scheme that runs each question on, over pages, from its
+    bold "0 1" (English Language) or "Question 7" (English Literature) at the margin to the next: no
+    table rows to follow. A run stops at a section's own guidance (a page headed "Section B …")."""
+    doc = pymupdf.open(path)
+    marks = []
+    for pno in range(doc.page_count):
+        page = doc[pno]
+        W, H = page.rect.width, page.rect.height
+        cells = [(t.strip(), bb, bold) for t, bb, bold in spans(page, join=False) if t.strip()]
+        for t, (x0, y0, x1, y1), bold in cells:
+            if t == "0":        # "0" and "1" in cells of their own (8700/1 November 2021)
+                t += "".join(u for u, c, b2 in cells if b2 and re.fullmatch(r"[1-9]", u) and x1 < c[0] < x1 + 30 and abs(c[1] - y0) < 3)[:1]
+            m = label.fullmatch(t)
+            if m and bold and x0 < 0.16 * W and 0.05 * H < y0 < 0.93 * H:
+                ref = f"{int(m.group(1)):02d}" + (f".{m.group(2)}" if m.group(2) else "")
+                if not marks or ref > marks[-1][2]:
+                    marks.append((pno, y0, ref))
+    out = {}
+    for n, (pno, y0, ref) in enumerate(marks):
+        end_p, end_y = (marks[n + 1][0], marks[n + 1][1]) if n + 1 < len(marks) else (doc.page_count - 1, None)
+        for q in range(pno, end_p + 1):
+            page = doc[q]
+            H = page.rect.height
+            if q != pno and re.search(r"END OF MARK SCHEME|Copyright ©|Copyright information", page.get_text(), re.I) \
+                    and not has_ink(page, 0.1 * H, 0.2 * H):
+                break
+            if q != pno and any(SECTION_HEAD.match(b[4]) for b in page.get_text("blocks") if b[1] < 0.2 * H):
+                break
+            head = [b[3] + 2 for b in page.get_text("blocks") if b[1] < 0.1 * H and re.search(r"MARK SCHEME\s*[–-]", b[4])]
+            top = y0 - 4 if q == pno else max([0.05 * H] + head)
+            if q == end_p and q != pno and end_y is not None and end_y < 0.25 * H:
+                break           # the next question's page: above its label is its text's title, not this question's
+            bottom = end_y - 4 if q == end_p and end_y is not None else content_bottom(page)
+            if bottom - top > 8 and has_ink(page, top + 1, bottom - 1):
+                add(out, ref, (q, top, bottom))
+    return doc, out

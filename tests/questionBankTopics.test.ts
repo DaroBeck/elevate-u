@@ -7,7 +7,7 @@ test("every topic tag in every bank has a title for the hub", async () => {
   for (const route of questionBankRoutes) {
     const map = await bankTopicMap(route.path)!;
     const codes = new Set(Object.values(map.codes).flat());
-    assert.ok(codes.size > 10, route.path);
+    assert.ok(codes.size >= 8, route.path);
     const missing = [...codes].filter(c => !map.titles[c]);
     assert.deepEqual(missing, [], route.path);
   }

@@ -16,6 +16,9 @@ export const questionBankRoutes = [
   { path: "/gcse/chemistry/aqa", name: "Chemistry", level: "GCSE", board: "AQA" },
   { path: "/gcse/physics/aqa", name: "Physics", level: "GCSE", board: "AQA" },
   { path: "/gcse/geography/aqa", name: "Geography", level: "GCSE", board: "AQA" },
+  { path: "/gcse/history/aqa", name: "History", level: "GCSE", board: "AQA" },
+  { path: "/gcse/english-language/aqa", name: "English Language", level: "GCSE", board: "AQA" },
+  { path: "/gcse/english-literature/aqa", name: "English Literature", level: "GCSE", board: "AQA" },
 ] as const;
 export type QuestionBankRoute = (typeof questionBankRoutes)[number];
 

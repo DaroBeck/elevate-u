@@ -33,6 +33,8 @@ export type BankFilterOption = { id: string; label: string; level?: ExamLevel; t
 export type BankSpecNode = { code?: string; title: string; matchTitle?: string; refineOnly?: true; children?: readonly BankSpecNode[] };
 export type BankSpecDetails = Readonly<Record<string, {
   source: string; topics: Readonly<Record<string, readonly BankSpecNode[]>>; replaceSections?: readonly string[];
+  /** Outline groups the bank leaves out, by title key: a summary the option groups list in full (AQA History). */
+  hideGroups?: readonly string[];
   /** Groups the course overview doesn't list (withdrawn papers whose questions stay in the bank). */
   extraGroups?: readonly { id: string; title: string; topics: readonly BankSpecNode[] }[];
 }>>;
@@ -245,7 +247,8 @@ export function buildBankOutline(
     const folded = foldBankOptions(expand(paperGroups), variant);
     const enriched = edexcelChemistry ? folded.groups.map(g => withSubdivisions(g, edexcelChemistrySubdivisions, chemistryKeys))
       : meiMaths ? folded.groups.map(g => withSubdivisions(g, meiMathsSubdivisions, meiMathsKeys)) : folded.groups;
-    const optionGroups = folded.optionGroups;
+    // an option group (a paper's choice of studies) takes its studies' parts like any other group
+    const optionGroups = distinction ? folded.optionGroups.map(g => enrichBankTopic(g, distinction.topics, distinction.replaceSections)) : folded.optionGroups;
     const flat = enriched.length > 1 && enriched.every(g => g.topics.length === 1 && g.topics[0].id === g.id && !g.topics[0].children?.length);
     const topicGroups = flat ? [{
       id: "specification-topics", title: "Specification topics", topicIndex: true as const,
@@ -258,7 +261,9 @@ export function buildBankOutline(
       });
       return { id: group.id, title: group.title, topics: convert(group.id, group.topics, level === "as-level" ? "12" : undefined) };
     });
-    return { id: variant.id, label: sharedTier ? variant.code : variant.name, source: distinction?.source ?? variant.sources.at(-1)?.href, groups: [...topicGroups, ...optionGroups, ...extra] };
+    const hidden = new Set(distinction?.hideGroups ?? []);
+    const shown = topicGroups.filter(group => !hidden.has(bankTopicTitleKey(group.title)));
+    return { id: variant.id, label: sharedTier ? variant.code : variant.name, source: distinction?.source ?? variant.sources.at(-1)?.href, groups: [...shown, ...optionGroups, ...extra] };
   });
 }
 
