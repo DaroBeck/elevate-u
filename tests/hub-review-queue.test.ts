@@ -15,7 +15,7 @@ const mistake: Mistake = {id:"retry-a", title:"Cell structure Q1",subject:"Biolo
 
 test("merge exact due retries and spaced review without timer parameters",()=>{
   const queue=reviewQueue([plan],[mistake],{today,now});
-  assert.deepEqual(queue.map(item=>[item.href,item.minutes]),[[question,10],["/hub?view=plan&day="+today+"#plan-entry-review-a",10]]);
+  assert.deepEqual(queue.map(item=>[item.href,item.minutes]),[[question+"&retry=1",10],["/hub?view=plan&day="+today+"#plan-entry-review-a",10]]);
   assert.ok(queue.every(x=>!x.href.includes("start")&&!x.href.includes("timer")));
 });
 
@@ -51,7 +51,7 @@ test("uses only recent marked questions, plus an explicit distinct Needs practic
     [path+":infection"]:"not-started",
   }});
   assert.deepEqual(list.map(x=>[x.title,x.source,x.href]),[
-    ["Cell biology","Question Bank marks",path+"/question-bank?refocus="+one],
+    ["Cell biology","Question Bank marks",path+"/question-bank?item="+one+"&retry=1"],
     ["Organisation","Exam Runway confidence","/hub?view=exams"],
   ]);
   assert.match(list[0].detail,/3\/8 marks across 2 recent questions/);

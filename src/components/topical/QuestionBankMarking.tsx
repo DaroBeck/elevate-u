@@ -7,17 +7,19 @@ import { writeQuestionScore } from "./questionScores";
 
 const button = "inline-flex min-h-10 items-center rounded-lg border border-[var(--surface-border)] px-3 text-sm font-medium text-accent hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
 
-export function QuestionBankMarking({ question, current, answerOpen }: {
-  question: BankQuestionRef; current?: BankQuestionScore; answerOpen: boolean;
+export function QuestionBankMarking({ question, current, answerOpen, freshRetry = false }: {
+  question: BankQuestionRef; current?: BankQuestionScore; answerOpen: boolean; freshRetry?: boolean;
 }) {
   const [choices,setChoices] = useState<number[]>([]);
   const [input,setInput] = useState("");
   const [feedback,setFeedback] = useState("");
+  const [retryScore,setRetryScore] = useState<BankQuestionScore>();
   const key = question.objective;
-  const score = current?.max === question.marks ? current : undefined;
+  const score = freshRetry ? retryScore : current?.max === question.marks ? current : undefined;
   if (!key && !answerOpen && !score) return null;
   function save(value: BankQuestionScore | undefined) {
     if (!value) { setFeedback(`Enter a whole number from 0 to ${question.marks}.`); return; }
+    if (freshRetry) { setRetryScore(value); setFeedback(""); return; }
     setFeedback(writeQuestionScore(question.id,value) ? "" : "This browser could not save the score.");
   }
   return <section aria-label={`Marks for Q${question.ref}`} className="space-y-2 rounded-lg border border-[var(--surface-border)] p-3">
@@ -26,7 +28,8 @@ export function QuestionBankMarking({ question, current, answerOpen }: {
         {score.awarded}/{score.max} · {score.method === "checked" ? "Auto-checked" : "Self-marked"}
       </p>
       <button type="button" className={button} onClick={() => {
-        if (writeQuestionScore(question.id,undefined)) {setChoices([]);setInput("");setFeedback("Score cleared. You can try again.");}
+        if (freshRetry) {setRetryScore(undefined);setChoices([]);setInput("");setFeedback("");}
+        else if (writeQuestionScore(question.id,undefined)) {setChoices([]);setInput("");setFeedback("Score cleared. You can try again.");}
         else setFeedback("This browser could not clear the score.");
       }}>Try again</button>
     </div>}

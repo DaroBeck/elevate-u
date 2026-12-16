@@ -255,7 +255,7 @@ export default async function SubjectContentPage({
           <BlurtMode topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
             outline.groups.flatMap(group=> group.topics.map(topic=>topic.title))))], studySubject.path)} />
         ) : isFrequency ? (
-          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, currentRefs)} coursePath={studySubject.path} />
+          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, currentRefs, (await getDisplayPastPapers(level, subject, board))?.papers ?? [])} coursePath={studySubject.path} />
         ) : isQuestionBank ? (
           <QuestionBankFoundation
             outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}

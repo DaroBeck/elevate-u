@@ -345,7 +345,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
               <ApplyPlanChange userId={userId} review={week} />
               <Internal view="plan">Open study plan</Internal>
             </section>
-            <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} progress={paperProgress} /></div>
+            <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} /></div>
             <TopicsToRevisit subjects={subjects} now={now} runway={runway} confidence={confidence} paused={prefs.paused} />
             <BankTopicBreakdown />
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].filter(([, label]) => label !== "Current streak" || !display.hideStreak).map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>

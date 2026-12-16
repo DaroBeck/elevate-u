@@ -33,7 +33,7 @@ export function FinishedPaperReview({ archive, paper, scheme, source, onScoreSav
     }
     onScoreSaved?.(key, raw);
     setError("");
-    setReview({ source: source(), score: { key, label: paper.title, value: raw, max: paper.maxMarks }, open: true });
+    setReview({ source: source(), score: { key, label: paper.title, value: raw, max: paper.maxMarks, mode }, open: true });
   }
   return <div className="space-y-3">
     <PaperReviewActions scheme={scheme} />

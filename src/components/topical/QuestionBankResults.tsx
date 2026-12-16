@@ -126,6 +126,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const [progressFilter, setProgressFilter] = useState("all");
   const { mistakes } = useStudy();
   const [focusedId, setFocusedId] = useState<string>();
+  const [freshRetry, setFreshRetry] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
   const [status, setStatus] = useState("");
   const [mistake, setMistake] = useState<BankQuestionRef>();
@@ -174,6 +175,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     const id = params.get("item");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read the exact linked item after hydration
     if (id) setFocusedId(id);
+    if (id && params.get("retry")==="1") setFreshRetry(true);
     // "?progress=retry": the Student Hub's link to the questions that dropped marks.
     const progress = params.get("progress");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
@@ -245,6 +247,11 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const clock = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
   return <section id="bank-results" aria-label="Past paper question results" className="mt-5 space-y-4">
+    {freshRetry ? <div className="rounded-xl border border-[var(--surface-border)] p-3">
+      <p className="font-semibold">Fresh retry · No spoilers</p>
+      <p className="text-xs text-secondary">Your previous marks are still saved. No timer starts, and any checking here is for this visit only.</p>
+      <a className={control+" mt-2"} href={subjectPath+"/question-bank"}>Return to the question bank</a>
+    </div> : <>
     {recoveryIds.length > 0 && !practice && <div className="rounded-xl border border-[var(--surface-border)] p-3">
       <p className="text-sm font-semibold">Topic review</p>
       <p className="text-xs text-secondary">Retry the first question, then work through any questions you haven’t marked yet.</p>
@@ -347,8 +354,10 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       {savedOnly ? "No saved questions match these filters." : "No questions match these filters. Try clearing a topic or another filter."}
     </p>}
     {focused && <button type="button" className={control} onClick={() => setFocusedId(undefined)}>Show all matching questions</button>}
+    </>}
+    {freshRetry && !focused && <p className="text-sm text-secondary">This question is no longer in the index. Return to the question bank to choose another.</p>}
     <div className="divide-y divide-[var(--surface-border)]">
-      {cards.slice(0, limit).map(parts => {
+      {(freshRetry && !focused ? [] : cards).slice(0, limit).map(parts => {
         const q = parts[0];
         const isWhole = whole && !practising && !focused;
         const number = isWhole ? q.ref.replace(/\(.*$/, "").split(".")[0] : q.ref;
@@ -410,7 +419,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 <Bookmark aria-hidden="true" className={`size-5 ${bookmarked ? "fill-current" : ""}`} />
               </button>
             </div>
-            {practising && <label className="block text-sm font-medium">Your working
+            {(practising || freshRetry) && <label className="block text-sm font-medium">Your working
               <textarea className="mt-1 block w-full rounded-lg border border-[var(--surface-border)] bg-primary p-2 text-sm"
                 rows={4} value={answers[q.id] ?? ""} onChange={e => setAnswers({...answers,[q.id]:e.target.value})}
                 placeholder="Optional. Stays on this page; compare it with the mark scheme." />
@@ -418,7 +427,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`}
                 onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);}}>
-                {open ? "Hide mark scheme" : "Mark scheme"}</button>
+                {open ? "Hide mark scheme" : freshRetry ? "Reveal mark scheme" : "Mark scheme"}</button>
               <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>
               <details className="relative">
                 <summary className={control+" cursor-pointer list-none"}>More <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
@@ -427,8 +436,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                     {inMistakes ? "Already in Mistake Bank" : isWhole ? `Add Q${number} to Mistake Bank` : "Add to Mistake Bank"}
                   </button>
                   <DocumentLink className={control+" justify-start"} href={q.questionPdf}>Original paper {arrow}</DocumentLink>
-                  <DocumentLink className={control+" justify-start"} href={q.schemePdf}>Whole mark scheme {arrow}</DocumentLink>
-                  {q.examinerPdf && <DocumentLink className={control+" justify-start"} href={q.examinerPdf}>Full examiners’ report {arrow}</DocumentLink>}
+                  {(!freshRetry || open) && <DocumentLink className={control+" justify-start"} href={q.schemePdf}>Whole mark scheme {arrow}</DocumentLink>}
+                  {(!freshRetry || open) && q.examinerPdf && <DocumentLink className={control+" justify-start"} href={q.examinerPdf}>Full examiners’ report {arrow}</DocumentLink>}
                 </div>
               </details>
             </div>
@@ -440,14 +449,14 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 </div>)}
             </div>
             {(!isWhole || open) && parts.map(part => <QuestionBankMarking key={part.id} question={part}
-              current={scores[part.id]} answerOpen={open} />)}
+              current={freshRetry ? undefined : scores[part.id]} freshRetry={freshRetry} answerOpen={open} />)}
           </div>
           <div className="min-w-0 sm:col-start-2 lg:col-start-3 lg:row-start-1">
-            {hasReport && <button type="button" className={control+" w-full justify-between lg:w-auto"} aria-expanded={reportOpen} aria-controls={`report-${q.id}`}
+            {hasReport && (!freshRetry || open) && <button type="button" className={control+" w-full justify-between lg:w-auto"} aria-expanded={reportOpen} aria-controls={`report-${q.id}`}
               onClick={() => setReportFor(reportOpen ? reportFor.filter(id => id !== q.id) : [...reportFor, q.id])}>
               {reportOpen ? "Hide examiner’s report" : "Examiner’s report"} <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform ${reportOpen ? "rotate-180" : ""}`} />
             </button>}
-            {hasReport && reportOpen && <div id={`report-${q.id}`} className="mt-2">
+            {hasReport && (!freshRetry || open) && reportOpen && <div id={`report-${q.id}`} className="mt-2">
               {q.examinerComments ? <ExaminerComments parts={parts} id={`report-${q.id}`} />
                 : <p className="text-sm text-secondary">There are no per-question comments for this paper yet. <DocumentLink className="text-accent hover:underline"
                   href={q.examinerPdf}>Open the examiners’ report</DocumentLink>.</p>}

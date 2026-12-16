@@ -1,9 +1,10 @@
 import { paperRetryHref } from "./paperReview";
-import { exactBankItem, exactMistakeKey } from "./savedRevision";
+import { cleanQuestionHref, cleanRetryHref } from "./cleanRetry";
+import { exactMistakeKey } from "./savedRevision";
 import { openSpacedReviews } from "./spacedReview";
 import { studyLink, type Mistake, type StudySubject } from "./studyWorkspace";
 import type { PlannerEntry } from "./studyPlanner";
-import { questionIdPrefix, topicRecoveryHref, topicRecoveryIds, topicScores, weakTopics, type BankTopicData } from "./questionBankRoutes";
+import { questionIdPrefix, topicRecoveryIds, topicScores, weakTopics, type BankTopicData } from "./questionBankRoutes";
 import type { BankQuestionScore } from "./questionBankMarks";
 import { confidenceKey, topicsForPaper, type Ratings } from "./topicReadiness";
 import type { RunwayEntry } from "./examRunway";
@@ -30,9 +31,8 @@ export function reviewQueue(entries: readonly PlannerEntry[], mistakes: readonly
     if (seen.has(key)) continue;
     seen.add(key);
     if (m.dueAt > now) continue;
-    const bank = Boolean(exactBankItem(href));
     retries.push({key,title:m.title,detail:[m.subject,m.question&&"Question "+m.question].filter(Boolean).join(" · ") || "Revisit the note you saved.",
-      href:bank && href ? href : paperRetryHref(m.id), minutes:10, source:"Saved retry"});
+      href:cleanRetryHref(href,m.question) ?? paperRetryHref(m.id), minutes:10, source:"Saved retry"});
   }
   // Mix both sources when available. The queue is deliberately short; never show an overdue total.
   return [...retries.slice(0,1),...plans.slice(0,1),...retries.slice(1),...plans.slice(1)].slice(0,limit);
@@ -59,7 +59,7 @@ export function topicsToRevisit({recent, data, runway, confidence, subjects, pau
       const key = path + ":" + t.title.trim().toLowerCase();
       return [{key,title:t.title,subject:label,source:"Question Bank marks" as const,
         detail:t.awarded+"/"+t.max+" marks across "+t.questions+" recent questions (may include self-marking)",
-        href:topicRecoveryHref(path,[repeat]), share:t.awarded/t.max, missed:t.max-t.awarded}];
+        href:cleanQuestionHref(path+"/question-bank?"+new URLSearchParams({item:repeat})) ?? path+"/question-bank", share:t.awarded/t.max, missed:t.max-t.awarded}];
     });
   }).sort((a,b)=>a.share-b.share || b.missed-a.missed || a.key.localeCompare(b.key));
   const ratings = runway.flatMap(({official}) => {
