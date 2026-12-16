@@ -26,7 +26,7 @@ export function scoreTier(score:SavedPaperScore):ScoreTier {
   return tier??"Untiered / not identified";
 }
 
-export function nextVerifiedBoundary(archive:string, score:SavedPaperScore) {
+export function nextVerifiedBoundary(archive:string, score:SavedPaperScore): { kind: "notional" | "qualification"; source: string; grade?: string; gap?: number } | undefined {
   if(!Object.hasOwn(verified,archive))return;
   const rows=verified[archive];
   if(!Object.hasOwn(rows,score.key))return;
