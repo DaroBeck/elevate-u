@@ -168,7 +168,7 @@ export function RevisionNotesView({
             {/* Hidden when printing for non-Master, so Ctrl+P can't capture it. */}
             {!canCopy && (
               <p className="hidden text-sm text-secondary print:block">
-                These notes are downloadable on Master membership.
+                These notes are downloadable on Gold membership.
               </p>
             )}
             {current.sub.html.replace(/<[^>]*>/g, "").trim() ||
@@ -188,7 +188,7 @@ export function RevisionNotesView({
               <p className="mt-6 border-t border-white/10 pt-4 text-xs text-secondary/70">
                 Copying and downloading are available on{" "}
                 <Link href="/memberships" className="text-accent hover:underline">
-                  Master membership
+                  Gold membership
                 </Link>
                 .
               </p>
@@ -233,12 +233,12 @@ function DownloadButton({
     <Link
       href="/memberships"
       className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-secondary hover:border-accent hover:text-accent transition-colors"
-      title="Download is available on Master membership"
+      title="Download is available on Gold membership"
     >
       <Lock className="size-4" aria-hidden="true" />
       Download PDF
       <span className="text-xs font-normal text-secondary/70">
-        (Master membership)
+        (Gold membership)
       </span>
     </Link>
   );

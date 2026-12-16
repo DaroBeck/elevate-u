@@ -187,3 +187,39 @@ body {
 @media (width < 80rem) {
   html:has([data-subject-resource-bar]) { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 }
+
+/* Print sheet (PrintSheet.tsx): only exists while the print dialog is open. */
+.ps-sheet { display: none; }
+
+@media print {
+  @page { size: A4; margin: 13mm 12mm; }
+  body:has(> .ps-sheet) { background: white !important; color: #161128 !important; display: block !important; }
+  body:has(> .ps-sheet) > :not(.ps-sheet) { display: none !important; }
+  .ps-sheet { display: block; font-size: 9.5pt; line-height: 1.4; color: #161128; }
+  .ps-header { display: flex; align-items: flex-end; gap: 12pt; border-bottom: 1.5pt solid #9c7ab6; padding-bottom: 7pt; margin-bottom: 10pt; break-inside: avoid; }
+  .ps-logo { width: 82pt; height: auto; flex: none; }
+  .ps-eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6e4099; }
+  .ps-header h1 { font-size: 17pt; font-weight: 800; line-height: 1.15; margin: 1pt 0 0; }
+  .ps-description { margin-top: 2pt; color: #4a4360; }
+  .ps-footer { margin-top: 12pt; padding-top: 5pt; border-top: .5pt solid #d6cfe2; font-size: 7.5pt; color: #6b6480; }
+  .ps-content h2 { font-size: 12pt; font-weight: 800; margin: 12pt 0 4pt; color: #251839; break-after: avoid-page; }
+  .ps-content h3 { font-size: 10.5pt; font-weight: 750; margin: 9pt 0 3pt; break-after: avoid-page; }
+  .ps-content p { margin: 2pt 0; }
+  .ps-content ul.ps-bullets { margin: 2pt 0 4pt 14pt; list-style: disc; }
+  .ps-content a { color: inherit; text-decoration: underline; }
+  .ps-content table { width: 100%; border-collapse: collapse; margin: 3pt 0 6pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .ps-content th { text-align: left; font-size: 8pt; font-weight: 700; color: #4a4360; background: #f1ecf7; border: .5pt solid #cfc5de; padding: 3pt 5pt; }
+  .ps-content td { border: .5pt solid #cfc5de; padding: 3pt 5pt; vertical-align: top; }
+  .ps-content tr { break-inside: avoid; }
+  .ps-content thead { display: table-header-group; }
+  .ps-keep { break-inside: avoid; }
+  .ps-muted { color: #5b546f; }
+  .ps-sub td:first-child { padding-left: 14pt; color: #36304a; }
+  .ps-group td { background: #f7f4fb; font-weight: 750; }
+  .ps-box { width: 22pt; text-align: center; }
+  .ps-box span { display: inline-block; width: 9pt; height: 9pt; border: .8pt solid #7a7190; border-radius: 1.5pt; vertical-align: middle; }
+  .ps-red span[data-on] { background: #e05252; border-color: #e05252; }
+  .ps-amber span[data-on] { background: #f0a630; border-color: #f0a630; }
+  .ps-green span[data-on] { background: #3fa66b; border-color: #3fa66b; }
+  .ps-notes { width: 32%; }
+}

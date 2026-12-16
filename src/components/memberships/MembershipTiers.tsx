@@ -5,13 +5,13 @@ import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { AccessBadge } from "@/components/subjects/AccessBadge";
-import { membershipPrices, resourceAccessMetals, type ResourceAccess } from "@/lib/resourceAccess";
+import { membershipPrices, resourceAccessLabels, type ResourceAccess } from "@/lib/resourceAccess";
 import { parseMembershipTier, type MembershipTier } from "@/lib/membership";
 
 const plans = [
   {
     tier: "free",
-    name: "Free",
+    name: "Bronze",
     access: "account",
     border: "border-orange-400/35",
     summary: "Get familiar with a topic and start practising.",
@@ -23,7 +23,7 @@ const plans = [
   },
   {
     tier: "novice",
-    name: "Novice",
+    name: "Silver",
     access: "novice",
     border: "border-slate-400/45",
     summary: "Revise in depth and put what you know into practice.",
@@ -35,7 +35,7 @@ const plans = [
   },
   {
     tier: "master",
-    name: "Master",
+    name: "Gold",
     access: "master",
     border: "border-amber-400/45",
     summary: "Take the full course and prepare under exam conditions.",
@@ -87,7 +87,7 @@ export function MembershipPlanCards({ authEnabled, currentTier }: { authEnabled:
             <section key={plan.tier} aria-labelledby={"plan-" + plan.tier}
               className={"flex min-w-0 flex-col rounded-3xl border bg-[var(--surface)] p-5 sm:p-6 " + plan.border}>
               <div><AccessBadge access={plan.access}
-                label={resourceAccessMetals[plan.access] + " · " + (plan.tier === "free" ? "Free account" : plan.name)} /></div>
+                label={resourceAccessLabels[plan.access]} /></div>
               <h2 id={"plan-" + plan.tier} className="mt-2 text-2xl font-bold">{plan.name}</h2>
               <p className="mt-1 min-h-12 text-sm text-secondary">{plan.summary}</p>
               <p aria-live="polite" className="mt-2">
@@ -95,7 +95,7 @@ export function MembershipPlanCards({ authEnabled, currentTier }: { authEnabled:
                 {paid && <span className="ml-1 text-sm text-secondary">/ {yearly ? "year" : "month"}</span>}
               </p>
               <p className="mt-2 text-xs font-semibold text-secondary">
-                {plan.tier === "free" ? "No subscription required" : plan.tier === "novice" ? "Everything in Free, plus:" : "Everything in Novice, plus:"}
+                {plan.tier === "free" ? "No subscription required" : plan.tier === "novice" ? "Everything in Bronze, plus:" : "Everything in Silver, plus:"}
               </p>
               <ul className="mt-4 flex-1 space-y-4 border-t border-[var(--surface-border)] pt-4">
                 {plan.features.map(feature => (

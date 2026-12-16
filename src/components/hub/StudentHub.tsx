@@ -177,7 +177,7 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
   </section>;
 }
 
-export function StudentHub({ firstName, userId, accountSubjects, view, initialDay, initialReview, serverTime, accountChangeAt, canopyPreview, canopyAvailable, canopyRoom }: { firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; serverTime: number; accountChangeAt?: number; canopyPreview?: boolean; canopyAvailable?: boolean; canopyRoom?: string }) {
+export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, serverTime, accountChangeAt, canopyPreview, canopyAvailable, canopyRoom }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; serverTime: number; accountChangeAt?: number; canopyPreview?: boolean; canopyAvailable?: boolean; canopyRoom?: string }) {
   const current: Section = sections.some(([id]) => id === view && (id !== "canopy" || canopyPreview)) ? view as Section : "today";
   const workspace = useStudy();
   const syncStatus = useSyncStatus();
@@ -236,7 +236,16 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
               </Link>; })}
           </Fragment>)}
         </nav>
-        <p className="mt-4 hidden border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary lg:block">{syncStatusText(syncStatus)}</p>
+        {userId === "visitor" ? accountsEnabled
+          ? <div className="mt-3 rounded-xl border border-accent/30 bg-accent/10 p-3 text-xs leading-relaxed text-secondary lg:mt-4">
+              <p><strong className="text-foreground">Your progress is only saved on this browser.</strong> Create a free account to keep it on every device.</p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <Link href="/sign-up" className="inline-flex min-h-9 items-center rounded-lg bg-accent px-3 font-semibold text-white hover:opacity-90">Create free account</Link>
+                <Link href="/sign-in" className="inline-flex min-h-9 items-center font-semibold text-accent hover:underline">Sign in</Link>
+              </div>
+            </div>
+          : <p className="mt-4 hidden border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary lg:block">{syncStatusText(syncStatus)}</p>
+          : (syncStatus === "offline" || syncStatus === "unavailable") && <p className="mt-4 border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary">{syncStatus === "offline" ? syncStatusText(syncStatus) : "Your account couldn’t be reached, so changes are saved on this browser for now."}</p>}
       </aside>
       <div className="min-w-0">
         {current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">

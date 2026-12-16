@@ -8,8 +8,8 @@ test("all twelve subject tiles have planned access levels; papers and the questi
   assert.deepEqual(contentTypes.map(({ slug }) => resourceAccessByContent[slug]?.access), [
     "public", "public", "public", "public", "account", "novice", "public", "novice", "novice", "novice", "master", "master",
   ]);
-  assert.equal(resourceAccessLabels.account, "Free account");
+  assert.equal(resourceAccessLabels.account, "Bronze · free account");
   assert.match(resourceAccessLabels.novice, /£6\/month/);
   assert.match(resourceAccessLabels.master, /£10\/month/);
-  assert.match(resourceAccessByContent.flashcards.note ?? "", /exports planned for Master/);
+  assert.match(resourceAccessByContent.flashcards.note ?? "", /exports planned for Gold/);
 });

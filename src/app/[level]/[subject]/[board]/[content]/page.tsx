@@ -9,8 +9,6 @@ import { buildTopicFrequency } from "@/lib/topicFrequency";
 import { ExamEssentials } from "@/components/subjects/ExamEssentials";
 import { examEssentials } from "@/lib/examEssentials";
 import { checklistExtras } from "@/lib/checklistOutlines";
-import { ElevatePrintDocument } from "@/components/subjects/ElevatePrintDocument";
-import type { BankTopic } from "@/lib/questionBank";
 import { LearningChecklist } from "@/components/subjects/LearningChecklist";
 import { SubjectResourceNavigation } from "@/components/subjects/SubjectResourceNavigation";
 import { ReportResource } from "@/components/subjects/ReportResource";
@@ -124,31 +122,8 @@ export default async function SubjectContentPage({
     ? buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, await getBankSpecificationDetails(level, subject, board))
     : [];
   const extras=isChecklist ? checklistExtras([level,subject,board].join("/"),checklistOutlines) : undefined;
-  if (isChecklist) {
-    const query=await searchParams;
-    if(query.print==="1") {
-      const outline=checklistOutlines.find(item=>item.id===query.variant) ?? checklistOutlines[0];
-      if(!outline?.groups.some(group=>group.topics.length)) notFound();
-      function printTopic(topic:BankTopic, parent:string[]) {
-        const key=[...parent,topic.id];
-        const skills=extras?.[JSON.stringify(key)]??[];
-        return <li key={topic.id} className="my-1">
-          <span aria-hidden="true">□ </span>{topic.title}
-          {(!!topic.children?.length || skills.length>0) && <ul className="ml-4">
-            {topic.children?.map(child=>printTopic(child,key))}
-            {skills.map(skill=><li key={skill.id} className="my-1"><span aria-hidden="true">□ </span>{skill.title}</li>)}
-          </ul>}
-        </li>;
-      }
-      return <ElevatePrintDocument title={subjectName+" · Learning Checklist"}
-        eyebrow={outline.label} description="A blank copy to mark up as you revise."
-        backHref={studySubject.path+"/learning-checklist"} backLabel="Back to Learning Checklist">
-        {outline.groups.map(group=><section key={group.id} className="mb-4">
-          <h2 className="font-bold">{group.title}</h2><ul>{group.topics.map(topic=>printTopic(topic,[outline.id,group.id]))}</ul>
-        </section>)}
-      </ElevatePrintDocument>;
-    }
-  }
+  // The checklist prints in place now; old print links land on the checklist itself.
+  if (isChecklist && (await searchParams).print==="1") redirect(studySubject.path+"/learning-checklist");
   if (content === "topical-questions") redirect(`/${level}/${subject}/${board}/question-bank`);
   const isSubjectMastery = contentType.slug === "subject-mastery";
   const gradeBoundaryDocs = isGradeBoundaries
@@ -249,7 +224,7 @@ export default async function SubjectContentPage({
             signedIn={Boolean(masteryUser)}
           />
         ) : isChecklist ? (
-          <LearningChecklist coursePath={studySubject.path} extras={extras} indexedTopicCodes={[...new Set(currentRefs.flatMap(question=>question.codes))]}
+          <LearningChecklist coursePath={studySubject.path} title={subjectName+" · Learning Checklist"} eyebrow={[levelLabel, examBoard.name].join(" · ")} extras={extras} indexedTopicCodes={[...new Set(currentRefs.flatMap(question=>question.codes))]}
             outlines={checklistOutlines} />
         ) : isBlurt ? (
           <BlurtMode topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
