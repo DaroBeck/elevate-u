@@ -1,6 +1,6 @@
 import { getCourseOverview } from "@/lib/courseOverview";
 import { getSpecificationDocs } from "@/lib/specifications";
-import type { CoursePickerSubject } from "@/lib/studyCoursePicker";
+import { exactQualificationMatches, qualificationSearchCode, type CoursePickerSubject } from "@/lib/studyCoursePicker";
 import { allSubjectsForLevel, examBoardsFor, levelLabels, OTHER_SUBJECTS_LABEL, slugify, subjectDisplayLabel, type Level } from "@/lib/subjects";
 import type { NextRequest } from "next/server";
 
@@ -35,6 +35,9 @@ export function GET(request: NextRequest) {
   if (requested && !Object.hasOwn(levelLabels, requested)) return Response.json([], { status: 400 });
   const subject = request.nextUrl.searchParams.get("subject");
   if (subject && (!requested || subject.length > 120 || !/^[a-z0-9-]+$/.test(subject))) return Response.json([], { status: 400 });
+  const code = request.nextUrl.searchParams.get("code");
+  if (code !== null && !qualificationSearchCode(code)) return Response.json([], { status: 400 });
   const levels = requested ? [requested as Level] : Object.keys(levelLabels) as Level[];
-  return Response.json(levels.flatMap(forLevel).filter(row => !subject || row.slug === subject), { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=300" } });
+  const courses = levels.flatMap(forLevel).filter(row => !subject || row.slug === subject);
+  return Response.json(code === null ? courses : exactQualificationMatches(courses, code), { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=300" } });
 }

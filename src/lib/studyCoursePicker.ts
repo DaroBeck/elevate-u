@@ -4,6 +4,23 @@ import { levelLabels, type Level } from "./subjects";
 export type CoursePickerBoard = { code: string; name: string; specifications: { code: string; name: string }[] };
 export type CoursePickerSubject = { slug: string; level: Level; label: string; boards: CoursePickerBoard[] };
 
+export function qualificationSearchCode(value: string): string | undefined {
+  const code = value.trim().toUpperCase();
+  return /^(?=[A-Z0-9]{3,12}$)(?=.*[0-9])[A-Z0-9]+$/.test(code) ? code : undefined;
+}
+
+export function exactQualificationMatches(subjects: CoursePickerSubject[], code: string): CoursePickerSubject[] {
+  const wanted = qualificationSearchCode(code);
+  if (!wanted) return [];
+  return subjects.flatMap(subject => {
+    const boards = subject.boards.map(board => ({
+      ...board,
+      specifications: board.specifications.filter(spec => spec.code.toUpperCase() === wanted),
+    })).filter(board => board.specifications.length > 0);
+    return boards.length ? [{...subject, boards}] : [];
+  });
+}
+
 function searchWords(value: string): string[] {
   return (value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/\bfm\b/g, "further mathematics").replace(/\bmaths?\b/g, "mathematics").replace(/\bcomp\s+sci\b/g, "computer science")

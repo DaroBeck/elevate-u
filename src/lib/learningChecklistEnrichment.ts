@@ -1,6 +1,155 @@
 // Original mastery prompts mapped to exact IDs from the linked awarding-body outlines.
 // Existing topic keys are untouched. Add a curated skill beneath its verified parent only.
 const enrichment = {
+  "a-level/sociology/aqa": {
+    "[\"aqa-7192\",\"specification-topics\",\"3.1.1\"]": [
+      "Compare how functionalists and Marxists interpret the role of schooling",
+      "Use an example to distinguish an in-school process from an external explanation for attainment",
+      "Evaluate whether marketisation benefits pupils from different social backgrounds"
+    ],
+    "[\"aqa-7192\",\"specification-topics\",\"3.1.2\"]": [
+      "Explain how access to a school might influence what an observer can record",
+      "Adapt a research method to the practical and ethical constraints of studying pupils",
+      "Evaluate how teacher authority affects the validity of pupil interviews"
+    ],
+    "[\"aqa-7192\",\"specification-topics\",\"3.1.3 / 3.3.2\"]": [
+      "Compare a positivist and an interpretivist account of good sociological evidence",
+      "Distinguish the reliability of a method from the validity of its findings",
+      "Explain how values may influence the choice of research question"
+    ],
+    "[\"aqa-7192\",\"specification-topics\",\"3.3.1\"]": [
+      "Apply labelling theory to explain how a reaction to deviance could amplify it",
+      "Contrast right realist and left realist explanations of crime",
+      "Explain how a change in reporting or policing can affect recorded crime"
+    ],
+    "[\"aqa-7192\",\"option-1\",\"option-1:1\"]": [
+      "Explain how socialisation can shape identity without determining it"
+    ],
+    "[\"aqa-7192\",\"option-1\",\"option-1:2\"]": [
+      "Compare explanations for a change in household diversity"
+    ],
+    "[\"aqa-7192\",\"option-1\",\"option-1:3\"]": [
+      "Explain why class can influence health outcomes as well as access to care"
+    ],
+    "[\"aqa-7192\",\"option-1\",\"option-1:4\"]": [
+      "Distinguish absolute poverty from relative poverty in a welfare debate"
+    ],
+    "[\"aqa-7192\",\"option-2\",\"option-2:1\"]": [
+      "Compare evidence for secularisation with evidence for religious change"
+    ],
+    "[\"aqa-7192\",\"option-2\",\"option-2:2\"]": [
+      "Contrast modernisation and dependency explanations of uneven development"
+    ],
+    "[\"aqa-7192\",\"option-2\",\"option-2:3\"]": [
+      "Explain how selection and presentation can affect the news agenda"
+    ],
+    "[\"aqa-7192\",\"option-2\",\"option-2:4\"]": [
+      "Compare class and status as explanations for differences in life chances"
+    ]
+  },
+  "gcse/sociology/aqa": {
+    "[\"aqa-8192\",\"1\",\"1\"]": [
+      "Explain how primary and secondary socialisation can teach different expectations"
+    ],
+    "[\"aqa-8192\",\"2\",\"2\"]": [
+      "Use an example to distinguish a norm, a value and a social role"
+    ],
+    "[\"aqa-8192\",\"3\",\"3~3.3.1:1\"]": [
+      "Compare two explanations of why families are important to society"
+    ],
+    "[\"aqa-8192\",\"3\",\"3~3.3.2:2\"]": [
+      "Identify a family form from the relationships in a household description"
+    ],
+    "[\"aqa-8192\",\"3\",\"3~3.3.3:3\"]": [
+      "Use a household example to explain a division of domestic labour"
+    ],
+    "[\"aqa-8192\",\"3\",\"3~3.3.6:6\"]": [
+      "Explain why a change in divorce rates can have more than one cause"
+    ],
+    "[\"aqa-8192\",\"4\",\"4~3.4.3:3\"]": [
+      "Compare one home-based and one school-based explanation of class differences in attainment"
+    ],
+    "[\"aqa-8192\",\"4\",\"4~3.4.4:4\"]": [
+      "Explain how a teacher label could change a pupil’s classroom experience"
+    ],
+    "[\"aqa-8192\",\"5\",\"5~3.5.1:1\"]": [
+      "Explain why an act may be viewed as deviant in one setting but not another"
+    ],
+    "[\"aqa-8192\",\"5\",\"5~3.5.2:2\"]": [
+      "Distinguish a formal sanction from an informal one"
+    ],
+    "[\"aqa-8192\",\"5\",\"5~3.5.4:4\"]": [
+      "Identify a reason a reported crime figure may differ from a victim survey"
+    ],
+    "[\"aqa-8192\",\"6\",\"6~3.6.3:3\"]": [
+      "Explain how unequal access to resources can affect life chances"
+    ],
+    "[\"aqa-8192\",\"6\",\"6~3.6.4:4\"]": [
+      "Use an example to distinguish relative and absolute poverty"
+    ],
+    "[\"aqa-8192\",\"7\",\"7\"]": [
+      "Compare two research methods for investigating the same social issue",
+      "Explain how recruitment can make a sample unrepresentative",
+      "Identify a confidentiality issue and suggest a proportionate safeguard"
+    ]
+  },
+  "a-level/computer-science/ocr": {
+    "[\"ocr-h446\",\"1\",\"1:1\"]": [
+      "Trace how the program counter and instruction register change in the fetch-decode-execute cycle",
+      "Explain why more cores do not always reduce the runtime of a program"
+    ],
+    "[\"ocr-h446\",\"1\",\"1:2\"]": [
+      "Choose between magnetic, solid-state and optical storage for a stated workload"
+    ],
+    "[\"ocr-h446\",\"2\",\"2:1\"]": [
+      "Explain how paging supports virtual memory",
+      "Compare interrupt-driven and polling approaches in a system scenario"
+    ],
+    "[\"ocr-h446\",\"2\",\"2:2\"]": [
+      "Distinguish lexical analysis from syntax analysis in the compilation process"
+    ],
+    "[\"ocr-h446\",\"2\",\"2:3\"]": [
+      "Choose an agile or waterfall development process for a stated set of constraints"
+    ],
+    "[\"ocr-h446\",\"3\",\"3:1\"]": [
+      "Identify primary and foreign keys and explain how they preserve relationships",
+      "Normalise a small relation to reduce redundant data",
+      "Choose lossless or lossy compression for a particular file and justify the trade-off"
+    ],
+    "[\"ocr-h446\",\"4\",\"4:1\"]": [
+      "Represent a negative integer in two’s complement and check its range",
+      "Trace push and pop operations on a stack",
+      "Simplify a Boolean expression and verify it with a truth table"
+    ],
+    "[\"ocr-h446\",\"5\",\"5:1\"]": [
+      "Evaluate a computing scenario from both the privacy and accessibility perspectives"
+    ],
+    "[\"ocr-h446\",\"6\",\"6:1\"]": [
+      "Identify details an abstraction should omit without changing the problem being solved",
+      "Break a complex problem into subproblems with defined inputs and outputs"
+    ],
+    "[\"ocr-h446\",\"7\",\"7:1\"]": [
+      "Design normal, boundary and erroneous test cases for an input rule",
+      "Trace a recursive call sequence to its base case"
+    ],
+    "[\"ocr-h446\",\"8\",\"8:1\"]": [
+      "Trace breadth-first and depth-first search on the same tree",
+      "Compare the time growth of two algorithms as the input size increases",
+      "Trace Dijkstra’s algorithm on a positively weighted graph"
+    ],
+    "[\"ocr-h446\",\"9\",\"9:1\"]": [
+      "Produce measurable success criteria from user needs"
+    ],
+    "[\"ocr-h446\",\"9\",\"9:2\"]": [
+      "Describe how the proposed data structures support the solution design"
+    ],
+    "[\"ocr-h446\",\"9\",\"9:3\"]": [
+      "Use an observed test failure to justify and document an iteration"
+    ],
+    "[\"ocr-h446\",\"9\",\"9:4\"]": [
+      "Evaluate the finished solution against the original success criteria"
+    ]
+  },
   "gcse/english-language/edexcel": {
     "[\"1EN0\",\"1\",\"1:1\"]": [
       "Trace a shift in what the narrator notices",
