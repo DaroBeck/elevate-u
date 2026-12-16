@@ -861,6 +861,51 @@ const enrichment = {
     ]
   },
   "a-level/biology/ocr-a": {
+    "[\"h420\",\"3\",\"3.1.1\",\"3.1.1:1\"]": [
+      "Calculate surface area to volume ratio and use it to explain why diffusion alone may be insufficient"
+    ],
+    "[\"h420\",\"3\",\"3.1.1\",\"3.1.1:3\"]": [
+      "Read tidal volume and breathing rate from a spirometer trace and calculate minute ventilation"
+    ],
+    "[\"h420\",\"3\",\"3.1.1\",\"3.1.1:4\"]": [
+      "Explain how countercurrent flow maintains a diffusion gradient along a fish gill"
+    ],
+    "[\"h420\",\"3\",\"3.1.2\",\"3.1.2:2\"]": [
+      "Use pressure differences to explain tissue fluid formation and return",
+      "Trace excess tissue fluid through lymph vessels back to the blood"
+    ],
+    "[\"h420\",\"3\",\"3.1.2\",\"3.1.2:3\"]": [
+      "Use a cardiac pressure graph to predict when an atrioventricular or semilunar valve opens"
+    ],
+    "[\"h420\",\"3\",\"3.1.2\",\"3.1.2:5\"]": [
+      "Compare oxygen affinity using a haemoglobin dissociation curve",
+      "Explain how increased carbon dioxide supports oxygen unloading in active tissues"
+    ],
+    "[\"h420\",\"3\",\"3.1.3\",\"3.1.3:2\"]": [
+      "State what a potometer actually measures and why it only estimates transpiration"
+    ],
+    "[\"h420\",\"3\",\"3.1.3\",\"3.1.3:4\"]": [
+      "Link sucrose loading to a pressure difference between a source and a sink"
+    ],
+    "[\"h420\",\"5\",\"5.2.1\",\"5.2.1:2\"]": [
+      "Calculate the Rf of a separated pigment and compare it with a reference value"
+    ],
+    "[\"h420\",\"5\",\"5.2.1\",\"5.2.1:3\"]": [
+      "Connect proton movement through ATP synthase to ATP formation in a chloroplast",
+      "Compare the products of cyclic and non-cyclic photophosphorylation"
+    ],
+    "[\"h420\",\"5\",\"5.2.1\",\"5.2.1:4\"]": [
+      "Distinguish the role of ATP from that of reduced NADP in converting GP to TP"
+    ],
+    "[\"h420\",\"5\",\"5.2.1\",\"5.2.1:5\"]": [
+      "Predict how cutting carbon dioxide supply changes GP and RuBP concentrations"
+    ],
+    "[\"h420\",\"5\",\"5.2.2\",\"5.2.2:4\"]": [
+      "Explain the role of oxygen as the final electron acceptor in aerobic respiration"
+    ],
+    "[\"h420\",\"5\",\"5.2.2\",\"5.2.2:6\"]": [
+      "Calculate respiratory quotient from gas-volume data and infer a likely substrate"
+    ],
     "[\"h420\",\"2\",\"2.1.4\",\"2.1.4:5\"]": [
       "Select an observable change that represents enzyme activity",
       "Calculate an initial rate from the tangent to a progress curve",

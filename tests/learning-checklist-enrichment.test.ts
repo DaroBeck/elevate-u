@@ -26,7 +26,7 @@ test("curated mastery rows extend exact existing official parents with unique ke
     assert.ok(counts[route], route);
   }
   assert.equal(Object.keys(counts).length, 47);
-  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0), 907);
+  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0), 924);
   assert.equal(counts["gcse/history/edexcel"], 40);
   assert.equal(counts["igcse/biology/cambridge"], 136);
   assert.equal(counts["gcse/english-literature/ocr"], 24);
