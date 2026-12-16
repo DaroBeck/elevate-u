@@ -1,6 +1,70 @@
 // Original mastery prompts mapped to exact IDs from the linked awarding-body outlines.
 // Existing topic keys are untouched. Add a curated skill beneath its verified parent only.
 const enrichment = {
+  "gcse/history/edexcel": {
+    "[\"1hi0\",\"specification-topics\",\"1\"]": [
+      "Build a timeline that identifies a turning point and a long-running continuity",
+      "Compare the rate of change across two periods using evidence from both",
+      "Explain how two factors combined to drive or delay one change",
+      "Judge the usefulness of a contemporary source for a precise local enquiry",
+      "Propose a follow-up source and explain what its evidence could establish"
+    ],
+    "[\"1hi0\",\"specification-topics\",\"2\"]": [
+      "Describe two distinct features of a named event or institution",
+      "Explain a decision using evidence about the ruler and one competing pressure",
+      "Distinguish a trigger from an underlying political or social cause",
+      "Compare the weight of competing explanations using a stated criterion",
+      "Support a judgement with a factor not supplied in the question"
+    ],
+    "[\"1hi0\",\"specification-topics\",\"3\"]": [
+      "Order three developments and explain why that sequence matters",
+      "Show how one development contributed to another",
+      "Distinguish immediate consequences from longer-term effects",
+      "Use two historically specific details to explain significance",
+      "Explain why the same event mattered differently to two groups"
+    ],
+    "[\"1hi0\",\"specification-topics\",\"4\"]": [
+      "Draw an inference and support it with a precise source detail",
+      "Judge the usefulness of two sources for the same enquiry in context",
+      "Identify the main difference between two historians’ claims",
+      "Explain how differing evidence or emphasis could produce those interpretations",
+      "Evaluate a named interpretation against the alternative and contextual knowledge"
+    ]
+  },
+  "gcse/english-literature/ocr": {
+    "[\"gcse\",\"specification-topics\",\"1\"]": [
+      "Compare how two extracts of the same genre approach a shared theme",
+      "Explain how differences in narration or stagecraft affect two extracts",
+      "Compare the way characters respond to a similar problem",
+      "Use a short quotation from each extract in one comparative paragraph",
+      "Connect a moment from a studied extract to a different point in the full text",
+      "Build a whole-text argument using evidence from the beginning and end"
+    ],
+    "[\"gcse\",\"specification-topics\",\"2\"]": [
+      "Make a claim about the extract and connect it to the novel as a whole",
+      "Trace how a motif changes meaning across three points in the novel",
+      "Compare what the narrator reveals with what the characters know",
+      "Explain how a shift in chronology or viewpoint shapes sympathy",
+      "Connect a relevant nineteenth-century convention to a specific detail",
+      "Plan both an extract-led and a discursive response for the same theme"
+    ],
+    "[\"gcse\",\"specification-topics\",\"3\"]": [
+      "Compare an anthology poem and a linked unseen poem on a given theme",
+      "Explain what changes at a stanza break or turning point",
+      "Analyse how sound and rhythm affect a speaker’s attitude",
+      "Write one paragraph comparing methods rather than listing techniques",
+      "Support a reading of a poem with evidence from different stanzas",
+      "Explain how a poem from the cluster could connect to more than one theme"
+    ],
+    "[\"gcse\",\"specification-topics\",\"4\"]": [
+      "Link a speaker’s choice of words to their immediate dramatic purpose",
+      "Distinguish what the audience knows from what a character believes",
+      "Explain how a change in verse or prose affects a scene",
+      "Trace character development through an opening scene and a later turning point",
+      "Link the extract to another scene that complicates the same idea",
+      "Proofread a full response for accurate sentence boundaries and literary vocabulary"
+    ]
+  },
   "gcse/french/aqa": {
     "[\"aqa-8652-foundation\",\"specification-topics\",\"1\"]": [
       "Introduce a family member and say how you get on",
