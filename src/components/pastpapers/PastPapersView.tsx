@@ -1,16 +1,25 @@
 "use client";
 
-import { ArrowUpRight, Check, ChevronDown, Clock3, FileText, Flag, Headphones, Link2, Search, X } from "lucide-react";
+import { studyDataChanged } from "@/lib/accountStudyScope";
+import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
+
+import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Headphones, Link2, Search, X } from "lucide-react";
+import { isPlayableAudio } from "@/lib/paperAudio";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
+import { paperQualificationSections, papersByMatrixColumn, paperCellTitle, sittingMatrixLayout } from "@/lib/pastPaperMatrix";
 import { checklistChange, checklistSnapshot, markPaperManually, notifyChecklistChanged, paperAttemptKey, paperScoresKey, rememberDeskPapers, rememberPaperScoreLabels, storeAutomaticCompletions, storePaperScoreLabel } from "@/lib/paperChecklist";
 import { PaperReviewDialog } from "@/components/study/PaperReviewDialog";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
+import { TableDensityControl, useTableDensity } from "@/components/ui/TableDensity";
 import { TimedPaperSession } from "./TimedPaperSession";
-import { isPlayableAudio } from "@/lib/paperAudio";
-import { recordStudyVisit } from "@/components/study/studyStorage";
+import { PaperPackDownloads, PaperPackLink } from "./PaperPackDownloads";
+import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
+import { comparablePaperScores, paperModes, isPaperMode, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore, type PaperMode, type PaperScoreAttempt, type PaperScoreHistory } from "@/lib/paperScoreHistory";
+import { isSpoilerDocument } from "@/lib/paperPractice";
+import { nextArchivePaper } from "@/lib/nextArchivePaper";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
   pastPaperKey,
@@ -55,7 +64,46 @@ export function PastPapersView({
   const [locationReady, setLocationReady] = useState(false);
   const [shareFeedback, setShareFeedback] = useState("");
   const [manualLink, setManualLink] = useState("");
+  const [availableMinutes, setAvailableMinutes] = useState("120");
+  const density = useTableDensity();
+  const [noSpoilers, setNoSpoilers] = useState(false);
+  const [scoreMode, setScoreMode] = useState<PaperMode>("untimed");
+  const [scoreHistory, setScoreHistory] = useState<PaperScoreHistory>({});
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      try {
+        const view = JSON.parse(localStorage.getItem("elevateu:paper-view:v1") ?? "{}");
+        if (view.noSpoilers === true) setNoSpoilers(true);
+        if (isPaperMode(view.scoreMode)) setScoreMode(view.scoreMode);
+        if (typeof view.minutes === "string" && /^(?:[1-9]\d{0,2})$/.test(view.minutes)) setAvailableMinutes(view.minutes);
+      } catch { /* preferences are optional */ }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  function saveView(preferences: { noSpoilers?: boolean; scoreMode?: PaperMode; minutes?: string }) {
+    try {
+      localStorage.setItem("elevateu:paper-view:v1", JSON.stringify({ density, noSpoilers, scoreMode, minutes: availableMinutes, ...preferences }));
+    } catch { /* preferences are optional */ }
+  }
+  const viewControls = <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondary">
+    <TableDensityControl value={density} />
+    <label className="inline-flex min-h-11 items-center gap-1.5">
+      <input type="checkbox" checked={noSpoilers} className="size-4 accent-accent" onChange={e => {
+        const value = e.target.checked; setNoSpoilers(value); saveView({ noSpoilers: value });
+      }} /> No spoilers
+    </label>
+    <label className="inline-flex min-h-11 items-center gap-1.5">Log scores as
+      <select value={scoreMode} className="min-h-11 max-w-full rounded border border-[var(--surface-border)] bg-primary p-1.5 text-foreground" onChange={e => {
+        if (isPaperMode(e.target.value)) { setScoreMode(e.target.value); saveView({ scoreMode: e.target.value }); }
+      }}>{Object.entries(paperModes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
+    </label>
+    {noSpoilers && <span>Mark schemes and reports appear after you finish a practice session. Paper packs stay hidden.</span>}
+  </div>;
+  const [checklistReady, setChecklistReady] = useState(false);
   const [hideCompleted, setHideCompleted] = useState(false);
+  const [finishedSessions, setFinishedSessions] = useState<Set<string>>(() => new Set());
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
   const [checklistFeedback, setChecklistFeedback] = useState("");
   const [activePaper, setActivePaper] = useState<PastPaper | null>(null);
@@ -76,7 +124,7 @@ export function PastPapersView({
         <h2 id={reportHeading} className="text-base font-bold">Report a missing or broken resource</h2>
         <button type="button" aria-label="Close resource report" className="grid size-11 shrink-0 place-items-center rounded-lg border border-[var(--surface-border)]" onClick={() => reportDialog.current?.close()}><X className="size-4" aria-hidden="true" /></button>
       </div>
-      <ReportResource key={pastPaperKey(reportPaper)} target={{...reportTarget, level:reportPaper.qualificationLevel??reportTarget.level, paperKey:pastPaperKey(reportPaper)}} initialItem={paperReportLabel(reportPaper)} documents={paperDocuments(reportPaper)} inline />
+      <ReportResource key={pastPaperKey(reportPaper)} target={{...reportTarget, level:reportPaper.qualificationLevel??reportTarget.level, paperKey:pastPaperKey(reportPaper)}} initialItem={paperReportLabel(reportPaper)} documents={paperDocuments(reportPaper, noSpoilers && !finishedSessions.has(pastPaperKey(reportPaper)))} inline />
     </dialog>
   );
   // `scores` = current (possibly-unsaved) values; `saved` = what's persisted.
@@ -92,11 +140,12 @@ export function PastPapersView({
       /* eslint-disable react-hooks/set-state-in-effect -- hydrating saved scores from localStorage on mount */
       setScores(parsed);
       setSaved(parsed);
+      setScoreHistory(readPaperScoreHistory(localStorage, storageKey));
       /* eslint-enable react-hooks/set-state-in-effect */
     } catch {
       // ignore malformed storage
     }
-  }, [lsKey]);
+  }, [lsKey, storageKey]);
 
   const archivePapers = data?.papers;
   useEffect(() => {
@@ -111,10 +160,11 @@ export function PastPapersView({
         const snapshot = checklistSnapshot(window.localStorage, storageKey, archivePapers ?? [], saved, now);
         storeAutomaticCompletions(storageKey, snapshot.automatic);
         setChecked(snapshot.done);
+        setFinishedSessions(snapshot.finishedSessions);
         if (snapshot.nextDeadline !== undefined) {
           timer = window.setTimeout(refresh, Math.min(2_147_483_647, Math.max(0, snapshot.nextDeadline - now + 25)));
         }
-      } catch { /* Storage can be disabled; the rest of the archive still works. */ }
+      } catch { /* Storage can be disabled; the rest of the archive still works. */ } finally { setChecklistReady(true); }
     }
     timer = window.setTimeout(refresh, 0);
     window.addEventListener(checklistChange, refresh);
@@ -154,7 +204,7 @@ export function PastPapersView({
     try {
       const attempt = JSON.parse(window.localStorage.getItem(paperAttemptKey(storageKey, key)) ?? "null");
       // Only resume a timer actually started in this browser; never start a new one.
-      if (attempt && Number.isFinite(attempt.endsAt)) {
+      if (attempt && !Number.isFinite(attempt.finishedAt) && (Number.isFinite(attempt.endsAt) || (isPaperMode(attempt.mode) && attempt.mode !== "timed" && Number.isFinite(attempt.startedAt)))) {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- restore a saved practice session after reading browser storage
         setActivePaper(paper);
       }
@@ -172,9 +222,14 @@ export function PastPapersView({
 
   useEffect(() => {
     if (!pilot || !archivePapers) return;
+    let defaultsSignature = "";
     function loadFilters() {
       if (!archivePapers) return;
-      const selection = readArchiveSelection(new URLSearchParams(window.location.search), archivePapers, storageKey, familyProfile);
+      const defaults = readPinnedSubjectDefaults("/" + storageKey);
+      defaultsSignature = JSON.stringify(defaults) ?? "";
+      const params = new URLSearchParams(window.location.search);
+      const selection = readArchiveSelection(params, archivePapers, storageKey, familyProfile, defaults);
+      setHideCompleted(params.get("unfinished") === "1");
       setFilters(selection.filters);
       setGroupBy(selection.groupBy);
       setLegacy(selection.legacy);
@@ -182,19 +237,40 @@ export function PastPapersView({
       setShowModified(selection.modified);
       setLocationReady(true);
     }
+    function handleStudyChange() {
+      const next = JSON.stringify(readPinnedSubjectDefaults("/" + storageKey)) ?? "";
+      if (next !== defaultsSignature) loadFilters();
+    }
     loadFilters();
     window.addEventListener("popstate", loadFilters);
-    return () => window.removeEventListener("popstate", loadFilters);
+    window.addEventListener(studyDataChanged, handleStudyChange);
+    return () => {
+      window.removeEventListener("popstate", loadFilters);
+      window.removeEventListener(studyDataChanged, handleStudyChange);
+    };
   }, [archivePapers, pilot, storageKey, familyProfile]);
 
   useEffect(() => {
     if (!pilot || !locationReady) return;
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily);
-    if (next.href !== window.location.href) window.history.replaceState(null, "", next);
-  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, legacy, locationReady, pilot, showModified]);
+    const url = new URL(window.location.href);
+    const defaults = readPinnedSubjectDefaults("/" + storageKey);
+    const next = writeArchiveSelection(url, { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, defaults);
+    // Opening an archive with no explicit filter should not turn a personal
+    // default into a permanent override. A copied link still records it.
+    if (!url.searchParams.has("tier") && defaults?.tier === filters.variant) next.searchParams.delete("tier");
+    if (!url.searchParams.has("format") && defaults?.format === activeFamily) next.searchParams.delete("format");
+    if (hideCompleted) next.searchParams.set("unfinished", "1");
+    else next.searchParams.delete("unfinished");
+    try {
+      rememberArchiveView(window.sessionStorage, "/" + storageKey, next.searchParams);
+      window.dispatchEvent(new Event(archiveViewChanged));
+    }
+    catch { /* Private browsing can block access to sessionStorage. */ }
+    if (next.href !== url.href) window.history.replaceState(null, "", next);
+  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, showModified, storageKey]);
 
   async function copyFilterLink() {
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily);
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");
     next.searchParams.delete("attempt");
     try {
       await navigator.clipboard.writeText(next.href);
@@ -215,15 +291,15 @@ export function PastPapersView({
     const score = scores[key]?.trim() ?? "";
     if (!hasRecordedScore(score) || Number(score) < 0 ||
       (paper.maxMarks !== undefined && Number(score) > paper.maxMarks)) return;
-    const next = { ...saved, [key]: score };
     try {
-      localStorage.setItem(lsKey, JSON.stringify(next));
+      const result = recordPaperScore(localStorage, storageKey, key, score, scoreMode, crypto.randomUUID());
+      setScoreHistory(result.history);
+      setSaved(prev => ({ ...prev, [key]: result.latest ?? score }));
     } catch {
       setChecklistFeedback("This browser couldn’t save your score.");
       return;
     }
     storePaperScoreLabel(storageKey, paper, true);
-    setSaved(next);
     setReviewPaper(paper);
     notifyChecklistChanged();
     setChecklistFeedback("");
@@ -231,21 +307,20 @@ export function PastPapersView({
 
   function removeScore(paper: PastPaper) {
     const key = pastPaperKey(paper);
-    const next = { ...saved };
-    delete next[key];
     try {
-      localStorage.setItem(lsKey, JSON.stringify(next));
+      const result = removeLatestPaperScore(localStorage, storageKey, key);
+      setScoreHistory(result.history);
+      for (const update of [setScores, setSaved]) update(prev => {
+        const values = { ...prev };
+        if (result.latest === undefined) delete values[key];
+        else values[key] = result.latest;
+        return values;
+      });
+      storePaperScoreLabel(storageKey, paper, result.latest !== undefined);
     } catch {
       setChecklistFeedback("This browser couldn’t remove your saved score.");
       return;
     }
-    setScores((current) => {
-      const inputs = { ...current };
-      delete inputs[key];
-      return inputs;
-    });
-    storePaperScoreLabel(storageKey, paper, false);
-    setSaved(next);
     notifyChecklistChanged();
     setChecklistFeedback("");
   }
@@ -266,8 +341,8 @@ export function PastPapersView({
   const matchedPapers = pilot ? filterArchive(pilotScope, filters, storageKey, familyProfile) : [];
   const doneCount = matchedPapers.filter(p => checked.has(pastPaperKey(p))).length;
   const archiveResult = hideCompleted ? matchedPapers.filter(p => !checked.has(pastPaperKey(p))) : matchedPapers;
-  const showPaper = (p: PastPaper) => (!hideCompleted || !checked.has(pastPaperKey(p))) &&
-    (!filters.query || paperMatchesSearch(p, filters.query, storageKey));
+  const searchMatches = (p: PastPaper) => !filters.query || paperMatchesSearch(p, filters.query, storageKey);
+  const showPaper = (p: PastPaper) => (!hideCompleted || !checked.has(pastPaperKey(p))) && searchMatches(p);
   const combinedLevel = storageKey.startsWith("a-level/") && allPapers.some((paper) => paper.qualificationLevel === "as-level");
   const availableQualifications = [...new Set(pilotScope.flatMap((p) => p.qualificationLevel ? [p.qualificationLevel] : []))];
   const selectionScope = filters.qualification ? pilotScope.filter((p) => p.qualificationLevel === filters.qualification) : pilotScope;
@@ -307,6 +382,7 @@ export function PastPapersView({
   }
 
   const groupProps = {
+    noSpoilers, finishedSessions, density, scoreHistory,
     groupBy,
     storageKey,
     scores,
@@ -346,6 +422,12 @@ export function PastPapersView({
       setShowModified(false);
       setFilters(defaultFilters);
     };
+    const specificTierCount = availableTiers.filter(t => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(t)).length;
+    const needsTier = !filters.variant && specificTierCount > 1;
+    const nextQualification = filters.qualification || (combinedLevel ? "a-level" : undefined);
+    const recommendation = checklistReady && !needsTier
+      ? nextArchivePaper(matchedPapers, checked, Number(availableMinutes), writtenPaper, nextQualification)
+      : undefined;
     return (
       <div className="mt-6">
         <div className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 sm:px-5">
@@ -353,6 +435,7 @@ export function PastPapersView({
             {search}
             {hideCompletedControl}
           </div>
+          {viewControls}
           <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <span className="text-xs font-medium text-secondary">Specification</span>
@@ -473,32 +556,64 @@ export function PastPapersView({
           )}
         </div>
 
+        {!noSpoilers && <div className="mt-3"><PaperPackDownloads course={storageKey} papers={data.papers} /></div>}
         {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
         title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
         subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}
+        {pilotScope.some(p => !p.assessmentType && writtenPaper(p) && p.durationMinutes) && (
+          <section aria-label="Next unfinished paper" className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold text-foreground">Next unfinished paper</h2>
+              <label className="flex items-center gap-2 text-xs text-secondary">
+                Time budget (min)
+                <input type="number" inputMode="numeric" min={1} step={1} value={availableMinutes} placeholder="e.g. 90"
+                  className="h-10 w-20 rounded-md border border-[var(--surface-border)] bg-primary px-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent"
+                  onChange={event => { setAvailableMinutes(event.target.value); saveView({ minutes: event.target.value }); }} />
+              </label>
+            </div>
+            <div aria-live="polite">
+              {recommendation ? (
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm text-secondary">
+                    <strong className="text-foreground">{recommendation.title}</strong>
+                    {" · "}{archiveYearLabel(archiveSittingKey(recommendation))}{" · "}{recommendation.durationMinutes} min
+                    {combinedLevel && recommendation.qualificationLevel === "a-level" ? " · A Level" : combinedLevel && recommendation.qualificationLevel === "as-level" ? " · AS Level" : ""}
+                  </p>
+                  <button type="button" className={action + " border-accent/30 bg-accent/10 text-accent"}
+                    onClick={() => setActivePaper(recommendation)}>Sit next unfinished</button>
+                </div>
+              ) : <p className="mt-1 text-xs text-secondary">
+                {needsTier ? "Choose your tier above so the suggestion matches your exam."
+                  : !availableMinutes ? "Enter how much time you have for a full paper."
+                  : !checklistReady ? "Checking which papers you’ve completed…"
+                  : "No unfinished paper in this view has a confirmed duration that fits. Try changing your time or filters."}
+              </p>}
+            </div>
+          </section>
+        )}
         {archiveResult.length > 0 ? (
-          <PaperGroups papers={archiveResult} order={filters.order} {...groupProps} />
+          <PaperGroups papers={archiveResult} totalsPapers={matchedPapers} order={filters.order} {...groupProps} />
         ) : (
           <p className="mt-6 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-6 text-center text-sm text-secondary">
             {!pilotScope.length ? (legacy ? "No verified legacy papers are linked here yet." : "No verified current papers are linked here yet.") : hideCompleted && matchedPapers.length ? "You’ve completed every paper in this view." : "No papers match these filters."}
           </p>
         )}
-        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} onRemember={(started) => rememberAttempt(activePaper, started)} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
+        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }
 
   return (
     <div className="mt-6">
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">{search}{hideCompletedControl}</div>
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 focus-visible:outline-accent">{search}{hideCompletedControl}</div>
       {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
         title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
         subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
@@ -548,6 +663,7 @@ export function PastPapersView({
         )}
       </div>
 
+      {viewControls}
       {showModified && !hasModified ? (
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
           <p className="text-sm text-secondary">
@@ -556,7 +672,7 @@ export function PastPapersView({
           </p>
         </div>
       ) : (
-        currentPapers.some(showPaper) ? <PaperGroups papers={currentPapers.filter(showPaper)} {...groupProps} /> :
+        currentPapers.some(showPaper) ? <PaperGroups papers={currentPapers.filter(showPaper)} totalsPapers={currentPapers.filter(searchMatches)} {...groupProps} /> :
           <p className="mt-6 text-sm text-secondary">No current papers match this view.</p>
       )}
 
@@ -569,7 +685,7 @@ export function PastPapersView({
             These papers are from a withdrawn specification and may not match the
             current course.
           </p>
-          <PaperGroups papers={legacyPapers.filter(showPaper)} {...groupProps} />
+          <PaperGroups papers={legacyPapers.filter(showPaper)} totalsPapers={legacyPapers.filter(searchMatches)} {...groupProps} />
         </div>
       )}
     </div>
@@ -622,6 +738,11 @@ function ToggleButton({
 
 type GroupProps = {
   papers: PastPaper[];
+  totalsPapers?: PastPaper[];
+  noSpoilers: boolean;
+  finishedSessions: ReadonlySet<string>;
+  density: "compact" | "comfortable";
+  scoreHistory: PaperScoreHistory;
   groupBy: GroupBy;
   storageKey?: string;
   order?: ArchiveFilters["order"];
@@ -638,8 +759,21 @@ type GroupProps = {
   onRemove: (paper: PastPaper) => void;
 };
 
-function PaperGroups({
+function PaperGroups(props: GroupProps) {
+  const sections = paperQualificationSections(props.papers, props.totalsPapers ?? props.papers, props.storageKey);
+  if (!sections.length) return <PaperTable {...props} />;
+  return <div className="mt-7 space-y-8">
+    {sections.map(({ label, papers, totals }) => (
+      <PaperTable key={label} {...props} papers={papers} totalsPapers={totals} showQualifications={false} label={label} />
+    ))}
+  </div>;
+}
+
+function PaperTable({
   papers,
+  totalsPapers = papers,
+  noSpoilers, finishedSessions, density, scoreHistory,
+  label,
   groupBy,
   storageKey,
   order = "newest",
@@ -654,7 +788,9 @@ function PaperGroups({
   onSave,
   onReview,
   onRemove,
-}: GroupProps) {
+}: GroupProps & { label?: string }) {
+  const headingFor = (paper: PastPaper) => groupBy === "year" ? archiveSittingKey(paper)
+    : archivePaperGroup(paper, storageKey) || archiveYearLabel(archiveSittingKey(paper));
   const groups = useMemo(() => {
     const map = new Map<string, PastPaper[]>();
     for (const paper of papers) {
@@ -670,58 +806,122 @@ function PaperGroups({
     return entries;
   }, [papers, groupBy, order, storageKey]);
 
-  return (
-    <div className="mt-5 space-y-5">
-      {groups.map(([heading, groupPapers]) => {
-        const completed = groupPapers.filter(p => checked.has(pastPaperKey(p))).length;
-        return (
-          <section key={heading} className="overflow-hidden rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-b border-[var(--surface-border)] bg-[var(--surface-strong)] px-3 py-2.5 sm:px-4">
-              <h3 className="text-base font-bold text-foreground">{groupBy === "year" ? archiveYearLabel(heading) : heading}</h3>
-              <span className="text-xs tabular-nums text-secondary">
-                {completed} / {groupPapers.length} done
-              </span>
-            </div>
-            <ul className="divide-y divide-[var(--surface-border)]">
-              {groupPapers.map((paper) => {
-                const key = pastPaperKey(paper);
-                return (
-                  <PaperRow
-                    key={key}
-                    paper={paper}
-                    done={checked.has(key)}
-                    onToggleDone={done => onToggleDone(paper, done)}
-                    showYear={groupBy === "group" || !isExamSitting(heading)}
-                    showQualification={showQualifications}
-                    value={scores[key] ?? ""}
-                    dirty={(scores[key] ?? "") !== (saved[key] ?? "")}
-                    hasSaved={(saved[key] ?? "") !== ""}
-                    onChange={(v) => onScore(paper, v)}
-                    onSave={() => onSave(paper)}
-                    onReview={() => onReview(paper)}
-                    onRemove={() => onRemove(paper)}
-                    onReport={onReport ? () => onReport(paper) : undefined}
-                    onSit={onSit && writtenPaper(paper) ? () => onSit(paper) : undefined}
-                  />
-                );
+  // Hiding finished cards should not change the paper columns or a sitting's
+  // done/total count. Other filters still scope both the layout and progress.
+  const { columns, regularOnly } = useMemo(() => groupBy === "year"
+    ? sittingMatrixLayout(papers, totalsPapers, storageKey)
+    : {columns: [], regularOnly: false}, [groupBy, papers, totalsPapers, storageKey]);
+  const completionByHeading = new Map<string, { done: number; total: number }>();
+  for (const paper of totalsPapers) {
+    const heading = headingFor(paper);
+    const tally = completionByHeading.get(heading) ?? { done: 0, total: 0 };
+    tally.total++;
+    if (checked.has(pastPaperKey(paper))) tally.done++;
+    completionByHeading.set(heading, tally);
+  }
+  // Compact widths keep the text, forms and checkboxes usable in every cell.
+  // Larger module/variant catalogues use the same cards with sitting headings.
+  const matrix = columns.length > 0;
+  const card = (paper: PastPaper, showYear: boolean, column?: string, distinguish = false) => {
+    const key = pastPaperKey(paper);
+    return <PaperRow
+      key={key}
+      paper={paper}
+      course={storageKey}
+      done={checked.has(key)}
+      onToggleDone={done => onToggleDone(paper, done)}
+      showYear={showYear}
+      column={column}
+      noSpoilers={noSpoilers && !finishedSessions.has(key)} hidePack={noSpoilers} compact={density === "compact"} history={scoreHistory[key] ?? []}
+      distinguish={distinguish}
+      showQualification={showQualifications}
+      value={scores[key] ?? ""}
+      dirty={(scores[key] ?? "") !== (saved[key] ?? "")}
+      hasSaved={(saved[key] ?? "") !== ""}
+      onChange={value => onScore(paper, value)}
+      onSave={() => onSave(paper)}
+      onReview={() => onReview(paper)}
+      onRemove={() => onRemove(paper)}
+      onReport={onReport ? () => onReport(paper) : undefined}
+      onSit={onSit && writtenPaper(paper) ? () => onSit(paper) : undefined}
+    />;
+  };
+
+  const countsFor = (heading: string, groupPapers: PastPaper[]) =>
+    completionByHeading.get(heading) ?? { done: 0, total: groupPapers.length };
+  const inTable = ([heading]: [string, PastPaper[]]) => matrix && isExamSitting(heading) === regularOnly;
+  return <section className={label ? "min-w-0" : "mt-5 min-w-0"} aria-label={label ?? "Past papers"}>
+    {label && <h2 className="mb-3 text-xl font-bold text-foreground">{label}</h2>}
+    {!groups.length && <p className="text-sm text-secondary">{totalsPapers.length} / {totalsPapers.length} done · No unfinished papers in this view.</p>}
+    {matrix && <div className="overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]">
+      <table role="table" aria-label={label ?? "Past papers by sitting"} className="block w-full table-fixed border-collapse lg:table" data-density={density}>
+        <colgroup className="hidden lg:table-column-group">
+          <col className="w-[clamp(7rem,19%,12rem)]" />
+          {columns.map(column => <col key={column} />)}
+        </colgroup>
+        <thead role="rowgroup" className="hidden border-b border-[var(--surface-border)] bg-[var(--surface-strong)] text-xs font-semibold uppercase tracking-wide text-secondary lg:table-header-group">
+          <tr role="row">
+            <th scope="col" className="px-3 py-3 text-left">Sitting</th>
+            {columns.map(column => <th scope="col" className="break-words px-3 py-3 text-left" key={column}>{column}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="block lg:table-row-group">
+          {groups.filter(inTable).map(([heading, groupPapers]) => {
+            const counts = countsFor(heading, groupPapers);
+            const buckets = papersByMatrixColumn(groupPapers, storageKey);
+            return <tr key={heading} role="row" className="block border-b border-[var(--surface-border)] align-top last:border-b-0 lg:table-row">
+              <th scope="row" role="rowheader" className="flex items-baseline justify-between gap-2 bg-[var(--surface-strong)] px-3 py-2.5 text-left lg:table-cell lg:bg-transparent lg:py-4">
+                <span className="break-words text-sm font-bold text-foreground">{archiveYearLabel(heading)}</span>
+                <span className="block whitespace-nowrap text-xs font-normal tabular-nums text-secondary">{counts.done} / {counts.total} done</span>
+              </th>
+              {columns.map(column => {
+                const items = buckets.get(column);
+                return items?.length
+                  ? <td key={column} role="cell" className={"block min-w-0 px-2 py-1.5 lg:table-cell lg:px-1.5 " + (density === "compact" ? "py-1" : "py-2 lg:py-3")}>
+                      <ul className={density === "compact" ? "space-y-1" : "space-y-2"}>{items.map(paper => card(paper, false, column, items.some(other =>
+                        other !== paper && paperCellTitle(other.title, column) === paperCellTitle(paper.title, column) &&
+                        other.variant === paper.variant && other.modificationLabel === paper.modificationLabel && other.code !== paper.code)))}</ul>
+                    </td>
+                  : <td key={column} role="cell" className="hidden px-3 py-4 text-secondary/60 lg:table-cell">
+                      <span aria-hidden="true">—</span><span className="sr-only">No {column} shown for {archiveYearLabel(heading)}</span>
+                    </td>;
               })}
-            </ul>
-          </section>
-        );
+            </tr>;
+          })}
+        </tbody>
+      </table>
+    </div>}
+    <div className={matrix ? "mt-4 space-y-4" : "space-y-4"}>
+      {groups.filter(group => !inTable(group)).map(([heading, groupPapers]) => {
+        const counts = countsFor(heading, groupPapers);
+        return <section key={heading} className="min-w-0 overflow-hidden rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-b border-[var(--surface-border)] bg-[var(--surface-strong)] px-3 py-2.5">
+            <h3 className="break-words text-sm font-bold text-foreground">{groupBy === "year" ? archiveYearLabel(heading) : heading}</h3>
+            <span className="text-xs tabular-nums text-secondary">{counts.done} / {counts.total} done</span>
+          </div>
+          <ul className={`grid min-w-0 p-2 sm:grid-cols-2 xl:grid-cols-3 ${density === "compact" ? "gap-1.5" : "gap-3"}`}>{groupPapers.map(paper => card(paper, groupBy === "group" || !isExamSitting(heading)))}</ul>
+        </section>;
       })}
     </div>
-  );
+  </section>;
 }
 
 const action = "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
 
 function PaperRow({
-  paper, done, onToggleDone, showYear, showQualification, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
+  paper, course, done, noSpoilers, hidePack, compact, history, onToggleDone, showYear, showQualification, column, distinguish, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
 }: {
   paper: PastPaper;
+  course?: string;
   done: boolean;
+  noSpoilers: boolean;
+  hidePack: boolean;
+  compact: boolean;
+  history: PaperScoreAttempt[];
   onToggleDone: (done: boolean) => void;
   showYear: boolean;
+  column?: string;
+  distinguish?: boolean;
   showQualification?: boolean;
   value: string;
   dirty: boolean;
@@ -738,93 +938,116 @@ function PaperRow({
   const title = [paper.title, paper.session, paper.code].filter(Boolean).join(", ");
   const pct = paper.maxMarks && canSave ? Math.round((num / paper.maxMarks) * 100) : null;
   const freeResponse = paper.assessmentType === "free-response";
-  const [playing, setPlaying] = useState<string>();
-  const listening = paper.extras?.find(extra => extra.url === playing);
   const qp = paper.questionPaperLabel ?? (/\.zip(?:$|[?#])/i.test(paper.questionPaper ?? "") ?
     "Exam materials (ZIP)" : /\.docx?(?:$|[?#])/i.test(paper.questionPaper ?? "") ? "Question paper (Word)" :
     freeResponse ? "Free-response questions" : paper.assessmentType === "coursework" ||
       /externally set|non.exam assessment|coursework/i.test(paper.title) ? "Official assessment task" : "Question paper");
+  const cellTitle = paperCellTitle(paper.title, column);
   const metadata = [
     showQualification && paper.qualificationLevel ? (paper.qualificationLevel === "as-level" ? "AS Level" : "A Level") : null,
     showYear ? paper.session : null,
-    paper.code,
+    !column || distinguish ? paper.code : null,
+    paper.variant?.toLowerCase() !== cellTitle.toLowerCase() ? paper.variant : undefined,
     paper.modified ? (paper.modificationLabel ?? "Modified format") : null,
-    onSit && paper.durationMinutes ? `${paper.durationMinutes} min` : null,
+    !column && onSit && paper.durationMinutes ? `${paper.durationMinutes} min` : null,
   ].filter(Boolean);
+  const markScheme = noSpoilers ? undefined : paper.markScheme;
+  const examinerReport = noSpoilers ? undefined : paper.examinerReport;
+  const extras = paper.extras?.filter(doc => !noSpoilers || !isSpoilerDocument(doc.label));
+  const secondaryDocs = examinerReport || extras?.length;
+  const comparisons = comparablePaperScores(history);
+  const [playing, setPlaying] = useState<string>();
+  const listening = extras?.find(extra => extra.url === playing);
   return (
-    <li className="grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)] gap-x-1 px-2 py-2.5 sm:gap-x-2 sm:px-3 lg:grid-cols-[2.25rem_minmax(9rem,1fr)_minmax(0,4fr)] lg:items-start">
-      <label className="inline-flex min-h-10 cursor-pointer items-center justify-center self-start" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
-        <input type="checkbox" checked={done} onChange={event => onToggleDone(event.target.checked)}
-          aria-label={`Done: ${paper.title}, ${paper.session}${paper.code ? `, ${paper.code}` : ""}`}
-          className="size-5 cursor-pointer rounded accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
-      </label>
-      <div className="min-w-0 self-center">
-        <p className="break-words text-sm font-semibold leading-snug text-foreground">{paper.title}</p>
-        {(metadata.length > 0 || done) && (
-          <p className="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-xs leading-relaxed text-secondary">
-            {metadata.length > 0 && <span>{metadata.join(" · ")}</span>}
-            {done && <span className="inline-flex items-center gap-0.5 font-semibold text-accent"><Check className="size-3" aria-hidden="true" /> Done</span>}
-          </p>
-        )}
+    <li className={"min-w-0 rounded-xl border border-[var(--surface-border)] bg-primary/40 " + (compact ? "px-2 py-1" : "px-3 py-3")}>
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          {column && <p className="break-words pt-1 text-xs font-bold text-secondary lg:hidden">{column}</p>}
+          {paper.questionPaper
+            ? <a href={paper.questionPaper} target="_blank" rel="noopener noreferrer"
+                aria-label={`${qp}: ${title}`}
+                className="inline-flex min-h-11 max-w-full items-center gap-1.5 break-words rounded text-sm font-bold leading-tight text-foreground underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+                <span>{qp === "Question paper" && column ? "Paper" : qp}</span><ArrowUpRight className="size-3 shrink-0 text-secondary" aria-hidden="true" />
+              </a>
+            : <p className="py-2 text-sm font-bold">Supporting material</p>}
+          {cellTitle && <p className="break-words text-xs leading-tight text-secondary">{cellTitle}</p>}
+          {metadata.length > 0 && <p className="mt-0.5 break-words text-[11px] leading-tight text-secondary">{metadata.join(" · ")}</p>}
+        </div>
+        <label className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[var(--surface-strong)]" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
+          <input type="checkbox" checked={done} onChange={event => onToggleDone(event.target.checked)}
+            aria-label={`Done: ${paper.title}, ${paper.session}${paper.code ? `, ${paper.code}` : ""}`}
+            className="size-5 cursor-pointer rounded accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
+        </label>
       </div>
-      <div className="col-span-2 mt-2 min-w-0 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:mt-0">
-        <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center">
-          <PaperButton href={paper.questionPaper} primary>{qp}</PaperButton>
-          <PaperButton href={paper.markScheme}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
-          <PaperButton href={paper.examinerReport}>Examiner’s report</PaperButton>
-          {paper.extras?.map(extra => isPlayableAudio(extra.url)
-            ? <button key={extra.label + extra.url} type="button" aria-pressed={playing === extra.url} aria-controls={playing === extra.url ? `audio-${extra.url}` : undefined}
-                onClick={() => setPlaying(playing === extra.url ? undefined : extra.url)}
-                className={action + (playing === extra.url ? " border-accent/60 bg-accent/10 text-accent" : "")}>
-                <Headphones className="size-3.5 shrink-0 text-accent" aria-hidden="true" /> {extra.label}
-              </button>
-            : <PaperButton key={extra.label + extra.url} href={extra.url}>{extra.label}</PaperButton>)}
-          {onSit && (
-            <button type="button" onClick={onSit} className={action + " border-accent/30 bg-accent/10 text-accent"}>
-              <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit paper"}
+      {(markScheme || secondaryDocs) && <div className="flex min-w-0 flex-wrap items-center gap-x-2" role="group" aria-label={`Supporting documents for ${title}`}>
+        <PaperButton href={markScheme} secondary label={`${paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}: ${title}`}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
+        <PaperButton href={examinerReport} secondary label={`Examiner’s report: ${title}`}>{column ? "Report" : "Examiner’s report"}</PaperButton>
+        {extras?.map(extra => isPlayableAudio(extra.url)
+          ? <button key={extra.label + extra.url} type="button" aria-pressed={playing === extra.url} aria-controls={playing === extra.url ? `audio-${extra.url}` : undefined}
+              onClick={() => setPlaying(playing === extra.url ? undefined : extra.url)}
+              className={secondaryAction + (playing === extra.url ? " !text-accent" : "")}>
+              <Headphones className="size-3.5 shrink-0 text-accent" aria-hidden="true" /> {extra.label}
             </button>
-          )}
-          {onReport && <button type="button" onClick={onReport} className={action + " text-secondary"}
-            aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
-            <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
-          </button>}
-          <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (dirty && canSave) onSave(); }}
-            className="col-span-2 flex min-h-10 min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 rounded-md border border-[var(--surface-border)] px-2 py-0.5 text-xs">
+          : <PaperButton key={extra.label + extra.url} href={extra.url} secondary>{extra.label}</PaperButton>)}
+      </div>}
+      {listening && <div className="rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-2">
+        <p className="mb-1.5 text-xs font-semibold text-secondary">{listening.label}</p>
+        <audio id={`audio-${listening.url}`} controls autoPlay preload="metadata" src={listening.url} className="w-full"
+          aria-label={`${listening.label} for ${title}`} />
+      </div>}
+      <div className="flex min-w-0 flex-wrap items-center gap-x-2">
+        {onSit && <button type="button" onClick={onSit} className={secondaryAction + " font-semibold !text-accent"}>
+          <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit it"}
+        </button>}
+        {!hidePack && course && (paper.questionPaper || markScheme || secondaryDocs) && <PaperPackLink course={course} paper={paper} />}
+        {onReport && <button type="button" onClick={onReport} className={secondaryAction}
+          aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
+          <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
+        </button>}
+      </div>
+      <div className="mt-1 flex min-w-0 flex-wrap items-center gap-1 border-t border-[var(--surface-border)] pt-1">
+          <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (canSave) onSave(); }}
+            className="flex min-h-8 min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
             <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary">
               <span>Score</span>
               <input type="number" inputMode="decimal" step="any" min={0} max={paper.maxMarks} value={value} placeholder="—"
                 onChange={event => onChange(event.target.value)} aria-label={`Your score for ${title}`}
-                className="h-8 w-14 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
+                className="h-11 w-14 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
               {paper.maxMarks ? <span>/ {paper.maxMarks}</span> : null}
             </label>
-            <button type="submit" disabled={!dirty || !canSave}
-              className="min-h-8 rounded px-1 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
-              {hasSaved && !dirty ? "Saved" : "Save score"}
+            <button type="submit" aria-label={hasSaved ? `Log another score for ${title}` : `Save score for ${title}`} disabled={!canSave}
+              className="min-h-11 min-w-11 rounded px-1 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
+              {hasSaved ? "Log attempt" : column ? "Save" : "Save score"}
             </button>
             {hasSaved && !dirty && pct !== null && <span className="text-secondary">{pct}%</span>}
-            {hasSaved && <button type="button" onClick={onRemove} title="Remove score" aria-label={`Remove score for ${title}`}
-              className="grid size-8 shrink-0 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
+            {hasSaved && <button type="button" onClick={onRemove} title="Remove latest saved attempt" aria-label={`Remove latest score for ${title}`}
+              className="grid size-11 shrink-0 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
               <X className="size-3.5" aria-hidden="true" />
             </button>}
           </form>
           {hasSaved && onReview && <button type="button" onClick={onReview} className={action}
             aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
         </div>
-        {listening && <div className="mt-2 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-2">
-          <p className="mb-1.5 text-xs font-semibold text-secondary">{listening.label}</p>
-          <audio id={`audio-${listening.url}`} controls autoPlay preload="metadata" src={listening.url} className="w-full"
-            aria-label={`${listening.label} for ${title}`} />
-        </div>}
-      </div>
+      {history.length > 0 && <details className="text-xs text-secondary">
+        <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent">Score history · {history.length}</summary>
+        {comparisons.map(({ mode, first, latest, change }) => <p key={mode}>
+          {paperModes[mode]}: first {first.value} · latest {latest.value} ({change >= 0 ? "+" : ""}{change} marks)
+        </p>)}
+        <ol className="space-y-0.5 pb-2 pl-4">{history.map(attempt => <li key={attempt.id}>
+          {attempt.value}{paper.maxMarks !== undefined ? ` / ${paper.maxMarks}` : ""} · {attempt.mode ? paperModes[attempt.mode] : "Earlier score"}
+        </li>)}</ol>
+      </details>}
     </li>
   );
 }
 
-function PaperButton({ href, primary = false, children }: { href?: string; primary?: boolean; children: React.ReactNode }) {
+const secondaryAction = "inline-flex min-h-11 min-w-11 max-w-full items-center gap-1 break-words rounded px-1.5 text-xs text-secondary underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent";
+
+function PaperButton({ href, primary = false, secondary = false, label, children }: { href?: string; primary?: boolean; secondary?: boolean; label?: string; children: React.ReactNode }) {
   if (!href) return null;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer"
-      className={action + (primary ? " bg-[var(--surface-strong)]" : "")}>
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+      className={secondary ? secondaryAction : action + (primary ? " bg-[var(--surface-strong)]" : "")}>
       {primary && <FileText className="size-3.5 shrink-0 text-accent" aria-hidden="true" />}
       {children}
     </a>

@@ -2,7 +2,7 @@
 
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
-import { PaperReviewActions, PaperReviewDialog, type PaperReviewAction } from "@/components/study/PaperReviewDialog";
+import { FinishedPaperReview } from "@/components/study/FinishedPaperReview";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
@@ -18,6 +18,8 @@ import { examDeskHref } from "@/lib/examDesk";
 import { notifyChecklistChanged, paperAttemptKey, storeAutomaticCompletions } from "@/lib/paperChecklist";
 import { PaperDocumentPane, type PaperDocument } from "./PaperDocumentPane";
 
+import { isPaperMode, paperModes, type PaperMode } from "@/lib/paperScoreHistory";
+import { isSpoilerDocument } from "@/lib/paperPractice";
 import { PracticeClock } from "./PracticeClock";
 import { ExtraTimePicker } from "./ExtraTimePicker";
 import { isPlayableAudio, paperAudio } from "@/lib/paperAudio";
@@ -35,7 +37,7 @@ function loadLayout(key: string): DocumentLayout {
   return defaultLayout;
 }
 
-type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number; totalSeconds?: number; pausedMs?: number };
+type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number; totalSeconds?: number; pausedMs?: number; mode?: PaperMode; startedAt?: number; noSpoilers?: boolean };
 const empty: Attempt = { endsAt: null, finishedAt: null, answers: "" };
 
 function loadAttempt(key: string): Attempt {
@@ -46,6 +48,9 @@ function loadAttempt(key: string): Attempt {
         (saved.finishedAt === null || Number.isFinite(saved.finishedAt))) {
       return {
         endsAt: saved.endsAt, finishedAt: saved.finishedAt, answers: saved.answers,
+        mode: isPaperMode(saved.mode) ? saved.mode : undefined,
+        noSpoilers: typeof saved.noSpoilers === "boolean" ? saved.noSpoilers : undefined,
+        startedAt: Number.isFinite(saved.startedAt) && saved.startedAt > 0 ? saved.startedAt : undefined,
         extraPercent: Number.isFinite(saved.extraPercent) && saved.extraPercent >= 0 && saved.extraPercent <= 200 ? saved.extraPercent : undefined,
         totalSeconds: Number.isFinite(saved.totalSeconds) && saved.totalSeconds > 0 && saved.totalSeconds <= 108000 ? saved.totalSeconds : undefined,
         pausedMs: Number.isFinite(saved.pausedMs) && saved.pausedMs >= 0 && saved.pausedMs <= 108000000 ? saved.pausedMs : undefined,
@@ -60,7 +65,7 @@ function loadAttempt(key: string): Attempt {
 const card = "rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]";
 const secondaryButton = "min-h-11 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold hover:border-accent/60";
 const resourceClass = "flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] bg-primary px-3 py-2 text-sm font-medium hover:border-accent/60 hover:text-accent";
-const selectClass = "min-h-10 w-full rounded-lg border border-[var(--surface-border)] bg-primary px-2.5 text-sm text-foreground";
+const selectClass = "min-h-11 w-full min-w-0 rounded-lg border border-[var(--surface-border)] bg-primary px-2.5 text-base text-foreground";
 
 function publicDoc(label: string, value: string, outboundOnly = false): PaperDocument | undefined {
   try {
@@ -81,12 +86,14 @@ function ResourceLink({ url, children }: { url: string; children: React.ReactNod
 }
 
 export function TimedPaperSession({
-  paper, storageKey, subject, examDeskEnabled, onClose, onRemember,
+  paper, storageKey, subject, examDeskEnabled, onClose, onRemember, onScoreSaved, noSpoilers = false,
 }: {
   paper: PastPaper;
   storageKey: string;
+  onScoreSaved?: (key: string, value: string) => void;
   subject?: StudySubject;
   examDeskEnabled?: boolean;
+  noSpoilers?: boolean;
   onClose: () => void;
   onRemember?: (started: boolean) => void;
 }) {
@@ -100,6 +107,10 @@ export function TimedPaperSession({
   const dialog = useRef<HTMLDialogElement>(null);
   const [attempt, setAttempt] = useState(() => loadAttempt(key));
   const [now, setNow] = useState(Date.now);
+  const [mode, setMode] = useState<PaperMode>("timed");
+  const [sessionNoSpoilers, setSessionNoSpoilers] = useState(attempt.noSpoilers ?? noSpoilers);
+  const activeMode = attempt.mode ?? (attempt.endsAt !== null ? "timed" : mode);
+  const started = attempt.endsAt !== null || attempt.startedAt !== undefined;
   const [storageFailed, setStorageFailed] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [customMinutes, setCustomMinutes] = useState("");
@@ -107,17 +118,25 @@ export function TimedPaperSession({
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [mistake, setMistake] = useState<MistakeSource>();
   const [savedMistake, setSavedMistake] = useState(false);
-  const [review, setReview] = useState<{ action: PaperReviewAction; source: MistakeSource }>();
   const layoutKey = key + ":layout";
   const [layout, setLayout] = useState(() => loadLayout(layoutKey));
   const hasPublishedTime = paperTimerSeconds(paper.durationMinutes, "", 0) > 0;
   const duration = extraPercent === null ? 0 : paperTimerSeconds(paper.durationMinutes, customMinutes, extraPercent);
+  const remaining = attempt.endsAt === null ? duration : attempt.pausedMs === undefined ?
+    secondsRemaining(attempt.endsAt, attempt.finishedAt ?? now) : Math.ceil(attempt.pausedMs / 1000);
+  const expired = attempt.endsAt !== null && remaining === 0 && attempt.finishedAt === null;
+  const complete = attempt.finishedAt !== null || expired;
+  const paused = attempt.endsAt !== null && !complete && attempt.pausedMs !== undefined;
+  const running = attempt.endsAt !== null && !complete && !paused;
+  const total = attempt.endsAt === null ? duration : attempt.totalSeconds ?? Math.max(remaining, paperTimerSeconds(paper.durationMinutes, "", attempt.extraPercent ?? 0));
+  const clockState = complete ? "finished" : paused ? "paused" : running ? "running" : "ready";
   const question = paper.questionPaper && publicDoc(paper.assessmentType === "free-response" ? "Free-response questions" : "Question paper", paper.questionPaper, paper.questionPaperOutboundOnly);
   const allDocuments = new Map<string, PaperDocument>();
   if (question) allDocuments.set(question.url, question);
   const recordings = paperAudio(paper.extras);
   for (const extra of paper.extras ?? []) {
     if (isPlayableAudio(extra.url)) continue;     // played in the side panel, not opened as a document
+    if (!complete && (sessionNoSpoilers || !started || activeMode !== "open-book") && isSpoilerDocument(extra.label)) continue;
     const doc = publicDoc(extra.label, extra.url);
     if (doc && !allDocuments.has(doc.url)) allDocuments.set(doc.url, doc);
   }
@@ -129,14 +148,7 @@ export function TimedPaperSession({
   const splitActive = layout.split && Boolean(question) && supporting.length > 0;
   const markScheme = paper.markScheme && publicDoc(paper.markSchemeLabel ?? (paper.assessmentType === "free-response" ? "Scoring guidelines" : "Mark scheme"), paper.markScheme);
   const examinerReport = paper.examinerReport && publicDoc("Examiner’s report", paper.examinerReport);
-  const remaining = attempt.endsAt === null ? duration : attempt.pausedMs === undefined ?
-    secondsRemaining(attempt.endsAt, attempt.finishedAt ?? now) : Math.ceil(attempt.pausedMs / 1000);
-  const expired = attempt.endsAt !== null && remaining === 0 && attempt.finishedAt === null;
-  const complete = attempt.finishedAt !== null || expired;
-  const paused = attempt.endsAt !== null && !complete && attempt.pausedMs !== undefined;
-  const running = attempt.endsAt !== null && !complete && !paused;
-  const total = attempt.endsAt === null ? duration : attempt.totalSeconds ?? Math.max(remaining, paperTimerSeconds(paper.durationMinutes, "", attempt.extraPercent ?? 0));
-  const clockState = complete ? "finished" : paused ? "paused" : running ? "running" : "ready";
+
 
   useEffect(() => {
     if (dialog.current && !dialog.current.open) dialog.current.showModal();
@@ -180,17 +192,21 @@ export function TimedPaperSession({
           kind: "paper", endedAt, seconds: examActiveSeconds(attempt.totalSeconds, left) });
       }
       if (next.finishedAt !== attempt.finishedAt || next.endsAt !== attempt.endsAt || next.pausedMs !== attempt.pausedMs) notifyChecklistChanged();
-      onRemember?.(next.endsAt !== null && next.finishedAt === null);
+      onRemember?.((next.endsAt !== null || next.startedAt !== undefined) && next.finishedAt === null);
     } catch {
       setStorageFailed(true);
     }
   }
 
   function start() {
-    if (!duration || extraPercent === null) return;
-    const started = Date.now();
-    setNow(started);
-    saveAttempt({ ...attempt, extraPercent, totalSeconds: duration, endsAt: started + duration * 1000, finishedAt: null, pausedMs: undefined });
+    const time = Date.now();
+    if (activeMode === "timed" && (!duration || extraPercent === null)) return;
+    setNow(time);
+    if (activeMode !== "timed") {
+      saveAttempt({ ...attempt, mode: activeMode, noSpoilers: sessionNoSpoilers, startedAt: time, endsAt: null, finishedAt: null });
+      return;
+    }
+    saveAttempt({ ...attempt, mode: "timed", noSpoilers: sessionNoSpoilers, startedAt: time, extraPercent: extraPercent ?? 0, totalSeconds: duration, endsAt: time + duration * 1000, finishedAt: null, pausedMs: undefined });
   }
 
   function pauseOrResume() {
@@ -256,13 +272,13 @@ export function TimedPaperSession({
 
   return (
     <>
-    <dialog ref={dialog} aria-labelledby={titleId} onClose={onClose}
+    <dialog ref={dialog} aria-labelledby={titleId} onClose={event => { if (event.target === event.currentTarget) onClose(); }}
       className="m-auto h-[96dvh] max-h-none w-[min(98vw,100rem)] max-w-none overflow-y-auto rounded-2xl border border-[var(--surface-border)] bg-primary p-0 text-foreground shadow-2xl backdrop:bg-black/70 lg:overflow-hidden">
       <div className="flex min-h-full flex-col lg:h-full">
         <header className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--surface-border)] px-4 py-4 sm:px-6">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-accent">{subject ? [subject.level, subject.board, subject.name].filter(Boolean).join(" · ") : "Timed practice"}</p>
-            <h2 id={titleId} className="mt-1 text-lg font-bold sm:text-xl">{paper.title}</h2>
+            <h2 id={titleId} className="mt-1 break-words text-lg font-bold sm:text-xl">{paper.title}</h2>
             <p className="mt-1 text-xs text-secondary">{[paper.session, paper.code].filter(Boolean).join(" · ")}</p>
           </div>
           <button type="button" aria-label="Close timed practice" className="grid size-11 shrink-0 place-items-center rounded-lg border border-[var(--surface-border)] text-secondary hover:text-foreground" onClick={() => dialog.current?.close()}>
@@ -278,12 +294,12 @@ export function TimedPaperSession({
                 <a href={"#" + timerId} onClick={(event) => { event.preventDefault(); document.getElementById(timerId)?.focus(); }} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-accent/40 px-3 text-xs font-semibold text-accent lg:hidden">
                   Timer <ArrowDown className="size-3.5" aria-hidden="true" />
                 </a>
-                {splitActive && <button type="button" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
+                {splitActive && <button type="button" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
                   onClick={() => saveLayout({ ...layout, swapped: !layout.swapped })}>
                   <ArrowLeftRight className="size-4" aria-hidden="true" /> Swap panes
                 </button>}
                 {supporting.length > 0 && (
-                  <button type="button" aria-pressed={splitActive} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
+                  <button type="button" aria-pressed={splitActive} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
                     onClick={() => saveLayout({ ...layout, split: !splitActive })}>
                     {splitActive ? <PanelLeft className="size-4" aria-hidden="true" /> : <Columns2 className="size-4" aria-hidden="true" />}
                     {splitActive ? "Single view" : "Split view"}
@@ -307,11 +323,23 @@ export function TimedPaperSession({
               </div>)}
             </section>}
             <section id={timerId} tabIndex={-1} aria-label="Practice timer" className={card + " space-y-3 p-4 focus-visible:outline-accent"}>
-              <PracticeClock remaining={remaining} total={total} state={clockState}
+              {!started && <label className="grid gap-1 text-xs text-secondary">Practice mode
+                <select className={selectClass} value={activeMode} onChange={e => { if (isPaperMode(e.target.value)) setMode(e.target.value); }}>
+                  {Object.entries(paperModes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                </select>
+              </label>}
+              <label className="inline-flex min-h-11 items-center gap-2 text-sm">
+                <input type="checkbox" checked={sessionNoSpoilers} className="size-4 accent-accent" onChange={e => {
+                  setSessionNoSpoilers(e.target.checked);
+                  if (started) saveAttempt({ ...attempt, noSpoilers: e.target.checked });
+                }} /> No spoilers
+              </label>
+              {activeMode === "timed" ? <PracticeClock remaining={remaining} total={total} state={clockState}
                 detail={[hasPublishedTime ? `${paper.durationMinutes} min standard` : "Custom base time", paper.maxMarks ? `${paper.maxMarks} marks` : ""].filter(Boolean).join(" · ")} />
-              {attempt.endsAt === null ? (
+                : <p className="text-sm font-semibold">{paperModes[activeMode]} · {complete ? "Finished" : started ? "In progress" : "No countdown"}</p>}
+              {!started ? (
                 <>
-                  {!hasPublishedTime && (
+                  {activeMode === "timed" && !hasPublishedTime && (
                     <label className="grid gap-1 text-xs text-secondary">
                       Standard time (minutes)
                       <input type="number" min={1} max={600} step={1} inputMode="numeric" value={customMinutes}
@@ -319,22 +347,23 @@ export function TimedPaperSession({
                       <span>Check the time on the paper’s front cover.</span>
                     </label>
                   )}
-                  <ExtraTimePicker initial={extraPercent ?? 0} value={extraPercent} onChange={setExtraPercent} />
-                  <button type="button" disabled={!duration} className="min-h-11 w-full rounded-lg bg-accent px-4 py-2 text-sm font-bold text-primary disabled:opacity-50" onClick={start}>Start timer</button>
+                  {activeMode === "timed" && <ExtraTimePicker initial={extraPercent ?? 0} value={extraPercent} onChange={setExtraPercent} />}
+                  <button type="button" disabled={activeMode === "timed" && !duration} className="min-h-11 w-full rounded-lg bg-accent px-4 py-2 text-sm font-bold text-primary disabled:opacity-50" onClick={start}>{activeMode === "timed" ? "Start timer" : "Start practice"}</button>
                 </>
               ) : (
                 <>
                   {Boolean(attempt.extraPercent) && <p className="text-xs font-medium text-accent">+{attempt.extraPercent}% extra time applied</p>}
                   <p className="text-xs leading-relaxed text-secondary" role="status">
                     {expired ? "Time is up. Your saved answers are available below." :
-                      complete ? "Attempt finished. Download or mark your answers below." : paused ? "Pause is saved. Pick up here whenever you’re ready." : "The clock keeps running if you close without pausing."}
+                      complete ? "Attempt finished. Download or mark your answers below." : paused ? "Pause is saved. Pick up here whenever you’re ready." :
+                      activeMode === "timed" ? "The clock keeps running if you close without pausing." : "No countdown is running. Finish when you’re ready."}
                   </p>
                   {!complete ? (
-                    <div className="grid grid-cols-2 gap-2">
-                      <button type="button" className={secondaryButton + " inline-flex items-center justify-center gap-1.5 bg-accent/12 text-accent"} onClick={pauseOrResume}>
+                    <div className="flex flex-wrap gap-2">
+                      {activeMode === "timed" && <button type="button" className={secondaryButton + " inline-flex min-w-28 flex-1 items-center justify-center gap-1.5 bg-accent/12 text-accent"} onClick={pauseOrResume}>
                         {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}{paused ? "Resume" : "Pause"}
-                      </button>
-                      <button type="button" className={secondaryButton + " inline-flex items-center justify-center gap-1.5"} onClick={() => setConfirmFinish(true)}>
+                      </button>}
+                      <button type="button" className={secondaryButton + " inline-flex min-w-28 flex-1 items-center justify-center gap-1.5"} onClick={() => setConfirmFinish(true)}>
                         <Square className="size-3.5" aria-hidden="true" /> Finish
                       </button>
                     </div>
@@ -344,18 +373,18 @@ export function TimedPaperSession({
                 </>
               )}
               {confirmFinish && !complete && (
-                <div className="space-y-2 text-sm" role="alert">
-                  <p>Finish now and unlock the marking resources?</p>
-                  <button type="button" className="mr-3 font-semibold text-accent underline"
+                <div className="flex flex-wrap gap-2 text-sm" role="alert">
+                  <p className="basis-full">Finish now and unlock the marking resources?</p>
+                  <button type="button" className={secondaryButton + " text-accent"}
                     onClick={() => { saveAttempt({ ...attempt, finishedAt: Date.now() }); setConfirmFinish(false); }}>Finish attempt</button>
-                  <button type="button" className="text-secondary underline" onClick={() => setConfirmFinish(false)}>Keep working</button>
+                  <button type="button" className={secondaryButton + " text-secondary"} onClick={() => setConfirmFinish(false)}>Keep working</button>
                 </div>
               )}
               {confirmReset && (
-                <div className="space-y-2 text-sm" role="alert">
-                  <p>Clear the saved answers and timer for this paper?</p>
-                  <button type="button" className="mr-3 font-semibold text-accent underline" onClick={() => { saveAttempt(empty); setConfirmReset(false); }}>Clear and start over</button>
-                  <button type="button" className="text-secondary underline" onClick={() => setConfirmReset(false)}>Cancel</button>
+                <div className="flex flex-wrap gap-2 text-sm" role="alert">
+                  <p className="basis-full">Clear the saved answers and timer for this paper?</p>
+                  <button type="button" className={secondaryButton + " text-accent"} onClick={() => { saveAttempt(empty); setConfirmReset(false); }}>Clear and start over</button>
+                  <button type="button" className={secondaryButton + " text-secondary"} onClick={() => setConfirmReset(false)}>Cancel</button>
                 </div>
               )}
             </section>
@@ -365,14 +394,19 @@ export function TimedPaperSession({
                 <NotebookPen className="size-4 shrink-0 text-accent" aria-hidden="true" />Add to Mistake Bank
               </button>}
               {savedMistake && <p className="px-1 text-xs font-medium text-accent" role="status">Saved to Mistake Bank.</p>}
-              {deskLink && <Link href={deskLink} className={resourceClass + " border-accent/45 text-accent"} onClick={() => dialog.current?.close()}><BookOpen className="size-4" aria-hidden="true" />Open Interactive Exam Desk</Link>}
+              {deskLink && !sessionNoSpoilers && <Link href={deskLink} className={resourceClass + " border-accent/45 text-accent"} onClick={() => dialog.current?.close()}><BookOpen className="size-4" aria-hidden="true" />Open Interactive Exam Desk</Link>}
               {complete ? <section className={card + " grid gap-2 p-3"} aria-label="After the paper">
                 <h3 className="text-sm font-semibold">What next?</h3>
-                <PaperReviewActions scheme={markScheme || undefined} choose={action => setReview({ action, source: reviewSource() })} />
+                <FinishedPaperReview archive={storageKey} paper={paper} scheme={markScheme || undefined} source={reviewSource} mode={activeMode} attemptId={`session:${attempt.startedAt ?? attempt.endsAt ?? attempt.finishedAt}`} onScoreSaved={onScoreSaved} />
                 {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
-              </section> : (markScheme || examinerReport) && <div className={card + " p-3"}><p className="text-xs leading-relaxed text-secondary">Finish to open the marking resources here. They’re also available in the archive.</p></div>}
+              </section> : (markScheme || examinerReport) && (started && activeMode === "open-book" && !sessionNoSpoilers
+                ? <section className={card + " grid gap-2 p-3"} aria-label="Open-book marking resources">
+                    {markScheme && <ResourceLink url={markScheme.url}>{markScheme.label}</ResourceLink>}
+                    {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
+                  </section>
+                : <div className={card + " p-3"}><p className="text-xs leading-relaxed text-secondary">Finish to reveal marking resources.</p></div>)}
               {subject && <ReportResource target={{ level:paper.qualificationLevel??level, subject: subjectSlug, board, section: "past-papers", paperKey }}
-                initialItem={paperReportLabel(paper)} documents={paperDocuments(paper)} />}
+                initialItem={paperReportLabel(paper)} documents={paperDocuments(paper, !complete && (sessionNoSpoilers || !started || activeMode !== "open-book"))} />}
               {subject && (
                 <Link href={subject.path} className={resourceClass} onClick={() => dialog.current?.close()}>
                   <BookOpen className="size-4 shrink-0 text-accent" aria-hidden="true" />{subject.name} resources
@@ -387,13 +421,12 @@ export function TimedPaperSession({
                 readOnly={complete} onChange={(event) => saveAttempt({ ...attempt, answers: event.target.value })}
                 placeholder="1(a) …" className="mt-3 w-full rounded-lg border border-[var(--surface-border)] bg-primary p-2.5 text-base leading-relaxed outline-none focus:border-accent" />
               <p className="mt-2 text-xs text-secondary">{storageFailed ? "This browser couldn’t save your answers. Download a copy before closing." : "Saved in this browser only. Answers aren’t marked automatically."}</p>
-              <button type="button" onClick={download} disabled={!attempt.answers.trim()} className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-accent disabled:text-secondary/60"><Download className="size-4" aria-hidden="true" />Download answers</button>
+              <button type="button" onClick={download} disabled={!attempt.answers.trim()} className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent disabled:text-secondary/60"><Download className="size-4" aria-hidden="true" />Download answers</button>
             </details>
           </aside>
         </div>
       </div>
     </dialog>
-    {review && <PaperReviewDialog source={review.source} initialAction={review.action} close={() => setReview(undefined)} />}
     {mistake && <PaperMistakeDialog source={mistake} close={() => setMistake(undefined)} onSaved={() => setSavedMistake(true)} />}
     </>
   );

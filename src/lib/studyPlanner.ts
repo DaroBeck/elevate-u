@@ -1,4 +1,4 @@
-export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string};
+export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string; originalDuration?:number; completedOn?:string; reviewStage?:number; reviewHandled?:true; noReview?:true};
 export type PlannerSubject = { key: string; label: string };
 
 const pad = (n:number) => String(n).padStart(2,"0");
@@ -23,7 +23,16 @@ export function parsePlanner(raw:string):PlannerEntry[] {
           !Number.isFinite(+dayAt(v.date)) || dateKey(dayAt(v.date))!==v.date ||
           typeof v.time!=="string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(v.time) ||
           !Number.isInteger(v.duration) || v.duration<5 || v.duration>480) return [];
-      return [{id:v.id,title:v.title,date:v.date,time:v.time,duration:v.duration,subjectKey:typeof v.subjectKey==="string"?v.subjectKey:undefined}];
+      const item:PlannerEntry={id:v.id,title:v.title,date:v.date,time:v.time,duration:v.duration,subjectKey:typeof v.subjectKey==="string"?v.subjectKey:undefined};
+      if(v.status==="done"||v.status==="skipped"||v.status==="moved")item.status=v.status;
+      if(typeof v.movedFrom==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v.movedFrom)&&Number.isFinite(+dayAt(v.movedFrom))&&dateKey(dayAt(v.movedFrom))===v.movedFrom)item.movedFrom=v.movedFrom;
+      if (Number.isInteger(v.reviewStage) && v.reviewStage>=0 && v.reviewStage<=4) item.reviewStage=v.reviewStage;
+      if (v.reviewHandled===true) item.reviewHandled=true;
+      if (v.noReview===true) item.noReview=true;
+      if (Number.isInteger(v.originalDuration) && v.originalDuration >= 5 && v.originalDuration <= 480) item.originalDuration = v.originalDuration;
+      if (item.status === "done" && typeof v.completedOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.completedOn)
+        && Number.isFinite(+dayAt(v.completedOn)) && dateKey(dayAt(v.completedOn)) === v.completedOn) item.completedOn = v.completedOn;
+      return [item];
     }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)||a.id.localeCompare(b.id));
   } catch { return []; }
 }
@@ -53,6 +62,7 @@ function fold(line:string) {
 export function studyCalendarFile(entries:PlannerEntry[],subjects:PlannerSubject[]=[],now=new Date()) {
   const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ElevateU//Study Planner//EN","CALSCALE:GREGORIAN"];
   for (const entry of entries) {
+    if (entry.status==="skipped" || entry.status==="done") continue;
     const [start,end]=eventTimes(entry);
     lines.push("BEGIN:VEVENT","UID:"+entry.id+"@elevateu-planner","DTSTAMP:"+utc(now),"DTSTART:"+utc(start),"DTEND:"+utc(end),"SUMMARY:"+escapeText(entry.title));
     const subject=subjects.find(s=>s.key===entry.subjectKey);

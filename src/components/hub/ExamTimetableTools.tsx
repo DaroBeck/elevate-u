@@ -4,6 +4,7 @@ import { Download, Printer } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { exportExamCalendar, timetableStart, type TimetableEntry } from "@/lib/examTimetable";
+import { runwayOrigin } from "@/lib/examRunway";
 import { dayAt } from "@/lib/studyPlanner";
 import printStyles from "./ExamTimetableTools.module.css";
 
@@ -72,7 +73,7 @@ export function ExamTimetableTools({ entries }: { entries: readonly TimetableEnt
             const { time, published } = timetableStart(entry);
             return <tr key={exam.id}>
               <td>{dayAt(exam.date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}</td>
-              <td>{exam.title}</td>
+              <td>{exam.title}<br /><small>{{board:"Official board timetable",adjusted:"School / personal adjustment",manual:"Manual entry"}[runwayOrigin(entry)]}</small></td>
               <td>{time ? published ? `${time} UK (published)` : time : "Not set"}</td>
             </tr>;
           })}</tbody>

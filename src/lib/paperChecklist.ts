@@ -36,9 +36,10 @@ function attemptEvidence(value: unknown, now: number): Evidence {
   if (!value || typeof value !== "object") return {};
   const attempt = value as { endsAt?: unknown; finishedAt?: unknown; pausedMs?: unknown; answers?: unknown };
   const deadline = timestamp(attempt.endsAt);
-  if (!deadline || typeof attempt.answers !== "string") return {};
+  if (typeof attempt.answers !== "string") return {};
   const finishedAt = timestamp(attempt.finishedAt);
   if (finishedAt && finishedAt <= now) return { finishedAt };
+  if (!deadline) return {};
   // A paused attempt still retains its old deadline. It must not auto-complete.
   if (typeof attempt.pausedMs === "number" && Number.isFinite(attempt.pausedMs)) return {};
   return deadline <= now ? { finishedAt: deadline } : { deadline };
@@ -52,11 +53,13 @@ function readDesk(storage: StorageReader, edition: string): Evidence {
 export function checklistSnapshot(storage: StorageReader, archive: string, papers: readonly PastPaper[], scores: Record<string, string>, now: number) {
   const history = records(storage, archive);
   const done = new Set<string>();
+  const finishedSessions = new Set<string>();
   const automatic: Record<string, number> = Object.create(null);
   let nextDeadline: number | undefined;
   for (const paper of papers) {
     const key = pastPaperKey(paper);
-    const timed = attemptEvidence(stored(storage, paperAttemptKey(archive, key)), now);
+    const attempt = stored(storage, paperAttemptKey(archive, key)) as Record<string, unknown> | null;
+    const timed = attemptEvidence(attempt, now);
     const edition = examDeskEditionForPaper(archive, paper.questionPaper);
     const interactive = edition ? readDesk(storage, edition.id) : {};
     const interactiveDeadline = timestamp(interactive.deadline);
@@ -66,9 +69,14 @@ export function checklistSnapshot(storage: StorageReader, archive: string, paper
       timestamp(interactive.finishedAt) ?? 0, interactiveDeadline && interactiveDeadline <= now ? interactiveDeadline : 0);
     // Signed-in sync records are written on actual timer completion, not imported from old browser history.
     if (!getStudyAccountScope() && finished > (timestamp(history[key]?.automaticAt) ?? 0)) automatic[key] = finished;
+    const activeSession = typeof attempt?.answers === "string" && !timed.finishedAt &&
+      Boolean(timestamp(attempt.startedAt) || timestamp(attempt.endsAt));
+    if (!activeSession && (!interactiveDeadline || interactiveDeadline <= now)) {
+      if (finished > 0 || (timestamp(history[key]?.automaticAt) ?? 0) > 0) finishedSessions.add(key);
+    }
     if (isPaperDone(history[key], finished, hasRecordedScore(scores[key]))) done.add(key);
   }
-  return { done, nextDeadline, automatic };
+  return { done, nextDeadline, automatic, finishedSessions };
 }
 
 function saveRecords(archive: string, value: Records) {

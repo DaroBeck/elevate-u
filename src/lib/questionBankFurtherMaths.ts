@@ -1,4 +1,5 @@
 import type { BankSpecDetails, BankSpecNode } from "./questionBank";
+import { ocrFsmqSpecification, ocrFsmqTopics } from "./ocrFsmqTopics";
 import { meiFurtherOutline, meiFurtherTitles } from "./questionBankFurtherMathsMei";
 
 type Branches = Record<string, string>;
@@ -271,26 +272,13 @@ export function fsmqQuestionBankDetails(level: string, subject: string, board: s
   if (level !== "level-3" || subject !== "additional-maths" || board !== "ocr") return {};
   return {
     "ocr-6993": {
-      source: "https://www.ocr.org.uk/Images/457916-specification-from-2018-.pdf",
-      topics: {
-        "algebra": branchNodes({
-          "algebraic manipulation": "Expanding, factorising and simplifying|Algebraic fractions|Remainder and factor theorems",
-          "equations and inequalities": "Linear and quadratic equations|Simultaneous equations|Algebraic inequalities",
-          "recurrence relationships": "Term-to-term rules|Generating sequences from recurrences",
-        }),
-        "enumeration": branchNodes({
-          "binomial expansion": "Binomial coefficients|Expanding positive integer powers",
-          "permutations and combinations": "Systematic counting|Permutations|Combinations",
-        }),
-        "coordinate geometry": branchNodes({
-          "lines and circles": "Gradients and equations of straight lines|Equations of circles|Intersections and tangents",
-          "graphs and linear programming": "Graphing linear inequalities|Feasible regions and optimisation",
-        }),
-        "calculus": branchNodes({
-          "differentiation and integration": "Derivatives and stationary points|Tangents and normals|Antiderivatives and areas",
-          "applications to motion": "Displacement, velocity and acceleration|Using integration to model motion",
-        }),
-      },
+      source: ocrFsmqSpecification,
+      topics: Object.fromEntries(ocrFsmqTopics.map(({ title, topics }) => [title.toLowerCase(),
+        topics.map(topic => ({
+          title: topic.title,
+          children: topic.skills.map(title => ({ title })),
+        })),
+      ])),
     },
   };
 }

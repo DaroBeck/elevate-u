@@ -1,6 +1,9 @@
 import {
   BarChart3,
+  Grid3X3,
+  Timer,
   BookOpen,
+  ClipboardCheck,
   ClipboardList,
   FileStack,
   GraduationCap,
@@ -19,14 +22,26 @@ export type ContentType = {
   description: string;
 };
 
-// The nine standard content blocks shown on every subject/board page, in a
+// The standard content blocks shown on every subject/board page, in a
 // fixed order. Each links to /[level]/[subject]/[board]/[content].
 export const contentTypes: ContentType[] = [
+  {
+    slug: "learning-checklist",
+    label: "Learning Checklist",
+    icon: ClipboardCheck,
+    description: "Track which syllabus topics you know and which still need practice.",
+  },
   {
     slug: "past-papers",
     label: "Past Papers",
     icon: FileStack,
-    description: "The complete past-paper archive with mark schemes.",
+    description: "Official past papers and mark schemes by sitting.",
+  },
+  {
+    slug: "topic-frequency",
+    label: "Topic Frequency Heatmap",
+    icon: Grid3X3,
+    description: "See how often topics appeared in indexed sittings. Past patterns, not predictions.",
   },
   {
     slug: "question-bank",
@@ -35,46 +50,52 @@ export const contentTypes: ContentType[] = [
     description: "Past paper questions organised by topic.",
   },
   {
+    slug: "subject-mastery",
+    label: "Subject Mastery",
+    icon: BookOpen,
+    description: "Get familiar with each topic through short guided steps and knowledge checks before you dive into the detailed notes.",
+  },
+  {
     slug: "topic-practice",
     label: "Topic Practice",
     icon: BookOpen,
     description: "Original exam-style questions to test your knowledge by topic.",
   },
   {
+    slug: "blurt-mode",
+    label: "Blurt Mode",
+    icon: Timer,
+    description: "Write what you remember against the clock and check for gaps when reference notes are available.",
+  },
+  {
     slug: "revision-notes",
     label: "Revision Notes",
     icon: NotebookText,
-    description: "Concise, exam-board-aligned notes for every topic.",
+    description: "Detailed notes and explanations aligned to your exam board.",
   },
   {
     slug: "flashcards",
     label: "Flashcards",
     icon: Layers,
-    description: "Quick-fire recall cards for key facts and definitions.",
+    description: "Build recall with interactive decks and spaced review.",
   },
   {
     slug: "mindmaps",
-    label: "Mindmaps",
+    label: "Mind Maps",
     icon: Network,
     description: "Visual maps linking topics and key concepts together.",
-  },
-  {
-    slug: "subject-mastery",
-    label: "Subject Mastery",
-    icon: BookOpen,
-    description: "A guided walkthrough of the full syllabus.",
   },
   {
     slug: "mock-papers",
     label: "Mock Papers",
     icon: ClipboardList,
-    description: "Full-length mocks under real exam conditions.",
+    description: "Original full-length mocks with mark schemes and worked walkthroughs.",
   },
   {
     slug: "full-course",
     label: "Full Course",
     icon: GraduationCap,
-    description: "The complete self-paced course for this subject.",
+    description: "Classroom-style recorded lessons with worksheets, slides and lesson materials.",
   },
 ];
 

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { parseBlocks } from "@/lib/contentOverview";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 import { can } from "@/lib/roles";
-import { getStaffRole } from "@/lib/roles.server";
+import { getStaffActor, staffAdminModeActive } from "@/lib/staffAdminMode.server";
+import { overviewVersion } from "@/lib/contentOverviewDiff";
+import { listOverviewHistory, overviewHistoryInstalled, overviewRow, type OverviewHistoryItem } from "./history";
 import { PaperTargetPicker } from "../past-papers/PaperTargetPicker";
 import { ContentOverviewEditor } from "./ContentOverviewEditor";
 
 export const metadata: Metadata = {
-  title: "Manage Content Overview | ElevateU Staff",
+  title: "Manage Course Overview | ElevateU Staff",
 };
 
 export default async function StaffContentOverviewPage({
@@ -15,7 +17,9 @@ export default async function StaffContentOverviewPage({
 }: {
   searchParams: Promise<{ level?: string; subject?: string; board?: string }>;
 }) {
-  const role = await getStaffRole();
+  const actor = await getStaffActor();
+  const role = actor?.role ?? null;
+  const showHistory = role === "admin" && await staffAdminModeActive();
   const sp = await searchParams;
   const level = (sp.level ?? "").trim();
   const subjectSlug = (sp.subject ?? "").trim();
@@ -24,14 +28,22 @@ export default async function StaffContentOverviewPage({
 
   let initialBlocks: ReturnType<typeof parseBlocks> = [];
   let dbError = false;
-  if (hasTarget && isDatabaseConfigured) {
+  let initialVersion = overviewVersion();
+  let history: OverviewHistoryItem[] | undefined;
+  let historyReadError = false;
+  if (hasTarget && isDatabaseConfigured && can(role, "edit")) {
+    const target = { level, subjectSlug, boardCode };
     try {
-      const row = await prisma.contentOverview.findUnique({
-        where: {
-          level_subjectSlug_boardCode: { level, subjectSlug, boardCode },
-        },
-      });
+      const row = await overviewRow(prisma, target);
       initialBlocks = parseBlocks(row?.blocks);
+      initialVersion = overviewVersion(row);
+      if (showHistory) {
+        try {
+          if (await overviewHistoryInstalled(prisma)) history = await listOverviewHistory(prisma, target);
+        } catch {
+          historyReadError = true;
+        }
+      }
     } catch {
       dbError = true;
     }
@@ -40,11 +52,11 @@ export default async function StaffContentOverviewPage({
   return (
     <div>
       <h1 className="text-2xl font-bold text-foreground">
-        Manage Content Overview
+        Manage Course Overview
       </h1>
       <p className="mt-1 text-sm text-secondary">
-        Pick a level, subject and board, then author the Content Overview embed
-        shown (as a toggle) on that subject page — text, images and more.
+        Pick a level, subject and board to edit the additional content shown on its
+        public Course Overview. The exam-board summary and topics are not edited here.
       </p>
 
       <PaperTargetPicker
@@ -74,10 +86,16 @@ export default async function StaffContentOverviewPage({
 
           {can(role, "edit") ? (
             <ContentOverviewEditor
+              key={JSON.stringify([level, subjectSlug, boardCode])}
               level={level}
               subjectSlug={subjectSlug}
               boardCode={boardCode}
               initialBlocks={initialBlocks}
+              initialVersion={initialVersion}
+              showHistory={showHistory}
+              history={history}
+              historyReadError={historyReadError}
+              canPublish={isDatabaseConfigured && !dbError}
             />
           ) : (
             <p className="mt-4 rounded-xl border border-white/10 bg-white/5 px-4 py-6 text-sm text-secondary">

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import verified from "../src/lib/examRunway2027.json";
-import { cleanExam, emptyRunway, examDaysLeft, finalWeek, mergeRunway, parseRunway, nominalBoardTime, type BoardExam } from "../src/lib/examRunway";
+import { cleanExam, emptyRunway, examDaysLeft, finalWeek, mergeRunway, parseRunway, nominalBoardTime, restoreBoardExam, runwayOrigin, type BoardExam } from "../src/lib/examRunway";
 import { examBoardsFor, resolveSubjectForLevel, type Level } from "../src/lib/subjects";
 
 const data=verified.exams as BoardExam[];
@@ -49,4 +49,17 @@ test("countdown and final-week prep are day-safe and ignore elapsed milestones",
   assert.equal(finalWeek(exam,"2027-01-04").length,0);
   assert.equal(cleanExam({...exam,date:"2027-02-30"}),undefined);
   assert.equal(parseRunway("malformed"),emptyRunway);
+});
+
+test("manual and adjusted dates are distinct from board dates, and restoring keeps preparation",()=>{
+  const row=data.find(r=>r.subjectPath===bio)!;
+  const adjusted={id:row.id,title:row.title,date:"2027-05-09",time:"09:15",done:["topics"],detailsEdited:true};
+  const manual=cleanExam({id:"mock-one",title:"Mock",date:"2027-01-20",done:[]})!;
+  const state={...emptyRunway,manual:[manual],overrides:[adjusted]};
+  assert.deepEqual(mergeRunway(state,[row],[bio]).map(runwayOrigin),["manual","adjusted"]);
+  const restored=mergeRunway(restoreBoardExam(state,row.id),[row],[bio]);
+  assert.deepEqual(restored.map(runwayOrigin),["manual","board"]);
+  assert.equal(restored[1].exam.date,row.date);
+  assert.equal(restored[1].exam.time,undefined);
+  assert.deepEqual(restored[1].exam.done,["topics"]);
 });

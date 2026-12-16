@@ -1,4 +1,7 @@
 "use client";
+import { findBankPracticeTopic } from "@/lib/checklistPractice";
+import { useStudy } from "@/components/study/studyStorage";
+import { questionBankDefaultFormat, questionBankDefaultTier } from "@/lib/studySubjectDefaults";
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -264,20 +267,12 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
 
   const displayOutlines = examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
-  // "?topic=2.1.5": the Student Hub's link to practise one topic. Select it, and open its group.
+  // Open the exact course option and topic from the checklist or Student Hub.
   useEffect(() => {
-    const code = new URLSearchParams(window.location.search).get("topic");
-    if (!code) return;
-    const find = (topics: readonly BankTopic[]): BankTopic | undefined => {
-      for (const t of topics) { const hit = t.displayNumber === code ? t : find(t.children ?? []); if (hit) return hit; }
-    };
-    for (const o of outlines) for (const group of o.groups) {
-      const topic = find(group.topics);
-      if (!topic) continue;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
-      setSpec(o.id); setChosen(new Set(bankLeafIds(topic))); setOpenGroups([group.id]);
-      return;
-    }
+    const match=findBankPracticeTopic(outlines,new URLSearchParams(window.location.search));
+    if (!match) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
+    setSpec(match.outline.id); setChosen(new Set(bankLeafIds(match.topic))); setOpenGroups([match.group.id]);
   }, [outlines]);
   const indexed = questionRefs.length > 0;
   const pictured = questionRefs.some(q => q.images);
@@ -335,6 +330,22 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const extraTiers = indexed ? [...new Set(questionRefs.flatMap(q => q.tier ? [q.tier] : []))]
     .filter(t => !activeTiers.some(x => x.id === t)).map(id => ({id,label:id[0].toUpperCase()+id.slice(1)})) : [];
   const showTier = !showLevel && (activeTiers.length + extraTiers.length > 0);
+  const savedDefaults = useStudy().subjects.find(s => s.path === subjectPath)?.defaults;
+  const savedTier = savedDefaults?.tier, savedFormat = savedDefaults?.format;
+  const preferenceOutlineIds = outlines.map(option => option.id).join("|");
+  const preferenceTierIds = showTier ? [...activeTiers, ...extraTiers].map(option => option.id).sort().join("|") : "";
+  useEffect(() => {
+    if (!preferenceTierIds) return;
+    const params = new URLSearchParams(window.location.search);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional one-time browser default, not a filter lock
+    setTier(questionBankDefaultTier(params, preferenceTierIds.split("|"), savedTier));
+  }, [preferenceTierIds, savedTier, subjectPath]);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const format = questionBankDefaultFormat(params, preferenceOutlineIds.split("|"), savedFormat);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restore a course default once, without restricting the selector
+    if (format) setSpec(format);
+  }, [preferenceOutlineIds, savedFormat, subjectPath]);
   const unfilteredGroups = useMemo(() => outline?.groups ?? [], [outline]);
   const labels = useMemo(() => getBankPickerLabels(unfilteredGroups), [unfilteredGroups]);
   const resultTags = getBankResultTags(outline, labels);

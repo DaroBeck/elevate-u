@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import { isClerkConfigured } from "@/lib/clerk";
 import { getExamEdition, pilotArchive } from "@/lib/examDesk";
+import { getPastPapers } from "@/lib/paperCatalog";
 import { InteractiveExamDesk } from "@/components/pastpapers/InteractiveExamDesk";
 
 export const metadata: Metadata = { title: "Interactive Exam Desk | ElevateU", robots: { index: false, follow: false } };
@@ -23,5 +24,6 @@ export default async function ExamDeskPage({ params }: { params: Promise<{ editi
   }
   // This server check must stay here. No localStorage flag unlocks this route.
   const { userId } = await auth.protect();
-  return <InteractiveExamDesk exam={exam} accountKey={userId} />;
+  const rows = getPastPapers("igcse", "biology", "cambridge")?.papers.filter(paper => paper.questionPaper === exam.source && paper.code === exam.code && (paper.maxMarks === undefined || paper.maxMarks === exam.marks)) ?? [];
+  return <InteractiveExamDesk exam={exam} accountKey={userId} archivePaper={rows.length === 1 ? { ...rows[0], maxMarks: exam.marks } : undefined} />;
 }

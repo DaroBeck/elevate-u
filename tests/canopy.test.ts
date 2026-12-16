@@ -30,3 +30,18 @@ test("an early finish preserves remaining time and cannot be restarted",()=>{
   assert.equal(early.remainingMs,895000);
   assert.equal(transitionTimer(early,"start",6500),null);
 });
+
+test("group plans are bounded text, reject common contact details and links", async () => {
+  const {cleanCanopyPlanText}=await import("../src/lib/canopy");
+  assert.equal(cleanCanopyPlanText("  Compare   methods  ",120,2),"Compare methods");
+  for(const input of ["https://example.com","go to example.co.uk","name@example.org","call 07700 900123","line\nnext","hello".repeat(30)])
+    assert.equal(cleanCanopyPlanText(input,120,2),undefined,input);
+  assert.equal(cleanCanopyPlanText("",160),"");
+  assert.equal(cleanCanopyPlanText("",120,2),undefined);
+});
+
+test("departures allow reuse of a free seat without taking the host seat", async () => {
+  const {freeCanopySeat}=await import("../src/lib/canopy");
+  assert.equal(freeCanopySeat([1,2,4].map(seat=>({seat}))),3);
+  assert.equal(freeCanopySeat([1,2,3,4,5,6,7,8].map(seat=>({seat}))),undefined);
+});

@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Download, ExternalLink, Pencil, Plus, Sparkles, Trash2, X } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Download, ExternalLink, Pencil, Plus, RefreshCw, Sparkles, Trash2, X } from "lucide-react";
 import { useCallback, useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import { busyWeekSlots } from "@/lib/hubWeek";
 import { draftRevisionWeek, slotsOverlap } from "@/lib/revisionGuide";
 import { calendarDays, dateKey, dayAt, googleCalendarUrl, parsePlanner, studyCalendarFile, type PlannerEntry, type PlannerSubject } from "@/lib/studyPlanner";
+
+import { nextSpacedReview, openSpacedReviews } from "@/lib/spacedReview";
 
 const changed="elevateu:study-planner";
 const storageKey=(id:string)=>"elevateu:study-planner:v1:"+id;
@@ -32,7 +35,7 @@ export function usePlannerEntries(userId:string) {
 export function addPrepSessions(userId:string, drafts: readonly Omit<PlannerEntry,"id">[], now:number){
   try {
     const existing=snapshot(storageKey(userId));
-    const available=drafts.filter(slot=>+new Date(slot.date+"T"+slot.time)>now && !existing.some(entry=>slotsOverlap(slot,entry)));
+    const available=drafts.filter(slot=>+new Date(slot.date+"T"+slot.time)>now && !existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(slot,entry)));
     const valid=parsePlanner(JSON.stringify(available.map(slot=>({...slot,id:crypto.randomUUID()}))));
     if(valid.length){
       localStorage.setItem(storageKey(userId),JSON.stringify([...existing,...valid]));
@@ -59,7 +62,12 @@ function download(entries:PlannerEntry[],subjects:PlannerSubject[],name:string) 
   anchor.remove();
   window.setTimeout(()=>URL.revokeObjectURL(href),1000);
 }
-export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:string;subjects?:PlannerSubject[];initialDay?:string;todayIso?:string}) {
+export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,onToggleBusy,pausedPaths=[],examDates=[]}:{userId:string;subjects?:PlannerSubject[];initialDay?:string;todayIso?:string;busy?:boolean;onToggleBusy?:()=>void;pausedPaths?:readonly string[];examDates?:readonly string[]}) {
+  const reviewKey=storageKey(userId)+":auto-review";
+  const readReview=useCallback(()=>{
+    try{return localStorage.getItem(reviewKey)!=="off";}catch{return true;}
+  },[reviewKey]);
+  const autoReview=useSyncExternalStore(subscribe,readReview,()=>true);
   const entries=usePlannerEntries(userId);
   const [selected,setSelected]=useState(()=>initialDay ?? todayIso ?? dateKey(new Date()));
   const [month,setMonth]=useState(()=>selected.slice(0,7));
@@ -80,6 +88,19 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
   const monthName=format(month+"-01",{month:"long",year:"numeric"});
   const dateName=format(selected,{weekday:"long",day:"numeric",month:"long"});
   const visible=entries.filter(e=>view==="month"?e.date===selected:e.date.startsWith(month));
+  const { due, next:nextReview }=openSpacedReviews(entries,today);
+  function jumpToReview(entry:PlannerEntry) {
+    setView("month");setSelected(entry.date);setMonth(entry.date.slice(0,7));
+    requestAnimationFrame(()=>document.getElementById("plan-entry-"+entry.id)?.focus());
+  }
+  function changeAutoReview(enabled:boolean) {
+    try {
+      localStorage.setItem(reviewKey,enabled?"on":"off");
+      window.dispatchEvent(new Event(changed));
+      setNotice(enabled?"Automatic reviews are on.":"Automatic reviews are off. Existing reviews stayed in the plan.");
+      setError("");
+    } catch {setError("Couldn’t change automatic reviews. Check that browser storage is allowed.");}
+  }
   function newSession() {
     setDraft({id:crypto.randomUUID(),title:"",date:selected,time:"16:00",duration:45});
     setError("");
@@ -109,7 +130,9 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
   function save(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if(!draft)return;
-    const [valid]=parsePlanner(JSON.stringify([{...draft,title:draft.title.trim()}]));
+    const previous=snapshot(storageKey(userId)).find(e=>e.id===draft.id);
+    const moved=previous && (previous.date!==draft.date || previous.time!==draft.time);
+    const [valid]=parsePlanner(JSON.stringify([{...draft,title:draft.title.trim(),...(previous ? {originalDuration:previous.originalDuration??previous.duration} : {}),...(moved ? {status:previous.status==="done"||previous.status==="skipped"?previous.status:"moved",movedFrom:previous.movedFrom??previous.date} : {})}]));
     if(!valid) {setError("Enter a session name, valid date and time, and a duration from 5 to 480 minutes.");return;}
     if(persist([...snapshot(storageKey(userId)).filter(e=>e.id!==valid.id),valid],"Study session saved.")) {
       setSelected(valid.date);
@@ -117,16 +140,42 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
       setDraft(null);
     }
   }
+  function mark(entry:PlannerEntry,status:PlannerEntry["status"],needsPractice=false) {
+    const existing=snapshot(storageKey(userId));
+    const current=existing.find(e=>e.id===entry.id);
+    if(!current)return;
+    const now = new Date();
+    const review=status==="done" ? nextSpacedReview({entry:current,existing,now,id:crypto.randomUUID(),enabled:readReview(),needsPractice,busy,paused:pausedPaths.includes(current.subjectKey??""),examDates}) : null;
+    const handled=review?.status==="added" || review?.status==="complete" || review?.status==="pending";
+    const updated=existing.map(e=>e.id===entry.id?{...e,status,completedOn:status==="done"?dateKey(now):undefined,...(handled?{reviewHandled:true as const}:{})}:e);
+    const message=review?.status==="added" ? "Next review added for "+format(review.entry.date,{weekday:"short",day:"numeric",month:"short"})+" at "+review.entry.time+"."
+      : review?.status==="complete" ? "Review finished. You’ve reached the end of this review sequence."
+      : review?.status==="pending" ? "Session marked done. A review for this topic is already on your plan."
+      : review?.status==="full" ? "Session marked done. No free review slot was found near the due date."
+      : status==="done" ? "Session marked done." : status==="skipped" ? "Session skipped. Nothing was moved to another day." : "Session reopened.";
+    persist(review?.status==="added"?[...updated,review.entry]:updated,message);
+  }
+  const planSubjects=subjects.filter(s=>!pausedPaths.includes(s.key));
+  const weeklyMinutes=busy?Math.min(15,weekMinutes):weekMinutes;
   function previewWeek(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const next=draftRevisionWeek({subjects, existing:snapshot(storageKey(userId)), now:Date.now(),time:weekTime,duration:weekMinutes,limit:weekSessions});
+    const now=Date.now(), existing=snapshot(storageKey(userId));
+    const busySlots=busy?busyWeekSlots(existing, dateKey(new Date(now))):undefined;
+    const limit=busySlots?.remaining??weekSessions;
+    const next=draftRevisionWeek({subjects:planSubjects, existing:existing.filter(e=>e.status!=="skipped"), now,time:weekTime,duration:weeklyMinutes,limit,before:busySlots?.before});
     setWeekDraft(next);
-    setWeekNotice(next.length ? next.length<weekSessions ? "Some days are busy. Here are the available sessions." : "Review the suggested sessions below. Nothing has been added yet." : "No free slots at that time in the next seven days. Try a different time.");
+    setWeekNotice(next.length ? "Review the suggested sessions below. Nothing has been added yet." :
+      !planSubjects.length ? "All your saved subjects are paused this week." :
+      busySlots && !limit ? "You’ve already planned at least two sessions this week. Nothing extra was added." :
+      busy ? "No spare slot before Monday. It’s fine to leave this week as it is." :
+      "No free slots at that time in the next seven days. Try a different time.");
   }
   function addWeek() {
     if(!weekDraft?.length) return;
     const existing=snapshot(storageKey(userId)), now=Date.now();
-    if(weekDraft.some(slot=>+new Date(slot.date+"T"+slot.time)<=now || existing.some(entry=>slotsOverlap(slot,entry)))) {
+    const busySlots=busy?busyWeekSlots(existing,dateKey(new Date(now))):undefined;
+    if(weekDraft.length>(busySlots?.remaining??weekSessions)||weekDraft.some(e=>e.duration>weeklyMinutes||pausedPaths.includes(e.subjectKey??"")||Boolean(busySlots&&e.date>=busySlots.before))){setWeekDraft(null);setWeekNotice("Your week settings changed. Build a fresh preview.");return;}
+    if(weekDraft.some(slot=>+new Date(slot.date+"T"+slot.time)<=now || existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(slot,entry)))) {
       setWeekDraft(null);setWeekNotice("Your calendar changed. Build a fresh preview to avoid overlaps.");return;
     }
     const additions=weekDraft.map(slot=>({...slot,id:crypto.randomUUID()}));
@@ -140,24 +189,38 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
       <div>
         <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-secondary"><CalendarDays size={14} aria-hidden /> Study plan</p>
         <h2 id={heading} className="mt-1 text-xl font-bold text-foreground">Make time for what matters</h2>
-        <p className="mt-1 text-sm text-secondary">Schedule study sessions and add them to your own calendar.</p>
+        <p className="mt-1 text-sm text-secondary">Schedule study sessions and add them to your own calendar. {busy && "Busy week: new suggestions use up to two 15-minute slots. Existing sessions stay put."}</p>
       </div>
       <div className="flex flex-wrap gap-2">
+        {onToggleBusy && <button type="button" className={control} aria-pressed={busy} onClick={onToggleBusy}>Busy week</button>}
         {entries.length>0 && <button type="button" onClick={()=>download(entries,subjects,"elevateu-study-plan.ics")} className={control}><Download size={15} aria-hidden /> Export plan (.ics)</button>}
         <button type="button" onClick={newSession} className={primary}><Plus size={16} aria-hidden /> New session</button>
       </div>
       <p className="basis-full text-xs text-secondary">Saved in this browser. Google Calendar links and .ics files for Apple Calendar make copies, not a live sync.</p>
     </div>
+    <section className={frame+" space-y-3 p-4 sm:p-5"} aria-label="Spaced review">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div><h3 className="flex items-center gap-2 font-bold"><RefreshCw size={16} aria-hidden className="text-accent" /> Spaced review</h3>
+          <p className="mt-1 max-w-xl text-sm text-secondary">Mark a study session done and the planner adds a 10-minute recall session. The first gap is 1 day, then 3, 7, 14 and 30 days after each completed review. Choose “Needs practice” to try again sooner.</p>
+        </div>
+        <label className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={autoReview} onChange={e=>changeAutoReview(e.target.checked)} className="size-4 accent-accent" /> Add reviews automatically</label>
+      </div>
+      {(due.length>0||nextReview) && <div className="flex flex-wrap items-center gap-2">
+        {due.length>0 && <button type="button" className={control} onClick={()=>jumpToReview(due[0])}>{due.length} {due.length===1?"review":"reviews"} due</button>}
+        {nextReview && <button type="button" className={control} onClick={()=>jumpToReview(nextReview)}>Next review: {format(nextReview.date,{day:"numeric",month:"short"})} · {nextReview.time}</button>}
+      </div>}
+      <p className="text-xs text-secondary">Existing sessions stay put. Turning this off stops new reviews, not ones already on your plan.</p>
+    </section>
     <details className={frame+" px-4 sm:px-5"}>
       <summary className="flex min-h-12 cursor-pointer items-center gap-2 py-3 text-sm font-bold"><Sparkles size={17} className="text-accent" aria-hidden /> Build my revision week <ChevronRight size={16} className="ml-auto text-accent" aria-hidden /></summary>
       <div className="space-y-3 pb-4">
-        <p className="text-sm text-secondary">Spread revision across your saved subjects over the next seven days. The draft skips times already booked in this planner.</p>
+        <p className="text-sm text-secondary">{busy ? "Keep this week to two planned sessions. Suggestions are 15 minutes or less, stop on Sunday and skip subjects you’ve paused." : "Spread revision across your saved subjects over the next seven days. The draft skips times already booked in this planner."}</p>
         {subjects.length ? <>
           <form onSubmit={previewWeek} className="space-y-3">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <label className="min-w-0 space-y-1 text-sm font-medium">Preferred start<input className={input} type="time" required value={weekTime} onChange={e=>{setWeekTime(e.target.value);setWeekDraft(null);setWeekNotice("");}} /></label>
-              <label className="min-w-0 space-y-1 text-sm font-medium">Session length<select className={input} value={weekMinutes} onChange={e=>{setWeekMinutes(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[15,25,45].map(n=><option key={n} value={n}>{n} min</option>)}</select></label>
-              <label className="min-w-0 space-y-1 text-sm font-medium">Sessions<select className={input} value={weekSessions} onChange={e=>{setWeekSessions(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[2,3,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+              <label className="min-w-0 space-y-1 text-sm font-medium">Session length<select className={input} value={weeklyMinutes} disabled={busy} onChange={e=>{setWeekMinutes(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[15,25,45].map(n=><option key={n} value={n}>{n} min</option>)}</select></label>
+              {!busy && <label className="min-w-0 space-y-1 text-sm font-medium">Sessions<select className={input} value={weekSessions} onChange={e=>{setWeekSessions(Number(e.target.value));setWeekDraft(null);setWeekNotice("");}}>{[2,3,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
             </div>
             <button type="submit" className={control}>Preview week</button>
           </form>
@@ -173,7 +236,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
         </> : <Link className="hub-link" href="/hub?view=subjects#browse-qualifications">Add a subject first</Link>}
       </div>
     </details>
-    <p className="sr-only" role="status">{notice}</p>
+    <p className={notice?"text-sm font-medium text-secondary":"sr-only"} role="status">{notice}</p>
     {error&&!draft&&<p role="alert" className="text-sm text-red-400">{error}</p>}
     {draft && <form onSubmit={save} className={frame+" space-y-3 p-4 sm:p-5"} aria-labelledby={formId}>
       <div className="flex items-center justify-between">
@@ -193,6 +256,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
           <label className="min-w-0 space-y-1 text-sm font-medium">Minutes<input type="number" min={5} max={480} required className={input} value={draft.duration||""} onChange={e=>update({duration:e.target.valueAsNumber||0})} /></label>
         </div>
       </div>
+      <label className="flex min-h-10 items-center gap-2 text-sm font-medium"><input type="checkbox" className="size-4 accent-accent" checked={!draft.noReview} onChange={e=>update({noReview:e.target.checked?undefined:true})} /> Add a follow-up review when I finish</label>
       {error&&<p role="alert" className="text-sm text-red-400">{error}</p>}
       <button type="submit" className={primary}>Save session</button>
     </form>}
@@ -231,10 +295,12 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
         </div> : <ul className="mt-3 space-y-2">
           {visible.map(entry=>{
             const subject=subjects.find(s=>s.key===entry.subjectKey)?.label;
-            return <li key={entry.id} className="space-y-2 rounded-xl border border-[var(--surface-border)] p-3">
+            return <li key={entry.id} id={"plan-entry-"+entry.id} tabIndex={-1} className="space-y-2 rounded-xl border border-[var(--surface-border)] p-3">
               <div className="flex min-w-0 items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h4 className="break-words font-semibold">{entry.title}</h4>
+                  {entry.reviewStage!==undefined&&<p className="text-xs font-medium text-accent">Spaced review · Try from memory first</p>}
+                  <p className="text-xs text-secondary">{entry.status==="done"?"Done":entry.status==="skipped"?"Skipped":entry.status==="moved"?"Moved":"Planned"}{entry.movedFrom ? " · moved from "+format(entry.movedFrom,{day:"numeric",month:"short"}) : ""}</p>
                   <p className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-secondary"><Clock3 size={13} aria-hidden />{view==="agenda"&&format(entry.date,{day:"numeric",month:"short"})+" · "}{entry.time} · {entry.duration} min{subject&&" · "+subject}</p>
                 </div>
                 <div className="flex shrink-0 gap-1">
@@ -243,7 +309,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso}:{userId:st
                 </div>
               </div>
               {remove===entry.id ? <div className="flex flex-wrap items-center gap-2"><p className="basis-full text-sm">Delete this study session?</p><button className={control} type="button" onClick={()=>{if(persist(snapshot(storageKey(userId)).filter(e=>e.id!==entry.id),"Study session deleted.")){setRemove(null);if(draft?.id===entry.id)setDraft(null);}}}>Delete session</button><button className={control} type="button" onClick={()=>setRemove(null)}>Keep session</button></div> :
-                <div className="flex flex-wrap gap-2"><a className={control} target="_blank" rel="noopener noreferrer" href={googleCalendarUrl(entry,subject)}>Google Calendar <ExternalLink size={12} aria-hidden /></a><button className={control} type="button" onClick={()=>download([entry],subjects,"elevateu-study-session.ics")}>Apple / .ics <Download size={13} aria-hidden /></button></div>}
+                <div className="flex flex-wrap gap-2">{entry.status==="done"||entry.status==="skipped" ? <button className={control} type="button" onClick={()=>mark(entry,entry.movedFrom?"moved":"planned")}>Reopen</button> : <><button className={control} type="button" onClick={()=>mark(entry,"done")}>Mark done</button>{entry.reviewStage!==undefined&&autoReview&&!entry.noReview&&!entry.reviewHandled&&<button className={control} type="button" onClick={()=>mark(entry,"done",true)}>Needs practice</button>}<button className={control} type="button" onClick={()=>mark(entry,"skipped")}>Skip</button><button className={control} type="button" onClick={()=>{setDraft(entry);setError("");setRemove(null);}}>Move</button></>}{entry.status!=="done"&&entry.status!=="skipped"&&<><a className={control} target="_blank" rel="noopener noreferrer" href={googleCalendarUrl(entry,subject)}>Google Calendar <ExternalLink size={12} aria-hidden /></a><button className={control} type="button" onClick={()=>download([entry],subjects,"elevateu-study-session.ics")}>Apple / .ics <Download size={13} aria-hidden /></button></>}</div>}
             </li>;
           })}
         </ul>}

@@ -1,53 +1,42 @@
-import { Gift } from "lucide-react";
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Layers3, Play } from "lucide-react";
 import { MembershipTiers } from "@/components/memberships/MembershipTiers";
 import { isClerkConfigured } from "@/lib/clerk";
 
 export const metadata: Metadata = {
   title: "Memberships | ElevateU",
+  description: "Compare ElevateU’s Free, Novice and Master plans, from free past papers to full recorded courses.",
 };
-
-// Placeholder invite until the real ElevateU Discord server is set up.
-const DISCORD_INVITE_URL = "https://discord.gg/elevateu";
 
 export default function MembershipsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 sm:py-20">
-      <div className="text-center">
-        <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Choose your membership
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-secondary sm:text-base">
-          Start for free, or unlock more revision tools as you go. You can
-          switch or cancel anytime.
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <header className="mx-auto max-w-2xl text-center">
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">ElevateU memberships</p>
+        <h1 className="brand-underline mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Find your level of support</h1>
+        <p className="mt-4 leading-relaxed text-secondary">
+          Past papers and the Question Bank stay free. The coloured locks on subject pages tell you which account or plan a feature is intended for.
         </p>
-      </div>
-
-      <div className="mt-10">
-        <Suspense fallback={null}>
-          <MembershipTiers authEnabled={isClerkConfigured} />
-        </Suspense>
-      </div>
-
-      <div className="mx-auto mt-16 flex max-w-xl flex-col items-center rounded-3xl border border-white/10 bg-white/5 px-6 py-10 text-center">
-        <Gift className="size-8 text-accent" aria-hidden="true" />
-        <h2 className="mt-4 text-xl font-bold text-foreground">
-          Win a Free Membership?
-        </h2>
-        <p className="mt-2 max-w-sm text-sm text-secondary">
-          Join our Discord server using the link below to participate in our
-          monthly giveaways.
+        <p className="mt-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
+          Novice and Master are planned tiers. Resources roll out by subject and exam board, and a lock does not mean the resource is ready yet.
         </p>
-        <a
-          href={DISCORD_INVITE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent/90"
-        >
-          Join our Discord →
-        </a>
-      </div>
+      </header>
+
+      <div className="mt-8"><MembershipTiers authEnabled={isClerkConfigured} /></div>
+
+      <section aria-labelledby="ways-to-learn" className="mt-10">
+        <h2 id="ways-to-learn" className="text-xl font-bold">Subject Mastery or Full Course?</h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <article className="rounded-2xl border border-[var(--surface-border)] p-5">
+            <h3 className="flex items-center gap-2 font-bold"><Layers3 className="size-5 text-accent" aria-hidden="true" />Subject Mastery · Free account</h3>
+            <p className="mt-2 text-sm leading-relaxed text-secondary">Start here when the topic feels unfamiliar. Build up the essentials a step at a time, check your understanding as you go, then move on to detailed notes and exam practice.</p>
+          </article>
+          <article className="rounded-2xl border border-[var(--surface-border)] p-5">
+            <h3 className="flex items-center gap-2 font-bold"><Play className="size-5 text-accent" aria-hidden="true" />Full Course · Master</h3>
+            <p className="mt-2 text-sm leading-relaxed text-secondary">Learn it as you would in a lesson. Follow recorded teaching and worked examples, use the lesson slides, and do the accompanying worksheets.</p>
+          </article>
+        </div>
+      </section>
     </div>
   );
 }

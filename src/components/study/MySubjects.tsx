@@ -3,10 +3,14 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Bookmark, BookmarkMinus, Compass, NotebookPen, Play, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { useCourseAvailability } from "@/components/hub/courseAvailability";
+import { courseAvailabilityLabel } from "@/lib/studyCoursePicker";
 import { levelLabels, type Level } from "@/lib/subjects";
-import { studyResumeHref } from "@/lib/studyWorkspace";
+import { hasSubjectDefaultOptions, studyFormatLabels } from "@/lib/studySubjectDefaults";
+import { studyResumeHref, type StudySubject } from "@/lib/studyWorkspace";
 import { StudySubjectPicker } from "./StudySubjectPicker";
-import { toggleStudySubject, useStudy } from "./studyStorage";
+import { SubjectDefaultsDialog } from "./SubjectDefaultFields";
+import { toggleStudySubject, updateStudySubjectDefaults, useStudy } from "./studyStorage";
 
 const browseLevels = [
   ["gcse", "UK secondary qualifications"],
@@ -20,11 +24,14 @@ const browseLevels = [
   ["level-3", "Additional Level 3 qualifications"],
 ] as const satisfies readonly (readonly [Level, string])[];
 
-export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
+export function MySubjects({ embedded = false, paused = [], onPause }: { embedded?: boolean; paused?: readonly string[]; onPause?: (path:string,paused:boolean)=>boolean } = {}) {
   const { subjects, recent } = useStudy();
   const latest = recent[0];
+  const [editing, setEditing] = useState<StudySubject>();
   const [status, setStatus] = useState("");
-  const [browseLevel, setBrowseLevel] = useState<Level | null>(null);
+  const [browseLevel, setBrowseLevel] = useState<Level | "all" | null>(null);
+  const availability = useCourseAvailability(subjects);
+  const editOptions = editing && availability[editing.path]?.defaultOptions;
 
   return (
     <div className="space-y-9 sm:space-y-11">
@@ -85,12 +92,19 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
                     <div className="min-w-0">
                       <Link href={s.path} className="break-words font-bold hover:text-accent hover:underline">{s.name}</Link>
                       <p className="mt-1 text-sm text-secondary">{s.level} · {s.board}</p>
+                      <p className="mt-2 text-xs text-secondary">{courseAvailabilityLabel(availability[s.path])}</p>
+                      {s.defaults && <p className="mt-1 text-xs font-semibold text-secondary">
+                        Starts with {[s.defaults.tier, s.defaults.format && studyFormatLabels[s.defaults.format]].filter(Boolean).join(" · ")}
+                      </p>}
                     </div>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 border-t border-[var(--surface-border)] pt-1">
                     <Link className="inline-flex min-h-11 items-center gap-1.5 break-words text-sm font-semibold text-accent hover:underline" href={studyResumeHref(s, previous)}>
                       {previous ? "Resume " + previous.label : "Open subject"} <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                     </Link>
+                    {hasSubjectDefaultOptions(availability[s.path]?.defaultOptions) && <button type="button" aria-label={"Edit defaults for " + s.name} aria-haspopup="dialog"
+                      onClick={() => setEditing(s)} className="min-h-11 rounded-lg px-2 text-xs font-semibold text-accent hover:underline">Edit defaults</button>}
+                    {onPause && <button type="button" className="min-h-11 px-2 text-xs font-semibold" aria-pressed={paused.includes(s.path)} onClick={()=>setStatus(onPause(s.path,!paused.includes(s.path))?(paused.includes(s.path)?s.name+" is back in this week’s suggestions.":s.name+" paused until next week. Your history stays saved."):"Couldn’t save this change in the browser.")}>{paused.includes(s.path)?"Resume this week":"Not this week"}</button>}
                     <button type="button" aria-label={"Unpin " + s.name} className="flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground"
                       onClick={() => setStatus(toggleStudySubject(s) ? s.name + " unpinned." : "This browser couldn’t save that change.")}>
                       <BookmarkMinus aria-hidden="true" className="size-4" /> Unpin
@@ -117,6 +131,7 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
           <Compass className="size-5 shrink-0 text-accent" aria-hidden="true" /> Browse qualifications
         </h2>
         <p className="mt-1 text-sm text-secondary">Find your subject and exam board across all levels.</p>
+        <button type="button" aria-haspopup="dialog" onClick={() => setBrowseLevel("all")} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-accent/40 bg-accent/12 px-4 text-sm font-semibold hover:bg-accent/20">Search all qualifications <ArrowRight className="size-4" aria-hidden="true" /></button>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {browseLevels.map(([level, description]) => (
             <li key={level}>
@@ -130,9 +145,11 @@ export function MySubjects({ embedded = false }: { embedded?: boolean } = {}) {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-secondary">Looking for another subject? <Link href="/search" className="font-semibold text-accent hover:underline">Search all subjects</Link>.</p>
+        <p className="mt-4 text-sm text-secondary">Can’t find your course? <Link href="/search" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Search all subjects</Link> or <Link href="/suggestions#suggest-qualification" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">suggest a qualification</Link>.</p>
       </section>
-      {browseLevel && <StudySubjectPicker key={browseLevel} level={browseLevel} saved={subjects} onClose={() => setBrowseLevel(null)} onAdd={subject => setStatus(subject.name + " added to My Subjects.")} />}
+      {editing && editOptions && <SubjectDefaultsDialog key={editing.path} subject={editing} options={editOptions} editing onClose={() => setEditing(undefined)}
+        onSave={defaults => { const ok = updateStudySubjectDefaults(editing.path, defaults); if (ok) setStatus("Defaults updated for " + editing.name + "."); return ok; }} />}
+      {browseLevel && <StudySubjectPicker key={browseLevel} level={browseLevel === "all" ? undefined : browseLevel} saved={subjects} onClose={() => setBrowseLevel(null)} onAdd={subject => setStatus(subject.name + " added to My Subjects.")} />}
     </div>
   );
 }

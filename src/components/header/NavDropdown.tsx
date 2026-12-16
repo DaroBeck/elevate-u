@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 
 // Lets items rendered inside a dropdown close it after a selection (e.g. once
 // a subject's exam board is picked).
@@ -16,6 +16,8 @@ export function NavDropdown({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,24 +26,28 @@ export function NavDropdown({
         setOpen(false);
       }
     }
-    function onEscape(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
-    }
     document.addEventListener("mousedown", onClickOutside);
-    document.addEventListener("keydown", onEscape);
     return () => {
       document.removeEventListener("mousedown", onClickOutside);
-      document.removeEventListener("keydown", onEscape);
     };
   }, []);
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="relative"
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+      onKeyDown={e => {
+        if (!open || e.key !== "Escape" || e.defaultPrevented) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(false);
+        trigger.current?.focus();
+      }}>
       <button
+        ref={trigger}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-haspopup="true"
+        aria-controls={open ? panelId : undefined}
         className="flex items-center gap-1 rounded-md px-2 py-2 text-sm font-semibold tracking-wide text-foreground/90 hover:text-accent transition-colors whitespace-nowrap"
       >
         {label}
@@ -51,7 +57,7 @@ export function NavDropdown({
         />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-40 mt-1 min-w-56 rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40">
+        <div id={panelId} className="absolute left-0 top-full z-40 mt-1 min-w-56 rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40">
           <NavDropdownCloseContext.Provider value={() => setOpen(false)}>
             {children}
           </NavDropdownCloseContext.Provider>

@@ -1,249 +1,120 @@
 "use client";
 
 import { useUser } from "@clerk/nextjs";
-import { Check, Crown, Sparkles } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useState, useTransition } from "react";
-import { createCheckoutSession } from "@/app/memberships/actions";
-import { parseMembershipTier, TIER_RANK, type MembershipTier } from "@/lib/membership";
+import { useState } from "react";
+import { AccessBadge } from "@/components/subjects/AccessBadge";
+import { membershipPrices, resourceAccessMetals, type ResourceAccess } from "@/lib/resourceAccess";
+import { parseMembershipTier, type MembershipTier } from "@/lib/membership";
 
-type Tier = {
-  slug: "free" | "novice" | "master";
-  name: string;
-  icon: LucideIcon;
-  monthlyPrice: number;
-  yearlyPrice: number;
-  perks: string[];
-  highlight?: boolean;
-};
-
-const tiers: Tier[] = [
+const plans = [
   {
-    slug: "free",
+    tier: "free",
     name: "Free",
-    icon: Sparkles,
-    monthlyPrice: 0,
-    yearlyPrice: 0,
-    perks: [
-      "A single topic's notes (non-downloadable) across 3 different subjects",
-      "IP-limited after your free allowance, to keep the free tier fair for everyone",
-      "Past papers",
-      "Question bank: every past paper question by topic, with mark schemes",
-      "Student Hub: progress, weakest topics and retries",
-      "Subject Mastery",
+    access: "account",
+    border: "border-orange-400/35",
+    summary: "Get familiar with a topic and start practising.",
+    features: [
+      { title: "Public resources", detail: "Past papers, mark schemes, specifications, grade boundaries, the past-paper Question Bank and samples of published revision notes. No account needed." },
+      { title: "Subject Mastery", detail: "Short guided steps and quick checks to build confidence with the basics before studying in depth." },
+      { title: "Your Study Hub", detail: "My Subjects, study planning, exam dates, timers, saved questions and retries. Core tools work without an account." },
     ],
   },
   {
-    slug: "novice",
+    tier: "novice",
     name: "Novice",
-    icon: Check,
-    monthlyPrice: 6,
-    yearlyPrice: 60,
-    highlight: true,
-    perks: [
-      "Subject Mastery",
-      "All revision notes (non-downloadable)",
-      "Flashcards (on website)",
-      "Topical questions",
-      "Past papers and the question bank",
-      "Mindmaps",
-      "Solved papers and model answers",
+    access: "novice",
+    border: "border-slate-400/45",
+    summary: "Revise in depth and put what you know into practice.",
+    features: [
+      { title: "Full revision notes and mind maps", detail: "Detailed explanations and visual summaries for supported courses, on the website." },
+      { title: "Topic Practice", detail: "Original exam-style questions and explanations. Real past-paper questions stay free in the Question Bank." },
+      { title: "ElevateU flashcards", detail: "Study on-site with planned spaced repetition, custom decks and extra practice for cards you struggle with." },
     ],
   },
   {
-    slug: "master",
+    tier: "master",
     name: "Master",
-    icon: Crown,
-    monthlyPrice: 10,
-    yearlyPrice: 100,
-    perks: [
-      "Subject Mastery",
-      "All revision notes (downloadable)",
-      "Flashcards (on website or Anki download)",
-      "Topical questions",
-      "Past papers and the question bank",
-      "Mindmaps",
-      "Solved papers and model answers",
+    access: "master",
+    border: "border-amber-400/45",
+    summary: "Take the full course and prepare under exam conditions.",
+    features: [
+      { title: "Full Course", detail: "Classroom-style recorded lessons, lesson slides, worksheets and worked examples." },
+      { title: "Mock papers and full walkthroughs", detail: "Original timed mocks and step-by-step model answers that explain where marks are earned." },
+      { title: "Downloads and flashcard export", detail: "Printable revision notes, Anki decks and import-ready flashcard files for Quizlet." },
     ],
   },
-];
+] as const satisfies readonly {
+  tier: MembershipTier;
+  name: string;
+  access: Exclude<ResourceAccess, "public">;
+  border: string;
+  summary: string;
+  features: readonly { title: string; detail: string }[];
+}[];
 
-// Auth state comes from the server (authEnabled) so we only touch Clerk's
-// useUser hook when a ClerkProvider is actually mounted.
+// Only call the Clerk hook when the app actually has a provider.
 export function MembershipTiers({ authEnabled }: { authEnabled: boolean }) {
-  return authEnabled ? (
-    <AuthedMembershipTiers />
-  ) : (
-    <MembershipTiersUI signedIn={false} currentTier="free" />
-  );
+  return authEnabled ? <AccountPlans /> : <MembershipPlanCards authEnabled={false} />;
 }
 
-function AuthedMembershipTiers() {
+function AccountPlans() {
   const { isLoaded, isSignedIn, user } = useUser();
-  return (
-    <MembershipTiersUI
-      signedIn={isLoaded && Boolean(isSignedIn)}
-      currentTier={parseMembershipTier(user?.publicMetadata?.membership)}
-    />
-  );
+  const currentTier = isLoaded && isSignedIn ? parseMembershipTier(user?.publicMetadata?.membership) : undefined;
+  return <MembershipPlanCards authEnabled currentTier={currentTier} />;
 }
 
-function MembershipTiersUI({
-  signedIn,
-  currentTier,
-}: {
-  signedIn: boolean;
-  currentTier: MembershipTier;
-}) {
+export function MembershipPlanCards({ authEnabled, currentTier }: { authEnabled: boolean; currentTier?: MembershipTier }) {
   const [yearly, setYearly] = useState(false);
-  const params = useSearchParams();
-  const [pending, startTransition] = useTransition();
-  const [notice, setNotice] = useState("");
-  const [pickPrompt, setPickPrompt] = useState(false);
-
-  const checkoutStatus = params.get("checkout");
-
-  function startCheckout(slug: "novice" | "master") {
-    setNotice("");
-    startTransition(async () => {
-      const res = await createCheckoutSession({ tier: slug, yearly });
-      if (res.ok && res.url) window.location.href = res.url;
-      else setNotice(res.message ?? "Couldn't start checkout.");
-    });
-  }
-
   return (
-    <div>
-      {checkoutStatus === "success" && (
-        <p className="mb-6 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-center text-sm text-foreground">
-          Payment received — your membership will activate in a moment. Refresh
-          if it doesn&apos;t appear.
-        </p>
-      )}
-      {checkoutStatus === "canceled" && (
-        <p className="mb-6 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-center text-sm text-secondary">
-          Checkout canceled — no charge was made.
-        </p>
-      )}
-      {notice && (
-        <p className="mb-6 rounded-xl border border-gold/30 bg-gold/5 px-4 py-3 text-center text-sm text-secondary">
-          {notice}
-        </p>
-      )}
-      {pickPrompt && (
-        <p className="mb-6 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-center text-sm text-secondary">
-          You&apos;re on the Free plan. Choose{" "}
-          <span className="font-semibold text-foreground">Novice</span> or{" "}
-          <span className="font-semibold text-foreground">Master</span> below to
-          unlock everything.
-        </p>
-      )}
-      <div className="flex items-center justify-center gap-3">
-        <span
-          className={`text-sm font-semibold ${!yearly ? "text-foreground" : "text-secondary"}`}
-        >
+    <>
+      <div role="group" aria-label="Price period" className="mx-auto flex w-fit gap-1 rounded-full border border-[var(--surface-border)] bg-[var(--surface)] p-1">
+        <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}
+          className="min-h-11 rounded-full px-5 text-sm font-semibold text-secondary aria-pressed:bg-accent/15 aria-pressed:text-foreground">
           Monthly
-        </span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={yearly}
-          aria-label="Toggle yearly pricing"
-          onClick={() => setYearly((v) => !v)}
-          className="relative h-7 w-12 shrink-0 rounded-full bg-white/10 transition-colors"
-        >
-          <span
-            className={`absolute left-0 top-1 size-5 rounded-full bg-accent transition-transform ${
-              yearly ? "translate-x-6" : "translate-x-1"
-            }`}
-          />
         </button>
-        <span
-          className={`text-sm font-semibold ${yearly ? "text-foreground" : "text-secondary"}`}
-        >
+        <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}
+          className="min-h-11 rounded-full px-5 text-sm font-semibold text-secondary aria-pressed:bg-accent/15 aria-pressed:text-foreground">
           Yearly
-        </span>
+        </button>
       </div>
-
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
-        {tiers.map((tier) => {
-          const { slug, name, icon: Icon, perks, highlight } = tier;
-          const price = yearly ? tier.yearlyPrice : tier.monthlyPrice;
-          const isCurrent = signedIn && currentTier === slug;
-          const btnClass = `mt-8 inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-colors disabled:opacity-60 ${
-            highlight
-              ? "bg-accent text-white hover:bg-accent/90"
-              : "border border-white/30 text-foreground hover:bg-white/10"
-          }`;
+      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+        {plans.map(plan => {
+          const price = membershipPrices[plan.tier][yearly ? "yearly" : "monthly"];
+          const paid = plan.tier !== "free";
           return (
-            <div
-              key={slug}
-              className={`flex flex-col rounded-3xl border p-6 ${
-                highlight ? "border-accent/60 bg-primary-light" : "border-white/10 bg-white/5"
-              }`}
-            >
-              <Icon className="size-8 text-accent" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-bold text-foreground">{name}</h3>
-
-              <p className="mt-2">
-                <span className="text-3xl font-bold text-foreground">
-                  {price === 0 ? "£0" : `£${price}`}
-                </span>
-                <span className="text-sm text-secondary">
-                  {price === 0 ? "" : yearly ? " / year" : " / month"}
-                </span>
+            <section key={plan.tier} aria-labelledby={"plan-" + plan.tier}
+              className={"flex min-w-0 flex-col rounded-3xl border bg-[var(--surface)] p-5 sm:p-6 " + plan.border}>
+              <div><AccessBadge access={plan.access}
+                label={resourceAccessMetals[plan.access] + " · " + (plan.tier === "free" ? "Free account" : plan.name)} /></div>
+              <h2 id={"plan-" + plan.tier} className="mt-2 text-2xl font-bold">{plan.name}</h2>
+              <p className="mt-1 min-h-12 text-sm text-secondary">{plan.summary}</p>
+              <p aria-live="polite" className="mt-2">
+                <span className="text-3xl font-extrabold tabular-nums">£{price}</span>
+                {paid && <span className="ml-1 text-sm text-secondary">/ {yearly ? "year" : "month"}</span>}
               </p>
-
-              <ul className="mt-6 flex flex-1 flex-col gap-3">
-                {perks.map((perk) => (
-                  <li key={perk} className="flex items-start gap-2 text-sm text-secondary">
+              <p className="mt-2 text-xs font-semibold text-secondary">
+                {plan.tier === "free" ? "No subscription required" : plan.tier === "novice" ? "Everything in Free, plus:" : "Everything in Novice, plus:"}
+              </p>
+              <ul className="mt-4 flex-1 space-y-4 border-t border-[var(--surface-border)] pt-4">
+                {plan.features.map(feature => (
+                  <li key={feature.title} className="flex items-start gap-2 text-sm">
                     <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-                    <span>{perk}</span>
+                    <span><strong className="block">{feature.title}</strong><span className="mt-0.5 block leading-relaxed text-secondary">{feature.detail}</span></span>
                   </li>
                 ))}
               </ul>
-
-              {isCurrent ? (
-                <span className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full border border-accent/40 px-6 py-3 text-sm font-semibold text-accent">
-                  Your current plan
-                </span>
-              ) : slug === "free" ? (
-                signedIn ? (
-                  <button type="button" onClick={() => setPickPrompt(true)} className={btnClass}>
-                    Choose a plan
-                  </button>
-                ) : (
-                  <Link href="/sign-up" className={btnClass}>
-                    Sign up free
-                  </Link>
-                )
-              ) : signedIn ? (
-                <button
-                  type="button"
-                  disabled={pending}
-                  onClick={() => startCheckout(slug)}
-                  className={btnClass}
-                >
-                  {pending
-                    ? "Redirecting…"
-                    : TIER_RANK[currentTier] > TIER_RANK[slug]
-                      ? `Switch to ${name}`
-                      : `Upgrade to ${name}`}
-                </button>
-              ) : (
-                <Link
-                  href={`/sign-up?redirect_url=${encodeURIComponent("/memberships")}`}
-                  className={btnClass}
-                >
-                  Continue with {name}
-                </Link>
-              )}
-            </div>
+              {currentTier === plan.tier ? <p className="mt-6 text-center text-sm font-semibold text-accent">Your current plan</p>
+                : paid ? <p className="mt-6 rounded-xl border border-[var(--surface-border)] px-4 py-3 text-center text-sm font-semibold text-secondary">Planned tier · not on sale</p>
+                : <Link href={authEnabled && !currentTier ? "/sign-up" : "/hub"}
+                    className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent/15 px-3 text-sm font-semibold text-foreground hover:bg-accent/25">
+                    {authEnabled && !currentTier ? "Create a free account" : "Explore the Student Hub"}<ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>}
+            </section>
           );
         })}
       </div>
-    </div>
+    </>
   );
 }

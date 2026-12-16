@@ -3,8 +3,12 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
-import { mistakeIsDue, type Mistake } from "@/lib/studyWorkspace";
+import { DAY, mistakeIsDue, type Mistake } from "@/lib/studyWorkspace";
 import { addStudyMistake, removeStudyMistake, reviewStudyMistake, useStudy } from "./studyStorage";
+
+import { buildSavedRevision, exactBankItem } from "@/lib/savedRevision";
+import { useQuestionScores } from "@/components/topical/questionScores";
+import { updateSavedQuestionRefs, useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
 
 export type MistakeSource = Pick<Mistake, "title" | "subject" | "href" | "paperUrl"> & { question?: string };
 export function MistakeForm({ source, onSaved }: { source?: MistakeSource; onSaved?: () => void }) {
@@ -51,50 +55,67 @@ export function MistakeForm({ source, onSaved }: { source?: MistakeSource; onSav
   );
 }
 
-export function MistakeBank({initialReview}:{initialReview?:string}={}) {
+const views = [
+  ["all", "All"], ["saved", "Saved"], ["retry", "Needs retry"], ["retried", "Retried"],
+] as const;
+type ReviewFilter = typeof views[number][0];
+
+export function MistakeBank({initialReview, initialFilter = "all"}:{initialReview?:string; initialFilter?:ReviewFilter}={}) {
   const { mistakes } = useStudy();
-  const [review,setReview]=useState(initialReview);
-  const [filter, setFilter] = useState<"all" | "due">("all");
+  const bookmarks = useSavedQuestionRefs();
+  const scores = useQuestionScores();
+  const [review,setReview] = useState(initialReview);
+  const [filter, setFilter] = useState<ReviewFilter>(initialFilter);
   const [now, setNow] = useState(() => Date.now());
   const [status, setStatus] = useState("");
-  const due = mistakes.filter(m => mistakeIsDue(m, now)).length;
-  const shown = mistakes
-    .filter(m => (!review || m.id===review) && (filter === "all" || mistakeIsDue(m, now)))
-    .sort((a, b) => Number(mistakeIsDue(b, now)) - Number(mistakeIsDue(a, now)) || a.dueAt - b.dueAt || b.createdAt - a.createdAt);
+  const rows = buildSavedRevision(bookmarks, scores, mistakes, now);
+  const shown = rows.filter(row => review ? row.mistakes.some(m => m.id === review) :
+    filter === "all" || row.state === filter || (filter === "saved" && row.bookmark));
   return (
     <div className="mt-7 space-y-7">
       <details className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
         <summary className="min-h-9 cursor-pointer font-semibold">Add a mistake</summary>
-        <div className="mt-3"><MistakeForm onSaved={() => { setNow(Date.now()); setReview(undefined); setFilter("all"); }} /></div>
+        <div className="mt-3"><MistakeForm onSaved={() => { setNow(Date.now()); setReview(undefined); setFilter("retry"); }} /></div>
       </details>
       <section aria-labelledby="mistake-list">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="mistake-list" className="text-lg font-bold">{review?"Selected retry":"Your mistakes"}</h2>
-          <div className="flex gap-2 text-sm" role="group" aria-label="Filter mistakes">
-            <button type="button" aria-pressed={filter === "all"} className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 aria-pressed:bg-accent/15" onClick={() => { setNow(Date.now()); setReview(undefined); setFilter("all"); }}>All ({mistakes.length})</button>
-            <button type="button" aria-pressed={filter === "due"} className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 aria-pressed:bg-accent/15" onClick={() => { setNow(Date.now()); setReview(undefined); setFilter("due"); }}>Due ({due})</button>
+          <h2 id="mistake-list" className="text-lg font-bold">{review ? "Selected retry" : "Your questions"}</h2>
+          <div className="flex flex-wrap gap-2 text-sm" role="group" aria-label="Filter your questions">
+            {views.map(([id,label]) => <button key={id} type="button" aria-pressed={!review && filter === id}
+              className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 aria-pressed:bg-accent/15"
+              onClick={() => { setNow(Date.now()); setReview(undefined); setFilter(id); }}>{label} ({rows.filter(row => id === "all" || row.state === id || (id === "saved" && row.bookmark)).length})</button>)}
           </div>
         </div>
         <p className="mt-2 text-sm text-secondary" aria-live="polite">{status}</p>
-        {!shown.length && <p className="mt-3 rounded-xl border border-[var(--surface-border)] p-4 text-sm text-secondary">{review ? "This retry is no longer saved. Choose All to see the rest." : filter === "due" ? "Nothing due right now." : "Nothing saved yet. Add a mistake here or save one directly from a past paper."}</p>}
+        {!shown.length && <p className="mt-3 rounded-xl border border-[var(--surface-border)] p-4 text-sm text-secondary">{review ? "This retry is no longer saved. Choose All to see the rest." : "No questions in this view yet. Bookmark a question or add one to retry."}</p>}
         <ul className="mt-3 space-y-3">
-          {shown.map(m => (
-            <li key={m.id} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
+          {shown.map(row => {
+            const m = row.mistakes[0];
+            const next = m && !mistakeIsDue(m, now) ? new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(m.dueAt) : undefined;
+            function move(reviewed: boolean) {
+              const ok = m ? reviewStudyMistake(m.id, reviewed) : row.href && addStudyMistake({
+                title: row.title, subject: row.subject, question: "", notes: "", href: row.href,
+              }, Date.now() + DAY * (reviewed ? 3 : 1), reviewed);
+              setStatus(ok ? (reviewed ? "Marked as retried. Review again in three days." : "Moved to tomorrow.") : "This browser couldn’t update the retry.");
+              setNow(Date.now());
+            }
+            return <li key={row.key} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-semibold">{m.title}</h3>
-                <span className="text-xs font-medium text-secondary">{mistakeIsDue(m, now) ? "Due now" : "Review " + new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(m.dueAt)}</span>
+                <h3 className="break-all font-semibold">{row.title}</h3>
+                <span className="text-xs font-medium text-secondary">{views.find(([id]) => id === row.state)?.[1]}{next ? " · Review " + next : m ? " · Due now" : ""}</span>
               </div>
-              {(m.subject || m.question) && <p className="mt-1 text-sm text-secondary">{[m.subject, m.question && "Question " + m.question].filter(Boolean).join(" · ")}</p>}
-              {m.notes && <p className="mt-2 whitespace-pre-wrap break-words text-sm">{m.notes}</p>}
+              {(row.subject || m?.question || row.score) && <p className="mt-1 text-sm text-secondary">{[row.subject, m?.question && "Question " + m.question, row.score && row.score.awarded + "/" + row.score.max + " marks recorded"].filter(Boolean).join(" · ")}</p>}
+              {row.notes.map(note => <p key={note} className="mt-2 whitespace-pre-wrap break-words text-sm">{note}</p>)}
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
-                {m.paperUrl && <a href={m.paperUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1 text-accent hover:underline">Open question paper <ArrowUpRight aria-hidden="true" className="size-3.5" /></a>}
-                {m.href && <Link href={m.href} className="inline-flex min-h-10 items-center text-accent hover:underline">Back to archive</Link>}
-                <button type="button" className="min-h-10 text-accent hover:underline" onClick={() => { setStatus(reviewStudyMistake(m.id, true) ? "Practised. Review again in three days." : "This browser couldn’t save the review."); setNow(Date.now()); }}>Mark practised</button>
-                <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => { setStatus(reviewStudyMistake(m.id, false) ? "Moved to tomorrow." : "This browser couldn’t save the review."); setNow(Date.now()); }}>Retry tomorrow</button>
-                <button type="button" aria-label={"Remove " + m.title} className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(removeStudyMistake(m.id) ? "Mistake removed." : "This browser couldn’t remove the mistake.")}>Remove</button>
+                {row.href && <Link href={row.href} className="inline-flex min-h-10 items-center text-accent hover:underline">{exactBankItem(row.href) ? "Open exact question" : "Open paper or archive"}</Link>}
+                {m?.paperUrl && <a href={m.paperUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1 text-accent hover:underline">Open question paper <ArrowUpRight aria-hidden="true" className="size-3.5" /></a>}
+                {(m || row.href) && <><button type="button" className="min-h-10 text-accent hover:underline" onClick={() => move(true)}>Mark retried</button>
+                <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => move(false)}>Retry tomorrow</button></>}
+                {row.bookmark && <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(updateSavedQuestionRefs([row.bookmark!], false) ? "Bookmark removed." : "This browser couldn’t remove the bookmark.")}>Remove bookmark</button>}
+                {m && <button type="button" aria-label={"Remove retry for " + m.title} className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(row.mistakes.map(entry => removeStudyMistake(entry.id)).every(Boolean) ? "Retry removed." : "This browser couldn’t remove the retry.")}>Remove retry</button>}
               </div>
-            </li>
-          ))}
+            </li>;
+          })}
         </ul>
       </section>
     </div>

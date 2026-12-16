@@ -3,7 +3,6 @@
 import { Prisma } from "@prisma/client";
 import { currentUser } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
-import { parseBlocks } from "@/lib/contentOverview";
 import { parseCourseTopics } from "@/lib/course";
 import {
   feedbackFor,
@@ -431,63 +430,6 @@ export async function createGradeBoundary(
 
 // --- Content Overview: a rich HTML embed (text/images/…) authored by staff
 // and toggled open on the subject page. One per level/subject/board. ---
-
-export async function saveContentOverview(
-  formData: FormData,
-): Promise<ActionResult> {
-  const role = await getStaffRole();
-  if (!can(role, "edit")) {
-    return {
-      ok: false,
-      message: "You don't have permission to edit the content overview.",
-    };
-  }
-  if (!isDatabaseConfigured) {
-    return {
-      ok: false,
-      message: "Connect a database (set DATABASE_URL) to save content.",
-    };
-  }
-
-  const level = String(formData.get("level") ?? "").trim();
-  const subjectSlug = String(formData.get("subjectSlug") ?? "").trim();
-  const boardCode = String(formData.get("boardCode") ?? "").trim();
-  if (!level || !subjectSlug || !boardCode) {
-    return { ok: false, message: "Pick a level, subject and board first." };
-  }
-  // Structured blocks, sent as a JSON string; validated/normalised here.
-  let blocks: Prisma.InputJsonValue;
-  try {
-    blocks = parseBlocks(
-      JSON.parse(String(formData.get("blocks") ?? "[]")),
-    ) as unknown as Prisma.InputJsonValue;
-  } catch {
-    return { ok: false, message: "Couldn't read the content — please retry." };
-  }
-
-  const user = await currentUser();
-  try {
-    await prisma.contentOverview.upsert({
-      where: {
-        level_subjectSlug_boardCode: { level, subjectSlug, boardCode },
-      },
-      update: { blocks, updatedBy: user?.id ?? null },
-      create: {
-        level,
-        subjectSlug,
-        boardCode,
-        blocks,
-        updatedBy: user?.id ?? null,
-      },
-    });
-  } catch (error) {
-    return { ok: false, message: describeSaveError(error) };
-  }
-
-  revalidatePath(`/${level}/${subjectSlug}/${boardCode}`);
-  revalidatePath("/staff/content-overview");
-  return { ok: true, message: "Content overview saved." };
-}
 
 // Uploads an image for use inside a content overview and returns its URL so the
 // editor can drop an <img> tag in. Any image type is accepted.

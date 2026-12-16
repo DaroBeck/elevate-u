@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Clock3, Pencil, Plus, X } from "lucide-react";
 import { useCallback, useState, useSyncExternalStore, type FormEvent } from "react";
 import data from "@/lib/examRunway2027.json";
-import { cleanExam, emptyRunway, examDaysLeft, examPrep, finalWeek, mergeRunway, nominalBoardTime, parseRunway, type BoardExam, type Exam, type Runway } from "@/lib/examRunway";
+import { cleanExam, emptyRunway, examDaysLeft, examPrep, finalWeek, mergeRunway, nominalBoardTime, parseRunway, restoreBoardExam, runwayOrigin, type BoardExam, type Exam, type Runway } from "@/lib/examRunway";
 import { dayAt } from "@/lib/studyPlanner";
 import { slotsOverlap } from "@/lib/revisionGuide";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -43,6 +43,7 @@ function update(userId:string, transform:(state:Runway)=>Runway) {
 }
 const headingDate=(date:string)=>dayAt(date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
 const countdown=(days:number)=>days===0?"Today":days===1?"Tomorrow":`In ${days} days`;
+const originLabel={board:"Official board timetable",adjusted:"School / personal adjustment",manual:"Manual entry"};
 type Matched = ReturnType<typeof mergeRunway>[number];
 function dateAndTime({exam,official}:Matched) {
   if(exam.time)return `${headingDate(exam.date)} · ${exam.time}${official?" (your time)":""}`;
@@ -82,6 +83,9 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
   const unmatched=subjects.filter(s=>!available.some(row=>row.subjectPath===s.path));
   const hiddenCount=available.filter(r=>state.hidden.includes(r.id)).length;
   const next=upcoming[0];
+  const optionalSubjects=subjects.map(subject=>({
+    subject, choices:optional.filter(row=>row.subjectPath===subject.path),
+  })).filter(group=>group.choices.length>0);
   function write(transform:(before:Runway)=>Runway, success=""){
     const ok=update(userId,transform);setMessage(ok?success:"Couldn’t save this change in this browser.");return ok;
   }
@@ -114,6 +118,7 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
   }
   function examCard(match:Matched) {
     const {exam,official}=match;
+    const origin=runwayOrigin(match);
     const boardSubject=subjects.find(s=>s.path===exam.subjectPath);
     const priority=nextTopic(official,state.confidence)?.[1];
     const prep=editingPlan===exam.id?finalWeek(exam,today,prepTime,priority):[];
@@ -121,11 +126,11 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
     return <li key={exam.id} className={section}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-accent">{official?"Board timetable · May/June 2027":"Manual entry"}{boardSubject?` · ${boardSubject.level} · ${boardSubject.board}`:""}</p>
+          <p className="text-xs font-semibold text-accent">{originLabel[origin]}{boardSubject?` · ${boardSubject.level} · ${boardSubject.board}`:""}</p>
           <h3 className="mt-1 break-words text-lg font-bold">{exam.title}</h3>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary"><Clock3 className="size-4 shrink-0" aria-hidden="true" />{dateAndTime(match)}</p>
           {official && <p className="mt-1 text-xs text-secondary">{official.codes.join(" / ")} · <a className="font-semibold text-accent underline" href={sources[official.source]} target="_blank" rel="noopener noreferrer">Official timetable</a></p>}
-          {official && exam.date!==official.date && <p className="mt-1 text-xs text-secondary">Your date differs from the published date ({headingDate(official.date)}).</p>}
+          {official && origin==="adjusted" && <p className="mt-1 text-xs text-secondary">Published: {dateAndTime({exam:{...exam,date:official.date,time:undefined},official})}. Your adjustment is used in the countdown and calendar.</p>}
         </div>
         <button className="hub-soft" type="button" onClick={()=>startForm(match)} aria-label={`Edit ${exam.title}`}><Pencil className="size-4" aria-hidden="true" /> Edit</button>
       </div>
@@ -165,7 +170,24 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
     <header className="hub-hero">
       <p className="text-xs font-bold uppercase tracking-wider text-brain">Your exam timetable</p>
       <h2 className="mt-1 text-3xl font-extrabold">Exam Runway</h2>
-      {next ? <p className="mt-2 break-words text-sm text-secondary"><strong className="mr-2 text-foreground">{countdown(examDaysLeft(next.exam.date,today))}</strong>{next.exam.title} · {dateAndTime(next)}</p> : <p className="mt-2 text-sm text-secondary">See what’s coming up, tick off each paper’s preparation, and make a final-week plan.</p>}
+      {state.auto && optionalSubjects.length>0 && <section aria-labelledby="runway-optional" className="mt-3 rounded-xl border border-[var(--surface-border)] bg-primary-light p-3">
+        <h3 id="runway-optional" className="text-sm font-bold">Choose your optional papers</h3>
+        <p className="mt-1 text-xs text-secondary">Check the modules on your school timetable. Until selected, optional papers won’t appear in your countdown or calendar. Compulsory papers stay included.</p>
+        {optionalSubjects.map(({subject,choices})=>{
+          const count=choices.filter(row=>state.selected.includes(row.id)&&!state.hidden.includes(row.id)).length;
+          return <fieldset key={subject.path} className="mt-2 min-w-0 border-t border-[var(--surface-border)]">
+            <legend className="py-2 text-sm font-semibold">{subject.name} · {subject.level} · {subject.board} · {count?count+" selected":"Not chosen yet"}</legend>
+            <div className="grid gap-1 sm:grid-cols-2">{choices.map(o=><label key={o.id} className="flex min-h-11 cursor-pointer items-center gap-2 text-xs">
+              <input type="checkbox" className="size-4 shrink-0 accent-accent" checked={state.selected.includes(o.id)&&!state.hidden.includes(o.id)} onChange={e=>{
+                const checked=e.target.checked;
+                write(s=>({...s,selected:checked?[...new Set([...s.selected,o.id])]:s.selected.filter(x=>x!==o.id),hidden:s.hidden.filter(x=>x!==o.id)}));
+              }} />
+              <span>{o.codes.join(" / ")} · {o.title.split(" · ").at(-1)}<span className="block text-secondary">{headingDate(o.date)} · {o.session}</span></span>
+            </label>)}</div>
+          </fieldset>;
+        })}
+      </section>}
+      {next ? <p className="mt-2 break-words text-sm text-secondary"><strong className="mr-2 text-foreground">{countdown(examDaysLeft(next.exam.date,today))}</strong>{next.exam.title} · {dateAndTime(next)} <span className="block text-xs">{originLabel[runwayOrigin(next)]}</span></p> : <p className="mt-2 text-sm text-secondary">See what’s coming up, tick off each paper’s preparation, and make a final-week plan.</p>}
       <button type="button" className="hub-primary mt-3" onClick={()=>startForm()}><Plus className="size-4" aria-hidden="true" /> Add exam manually</button>
       <ExamTimetableTools entries={upcoming} />
     </header>
@@ -176,13 +198,7 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
       {hiddenCount>0 && <button className="hub-link mt-1" type="button" onClick={()=>write(s=>({...s,hidden:[]}),"Hidden board exams restored.")}>Restore hidden exams ({hiddenCount})</button>}
       {unmatched.length>0 && <details className="mt-1"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">{unmatched.length} saved {unmatched.length===1?"course has":"courses have"} no automatic dates</summary><ul className="list-disc space-y-1 pl-5 text-xs text-secondary">{unmatched.map(s=><li key={s.path}>{s.name} · {s.level} · {s.board}</li>)}</ul></details>}
       {!subjects.length && <Link className="hub-link mt-1" href="/hub?view=subjects#browse-qualifications">Add your subjects <ArrowRight className="size-4" aria-hidden="true" /></Link>}
-      {optional.length>0 && state.auto && <details className="mt-2 border-t border-[var(--surface-border)]"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">Choose your optional papers</summary>
-        <p className="text-xs text-secondary">Select only the modules on your school’s timetable.</p>
-        <div className="mt-1 grid gap-1 sm:grid-cols-2">{optional.map(o=><label key={o.id} className="flex min-h-11 items-center gap-2 text-xs">
-          <input type="checkbox" className="size-4 shrink-0 accent-accent" checked={state.selected.includes(o.id)} onChange={e=>write(s=>({...s,selected:e.target.checked?[...new Set([...s.selected,o.id])]:s.selected.filter(x=>x!==o.id),hidden:s.hidden.filter(x=>x!==o.id)}))} />
-          {o.codes[0]} · {o.title.split(" · ")[1]} · {headingDate(o.date)} {o.session}
-        </label>)}</div>
-      </details>}
+
     </section>
     <p role="status" className={message?"text-sm text-secondary":"sr-only"}>{message}</p>
     {draft && <form onSubmit={save} className={section+" space-y-3"} aria-label={draftOfficial?"Edit board exam":"Edit manual exam"}>
@@ -197,6 +213,7 @@ export function ExamRunway({userId,subjects,today,now}:{userId:string;subjects:r
         <label className="grid gap-1 text-xs font-semibold">Your actual start time (optional)<input type="time" className={input} value={draft.time??""} onChange={e=>setDraft({...draft,time:e.target.value||undefined})} /></label>
       </div>
       <div className="flex flex-wrap gap-2"><button type="submit" className="hub-primary">Save exam</button>
+        {draftOfficial && draft.detailsEdited && <button type="button" className="hub-soft" onClick={()=>{if(write(s=>restoreBoardExam(s,draft.id),"Official timetable details restored."))setDraft(null);}}>Use official date and time</button>}
         {draftOfficial ? <button type="button" className="hub-soft" onClick={()=>{if(write(s=>({...s,hidden:[...new Set([...s.hidden,draft.id])]}),"Board exam hidden. You can restore it above."))setDraft(null);}}>Hide this board exam</button> :
           state.manual.some(e=>e.id===draft.id) && <button type="button" className="hub-soft" onClick={()=>{if(window.confirm("Remove this exam from your timetable?")&&write(s=>({...s,manual:s.manual.filter(e=>e.id!==draft.id)}),"Exam removed."))setDraft(null);}}>Remove exam</button>}
       </div>

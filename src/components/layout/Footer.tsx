@@ -1,5 +1,3 @@
-import { Briefcase, Camera, MessageCircle, Music2 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { levelNav, secondaryMenu } from "@/lib/navigation";
 
@@ -8,16 +6,6 @@ const companyLinks = secondaryMenu.filter((item) =>
     item.href,
   ),
 );
-
-// Placeholder icons — lucide-react no longer ships brand/logo glyphs, so
-// these stand in for Instagram/TikTok/LinkedIn/Reddit until real brand
-// icons or account links are ready.
-const socialLinks: { label: string; href: string; icon: LucideIcon }[] = [
-  { label: "Instagram", href: "https://instagram.com", icon: Camera },
-  { label: "TikTok", href: "https://tiktok.com", icon: Music2 },
-  { label: "LinkedIn", href: "https://linkedin.com", icon: Briefcase },
-  { label: "Reddit", href: "https://reddit.com", icon: MessageCircle },
-];
 
 export function Footer() {
   return (
@@ -67,33 +55,17 @@ export function Footer() {
           <p className="font-semibold text-diploma">Legal</p>
           <ul className="mt-3 flex flex-col gap-2">
             <li>
-              <Link href="/legal" className="text-secondary hover:text-foreground">
+              <Link href="/privacy" className="text-secondary hover:text-foreground">
                 Privacy Policy
               </Link>
             </li>
             <li>
-              <Link href="/legal" className="text-secondary hover:text-foreground">
+              <Link href="/terms" className="text-secondary hover:text-foreground">
                 Terms of Service
               </Link>
             </li>
           </ul>
 
-          <p className="mt-6 font-semibold text-foreground">Follow us</p>
-          <ul className="mt-3 flex gap-2">
-            {socialLinks.map(({ label, href, icon: Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex size-9 items-center justify-center rounded-full border border-white/15 text-secondary transition-colors hover:border-brain hover:text-brain"
-                >
-                  <Icon className="size-4" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 

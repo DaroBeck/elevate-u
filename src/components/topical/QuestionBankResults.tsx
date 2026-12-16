@@ -1,5 +1,6 @@
 "use client";
 
+import { readTopicRecoveryIds } from "@/lib/questionBankRoutes";
 import Link from "next/link";
 import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, ExternalLink, FileText, Play, RotateCcw, Shuffle } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -122,6 +123,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const scores = useQuestionScores();
   const [progressFilter, setProgressFilter] = useState("all");
   const { mistakes } = useStudy();
+  const [focusedId, setFocusedId] = useState<string>();
   const [savedOnly, setSavedOnly] = useState(false);
   const [status, setStatus] = useState("");
   const [mistake, setMistake] = useState<BankQuestionRef>();
@@ -137,6 +139,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const [setIds, setSetIds] = useState<string[]>([]);
   const [setOpen, setSetOpen] = useState(false);
   const [practice, setPracticeState] = useState<Practice>();
+  const [recoveryIds, setRecoveryIds] = useState<string[]>([]);
   const [stored, setStored] = useState<Practice>();
   const [size, setSize] = useState(16);
   const [limit, setLimit] = useState(PAGE);
@@ -146,7 +149,9 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const pictured = rows.some(q => q.images);
   const savedHere = rows.filter(q => saved.includes(q.id));
   const setRows = setIds.flatMap(id => rowsById.get(id) ?? []);
-  const display = matches.filter(q => {
+  const focused = focusedId ? rowsById.get(focusedId) : undefined;
+  const display = (focused ? [focused] : matches).filter(q => {
+    if (focused) return true;
     if (savedOnly && !saved.includes(q.id)) return false;
     const s = scores[q.id];
     const marked = s?.max === q.marks;
@@ -157,7 +162,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   if (order.size) display.sort((a,b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
   const groups = groupBankQuestionRefs(display, whole);
   const practising = practice ? rowsById.get(practice.ids[practice.at]) : undefined;
-  const cards = practising ? [[practising]] : groups;
+  const cards = focused ? [[focused]] : practising ? [[practising]] : groups;
   const practiceScores = practice?.ids.flatMap(id => scores[id]?.max === rowsById.get(id)?.marks && scores[id] ? [scores[id]] : []) ?? [];
   const timedRows = display.slice(0, size);
   const left = practice?.ends ? Math.max(0, practice.ends - now) : undefined;
@@ -165,7 +170,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const id = params.get("item");
-    if (id) document.getElementById(questionId(id))?.scrollIntoView({ block: "start" });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the exact linked item after hydration
+    if (id) setFocusedId(id);
     // "?progress=retry": the Student Hub's link to the questions that dropped marks.
     const progress = params.get("progress");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
@@ -179,12 +185,23 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   }, [storeKey]);
 
   useEffect(() => {
+    if (focusedId) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
+  }, [focusedId]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read URL only in the browser
+    setRecoveryIds(readTopicRecoveryIds(params, new Set(rows.map(q => q.id))));
+  }, [rows]);
+
+  useEffect(() => {
     if (!practice?.ends) return;
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, [practice?.ends]);
 
   function setPractice(next: Practice | undefined) {
+    if (next) setFocusedId(undefined);
     setPracticeState(next);
     try {
       if (next) localStorage.setItem(storeKey, JSON.stringify(next)); else localStorage.removeItem(storeKey);
@@ -215,13 +232,21 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
 
   function bookmark(parts: BankQuestionRef[], save: boolean) {
     const ok = updateSavedQuestionRefs(parts.map(q => q.id), save);
-    setStatus(ok ? (save ? "Saved to Saved questions." : "Removed from Saved questions.") : "This browser could not update your saved questions.");
+    setStatus(ok ? (save ? "Saved to Saved & retries." : "Bookmark removed.") : "This browser could not update your saved questions.");
   }
 
   const resumable = !practice && stored && stored.ids.every(id => rowsById.has(id)) ? stored : undefined;
   const clock = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
   return <section id="bank-results" aria-label="Past paper question results" className="mt-5 space-y-4">
+    {recoveryIds.length > 0 && !practice && <div className="rounded-xl border border-[var(--surface-border)] p-3">
+      <p className="text-sm font-semibold">Topic review</p>
+      <p className="text-xs text-secondary">Retry the first question, then work through any questions you haven’t marked yet.</p>
+      <button type="button" className={control} onClick={() => {
+        start(recoveryIds.flatMap(id => rowsById.get(id) ?? []));
+        setRecoveryIds([]);
+      }}>Start {recoveryIds.length === 1 ? "one-question retry" : `${recoveryIds.length}-question review`}</button>
+    </div>}
     <div className={`flex flex-wrap items-center gap-3 border-b-2 border-[var(--surface-border)] pb-3 ${styles.cards}`}>
       <h2 className="mr-1 text-2xl font-semibold" role="status">
         {whole ? plural(groups.length, "question") : pictured ? plural(display.length, "question") : `${display.length} question ${display.length===1?"part":"parts"}`}
@@ -315,10 +340,11 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     {!cards.length && <p className="rounded-lg border border-[var(--surface-border)] p-3 text-sm text-secondary">
       {savedOnly ? "No saved questions match these filters." : "No questions match these filters. Try clearing a topic or another filter."}
     </p>}
+    {focused && <button type="button" className={control} onClick={() => setFocusedId(undefined)}>Show all matching questions</button>}
     <div className="divide-y divide-[var(--surface-border)]">
       {cards.slice(0, limit).map(parts => {
         const q = parts[0];
-        const isWhole = whole && !practising;
+        const isWhole = whole && !practising && !focused;
         const number = isWhole ? q.ref.replace(/\(.*$/, "").split(".")[0] : q.ref;
         const open = answerFor.includes(q.id);
         const bookmarked = parts.every(part => saved.includes(part.id));

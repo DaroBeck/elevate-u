@@ -89,3 +89,15 @@ test("hub progress counts expiry once and leaves paused attempts incomplete", ()
   storage.save(checklistKey(archive), { [key]: { automaticAt: 300 } });
   assert.equal(subjectPaperProgress(storage, [archive], 301)[archive].completed, 1);
 });
+
+test("spoilers unlock only after a practice session finishes, not after a tick or manual score", () => {
+  const storage = memory();
+  storage.save(checklistKey(archive), { [key]: { manual: { at: 100, done: true } } });
+  assert.ok(checklistSnapshot(storage, archive, [paper], { [key]: "65" }, 200).done.has(key));
+  assert.equal(checklistSnapshot(storage, archive, [paper], { [key]: "65" }, 200).finishedSessions.size, 0);
+  storage.save(paperAttemptKey(archive, key), { startedAt: 200, endsAt: null, finishedAt: 350, answers: "", mode: "open-book" });
+  assert.ok(checklistSnapshot(storage, archive, [paper], {}, 400).finishedSessions.has(key));
+  storage.save(checklistKey(archive), { [key]: { automaticAt: 350 } });
+  storage.save(paperAttemptKey(archive, key), { startedAt: 450, endsAt: null, finishedAt: null, answers: "", mode: "open-book" });
+  assert.equal(checklistSnapshot(storage, archive, [paper], {}, 500).finishedSessions.size, 0);
+});
