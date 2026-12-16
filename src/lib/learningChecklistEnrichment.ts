@@ -1,6 +1,82 @@
 // Original mastery prompts mapped to exact IDs from the linked awarding-body outlines.
 // Existing topic keys are untouched. Add a curated skill beneath its verified parent only.
 const enrichment = {
+  "gcse/geography/edexcel-a": {
+    "[\"1ga0\",\"specification-topics\",\"1\"]": [
+      "Explain how geology influences a named UK landscape",
+      "Recognise a landform from contour and map evidence"
+    ],
+    "[\"1ga0\",\"specification-topics\",\"2\"]": [
+      "Explain how atmospheric circulation affects contrasting climates",
+      "Link a named tropical cyclone’s physical hazards to its impacts"
+    ],
+    "[\"1ga0\",\"specification-topics\",\"3\"]": [
+      "Distinguish biodiversity from ecosystem productivity",
+      "Explain how a local management decision affects a food web"
+    ],
+    "[\"1ga0\",\"specification-topics\",\"4\"]": [
+      "Infer how population changes alter a city’s land use",
+      "Compare costs and benefits of one urban regeneration scheme"
+    ],
+    "[\"1ga0\",\"specification-topics\",\"5\"]": [
+      "Explain why two development indicators may disagree",
+      "Evaluate who gains from a development strategy"
+    ],
+    "[\"1ga0\",\"specification-topics\",\"6\"]": [
+      "Explain an energy or water supply-demand mismatch",
+      "Evaluate a management scheme for your chosen resource"
+    ],
+    "[\"1ga0\",\"specification-topics\",\"7\"]": [
+      "Justify a sampling interval in your rivers or coasts enquiry",
+      "Explain how tide or recent rainfall limits your findings"
+    ],
+    "[\"1ga0\",\"specification-topics\",\"8\"]": [
+      "Explain how site choice could bias a human fieldwork result",
+      "Match a data display to your enquiry question"
+    ],
+    "[\"1ga0\",\"specification-topics\",\"9\"]": [
+      "Weigh two responses to a current UK challenge using evidence",
+      "Distinguish local and national effects of a proposed policy"
+    ]
+  },
+  "gcse/geography/edexcel-b": {
+    "[\"1gb0\",\"specification-topics\",\"1\"]": [
+      "Compare contrasting risks of one tectonic and one climatic hazard",
+      "Explain how vulnerability changes the impact of a tropical cyclone"
+    ],
+    "[\"1gb0\",\"specification-topics\",\"2\"]": [
+      "Interpret uneven development using more than one indicator",
+      "Evaluate who benefits from growth in the chosen emerging country"
+    ],
+    "[\"1gb0\",\"specification-topics\",\"3\"]": [
+      "Link migration and natural increase to the growth of a named city",
+      "Weigh the trade-offs of an urban management strategy"
+    ],
+    "[\"1gb0\",\"specification-topics\",\"4\"]": [
+      "Relate the shape of a UK landform to its physical processes",
+      "Explain why a management measure could transfer risk elsewhere"
+    ],
+    "[\"1gb0\",\"specification-topics\",\"5\"]": [
+      "Explain how a change in employment reshapes a UK place",
+      "Compare evidence of change in two parts of a UK city"
+    ],
+    "[\"1gb0\",\"specification-topics\",\"6\"]": [
+      "Justify a sampling choice for both fieldwork contexts",
+      "Explain how one methodological limit changes confidence in a conclusion"
+    ],
+    "[\"1gb0\",\"specification-topics\",\"7\"]": [
+      "Explain a link between climate and the distribution of biomes",
+      "Trace one way people depend on the biosphere"
+    ],
+    "[\"1gb0\",\"specification-topics\",\"8\"]": [
+      "Explain how a cause of deforestation creates effects at two scales",
+      "Evaluate a forest conservation approach from two perspectives"
+    ],
+    "[\"1gb0\",\"specification-topics\",\"9\"]": [
+      "Distinguish the size of energy reserves from how accessible they are",
+      "Justify an energy policy using costs and environmental trade-offs"
+    ]
+  },
   "a-level/sociology/aqa": {
     "[\"aqa-7192\",\"specification-topics\",\"3.1.1\"]": [
       "Compare how functionalists and Marxists interpret the role of schooling",
