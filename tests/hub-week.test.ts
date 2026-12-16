@@ -8,9 +8,10 @@ const row: PlannerEntry={id:"one",title:"Biology",date:"2027-05-10",time:"17:00"
 test("review separates plans, statuses and tracked time",()=>{
   assert.equal(weekStart("2027-05-16"),"2027-05-10");
   const entries:PlannerEntry[]=[{...row,status:"done"},{...row,id:"skip",status:"skipped"},{...row,id:"move",status:"moved",date:"2027-05-19",movedFrom:"2027-05-11"},{...row,id:"outside",date:"2027-05-18"}];
-  const {suggestion,...totals}=weekReview(entries,"2027-05-16",1800);
+  const {suggestion,adjustment,...totals}=weekReview(entries,"2027-05-16",1800);
   assert.deepEqual(totals,{planned:3,plannedMinutes:60,done:1,skipped:1,moved:1,loggedMinutes:30});
   assert.match(suggestion,/one tricky question/);
+  assert.equal(adjustment,"retry");
 });
 test("status persists across reload and skipped or done sessions are excluded from exports",()=>{
   const entries:PlannerEntry[]=[{...row,status:"done"},{...row,id:"skip",status:"skipped"},{...row,id:"move",status:"moved",movedFrom:"2027-05-08"}];

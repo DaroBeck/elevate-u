@@ -5,7 +5,7 @@ export type StudySubject = { path: string; name: string; level: string; board: s
 export type StudyVisit = { subject: StudySubject; href: string; label: string; at: number };
 export type Mistake = {
   id: string; title: string; subject: string; question: string; notes: string;
-  href?: string; paperUrl?: string; createdAt: number; dueAt: number; reviewedAt?: number; paperRetry?: boolean;
+  href?: string; paperUrl?: string; createdAt: number; dueAt: number; reviewedAt?: number; reviewOutcome?: "not-yet" | "got-it"; paperRetry?: boolean;
 };
 export type StudyWorkspace = { subjects: StudySubject[]; recent: StudyVisit[]; mistakes: Mistake[] };
 export const EMPTY_STUDY: StudyWorkspace = { subjects: [], recent: [], mistakes: [] };
@@ -15,7 +15,7 @@ const levelPath = "(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)
 const subjectCore = "/" + levelPath + "/[a-z0-9-]+/[a-z0-9-]+";
 const subjectPattern = new RegExp("^" + subjectCore + "$");
 const resourcePattern = new RegExp("^(" + subjectCore + ")(?:/[a-z0-9-]+)?$");
-const allowedParams = new Set(["spec", "tier", "paper", "session", "year", "variant", "qualification", "format", "sort", "view", "by", "group", "modified", "attempt", "item"]);
+const allowedParams = new Set(["spec", "tier", "paper", "session", "year", "variant", "qualification", "format", "sort", "view", "by", "group", "modified", "attempt", "item", "retryPaper"]);
 const field = (input: unknown, length: number) => typeof input === "string" ? input.trim().slice(0, length) : "";
 function positiveDate(input: unknown): input is number {
   return typeof input === "number" && Number.isFinite(input) && input >= 0;
@@ -29,7 +29,7 @@ export function studyLink(value: unknown, subjectPath?: string): string | undefi
     if (url.origin !== "https://study.local" || !match || (subjectPath && match[1] !== subjectPath)) return;
     const query = new URLSearchParams();
     for (const [key, val] of url.searchParams) {
-      if (allowedParams.has(key) && val.length <= (key === "attempt" ? 1300 : 180)) query.set(key, val);
+      if (allowedParams.has(key) && val.length <= (key === "attempt" || key === "retryPaper" ? 1300 : 180)) query.set(key, val);
     }
     return url.pathname + (query.size ? "?" + query.toString() : "");
   } catch { return undefined; }
@@ -80,7 +80,8 @@ export function parseStudy(raw: string | null): StudyWorkspace {
       if (!id || !title || !positiveDate(x?.createdAt) || !positiveDate(x?.dueAt)) continue;
       mistakes.push({ id, title, subject: field(x.subject, 120), question: field(x.question, 40), notes: field(x.notes, 800),
         href: studyLink(x.href), paperUrl: officialPaperLink(x.paperUrl), createdAt: x.createdAt, dueAt: x.dueAt,
-        reviewedAt: positiveDate(x.reviewedAt) ? x.reviewedAt : undefined, paperRetry: x.paperRetry === true ? true : undefined });
+        reviewedAt: positiveDate(x.reviewedAt) ? x.reviewedAt : undefined,
+        reviewOutcome: x.reviewOutcome === "not-yet" || x.reviewOutcome === "got-it" ? x.reviewOutcome : undefined, paperRetry: x.paperRetry === true ? true : undefined });
     }
     return { subjects, recent, mistakes };
   } catch { return EMPTY_STUDY; }

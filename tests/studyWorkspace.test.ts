@@ -38,3 +38,10 @@ test("Pearson BTEC routes are removed without losing other awards or boards", ()
   assert.ok(getExactPastPapers("level-3", "criminology", "wjec")?.papers.length);
   assert.ok(examBoardsFor("level-2", "Extended Mathematics").some(b => b.code === "edexcel"));
 });
+
+test("stored mistake outcomes retain the previous successful review and notes", () => {
+  const restored = parseStudy(JSON.stringify({mistakes:[{id:"retry-1",title:"Graphs",subject:"Biology",question:"2a",notes:"Check axes",createdAt:10,reviewedAt:20,dueAt:30,reviewOutcome:"not-yet"}]}));
+  assert.equal(restored.mistakes[0].reviewOutcome,"not-yet");
+  assert.equal(restored.mistakes[0].reviewedAt,20);
+  assert.equal(restored.mistakes[0].notes,"Check axes");
+});

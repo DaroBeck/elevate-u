@@ -1,6 +1,7 @@
 "use client";
 
 import { CircleCheck, Pause, Play, SkipForward, Square, Timer } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { durationFor, finishFocus, initialClock, parseFocusClock, pauseFocus, resumeFocus, skipRest, sprintMinutes, startFocus, timeLeft, type FocusClock } from "@/lib/focusClock";
 import { saveHubActivity } from "./hubActivityStorage";
@@ -11,7 +12,7 @@ const event="elevateu:focus-clock";
 const cache=new Map<string,{raw:string|null;legacy:string|null;clock:FocusClock}>();
 const fallback=new Map<string,FocusClock>();
 function subscribe(callback:()=>void) {
-  const onStorage=(e:StorageEvent)=>{if(!e.key||e.key.startsWith("elevateu:focus:"))callback();};
+  const onStorage=(e:StorageEvent)=>{if(!e.key||e.key.startsWith("elevateu:focus:")||e.key.startsWith("elevateu:focus-dock:"))callback();};
   window.addEventListener("storage",onStorage);
   window.addEventListener(event,callback);
   return ()=>{window.removeEventListener("storage",onStorage);window.removeEventListener(event,callback);};
@@ -51,11 +52,18 @@ export function quickFocus(userId:string,minutes:10|25|45,start=false) {
   } catch {return "unavailable";}
 }
 
-export function FocusTimer({userId}:{userId:string}) {
+export function FocusTimer({ userId, compact = false }: { userId: string; compact?: boolean }) {
   const snapshot=useCallback(()=>read(userId),[userId]);
   const clock=useSyncExternalStore(subscribe,snapshot,()=>initialClock);
   const [now,setNow]=useState(0);
   const [note,setNote]=useState("");
+  const [dismissed,setDismissed]=useState<{userId:string; runId:string}>();
+  const prefKey = "elevateu:focus-dock:v1:" + userId;
+  const compactSnapshot = useCallback(() => {
+    if (!compact) return null;
+    try { return localStorage.getItem(prefKey); } catch { return null; }
+  }, [compact, prefKey]);
+  const savedDismissedRun = useSyncExternalStore(subscribe, compactSnapshot, () => null);
   const run=clock.run;
   const finish=useCallback((id:string,at:number)=>{
     const current=read(userId);
@@ -104,6 +112,30 @@ export function FocusTimer({userId}:{userId:string}) {
   const total=run?.durationMs??durationFor(clock);
   const seconds=Math.ceil(ms/1000);
   const timerDisplay=`${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
+  if (compact) {
+    if (!run && !note) return null;
+    const collapsed = !!run && (dismissed?.userId === userId ? dismissed.runId === run.id : savedDismissedRun === run.id);
+    function toggleDock() {
+      const runId = run?.id;
+      if (!runId) { setNote(""); return; }
+      const next = collapsed ? "" : runId;
+      setDismissed({ userId, runId: next });
+      try { localStorage.setItem(prefKey, next); } catch { /* This tab still remembers the display choice. */ }
+      window.dispatchEvent(new Event(event));
+    }
+    return <section aria-label="Focus timer across the Hub" className="sticky top-[7.25rem] z-20 mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[var(--surface-border)] bg-primary-light p-1.5 shadow-sm">
+      {!collapsed && <div id="focus-dock-controls" className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 px-1">
+        <span className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold"><Timer className="size-4 shrink-0 text-accent" aria-hidden="true"/>{label}{run?.deadline===null ? " · Paused" : ""}</span>
+        {run ? <>
+          <span role="timer" aria-label={label + " time remaining"} className="font-bold tabular-nums">{timerDisplay}</span>
+          <button type="button" className="hub-soft min-h-11" onClick={active ? pause : startOrResume}>{active ? "Pause" : "Resume"}</button>
+          <Link href="/hub#focus-sprint" className="hub-link min-h-11 px-1">Full timer</Link>
+        </> : <span role="status" className="text-xs text-secondary">{note}</span>}
+      </div>}
+      <button type="button" aria-expanded={run ? !collapsed : undefined} aria-controls={run && !collapsed ? "focus-dock-controls" : undefined}
+        className="hub-soft min-h-11" onClick={toggleDock}>{run ? collapsed ? "Show focus timer" : "Hide timer" : "Dismiss"}</button>
+    </section>;
+  }
   return <section id="focus-sprint" className="hub-card scroll-mt-32 p-4 sm:p-5" aria-labelledby="focus-heading">
     <div className="flex items-center gap-2"><Timer className="size-4 text-accent" aria-hidden="true"/><h2 id="focus-heading" className="text-sm font-bold">Focus timer</h2></div>
     <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Focus mode">

@@ -18,17 +18,14 @@ export async function sendEmail({
   text: string;
   replyTo?: string;
 }): Promise<{ sent: boolean }> {
-  if (!resend) {
-    console.log(`[email not configured] Would send: "${subject}"\n${text}`);
-    return { sent: false };
-  }
+  if (!resend) return { sent: false };
 
-  await resend.emails.send({
-    from: "ElevateU <onboarding@resend.dev>",
+  const { data, error } = await resend.emails.send({
+    from: process.env.ELEVATEU_SUPPORT_FROM ?? "ElevateU <onboarding@resend.dev>",
     to: process.env.SUGGESTIONS_EMAIL!,
     subject,
     text,
     ...(replyTo ? { replyTo } : {}),
   });
-  return { sent: true };
+  return { sent: Boolean(data?.id && !error) };
 }
