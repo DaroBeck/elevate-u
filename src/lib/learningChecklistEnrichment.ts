@@ -929,6 +929,32 @@ const enrichment = {
       "Calculate the probability of a specified offspring phenotype and sex"
     ]
   },
+  "as-level/chemistry/edexcel": {
+    "[\"8ch0\",\"1\",\"1\",\"1:1.1\"]": [
+      "Calculate a weighted mean from isotope masses and percentage abundances",
+      "Recover an unknown abundance from a two-isotope relative atomic mass"
+    ],
+    "[\"8ch0\",\"1\",\"1\",\"1:1.2\"]": [
+      "Identify the first electron removed from a new shell in successive ionisation data",
+      "Explain a break in the across-period ionisation trend by comparing the subshells involved"
+    ],
+    "[\"8ch0\",\"3\",\"3\",\"3:3.1\"]": [
+      "Find an unknown oxidation number in a charged polyatomic ion",
+      "Use oxidation numbers to distinguish disproportionation from a redox change involving two elements"
+    ],
+    "[\"8ch0\",\"8\",\"8\",\"8:8.3\"]": [
+      "Construct a Hess cycle from formation data and reverse the sign of a reversed step",
+      "Check that the summed Hess steps cancel every intermediate species"
+    ],
+    "[\"8ch0\",\"9\",\"9\",\"9:9.2\"]": [
+      "Compare the fraction above the same activation energy on two labelled distributions",
+      "Explain why changing temperature does not move the activation-energy marker"
+    ],
+    "[\"8ch0\",\"10\",\"10\",\"10:10.1\"]": [
+      "Predict how forward and reverse rates initially respond to a concentration change",
+      "Distinguish restoring equal rates from restoring the original concentrations"
+    ]
+  },
   "a-level/chemistry/edexcel": {
     "[\"9ch0\",\"5\",\"5\",\"5:5.5\"]": [
       "Convert titre volumes from cm³ to dm³",
@@ -953,6 +979,46 @@ const enrichment = {
     "[\"9ch0\",\"7\",\"7~7B:2\",\"7~7B:2:7B.1\"]": [
       "Use absorption data to identify functional groups",
       "Distinguish positive evidence from a missing expected absorption"
+    ],
+    "[\"9ch0\",\"1\",\"1\",\"1:1.1\"]": [
+      "Calculate a weighted mean from isotope masses and percentage abundances",
+      "Recover an unknown abundance from a two-isotope relative atomic mass"
+    ],
+    "[\"9ch0\",\"1\",\"1\",\"1:1.2\"]": [
+      "Identify the first electron removed from a new shell in successive ionisation data",
+      "Explain a break in the across-period ionisation trend by comparing the subshells involved"
+    ],
+    "[\"9ch0\",\"3\",\"3\",\"3:3.1\"]": [
+      "Find an unknown oxidation number in a charged polyatomic ion",
+      "Use oxidation numbers to distinguish disproportionation from a redox change involving two elements"
+    ],
+    "[\"9ch0\",\"8\",\"8\",\"8:8.3\"]": [
+      "Construct a Hess cycle from formation data and reverse the sign of a reversed step",
+      "Check that the summed Hess steps cancel every intermediate species"
+    ],
+    "[\"9ch0\",\"9\",\"9\",\"9:9.2\"]": [
+      "Compare the fraction above the same activation energy on two labelled distributions",
+      "Explain why changing temperature does not move the activation-energy marker"
+    ],
+    "[\"9ch0\",\"10\",\"10\",\"10:10.1\"]": [
+      "Predict how forward and reverse rates initially respond to a concentration change",
+      "Distinguish restoring equal rates from restoring the original concentrations"
+    ],
+    "[\"9ch0\",\"11\",\"11\",\"11:11.1\"]": [
+      "Calculate each partial pressure from its mole fraction and the total pressure",
+      "Determine the units of Kp from the net power of pressure terms"
+    ],
+    "[\"9ch0\",\"12\",\"12\",\"12:12.3\"]": [
+      "Use the changed mole ratio of a buffer pair after a small addition of acid to predict the pH shift",
+      "Explain why equal dilution can leave pH nearly unchanged while reducing buffer capacity"
+    ],
+    "[\"9ch0\",\"14\",\"14\",\"14:14.2\"]": [
+      "Compare a prediction from standard potentials with observations and identify kinetic limitations",
+      "Decide which half-cell is the anode without assuming the order given in the question"
+    ],
+    "[\"9ch0\",\"16\",\"16\",\"16:16.1\"]": [
+      "Use matched pairs of initial-rate measurements to infer reaction order",
+      "Work out units of k from the overall reaction order and check by substitution"
     ]
   },
   "a-level/mathematics/ocr-b": {

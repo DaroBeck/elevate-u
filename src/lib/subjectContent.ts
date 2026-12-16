@@ -42,6 +42,12 @@ export const contentTypes: ContentType[] = [
     description: "Past paper questions organised by topic.",
   },
   {
+    slug: "subject-mastery",
+    label: "Subject Mastery",
+    icon: BookOpen,
+    description: "Get familiar with each topic through short guided steps and knowledge checks before you dive into the detailed notes.",
+  },
+  {
     slug: "topic-practice",
     label: "Topic Practice",
     icon: BookOpen,
@@ -64,12 +70,6 @@ export const contentTypes: ContentType[] = [
     label: "Mind Maps",
     icon: Network,
     description: "Visual maps linking topics and key concepts together.",
-  },
-  {
-    slug: "subject-mastery",
-    label: "Subject Mastery",
-    icon: BookOpen,
-    description: "Get familiar with each topic through short guided steps and knowledge checks before you dive into the detailed notes.",
   },
   {
     slug: "mock-papers",
