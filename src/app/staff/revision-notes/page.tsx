@@ -46,7 +46,7 @@ export default async function StaffRevisionNotesPage({
       </h1>
       <p className="mt-1 text-sm text-secondary">
         Pick a level, subject and board, then build the notes as Topics →
-        Subtopics. The first subtopic is free; the rest need Novice membership.
+        Subtopics. The first subtopic is free; the rest need Silver membership.
       </p>
 
       <PaperTargetPicker

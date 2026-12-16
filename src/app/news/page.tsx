@@ -14,7 +14,7 @@ const releases = [
     href:"/gcse/biology/aqa/past-papers", link:"Try the Biology paper packs" },
   { date:"2026-12-16", label:"16 December 2026", title:"Keep a copy of the course overview",
     body:"Print or save a watermarked ElevateU Course Overview with the course topics, papers and assessment details together.",
-    href:"/gcse/biology/aqa/course-overview", link:"View the AQA Biology Course Overview" },
+    href:"/gcse/biology/aqa?overview=1", link:"View the AQA Biology Course Overview" },
   { date:"2026-12-16", label:"16 December 2026", title:"Plan a lighter revision week",
     body:"When time is tight, turn on Busy Week in Today for shorter suggestions. Weekly Review in Progress compares what you planned with what you completed.",
     href:"/hub", link:"Open Student Hub" },

@@ -1,8 +1,10 @@
 "use client";
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
-import { ArrowUpRight, ChevronDown, ClipboardList, Layers3, Printer } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight, ChevronDown, ClipboardList, Layers3 } from "lucide-react";
+import type { Block } from "@/lib/contentOverview";
+import { CourseOverviewPrint } from "./CourseOverviewPrint";
+import { PrintSheetButton } from "./PrintSheet";
 import { useId } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useStudy } from "@/components/study/studyStorage";
@@ -25,7 +27,10 @@ function durationLabel(minutes: number) {
   return [h ? h + " hr" : "", m ? m + " min" : ""].filter(Boolean).join(" ");
 }
 
-export function CourseOverviewPanel({ variants, printHref }: { variants: CourseOverviewVariant[]; printHref?: string }) {
+export type OverviewPrint = { title: string; eyebrow: string };
+export const printButtonClass = "inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:border-accent";
+
+export function CourseOverviewPanel({ variants, print, blocks = [] }: { variants: CourseOverviewVariant[]; print?: OverviewPrint; blocks?: Block[] }) {
   const pathname = usePathname();
   const query = useSearchParams();
   const saved = useStudy().subjects.find(s => s.path === pathname)?.defaults;
@@ -51,9 +56,9 @@ export function CourseOverviewPanel({ variants, printHref }: { variants: CourseO
         <p className="text-xs font-semibold uppercase tracking-[.16em] text-accent">Qualification {v.code}</p>
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xl font-bold text-foreground">Course Overview</h3>
-          {printHref && <Link href={printHref + "?variant=" + encodeURIComponent(v.id)} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:underline">
-            <Printer className="size-4" aria-hidden="true" />Print / Save as PDF
-          </Link>}
+          {print && <PrintSheetButton title={print.title} eyebrow={[print.eyebrow, variants.length > 1 ? v.name : undefined, v.code].filter(Boolean).join(" · ")} className={printButtonClass}>
+            {() => <CourseOverviewPrint course={v} blocks={blocks} />}
+          </PrintSheetButton>}
         </div>
         {variants.length > 1 && <div role="group" aria-label="Qualification route" className="mt-3 inline-flex flex-wrap gap-1 rounded-lg border border-[var(--surface-border)] bg-primary p-1">
           {variants.map(option => (

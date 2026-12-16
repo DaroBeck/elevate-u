@@ -15,9 +15,9 @@ export const TIER_RANK: Record<MembershipTier, number> = {
 };
 
 export const TIER_LABELS: Record<MembershipTier, string> = {
-  free: "Free",
-  novice: "Novice",
-  master: "Master",
+  free: "Bronze",
+  novice: "Silver",
+  master: "Gold",
 };
 
 export function isMembershipTier(value: unknown): value is MembershipTier {

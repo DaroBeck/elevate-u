@@ -239,7 +239,7 @@ export default async function SubjectBoardPage({
           chips={chips}
           blocks={contentBlocks}
           variants={courseVariants}
-          printHref={studySubject.path + "/course-overview"}
+          print={{ title: subjectName + " · Course Overview", eyebrow: [levelLabel, examBoard.name].join(" · ") }}
           startOpen={query.overview === "1"}
           manage={isClerkConfigured ? { level, subject, board } : undefined}
         />
@@ -265,8 +265,8 @@ export default async function SubjectBoardPage({
             const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline." : description;
             const tierNote = slug === "revision-notes"
               ? resources[slug] && revisionNotes.topics.flatMap(topic => topic.subtopics).slice(0, 1).some(subtopic => hasRichContent(subtopic.html))
-                ? "Free sample · all notes with Novice"
-                : "Full collection planned for Novice"
+                ? "Free sample · all notes with Silver"
+                : "Full collection planned for Silver"
               : accessNote;
             const availableTool = ["question-bank","learning-checklist","blurt-mode"].includes(slug) || (slug === "topic-frequency" && hasFrequency);
             if (!resources[slug] && !assessmentOnly && !availableTool) {

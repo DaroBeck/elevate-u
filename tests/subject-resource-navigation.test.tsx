@@ -30,5 +30,5 @@ test("matching sidebars show planned access without gating, and archive filters 
   assert.match(published, /href="#paper-filters"[^>]*>.*Paper filters/);
   assert.doesNotMatch(unavailable, /href="#paper-filters"/);
   for (const tier of ["Bronze","Silver","Gold"]) assert.match(published, new RegExp(tier));
-  for (const label of ["Free account","Novice · £6/month","Master · £10/month"]) assert.ok(published.includes(label), label);
+  for (const label of ["Bronze · free account","Silver · £6/month","Gold · £10/month"]) assert.ok(published.includes(label), label);
 });

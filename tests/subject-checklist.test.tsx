@@ -9,8 +9,9 @@ test("the checklist groups deep topics without opening every section by default"
     {id:"foundation",label:"Foundation",groups:[{id:"spec",title:"Outline",topics:[{id:"1",title:"Cells"}]}]}
   ]}/>);
   assert.match(html,/Course option/);
-  assert.match(html,/0 of 2 confident/);
-  assert.match(html,/Needs practice only/);
+  assert.match(html,/0 of 2 topics rated/);
+  assert.match(html,/To work on/);
+  assert.match(html,/aria-pressed="false" title="Getting there"/);
   assert.match(html,/<details class=/);
   assert.doesNotMatch(html,/<details open/);
   assert.match(html,/aria-label="Cell structure confidence"/);

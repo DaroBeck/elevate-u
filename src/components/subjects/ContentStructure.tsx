@@ -8,7 +8,9 @@ import { Suspense, useId, useState } from "react";
 import type { Block } from "@/lib/contentOverview";
 import { isStaffRole } from "@/lib/roles";
 import type { CourseOverviewVariant } from "@/lib/courseOverview/model";
-import { CourseOverviewPanel } from "./CourseOverviewPanel";
+import { CourseOverviewPanel, printButtonClass, type OverviewPrint } from "./CourseOverviewPanel";
+import { CourseOverviewPrint } from "./CourseOverviewPrint";
+import { PrintSheetButton } from "./PrintSheet";
 import { ContentBlocks } from "@/components/subjects/ContentBlocks";
 
 export type SpecChip = { label: string; href?: string; kind: "link" | "content" };
@@ -25,13 +27,13 @@ export function ContentStructure({
   variants,
   startOpen = false,
   manage,
-  printHref,
+  print,
 }: {
   chips: SpecChip[];
   blocks: Block[];
   variants?: CourseOverviewVariant[];
   startOpen?: boolean;
-  printHref?: string;
+  print?: OverviewPrint;
   manage?: { level: string; subject: string; board: string };
 }) {
   const [open, setOpen] = useState(startOpen);
@@ -98,7 +100,7 @@ export function ContentStructure({
       {hasOverview && (
         <div id={panelId} hidden={!open} className="mt-4 rounded-2xl border border-[var(--surface-border)] bg-primary-light p-3 sm:p-6">
           {manage && <StaffEditLink {...manage} />}
-          {variants?.length ? <Suspense fallback={<p className="text-sm text-secondary">Loading course overview…</p>}><CourseOverviewPanel variants={variants} printHref={printHref} /></Suspense> : printHref ? <Link href={printHref} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">Print / Save as PDF</Link> : null}
+          {variants?.length ? <Suspense fallback={<p className="text-sm text-secondary">Loading course overview…</p>}><CourseOverviewPanel variants={variants} print={print} blocks={blocks} /></Suspense> : print ? <PrintSheetButton title={print.title} eyebrow={print.eyebrow} className={printButtonClass}>{() => <CourseOverviewPrint blocks={blocks} />}</PrintSheetButton> : null}
           {blocks.length > 0 && <div className={variants?.length ? "mt-6 border-t border-[var(--surface-border)] pt-4" : undefined}><ContentBlocks blocks={blocks} /></div>}
         </div>
       )}

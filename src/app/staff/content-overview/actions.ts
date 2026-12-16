@@ -40,7 +40,6 @@ async function persistOverview(form: FormData, options: { userId: string; blocks
     if (result.status === "unchanged") return invalid("That version matches the published content. No changes were made.");
     const course = `/${target.level}/${target.subjectSlug}/${target.boardCode}`;
     revalidatePath(course);
-    revalidatePath(`${course}/course-overview`);
     revalidatePath("/staff/content-overview");
     return {
       ok: true, version: result.version, blocks: result.blocks,

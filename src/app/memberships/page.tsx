@@ -5,7 +5,7 @@ import { isClerkConfigured } from "@/lib/clerk";
 
 export const metadata: Metadata = {
   title: "Memberships | ElevateU",
-  description: "Compare ElevateU’s Free, Novice and Master plans, from free past papers to full recorded courses.",
+  description: "Compare ElevateU’s Bronze, Silver and Gold plans, from free past papers to full recorded courses.",
 };
 
 export default function MembershipsPage() {
@@ -18,7 +18,7 @@ export default function MembershipsPage() {
           Past papers and the Question Bank stay free. The coloured locks on subject pages tell you which account or plan a feature is intended for.
         </p>
         <p className="mt-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
-          Novice and Master are planned tiers. Resources roll out by subject and exam board, and a lock does not mean the resource is ready yet.
+          Silver and Gold are planned tiers. Resources roll out by subject and exam board, and a lock does not mean the resource is ready yet.
         </p>
       </header>
 
@@ -32,7 +32,7 @@ export default function MembershipsPage() {
             <p className="mt-2 text-sm leading-relaxed text-secondary">Start here when the topic feels unfamiliar. Build up the essentials a step at a time, check your understanding as you go, then move on to detailed notes and exam practice.</p>
           </article>
           <article className="rounded-2xl border border-[var(--surface-border)] p-5">
-            <h3 className="flex items-center gap-2 font-bold"><Play className="size-5 text-accent" aria-hidden="true" />Full Course · Master</h3>
+            <h3 className="flex items-center gap-2 font-bold"><Play className="size-5 text-accent" aria-hidden="true" />Full Course · Gold</h3>
             <p className="mt-2 text-sm leading-relaxed text-secondary">Learn it as you would in a lesson. Follow recorded teaching and worked examples, use the lesson slides, and do the accompanying worksheets.</p>
           </article>
         </div>

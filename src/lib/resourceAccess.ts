@@ -13,9 +13,9 @@ export const resourceAccessMetals = { account: "Bronze", novice: "Silver", maste
 
 export const resourceAccessLabels: Record<ResourceAccess, string> = {
   public: "Free access",
-  account: "Free account",
-  novice: `Novice · £${membershipPrices.novice.monthly}/month`,
-  master: `Master · £${membershipPrices.master.monthly}/month`,
+  account: "Bronze · free account",
+  novice: `Silver · £${membershipPrices.novice.monthly}/month`,
+  master: `Gold · £${membershipPrices.master.monthly}/month`,
 };
 
 export const resourceAccessByContent: Readonly<Record<string, { access: ResourceAccess; note?: string }>> = {
@@ -25,7 +25,7 @@ export const resourceAccessByContent: Readonly<Record<string, { access: Resource
   "question-bank": { access: "public" },
   "topic-practice": { access: "novice" },
   "revision-notes": { access: "novice" },
-  "flashcards": { access: "novice", note: "In-site study with Novice · exports planned for Master" },
+  "flashcards": { access: "novice", note: "In-site study with Silver · exports planned for Gold" },
   "mindmaps": { access: "novice" },
   "learning-checklist": { access: "public" },
   "subject-mastery": { access: "account", note: "Free account to track your progress" },
