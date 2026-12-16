@@ -13,7 +13,7 @@ export function TopicFrequency({scopes,coursePath}:{scopes:readonly TopicFrequen
     <p className="mt-2 text-sm text-secondary">An unindexed paper isn’t evidence that a topic didn’t come up.</p>
     <Link className="mt-2 inline-flex min-h-11 items-center text-accent underline" href={coursePath+"/past-papers"}>Browse past papers</Link>
   </section>;
-  return <section className="mt-6 space-y-4">
+  return <section className="mt-6 min-w-0 max-w-full space-y-4">
     <p className="text-sm text-secondary">Historical patterns, not predictions. This uses tagged Question Bank entries only, which may cover only part of a sitting. A dash means no matching tag was recorded, not that the topic was absent. Only sittings with matching indexed tags are shown.</p>
     {scopes.length>1 && <p className="text-sm text-secondary">Changing the topic outline remaps the same course’s index. It does not isolate different specification versions.</p>}
     <div className="flex flex-wrap gap-3">
@@ -23,7 +23,7 @@ export function TopicFrequency({scopes,coursePath}:{scopes:readonly TopicFrequen
         {scope.tiers.map(option=><option key={option.id} value={option.id}>{option.label}</option>)}</select></label>}
     </div>
     <p role="status" className="text-sm font-medium">{view.sittings.length} {view.sittings.length===1?"sitting":"sittings"} with matching tags shown. Each cell counts matching question entries, not marks.</p>
-    <div role="region" tabIndex={0} aria-label="Scrollable topic frequency table" className="max-w-full overflow-x-auto rounded-xl border border-[var(--surface-border)] focus-visible:outline-2 focus-visible:outline-accent">
+    <div role="region" tabIndex={0} aria-label="Scrollable topic frequency table" className="relative min-w-0 max-w-full overflow-x-auto rounded-xl border border-[var(--surface-border)] focus-visible:outline-2 focus-visible:outline-accent">
       <table className="w-full border-collapse text-sm">
         <caption className="sr-only">Past topic appearances by sitting with matching tags</caption>
         <thead><tr><th scope="col" className="sticky left-0 bg-primary-light px-3 py-2 text-left">Topic</th><th scope="col" className="whitespace-nowrap px-3 py-2">Tagged sittings</th>{view.sittings.map(s=><th key={s} scope="col" className="whitespace-nowrap px-3 py-2">{s}</th>)}</tr></thead>
