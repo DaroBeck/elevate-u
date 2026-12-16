@@ -64,7 +64,7 @@ export function LearningChecklist({coursePath,outlines,indexedTopicCodes=[], ext
       <p className="font-semibold" aria-live="polite">{confident} of {all.length} confident · {practice} to revisit</p>
       <p className="mt-1 text-sm text-secondary">Open a section to rate its topics. Your ratings stay in this browser.</p>
       <button type="button" aria-pressed={review} onClick={()=>setReview(!review)} className="mt-2 min-h-11 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent">{review ? "Show all topics" : "Needs practice only"}</button>
-      <Link className="ml-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline" href={coursePath+"/learning-checklist?"+new URLSearchParams({print:"1",variant:outline.id})}>Print checklist</Link>
+      <Link className="ml-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline" href={coursePath+"/learning-checklist?"+new URLSearchParams({print:"1",variant:outline.id})}>Print / Save as PDF</Link>
       {saveError && <p role="alert" className="text-sm">This browser couldn’t save your rating.</p>}
     </div>
     {review && !practice && <p role="status" className="text-sm text-secondary">No topics marked Needs practice yet.</p>}

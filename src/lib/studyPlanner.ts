@@ -1,4 +1,4 @@
-export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string};
+export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string; reviewStage?:number; reviewHandled?:true; noReview?:true};
 export type PlannerSubject = { key: string; label: string };
 
 const pad = (n:number) => String(n).padStart(2,"0");
@@ -26,6 +26,9 @@ export function parsePlanner(raw:string):PlannerEntry[] {
       const item:PlannerEntry={id:v.id,title:v.title,date:v.date,time:v.time,duration:v.duration,subjectKey:typeof v.subjectKey==="string"?v.subjectKey:undefined};
       if(v.status==="done"||v.status==="skipped"||v.status==="moved")item.status=v.status;
       if(typeof v.movedFrom==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v.movedFrom)&&Number.isFinite(+dayAt(v.movedFrom))&&dateKey(dayAt(v.movedFrom))===v.movedFrom)item.movedFrom=v.movedFrom;
+      if (Number.isInteger(v.reviewStage) && v.reviewStage>=0 && v.reviewStage<=4) item.reviewStage=v.reviewStage;
+      if (v.reviewHandled===true) item.reviewHandled=true;
+      if (v.noReview===true) item.noReview=true;
       return [item];
     }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)||a.id.localeCompare(b.id));
   } catch { return []; }

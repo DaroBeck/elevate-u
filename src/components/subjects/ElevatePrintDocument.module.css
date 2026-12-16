@@ -15,10 +15,13 @@
   .document { max-width: unset; padding: 0; font-size: 10pt; --foreground: #161128; --surface: transparent; }
   .title { break-inside: avoid; color: #251839; }
   .toolbar, .content :global([data-print-hide]) { display: none !important; }
-  .watermark { position: fixed; inset: 9mm 0 0; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 43mm; overflow: hidden; pointer-events: none; opacity: .075; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .watermark div { color: #703f91; font-weight: 800; transform: rotate(-25deg); padding: .5rem; }
-  .watermark img { width: 76px; height: auto; }
-  .watermark span { margin-left: .4rem; }
+  /* Same faint, staggered logo and tilted wordmark as the Question Bank PDF. */
+  .watermark { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column-reverse; pointer-events: none; opacity: .06; print-color-adjust: exact; -webkit-print-color-adjust: exact; overflow: hidden; }
+  .watermarkRow { display: flex; flex: 0 0 165pt; align-items: flex-end; margin-left: 5pt; }
+  .watermarkRow:nth-child(even) { margin-left: -90pt; }
+  .watermarkTile { position: relative; flex: 0 0 190pt; }
+  .watermarkTile img { display: block; width: 112pt; height: auto; }
+  .watermarkTile span { position: absolute; left: 118pt; bottom: calc(100% + 8pt); display: block; width: max-content; color: #6e4099; font-size: 15pt; font-weight: 800; line-height: 1; transform: rotate(-28deg); transform-origin: left bottom; }
   .content :is(h2,h3,h4) { break-after: avoid-page; }
   .content a { text-decoration: underline; }
   .content :global([data-print-keep]) { break-inside: avoid; }

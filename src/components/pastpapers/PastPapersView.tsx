@@ -12,6 +12,7 @@ import { checklistChange, checklistSnapshot, markPaperManually, notifyChecklistC
 import { PaperReviewDialog } from "@/components/study/PaperReviewDialog";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
+import { TableDensityControl, useTableDensity } from "@/components/ui/TableDensity";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { PaperPackDownloads, PaperPackLink } from "./PaperPackDownloads";
 import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
@@ -63,7 +64,7 @@ export function PastPapersView({
   const [shareFeedback, setShareFeedback] = useState("");
   const [manualLink, setManualLink] = useState("");
   const [availableMinutes, setAvailableMinutes] = useState("120");
-  const [density, setDensity] = useState<"compact" | "comfortable">("comfortable");
+  const density = useTableDensity();
   const [noSpoilers, setNoSpoilers] = useState(false);
   const [scoreMode, setScoreMode] = useState<PaperMode>("untimed");
   const [scoreHistory, setScoreHistory] = useState<PaperScoreHistory>({});
@@ -72,7 +73,6 @@ export function PastPapersView({
     const frame = requestAnimationFrame(() => {
       try {
         const view = JSON.parse(localStorage.getItem("elevateu:paper-view:v1") ?? "{}");
-        if (view.density === "compact" || view.density === "comfortable") setDensity(view.density);
         if (view.noSpoilers === true) setNoSpoilers(true);
         if (isPaperMode(view.scoreMode)) setScoreMode(view.scoreMode);
         if (typeof view.minutes === "string" && /^(?:[1-9]\d{0,2})$/.test(view.minutes)) setAvailableMinutes(view.minutes);
@@ -81,24 +81,20 @@ export function PastPapersView({
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  function saveView(preferences: { density?: typeof density; noSpoilers?: boolean; scoreMode?: PaperMode; minutes?: string }) {
+  function saveView(preferences: { noSpoilers?: boolean; scoreMode?: PaperMode; minutes?: string }) {
     try {
       localStorage.setItem("elevateu:paper-view:v1", JSON.stringify({ density, noSpoilers, scoreMode, minutes: availableMinutes, ...preferences }));
     } catch { /* preferences are optional */ }
   }
   const viewControls = <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondary">
-    <label className="hidden min-h-11 items-center gap-1.5 lg:inline-flex">Table density
-      <select value={density} className="rounded border border-[var(--surface-border)] bg-primary p-1.5 text-foreground" onChange={e => {
-        const value = e.target.value === "compact" ? "compact" : "comfortable"; setDensity(value); saveView({ density: value });
-      }}><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
-    </label>
+    <TableDensityControl value={density} />
     <label className="inline-flex min-h-11 items-center gap-1.5">
       <input type="checkbox" checked={noSpoilers} className="size-4 accent-accent" onChange={e => {
         const value = e.target.checked; setNoSpoilers(value); saveView({ noSpoilers: value });
       }} /> No spoilers
     </label>
     <label className="inline-flex min-h-11 items-center gap-1.5">Log scores as
-      <select value={scoreMode} className="rounded border border-[var(--surface-border)] bg-primary p-1.5 text-foreground" onChange={e => {
+      <select value={scoreMode} className="min-h-11 max-w-full rounded border border-[var(--surface-border)] bg-primary p-1.5 text-foreground" onChange={e => {
         if (isPaperMode(e.target.value)) { setScoreMode(e.target.value); saveView({ scoreMode: e.target.value }); }
       }}>{Object.entries(paperModes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
     </label>
@@ -877,8 +873,8 @@ function PaperTable({
               {columns.map(column => {
                 const items = buckets.get(column);
                 return items?.length
-                  ? <td key={column} role="cell" className={"block min-w-0 px-2 py-1.5 last:pb-2 lg:table-cell lg:px-1.5 " + (density === "compact" ? "lg:py-1" : "lg:py-2")}>
-                      <ul className="space-y-1.5">{items.map(paper => card(paper, false, column, items.some(other =>
+                  ? <td key={column} role="cell" className={"block min-w-0 px-2 py-1.5 lg:table-cell lg:px-1.5 " + (density === "compact" ? "py-1" : "py-2 lg:py-3")}>
+                      <ul className={density === "compact" ? "space-y-1" : "space-y-2"}>{items.map(paper => card(paper, false, column, items.some(other =>
                         other !== paper && paperCellTitle(other.title, column) === paperCellTitle(paper.title, column) &&
                         other.variant === paper.variant && other.modificationLabel === paper.modificationLabel && other.code !== paper.code)))}</ul>
                     </td>
@@ -899,7 +895,7 @@ function PaperTable({
             <h3 className="break-words text-sm font-bold text-foreground">{groupBy === "year" ? archiveYearLabel(heading) : heading}</h3>
             <span className="text-xs tabular-nums text-secondary">{counts.done} / {counts.total} done</span>
           </div>
-          <ul className="grid min-w-0 gap-2 p-2 sm:grid-cols-2 xl:grid-cols-3">{groupPapers.map(paper => card(paper, groupBy === "group" || !isExamSitting(heading)))}</ul>
+          <ul className={`grid min-w-0 p-2 sm:grid-cols-2 xl:grid-cols-3 ${density === "compact" ? "gap-1.5" : "gap-3"}`}>{groupPapers.map(paper => card(paper, groupBy === "group" || !isExamSitting(heading)))}</ul>
         </section>;
       })}
     </div>
@@ -956,21 +952,21 @@ function PaperRow({
   const secondaryDocs = examinerReport || extras?.length;
   const first = history[0], latest = history.at(-1);
   return (
-    <li className={"min-w-0 rounded-xl border border-[var(--surface-border)] bg-primary/40 px-3 py-1.5 " + (compact ? "lg:px-2 lg:py-0.5" : "")}>
+    <li className={"min-w-0 rounded-xl border border-[var(--surface-border)] bg-primary/40 " + (compact ? "px-2 py-1" : "px-3 py-3")}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           {column && <p className="break-words pt-1 text-xs font-bold text-secondary lg:hidden">{column}</p>}
           {paper.questionPaper
             ? <a href={paper.questionPaper} target="_blank" rel="noopener noreferrer"
                 aria-label={`${qp}: ${title}`}
-                className="inline-flex min-h-11 max-w-full items-center gap-1.5 break-words rounded text-sm lg:min-h-8 font-bold leading-tight text-foreground underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+                className="inline-flex min-h-11 max-w-full items-center gap-1.5 break-words rounded text-sm font-bold leading-tight text-foreground underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
                 <span>{qp === "Question paper" && column ? "Paper" : qp}</span><ArrowUpRight className="size-3 shrink-0 text-secondary" aria-hidden="true" />
               </a>
             : <p className="py-2 text-sm font-bold">Supporting material</p>}
           {cellTitle && <p className="break-words text-xs leading-tight text-secondary">{cellTitle}</p>}
           {metadata.length > 0 && <p className="mt-0.5 break-words text-[11px] leading-tight text-secondary">{metadata.join(" · ")}</p>}
         </div>
-        <label className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg lg:size-8 hover:bg-[var(--surface-strong)]" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
+        <label className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[var(--surface-strong)]" title={done ? "Completed · uncheck to undo" : "Mark as done"}>
           <input type="checkbox" checked={done} onChange={event => onToggleDone(event.target.checked)}
             aria-label={`Done: ${paper.title}, ${paper.session}${paper.code ? `, ${paper.code}` : ""}`}
             className="size-5 cursor-pointer rounded accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
@@ -998,16 +994,16 @@ function PaperRow({
               <span>Score</span>
               <input type="number" inputMode="decimal" step="any" min={0} max={paper.maxMarks} value={value} placeholder="—"
                 onChange={event => onChange(event.target.value)} aria-label={`Your score for ${title}`}
-                className="h-11 w-14 lg:h-8 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
+                className="h-11 w-14 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
               {paper.maxMarks ? <span>/ {paper.maxMarks}</span> : null}
             </label>
             <button type="submit" aria-label={hasSaved ? `Log another score for ${title}` : `Save score for ${title}`} disabled={!canSave}
-              className="min-h-11 rounded px-1 lg:min-h-8 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
+              className="min-h-11 min-w-11 rounded px-1 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
               {hasSaved ? "Log attempt" : column ? "Save" : "Save score"}
             </button>
             {hasSaved && !dirty && pct !== null && <span className="text-secondary">{pct}%</span>}
             {hasSaved && <button type="button" onClick={onRemove} title="Remove latest saved attempt" aria-label={`Remove latest score for ${title}`}
-              className="grid size-11 shrink-0 lg:size-8 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
+              className="grid size-11 shrink-0 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
               <X className="size-3.5" aria-hidden="true" />
             </button>}
           </form>
@@ -1015,7 +1011,7 @@ function PaperRow({
             aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
         </div>
       {latest && <details className="text-xs text-secondary">
-        <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent lg:min-h-7">Score history · {history.length}</summary>
+        <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent ">Score history · {history.length}</summary>
         {first && latest !== first && <p>First: {first.value} · Latest: {latest.value} ({Number(latest.value) >= Number(first.value) ? "+" : ""}{Math.round((Number(latest.value) - Number(first.value)) * 100) / 100} marks)</p>}
         <ol className="space-y-0.5 pb-2 pl-4">{history.map(attempt => <li key={attempt.id}>
           {attempt.value}{paper.maxMarks !== undefined ? ` / ${paper.maxMarks}` : ""} · {attempt.mode ? paperModes[attempt.mode] : "Earlier score"}
@@ -1025,7 +1021,7 @@ function PaperRow({
   );
 }
 
-const secondaryAction = "inline-flex min-h-11 lg:min-h-8 max-w-full items-center gap-1 break-words rounded px-0.5 text-xs text-secondary underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent";
+const secondaryAction = "inline-flex min-h-11 min-w-11 max-w-full items-center gap-1 break-words rounded px-1.5 text-xs text-secondary underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent";
 
 function PaperButton({ href, primary = false, secondary = false, label, children }: { href?: string; primary?: boolean; secondary?: boolean; label?: string; children: React.ReactNode }) {
   if (!href) return null;

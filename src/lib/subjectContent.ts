@@ -1,5 +1,7 @@
 import {
   BarChart3,
+  Grid3X3,
+  Timer,
   BookOpen,
   ClipboardCheck,
   ClipboardList,
@@ -36,6 +38,12 @@ export const contentTypes: ContentType[] = [
     description: "Official past papers and mark schemes by sitting.",
   },
   {
+    slug: "topic-frequency",
+    label: "Topic Frequency Heatmap",
+    icon: Grid3X3,
+    description: "See how often topics appeared in indexed sittings. Past patterns, not predictions.",
+  },
+  {
     slug: "question-bank",
     label: "Question Bank",
     icon: HelpCircle,
@@ -52,6 +60,12 @@ export const contentTypes: ContentType[] = [
     label: "Topic Practice",
     icon: BookOpen,
     description: "Original exam-style questions to test your knowledge by topic.",
+  },
+  {
+    slug: "blurt-mode",
+    label: "Blurt Mode",
+    icon: Timer,
+    description: "Write what you remember against the clock and check for gaps when reference notes are available.",
   },
   {
     slug: "revision-notes",
