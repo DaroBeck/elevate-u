@@ -383,3 +383,33 @@ heading above the question), and the last question's two parts under Unseen
 poetry. The 2021 and 2022 papers were adapted (1M, 1N, 1P and a Paper 2 of
 Shakespeare and unseen poetry); `topic_limits` reads a paper's sections from
 its code and sitting.
+
+## AQA GCSE French (8658)
+
+```
+python3 build_aqa.py french french/papers.json french/parts.json
+python3 upload_crops.py french/audio qbank/aqa-gcse-french/audio --skip-existing
+```
+
+(then render, upload and export as above, with `qbank/aqa-gcse-french`.)
+
+The bank is the 8658 specification's Listening, Reading and Writing papers,
+Foundation and Higher (Speaking is not a written paper). AQA's archive now
+lists only the 8652 specification, so the 2020, 2021, 2024 and 2025 papers
+are Plumi's copies: byte-identical to AQA's own files wherever AQA still
+serves one (2022 and 2023, which link to AQA).
+
+Each Listening question plays its recording on its card: AQA's audio, cut
+per question with the exam's own tones, from Plumi (`audio` in papers.json,
+question to file, uploaded under the prefix's `audio/`). AQA prints a set's
+heading and scenario ("A charity / You watch a documentary…") above its first
+question's number, so every question of the set shows them (`lead_stems`),
+less the first's "Answer both parts of question 4".
+
+Writing papers offer a choice of tasks: a paper is kept when one task from
+each choice, with the compulsory questions, makes the printed total
+(`optional: "over"`), and each question's scheme is its "Question 02"
+guidance in Part 2 of the mark scheme (one scheme for both of a choice's
+tasks). Topics are the specification's themes (`aqa_french_topics.py`), from
+the words of the question, its set's heading and its mark scheme; the Higher
+writing tasks print their theme, which decides it.

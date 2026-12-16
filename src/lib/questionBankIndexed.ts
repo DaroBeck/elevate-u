@@ -7,6 +7,7 @@ import aqaGcseGeography from "./questionBankData/aqa-gcse-geography.json";
 import aqaGcseHistory from "./questionBankData/aqa-gcse-history.json";
 import aqaGcseEnglishLanguage from "./questionBankData/aqa-gcse-english-language.json";
 import aqaGcseEnglishLiterature from "./questionBankData/aqa-gcse-english-literature.json";
+import aqaGcseFrench from "./questionBankData/aqa-gcse-french.json";
 import aqaGcseChemistry from "./questionBankData/aqa-gcse-chemistry.json";
 import aqaGcsePhysics from "./questionBankData/aqa-gcse-physics.json";
 import edexcelChemistry from "./questionBankData/edexcel-chemistry.json";
@@ -21,7 +22,7 @@ import ocrMeiMaths from "./questionBankData/ocr-mei-maths.json";
 type Paper = { code: string; sitting: string; year: number; label: string; title: string; qp: string; ms: string; er?: string; erc?: string; tier?: string };
 type Part = {
   p: number; ref: string; m: number; f: string; d: string; c: string[]; t: string;
-  q: BankImage[]; st?: BankImage[]; ms?: BankImage[]; s?: string[]; a?: string; e?: string[]; ln?: 1;
+  q: BankImage[]; st?: BankImage[]; ms?: BankImage[]; s?: string[]; a?: string; e?: string[]; ln?: 1; au?: string;
 };
 type IndexedRoute = { prefix: string; papers: Paper[]; parts: Part[] };
 
@@ -39,6 +40,7 @@ const indexed: Record<string, IndexedRoute> = {
   ...(aqaGcseHistory as unknown as Record<string, IndexedRoute>),
   ...(aqaGcseEnglishLanguage as unknown as Record<string, IndexedRoute>),
   ...(aqaGcseEnglishLiterature as unknown as Record<string, IndexedRoute>),
+  ...(aqaGcseFrench as unknown as Record<string, IndexedRoute>),
 };
 const base = (mirrorBase as { base: string }).base.replace(/\/+$/, "");
 // Keyed by subject and board slug.
@@ -56,6 +58,7 @@ const boards: Record<string, { board: string; subject: string }> = {
   "history/aqa": { board: "AQA", subject: "History" },
   "english-language/aqa": { board: "AQA", subject: "English Language" },
   "english-literature/aqa": { board: "AQA", subject: "English Literature" },
+  "french/aqa": { board: "AQA", subject: "French" },
 };
 const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
@@ -93,6 +96,7 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
       ...(paper.erc ? { examinerComments: { file: `/question-bank/examiner/${paper.erc}`, keys: part.e ?? [] } } : {}),
       questionPage: 1, contextPage: 1, schemePage: 1, questionPdf: paper.qp, schemePdf: paper.ms,
       images: { base: `${base}/${data.prefix}/`, stem: part.st ?? [], question: part.q, scheme: part.ms ?? [] },
+      ...(part.au ? { audio: `${base}/${data.prefix}/audio/${part.au}` } : {}),
     };
   });
 }

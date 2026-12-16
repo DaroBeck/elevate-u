@@ -40,6 +40,8 @@ export type BankQuestionRef = {
   questionPdf: string;
   schemePdf: string;
   images?: BankQuestionImages;
+  // A listening question's recording (MFL), played on the card.
+  audio?: string;
 };
 
 export const bankQuestionTypes = [
