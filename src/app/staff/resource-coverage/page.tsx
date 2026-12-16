@@ -1,3 +1,4 @@
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
@@ -120,8 +121,8 @@ export default async function ResourceCoveragePage({searchParams}:{searchParams:
             <h3 className="mt-1 font-bold">{item.name} · {item.session}{item.code ? " · " + item.code : ""}</h3>
             <p className="text-sm text-secondary">{item.label}{item.httpStatus ? ` · HTTP ${item.httpStatus} on two checks` : ""}</p>
             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {item.url && <a className={linkStyle} href={item.url} target="_blank" rel="noopener noreferrer">Current file ↗</a>}
-              {item.source && <a className={linkStyle} href={item.source} target="_blank" rel="noopener noreferrer">Exam board source ↗</a>}
+              {item.url && <DocumentLink className={linkStyle} href={item.url}>Current file ↗</DocumentLink>}
+              {item.source && <DocumentLink className={linkStyle} href={item.source}>Exam board source ↗</DocumentLink>}
               <Link className={linkStyle} href={item.route + "/past-papers?" + papersQuery}>Check learner listing</Link>
               <Link className={linkStyle} href={"/staff/past-papers?" + searchQuery}>Manage course papers</Link>
               {item.reports.map(report => <Link key={report.id} className={linkStyle} href={inboxPath + "/" + report.id + "#repair-file"}>Report ({report.status.replaceAll("-", " ")})</Link>)}

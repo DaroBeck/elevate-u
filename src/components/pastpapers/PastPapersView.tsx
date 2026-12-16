@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { studyDataChanged } from "@/lib/accountStudyScope";
 import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
 
@@ -15,6 +16,7 @@ import { ReportResource } from "@/components/subjects/ReportResource";
 import { TableDensityControl, useTableDensity } from "@/components/ui/TableDensity";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { PaperPackDownloads, PaperPackLink } from "./PaperPackDownloads";
+import { forgetExactPaper, rememberExactStudy } from "@/components/study/ExactResume";
 import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
 import { comparablePaperScores, paperModes, isPaperMode, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore, type PaperMode, type PaperScoreAttempt, type PaperScoreHistory } from "@/lib/paperScoreHistory";
 import { isSpoilerDocument } from "@/lib/paperPractice";
@@ -216,6 +218,8 @@ export function PastPapersView({
     if (started) url.searchParams.set("attempt", pastPaperKey(paper));
     else url.searchParams.delete("attempt");
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+    if(started) rememberExactStudy("paper",url.pathname,pastPaperKey(paper),[paper.title,paper.session,paper.code].filter(Boolean).join(" · "));
+    else forgetExactPaper(url.pathname,pastPaperKey(paper));
     recordStudyVisit(studySubject, url.pathname + url.search, started ? paper.title : "Past Papers", true);
   }
 
@@ -354,10 +358,10 @@ export function PastPapersView({
     <ul aria-label="Official assessment collections" className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
       {data.collections.map(link => (
         <li key={link.url}>
-          <a href={link.url} target="_blank" rel="noopener noreferrer"
+          <DocumentLink href={link.url}
             className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-accent hover:underline">
             {link.label}<ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          </DocumentLink>
         </li>
       ))}
     </ul>
@@ -370,10 +374,10 @@ export function PastPapersView({
           {data?.archiveNote ?? "Past papers are being added for this subject. Check back soon."}
         </p>
         {data?.source && (
-          <a href={data.source.url} target="_blank" rel="noopener noreferrer"
+          <DocumentLink href={data.source.url}
             className="mt-3 inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-accent hover:underline">
             {data.source.label}<ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          </DocumentLink>
         )}
         {officialCollections}
       </div>
@@ -458,20 +462,18 @@ export function PastPapersView({
               </div>
             )}
             {data.source && (
-              <a href={data.source.url} className="inline-flex items-center gap-1.5 rounded-md text-sm text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                target="_blank" rel="noopener noreferrer">
+              <DocumentLink href={data.source.url} className="inline-flex items-center gap-1.5 rounded-md text-sm text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
                 {data.source.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
+              </DocumentLink>
             )}
           </div>
           {legacy && (
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-secondary">
               <p>Older papers may differ in content and format.</p>
               {data.legacySource && (
-                <a href={data.legacySource.url} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline"
-                  target="_blank" rel="noopener noreferrer">
+                <DocumentLink href={data.legacySource.url} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">
                   {data.legacySource.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
+                </DocumentLink>
               )}
             </div>
           )}
@@ -961,11 +963,11 @@ function PaperRow({
         <div className="min-w-0">
           {column && <p className="break-words pt-1 text-xs font-bold text-secondary lg:hidden">{column}</p>}
           {paper.questionPaper
-            ? <a href={paper.questionPaper} target="_blank" rel="noopener noreferrer"
+            ? <DocumentLink href={paper.questionPaper}
                 aria-label={`${qp}: ${title}`}
                 className="inline-flex min-h-11 max-w-full items-center gap-1.5 break-words rounded text-sm font-bold leading-tight text-foreground underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
                 <span>{qp === "Question paper" && column ? "Paper" : qp}</span><ArrowUpRight className="size-3 shrink-0 text-secondary" aria-hidden="true" />
-              </a>
+              </DocumentLink>
             : <p className="py-2 text-sm font-bold">Supporting material</p>}
           {cellTitle && <p className="break-words text-xs leading-tight text-secondary">{cellTitle}</p>}
           {metadata.length > 0 && <p className="mt-0.5 break-words text-[11px] leading-tight text-secondary">{metadata.join(" · ")}</p>}
@@ -1032,10 +1034,10 @@ const secondaryAction = "inline-flex min-h-11 min-w-11 max-w-full items-center g
 function PaperButton({ href, primary = false, secondary = false, label, children }: { href?: string; primary?: boolean; secondary?: boolean; label?: string; children: React.ReactNode }) {
   if (!href) return null;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+    <DocumentLink href={href} aria-label={label}
       className={secondary ? secondaryAction : action + (primary ? " bg-[var(--surface-strong)]" : "")}>
       {primary && <FileText className="size-3.5 shrink-0 text-accent" aria-hidden="true" />}
       {children}
-    </a>
+    </DocumentLink>
   );
 }

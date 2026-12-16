@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { useState } from "react";
 import { groupGradeBoundarySittings, type GradeBoundaryScale, type GradeBoundarySeries } from "@/lib/gradeBoundaryModel";
 import { TableDensityControl, useTableDensity } from "@/components/ui/TableDensity";
@@ -79,7 +80,7 @@ export function GradeBoundarySeriesTable({ series }: { series: GradeBoundarySeri
                           {showEntryCode && <td className="px-2 text-center">{row.entryCode ?? "—"}</td>}
                           {showMax && <td className="px-2 text-center">{row.maxMarkUnavailable ? "—" : row.maxMark ?? series.maxMark}</td>}
                           {row.marks.map((mark, i) => <td key={grades[i]} className="px-2 text-center">{mark ?? "—"}</td>)}
-                          <td className="px-3"><a href={row.source} target="_blank" rel="noreferrer" aria-label={`${row.sourceLabel ?? series.boardName ?? "Exam board"} source for ${row.sitting} (new tab)`} className="inline-flex min-h-11 items-center whitespace-nowrap text-accent underline-offset-2 hover:underline">{row.sourceLabel ?? (series.boardName ? `${series.boardName} source` : "Official source")}</a></td>
+                          <td className="px-3"><DocumentLink href={row.source} aria-label={`${row.sourceLabel ?? series.boardName ?? "Exam board"} source for ${row.sitting}`} className="inline-flex min-h-11 items-center whitespace-nowrap text-accent underline-offset-2 hover:underline">{row.sourceLabel ?? (series.boardName ? `${series.boardName} source` : "Official source")}</DocumentLink></td>
                         </>
                       ) : <td colSpan={grades.length + 1 + Number(showMax) + Number(showEntryCode)} className="px-3">{row.unavailable}</td>}
                     </tr>

@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
 import { ArrowUpRight, Check, Flame, Sparkles, Star, Trophy } from "lucide-react";
 import { useCallback, useId, useMemo, useState, useSyncExternalStore } from "react";
@@ -54,7 +55,7 @@ function DailyPrompt({q,label,lane,maximum,result,submit}:{q:DailyQuestion;label
     </div>
     <p className="mt-2 text-xs text-secondary">{q.kind==="original"?"Original exam-style question":"Official past-paper question"+(q.tier?" · "+q.tier:"")+" · "+q.max+" marks"}</p>
     <p className="mt-1 break-words text-sm font-semibold">{q.prompt}</p>
-    {q.kind==="source"&&<p className="my-2"><a className={control} href={q.question} target="_blank" rel="noopener noreferrer">Open question <ArrowUpRight size={15} aria-hidden="true"/></a></p>}
+    {q.kind==="source"&&<p className="my-2"><DocumentLink className={control} href={q.question}>Open question <ArrowUpRight size={15} aria-hidden="true"/></DocumentLink></p>}
     <form className="mt-3 space-y-3" onSubmit={e=>{
       e.preventDefault();
       if(result)return;
@@ -71,7 +72,7 @@ function DailyPrompt({q,label,lane,maximum,result,submit}:{q:DailyQuestion;label
       {q.kind==="source"&&!objective&&!result&&<>
         {!review?<button type="button" className={control} onClick={()=>setReview(true)}>I’ve given it a try</button>:
           <div className="grid gap-2">
-            <a href={q.scheme} target="_blank" rel="noopener noreferrer" className={control+" w-fit"}>Open official mark scheme <ArrowUpRight size={15} aria-hidden="true"/></a>
+            <DocumentLink href={q.scheme} className={control+" w-fit"}>Open official mark scheme <ArrowUpRight size={15} aria-hidden="true"/></DocumentLink>
             <label className="grid w-fit gap-1 text-sm font-semibold">Your marks out of {q.max}<input type="number" min={0} max={q.max} step={1} inputMode="numeric" required className="min-h-11 w-28 rounded-lg border border-[var(--surface-border-strong)] bg-primary px-2 text-base" value={marks} onChange={e=>setMarks(e.target.value)}/></label>
             <p className="text-xs text-secondary">Self-marked using the board’s scheme. Partial marks earn some points.</p>
           </div>}
@@ -79,7 +80,7 @@ function DailyPrompt({q,label,lane,maximum,result,submit}:{q:DailyQuestion;label
       {!result?(options.length>0||review)&&<button className="hub-primary disabled:opacity-50" type="submit" disabled={options.length>0?selected.length!==required:!/^\d{1,2}$/.test(marks)||Number(marks)>q.max}>{options.length?"Check answer":"Record my marks"}</button>:
         <div role="status" className="rounded-xl bg-[var(--surface-strong)] p-3 text-sm">
           <strong>{full?"Nice work!":result.awarded?"Partly correct":"Not quite."}</strong> {result.awarded}/{result.max} {result.method==="self"?"self-marked":"checked"}.
-          {q.kind==="original"?<p className="mt-1 text-secondary">{q.explanation}</p>:<a className="hub-link mt-1" href={q.scheme} target="_blank" rel="noopener noreferrer">Official mark scheme <ArrowUpRight size={14} aria-hidden="true"/></a>}
+          {q.kind==="original"?<p className="mt-1 text-secondary">{q.explanation}</p>:<DocumentLink className="hub-link mt-1" href={q.scheme}>Official mark scheme <ArrowUpRight size={14} aria-hidden="true"/></DocumentLink>}
         </div>}
       {error&&<p role="alert" className="text-sm text-secondary">{error}</p>}
     </form>

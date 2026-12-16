@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { ExternalLink } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 import type { BankQuestionRef } from "@/lib/questionBankIndex";
@@ -48,8 +49,8 @@ export function ExaminerComments({ parts, id }: { parts: BankQuestionRef[]; id: 
   const keys = [...new Set(parts.flatMap(p => p.examinerComments?.keys ?? []))];
   const loaded = state.file === source?.file ? state : {};
   const found = keys.filter(k => loaded.comments?.[k]?.length);
-  const pdf = q.examinerPdf && <a className="inline-flex items-center gap-1 text-accent hover:underline" href={q.examinerPdf} target="_blank" rel="noopener noreferrer">
-    Full examiners’ report <ExternalLink aria-hidden="true" className="size-3" /></a>;
+  const pdf = q.examinerPdf && <DocumentLink className="inline-flex items-center gap-1 text-accent hover:underline" href={q.examinerPdf}>
+    Full examiners’ report <ExternalLink aria-hidden="true" className="size-3" /></DocumentLink>;
   return <aside id={id} aria-label="Examiners’ comments" className="space-y-3 rounded-2xl border border-diploma/40 bg-plum p-4 text-sm leading-relaxed">
     {!source ? <p>The examiners did not publish comments on each question for this series.</p>
       : loaded.failed ? <p>The examiners’ comments could not be loaded.</p>

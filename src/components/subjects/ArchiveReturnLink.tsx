@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import Link from "next/link";
+import { CourseResourceLink as Link } from "./CourseResourceLink";
 import { archiveReturnHref, archiveViewChanged } from "@/lib/archiveReturn";
 
 function subscribe(onChange: () => void) {

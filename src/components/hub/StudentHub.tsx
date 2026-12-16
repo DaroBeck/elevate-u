@@ -21,6 +21,7 @@ import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
 import { QuickRevision } from "./QuickRevision";
 import { shiftWeek, weekReview, weekStart, weeklyTrackedSeconds } from "@/lib/hubWeek";
 import { useWeekPreferences } from "./WeekPreferences";
+import { ExactResumeLink } from "@/components/study/ExactResume";
 import { TodayStudyAction } from "./TodayStudyAction";
 import { PaperScoreTrends } from "./PaperScoreTrends";
 import { StudySyncPanel } from "@/components/study/StudySync";
@@ -244,6 +245,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
             <div className="relative z-10 max-w-[36rem]">
               <p className="text-xs font-bold text-accent">{greeting}{firstName ? `, ${firstName}` : ""}.</p>
               <TodayStudyAction userId={userId} subjects={activeSubjects} visits={activeVisits} mistakes={activeMistakes} pausedOnly={subjects.length>0&&!activeSubjects.length} busy={prefs.busy} now={now} today={today} availability={availability} onAdd={() => setPickerOpen(true)} />
+              <ExactResumeLink now={now} />
             </div>
           </section>
           {subjects.length>0&&<div className="hub-card flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4">

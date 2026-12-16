@@ -1,8 +1,11 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { ArrowUpRight, ChevronDown, ClipboardList, Layers3, Printer } from "lucide-react";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useStudy } from "@/components/study/studyStorage";
 import type { CourseOverviewVariant } from "@/lib/courseOverview/model";
 
 const card = "min-w-0 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]";
@@ -23,9 +26,23 @@ function durationLabel(minutes: number) {
 }
 
 export function CourseOverviewPanel({ variants, printHref }: { variants: CourseOverviewVariant[]; printHref?: string }) {
-  const [picked, setPicked] = useState(variants[0]?.id);
+  const pathname = usePathname();
+  const query = useSearchParams();
+  const saved = useStudy().subjects.find(s => s.path === pathname)?.defaults;
+  const format = query?.get("format") || saved?.format;
+  const code = query?.get("specCode") || (!query?.has("format") ? saved?.specCode : undefined);
+  function setPicked(id: string) {
+    const selected = variants.find(option => option.id === id);
+    if (!selected) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("specCode", selected.code);
+    const routeFormat = selected.id === "linear" || selected.id === "modular" ? selected.id : undefined;
+    if (routeFormat) url.searchParams.set("format", routeFormat);
+    else url.searchParams.delete("format");
+    window.history.replaceState(null, "", url);
+  }
   const prefix = useId();
-  const v = variants.find(option => option.id === picked) ?? variants[0];
+  const v = (code ? variants.find(option => option.code === code) : undefined) ?? (format ? variants.find(option => option.id === format) : undefined) ?? variants[0];
   if (!v) return null;
   const assessmentNames = new Map(v.assessments.map(a => [a.id, a.label]));
   return (
@@ -117,7 +134,7 @@ export function CourseOverviewPanel({ variants, printHref }: { variants: CourseO
       <section className="border-t border-[var(--surface-border)] pt-3" aria-labelledby={prefix + "-sources"}>
         <h4 id={prefix + "-sources"} className="text-sm font-bold">Official exam board sources</h4>
         <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-          {v.sources.map(source => <li key={source.href}><a className="inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-accent hover:underline" href={source.href} target="_blank" rel="noopener noreferrer">{source.label}<ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true"/></a></li>)}
+          {v.sources.map(source => <li key={source.href}><DocumentLink className="inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-accent hover:underline" href={source.href}>{source.label}<ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true"/></DocumentLink></li>)}
         </ul>
       </section>
     </div>

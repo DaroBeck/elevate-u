@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { ArrowUpRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -61,15 +62,13 @@ export function PaperRow({
         <div className="flex items-center gap-2">
           {message && <span className="text-xs text-secondary">{message}</span>}
           {paper.isPublished && (
-            <a
+            <DocumentLink
               href={liveHref}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors"
             >
               View
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
+            </DocumentLink>
           )}
           {canEdit && (
             <button

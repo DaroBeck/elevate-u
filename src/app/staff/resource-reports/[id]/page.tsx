@@ -66,7 +66,7 @@ export default async function ResourceReportDetail({params}:{params:Promise<{id:
         {report.item&&<p className="mt-2 break-words text-sm"><strong>Document or sitting:</strong> {report.item}</p>}
         <p className="my-3 whitespace-pre-wrap break-words text-sm text-secondary">{report.details||"No extra details."}</p>
         <div className="flex flex-wrap gap-x-4">
-          {(match?.filteredPage||publicPage)&&<Link className={linkStyle} href={match?.filteredPage||publicPage!} target="_blank" rel="noopener noreferrer">{match?.filteredPage?"Open exact sitting in archive":"Open affected page"} <ArrowUpRight size={14} aria-hidden="true"/></Link>}
+          {(match?.filteredPage||publicPage)&&<Link className={linkStyle} href={match?.filteredPage||publicPage!}>{match?.filteredPage?"Open exact sitting in archive":"Open affected page"} <ArrowUpRight size={14} aria-hidden="true"/></Link>}
           {editor&&<Link className={linkStyle} href={editor}>Open staff editor <ArrowUpRight size={14} aria-hidden="true"/></Link>}
         </div>
       </section>

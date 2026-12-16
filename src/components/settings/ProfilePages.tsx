@@ -438,8 +438,6 @@ export function BillingProfilePage() {
                     {inv.url ? (
                       <a
                         href={inv.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-[#4a9eff] hover:underline"
                       >
                         View

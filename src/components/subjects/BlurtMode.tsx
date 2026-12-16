@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { useEffect, useRef, useState } from "react";
 import { blurtSeconds, reviewBlurt, type BlurtTopic } from "@/lib/blurtMode";
 
@@ -64,7 +65,7 @@ export function BlurtMode({topics}:{topics:readonly BlurtTopic[]}) {
       <h2 tabIndex={-1} ref={review} className="text-xl font-semibold focus:outline-none">{timedOut?"Time’s up: review your blurt":"Review your blurt"}</h2>
       <details className="rounded-lg border border-[var(--surface-border)] p-3" open><summary className="cursor-pointer font-semibold">Your recall</summary><p className="mt-2 whitespace-pre-wrap break-words text-sm">{draft.trim()||"Nothing written this time."}</p></details>
       {results.length ? <>
-        <p className="text-sm text-secondary">{topic?.sourceUrl ? <a className="font-semibold underline" href={topic.sourceUrl} target="_blank" rel="noopener noreferrer">{topic.source}</a> : topic?.source}: the check looks for matching words, not whether an explanation is correct. Compare each point with what you wrote. The check may miss a point you explained using different words.</p>
+        <p className="text-sm text-secondary">{topic?.sourceUrl ? <DocumentLink className="font-semibold underline" href={topic.sourceUrl}>{topic.source}</DocumentLink> : topic?.source}: the check looks for matching words, not whether an explanation is correct. Compare each point with what you wrote. The check may miss a point you explained using different words.</p>
         <ul className="grid gap-2">{[...results].sort((a,b)=>Number(a.status==="mentioned")-Number(b.status==="mentioned")).map(result=><li key={result.point} className={"rounded-lg border p-3 text-sm "+(result.status==="revisit"?"border-amber-500/60":"border-[var(--surface-border)]")}>
           <strong>{result.status==="revisit"?"Revisit this point":"Matching words found"}</strong><p>{result.point}</p>
         </li>)}</ul>

@@ -1,3 +1,8 @@
+import { CourseResourceLink } from "@/components/subjects/CourseResourceLink";
+import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
+import { DocumentLink } from "@/components/shared/DocumentLink";
+import { CourseContext } from "@/components/study/CourseContext";
+import { Suspense } from "react";
 import { hasIndexedQuestions } from "@/lib/questionBankIndexed";
 import { getQuestionBankPilot } from "@/lib/questionBankPilot";
 import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
@@ -207,29 +212,22 @@ export default async function SubjectBoardPage({
     dateStyle:"long", timeZone:"Europe/London",
   }).format(new Date(nextSitting.date+"T12:00:00Z"));
 
+  const setupSpecs = [...new Map((courseVariants ?? []).filter(v => v.code).map(v => [v.code, { code: v.code, name: v.name }])).values()];
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-secondary">
-        <Link href={`/${level}`} className="hover:text-foreground">
-          {levelLabel}
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{subjectName}</span>
-      </nav>
-
-      <div className="relative flex flex-wrap items-center gap-x-4 gap-y-3">
-        <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {heading}
-        </h1>
+      <SubjectPageHeading levelHref={`/${level}`} levelLabel={levelLabel} courseHref={studySubject.path}
+        courseName={subjectName} title={heading}
+        context={<Suspense fallback={null}><CourseContext coursePath={studySubject.path} specs={setupSpecs} /></Suspense>}>
         <ExamBoardSwitcher level={level} subject={subject} board={board} />
-        <SubjectStudyActions subject={studySubject} label="Subject overview" />
-      </div>
+        <SubjectStudyActions subject={studySubject} label="Subject overview" specs={setupSpecs} />
+      </SubjectPageHeading>
       <ReportResource target={{ level, subject, board }} />
 
       {qualificationNote && (
         <p className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
           {qualificationNote.text}{" "}
-          <a href={qualificationNote.source} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">Exam board update</a>
+          <DocumentLink href={qualificationNote.source} className="font-medium text-accent hover:underline">Exam board update</DocumentLink>
         </p>
       )}
 
@@ -249,8 +247,8 @@ export default async function SubjectBoardPage({
 
       <p className="mt-4 text-sm text-secondary">
         <strong className="text-foreground">Next sitting:</strong>{" "}
-        {nextSitting && sittingDate ? <a href={nextSitting.sourceUrl} target="_blank" rel="noopener noreferrer"
-          className="font-semibold text-accent underline-offset-4 hover:underline"><time dateTime={nextSitting.date}>{sittingDate}</time></a> : "No verified date yet"}
+        {nextSitting && sittingDate ? <DocumentLink href={nextSitting.sourceUrl}
+          className="font-semibold text-accent underline-offset-4 hover:underline"><time dateTime={nextSitting.date}>{sittingDate}</time></DocumentLink> : "No verified date yet"}
       </p>
 
       <section className="mt-8" aria-label="Subject content">
@@ -258,7 +256,7 @@ export default async function SubjectBoardPage({
           <p className="text-xs text-secondary">Locks show the planned access level. Coming soon means the resource isn’t published yet.</p>
           <Link href="/memberships" className="text-xs font-semibold text-accent hover:underline">Compare memberships</Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Suspense fallback={<p className="text-sm text-secondary">Loading resources…</p>}><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {contentTypes.map(({ slug, label, icon: Icon, description }, i) => {
             const { access, note: accessNote } = resourceAccessByContent[slug] ?? { access: "public" };
             const assessmentOnly = slug === "past-papers" && !resources[slug] &&
@@ -273,7 +271,7 @@ export default async function SubjectBoardPage({
             const availableTool = ["question-bank","learning-checklist","blurt-mode"].includes(slug) || (slug === "topic-frequency" && hasFrequency);
             if (!resources[slug] && !assessmentOnly && !availableTool) {
               return (
-                <Link
+                <CourseResourceLink
                   key={slug}
                   href={`/${level}/${subject}/${board}/${slug}`}
                   className={`${cardStyle} group border-white/10 bg-white/[0.02] transition-colors hover:border-accent/50`}
@@ -288,12 +286,12 @@ export default async function SubjectBoardPage({
                     <ComingSoon />
                     {tierNote && <span className="text-xs text-secondary">{tierNote}</span>}
                   </div>
-                </Link>
+                </CourseResourceLink>
               );
             }
 
             return (
-              <Link
+              <CourseResourceLink
                 key={slug}
                 href={`/${level}/${subject}/${board}/${slug}`}
                 className={`${cardStyle} group border-white/10 bg-white/5 transition-colors hover:border-brain/60 hover:bg-plum-light`}
@@ -306,10 +304,10 @@ export default async function SubjectBoardPage({
                 {slug === "question-bank" && <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent">Past paper questions</span>}
                 <p className="mt-1 text-sm text-secondary">{detail}</p>
                 {tierNote && <p className="mt-2 text-xs text-secondary">{tierNote}</p>}
-              </Link>
+              </CourseResourceLink>
             );
           })}
-        </div>
+        </div></Suspense>
         {isClerkConfigured && (
           <ManagePapersLink level={level} subject={subject} board={board} />
         )}

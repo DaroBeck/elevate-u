@@ -1,8 +1,9 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, Play, Sparkles } from "lucide-react";
+import { Play, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { checklistSnapshot, paperAttemptKey, paperScoresKey, notifyChecklistChanged } from "@/lib/paperChecklist";
 import { pastPaperKey } from "@/lib/pastPapers";
@@ -60,7 +61,7 @@ export function QuickRevision({userId,subjects,visits,mistakes,now,today}:{
     const result=quickFocus(userId,minutes,true);
     if(result==="busy"){e.preventDefault();setNotice("Finish or stop the current focus timer first.");}
     else if(result==="unavailable"){e.preventDefault();setNotice("This browser couldn’t save the timer. You can still open the resource on its own.");}
-    else setNotice("Focus timer started. It’s still running here while you use the resource in the new tab.");
+    else setNotice("Focus timer started. Return to the Student Hub to see it.");
   }
   return <section className="hub-card p-4 sm:p-5" aria-labelledby="quick-revision-title">
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -84,10 +85,10 @@ export function QuickRevision({userId,subjects,visits,mistakes,now,today}:{
         {lookup&&!searching&&!fitting&&<p className="mt-1 text-xs text-secondary">{tiers.length&&!tier?"Choose your tier to see a matching full paper.":"No available full paper with a verified time fits this session."}</p>}
         <div className="mt-2 flex flex-wrap gap-2">
           {fitting?<button type="button" className="hub-primary" onClick={()=>startPaper(Date.now())}><Play className="size-4" aria-hidden="true"/> Start at standard time</button>:
-            <a className="hub-primary" href={pick.href} target="_blank" rel="noopener noreferrer" onClick={startSprint}><Play className="size-4" aria-hidden="true"/> Start {minutes}-min session <ArrowUpRight className="size-4" aria-hidden="true"/></a>}
+            <a className="hub-primary" href={pick.href} onClick={startSprint}><Play className="size-4" aria-hidden="true"/> Start {minutes}-min session</a>}
           {fitting?<Link className="hub-link" href={fitting.path+"/past-papers"}>Choose paper or extra time</Link>:
             <Link className="hub-link" href={pick.href}>Open without timer</Link>}
-          {!fitting&&pick.source&&<a className="hub-link" href={pick.source} target="_blank" rel="noopener noreferrer">Topic outline</a>}
+          {!fitting&&pick.source&&<DocumentLink className="hub-link" href={pick.source}>Topic outline</DocumentLink>}
         </div>
         {notice&&<p role="status" className="mt-2 text-xs text-secondary">{notice} <a className="font-semibold underline" href="#focus-sprint">Go to focus timer</a></p>}
       </div>:

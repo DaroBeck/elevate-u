@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import type { PastPaper } from "@/lib/pastPapers";
 import { FinishedPaperReview } from "@/components/study/FinishedPaperReview";
@@ -143,7 +144,7 @@ export function InteractiveExamDesk({exam,accountKey, archivePaper}:{ archivePap
       </header>
       {exportOpen&&<section className={surface+" mb-4 p-4"} aria-label="Download options">
         <h2 className="font-semibold">Download your work as a PDF</h2>
-        <p className="mt-1 text-sm text-secondary">Download just your answers and working, or add the <a className="font-semibold text-accent hover:underline" href={exam.source} target="_blank" rel="noopener noreferrer">official question paper</a> to put your answers after the matching pages. Nothing is uploaded.</p>
+        <p className="mt-1 text-sm text-secondary">Download just your answers and working, or add the <DocumentLink className="font-semibold text-accent hover:underline" href={exam.source}>official question paper</DocumentLink> to put your answers after the matching pages. Nothing is uploaded.</p>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <label className="grid gap-1 text-sm">Add the original PDF (optional)<input type="file" accept="application/pdf,.pdf" className="max-w-full text-sm" onChange={e=>{const file=e.target.files?.[0];if(file)void loadOriginal(file);}}/></label>
           {original&&<button type="button" className={button} onClick={()=>{setOriginal(undefined);setNotice("");}}>Remove original</button>}
@@ -163,7 +164,7 @@ export function InteractiveExamDesk({exam,accountKey, archivePaper}:{ archivePap
                   <span>Page {documentPage} of {active.endPage}</span>
                   <button type="button" className={button} aria-label="Next question page" disabled={documentPage>=active.endPage} onClick={()=>setPage(documentPage+1)}><ArrowRight className="size-4" aria-hidden="true"/></button>
                 </>}
-                <a href={documentHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1 font-semibold text-accent hover:underline">Official PDF <ArrowUpRight className="size-4" aria-hidden="true"/></a>
+                <DocumentLink href={documentHref} className="inline-flex min-h-9 items-center gap-1 font-semibold text-accent hover:underline">Official PDF <ArrowUpRight className="size-4" aria-hidden="true"/></DocumentLink>
               </div>
             </div>
             <iframe key={documentHref} src={documentHref} title={`Official exam PDF, page ${documentPage}`} referrerPolicy="no-referrer" className="block h-[55dvh] min-h-72 w-full border-0 bg-[var(--surface-strong)] lg:h-[62dvh]" />

@@ -3,7 +3,7 @@
 import { BookmarkPlus, Check, Search, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { matchingPickerBoards, type CoursePickerSubject } from "@/lib/studyCoursePicker";
-import { cleanSubjectDefaults, hasSubjectDefaultOptions, type StudySubjectDefaults } from "@/lib/studySubjectDefaults";
+import { cleanSubjectDefaults, exactSetupSpecification, hasSubjectDefaultOptions, type StudySubjectDefaults } from "@/lib/studySubjectDefaults";
 import { SubjectDefaultFields } from "./SubjectDefaultFields";
 import { useSubjectDefaultOptions } from "./subjectDefaultOptions";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -57,9 +57,12 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
   const selection = subject && board
     ? { path: `/${subject.level}/${subject.slug}/${board.code}`, name: subject.label, level: levelLabels[subject.level], board: board.name }
     : undefined;
+  const [specChoice,setSpecChoice]=useState<{path:string;code:string}>();
   const alreadySaved = !!selection && saved.some(item => item.path === selection.path);
   const { options: defaultOptions, pending: defaultsPending, failed: defaultsFailed } = useSubjectDefaultOptions(selection?.path);
   const chosenDefaults = defaultsChoice?.path === selection?.path ? defaultsChoice?.value : undefined;
+
+  const exactSpec=exactSetupSpecification(board?.specifications??[], specChoice?.path===selection?.path ? specChoice?.code : undefined, chosenDefaults?.format, chosenDefaults?.tier);
 
   useEffect(() => {
     const element = dialog.current;
@@ -140,7 +143,7 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
           </section>
         </div>
         {selection && !alreadySaved && defaultOptions && hasSubjectDefaultOptions(defaultOptions) && <div className="mt-4 rounded-xl border border-[var(--surface-border)] p-3">
-          <SubjectDefaultFields options={defaultOptions} value={chosenDefaults} onChange={value => setDefaultsChoice({ path: selection.path, value })} />
+          <SubjectDefaultFields options={defaultOptions} value={chosenDefaults} onChange={value => {setDefaultsChoice({ path: selection.path, value });setSpecChoice(undefined);}} />
           <p className="mt-2 text-xs text-secondary">This sets your starting filters. Change the default later in My Subjects, or switch filters for a one-off.</p>
         </div>}
         {selection && !alreadySaved && defaultsPending && <p role="status" className="mt-3 text-xs text-secondary">Checking whether this course has tier or format options…</p>}
@@ -151,7 +154,13 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
               {board.specifications.length > 0
                 ? <ul className="mt-1 space-y-0.5 text-xs text-secondary">{board.specifications.map(spec => <li key={spec.code}>{spec.code} · {spec.name}</li>)}</ul>
                 : <p className="mt-1 text-xs text-secondary">No specification code listed for this course.</p>}
-              {board.specifications.length > 1 && <p className="mt-1 text-xs text-secondary">Both specifications stay available on the shared course page.</p>}
+              {board.specifications.length > 1 && !alreadySaved && <label className="mt-2 block text-xs font-semibold">Your specification
+                <select className="mt-1 block min-h-11 max-w-full rounded-lg border border-[var(--surface-border)] bg-primary px-2" value={exactSpec?.code??""}
+                  onChange={event=>setSpecChoice({path:selection.path,code:event.target.value})}>
+                  <option value="">No preferred specification</option>
+                  {board.specifications.map(spec=><option key={spec.code} value={spec.code}>{spec.code} · {spec.name}</option>)}
+                </select>
+              </label>}
             </>}
             <p role="status" className="text-xs text-secondary">{message}</p>
           </div>
@@ -162,6 +171,7 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
               const defaults = cleanSubjectDefaults({
                 tier: defaultOptions?.tiers.find(t => t === chosenDefaults?.tier),
                 format: defaultOptions?.formats.find(f => f === chosenDefaults?.format),
+                specCode: exactSpec?.code,
               });
               const pinned = defaults ? { ...selection, defaults } : selection;
               if (addStudySubject(pinned)) {

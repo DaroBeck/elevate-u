@@ -4,9 +4,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { SubjectResourceNavigation } from "../src/components/subjects/SubjectResourceNavigation";
 import { contentTypes } from "../src/lib/subjectContent";
 
-test("each resource shows all twelve matching-course links and highlights only itself in each menu", () => {
+test("each resource shows matching-course links including grade boundaries and highlights only itself in each menu", () => {
   const coursePath = "/gcse/biology/aqa";
-  const expected = contentTypes.map(({ slug }) => coursePath + "/" + slug);
+  const expected = [...contentTypes.map(({ slug }) => coursePath + "/" + slug), coursePath + "/grade-boundaries"];
   for (const current of contentTypes) {
     const html = renderToStaticMarkup(<SubjectResourceNavigation
       coursePath={coursePath} courseName="Biology" examBoard="AQA" levelLabel="GCSE"

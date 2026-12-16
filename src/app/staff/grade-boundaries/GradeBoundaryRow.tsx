@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { ArrowUpRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -23,15 +24,13 @@ export function GradeBoundaryRow({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-      <a
+      <DocumentLink
         href={doc.url}
-        target="_blank"
-        rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
       >
         Grade boundaries file
         <ArrowUpRight className="size-3.5" aria-hidden="true" />
-      </a>
+      </DocumentLink>
       <div className="flex items-center gap-3">
         <span className="text-xs text-secondary/80">
           Added {isoDay(doc.createdAt)}

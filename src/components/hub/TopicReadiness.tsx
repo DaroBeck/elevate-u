@@ -1,3 +1,4 @@
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { ListChecks } from "lucide-react";
 import type { BoardExam } from "@/lib/examRunway";
 import { confidenceKey, confidenceOptions, nextTopic, topicsForPaper, type Confidence, type Ratings } from "@/lib/topicReadiness";
@@ -15,7 +16,7 @@ export function TopicReadiness({exam, ratings, setRating}:{
       <span className="text-xs font-normal text-secondary">{checked} of {topics.groups.length} confident</span>
     </summary>
     <div className="space-y-3 pb-3">
-      <p className="text-xs text-secondary">{topics.scope} <a href={topics.source} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">See assessment scope</a></p>
+      <p className="text-xs text-secondary">{topics.scope} <DocumentLink href={topics.source} className="font-semibold text-accent underline">See assessment scope</DocumentLink></p>
       <ul className="grid gap-1.5">
         {topics.groups.map(([id,label,examples])=>{
           const key=confidenceKey(exam.subjectPath,id);

@@ -1,5 +1,7 @@
 "use client";
 
+import { normaliseRichLinkTargets } from "@/lib/navigationTarget";
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { useStudyItem } from "@/components/study/useStudyItem";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
@@ -173,7 +175,7 @@ export function RevisionNotesView({
             /<img/i.test(current.sub.html) ? (
               <div
                 className={`${prose} ${canCopy ? "" : "print:hidden"}`}
-                dangerouslySetInnerHTML={{ __html: current.sub.html }}
+                dangerouslySetInnerHTML={{ __html: normaliseRichLinkTargets(current.sub.html) }}
               />
             ) : (
               <p className="text-sm text-secondary">
@@ -217,16 +219,14 @@ function DownloadButton({
       );
     }
     return (
-      <a
+      <DocumentLink
         href={pdfUrl}
-        target="_blank"
-        rel="noopener noreferrer"
         download
         className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-primary hover:bg-accent/90 transition-colors"
       >
         <Download className="size-4" aria-hidden="true" />
         Download PDF
-      </a>
+      </DocumentLink>
     );
   }
   return (

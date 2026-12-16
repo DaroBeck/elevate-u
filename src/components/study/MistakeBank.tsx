@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
@@ -108,7 +109,7 @@ export function MistakeBank({initialReview, initialFilter = "all"}:{initialRevie
               {row.notes.map(note => <p key={note} className="mt-2 whitespace-pre-wrap break-words text-sm">{note}</p>)}
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
                 {row.href && <Link href={row.href} className="inline-flex min-h-10 items-center text-accent hover:underline">{exactBankItem(row.href) ? "Open exact question" : "Open paper or archive"}</Link>}
-                {m?.paperUrl && <a href={m.paperUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1 text-accent hover:underline">Open question paper <ArrowUpRight aria-hidden="true" className="size-3.5" /></a>}
+                {m?.paperUrl && <DocumentLink href={m.paperUrl} className="inline-flex min-h-10 items-center gap-1 text-accent hover:underline">Open question paper <ArrowUpRight aria-hidden="true" className="size-3.5" /></DocumentLink>}
                 {(m || row.href) && <><button type="button" className="min-h-10 text-accent hover:underline" onClick={() => move(true)}>Mark retried</button>
                 <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => move(false)}>Retry tomorrow</button></>}
                 {row.bookmark && <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(updateSavedQuestionRefs([row.bookmark!], false) ? "Bookmark removed." : "This browser couldn’t remove the bookmark.")}>Remove bookmark</button>}

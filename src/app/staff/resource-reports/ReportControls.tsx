@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { useActionState, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { publicReplacement, reportStates } from "@/lib/resourceInbox";
@@ -48,7 +49,7 @@ export function RepairForm({id,docs,initialField,history}:{id:string;docs:LinkCh
       <div className="grid gap-3 md:grid-cols-2" aria-label="Before and after link preview">
         <div className="min-w-0 rounded-xl border border-[var(--surface-border)] p-3 text-sm">
           <p className="font-semibold">Before · current {shown.label}</p>
-          {current&&<a href={current} rel="noopener noreferrer" target="_blank" className="inline-flex items-center gap-1 font-semibold text-accent underline">Open current file <ExternalLink size={14} aria-hidden="true"/></a>}
+          {current&&<DocumentLink href={current} className="inline-flex items-center gap-1 font-semibold text-accent underline">Open current file <ExternalLink size={14} aria-hidden="true"/></DocumentLink>}
           <p className="break-all text-xs text-secondary">{shown.url??"No current link"}</p>
         </div>
         <div className="min-w-0 rounded-xl border border-[var(--surface-border)] p-3 text-sm">
@@ -61,7 +62,7 @@ export function RepairForm({id,docs,initialField,history}:{id:string;docs:LinkCh
       </label>
       {preview&&<div className="grid gap-2">
         <p className="text-sm text-secondary">Replacement host: <strong>{new URL(preview).hostname}</strong></p>
-        <a href={preview} rel="noopener noreferrer" target="_blank" className={button+" w-fit"} onClick={()=>{setOpened(preview);setReviewed(false);}}>Preview replacement <ExternalLink size={15} className="ml-2" aria-hidden="true"/></a>
+        <DocumentLink href={preview} className={button+" w-fit"} onClick={()=>{setOpened(preview);setReviewed(false);}}>Preview replacement <ExternalLink size={15} className="ml-2" aria-hidden="true"/></DocumentLink>
         {opened===preview&&<label key={opened} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="reviewed" value="yes" required className="size-4 accent-accent" checked={reviewed} onChange={e=>setReviewed(e.target.checked)}/> I checked that this is the correct public file.</label>}
       </div>}
       <section className="rounded-xl border border-[var(--surface-border)] p-3 text-sm" aria-label="This file’s replacement history">

@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { Bookmark, BookmarkCheck, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { hasSubjectDefaultOptions, type StudySubjectDefaults, type SubjectDefaultOptions } from "@/lib/studySubjectDefaults";
+import { emptySubjectDefaultOptions, type SetupSpecification, hasSubjectDefaultOptions, type StudySubjectDefaults, type SubjectDefaultOptions } from "@/lib/studySubjectDefaults";
 import { SubjectDefaultsDialog } from "./SubjectDefaultFields";
 import { fetchSubjectDefaultOptions } from "./subjectDefaultOptions";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { addStudySubject, recordStudyVisit, toggleStudySubject, useStudy } from "./studyStorage";
 
-export function SubjectStudyActions({ subject, label }: { subject: StudySubject; label: string }) {
+export function SubjectStudyActions({ subject, label, specs = [] }: { subject: StudySubject; label: string; specs?: SetupSpecification[] }) {
   const [error, setError] = useState(false);
   const [confirmedPath, setConfirmedPath] = useState("");
   const [pending, setPending] = useState(false);
@@ -37,9 +37,9 @@ export function SubjectStudyActions({ subject, label }: { subject: StudySubject;
     setPending(true);
     try {
       const options = await fetchSubjectDefaultOptions(path);
-      if (hasSubjectDefaultOptions(options)) setDefaultsOptions(options);
+      if (hasSubjectDefaultOptions(options) || specs.length) setDefaultsOptions(options);
       else add();
-    } catch { add(); } finally { setPending(false); }
+    } catch { if (specs.length) setDefaultsOptions(emptySubjectDefaultOptions); else add(); } finally { setPending(false); }
   }
   return (
     <div>
@@ -57,7 +57,7 @@ export function SubjectStudyActions({ subject, label }: { subject: StudySubject;
           </button>
         </div>
       )}
-      {defaultsOptions && <SubjectDefaultsDialog subject={subject} options={defaultsOptions} onSave={add} onClose={() => setDefaultsOptions(undefined)} />}
+      {defaultsOptions && <SubjectDefaultsDialog subject={subject} options={defaultsOptions} specs={specs} onSave={add} onClose={() => setDefaultsOptions(undefined)} />}
       {error && <p role="status" className="mt-1 text-xs text-secondary">This browser couldn’t save that change.</p>}
     </div>
   );

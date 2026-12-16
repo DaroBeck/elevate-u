@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import { useStudyItem } from "@/components/study/useStudyItem";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
@@ -197,10 +198,8 @@ function ResourceLink({
 }) {
   if (!href) return null;
   return (
-    <a
+    <DocumentLink
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
       className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
         primary
           ? "bg-accent/15 text-accent hover:bg-accent/25"
@@ -209,6 +208,6 @@ function ResourceLink({
     >
       <Icon className="size-4" aria-hidden="true" />
       {children}
-    </a>
+    </DocumentLink>
   );
 }

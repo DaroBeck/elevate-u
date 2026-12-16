@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import {
   ArrowDown,
   ArrowUp,
@@ -354,15 +355,13 @@ function PdfSection({
       <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
         {subtopic.pdfUrl ? (
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <a
+            <DocumentLink
               href={subtopic.pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
             >
               <FileText className="size-4" aria-hidden="true" /> Current PDF
               <ExternalLink className="size-3.5" aria-hidden="true" />
-            </a>
+            </DocumentLink>
             <button
               type="button"
               onClick={() => onChange(undefined)}

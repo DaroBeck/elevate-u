@@ -1,5 +1,6 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
 import { BarChart3, ExternalLink } from "lucide-react";
 import { useState } from "react";
@@ -41,7 +42,7 @@ export function PaperScoreTrends({subjects,progress}:{subjects:readonly StudySub
                 {boundary?<>
                   {boundary.gap!==undefined?`${boundary.gap} ${boundary.gap===1?"mark":"marks"} to ${boundary.grade}`:"Highest published boundary reached"}
                   <span>· {boundary.kind==="notional"?"Notional paper boundary":"Single-paper qualification boundary"}</span>
-                  <a className="inline-flex min-h-8 items-center gap-1 font-semibold text-accent underline" href={boundary.source} target="_blank" rel="noopener noreferrer">Board source <ExternalLink size={12} aria-hidden="true"/></a>
+                  <DocumentLink className="inline-flex min-h-8 items-center gap-1 font-semibold text-accent underline" href={boundary.source}>Board source <ExternalLink size={12} aria-hidden="true"/></DocumentLink>
                 </>:"No verified boundary for this exact paper."}
               </p>
             </li>;

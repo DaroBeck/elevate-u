@@ -1,5 +1,7 @@
 "use client";
 
+import { DocumentLink } from "@/components/shared/DocumentLink";
+import { rememberExactStudy } from "@/components/study/ExactResume";
 import { readTopicRecoveryIds } from "@/lib/questionBankRoutes";
 import Link from "next/link";
 import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, ExternalLink, FileText, Play, RotateCcw, Shuffle } from "lucide-react";
@@ -201,7 +203,11 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   }, [practice?.ends]);
 
   function setPractice(next: Practice | undefined) {
-    if (next) setFocusedId(undefined);
+    if (next) {
+      setFocusedId(undefined);
+      const q = rowsById.get(next.ids[next.at]);
+      if(q) rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);
+    }
     setPracticeState(next);
     try {
       if (next) localStorage.setItem(storeKey, JSON.stringify(next)); else localStorage.removeItem(storeKey);
@@ -391,13 +397,11 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 <p className="text-xs font-semibold uppercase tracking-wide text-secondary">{isWhole ? "Question overview" : formats[q.format] ?? "Question preview"}</p>
                 {!isWhole && <h4 className="mt-1 font-semibold">{q.title}</h4>}
                 {isWhole ? <ul className="mt-2 space-y-1 text-sm text-secondary">
-                  {parts.map(part => <li key={part.id}><a className="text-accent hover:underline" href={questionPdfPage(part.questionPdf,part.questionPage)}
-                    target="_blank" rel="noopener noreferrer">Q{part.ref}</a>{` · ${part.title} · ${plural(part.marks, "mark")}`}</li>)}
+                  {parts.map(part => <li key={part.id}><DocumentLink className="text-accent hover:underline" href={questionPdfPage(part.questionPdf,part.questionPage)}>Q{part.ref}</DocumentLink>{` · ${part.title} · ${plural(part.marks, "mark")}`}</li>)}
                 </ul> : showPreview && <p className="mt-2 text-sm leading-relaxed text-secondary">{q.preview}</p>}
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <a className={control+" text-accent"} href={official} target="_blank" rel="noopener noreferrer">{isWhole ? "Open whole question" : "Open original question"} {arrow}</a>
-                  {!isWhole && q.contextPage<q.questionPage && <a className={control} href={questionPdfPage(q.questionPdf,q.contextPage)}
-                    target="_blank" rel="noopener noreferrer">Question context {arrow}</a>}
+                  <DocumentLink className={control+" text-accent"} href={official}>{isWhole ? "Open whole question" : "Open original question"} {arrow}</DocumentLink>
+                  {!isWhole && q.contextPage<q.questionPage && <DocumentLink className={control} href={questionPdfPage(q.questionPdf,q.contextPage)}>Question context {arrow}</DocumentLink>}
                 </div>
               </div>}
               <button type="button" onClick={() => bookmark(parts, !bookmarked)} aria-pressed={bookmarked}
@@ -413,7 +417,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             </label>}
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`}
-                onClick={() => setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id])}>
+                onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);}}>
                 {open ? "Hide mark scheme" : "Mark scheme"}</button>
               <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>
               <details className="relative">
@@ -422,9 +426,9 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                   <button type="button" className={control+" justify-start"} disabled={inMistakes} onClick={e=>{setMistake(q);closeMenu(e.currentTarget);}}>
                     {inMistakes ? "Already in Mistake Bank" : isWhole ? `Add Q${number} to Mistake Bank` : "Add to Mistake Bank"}
                   </button>
-                  <a className={control+" justify-start"} href={q.questionPdf} target="_blank" rel="noopener noreferrer">Original paper {arrow}</a>
-                  <a className={control+" justify-start"} href={q.schemePdf} target="_blank" rel="noopener noreferrer">Whole mark scheme {arrow}</a>
-                  {q.examinerPdf && <a className={control+" justify-start"} href={q.examinerPdf} target="_blank" rel="noopener noreferrer">Full examiners’ report {arrow}</a>}
+                  <DocumentLink className={control+" justify-start"} href={q.questionPdf}>Original paper {arrow}</DocumentLink>
+                  <DocumentLink className={control+" justify-start"} href={q.schemePdf}>Whole mark scheme {arrow}</DocumentLink>
+                  {q.examinerPdf && <DocumentLink className={control+" justify-start"} href={q.examinerPdf}>Full examiners’ report {arrow}</DocumentLink>}
                 </div>
               </details>
             </div>
@@ -432,8 +436,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               {open && (scheme.length ? <Crops base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} full={q.format === "multiple-choice" ? QUESTION_WIDTH : SCHEME_WIDTH} />
                 : <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--surface-border)] p-2 text-sm text-secondary">
                   <span>Check your working against the original mark scheme.</span>
-                  {parts.map(part => <a key={part.id} className={control+" text-accent"} href={questionPdfPage(part.schemePdf,part.schemePage)}
-                    target="_blank" rel="noopener noreferrer">{isWhole ? `Mark scheme for Q${part.ref}` : "Open mark scheme"} {arrow}</a>)}
+                  {parts.map(part => <DocumentLink key={part.id} className={control+" text-accent"} href={questionPdfPage(part.schemePdf,part.schemePage)}>{isWhole ? `Mark scheme for Q${part.ref}` : "Open mark scheme"} {arrow}</DocumentLink>)}
                 </div>)}
             </div>
             {(!isWhole || open) && parts.map(part => <QuestionBankMarking key={part.id} question={part}
@@ -446,8 +449,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             </button>}
             {hasReport && reportOpen && <div id={`report-${q.id}`} className="mt-2">
               {q.examinerComments ? <ExaminerComments parts={parts} id={`report-${q.id}`} />
-                : <p className="text-sm text-secondary">There are no per-question comments for this paper yet. <a className="text-accent hover:underline"
-                  href={q.examinerPdf} target="_blank" rel="noopener noreferrer">Open the examiners’ report</a>.</p>}
+                : <p className="text-sm text-secondary">There are no per-question comments for this paper yet. <DocumentLink className="text-accent hover:underline"
+                  href={q.examinerPdf}>Open the examiners’ report</DocumentLink>.</p>}
             </div>}
           </div>
         </article>;
