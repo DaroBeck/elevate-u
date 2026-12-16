@@ -50,13 +50,14 @@ export function Plant({ stage, className }: { stage: number; className?: string 
 function Flower({ size }: { size: number }) {
   return <svg aria-hidden="true" viewBox="0 0 40 52" className="h-12 w-9" fill="none">
     <ellipse cx="20" cy="47" rx="15" ry="4" fill="#c69b6d" opacity=".45" />
-    {size >= 1 && <path d={`M20 46V${size === 1 ? 32 : 22}`} stroke={green} strokeWidth="2.5" strokeLinecap="round" />}
+    {size >= 1 && <path d={`M20 46V${size === 1 ? 32 : size === 2 ? 24 : 20}`} stroke={green} strokeWidth="2.5" strokeLinecap="round" />}
     {size >= 2 && <path d="M20 38c-6 0-8-4-8-7 5 0 8 3 8 7Z" fill={leaf} />}
+    {size === 3 && <path d="M20 33c6 0 8-4 8-7-5 0-8 3-8 7Z" fill={leafLight} />}
     {size === 1 && <ellipse cx="20" cy="30" rx="3.5" ry="5" fill={petal} />}
     {size >= 2 && <g>{Array.from({ length: 5 }, (_, i) => {
-      const a = i * 2 * Math.PI / 5 - Math.PI / 2, r = size === 3 ? 7 : 5;
-      return <circle key={i} cx={20 + Math.cos(a) * r} cy={18 + Math.sin(a) * r} r={size === 3 ? 6 : 4.5} fill={size === 3 ? petal : "#f6cdf3"} />;
-    })}<circle cx="20" cy="18" r={size === 3 ? 4.5 : 3.5} fill={centre} /></g>}
+      const a = i * 2 * Math.PI / 5 - Math.PI / 2, r = size === 3 ? 9 : 4.5;
+      return <circle key={i} cx={20 + Math.cos(a) * r} cy={(size === 3 ? 15 : 19) + Math.sin(a) * r} r={size === 3 ? 7.5 : 3.8} fill={size === 3 ? petal : "#f6cdf3"} />;
+    })}<circle cx="20" cy={size === 3 ? 15 : 19} r={size === 3 ? 5 : 3} fill={centre} /></g>}
   </svg>;
 }
 

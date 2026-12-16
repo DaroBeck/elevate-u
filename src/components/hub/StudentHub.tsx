@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, Layers, NotebookPen, Pencil, Plus, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, Layers, NotebookPen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 import { courseAvailabilityLabel, type HubCourseAvailabilityMap } from "@/lib/studyCoursePicker";
 import type { SubjectPaperProgress } from "@/lib/paperChecklist";
@@ -16,6 +16,7 @@ import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
 import { StreakCard, WeeklyGoals, type WeekStats } from "./StreakGoals";
 import { Garden } from "./Garden";
+import { ShareProgress } from "./ShareProgress";
 import { ExamRunway, RunwayTeaser, useQuickRunway } from "./ExamRunway";
 import { BankProgress, BankTopicBreakdown } from "./BankProgress";
 import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
@@ -197,7 +198,9 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const reviewFrom = shiftWeek(today, reviewLastWeek ? -1 : 0);
   const sunday = new Date(reviewFrom+"T12:00:00");
   sunday.setDate(sunday.getDate()+6);
-  const reviewLabel = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"}).formatRange(new Date(reviewFrom+"T12:00:00"),sunday);
+  // Two plain dates rather than formatRange, whose spacing differs between Node and browsers (a hydration mismatch).
+  const shortDate = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"});
+  const reviewLabel = `${shortDate.format(new Date(reviewFrom+"T12:00:00"))} – ${shortDate.format(sunday)}`;
   const week = weekReview(entries,reviewFrom,weeklyTrackedSeconds(time,reviewFrom,now),today);
   function toggleBusy() { setMessage(prefs.setBusy(!prefs.busy) ? "" : "Couldn’t save week settings in this browser."); }
   const due = workspace.mistakes.filter(m => mistakeIsDue(m, now)).length;
@@ -281,6 +284,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <StreakCard stats={weekStats} />
               <WeeklyGoals userId={userId} stats={weekStats} />
               <FocusTimer userId={userId} />
+              <Link href="/hub?view=progress#share-progress" scroll={false} className="hub-shortcut"><Pictogram icon={Share2}/><span className="min-w-0 flex-1"><strong className="block text-sm">Share your progress</strong><span className="text-xs text-secondary">A read-only link for a parent or tutor</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Link href={hubLink("cards")} scroll={false} className="hub-shortcut"><Pictogram icon={Layers}/><span className="min-w-0 flex-1"><strong className="block text-sm">Flashcards</strong><span className="text-xs text-secondary">Browse decks by subject</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Link href={hubLink("mistakes")} scroll={false} className="hub-shortcut"><Pictogram icon={NotebookPen}/><span className="min-w-0 flex-1"><strong className="block text-sm">Saved &amp; retries</strong><span className="text-xs text-secondary">{due ? `${due} ready to review` : "Review tricky questions"}</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={canopyPreview} compact />
@@ -309,6 +313,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {(current === "saved" || current === "mistakes") && <><HHeading title="Saved & retries" description="Bookmarks, questions to retry, and questions you’ve retried. Use the filters to switch views." /><MistakeBank key={current + (initialReview ?? "all")} initialReview={initialReview} initialFilter={current === "saved" ? "saved" : "all"} /></>}
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <StudySyncPanel />
+            <div className="mb-4" id="share-progress"><ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} /></div>
             <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby="weekly-review">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 id="weekly-review" className="font-bold">Weekly Review</h2>

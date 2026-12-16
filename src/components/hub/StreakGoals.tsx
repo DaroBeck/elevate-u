@@ -93,7 +93,7 @@ export function WeeklyGoals({ userId, stats }: { userId: string; stats: WeekStat
     } catch { setError(true); }
   }
   const goals = [
-    { key: "minutes", label: "Study time", done: stats.weekSeconds / 60, target: targets.minutes, show: (n: number) => formatStudyTime(n * 60) },
+    { key: "minutes", label: "Study time", done: stats.weekSeconds / 60, target: targets.minutes, show: (n: number) => n % 60 ? formatStudyTime(n * 60) : `${n / 60}h` },
     { key: "days", label: "Study days", done: stats.weekDays, target: targets.days, show: (n: number) => `${n} ${n === 1 ? "day" : "days"}` },
     { key: "questions", label: "Questions", done: stats.weekQuestions, target: targets.questions, show: (n: number) => String(n) },
     { key: "papers", label: "Past papers", done: stats.weekPapers, target: targets.papers, show: (n: number) => `${n} ${n === 1 ? "paper" : "papers"}` },
