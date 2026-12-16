@@ -2,6 +2,7 @@
 
 import { sendEmail } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
+import { qualificationSuggestionMessage } from "@/lib/qualificationSuggestion";
 
 export type SubmitSuggestionResult = { ok: true } | { ok: false; error: string };
 
@@ -39,13 +40,10 @@ export async function submitSuggestion(formData: FormData): Promise<SubmitSugges
 }
 
 export async function suggestQualification(formData: FormData): Promise<SubmitSuggestionResult> {
-  const qualification = String(formData.get("qualification") ?? "").trim();
-  const rationale = String(formData.get("rationale") ?? "").trim();
-  if (qualification.length < 2 || qualification.length > 120 || rationale.length < 3 || rationale.length > 500) {
-    return { ok: false, error: "Enter a qualification name and a short reason (up to 500 characters)." };
-  }
+  const message = qualificationSuggestionMessage(formData);
+  if (!message) return { ok: false, error: "Enter a qualification name and a short reason (up to 500 characters)." };
   try {
-    await prisma.suggestion.create({ data: { message: `Qualification suggestion: ${qualification}\n\nReason: ${rationale}` } });
+    await prisma.suggestion.create({ data: { message } });
     return { ok: true };
   } catch {
     return { ok: false, error: "Your suggestion couldn’t be saved. Keep a copy and try again later." };

@@ -14,7 +14,7 @@ test("a checklist practice link resolves the precise topic and option even when 
   assert.equal(findBankPracticeTopic([a,b],params)?.outline.id,"modular");
   assert.equal(findBankPracticeTopic([a,b],params)?.topic.id,"cell");
   assert.equal(questionBankDefaultFormat(params,["linear","modular"],"linear"),undefined);
-  assert.equal(questionBankDefaultTier(params,["foundation","higher"],"foundation"),"all");
+  assert.equal(questionBankDefaultTier(params,["foundation","higher"],"Foundation"),"all");
   params.set("group","not-exact");
   assert.equal(findBankPracticeTopic([a,b],params),undefined);
   assert.equal(findBankPracticeTopic([a,b],new URLSearchParams({topic:"1.1"}))?.topic.id,"wall");

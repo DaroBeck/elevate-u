@@ -3,7 +3,7 @@ import test from "node:test";
 import { checklistSnapshot, paperAttemptKey, paperScoresKey } from "../src/lib/paperChecklist";
 import { isSpoilerDocument } from "../src/lib/paperPractice";
 import { pastPaperKey, type PastPaper } from "../src/lib/pastPapers";
-import { readPaperScoreHistory, recordPaperScore, removeLatestPaperScore } from "../src/lib/paperScoreHistory";
+import { comparablePaperScores, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore } from "../src/lib/paperScoreHistory";
 function memory() {
   const rows = new Map<string, string>();
   return { getItem: (k: string) => rows.get(k) ?? null, setItem: (k: string, v: string) => void rows.set(k, v), removeItem: (k: string) => void rows.delete(k) };
@@ -40,4 +40,23 @@ test("a finished untimed attempt is checklist completion evidence", () => {
 test("spoiler document filtering preserves answer booklets and formula sheets", () => {
   for (const title of ["Mark scheme", "Markscheme", "Worked solutions", "Answers", "Examiner’s report", "Scoring guide"]) assert.ok(isSpoilerDocument(title), title);
   for (const title of ["Formula sheet", "Answer booklet", "Answer sheet", "Source insert"]) assert.equal(isSpoilerDocument(title), false, title);
+});
+
+test("score comparisons are like-for-like, never against open-book or unlabelled scores", () => {
+  const store = memory();
+  store.setItem(paperScoresKey(archive), JSON.stringify({ [key]: "40" }));
+  recordPaperScore(store, archive, key, "52", "timed", "t1", 1);
+  recordPaperScore(store, archive, key, "89", "open-book", "o1", 2);
+  recordPaperScore(store, archive, key, "57.5", "timed", "t2", 3);
+  recordPaperScore(store, archive, key, "70", "untimed", "u1", 4);
+  const result = comparablePaperScores(readPaperScoreHistory(store, archive)[key]);
+  assert.deepEqual(result.map(c => [c.mode, c.first.value, c.latest.value, c.change]), [["timed", "52", "57.5", 5.5]]);
+});
+
+test("report forms cannot reveal spoiler links in a protected sitting", async () => {
+  const { paperDocuments } = await import("../src/lib/resourceInbox");
+  const docs = paperDocuments({ ...paper, questionPaper: "/qp", markScheme: "/ms", examinerReport: "/er", extras: [
+    { label: "Scoring guidelines", url: "/sg" }, { label: "Data booklet", url: "/db" },
+  ] }, true);
+  assert.deepEqual(docs.map(d => d.field), ["questionPaper", "extra-1"]);
 });

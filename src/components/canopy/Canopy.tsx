@@ -49,7 +49,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
 }) {
   const signedIn = status === "signed-in";
   const [id,setId]=useState(initialRoom);
-  const [groupView,setGroupView]=useState<"board"|"log"|"timer"|"members">("board");
+  const [groupView,setGroupView]=useState<"board"|"log"|"timer"|"members"|"safety">("board");
   const [room,setRoom]=useState<CanopyRoom>();
   const [rooms,setRooms]=useState<CanopyListItem[]>();
   const [name,setName]=useState("");
@@ -141,7 +141,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
     } catch(error) {
       if (!signal.aborted && requestRevision===revision.current) setNetwork(error instanceof Error ? error.message : "Couldn’t check the room.");
     }
-  },[id,request]);
+  },[id,request,openRoom]);
 
   useEffect(()=>{
     if (!signedIn) return;
@@ -245,7 +245,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
               <p className="text-xs font-semibold text-secondary">{room.publicGroup?"PUBLIC STUDY GROUP · PREVIEW":"INVITE-ONLY STUDY GROUP"}</p>
               <h3 className="mt-1 break-words text-2xl font-bold">{room.name}</h3>
               <nav className="mt-3 flex flex-wrap gap-2" aria-label="Study group sections">
-                {([["board","Activity"],["log","My study"],["timer","Shared timer"],["members","Members & invite"]] as const).map(([key,title])=><button type="button" key={key} className={button+(groupView===key?" border-emerald-500/60 bg-emerald-500/10":"")} aria-pressed={groupView===key} onClick={()=>setGroupView(key)}>{title}</button>)}
+                {([["board","Activity"],["log","My study"],["timer","Shared timer"],["members","Members & invite"],["safety","Safety & exit"]] as const).map(([key,title])=><button type="button" key={key} className={button+(groupView===key?" border-emerald-500/60 bg-emerald-500/10":"")} aria-pressed={groupView===key} onClick={()=>setGroupView(key)}>{title}</button>)}
               </nav>
             </header>
             {groupView==="board"&&<div className="hub-card flex flex-wrap items-center justify-between gap-3 p-4">
@@ -258,6 +258,11 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
             {groupView==="timer"&&
             <section className="hub-card min-w-0 p-5 text-center sm:p-7">
               <h4 className="text-xl font-bold">Focus together</h4><p className="mt-1 text-sm text-secondary">The group shares this countdown. Use My study if you want to log your own time separately.</p>
+              {!room.publicGroup && <div className="mx-auto mt-4 max-w-md rounded-lg border border-[var(--surface-border)] p-3 text-left">
+                <h5 className="text-sm font-semibold">Session agenda</h5>
+                <p className="mt-1 break-words text-sm text-secondary">{room.collaboration ? room.collaboration.agenda || "No agenda has been set." : "Shared planning storage isn’t connected for this group."}</p>
+                {room.collaboration && <button type="button" className="hub-link mt-1 min-h-10 text-sm" onClick={()=>setGroupView("board")}>{room.host?"Set agenda in Activity":"View group plan"}</button>}
+              </div>}
               <p className="mt-2 text-sm text-secondary" role="status">{labels[timer.status]}</p>
               <p role="timer" aria-label="Focus time remaining" className="mx-auto my-4 flex h-36 w-36 items-center justify-center rounded-full border-4 border-emerald-400/35 bg-emerald-400/5 text-4xl font-bold tabular-nums">
                 {asTime(remainingTime(timer,now))}
@@ -272,10 +277,10 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
               {timer.status==="finished" && <><p className="flex items-center justify-center gap-2 text-sm font-semibold"><Check className="size-4" aria-hidden="true"/> Focus session ended</p>{room.host&&<button type="button" className={button+" mt-3"} onClick={()=>run("reset")} disabled={busy}>Set up another session</button>}</>}
               <div className="mt-5 flex items-center justify-center gap-2 text-sm text-secondary"><Sprout className="size-5 text-emerald-500" aria-hidden="true"/>{planted?"You grew a tree together!":"Finish the full countdown with a friend to grow a tree."}</div>
             </section>}
+            {groupView==="safety"&&<CanopySafety key={room.id} room={room} busy={busy} mutate={mutate} />}
             {groupView==="members"&&<section className="hub-card min-w-0 p-5" aria-label="Group members">
               <h3 className="flex items-center gap-2 font-bold"><Users className="size-4" aria-hidden="true"/>Group members <span className="text-xs text-secondary">{room.members.length}/8</span></h3>
               <ul className="mt-3 space-y-2">{room.members.map(m=><li className="text-sm" key={m.seat}>{m.seat===1?"Host":`Study buddy ${m.seat-1}`}{m.you?" (you)":""}</li>)}</ul>
-              <CanopySafety key={room.id} room={room} busy={busy} mutate={mutate} />
               {room.host && <div className="mt-5 border-t border-[var(--surface-border)] pt-4">
                 {inviteHref && <><label className="text-xs font-semibold">Private invite link<input className={field} readOnly value={inviteHref} onFocus={e=>e.target.select()} /></label><button className={button+" mt-2"} onClick={()=>void copy()}><Link2 className="size-4" aria-hidden="true"/> Copy invite link</button></>}
                 <button className={(inviteHref?"hub-link mt-3 text-xs":button)+" block"} disabled={busy} onClick={()=>void mutate({action:"new-invite",room:id})}>{inviteHref?"Replace invite link":"Get a new invite link"}</button>

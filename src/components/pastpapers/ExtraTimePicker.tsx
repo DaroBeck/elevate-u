@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { extraTimeOptions, parseExtraTime } from "@/lib/paperPractice";
 
-const field = "min-h-10 w-full rounded-lg border border-[var(--surface-border)] bg-primary px-2.5 text-sm text-foreground";
+const field = "min-h-11 w-full min-w-0 rounded-lg border border-[var(--surface-border)] bg-primary px-2.5 text-base text-foreground";
 const isPreset = (n: number) => extraTimeOptions.some(preset => preset === n);
 
 export function ExtraTimePicker({ initial = 0, value, onChange, disabled }: {

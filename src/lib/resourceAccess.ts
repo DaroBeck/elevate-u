@@ -19,6 +19,8 @@ export const resourceAccessLabels: Record<ResourceAccess, string> = {
 };
 
 export const resourceAccessByContent: Readonly<Record<string, { access: ResourceAccess; note?: string }>> = {
+  "topic-frequency": { access: "public" },
+  "blurt-mode": { access: "public" },
   "past-papers": { access: "public" },
   "question-bank": { access: "public" },
   "topic-practice": { access: "novice" },

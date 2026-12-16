@@ -14,7 +14,7 @@ type History = {
 export type OverviewHistoryItem = Pick<History, "id" | "operation" | "restoredRevision"> & {
   createdAt: string;
   changes: ReturnType<typeof overviewDiff>;
-  restoreChanges: ReturnType<typeof overviewDiff>;
+  restoreBlocks: Block[];
 };
 
 export function overviewRow(db: Reader, target: OverviewTarget): Promise<Row | null> {
@@ -29,7 +29,7 @@ export async function overviewHistoryInstalled(db: Reader) {
   return rows[0]?.installed === true;
 }
 
-export async function listOverviewHistory(db: Reader, target: OverviewTarget, current: Block[]): Promise<OverviewHistoryItem[]> {
+export async function listOverviewHistory(db: Reader, target: OverviewTarget): Promise<OverviewHistoryItem[]> {
   const rows = await db.$queryRaw<History[]>`
     SELECT id::text AS id, "beforeBlocks", "afterBlocks", operation, "restoredRevision"::text AS "restoredRevision", "createdAt"
     FROM "ContentOverviewHistory"
@@ -37,21 +37,21 @@ export async function listOverviewHistory(db: Reader, target: OverviewTarget, cu
     ORDER BY id DESC LIMIT 15`;
   return rows.map(({ beforeBlocks, afterBlocks, createdAt, ...row }) => ({
     ...row, createdAt: createdAt.toISOString(), changes: overviewDiff(parseBlocks(beforeBlocks), parseBlocks(afterBlocks)),
-    restoreChanges: overviewDiff(current, parseBlocks(beforeBlocks)),
+    restoreBlocks: parseBlocks(beforeBlocks),
   }));
 }
 
 export async function writeOverviewRevision(db: Writer, target: OverviewTarget, update: {
   expected: string; userId: string; blocks: Block[];
-} & ({ operation: "publish" } | { operation: "restore"; revision: string })) {
+} & ({ operation: "publish"; requireHistory?: boolean } | { operation: "restore"; revision: string })) {
   // Call inside one Prisma transaction: the compare-and-swap and history insert
   // succeed together. The updatedAt token also protects installs without history.
   const row = await overviewRow(db, target);
   if (overviewVersion(row) !== update.expected) return { status: "stale" } as const;
   const installed = await overviewHistoryInstalled(db);
+  if (!installed && (update.operation === "restore" || update.requireHistory)) return { status: "unavailable" } as const;
   let after = update.blocks;
   if (update.operation === "restore") {
-    if (!installed) return { status: "unavailable" } as const;
     const saved = await db.$queryRaw<{ beforeBlocks: unknown }[]>`
       SELECT "beforeBlocks" FROM "ContentOverviewHistory" WHERE id::text=${update.revision}
       AND level=${target.level} AND "subjectSlug"=${target.subjectSlug} AND "boardCode"=${target.boardCode}`;

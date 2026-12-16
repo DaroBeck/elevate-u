@@ -15,7 +15,7 @@ export function PaperDocumentPane({ documents, label, onReorder }: {
   const [over, setOver] = useState<string | null>(null);
   const [feedback, setFeedback] = useState("");
   const active = Math.max(0, documents.findIndex((doc) => doc.url === requestedUrl));
-  const tabControl = "grid size-8 shrink-0 place-items-center rounded-md border border-[var(--surface-border)] text-secondary hover:text-accent disabled:opacity-35";
+  const tabControl = "grid size-11 shrink-0 place-items-center rounded-md border border-[var(--surface-border)] text-secondary hover:text-accent disabled:opacity-35";
 
   function choose(index: number) {
     const item = documents[index];
@@ -35,11 +35,11 @@ export function PaperDocumentPane({ documents, label, onReorder }: {
 
   return (
     <section aria-label={label} className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]">
-      <div role="tablist" aria-label={label + " tabs"} className="flex shrink-0 gap-1 overflow-x-auto border-b border-[var(--surface-border)] p-1.5">
+      <div role="tablist" aria-label={label + " tabs"} className="flex min-w-0 shrink-0 flex-wrap gap-1 border-b border-[var(--surface-border)] p-1.5">
         {documents.map((doc, index) => (
           <button key={doc.url} type="button" id={`${id}-tab-${index}`} role="tab" aria-selected={active === index}
             aria-controls={`${id}-panel-${index}`} tabIndex={active === index ? 0 : -1} draggable={documents.length > 1}
-            className={`inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg border border-transparent px-2.5 text-xs font-semibold ${active === index ? "bg-accent/15 text-accent" : "text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground"} ${over === doc.url ? "border-accent" : ""}`}
+            className={`inline-flex min-h-11 max-w-full items-center gap-1 rounded-lg border border-transparent px-2.5 text-left text-sm leading-snug break-words font-semibold ${active === index ? "bg-accent/15 text-accent" : "text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground"} ${over === doc.url ? "border-accent" : ""}`}
             onClick={() => choose(index)}
             onDragStart={(event) => {
               if (documents.length < 2) return;
@@ -76,7 +76,7 @@ export function PaperDocumentPane({ documents, label, onReorder }: {
               }
             }}>
             {documents.length > 1 && <GripVertical className="size-3.5 shrink-0 cursor-grab opacity-65" aria-hidden="true" />}
-            {doc.label}
+            <span className="min-w-0 break-words">{doc.label}</span>
           </button>
         ))}
       </div>
@@ -86,7 +86,7 @@ export function PaperDocumentPane({ documents, label, onReorder }: {
           hidden={active !== index} className="min-h-0 flex-1 [&:not([hidden])]:flex [&:not([hidden])]:flex-col">
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-[var(--surface-border)] bg-primary px-2.5 py-1.5">
             <a href={doc.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${doc.label} in browser`}
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-accent/10 px-2.5 text-xs font-bold text-accent hover:bg-accent/20 hover:underline">
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-accent/10 px-2.5 text-xs font-bold text-accent hover:bg-accent/20 hover:underline">
               <ArrowUpRight className="size-4" aria-hidden="true" />{doc.inline ? "Open PDF in browser" : "Open document in browser"}
             </a>
             {documents.length > 1 && <div role="group" aria-label="Reorder selected tab" className="flex gap-1">

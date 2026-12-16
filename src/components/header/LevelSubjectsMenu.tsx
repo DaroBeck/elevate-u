@@ -85,6 +85,10 @@ export function LevelSubjectsMenu({
   // Vertical offset (px) of the active row, so the flyout can sit next to it
   // rather than always at the top of the menu.
   const [flyoutTop, setFlyoutTop] = useState(0);
+  const [flyoutHeight, setFlyoutHeight] = useState<number>();
+  const [flyoutLeft, setFlyoutLeft] = useState(false);
+  const flyoutRef = useRef<HTMLDivElement>(null);
+  const groupTrigger = useRef<HTMLButtonElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const closeMenu = useNavDropdownClose();
 
@@ -99,9 +103,14 @@ export function LevelSubjectsMenu({
     }
     const container = containerRef.current;
     if (container) {
-      setFlyoutTop(
-        button.getBoundingClientRect().top - container.getBoundingClientRect().top,
-      );
+      const box = container.getBoundingClientRect();
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const flyoutWidth = (isNested ? 18 : 16) * rem;
+      setFlyoutLeft(box.right + flyoutWidth + 16 > window.innerWidth && box.left >= flyoutWidth + 8);
+      const top = Math.max(0, Math.min(button.getBoundingClientRect().top - box.top, window.innerHeight - box.top - 160));
+      setFlyoutTop(top);
+      setFlyoutHeight(Math.min(28 * rem, Math.max(80, window.innerHeight - box.top - top - 8)));
+
     }
     setActiveKey(key);
   }
@@ -122,9 +131,14 @@ export function LevelSubjectsMenu({
             <button
               key={group.key}
               type="button"
-              onClick={(e) => toggleGroup(group.key, e.currentTarget)}
+              onClick={(e) => {
+                const show = !isActive;
+                groupTrigger.current = e.currentTarget;
+                toggleGroup(group.key, e.currentTarget);
+                if (show && e.detail === 0) requestAnimationFrame(() => flyoutRef.current?.querySelector("a")?.focus());
+              }}
+              onKeyDown={e => { if (e.key === "Escape" && isActive) { e.preventDefault(); e.stopPropagation(); setActiveKey(null); } }}
               aria-expanded={isActive}
-              aria-haspopup="true"
               className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-md px-2 py-1.5 text-left text-sm transition-colors ${
                 isActive
                   ? "bg-white/10 text-foreground"
@@ -152,8 +166,17 @@ export function LevelSubjectsMenu({
 
       {activeGroup && (
         <div
-          style={{ top: flyoutTop }}
-          className={`scroll-thin absolute left-full ml-2 max-h-[28rem] overflow-y-auto rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40 ${
+          ref={flyoutRef}
+          onKeyDown={e => {
+            const first = e.currentTarget.querySelector("a");
+            if (e.key !== "Escape" && !(e.key === "Tab" && e.shiftKey && e.target === first)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.key === "Escape") setActiveKey(null);
+            groupTrigger.current?.focus();
+          }}
+          style={{ top: flyoutTop, maxHeight: flyoutHeight }}
+          className={`scroll-thin absolute ${flyoutLeft ? "right-full mr-2" : "left-full ml-2"} overflow-y-auto rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40 ${
             isNested ? "w-72" : "w-64"
           }`}
         >

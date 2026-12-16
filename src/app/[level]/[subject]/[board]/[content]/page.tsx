@@ -1,3 +1,9 @@
+import { BlurtMode } from "@/components/subjects/BlurtMode";
+import { TopicFrequency } from "@/components/subjects/TopicFrequency";
+import { blurtTopics } from "@/lib/blurtMode";
+import { buildTopicFrequency } from "@/lib/topicFrequency";
+import { ExamEssentials } from "@/components/subjects/ExamEssentials";
+import { examEssentials } from "@/lib/examEssentials";
 import { checklistExtras } from "@/lib/checklistOutlines";
 import { ElevatePrintDocument } from "@/components/subjects/ElevatePrintDocument";
 import type { BankTopic } from "@/lib/questionBank";
@@ -107,8 +113,10 @@ export default async function SubjectContentPage({
   const isCourse = contentType.slug === "full-course";
   const isQuestionBank = contentType.slug === "question-bank";
   const isChecklist = contentType.slug === "learning-checklist";
+  const isBlurt = contentType.slug === "blurt-mode";
+  const isFrequency = contentType.slug === "topic-frequency";
   const isTopicPractice = contentType.slug === "topic-practice";
-  const checklistOutlines = isChecklist
+  const checklistOutlines = isChecklist || isBlurt || isFrequency
     ? buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, await getBankSpecificationDetails(level, subject, board))
     : [];
   const extras=isChecklist ? checklistExtras([level,subject,board].join("/"),checklistOutlines) : undefined;
@@ -144,7 +152,7 @@ export default async function SubjectContentPage({
     : [];
   const gradeBoundarySeries = isGradeBoundaries ? getGradeBoundarySeries(level, subject, board) : undefined;
   const gradeBoundaryNotice = isGradeBoundaries ? getGradeBoundaryNotice(level, subject, board) : undefined;
-  const revisionNotes = isRevisionNotes
+  const revisionNotes = isRevisionNotes || isBlurt
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
   const course = isCourse ? await getDisplayCourse(level, subject, board) : null;
@@ -152,7 +160,7 @@ export default async function SubjectContentPage({
     ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
     : null;
   const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
-  const currentRefs = isChecklist || isQuestionBank
+  const currentRefs = isChecklist || isQuestionBank || isFrequency
     ? hasIndexedQuestions(level, subject, board) ? getIndexedQuestionRefs(level, subject, board)
       : [...getQuestionBankPilot(level, subject, board), ...getRolloutQuestionRefs(level, subject, board)]
     : [];
@@ -256,6 +264,11 @@ export default async function SubjectContentPage({
         ) : isChecklist ? (
           <LearningChecklist coursePath={studySubject.path} extras={extras} indexedTopicCodes={[...new Set(currentRefs.flatMap(question=>question.codes))]}
             outlines={checklistOutlines} />
+        ) : isBlurt ? (
+          <BlurtMode topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
+            outline.groups.flatMap(group=> group.topics.map(topic=>topic.title))))], studySubject.path)} />
+        ) : isFrequency ? (
+          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, currentRefs)} coursePath={studySubject.path} />
         ) : isQuestionBank ? (
           <QuestionBankFoundation
             outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}
@@ -297,6 +310,7 @@ export default async function SubjectContentPage({
             {isClerkConfigured && (
               <ManagePapersLink level={level} subject={subject} board={board} />
             )}
+            <ExamEssentials data={examEssentials(studySubject.path, getCourseOverview(level, subject, board) ?? [], seededArchive?.papers ?? [])} />
             <div id="paper-filters" tabIndex={-1} className="scroll-mt-32 focus:outline-none">
               <PastPapersView
                 data={displayedArchive}

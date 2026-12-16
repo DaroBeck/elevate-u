@@ -42,9 +42,10 @@ export function draftRevisionWeek(input: {
   time: string;
   duration: number;
   limit: number;
+  before?: string;
 }): DraftSession[] {
-  const { subjects, existing, now, time, duration, limit } = input;
-  if (!subjects.length || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) || ![15,25,45].includes(duration) || ![2,3,5].includes(limit)) return [];
+  const { subjects, existing, now, time, duration, limit, before } = input;
+  if (!subjects.length || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) || ![15,25,45].includes(duration) || ![1,2,3,5].includes(limit)) return [];
   const today=new Date(now);
   const weekEnd=new Date(today.getFullYear(),today.getMonth(),today.getDate()+7);
   const counts=new Map(subjects.map(s=>[s.key,0]));
@@ -54,6 +55,7 @@ export function draftRevisionWeek(input: {
   const draft: DraftSession[]=[];
   for(let offset=0; offset<7 && draft.length<limit; offset++){
     const date=dateKey(new Date(today.getFullYear(),today.getMonth(),today.getDate()+offset));
+    if (before && date >= before) break;
     const slot={date,time,duration,title:"Revision"};
     if(startAt(slot)<=now || existing.some(e=>slotsOverlap(slot,e))) continue;
     const subject=[...subjects].sort((a,b)=>counts.get(a.key)!-counts.get(b.key)!)[0];

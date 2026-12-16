@@ -145,7 +145,7 @@ export function MySubjects({ embedded = false, paused = [], onPause }: { embedde
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-secondary">Looking for another subject? <Link href="/search" className="font-semibold text-accent hover:underline">Search all subjects</Link>.</p>
+        <p className="mt-4 text-sm text-secondary">Can’t find your course? <Link href="/search" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Search all subjects</Link> or <Link href="/suggestions#suggest-qualification" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">suggest a qualification</Link>.</p>
       </section>
       {editing && editOptions && <SubjectDefaultsDialog key={editing.path} subject={editing} options={editOptions} editing onClose={() => setEditing(undefined)}
         onSave={defaults => { const ok = updateStudySubjectDefaults(editing.path, defaults); if (ok) setStatus("Defaults updated for " + editing.name + "."); return ok; }} />}

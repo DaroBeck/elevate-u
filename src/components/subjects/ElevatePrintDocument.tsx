@@ -26,10 +26,11 @@ export function ElevatePrintDocument({ title, eyebrow, description, backHref, ba
       {description && <p>{description}</p>}
     </header>
     <div className={styles.watermark} aria-hidden="true">
-      {Array.from({ length: 20 }, (_, i) => <div key={i}>
-        {/* Repeated art is a print-only watermark, not a standalone image. */}
-        <Image src="/branding/logo.png" width={105} height={36} alt="" loading="eager" />
-        <span>ElevateU</span>
+      {Array.from({ length: 5 }, (_, row) => <div key={row} className={styles.watermarkRow}>
+        {Array.from({ length: row % 2 ? 4 : 3 }, (_, column) => <div key={column} className={styles.watermarkTile}>
+          <Image src="/branding/logo.png" width={112} height={38} alt="" loading="eager" />
+          <span>ElevateU</span>
+        </div>)}
       </div>)}
     </div>
     <div className={styles.content}>{children}</div>

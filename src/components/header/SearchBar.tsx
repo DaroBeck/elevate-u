@@ -4,12 +4,13 @@ import { RecentlyOpened } from "@/components/search/RecentlyOpened";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export function SearchBar({ className = "" }: { className?: string }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(false);
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -24,12 +25,13 @@ export function SearchBar({ className = "" }: { className?: string }) {
       onFocus={() => setActive(true)}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(false); }}
       onClick={event => { if ((event.target as Element).closest("a")) setActive(false); }}
-      onKeyDown={event => { if (event.key === "Escape" && active) { event.stopPropagation(); setActive(false); } }}
+      onKeyDown={event => { if (event.key === "Escape" && active && !query.trim()) { event.preventDefault(); event.stopPropagation(); inputRef.current?.focus(); setActive(false); } }}
       role="search"
       className={`relative flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 focus-within:border-accent transition-colors ${className}`}
     >
       <Search className="size-4 text-secondary shrink-0" aria-hidden="true" />
       <input
+        ref={inputRef}
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}

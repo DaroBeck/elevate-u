@@ -4,9 +4,9 @@ import { contentTypes, findContentType } from "../src/lib/subjectContent";
 import { onlyTopicalSource, parseTopicalTopics } from "../src/lib/topicalQuestions";
 import { getAvailableResources } from "../src/lib/resourceAvailability";
 
-test("the subject grid shows ten cards in the approved order", () => {
+test("the subject grid shows twelve cards in the approved order", () => {
   assert.deepEqual(contentTypes.map(c => c.slug), [
-    "learning-checklist", "past-papers", "question-bank", "subject-mastery", "topic-practice",
+    "learning-checklist", "past-papers", "topic-frequency", "question-bank", "subject-mastery", "topic-practice", "blurt-mode",
     "revision-notes", "flashcards", "mindmaps",
     "mock-papers",
     "full-course",

@@ -6,7 +6,7 @@ import { archiveSittingKey, compareArchiveSittings, isExamSitting } from "@/lib/
 import { paperPackHref } from "@/lib/paperPack";
 import { pastPaperKey, type PastPaper } from "@/lib/pastPapers";
 
-const button = "inline-flex min-h-10 items-center gap-1.5 rounded-md px-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent";
+const button = "inline-flex min-h-11 items-center gap-1.5 rounded-md px-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent";
 export function PaperPackLink({ course, paper }: { course:string; paper:PastPaper }) {
   return <a className={button} href={paperPackHref(course,"paper",pastPaperKey(paper))} aria-label={`Download paper pack for ${paper.title}, ${paper.session}`}>
     <Download className="size-3.5 shrink-0" aria-hidden="true" /> Paper pack
@@ -22,7 +22,7 @@ export function PaperPackDownloads({ course, papers }: { course:string; papers:P
   const years = [...new Set(papers.filter(p=>isExamSitting(archiveSittingKey(p))).map(p=>p.year))].sort((a,b)=>b-a);
   const sittings = [...new Set(papers.map(archiveSittingKey))].sort((a,b)=>compareArchiveSittings(a,b,"newest"));
   return <details className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3">
-    <summary className="flex min-h-9 cursor-pointer items-center gap-2 font-semibold"><FileArchive className="size-4 text-accent" aria-hidden="true" /> Download paper packs</summary>
+    <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold"><FileArchive className="size-4 text-accent" aria-hidden="true" /> Download paper packs</summary>
     <p className="mt-2 text-sm text-secondary">Packs include available ElevateU-hosted PDFs. The file list has links for documents hosted elsewhere or too large to include.</p>
     <div className="mt-3 flex flex-wrap items-end gap-2">
       <label className="grid gap-1 text-sm">Choose a sitting, year or full archive

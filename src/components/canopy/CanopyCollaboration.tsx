@@ -34,8 +34,8 @@ export function CanopySafety({room,busy,mutate}:Props) {
   const [confirm,setConfirm]=useState<"leave"|"block-group">();
   const [reason,setReason]=useState("");
   const available=room.collaboration!==undefined;
-  return <details className="mt-4 border-t border-[var(--surface-border)] pt-3">
-    <summary className="min-h-11 cursor-pointer font-semibold">Safety and membership</summary>
+  return <section className="hub-card p-5" aria-labelledby="canopy-safety-title">
+    <h4 id="canopy-safety-title" className="mb-3 font-semibold">Safety and membership</h4>
     <div className="space-y-3">
       <p className="text-sm text-secondary">Study logs are private unless you opt in to share. Private notes are never shared.</p>
       {available ? <form className="flex flex-wrap items-end gap-2" onSubmit={e=>{e.preventDefault();void mutate({action:"report-group",room:room.id,reason});}}>
@@ -45,11 +45,11 @@ export function CanopySafety({room,busy,mutate}:Props) {
       </form> : <p className="text-sm text-secondary">Report and block storage isn’t enabled in this preview.</p>}
       {!confirm ? <div className="flex flex-wrap gap-2"><button type="button" className="hub-soft" onClick={()=>setConfirm("leave")}>{room.host?"Close group":"Leave group"}</button>
         {!room.host && available && <button type="button" className="hub-soft" onClick={()=>setConfirm("block-group")}>Block group</button>}</div> :
-        <div><p className="text-sm">{room.host?"Close this group for everyone? This invalidates the invite and removes access.":confirm==="block-group"?"Leave this group and prevent this account from rejoining? You can undo this in Blocked groups.":"Leave this group? You’ll need an invite again if it’s private."}</p>
-          <div className="mt-2 flex gap-2"><button type="button" className="hub-soft" disabled={busy} onClick={()=>void mutate({action:confirm,room:room.id,confirmClose:room.host})}>Confirm</button>
+        <div><p className="text-sm">{room.host?"Close this group for everyone? This invalidates the invite and deletes the group’s study logs, including private ones.":confirm==="block-group"?"Leave and block this group? This removes your study logs in this group, including private ones. You can unblock the group later, but your logs won’t be restored.":"Leave this group? This removes your study logs in this group, including private ones. You’ll need another invite to rejoin a private group."}</p>
+          <div className="mt-2 flex gap-2"><button type="button" className="hub-soft" disabled={busy} onClick={()=>void mutate({action:confirm,room:room.id,confirmClose:room.host})}>{room.host?"Close group for everyone":confirm==="block-group"?"Leave and block group":"Leave group"}</button>
             <button type="button" className="hub-soft" onClick={()=>setConfirm(undefined)}>Cancel</button></div></div>}
     </div>
-  </details>;
+  </section>;
 }
 
 export function CanopyBlockedGroups({request,onUnblocked}:{

@@ -1,3 +1,6 @@
+import { hasIndexedQuestions } from "@/lib/questionBankIndexed";
+import { getQuestionBankPilot } from "@/lib/questionBankPilot";
+import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
 import { nextOfficialSitting } from "@/lib/examEssentials";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { getQualificationNote } from "@/lib/currentQualifications";
@@ -198,6 +201,7 @@ export default async function SubjectBoardPage({
   const qualificationNote = getQualificationNote(level, subject, board);
   const courseVariants = getCourseOverview(level, subject, board);
   // The exact archive keeps AS and A Level, and board-specific resources, separate.
+  const hasFrequency = hasIndexedQuestions(level, subject, board) || getQuestionBankPilot(level, subject, board).length > 0 || getRolloutQuestionRefs(level, subject, board).length > 0;
   const nextSitting = nextOfficialSitting(studySubject.path);
   const sittingDate = nextSitting && new Intl.DateTimeFormat("en-GB", {
     dateStyle:"long", timeZone:"Europe/London",
@@ -266,7 +270,8 @@ export default async function SubjectBoardPage({
                 ? "Free sample · all notes with Novice"
                 : "Full collection planned for Novice"
               : accessNote;
-            if (!resources[slug] && !assessmentOnly && slug !== "question-bank" && slug !== "learning-checklist") {
+            const availableTool = ["question-bank","learning-checklist","blurt-mode"].includes(slug) || (slug === "topic-frequency" && hasFrequency);
+            if (!resources[slug] && !assessmentOnly && !availableTool) {
               return (
                 <Link
                   key={slug}

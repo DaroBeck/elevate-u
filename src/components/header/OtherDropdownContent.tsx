@@ -2,7 +2,7 @@
 
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { otherDropdown } from "@/lib/navigation";
 import {
   level2MenuSubjects,
@@ -23,6 +23,8 @@ const expandableItems: Record<string, BoardBakedSubject[]> = {
 
 export function OtherDropdownContent() {
   const [activeHref, setActiveHref] = useState<string | null>(null);
+  const nested = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const activeItems = activeHref ? expandableItems[activeHref] : undefined;
   const closeMenu = useNavDropdownClose();
 
@@ -39,9 +41,18 @@ export function OtherDropdownContent() {
           <button
             key={item.href}
             type="button"
-            onClick={() => setActiveHref(isActive ? null : item.href)}
+            onClick={event => {
+              trigger.current = event.currentTarget;
+              setActiveHref(isActive ? null : item.href);
+              if (!isActive && event.detail === 0) requestAnimationFrame(() => nested.current?.querySelector("a")?.focus());
+            }}
+            onKeyDown={event => {
+              if (event.key !== "Escape" || !isActive) return;
+              event.preventDefault();
+              event.stopPropagation();
+              setActiveHref(null);
+            }}
             aria-expanded={isActive}
-            aria-haspopup="true"
             className={`flex items-center justify-between rounded-md px-2 py-1.5 text-left text-sm transition-colors ${
               isActive
                 ? "bg-white/10 text-foreground"
@@ -58,7 +69,13 @@ export function OtherDropdownContent() {
       })}
 
       {activeHref && activeItems && (
-        <div className="absolute left-full top-0 ml-2 max-h-[min(65vh,28rem)] w-64 overflow-y-auto rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40">
+        <div ref={nested} onKeyDown={event => {
+          if (event.key !== "Escape" && !(event.key === "Tab" && event.shiftKey && event.target === nested.current?.querySelector("a"))) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (event.key === "Escape") setActiveHref(null);
+          trigger.current?.focus();
+        }} className="absolute right-full top-0 mr-2 max-h-[min(65vh,28rem)] w-64 overflow-y-auto rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40">
           <Link
             href={activeHref}
             onClick={closeMenu}

@@ -36,7 +36,7 @@ function loadLayout(key: string): DocumentLayout {
   return defaultLayout;
 }
 
-type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number; totalSeconds?: number; pausedMs?: number; mode?: PaperMode; startedAt?: number };
+type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number; totalSeconds?: number; pausedMs?: number; mode?: PaperMode; startedAt?: number; noSpoilers?: boolean };
 const empty: Attempt = { endsAt: null, finishedAt: null, answers: "" };
 
 function loadAttempt(key: string): Attempt {
@@ -48,6 +48,7 @@ function loadAttempt(key: string): Attempt {
       return {
         endsAt: saved.endsAt, finishedAt: saved.finishedAt, answers: saved.answers,
         mode: isPaperMode(saved.mode) ? saved.mode : undefined,
+        noSpoilers: typeof saved.noSpoilers === "boolean" ? saved.noSpoilers : undefined,
         startedAt: Number.isFinite(saved.startedAt) && saved.startedAt > 0 ? saved.startedAt : undefined,
         extraPercent: Number.isFinite(saved.extraPercent) && saved.extraPercent >= 0 && saved.extraPercent <= 200 ? saved.extraPercent : undefined,
         totalSeconds: Number.isFinite(saved.totalSeconds) && saved.totalSeconds > 0 && saved.totalSeconds <= 108000 ? saved.totalSeconds : undefined,
@@ -63,7 +64,7 @@ function loadAttempt(key: string): Attempt {
 const card = "rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]";
 const secondaryButton = "min-h-11 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold hover:border-accent/60";
 const resourceClass = "flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] bg-primary px-3 py-2 text-sm font-medium hover:border-accent/60 hover:text-accent";
-const selectClass = "min-h-10 w-full rounded-lg border border-[var(--surface-border)] bg-primary px-2.5 text-sm text-foreground";
+const selectClass = "min-h-11 w-full min-w-0 rounded-lg border border-[var(--surface-border)] bg-primary px-2.5 text-base text-foreground";
 
 function publicDoc(label: string, value: string, outboundOnly = false): PaperDocument | undefined {
   try {
@@ -106,7 +107,7 @@ export function TimedPaperSession({
   const [attempt, setAttempt] = useState(() => loadAttempt(key));
   const [now, setNow] = useState(Date.now);
   const [mode, setMode] = useState<PaperMode>("timed");
-  const [sessionNoSpoilers, setSessionNoSpoilers] = useState(noSpoilers);
+  const [sessionNoSpoilers, setSessionNoSpoilers] = useState(attempt.noSpoilers ?? noSpoilers);
   const activeMode = attempt.mode ?? (attempt.endsAt !== null ? "timed" : mode);
   const started = attempt.endsAt !== null || attempt.startedAt !== undefined;
   const [storageFailed, setStorageFailed] = useState(false);
@@ -199,10 +200,10 @@ export function TimedPaperSession({
     if (activeMode === "timed" && (!duration || extraPercent === null)) return;
     setNow(time);
     if (activeMode !== "timed") {
-      saveAttempt({ ...attempt, mode: activeMode, startedAt: time, endsAt: null, finishedAt: null });
+      saveAttempt({ ...attempt, mode: activeMode, noSpoilers: sessionNoSpoilers, startedAt: time, endsAt: null, finishedAt: null });
       return;
     }
-    saveAttempt({ ...attempt, mode: "timed", startedAt: time, extraPercent: extraPercent ?? 0, totalSeconds: duration, endsAt: time + duration * 1000, finishedAt: null, pausedMs: undefined });
+    saveAttempt({ ...attempt, mode: "timed", noSpoilers: sessionNoSpoilers, startedAt: time, extraPercent: extraPercent ?? 0, totalSeconds: duration, endsAt: time + duration * 1000, finishedAt: null, pausedMs: undefined });
   }
 
   function pauseOrResume() {
@@ -274,7 +275,7 @@ export function TimedPaperSession({
         <header className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--surface-border)] px-4 py-4 sm:px-6">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-accent">{subject ? [subject.level, subject.board, subject.name].filter(Boolean).join(" · ") : "Timed practice"}</p>
-            <h2 id={titleId} className="mt-1 text-lg font-bold sm:text-xl">{paper.title}</h2>
+            <h2 id={titleId} className="mt-1 break-words text-lg font-bold sm:text-xl">{paper.title}</h2>
             <p className="mt-1 text-xs text-secondary">{[paper.session, paper.code].filter(Boolean).join(" · ")}</p>
           </div>
           <button type="button" aria-label="Close timed practice" className="grid size-11 shrink-0 place-items-center rounded-lg border border-[var(--surface-border)] text-secondary hover:text-foreground" onClick={() => dialog.current?.close()}>
@@ -290,12 +291,12 @@ export function TimedPaperSession({
                 <a href={"#" + timerId} onClick={(event) => { event.preventDefault(); document.getElementById(timerId)?.focus(); }} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-accent/40 px-3 text-xs font-semibold text-accent lg:hidden">
                   Timer <ArrowDown className="size-3.5" aria-hidden="true" />
                 </a>
-                {splitActive && <button type="button" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
+                {splitActive && <button type="button" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
                   onClick={() => saveLayout({ ...layout, swapped: !layout.swapped })}>
                   <ArrowLeftRight className="size-4" aria-hidden="true" /> Swap panes
                 </button>}
                 {supporting.length > 0 && (
-                  <button type="button" aria-pressed={splitActive} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
+                  <button type="button" aria-pressed={splitActive} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-accent hover:bg-accent/10"
                     onClick={() => saveLayout({ ...layout, split: !splitActive })}>
                     {splitActive ? <PanelLeft className="size-4" aria-hidden="true" /> : <Columns2 className="size-4" aria-hidden="true" />}
                     {splitActive ? "Single view" : "Split view"}
@@ -318,7 +319,10 @@ export function TimedPaperSession({
                 </select>
               </label>}
               <label className="inline-flex min-h-11 items-center gap-2 text-sm">
-                <input type="checkbox" checked={sessionNoSpoilers} className="size-4 accent-accent" onChange={e => setSessionNoSpoilers(e.target.checked)} /> No spoilers
+                <input type="checkbox" checked={sessionNoSpoilers} className="size-4 accent-accent" onChange={e => {
+                  setSessionNoSpoilers(e.target.checked);
+                  if (started) saveAttempt({ ...attempt, noSpoilers: e.target.checked });
+                }} /> No spoilers
               </label>
               {activeMode === "timed" ? <PracticeClock remaining={remaining} total={total} state={clockState}
                 detail={[hasPublishedTime ? `${paper.durationMinutes} min standard` : "Custom base time", paper.maxMarks ? `${paper.maxMarks} marks` : ""].filter(Boolean).join(" · ")} />
@@ -345,11 +349,11 @@ export function TimedPaperSession({
                       activeMode === "timed" ? "The clock keeps running if you close without pausing." : "No countdown is running. Finish when you’re ready."}
                   </p>
                   {!complete ? (
-                    <div className={activeMode === "timed" ? "grid grid-cols-2 gap-2" : "grid gap-2"}>
-                      {activeMode === "timed" && <button type="button" className={secondaryButton + " inline-flex items-center justify-center gap-1.5 bg-accent/12 text-accent"} onClick={pauseOrResume}>
+                    <div className="flex flex-wrap gap-2">
+                      {activeMode === "timed" && <button type="button" className={secondaryButton + " inline-flex min-w-28 flex-1 items-center justify-center gap-1.5 bg-accent/12 text-accent"} onClick={pauseOrResume}>
                         {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}{paused ? "Resume" : "Pause"}
                       </button>}
-                      <button type="button" className={secondaryButton + " inline-flex items-center justify-center gap-1.5"} onClick={() => setConfirmFinish(true)}>
+                      <button type="button" className={secondaryButton + " inline-flex min-w-28 flex-1 items-center justify-center gap-1.5"} onClick={() => setConfirmFinish(true)}>
                         <Square className="size-3.5" aria-hidden="true" /> Finish
                       </button>
                     </div>
@@ -359,18 +363,18 @@ export function TimedPaperSession({
                 </>
               )}
               {confirmFinish && !complete && (
-                <div className="space-y-2 text-sm" role="alert">
-                  <p>Finish now and unlock the marking resources?</p>
-                  <button type="button" className="mr-3 font-semibold text-accent underline"
+                <div className="flex flex-wrap gap-2 text-sm" role="alert">
+                  <p className="basis-full">Finish now and unlock the marking resources?</p>
+                  <button type="button" className={secondaryButton + " text-accent"}
                     onClick={() => { saveAttempt({ ...attempt, finishedAt: Date.now() }); setConfirmFinish(false); }}>Finish attempt</button>
-                  <button type="button" className="text-secondary underline" onClick={() => setConfirmFinish(false)}>Keep working</button>
+                  <button type="button" className={secondaryButton + " text-secondary"} onClick={() => setConfirmFinish(false)}>Keep working</button>
                 </div>
               )}
               {confirmReset && (
-                <div className="space-y-2 text-sm" role="alert">
-                  <p>Clear the saved answers and timer for this paper?</p>
-                  <button type="button" className="mr-3 font-semibold text-accent underline" onClick={() => { saveAttempt(empty); setConfirmReset(false); }}>Clear and start over</button>
-                  <button type="button" className="text-secondary underline" onClick={() => setConfirmReset(false)}>Cancel</button>
+                <div className="flex flex-wrap gap-2 text-sm" role="alert">
+                  <p className="basis-full">Clear the saved answers and timer for this paper?</p>
+                  <button type="button" className={secondaryButton + " text-accent"} onClick={() => { saveAttempt(empty); setConfirmReset(false); }}>Clear and start over</button>
+                  <button type="button" className={secondaryButton + " text-secondary"} onClick={() => setConfirmReset(false)}>Cancel</button>
                 </div>
               )}
             </section>
@@ -392,7 +396,7 @@ export function TimedPaperSession({
                   </section>
                 : <div className={card + " p-3"}><p className="text-xs leading-relaxed text-secondary">Finish to reveal marking resources.</p></div>)}
               {subject && <ReportResource target={{ level:paper.qualificationLevel??level, subject: subjectSlug, board, section: "past-papers", paperKey }}
-                initialItem={paperReportLabel(paper)} documents={paperDocuments(paper)} />}
+                initialItem={paperReportLabel(paper)} documents={paperDocuments(paper, !complete && (sessionNoSpoilers || !started || activeMode !== "open-book"))} />}
               {subject && (
                 <Link href={subject.path} className={resourceClass} onClick={() => dialog.current?.close()}>
                   <BookOpen className="size-4 shrink-0 text-accent" aria-hidden="true" />{subject.name} resources
@@ -407,7 +411,7 @@ export function TimedPaperSession({
                 readOnly={complete} onChange={(event) => saveAttempt({ ...attempt, answers: event.target.value })}
                 placeholder="1(a) …" className="mt-3 w-full rounded-lg border border-[var(--surface-border)] bg-primary p-2.5 text-base leading-relaxed outline-none focus:border-accent" />
               <p className="mt-2 text-xs text-secondary">{storageFailed ? "This browser couldn’t save your answers. Download a copy before closing." : "Saved in this browser only. Answers aren’t marked automatically."}</p>
-              <button type="button" onClick={download} disabled={!attempt.answers.trim()} className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-accent disabled:text-secondary/60"><Download className="size-4" aria-hidden="true" />Download answers</button>
+              <button type="button" onClick={download} disabled={!attempt.answers.trim()} className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent disabled:text-secondary/60"><Download className="size-4" aria-hidden="true" />Download answers</button>
             </details>
           </aside>
         </div>

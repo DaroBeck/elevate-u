@@ -39,7 +39,7 @@ export default async function StaffContentOverviewPage({
       initialVersion = overviewVersion(row);
       if (showHistory) {
         try {
-          if (await overviewHistoryInstalled(prisma)) history = await listOverviewHistory(prisma, target, initialBlocks);
+          if (await overviewHistoryInstalled(prisma)) history = await listOverviewHistory(prisma, target);
         } catch {
           historyReadError = true;
         }
