@@ -8,7 +8,7 @@ import { runwayOrigin } from "@/lib/examRunway";
 import { dayAt } from "@/lib/studyPlanner";
 import printStyles from "./ExamTimetableTools.module.css";
 
-export function ExamTimetableTools({ entries }: { entries: readonly TimetableEntry[] }) {
+export function ExamTimetableTools({ entries, hideCalendar = false }: { entries: readonly TimetableEntry[]; hideCalendar?: boolean }) {
   const [message, setMessage] = useState("");
   if (!entries.length) return null;
 
@@ -52,14 +52,14 @@ export function ExamTimetableTools({ entries }: { entries: readonly TimetableEnt
   const button = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--surface-border-strong)] px-3 py-2 text-sm font-semibold";
   return <div className="my-3">
     <div className="flex flex-wrap gap-2">
-      <button type="button" onClick={downloadCalendar} className={button}>
+      {!hideCalendar && <button type="button" onClick={downloadCalendar} className={button}>
         <Download className="size-4" aria-hidden="true" /> Download calendar
-      </button>
+      </button>}
       <button type="button" onClick={printTimetable} className={button}>
         <Printer className="size-4" aria-hidden="true" /> Print timetable
       </button>
     </div>
-    <p className="mt-2 text-xs text-secondary">Export upcoming exams for Apple Calendar or Google Calendar desktop. Untimed exams export as all-day reminders.</p>
+    {!hideCalendar && <p className="mt-2 text-xs text-secondary">Export upcoming exams for Apple Calendar or Google Calendar desktop. Untimed exams export as all-day reminders.</p>}
     <p className="text-xs text-secondary" role="status">{message}</p>
     {typeof document !== "undefined" && createPortal(
       <section className={printStyles.timetable} aria-label="Printable exam timetable">

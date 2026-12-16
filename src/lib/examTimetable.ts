@@ -2,7 +2,7 @@ import { mergeRunway, nominalBoardTime } from "./examRunway";
 
 export type TimetableEntry = ReturnType<typeof mergeRunway>[number];
 const encoder = new TextEncoder();
-function formatStamp(date: Date) {
+export function formatStamp(date: Date) {
   return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 }
 
@@ -12,7 +12,7 @@ export function timetableStart({ exam, official }: TimetableEntry) {
   return { time: undefined, published: false };
 }
 
-function instantInZone(date: string, time: string, timeZone: string) {
+export function instantInZone(date: string, time: string, timeZone: string) {
   const wall = +new Date(`${date}T${time}:00Z`);
   const format = new Intl.DateTimeFormat("en-GB", {
     timeZone, timeZoneName: "longOffset", hour: "numeric",
@@ -31,12 +31,12 @@ function instantInZone(date: string, time: string, timeZone: string) {
   return result.length ? new Date(Math.min(...result)) : undefined;
 }
 
-function escapeText(value: string) {
+export function escapeText(value: string) {
   // iCalendar TEXT fields disallow ASCII control characters other than tabs/newlines.
   return value.replace(/\\/g, "\\\\").replace(/\r\n|[\r\n]/g, "\\n").replace(/[;,]/g, "\\$&").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "");
 }
 
-function foldLine(line: string) {
+export function foldLine(line: string) {
   let folded = "", size = 0;
   for (const character of line) {
     const bytes = encoder.encode(character).length;

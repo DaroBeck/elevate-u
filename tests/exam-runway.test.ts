@@ -63,3 +63,18 @@ test("manual and adjusted dates are distinct from board dates, and restoring kee
   assert.equal(restored[1].exam.time,undefined);
   assert.deepEqual(restored[1].exam.done,["topics"]);
 });
+
+test("school-only details preserve board timing and survive restoring a personal adjustment",()=>{
+  const official=data.find(r=>r.subjectPath===bio)!;
+  const school={venue:" Main hall ",seat:" A12 ",arrival:"08:40"};
+  const details=cleanExam({id:official.id,date:official.date,title:official.title,school,done:[]})!;
+  const loaded=parseRunway(JSON.stringify({...emptyRunway,overrides:[details]}));
+  const matching=mergeRunway(loaded,[official],[bio])[0];
+  assert.equal(runwayOrigin(matching),"board");
+  assert.deepEqual(matching.exam.school,{venue:"Main hall",seat:"A12",arrival:"08:40"});
+  const adjusted={...details,time:"09:15",detailsEdited:true};
+  const restored=mergeRunway(restoreBoardExam({...loaded,overrides:[adjusted]},official.id),[official],[bio])[0];
+  assert.equal(restored.exam.time,undefined);
+  assert.deepEqual(restored.exam.school,matching.exam.school);
+  assert.equal(runwayOrigin(restored),"board");
+});

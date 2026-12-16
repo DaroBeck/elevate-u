@@ -69,7 +69,7 @@ export function buildSavedRevision(bookmarks: readonly string[], scores: Readonl
   }
   for (const row of grouped.values()) {
     const latest = row.mistakes[0];
-    if (latest) row.state = latest.reviewedAt != null && latest.dueAt > now ? "retried" : "retry";
+    if (latest) row.state = latest.reviewedAt != null && latest.reviewOutcome !== "not-yet" && latest.dueAt > now ? "retried" : "retry";
   }
   return [...grouped.values()].sort((a,b) => (b.mistakes[0]?.createdAt ?? b.score?.at ?? 0) - (a.mistakes[0]?.createdAt ?? a.score?.at ?? 0));
 }

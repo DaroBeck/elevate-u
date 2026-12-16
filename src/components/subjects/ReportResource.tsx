@@ -5,9 +5,9 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { reportResource, type ResourceReportTarget, type ResourceReportResult } from "@/app/resource-report/actions";
 
 const fieldStyle = "w-full rounded-lg border border-white/15 bg-primary px-3 py-2 text-base sm:text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent";
-const sections = [["specification", "Specification or syllabus"], ["overview", "Course overview"], ["past-papers", "Past papers or mark schemes"], ["grade-boundaries", "Grade boundaries"], ["revision-notes", "Revision notes"], ["question-bank", "Question Bank"], ["topic-practice", "Topic Practice"],["blurt-mode","Blurt Mode"],["topic-frequency","Topic Frequency Heatmap"], ["subject-mastery", "Subject mastery"], ["flashcards", "Flashcards"], ["mindmaps", "Mindmaps"], ["mock-papers", "Mock papers"], ["solved-papers-model-answers", "Solved papers or model answers"], ["full-course", "Full course"]] as const;
+const sections = [["learning-checklist", "Learning Checklist"], ["specification", "Specification or syllabus"], ["overview", "Course overview"], ["past-papers", "Past papers or mark schemes"], ["grade-boundaries", "Grade boundaries"], ["revision-notes", "Revision notes"], ["question-bank", "Question Bank"], ["topic-practice", "Topic Practice"],["blurt-mode","Blurt Mode"],["topic-frequency","Topic Frequency Heatmap"], ["subject-mastery", "Subject mastery"], ["flashcards", "Flashcards"], ["mindmaps", "Mindmaps"], ["mock-papers", "Mock papers"], ["solved-papers-model-answers", "Solved papers or model answers"], ["full-course", "Full course"]] as const;
 
-export function ReportResource({ target, initialItem = "", initialKind = "", inline = false, documents }: { target: ResourceReportTarget; initialItem?: string; initialKind?: "" | "missing" | "broken"; inline?: boolean; documents?: readonly {field:string;label:string}[] }) {
+export function ReportResource({ target, initialItem = "", initialKind = "", initialDocument = "", inline = false, documents, acceptingSubmissions = true }: { target: ResourceReportTarget; initialItem?: string; initialKind?: "" | "missing" | "broken"; initialDocument?: string; inline?: boolean; documents?: readonly {field:string;label:string}[]; acceptingSubmissions?: boolean }) {
   const [state, action, pending] = useActionState(reportResource.bind(null, target), null as ResourceReportResult);
   const [resource, setResource] = useState("");
   const [kind, setKind] = useState(initialKind);
@@ -21,9 +21,10 @@ export function ReportResource({ target, initialItem = "", initialKind = "", inl
     window.addEventListener("hashchange", openFromLink);
     return () => window.removeEventListener("hashchange", openFromLink);
   }, [inline, initialItem]);
-  const fields = state?.ok ? <p role="status" className="pb-3 text-foreground">Thanks. Your report was saved for the ElevateU team.</p> : (
+  const fields = !acceptingSubmissions ? <p className="pb-3 text-sm text-secondary">Reports aren’t available right now. Please keep a note of the link and try again later.</p> : state?.ok ? <p role="status" className="pb-3 text-foreground">Thanks. Your report was saved for the ElevateU team.</p> : (
         <form action={action} className="grid gap-3 pb-3">
-          <p className="text-xs text-secondary">The course is included automatically. Don’t include personal information.</p>
+          <p className="text-sm text-secondary">No account needed. The course is included automatically. Don’t include personal information.</p>
+          {target.section && <p className="text-sm"><strong>Resource:</strong> {sections.find(([id]) => id === target.section)?.[1] ?? target.section.replaceAll("-", " ")}</p>}
           {!target.section && <label className="grid gap-1">Resource
             <select name="resource" required className={fieldStyle} value={resource} onChange={event => setResource(event.target.value)}>
               <option value="">Choose a resource</option>
@@ -36,7 +37,7 @@ export function ReportResource({ target, initialItem = "", initialKind = "", inl
             </select>
           </label>
           {documents?.length ? <label className="grid gap-1">Which file? (optional)
-            <select name="document" defaultValue="" className={fieldStyle}>
+            <select name="document" defaultValue={initialDocument} className={fieldStyle}>
               <option value="">Whole paper or not sure</option>
               {documents.map(doc=><option key={doc.field} value={doc.field}>{doc.label}</option>)}
             </select>
@@ -49,7 +50,7 @@ export function ReportResource({ target, initialItem = "", initialKind = "", inl
           </label>
           <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           {state && !state.ok && <p role="alert" className="text-sm text-red-300">{state.error}</p>}
-          <button type="submit" disabled={pending} className="justify-self-start rounded-full bg-accent px-4 py-2 font-semibold text-white disabled:opacity-50">{pending ? "Saving…" : "Send report"}</button>
+          <button type="submit" disabled={pending} className="min-h-11 justify-self-start rounded-full bg-accent px-4 py-2 font-semibold text-white disabled:opacity-50">{pending ? "Saving…" : "Send report"}</button>
         </form>
       );
   if (inline) return fields;

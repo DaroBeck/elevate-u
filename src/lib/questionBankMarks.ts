@@ -1,3 +1,6 @@
+export const bankScoreStorageKey = "elevateu:question-scores:v1";
+export const bankScoresChanged = "elevateu:question-scores-changed";
+
 export type BankDifficulty = "warm-up" | "core" | "stretch" | "challenge";
 /** `alsoAccepted`: other options the mark scheme allows on a one-mark question ("B ✓ ALLOW A", "B OR C"). */
 export type BankObjectiveKey = { optionCount: number; answers: number[]; letters?: boolean; alsoAccepted?: number[] };

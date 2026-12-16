@@ -94,7 +94,7 @@ export default async function SubjectContentPage({
   params, searchParams,
 }: {
   params: Promise<PageParams>;
-  searchParams: Promise<{ print?: string | string[]; variant?: string | string[] }>;
+  searchParams: Promise<{ print?: string | string[]; variant?: string | string[]; focusPaper?: string | string[] }>;
 }) {
   const { level, subject, board, content } = await params;
   const resolved = resolveParams(await params);
@@ -107,6 +107,8 @@ export default async function SubjectContentPage({
   const seededArchive = isPastPapers ? getPastPapers(level, subject, board) : undefined;
   const hasVerifiedArchive = Boolean(seededArchive);
   const displayedArchive = isPastPapers ? await getDisplayPastPapers(level, subject, board) : null;
+  const shareTarget = isPastPapers ? (await searchParams).focusPaper : undefined;
+  const initialSharedPaper = typeof shareTarget === "string" && shareTarget.length <= 1300 ? shareTarget : null;
   const displayLabel = isPastPapers && level === "ap" ? "Released assessment materials"
     : seededArchive && seededArchive.papers.length === 0 ? "Assessment resources"
     : contentType.label;
@@ -230,7 +232,7 @@ export default async function SubjectContentPage({
           <BlurtMode topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
             outline.groups.flatMap(group=> group.topics.map(topic=>topic.title))))], studySubject.path)} />
         ) : isFrequency ? (
-          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, currentRefs)} coursePath={studySubject.path} />
+          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, currentRefs, (await getDisplayPastPapers(level, subject, board))?.papers ?? [])} coursePath={studySubject.path} />
         ) : isQuestionBank ? (
           <QuestionBankFoundation
             outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}
@@ -281,6 +283,7 @@ export default async function SubjectContentPage({
                 pilot={hasVerifiedArchive}
                 examDeskEnabled={isClerkConfigured}
                 studySubject={studySubject}
+                initialSharedPaper={initialSharedPaper}
               />
             </div>
             <ReportResource target={{ level, subject, board, section: contentType.slug }} />

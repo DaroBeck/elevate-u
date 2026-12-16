@@ -9,7 +9,7 @@ import { addStudyMistake } from "./studyStorage";
 import { dateKey } from "@/lib/studyPlanner";
 import { paperRetryHref, paperReviewDocument, paperReviewRecommendation, parsePaperRetryDate } from "@/lib/paperReview";
 
-import { nextVerifiedBoundary } from "@/lib/paperScoreTrends";
+import { nextVerifiedBoundary, paperBoundaryExplanation, paperBoundaryLabel, paperModeLabel } from "@/lib/paperScoreTrends";
 import type { SavedPaperScore } from "@/lib/paperChecklist";
 
 export type PaperReviewAction = "mistake" | "retry";
@@ -47,7 +47,7 @@ export function PaperReviewDialog({ source, scheme, close, initialAction, scoreS
   useEffect(() => { if (!dialog.current?.open) dialog.current?.showModal(); }, []);
   useEffect(() => { if (action) formHeading.current?.focus(); }, [action]);
   const recorded = scoreContext?.score;
-  const boundary = scoreContext && nextVerifiedBoundary(scoreContext.archive,scoreContext.score);
+  const boundary = recorded?.mode === "timed" && scoreContext ? nextVerifiedBoundary(scoreContext.archive,recorded) : undefined;
   const nextStep = paperReviewRecommendation(scheme?.url);
   function recommend() { setError(""); setWantDate(nextStep.action === "mistake"); setAction(nextStep.action); }
   function choose(next: PaperReviewAction) { setError(""); setWantDate(false); setAction(next); }
@@ -78,11 +78,11 @@ export function PaperReviewDialog({ source, scheme, close, initialAction, scoreS
       </div>
       <p className="mb-4 break-words text-sm text-secondary">{source.title}</p>
       {scoreSaved && !saved && <div className="mb-4 space-y-2 rounded-xl border border-[var(--surface-border)] p-3 text-sm">
-        {recorded && <p><strong>Your score:</strong> {recorded.value}{recorded.max !== undefined ? ` / ${recorded.max}` : ""}</p>}
+        {recorded && <p><strong>Your score:</strong> {recorded.value}{recorded.max !== undefined ? ` / ${recorded.max}` : ""} · {recorded.mode ? paperModeLabel(recorded.mode) : "Unlabelled attempt"}</p>}
         {boundary?.gap !== undefined ? <p>{boundary.gap} {boundary.gap === 1 ? "mark" : "marks"} to the next published {boundary.kind === "notional" ? "paper threshold" : "qualification threshold"} ({boundary.grade}).</p> :
           boundary ? <p>You’re at or above the highest published threshold on this mark scale.</p> :
           <p>No verified boundary is available for this exact paper, sitting and tier.</p>}
-        {boundary?.kind === "notional" && <p className="text-xs text-secondary">This paper threshold is a guide, not your final qualification grade.</p>}
+        {boundary && <p className="text-xs text-secondary"><strong>{paperBoundaryLabel(boundary.kind)}.</strong> {paperBoundaryExplanation(boundary.kind)}</p>}
         {boundary && <DocumentLink href={boundary.source} className="inline-flex min-h-10 items-center text-xs font-semibold text-accent">Exam board’s published thresholds <ArrowUpRight className="ml-1 size-3" aria-hidden="true" /></DocumentLink>}
       </div>}
       {saved ? <div role="status" className="space-y-2 text-sm">

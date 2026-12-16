@@ -7,7 +7,8 @@ import { useId, useState, type FormEvent } from "react";
 import { DAY, mistakeIsDue, type Mistake } from "@/lib/studyWorkspace";
 import { addStudyMistake, removeStudyMistake, reviewStudyMistake, useStudy } from "./studyStorage";
 
-import { buildSavedRevision, exactBankItem } from "@/lib/savedRevision";
+import { cleanRetryHref } from "@/lib/cleanRetry";
+import { buildSavedRevision } from "@/lib/savedRevision";
 import { useQuestionScores } from "@/components/topical/questionScores";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
 
@@ -74,6 +75,7 @@ export function MistakeBank({initialReview, initialFilter = "all"}:{initialRevie
     filter === "all" || row.state === filter || (filter === "saved" && row.bookmark));
   return (
     <div className="mt-7 space-y-7">
+      <p className="text-sm text-secondary">Try the question from memory first. Choose Not yet to revisit it tomorrow, or Got it to check again in three days.</p>
       <details className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
         <summary className="min-h-9 cursor-pointer font-semibold">Add a mistake</summary>
         <div className="mt-3"><MistakeForm onSaved={() => { setNow(Date.now()); setReview(undefined); setFilter("retry"); }} /></div>
@@ -92,12 +94,13 @@ export function MistakeBank({initialReview, initialFilter = "all"}:{initialRevie
         <ul className="mt-3 space-y-3">
           {shown.map(row => {
             const m = row.mistakes[0];
+            const clean = (m || row.state === "retry") && cleanRetryHref(row.href,m?.question);
             const next = m && !mistakeIsDue(m, now) ? new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(m.dueAt) : undefined;
             function move(reviewed: boolean) {
               const ok = m ? reviewStudyMistake(m.id, reviewed) : row.href && addStudyMistake({
                 title: row.title, subject: row.subject, question: "", notes: "", href: row.href,
               }, Date.now() + DAY * (reviewed ? 3 : 1), reviewed);
-              setStatus(ok ? (reviewed ? "Marked as retried. Review again in three days." : "Moved to tomorrow.") : "This browser couldn’t update the retry.");
+              setStatus(ok ? (reviewed ? "Got it. Review again in three days." : "Saved for another try tomorrow.") : "This browser couldn’t update the retry.");
               setNow(Date.now());
             }
             return <li key={row.key} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
@@ -105,16 +108,24 @@ export function MistakeBank({initialReview, initialFilter = "all"}:{initialRevie
                 <h3 className="break-all font-semibold">{row.title}</h3>
                 <span className="text-xs font-medium text-secondary">{views.find(([id]) => id === row.state)?.[1]}{next ? " · Review " + next : m ? " · Due now" : ""}</span>
               </div>
-              {(row.subject || m?.question || row.score) && <p className="mt-1 text-sm text-secondary">{[row.subject, m?.question && "Question " + m.question, row.score && row.score.awarded + "/" + row.score.max + " marks recorded"].filter(Boolean).join(" · ")}</p>}
-              {row.notes.map(note => <p key={note} className="mt-2 whitespace-pre-wrap break-words text-sm">{note}</p>)}
+              {(row.subject || m?.question) && <p className="mt-1 text-sm text-secondary">{[row.subject, m?.question && "Question " + m.question].filter(Boolean).join(" · ")}</p>}
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
-                {row.href && <Link href={row.href} className="inline-flex min-h-10 items-center text-accent hover:underline">{exactBankItem(row.href) ? "Open exact question" : "Open paper or archive"}</Link>}
-                {m?.paperUrl && <DocumentLink href={m.paperUrl} className="inline-flex min-h-10 items-center gap-1 text-accent hover:underline">Open question paper <ArrowUpRight aria-hidden="true" className="size-3.5" /></DocumentLink>}
-                {(m || row.href) && <><button type="button" className="min-h-10 text-accent hover:underline" onClick={() => move(true)}>Mark retried</button>
-                <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => move(false)}>Retry tomorrow</button></>}
+                {clean ? <a href={clean} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again</a> :
+                  m?.paperUrl ? <DocumentLink href={m.paperUrl} className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again <ArrowUpRight aria-hidden="true" className="size-3.5" /></DocumentLink> :
+                  row.href ? <Link href={row.href} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again</Link> :
+                  <details className="max-w-full"><summary className="inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-accent/15 px-3 text-accent">Try again</summary><p className="mt-1 text-xs text-secondary">Explain this topic or redo the question from memory before revealing your notes.</p></details>}
+                {(m || row.href) && <>
+                  <button type="button" className="min-h-11 px-1 text-secondary hover:underline" onClick={() => move(false)}>Not yet</button>
+                  <button type="button" className="min-h-11 px-1 text-accent hover:underline" onClick={() => move(true)}>Got it</button>
+                </>}
                 {row.bookmark && <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(updateSavedQuestionRefs([row.bookmark!], false) ? "Bookmark removed." : "This browser couldn’t remove the bookmark.")}>Remove bookmark</button>}
                 {m && <button type="button" aria-label={"Remove retry for " + m.title} className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(row.mistakes.map(entry => removeStudyMistake(entry.id)).every(Boolean) ? "Retry removed." : "This browser couldn’t remove the retry.")}>Remove retry</button>}
               </div>
+              {(row.score || row.notes.length>0) && <details className="mt-2 border-t border-[var(--surface-border)] text-sm">
+                <summary className="flex min-h-11 cursor-pointer items-center text-secondary">Previous notes and marks</summary>
+                {row.score && <p className="text-secondary">{row.score.awarded}/{row.score.max} marks recorded</p>}
+                {row.notes.map(note => <p key={note} className="mt-1 whitespace-pre-wrap break-words">{note}</p>)}
+              </details>}
             </li>;
           })}
         </ul>

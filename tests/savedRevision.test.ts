@@ -49,3 +49,13 @@ test("same exact paper question is matched, but different numbered parts and man
   assert.notEqual(exactMistakeKey(first), exactMistakeKey({ ...first, question: "2(b)" }));
   assert.equal(exactMistakeKey({ question: "2(a)" }), undefined);
 });
+
+test("Not yet keeps the previous successful review without classing the question as retried", () => {
+  const old = {...mistake, dueAt: 12, reviewedAt: 2, reviewOutcome: "not-yet" as const};
+  const row = buildSavedRevision([pilot.id],{[pilot.id]:{awarded:1,max:3}},[old],8)[0];
+  assert.equal(row.state,"retry");
+  assert.equal(row.mistakes[0].reviewedAt,2);
+  assert.equal(row.score?.awarded,1);
+  assert.equal(row.bookmark,pilot.id);
+  assert.deepEqual(row.notes,["Read the graph"]);
+});

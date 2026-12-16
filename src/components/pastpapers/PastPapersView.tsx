@@ -21,6 +21,9 @@ import { forgetExactPaper, rememberExactStudy } from "@/components/study/ExactRe
 import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
 import { comparablePaperScores, paperModes, isPaperMode, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore, type PaperMode, type PaperScoreAttempt, type PaperScoreHistory } from "@/lib/paperScoreHistory";
 import { isSpoilerDocument } from "@/lib/paperPractice";
+import { archiveDocumentStatuses, archiveDocumentStatusLabel } from "@/lib/paperDocumentAvailability";
+import { findSharedPaper, sharedPaperParam, sharedPaperUrl } from "@/lib/sharedPaper";
+import { cleanPaperHref, cleanPaperTarget, cleanQuestionRef } from "@/lib/cleanRetry";
 import { nextArchivePaper } from "@/lib/nextArchivePaper";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
@@ -46,6 +49,7 @@ export function PastPapersView({
   pilot = false,
   examDeskEnabled = false,
   studySubject,
+  initialSharedPaper = null,
 }: {
   data: SubjectPastPapers | null;
   storageKey: string;
@@ -53,6 +57,7 @@ export function PastPapersView({
   pilot?: boolean;
   examDeskEnabled?: boolean;
   studySubject?: StudySubject;
+  initialSharedPaper?: string | null;
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("year");
   const [variant, setVariant] = useState<string | null>(
@@ -64,6 +69,19 @@ export function PastPapersView({
   const [family, setFamily] = useState<ArchiveFamily>();
   const [filters, setFilters] = useState(defaultFilters);
   const [locationReady, setLocationReady] = useState(false);
+  const [sharedKey, setSharedKey] = useState(initialSharedPaper);
+  useEffect(() => {
+    const readKey = () => setSharedKey(new URLSearchParams(window.location.search).get(sharedPaperParam));
+    window.addEventListener("popstate", readKey);
+    return () => window.removeEventListener("popstate", readKey);
+  }, []);
+  const sharedPaper = data && findSharedPaper(data.papers, sharedKey);
+  function clearSharedPaper() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete(sharedPaperParam);
+    window.history.replaceState(null, "", url);
+    setSharedKey(null);
+  }
   const [shareFeedback, setShareFeedback] = useState("");
   const [manualLink, setManualLink] = useState("");
   const [availableMinutes, setAvailableMinutes] = useState("120");
@@ -101,7 +119,7 @@ export function PastPapersView({
         if (isPaperMode(e.target.value)) { setScoreMode(e.target.value); saveView({ scoreMode: e.target.value }); }
       }}>{Object.entries(paperModes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
     </label>
-    {noSpoilers && <span>Mark schemes and reports appear after you finish a practice session. Paper packs stay hidden.</span>}
+    {noSpoilers && <span>Mark schemes and reports appear after you finish a practice session. Downloads are limited to questions-only packs.</span>}
   </div>;
   const [checklistReady, setChecklistReady] = useState(false);
   const [hideCompleted, setHideCompleted] = useState(false);
@@ -109,6 +127,7 @@ export function PastPapersView({
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
   const [checklistFeedback, setChecklistFeedback] = useState("");
   const [activePaper, setActivePaper] = useState<PastPaper | null>(null);
+  const [retryPaper, setRetryPaper] = useState<{ paper: PastPaper; question?: string }>();
   const [reviewPaper, setReviewPaper] = useState<PastPaper | null>(null);
   const [reportPaper, setReportPaper] = useState<PastPaper | null>(null);
   const reportDialog = useRef<HTMLDialogElement>(null);
@@ -199,7 +218,9 @@ export function PastPapersView({
   const activeFamily = family && familyProfile?.families.includes(family) ? family : familyProfile?.defaultFamily;
   useEffect(() => {
     if (!pilot || !archivePapers) return;
-    const key = new URLSearchParams(window.location.search).get("attempt");
+    const params = new URLSearchParams(window.location.search);
+    if (cleanPaperTarget(params) || params.has(sharedPaperParam)) return;
+    const key = params.get("attempt");
     if (!key || key.length > 1300) return;
     const paper = archivePapers.find(p => writtenPaper(p) && pastPaperKey(p) === key);
     if (!paper) return;
@@ -213,6 +234,30 @@ export function PastPapersView({
     } catch { /* No usable saved attempt. */ }
   }, [archivePapers, pilot, storageKey]);
 
+  useEffect(() => {
+    if (!archivePapers) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.has(sharedPaperParam)) return;
+    const key = cleanPaperTarget(params);
+    if (!key) return;
+    const paper = archivePapers.find(p => writtenPaper(p) && pastPaperKey(p) === key);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- match the explicit clean-retry URL against this archive
+    if (paper) setRetryPaper({paper, question:cleanQuestionRef(params.get("retryQuestion"))});
+  }, [archivePapers]);
+
+  const cleanRetrySession = retryPaper && <TimedPaperSession key={"retry:"+pastPaperKey(retryPaper.paper)} paper={retryPaper.paper}
+    storageKey={storageKey} subject={studySubject} freshRetry retryQuestion={retryPaper.question} onScoreSaved={(key,value) => {
+      setSaved(prev => ({ ...prev, [key]: value }));
+      setScores(prev => ({ ...prev, [key]: value }));
+      setScoreHistory(readPaperScoreHistory(localStorage,storageKey));
+    }} onClose={() => {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("retryPaper");
+      url.searchParams.delete("retryQuestion");
+      url.searchParams.delete("attempt");
+      window.history.replaceState(null,"",url);
+      setRetryPaper(undefined);
+    }} />;
   function rememberAttempt(paper: PastPaper, started: boolean) {
     if (!studySubject) return;
     const url = new URL(window.location.href);
@@ -255,7 +300,7 @@ export function PastPapersView({
   }, [archivePapers, pilot, storageKey, familyProfile]);
 
   useEffect(() => {
-    if (!pilot || !locationReady) return;
+    if (!pilot || !locationReady || sharedKey !== null) return;
     const url = new URL(window.location.href);
     const defaults = readPinnedSubjectDefaults("/" + storageKey);
     const next = writeArchiveSelection(url, { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, defaults);
@@ -271,11 +316,14 @@ export function PastPapersView({
     }
     catch { /* Private browsing can block access to sessionStorage. */ }
     if (next.href !== url.href) window.history.replaceState(null, "", next);
-  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, showModified, storageKey]);
+  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, sharedKey, showModified, storageKey]);
 
   async function copyFilterLink() {
     const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");
     next.searchParams.delete("attempt");
+    next.searchParams.delete(sharedPaperParam);
+    next.searchParams.delete("retryPaper");
+    next.searchParams.delete("retryQuestion");
     try {
       await navigator.clipboard.writeText(next.href);
       setManualLink("");
@@ -402,6 +450,16 @@ export function PastPapersView({
     showQualifications: combinedLevel,
   };
 
+  const sharedPaperNotice = sharedKey !== null && <section className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3" aria-label="Shared paper">
+    <div>
+      <h2 className="font-semibold">{sharedPaper ? "Shared paper" : "This shared paper couldn’t be found"}</h2>
+      <p className="text-sm text-secondary">{sharedPaper ? [
+        archiveSittingKey(sharedPaper), sharedPaper.title, sharedPaper.code, sharedPaper.variant, sharedPaper.legacy && "Legacy specification",
+      ].filter(Boolean).join(" · ") : "It may have been moved or renamed. Find it in the full archive."}</p>
+    </div>
+    <button type="button" className="inline-flex min-h-11 items-center rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-accent" onClick={clearSharedPaper}>Show full archive</button>
+  </section>;
+
   const search = (
     <label className="relative block min-w-0 flex-[2_1_14rem]">
       <span className="sr-only">Find a paper</span>
@@ -454,7 +512,9 @@ export function PastPapersView({
     );
     return (
       <div className="mt-6 space-y-3">
-        <div className="z-30 rounded-2xl border border-[var(--surface-border)] bg-primary-light/95 p-2.5 shadow-lg shadow-black/20 backdrop-blur lg:sticky lg:top-[var(--paper-filter-top,7.75rem)]">
+        {sharedPaperNotice}
+        {sharedPaper && <div className="mt-3">{viewControls}<PaperTable {...groupProps} papers={[sharedPaper]} groupBy="group" /></div>}
+        {!sharedPaper && <div className="z-30 rounded-2xl border border-[var(--surface-border)] bg-primary-light/95 p-2.5 shadow-lg shadow-black/20 backdrop-blur lg:sticky lg:top-[var(--paper-filter-top,7.75rem)]">
           <div className="flex flex-wrap items-center gap-2">
             {search}
             {availableTiers.length > 0 && (
@@ -492,7 +552,7 @@ export function PastPapersView({
                     const value = e.target.checked; setNoSpoilers(value); saveView({ noSpoilers: value });
                   }} /> No spoilers
                 </label>
-                {noSpoilers && <p className="text-xs text-secondary">Mark schemes and reports appear after you finish a practice session. Paper packs stay hidden.</p>}
+                {noSpoilers && <p className="text-xs text-secondary">Mark schemes and reports appear after you finish a practice session. ZIPs include only question papers.</p>}
                 <label className="inline-flex min-h-11 items-center gap-2 text-secondary">Log scores as
                   <select value={scoreMode} className="min-h-11 rounded-md border border-[var(--surface-border)] bg-primary px-2 text-foreground" onChange={e => {
                     if (isPaperMode(e.target.value)) { setScoreMode(e.target.value); saveView({ scoreMode: e.target.value }); }
@@ -515,9 +575,9 @@ export function PastPapersView({
             <input className="mt-2 w-full rounded-md border border-[var(--surface-border)] bg-primary p-2 text-sm"
               aria-label="Filter link" value={manualLink} readOnly onFocus={(event) => event.target.select()} />
           )}
-        </div>
+        </div>}
 
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1">
+        {!sharedPaper && <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1">
           <div className="flex flex-wrap items-center gap-2">
             <div role="group" aria-label="Group papers" className={quietToggleGroup}>
               <ToggleButton quiet active={groupBy === "year"} onClick={() => setGroupBy("year")}>By sitting</ToggleButton>
@@ -563,8 +623,8 @@ export function PastPapersView({
             {hideCompletedControl}
             {hasFilters && <button type="button" className="min-h-11 text-sm font-medium text-accent underline-offset-4 hover:underline" onClick={() => { setFilters(defaultFilters); setHideCompleted(false); }}>Reset</button>}
           </div>
-        </div>
-        {(legacy || data.archiveNote) && (
+        </div>}
+        {!sharedPaper && (legacy || data.archiveNote) && (
           <div className="space-y-1 px-1 text-sm text-secondary">
             {legacy && <p>Older papers may differ in content and format.{data.legacySource && <> {" "}
               <DocumentLink href={data.legacySource.url} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">
@@ -575,13 +635,13 @@ export function PastPapersView({
         )}
         {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks, mode: scoreHistory[pastPaperKey(reviewPaper)]?.at(-1)?.mode } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
         title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
         subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
-        href: studySubject ? studySubject.path + "/past-papers" : undefined,
+        href: studySubject && writtenPaper(reviewPaper) ? cleanPaperHref(studySubject.path,pastPaperKey(reviewPaper)) : undefined,
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}
-        {pilotScope.some(p => !p.assessmentType && writtenPaper(p) && p.durationMinutes) && (
+        {!sharedPaper && pilotScope.some(p => !p.assessmentType && writtenPaper(p) && p.durationMinutes) && (
           <section aria-label="Next unfinished paper" className="rounded-2xl border border-accent/30 bg-gradient-to-r from-accent/12 via-accent/5 to-transparent p-4">
             <div aria-live="polite" className="flex flex-wrap items-center justify-between gap-3">
               {recommendation ? <>
@@ -616,16 +676,17 @@ export function PastPapersView({
             </div>
           </section>
         )}
-        {archiveResult.length > 0 ? (
+        {!sharedPaper && (archiveResult.length > 0 ? (
           <PaperGroups papers={archiveResult} totalsPapers={matchedPapers} order={filters.order} {...groupProps} />
         ) : (
           <p className="mt-6 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-6 text-center text-sm text-secondary">
             {!pilotScope.length ? (legacy ? "No verified legacy papers are linked here yet." : "No verified current papers are linked here yet.") : hideCompleted && matchedPapers.length ? "You’ve completed every paper in this view." : "No papers match these filters."}
           </p>
-        )}
-        {!noSpoilers && <div className="mt-8"><PaperPackDownloads course={storageKey} papers={data.papers} /></div>}
+        ))}
+        {!sharedPaper && <div className="mt-8"><PaperPackDownloads course={storageKey} papers={data.papers} noSpoilers={noSpoilers} /></div>}
         {sourceLinks}
-        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
+        {cleanRetrySession}
+        {!retryPaper && activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }
@@ -633,15 +694,19 @@ export function PastPapersView({
 
   return (
     <div className="mt-6">
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 focus-visible:outline-accent">{search}{hideCompletedControl}</div>
+      {sharedPaperNotice}
+      {sharedPaper && <PaperTable {...groupProps} papers={[sharedPaper]} groupBy="group" />}
+      {!sharedPaper && <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 focus-visible:outline-accent">{search}{hideCompletedControl}</div>}
+      {cleanRetrySession}
       {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks, mode: scoreHistory[pastPaperKey(reviewPaper)]?.at(-1)?.mode } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
         title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
         subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
-        href: studySubject ? studySubject.path + "/past-papers" : undefined,
+        href: studySubject && writtenPaper(reviewPaper) ? cleanPaperHref(studySubject.path,pastPaperKey(reviewPaper)) : undefined,
         paperUrl: reviewPaper.questionPaper,
       }} close={() => setReviewPaper(null)} />}
+      {sharedPaper ? viewControls : <>
       <div className="flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-full border border-white/15 p-0.5 text-sm">
           <ToggleButton active={groupBy === "year"} onClick={() => setGroupBy("year")}>
@@ -711,6 +776,7 @@ export function PastPapersView({
           <PaperGroups papers={legacyPapers.filter(showPaper)} totalsPapers={legacyPapers.filter(searchMatches)} {...groupProps} />
         </div>
       )}
+      </>}
     </div>
   );
 }
@@ -985,10 +1051,25 @@ function PaperRow({
   const examinerReport = noSpoilers ? undefined : paper.examinerReport;
   const extras = paper.extras?.filter(doc => !noSpoilers || !isSpoilerDocument(doc.label));
   const secondaryDocs = examinerReport || extras?.length;
+  const documentStatuses = archiveDocumentStatuses(paper, noSpoilers);
   const comparisons = comparablePaperScores(history);
   const [playing, setPlaying] = useState<string>();
+  const [paperShareFeedback, setPaperShareFeedback] = useState("");
+  const [paperManualLink, setPaperManualLink] = useState("");
+  async function copyPaperLink() {
+    const link = sharedPaperUrl(new URL(window.location.href), paper);
+    if (!link) return;
+    try {
+      await navigator.clipboard.writeText(link);
+      setPaperManualLink("");
+      setPaperShareFeedback("Paper link copied");
+    } catch {
+      setPaperManualLink(link);
+      setPaperShareFeedback("Copy the paper link below");
+    }
+  }
   const listening = extras?.find(extra => extra.url === playing);
-  const pack = !hidePack && course && (paper.questionPaper || markScheme || secondaryDocs);
+  const pack = course && (hidePack ? paper.questionPaper && /\.pdf(?:$|[?#])/i.test(paper.questionPaper) : paper.questionPaper || markScheme || secondaryDocs);
   const savedPct = hasSaved && !dirty && pct !== null ? pct : null;
   return (
     <li className={"min-w-0 rounded-xl border bg-primary/40 transition-colors " + (done ? "border-accent/35 " : "border-[var(--surface-border)] ") + (compact ? "p-1.5" : "p-2.5")}>
@@ -1004,9 +1085,11 @@ function PaperRow({
           {metadata.length > 0 && <p className="break-words text-[11px] leading-snug text-secondary">{metadata.join(" · ")}</p>}
         </div>
         {savedPct !== null && <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-accent" title="Latest saved score">{savedPct}%</span>}
-        {(pack || onReport) && <Popover label={`More for ${title}`} icon={<MoreHorizontal className="size-4" aria-hidden="true" />} small>
+        {(pack || onReport || course) && <Popover label={`More for ${title}`} icon={<MoreHorizontal className="size-4" aria-hidden="true" />} small>
           <div className="grid gap-1">
-            {pack && <PaperPackLink course={course} paper={paper} />}
+            {pack && <PaperPackLink course={course} paper={paper} questionsOnly={hidePack} />}
+            {course && <button type="button" onClick={copyPaperLink} className="inline-flex min-h-11 items-center gap-1.5 px-1.5 text-left text-sm text-secondary hover:text-accent"
+              aria-label={`Copy link to ${title}`}><Link2 className="size-3.5 shrink-0" aria-hidden="true" /> Share paper</button>}
             {onReport && <button type="button" onClick={onReport} className="inline-flex min-h-11 items-center gap-1.5 px-1.5 text-left text-sm text-secondary hover:text-accent"
               aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
               <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
@@ -1034,11 +1117,23 @@ function PaperRow({
           <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit it"}
         </button>}
       </div>
+      {documentStatuses.length > 0 && <details className="text-xs text-secondary">
+        <summary className="min-h-11 cursor-pointer py-3 font-medium">Document availability</summary>
+        <ul className="space-y-1.5 pb-2">
+          {documentStatuses.map(({document, state, source, checkedOn}) => <li key={document}>
+            {document === "questionPaper" ? qp : document === "markScheme" ? (paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")) : "Examiner’s report"}: {archiveDocumentStatusLabel[state]}
+            {source && <>{checkedOn && <span> ({checkedOn})</span>}{" · "}<DocumentLink href={source} className="font-semibold text-accent underline">Board source</DocumentLink></>}
+          </li>)}
+        </ul>
+      </details>}
       {listening && <div className="mt-1.5 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-2">
         <p className="mb-1.5 text-xs font-semibold text-secondary">{listening.label}</p>
         <audio id={`audio-${listening.url}`} controls autoPlay preload="metadata" src={listening.url} className="w-full"
           aria-label={`${listening.label} for ${title}`} />
       </div>}
+      {paperShareFeedback && <p role="status" className="text-xs text-secondary">{paperShareFeedback}</p>}
+      {paperManualLink && <input aria-label="Shareable paper link" readOnly value={paperManualLink}
+        onFocus={event => event.target.select()} className="min-h-11 w-full rounded border border-[var(--surface-border)] bg-primary px-2 text-sm" />}
       <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (canSave) onSave(); }}
         className="mt-1.5 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 border-t border-[var(--surface-border)] pt-1.5 text-xs">
         <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary">
@@ -1061,6 +1156,7 @@ function PaperRow({
       </form>
       {history.length > 0 && <details className="text-xs text-secondary">
         <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent lg:min-h-8 lg:py-1">Score history · {history.length}</summary>
+        <p className="mb-1">Only attempts with the same mode are compared. Earlier unlabelled scores stay separate.</p>
         {comparisons.map(({ mode, first, latest, change }) => <p key={mode}>
           {paperModes[mode]}: first {first.value} · latest {latest.value} ({change >= 0 ? "+" : ""}{change} marks)
         </p>)}
