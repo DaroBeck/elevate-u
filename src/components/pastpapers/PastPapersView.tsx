@@ -1,5 +1,8 @@
 "use client";
 
+import { studyDataChanged } from "@/lib/accountStudyScope";
+import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
+
 import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Link2, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -10,7 +13,10 @@ import { PaperReviewDialog } from "@/components/study/PaperReviewDialog";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { TimedPaperSession } from "./TimedPaperSession";
-import { recordStudyVisit } from "@/components/study/studyStorage";
+import { PaperPackDownloads, PaperPackLink } from "./PaperPackDownloads";
+import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
+import { paperModes, isPaperMode, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore, type PaperMode, type PaperScoreAttempt, type PaperScoreHistory } from "@/lib/paperScoreHistory";
+import { isSpoilerDocument } from "@/lib/paperPractice";
 import { nextArchivePaper } from "@/lib/nextArchivePaper";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
@@ -56,7 +62,48 @@ export function PastPapersView({
   const [locationReady, setLocationReady] = useState(false);
   const [shareFeedback, setShareFeedback] = useState("");
   const [manualLink, setManualLink] = useState("");
-  const [availableMinutes, setAvailableMinutes] = useState("");
+  const [availableMinutes, setAvailableMinutes] = useState("120");
+  const [density, setDensity] = useState<"compact" | "comfortable">("comfortable");
+  const [noSpoilers, setNoSpoilers] = useState(false);
+  const [scoreMode, setScoreMode] = useState<PaperMode>("untimed");
+  const [scoreHistory, setScoreHistory] = useState<PaperScoreHistory>({});
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      try {
+        const view = JSON.parse(localStorage.getItem("elevateu:paper-view:v1") ?? "{}");
+        if (view.density === "compact" || view.density === "comfortable") setDensity(view.density);
+        if (view.noSpoilers === true) setNoSpoilers(true);
+        if (isPaperMode(view.scoreMode)) setScoreMode(view.scoreMode);
+        if (typeof view.minutes === "string" && /^(?:[1-9]\d{0,2})$/.test(view.minutes)) setAvailableMinutes(view.minutes);
+      } catch { /* preferences are optional */ }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  function saveView(preferences: { density?: typeof density; noSpoilers?: boolean; scoreMode?: PaperMode; minutes?: string }) {
+    try {
+      localStorage.setItem("elevateu:paper-view:v1", JSON.stringify({ density, noSpoilers, scoreMode, minutes: availableMinutes, ...preferences }));
+    } catch { /* preferences are optional */ }
+  }
+  const viewControls = <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondary">
+    <label className="hidden min-h-11 items-center gap-1.5 lg:inline-flex">Table density
+      <select value={density} className="rounded border border-[var(--surface-border)] bg-primary p-1.5 text-foreground" onChange={e => {
+        const value = e.target.value === "compact" ? "compact" : "comfortable"; setDensity(value); saveView({ density: value });
+      }}><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
+    </label>
+    <label className="inline-flex min-h-11 items-center gap-1.5">
+      <input type="checkbox" checked={noSpoilers} className="size-4 accent-accent" onChange={e => {
+        const value = e.target.checked; setNoSpoilers(value); saveView({ noSpoilers: value });
+      }} /> No spoilers
+    </label>
+    <label className="inline-flex min-h-11 items-center gap-1.5">Log scores as
+      <select value={scoreMode} className="rounded border border-[var(--surface-border)] bg-primary p-1.5 text-foreground" onChange={e => {
+        if (isPaperMode(e.target.value)) { setScoreMode(e.target.value); saveView({ scoreMode: e.target.value }); }
+      }}>{Object.entries(paperModes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
+    </label>
+    {noSpoilers && <span>Answers and reports are hidden in this archive.</span>}
+  </div>;
   const [checklistReady, setChecklistReady] = useState(false);
   const [hideCompleted, setHideCompleted] = useState(false);
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
@@ -95,11 +142,12 @@ export function PastPapersView({
       /* eslint-disable react-hooks/set-state-in-effect -- hydrating saved scores from localStorage on mount */
       setScores(parsed);
       setSaved(parsed);
+      setScoreHistory(readPaperScoreHistory(localStorage, storageKey));
       /* eslint-enable react-hooks/set-state-in-effect */
     } catch {
       // ignore malformed storage
     }
-  }, [lsKey]);
+  }, [lsKey, storageKey]);
 
   const archivePapers = data?.papers;
   useEffect(() => {
@@ -157,7 +205,7 @@ export function PastPapersView({
     try {
       const attempt = JSON.parse(window.localStorage.getItem(paperAttemptKey(storageKey, key)) ?? "null");
       // Only resume a timer actually started in this browser; never start a new one.
-      if (attempt && Number.isFinite(attempt.endsAt)) {
+      if (attempt && !Number.isFinite(attempt.finishedAt) && (Number.isFinite(attempt.endsAt) || (isPaperMode(attempt.mode) && attempt.mode !== "timed" && Number.isFinite(attempt.startedAt)))) {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- restore a saved practice session after reading browser storage
         setActivePaper(paper);
       }
@@ -175,9 +223,14 @@ export function PastPapersView({
 
   useEffect(() => {
     if (!pilot || !archivePapers) return;
+    let defaultsSignature = "";
     function loadFilters() {
       if (!archivePapers) return;
-      const selection = readArchiveSelection(new URLSearchParams(window.location.search), archivePapers, storageKey, familyProfile);
+      const defaults = readPinnedSubjectDefaults("/" + storageKey);
+      defaultsSignature = JSON.stringify(defaults) ?? "";
+      const params = new URLSearchParams(window.location.search);
+      const selection = readArchiveSelection(params, archivePapers, storageKey, familyProfile, defaults);
+      setHideCompleted(params.get("unfinished") === "1");
       setFilters(selection.filters);
       setGroupBy(selection.groupBy);
       setLegacy(selection.legacy);
@@ -185,19 +238,40 @@ export function PastPapersView({
       setShowModified(selection.modified);
       setLocationReady(true);
     }
+    function handleStudyChange() {
+      const next = JSON.stringify(readPinnedSubjectDefaults("/" + storageKey)) ?? "";
+      if (next !== defaultsSignature) loadFilters();
+    }
     loadFilters();
     window.addEventListener("popstate", loadFilters);
-    return () => window.removeEventListener("popstate", loadFilters);
+    window.addEventListener(studyDataChanged, handleStudyChange);
+    return () => {
+      window.removeEventListener("popstate", loadFilters);
+      window.removeEventListener(studyDataChanged, handleStudyChange);
+    };
   }, [archivePapers, pilot, storageKey, familyProfile]);
 
   useEffect(() => {
     if (!pilot || !locationReady) return;
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily);
-    if (next.href !== window.location.href) window.history.replaceState(null, "", next);
-  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, legacy, locationReady, pilot, showModified]);
+    const url = new URL(window.location.href);
+    const defaults = readPinnedSubjectDefaults("/" + storageKey);
+    const next = writeArchiveSelection(url, { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, defaults);
+    // Opening an archive with no explicit filter should not turn a personal
+    // default into a permanent override. A copied link still records it.
+    if (!url.searchParams.has("tier") && defaults?.tier === filters.variant) next.searchParams.delete("tier");
+    if (!url.searchParams.has("format") && defaults?.format === activeFamily) next.searchParams.delete("format");
+    if (hideCompleted) next.searchParams.set("unfinished", "1");
+    else next.searchParams.delete("unfinished");
+    try {
+      rememberArchiveView(window.sessionStorage, "/" + storageKey, next.searchParams);
+      window.dispatchEvent(new Event(archiveViewChanged));
+    }
+    catch { /* Private browsing can block access to sessionStorage. */ }
+    if (next.href !== url.href) window.history.replaceState(null, "", next);
+  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, showModified, storageKey]);
 
   async function copyFilterLink() {
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily);
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");
     next.searchParams.delete("attempt");
     try {
       await navigator.clipboard.writeText(next.href);
@@ -218,15 +292,15 @@ export function PastPapersView({
     const score = scores[key]?.trim() ?? "";
     if (!hasRecordedScore(score) || Number(score) < 0 ||
       (paper.maxMarks !== undefined && Number(score) > paper.maxMarks)) return;
-    const next = { ...saved, [key]: score };
     try {
-      localStorage.setItem(lsKey, JSON.stringify(next));
+      const result = recordPaperScore(localStorage, storageKey, key, score, scoreMode, crypto.randomUUID());
+      setScoreHistory(result.history);
+      setSaved(prev => ({ ...prev, [key]: result.latest ?? score }));
     } catch {
       setChecklistFeedback("This browser couldn’t save your score.");
       return;
     }
     storePaperScoreLabel(storageKey, paper, true);
-    setSaved(next);
     setReviewPaper(paper);
     notifyChecklistChanged();
     setChecklistFeedback("");
@@ -234,21 +308,20 @@ export function PastPapersView({
 
   function removeScore(paper: PastPaper) {
     const key = pastPaperKey(paper);
-    const next = { ...saved };
-    delete next[key];
     try {
-      localStorage.setItem(lsKey, JSON.stringify(next));
+      const result = removeLatestPaperScore(localStorage, storageKey, key);
+      setScoreHistory(result.history);
+      for (const update of [setScores, setSaved]) update(prev => {
+        const values = { ...prev };
+        if (result.latest === undefined) delete values[key];
+        else values[key] = result.latest;
+        return values;
+      });
+      storePaperScoreLabel(storageKey, paper, result.latest !== undefined);
     } catch {
       setChecklistFeedback("This browser couldn’t remove your saved score.");
       return;
     }
-    setScores((current) => {
-      const inputs = { ...current };
-      delete inputs[key];
-      return inputs;
-    });
-    storePaperScoreLabel(storageKey, paper, false);
-    setSaved(next);
     notifyChecklistChanged();
     setChecklistFeedback("");
   }
@@ -310,6 +383,7 @@ export function PastPapersView({
   }
 
   const groupProps = {
+    noSpoilers, density, scoreHistory,
     groupBy,
     storageKey,
     scores,
@@ -349,9 +423,11 @@ export function PastPapersView({
       setShowModified(false);
       setFilters(defaultFilters);
     };
-    const needsTier = !filters.variant && availableTiers.some(t => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(t));
+    const specificTierCount = availableTiers.filter(t => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(t)).length;
+    const needsTier = !filters.variant && specificTierCount > 1;
+    const nextQualification = filters.qualification || (combinedLevel ? "a-level" : undefined);
     const recommendation = checklistReady && !needsTier
-      ? nextArchivePaper(matchedPapers, checked, Number(availableMinutes), writtenPaper)
+      ? nextArchivePaper(matchedPapers, checked, Number(availableMinutes), writtenPaper, nextQualification)
       : undefined;
     return (
       <div className="mt-6">
@@ -360,6 +436,7 @@ export function PastPapersView({
             {search}
             {hideCompletedControl}
           </div>
+          {viewControls}
           <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <span className="text-xs font-medium text-secondary">Specification</span>
@@ -480,9 +557,10 @@ export function PastPapersView({
           )}
         </div>
 
+        {!noSpoilers && <div className="mt-3"><PaperPackDownloads course={storageKey} papers={data.papers} /></div>}
         {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
         title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
         subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
@@ -493,10 +571,10 @@ export function PastPapersView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-foreground">My next unsat paper</h2>
               <label className="flex items-center gap-2 text-xs text-secondary">
-                Time available (min)
+                Time budget (min)
                 <input type="number" inputMode="numeric" min={1} step={1} value={availableMinutes} placeholder="e.g. 90"
                   className="h-10 w-20 rounded-md border border-[var(--surface-border)] bg-primary px-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent"
-                  onChange={event => setAvailableMinutes(event.target.value)} />
+                  onChange={event => { setAvailableMinutes(event.target.value); saveView({ minutes: event.target.value }); }} />
               </label>
             </div>
             <div aria-live="polite">
@@ -505,9 +583,10 @@ export function PastPapersView({
                   <p className="text-sm text-secondary">
                     <strong className="text-foreground">{recommendation.title}</strong>
                     {" · "}{archiveYearLabel(archiveSittingKey(recommendation))}{" · "}{recommendation.durationMinutes} min
+                    {combinedLevel && recommendation.qualificationLevel === "a-level" ? " · A Level" : combinedLevel && recommendation.qualificationLevel === "as-level" ? " · AS Level" : ""}
                   </p>
                   <button type="button" className={action + " border-accent/30 bg-accent/10 text-accent"}
-                    onClick={() => setActivePaper(recommendation)}>Sit paper</button>
+                    onClick={() => setActivePaper(recommendation)}>Sit next unfinished</button>
                 </div>
               ) : <p className="mt-1 text-xs text-secondary">
                 {needsTier ? "Choose your tier above so the suggestion matches your exam."
@@ -525,17 +604,17 @@ export function PastPapersView({
             {!pilotScope.length ? (legacy ? "No verified legacy papers are linked here yet." : "No verified current papers are linked here yet.") : hideCompleted && matchedPapers.length ? "You’ve completed every paper in this view." : "No papers match these filters."}
           </p>
         )}
-        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} onRemember={(started) => rememberAttempt(activePaper, started)} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
+        {activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }
 
   return (
     <div className="mt-6">
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">{search}{hideCompletedControl}</div>
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 focus-visible:outline-accent">{search}{hideCompletedControl}</div>
       {checklistStatus}
       {paperReport}
-      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
+      {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks } }} scheme={{ url: noSpoilers ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{
         title: [reviewPaper.title, archiveSittingKey(reviewPaper), reviewPaper.code, reviewPaper.variant].filter(Boolean).join(" · "),
         subject: studySubject ? [studySubject.level, studySubject.name, studySubject.board].filter(Boolean).join(" · ") : "",
         href: studySubject ? studySubject.path + "/past-papers" : undefined,
@@ -585,6 +664,7 @@ export function PastPapersView({
         )}
       </div>
 
+      {viewControls}
       {showModified && !hasModified ? (
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
           <p className="text-sm text-secondary">
@@ -660,6 +740,9 @@ function ToggleButton({
 type GroupProps = {
   papers: PastPaper[];
   totalsPapers?: PastPaper[];
+  noSpoilers: boolean;
+  density: "compact" | "comfortable";
+  scoreHistory: PaperScoreHistory;
   groupBy: GroupBy;
   storageKey?: string;
   order?: ArchiveFilters["order"];
@@ -689,6 +772,7 @@ function PaperGroups(props: GroupProps) {
 function PaperTable({
   papers,
   totalsPapers = papers,
+  noSpoilers, density, scoreHistory,
   label,
   groupBy,
   storageKey,
@@ -743,10 +827,12 @@ function PaperTable({
     return <PaperRow
       key={key}
       paper={paper}
+      course={storageKey}
       done={checked.has(key)}
       onToggleDone={done => onToggleDone(paper, done)}
       showYear={showYear}
       column={column}
+      noSpoilers={noSpoilers} compact={density === "compact"} history={scoreHistory[key] ?? []}
       distinguish={distinguish}
       showQualification={showQualifications}
       value={scores[key] ?? ""}
@@ -768,7 +854,7 @@ function PaperTable({
     {label && <h2 className="mb-3 text-xl font-bold text-foreground">{label}</h2>}
     {!groups.length && <p className="text-sm text-secondary">{totalsPapers.length} / {totalsPapers.length} done · No unfinished papers in this view.</p>}
     {matrix && <div className="overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]">
-      <table role="table" aria-label={label ?? "Past papers by sitting"} className="block w-full table-fixed border-collapse lg:table">
+      <table role="table" aria-label={label ?? "Past papers by sitting"} className="block w-full table-fixed border-collapse lg:table" data-density={density}>
         <colgroup className="hidden lg:table-column-group">
           <col className="w-[clamp(7rem,19%,12rem)]" />
           {columns.map(column => <col key={column} />)}
@@ -791,7 +877,7 @@ function PaperTable({
               {columns.map(column => {
                 const items = buckets.get(column);
                 return items?.length
-                  ? <td key={column} role="cell" className="block min-w-0 px-2 py-1.5 last:pb-2 lg:table-cell lg:px-1.5 lg:py-2">
+                  ? <td key={column} role="cell" className={"block min-w-0 px-2 py-1.5 last:pb-2 lg:table-cell lg:px-1.5 " + (density === "compact" ? "lg:py-1" : "lg:py-2")}>
                       <ul className="space-y-1.5">{items.map(paper => card(paper, false, column, items.some(other =>
                         other !== paper && paperCellTitle(other.title, column) === paperCellTitle(paper.title, column) &&
                         other.variant === paper.variant && other.modificationLabel === paper.modificationLabel && other.code !== paper.code)))}</ul>
@@ -823,10 +909,14 @@ function PaperTable({
 const action = "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold leading-tight text-foreground transition-colors hover:border-accent/40 hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-accent";
 
 function PaperRow({
-  paper, done, onToggleDone, showYear, showQualification, column, distinguish, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
+  paper, course, done, noSpoilers, compact, history, onToggleDone, showYear, showQualification, column, distinguish, value, dirty, hasSaved, onChange, onSave, onRemove, onSit, onReport, onReview,
 }: {
   paper: PastPaper;
+  course?: string;
   done: boolean;
+  noSpoilers: boolean;
+  compact: boolean;
+  history: PaperScoreAttempt[];
   onToggleDone: (done: boolean) => void;
   showYear: boolean;
   column?: string;
@@ -860,9 +950,13 @@ function PaperRow({
     paper.modified ? (paper.modificationLabel ?? "Modified format") : null,
     !column && onSit && paper.durationMinutes ? `${paper.durationMinutes} min` : null,
   ].filter(Boolean);
-  const secondaryDocs = paper.examinerReport || paper.extras?.length;
+  const markScheme = noSpoilers ? undefined : paper.markScheme;
+  const examinerReport = noSpoilers ? undefined : paper.examinerReport;
+  const extras = paper.extras?.filter(doc => !noSpoilers || !isSpoilerDocument(doc.label));
+  const secondaryDocs = examinerReport || extras?.length;
+  const first = history[0], latest = history.at(-1);
   return (
-    <li className="min-w-0 rounded-xl border border-[var(--surface-border)] bg-primary/40 px-3 py-1.5">
+    <li className={"min-w-0 rounded-xl border border-[var(--surface-border)] bg-primary/40 px-3 py-1.5 " + (compact ? "lg:px-2 lg:py-0.5" : "")}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           {column && <p className="break-words pt-1 text-xs font-bold text-secondary lg:hidden">{column}</p>}
@@ -882,22 +976,23 @@ function PaperRow({
             className="size-5 cursor-pointer rounded accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
         </label>
       </div>
-      {(paper.markScheme || secondaryDocs) && <div className="flex min-w-0 flex-wrap items-center gap-x-2" role="group" aria-label={`Supporting documents for ${title}`}>
-        <PaperButton href={paper.markScheme} secondary label={`${paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}: ${title}`}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
-        <PaperButton href={paper.examinerReport} secondary label={`Examiner’s report: ${title}`}>{column ? "Report" : "Examiner’s report"}</PaperButton>
-        {paper.extras?.map(extra => <PaperButton key={extra.label + extra.url} href={extra.url} secondary>{extra.label}</PaperButton>)}
+      {(markScheme || secondaryDocs) && <div className="flex min-w-0 flex-wrap items-center gap-x-2" role="group" aria-label={`Supporting documents for ${title}`}>
+        <PaperButton href={markScheme} secondary label={`${paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}: ${title}`}>{paper.markSchemeLabel ?? (freeResponse ? "Scoring guidelines" : "Mark scheme")}</PaperButton>
+        <PaperButton href={examinerReport} secondary label={`Examiner’s report: ${title}`}>{column ? "Report" : "Examiner’s report"}</PaperButton>
+        {extras?.map(extra => <PaperButton key={extra.label + extra.url} href={extra.url} secondary>{extra.label}</PaperButton>)}
       </div>}
       <div className="flex min-w-0 flex-wrap items-center gap-x-2">
         {onSit && <button type="button" onClick={onSit} className={secondaryAction + " font-semibold !text-accent"}>
           <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit it"}
         </button>}
+        {!noSpoilers && course && (paper.questionPaper || markScheme || secondaryDocs) && <PaperPackLink course={course} paper={paper} />}
         {onReport && <button type="button" onClick={onReport} className={secondaryAction}
           aria-haspopup="dialog" aria-label={`Report a resource issue for ${title}`}>
           <Flag className="size-3.5 shrink-0" aria-hidden="true" /> Report issue
         </button>}
       </div>
       <div className="mt-1 flex min-w-0 flex-wrap items-center gap-1 border-t border-[var(--surface-border)] pt-1">
-          <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (dirty && canSave) onSave(); }}
+          <form aria-label={`Record score for ${title}`} onSubmit={event => { event.preventDefault(); if (canSave) onSave(); }}
             className="flex min-h-8 min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
             <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary">
               <span>Score</span>
@@ -906,12 +1001,12 @@ function PaperRow({
                 className="h-11 w-14 lg:h-8 rounded border border-[var(--surface-border)] bg-primary px-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent" />
               {paper.maxMarks ? <span>/ {paper.maxMarks}</span> : null}
             </label>
-            <button type="submit" aria-label={hasSaved && !dirty ? `Score saved for ${title}` : `Save score for ${title}`} disabled={!dirty || !canSave}
+            <button type="submit" aria-label={hasSaved ? `Log another score for ${title}` : `Save score for ${title}`} disabled={!canSave}
               className="min-h-11 rounded px-1 lg:min-h-8 font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent disabled:text-secondary disabled:no-underline">
-              {hasSaved && !dirty ? "Saved" : column ? "Save" : "Save score"}
+              {hasSaved ? "Log attempt" : column ? "Save" : "Save score"}
             </button>
             {hasSaved && !dirty && pct !== null && <span className="text-secondary">{pct}%</span>}
-            {hasSaved && <button type="button" onClick={onRemove} title="Remove score" aria-label={`Remove score for ${title}`}
+            {hasSaved && <button type="button" onClick={onRemove} title="Remove latest saved attempt" aria-label={`Remove latest score for ${title}`}
               className="grid size-11 shrink-0 lg:size-8 place-items-center rounded text-secondary hover:text-red-400 focus-visible:outline-2 focus-visible:outline-accent">
               <X className="size-3.5" aria-hidden="true" />
             </button>}
@@ -919,6 +1014,13 @@ function PaperRow({
           {hasSaved && onReview && <button type="button" onClick={onReview} className={action}
             aria-haspopup="dialog" aria-label={`Review ${title}`}>Review paper</button>}
         </div>
+      {latest && <details className="text-xs text-secondary">
+        <summary className="min-h-11 cursor-pointer py-2 font-medium text-accent lg:min-h-7">Score history · {history.length}</summary>
+        {first && latest !== first && <p>First: {first.value} · Latest: {latest.value} ({Number(latest.value) >= Number(first.value) ? "+" : ""}{Math.round((Number(latest.value) - Number(first.value)) * 100) / 100} marks)</p>}
+        <ol className="space-y-0.5 pb-2 pl-4">{history.map(attempt => <li key={attempt.id}>
+          {attempt.value}{paper.maxMarks !== undefined ? ` / ${paper.maxMarks}` : ""} · {attempt.mode ? paperModes[attempt.mode] : "Earlier score"}
+        </li>)}</ol>
+      </details>}
     </li>
   );
 }

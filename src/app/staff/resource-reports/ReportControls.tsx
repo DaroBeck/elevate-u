@@ -21,8 +21,9 @@ export function Triage({id,status,note}:{id:string;status:string;note:string}){
   </form>;
 }
 
+type LinkEvent={id:string;field:string;beforeUrl:string|null;afterUrl:string|null;operation:string;createdAt:string};
 type LinkChoice={field:string;label:string;url?:string;override?:boolean};
-export function RepairForm({id,docs,initialField}:{id:string;docs:LinkChoice[];initialField?:string}){
+export function RepairForm({id,docs,initialField,history}:{id:string;docs:LinkChoice[];initialField?:string;history?:LinkEvent[]}){
   const [result,action,pending]=useActionState(publishReplacement.bind(null,id),null as StaffInboxResult);
   const [field,setField]=useState(docs.some(doc=>doc.field===initialField)?initialField!:"");
   const [input,setInput]=useState("");
@@ -31,6 +32,8 @@ export function RepairForm({id,docs,initialField}:{id:string;docs:LinkChoice[];i
   const shown=docs.find(doc=>doc.field===field);
   const preview=publicReplacement(input);
   const current=publicReplacement(shown?.url) ?? (shown?.url && /^\/(?![\\/])/.test(shown.url)&&!shown.url.includes("\\")?shown.url:undefined);
+  const revisions=history?.filter(row=>row.field===field);
+  const latest=revisions?.[0];
   return <form action={action} className="grid gap-3">
     {docs.length===1&&shown?<div className="rounded-xl border border-[var(--surface-border)] p-3 text-sm"><input type="hidden" name="field" value={shown.field}/><strong>Reported file:</strong> {shown.label}</div>:
     <label className="grid gap-1 text-sm font-semibold">Choose the document
@@ -41,10 +44,18 @@ export function RepairForm({id,docs,initialField}:{id:string;docs:LinkChoice[];i
     </label>}
     {shown&&<div key={field} className="grid gap-3">
       <input type="hidden" name="current" value={shown.url??""}/>
-      {shown.url ? <div className="min-w-0 text-sm text-secondary">
-        {current?<a href={current} rel="noopener noreferrer" target="_blank" className="inline-flex items-center gap-1 font-semibold text-accent underline">Open current link <ExternalLink size={14} aria-hidden="true"/></a>:<span>Current address:</span>}
-        <p className="break-all text-xs">{shown.url}</p>
-      </div>:<p className="text-sm text-secondary">No link is currently listed for this file.</p>}
+      <input type="hidden" name="revision" value={latest?.id??""}/>
+      <div className="grid gap-3 md:grid-cols-2" aria-label="Before and after link preview">
+        <div className="min-w-0 rounded-xl border border-[var(--surface-border)] p-3 text-sm">
+          <p className="font-semibold">Before · current {shown.label}</p>
+          {current&&<a href={current} rel="noopener noreferrer" target="_blank" className="inline-flex items-center gap-1 font-semibold text-accent underline">Open current file <ExternalLink size={14} aria-hidden="true"/></a>}
+          <p className="break-all text-xs text-secondary">{shown.url??"No current link"}</p>
+        </div>
+        <div className="min-w-0 rounded-xl border border-[var(--surface-border)] p-3 text-sm">
+          <p className="font-semibold">After · proposed {shown.label}</p>
+          <p className="break-all text-xs text-secondary">{preview??"Enter a public HTTPS URL below to preview the proposed link."}</p>
+        </div>
+      </div>
       <label className="grid gap-1 text-sm font-semibold">Replacement link
         <input className={control} type="url" name="url" maxLength={2048} value={input} onChange={event=>{setInput(event.target.value);setOpened("");setReviewed(false);}} placeholder="https://…"/>
       </label>
@@ -53,6 +64,19 @@ export function RepairForm({id,docs,initialField}:{id:string;docs:LinkChoice[];i
         <a href={preview} rel="noopener noreferrer" target="_blank" className={button+" w-fit"} onClick={()=>{setOpened(preview);setReviewed(false);}}>Preview replacement <ExternalLink size={15} className="ml-2" aria-hidden="true"/></a>
         {opened===preview&&<label key={opened} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="reviewed" value="yes" required className="size-4 accent-accent" checked={reviewed} onChange={e=>setReviewed(e.target.checked)}/> I checked that this is the correct public file.</label>}
       </div>}
+      <section className="rounded-xl border border-[var(--surface-border)] p-3 text-sm" aria-label="This file’s replacement history">
+        <p className="font-semibold">This file’s history</p>
+        {revisions?.length ? <ol className="mt-2 grid gap-2">
+          {revisions.map(row=><li key={row.id} className="break-all text-xs text-secondary">
+            <strong>{row.operation==="undo"?"Rollback":row.operation==="restore"?"Catalogue restore":"Replacement"}</strong>
+            {" · "}{new Date(row.createdAt).toLocaleString("en-GB",{timeZone:"Europe/London"})}
+            <p>Before: {row.beforeUrl??"No link"}</p><p>After: {row.afterUrl??"No link"}</p>
+          </li>)}
+        </ol>:<p className="text-xs text-secondary">{history?"No recorded changes for this file.":"History isn’t installed on this database. Existing inbox changes still work."}</p>}
+        {latest&&latest.afterUrl===(shown.url??null)&&<div className="mt-2">
+          <button className={button} type="submit" formNoValidate name="operation" value="undo" disabled={pending} onClick={e=>{if(!window.confirm("Restore the previous link shown in the latest history entry?"))e.preventDefault();}}>Undo latest change</button>
+        </div>}
+      </section>
       <div className="flex flex-wrap gap-2">
         <button className={button+" border-accent text-accent"} type="submit" name="operation" value="publish" disabled={pending||!preview||opened!==preview||!reviewed}>Publish replacement</button>
         {shown.override&&<button className={button} type="submit" formNoValidate name="operation" value="restore" disabled={pending} onClick={e=>{if(!window.confirm("Restore the original catalogue link and reopen this report?"))e.preventDefault();}}>Restore catalogue link</button>}

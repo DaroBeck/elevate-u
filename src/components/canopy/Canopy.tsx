@@ -1,5 +1,7 @@
 "use client";
 
+import { CanopyBlockedGroups, CanopyPlan, CanopySafety } from "./CanopyCollaboration";
+
 import { CanopyStudy } from "./CanopyStudy";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { SignInButton, useAuth } from "@clerk/nextjs";
@@ -7,7 +9,7 @@ import { Check, Link2, LockKeyhole, Sprout, Trees, Users } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { canopyDurations, canopyInvitePattern, remainingTime, visibleTimer, type CanopyDirectoryGroup, type CanopyListItem, type CanopyRoom, type TimerAction } from "@/lib/canopy";
 
-type Result = {groups?:CanopyDirectoryGroup[];error?: string; room?:CanopyRoom; rooms?:CanopyListItem[]; code?:string; serverTime:number};
+type Result = {left?:boolean; reported?:boolean; groups?:CanopyDirectoryGroup[];error?: string; room?:CanopyRoom; rooms?:CanopyListItem[]; code?:string; serverTime:number};
 const button = "hub-soft min-h-11 justify-center";
 const field = "mt-1.5 min-h-11 w-full rounded-xl border border-[var(--surface-border)] bg-primary-light px-3 text-sm";
 const labels = {ready:"Ready to focus",running:"Focus in progress",paused:"Paused",finished:"Session finished"} as const;
@@ -134,6 +136,8 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
       if (result.room) setRoom(result.room);
       if (result.rooms) setRooms(result.rooms);
       setNetwork("");
+      if (result.left) { openRoom(); setNotice("You’ve left the group."); }
+      if (result.reported) setNotice("Report saved privately in this preview. Reports are not monitored here. For urgent concerns, speak to a trusted adult.");
     } catch(error) {
       if (!signal.aborted && requestRevision===revision.current) setNetwork(error instanceof Error ? error.message : "Couldn’t check the room.");
     }
@@ -157,7 +161,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
   },[room?.status]);
 
   async function mutate(payload:object) {
-    if (saving.current) return;
+    if (saving.current) return false;
     saving.current=true;
     revision.current++;
     const start=Date.now();
@@ -180,7 +184,10 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
         if (key) storage("canopy-invite:"+key,result.code);
       }
       setNetwork("");
-    } catch(error) {setProblem(error instanceof Error ? error.message : "Canopy couldn’t save that.");}
+      if (result.left) { openRoom(); setNotice("You’ve left the group."); }
+      if (result.reported) setNotice("Report saved privately in this preview. Reports are not monitored here. For urgent concerns, speak to a trusted adult.");
+      return true;
+    } catch(error) {setProblem(error instanceof Error ? error.message : "Canopy couldn’t save that."); return false;}
     finally {saving.current=false; setBusy(false);}
   }
 
@@ -246,6 +253,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
                 <p className="text-sm text-secondary">{timer.status==="running"?"Join the countdown, or track your own study time.":"No countdown or scheduled start. Your own stopwatch tracks your time."}</p></div>
               <div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>setGroupView("log")}>Drop in</button>{timer.status==="running"&&<button type="button" className={button} onClick={()=>setGroupView("timer")}>Open shared timer</button>}</div>
             </div>}
+            {groupView==="board" && !room.publicGroup && <CanopyPlan key={room.id} room={room} busy={busy} mutate={mutate} />}
             {(groupView==="board"||groupView==="log")&&<CanopyStudy key={room.id} room={room.id} view={groupView} subjects={subjects} request={request} openGroup={openRoom} />}
             {groupView==="timer"&&
             <section className="hub-card min-w-0 p-5 text-center sm:p-7">
@@ -267,6 +275,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
             {groupView==="members"&&<section className="hub-card min-w-0 p-5" aria-label="Group members">
               <h3 className="flex items-center gap-2 font-bold"><Users className="size-4" aria-hidden="true"/>Group members <span className="text-xs text-secondary">{room.members.length}/8</span></h3>
               <ul className="mt-3 space-y-2">{room.members.map(m=><li className="text-sm" key={m.seat}>{m.seat===1?"Host":`Study buddy ${m.seat-1}`}{m.you?" (you)":""}</li>)}</ul>
+              <CanopySafety key={room.id} room={room} busy={busy} mutate={mutate} />
               {room.host && <div className="mt-5 border-t border-[var(--surface-border)] pt-4">
                 {inviteHref && <><label className="text-xs font-semibold">Private invite link<input className={field} readOnly value={inviteHref} onFocus={e=>e.target.select()} /></label><button className={button+" mt-2"} onClick={()=>void copy()}><Link2 className="size-4" aria-hidden="true"/> Copy invite link</button></>}
                 <button className={(inviteHref?"hub-link mt-3 text-xs":button)+" block"} disabled={busy} onClick={()=>void mutate({action:"new-invite",room:id})}>{inviteHref?"Replace invite link":"Get a new invite link"}</button>
@@ -316,6 +325,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
               <button type="button" className={button+" text-xs"} disabled={busy||(!g.joined&&g.members>=8)} onClick={()=>g.joined?openRoom(g.id):void mutate({action:"join-public",room:g.id})}>{g.joined?"Open group":g.members>=8?"Group full":"Join group"}</button>
             </li>)}</ul>:!problem&&<p className="mt-4 text-sm text-secondary">No public groups match that search.</p>}
           </section>}
+          <CanopyBlockedGroups request={request} onUnblocked={()=>setDirectory(undefined)} />
           <section className="hub-card p-5"><h3 className="text-lg font-bold">Your groups</h3>
             {rooms?.length?<ul className="mt-3 grid gap-2 sm:grid-cols-2">{rooms.map(r=><li key={r.id}><button type="button" onClick={()=>openRoom(r.id)} className="hub-soft min-h-12 w-full justify-between gap-2 text-left text-sm"><strong className="min-w-0 break-words">{r.name}</strong><span className="shrink-0 text-xs text-secondary">{r.publicGroup?"Public":"Invite only"}</span></button></li>)}</ul>
               :<p className="mt-2 text-sm text-secondary">{rooms?"Groups you create or join will appear here.":"Loading your groups…"}</p>}

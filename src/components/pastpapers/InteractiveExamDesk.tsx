@@ -1,7 +1,8 @@
 "use client";
 
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
-import { PaperReviewActions, PaperReviewDialog, type PaperReviewAction } from "@/components/study/PaperReviewDialog";
+import type { PastPaper } from "@/lib/pastPapers";
+import { FinishedPaperReview } from "@/components/study/FinishedPaperReview";
 import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
 import { examActiveSeconds } from "@/lib/hubActivity";
@@ -20,14 +21,13 @@ const surface="rounded-2xl border border-[var(--surface-border)] bg-[var(--surfa
 const button="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold hover:border-accent disabled:opacity-45";
 const accent=button+" border-accent/30 bg-accent text-primary";
 
-export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountKey:string}){
+export function InteractiveExamDesk({exam,accountKey, archivePaper}:{ archivePaper?: PastPaper;exam:ExamEdition;accountKey:string}){
   const storageKey=`elevateu:interactive:v1:${accountKey}:${exam.id}`;
   const [work,setWork]=useState<ExamWork|null>(null),[now,setNow]=useState(Date.now),[storageError,setStorageError]=useState(false);
   const [page,setPage]=useState(0),[showSheet,setShowSheet]=useState(false),[finishConfirm,setFinishConfirm]=useState(false);
   const [exportOpen,setExportOpen]=useState(false),[exporting,setExporting]=useState(false),[notice,setNotice]=useState("");
   const [extraInvalid,setExtraInvalid]=useState(false);
   const [mistakeSource,setMistakeSource]=useState<MistakeSource|null>(null);
-  const [review,setReview]=useState<{ source: MistakeSource; action: PaperReviewAction }>();
   const [original,setOriginal]=useState<Uint8Array<ArrayBuffer>>();
   const live=useRef<ExamWork|null>(null),heading=useRef<HTMLHeadingElement>(null);
   const state=work??newExamWork(exam), clock=state.clock, remaining=clockLeft(clock,now);
@@ -215,13 +215,13 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
 
           {finished ? <section className={surface+" space-y-2 p-3"} aria-label="After the paper">
             <h2 className="text-sm font-semibold">What next?</h2>
-            <PaperReviewActions scheme={{url:exam.markScheme}} choose={action=>setReview({action,source:{
+            <FinishedPaperReview archive="igcse/biology/cambridge" paper={archivePaper} scheme={{url:exam.markScheme}} source={()=>({
               title: `June 2024 · ${exam.code} · ${exam.title}`,
               subject: "Cambridge IGCSE Biology",
               href: pilotArchive,
-              question: action==="mistake"&&active ? String(active.number) : undefined,
-              paperUrl: active && action==="mistake" ? `${exam.source}#page=${active.page}` : exam.source,
-            }})}/>
+              question: active ? String(active.number) : undefined,
+              paperUrl: exam.source,
+            })}/>
           </section> : <button type="button" className={button+" w-full"} onClick={()=>setMistakeSource({
             title: `${exam.code} · ${exam.title}${active ? ` · Question ${active.number}` : ""}`,
             subject: "Cambridge IGCSE Biology",
@@ -245,7 +245,6 @@ export function InteractiveExamDesk({exam,accountKey}:{exam:ExamEdition;accountK
           <details className={surface+" p-3"}><summary className="cursor-pointer px-1 py-1 text-sm font-semibold">Open calculator</summary><div className="mt-2"><ExamCalculator /></div></details>
         </aside>
       </div>
-      {review && <PaperReviewDialog source={review.source} initialAction={review.action} close={()=>setReview(undefined)} />}
       {mistakeSource && <PaperMistakeDialog source={mistakeSource} close={()=>setMistakeSource(null)} />}
     </div>
   );

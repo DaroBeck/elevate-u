@@ -9,6 +9,8 @@ import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { activityOverview, activityYear, dayKey, formatStudyTime } from "@/lib/hubActivity";
 import { mistakeIsDue, studyResumeHref, type StudySubject } from "@/lib/studyWorkspace";
 import { addStudySubject, useStudy } from "@/components/study/studyStorage";
+import { SubjectDefaultsDialog } from "@/components/study/SubjectDefaultFields";
+import { hasSubjectDefaultOptions, type StudySubjectDefaults } from "@/lib/studySubjectDefaults";
 import { StudySubjectPicker } from "@/components/study/StudySubjectPicker";
 import { MySubjects } from "@/components/study/MySubjects";
 import { MistakeBank } from "@/components/study/MistakeBank";
@@ -17,6 +19,8 @@ import { ExamRunway, RunwayTeaser } from "./ExamRunway";
 import { BankProgress, BankTopicBreakdown } from "./BankProgress";
 import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
 import { QuickRevision } from "./QuickRevision";
+import { weekReview, weekStart } from "@/lib/hubWeek";
+import { useWeekPreferences } from "./WeekPreferences";
 import { TodayStudyAction } from "./TodayStudyAction";
 import { PaperScoreTrends } from "./PaperScoreTrends";
 import { StudySyncPanel } from "@/components/study/StudySync";
@@ -76,7 +80,7 @@ function HeroIllustration() {
 function WeekPlan({ now, entries }: { now: number; entries: PlannerEntry[] }) {
   const week = activityOverview([], now).days;
   const date = dayKey(now);
-  const upcoming = entries.filter(item => +new Date(item.date + "T" + item.time) + item.duration * 60000 > now).slice(0, 3);
+  const upcoming = entries.filter(item => item.status!=="done" && item.status!=="skipped" && +new Date(item.date + "T" + item.time) + item.duration * 60000 > now).slice(0, 3);
   return <section className="hub-card p-4 sm:p-5" aria-labelledby="week-plan">
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 id="week-plan" className="font-bold">This week</h2><Internal view="plan">Open plan</Internal></div>
     <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
@@ -182,6 +186,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const now = browserTime ?? serverTime;
   const [message, setMessage] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [accountPin, setAccountPin] = useState<StudySubject>();
   useEffect(() => {
     const sync = () => setNow(Date.now());
     const frame = requestAnimationFrame(sync);
@@ -192,8 +197,20 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
   const subjects = Array.from(new Map([...workspace.subjects, ...accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path))].map(s => [s.path,s])).values());
   const paperProgress = useSubjectPaperProgress(subjects);
   const availability = useCourseAvailability(subjects);
+  const accountPinOptions = accountPin && availability[accountPin.path]?.defaultOptions;
+  function pinAccountSubject(subject: StudySubject, defaults?: StudySubjectDefaults) {
+    const ok = addStudySubject(defaults ? { ...subject, defaults } : subject);
+    setMessage(ok ? `${subject.name} pinned.` : "Couldn’t save this subject.");
+    return ok;
+  }
   const planned = subjects.map(s => ({ key:s.path, label:`${s.name} · ${s.board}` }));
   const today = browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now);
+  const prefs = useWeekPreferences(userId,weekStart(today));
+  const activeSubjects = subjects.filter(s=>!prefs.paused.includes(s.path));
+  const activeVisits = workspace.recent.filter(v=>!prefs.paused.includes(v.subject.path));
+  const activeMistakes = workspace.mistakes.filter(m=>!prefs.paused.some(path=>m.href===path||m.href?.startsWith(path+"/")));
+  const week = weekReview(entries,today,stats.weekSeconds);
+  function toggleBusy() { setMessage(prefs.setBusy(!prefs.busy) ? "" : "Couldn’t save week settings in this browser."); }
   const due = workspace.mistakes.filter(m => mistakeIsDue(m, now)).length;
   const hour = new Date(now).getHours();
   const greeting = browserTime === undefined ? "Welcome back" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
@@ -220,9 +237,14 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
             <HeroIllustration />
             <div className="relative z-10 max-w-[36rem]">
               <p className="text-xs font-bold text-accent">{greeting}{firstName ? `, ${firstName}` : ""}.</p>
-              <TodayStudyAction userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} availability={availability} onAdd={() => setPickerOpen(true)} />
+              <TodayStudyAction userId={userId} subjects={activeSubjects} visits={activeVisits} mistakes={activeMistakes} pausedOnly={subjects.length>0&&!activeSubjects.length} busy={prefs.busy} now={now} today={today} availability={availability} onAdd={() => setPickerOpen(true)} />
             </div>
           </section>
+          {subjects.length>0&&<div className="hub-card flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4">
+            <p className="text-sm"><strong>Busy week</strong> <span className="text-secondary">Shorter suggestions through Sunday. Nothing is rescheduled or carried over.</span></p>
+            <button type="button" aria-pressed={prefs.busy} className="hub-soft" onClick={toggleBusy}>{prefs.busy?"Turn off busy week":"Turn on busy week"}</button>
+            <span role="status" className="text-xs text-secondary">{message}</span>
+          </div>}
           {subjects.length > 0 ? <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(16rem,1fr)]">
             <div className="min-w-0 space-y-4">
               <section className="hub-card p-4 sm:p-5" aria-labelledby="hub-my-subjects">
@@ -230,6 +252,7 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">{subjects.slice(0,6).map((s,i) => <li key={s.path} className={`hub-subject hub-course-card ${cardColors[i%4]}`}>
                   <Link className="flex min-h-11 items-center gap-2 rounded-md hover:underline" href={s.path}><Pictogram icon={BookOpen}/><span className="min-w-0 flex-1"><strong className="block break-words text-sm">{s.name}</strong><span className="mt-0.5 block text-xs text-secondary">{s.level} · {s.board}</span></span><ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
                   <p className="text-xs text-secondary">{courseAvailabilityLabel(availability[s.path])}</p>
+                  {prefs.paused.includes(s.path)&&<p className="text-xs font-semibold">Paused this week</p>}
                   {availability[s.path]?.papers && <p className="text-xs text-secondary">{progressLabel(paperProgress[s.path.slice(1)])}</p>}
                   <div className="flex flex-wrap gap-x-4">
                     {availability[s.path]?.papers && <Link className="hub-link min-h-11" href={s.path + "/past-papers"}>Past papers</Link>}
@@ -241,7 +264,9 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
               <RunwayTeaser userId={userId} subjects={subjects} today={today} />
               <PaperRetries mistakes={workspace.mistakes} now={now} />
               <BankProgress subjects={subjects} now={now} />
-              <QuickRevision userId={userId} subjects={subjects} visits={workspace.recent} mistakes={workspace.mistakes} now={now} today={today} />
+              <details className="hub-card p-4"><summary className="cursor-pointer text-sm font-semibold">Choose my own session length</summary>
+                <QuickRevision userId={userId} subjects={activeSubjects} visits={activeVisits} mistakes={activeMistakes} now={now} today={today} />
+              </details>
               <p className="px-1 text-sm italic text-secondary">“{prompts[browserTime === undefined ? 0 : new Date(now).getDay()]}”</p>
               {browserTime !== undefined ? <WeekPlan now={now} entries={entries} /> : <section className="hub-card p-4 sm:p-5"><h2 className="font-bold">This week</h2></section>}
               {workspace.recent.length > 0 && <section className="hub-card p-4 sm:p-5"><h2 className="mb-2 font-bold">Recently opened</h2><ul className="divide-y divide-[var(--surface-border)]">
@@ -260,27 +285,43 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
               <Link href={hubLink("mistakes")} scroll={false} className="hub-shortcut"><Pictogram icon={NotebookPen}/><span className="min-w-0 flex-1"><strong className="block text-sm">Saved &amp; retries</strong><span className="text-xs text-secondary">{due ? `${due} ready to review` : "Review tricky questions"}</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Garden studiedDays={stats.studiedDays} compact />
             </div>
-          </div> : <details className="hub-card p-4">
-            <summary className="cursor-pointer text-sm font-semibold">Browse tools you can use without a subject</summary>
-            <div className="mt-3"><FocusTimer userId={userId} /></div>
-          </details>}
+          </div> : <>
+            <PaperRetries mistakes={workspace.mistakes} now={now} />
+            <details className="hub-card p-4">
+              <summary className="cursor-pointer text-sm font-semibold">Browse tools you can use without a subject</summary>
+              <div className="mt-3"><FocusTimer userId={userId} /></div>
+            </details>
+          </>}
         </div> : <>
           <p className="mb-3 text-xs font-bold uppercase tracking-[.19em] text-accent">Student Hub <ArrowDownRight className="inline size-3" aria-hidden="true" /></p>
           {current === "subjects" && <>
             <HHeading title="My Subjects" description="Pin subjects from any qualification and pick up where you left off." />
             {accountSubjects.length > 0 && <section className="hub-card mb-4 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">From your account setup</h3>{accountChangeAt ? <span className="text-xs text-secondary">Editable from {new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeZone:"Europe/London"}).format(accountChangeAt)}</span> : <Link className="hub-link" href="/onboarding">Edit account choices</Link>}</div><p className="mt-1 text-sm text-secondary">Account choices appear in the Hub. Pin any of them to keep them in your browser’s My Subjects list as well.</p>
-              <div className="mt-3 flex flex-wrap gap-2">{accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path)).map(s => <button key={s.path} type="button" className="hub-soft" onClick={() => setMessage(addStudySubject(s) ? `${s.name} pinned.` : "Couldn’t save this subject.")}><Plus className="size-3.5" aria-hidden="true" />{s.name} · {s.board}</button>)}</div><p role="status" className="mt-2 text-xs text-secondary">{message}</p>
+              <div className="mt-3 flex flex-wrap gap-2">{accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path)).map(s => <button key={s.path} type="button" className="hub-soft" onClick={() => hasSubjectDefaultOptions(availability[s.path]?.defaultOptions) ? setAccountPin(s) : pinAccountSubject(s)}><Plus className="size-3.5" aria-hidden="true" />{s.name} · {s.board}</button>)}</div><p role="status" className="mt-2 text-xs text-secondary">{message}</p>
             </section>}
-            <MySubjects embedded />
+            <MySubjects embedded paused={prefs.paused} onPause={prefs.setPaused} />
           </>}
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} />}
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} />}
-          {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
+          {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} busy={prefs.busy} pausedPaths={prefs.paused} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {(current === "saved" || current === "mistakes") && <><HHeading title="Saved & retries" description="Bookmarks, questions to retry, and questions you’ve retried. Use the filters to switch views." /><MistakeBank key={current + (initialReview ?? "all")} initialReview={initialReview} initialFilter={current === "saved" ? "saved" : "all"} /></>}
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <StudySyncPanel />
+            <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby="weekly-review">
+              <h2 id="weekly-review" className="font-bold">Weekly Review</h2>
+              <p className="mt-1 text-sm text-secondary">Monday to Sunday · Plan check-ins and tracked study time are counted separately.</p>
+              <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
+                <div><dt className="text-secondary">Planned</dt><dd className="font-semibold">{week.planned} · {week.plannedMinutes} min</dd></div>
+                <div><dt className="text-secondary">Marked done</dt><dd className="font-semibold">{week.done}</dd></div>
+                <div><dt className="text-secondary">Tracked study</dt><dd className="font-semibold">{week.loggedMinutes} min</dd></div>
+                <div><dt className="text-secondary">Moved</dt><dd className="font-semibold">{week.moved}</dd></div>
+                <div><dt className="text-secondary">Skipped</dt><dd className="font-semibold">{week.skipped}</dd></div>
+              </dl>
+              <p className="mt-3 text-sm"><strong>One change:</strong> {week.suggestion}</p>
+              <Internal view="plan">Open study plan</Internal>
+            </section>
             <div className="mb-4 grid gap-3"><WeeklyGoal userId={userId} seconds={stats.weekSeconds} /><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} progress={paperProgress} /></div>
             <BankTopicBreakdown />
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.streak} days`,"Current streak"],[String(stats.weekPapers),"Papers finished this week"]].map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
@@ -309,6 +350,8 @@ export function StudentHub({ firstName, userId, accountSubjects, view, initialDa
         </>}
       </div>
     </div>
+    {accountPin && accountPinOptions && <SubjectDefaultsDialog key={accountPin.path} subject={accountPin} options={accountPinOptions}
+      onClose={() => setAccountPin(undefined)} onSave={defaults => pinAccountSubject(accountPin, defaults)} />}
     {pickerOpen && <StudySubjectPicker saved={subjects} onClose={() => setPickerOpen(false)} onAdd={() => setPickerOpen(false)} />}
   </div>;
 }

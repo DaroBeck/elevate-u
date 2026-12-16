@@ -4,6 +4,7 @@ export const canopyIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}
 export type TimerAction = "start" | "pause" | "resume" | "finish" | "reset";
 export type CanopyTimer = { status: "ready" | "running" | "paused" | "finished"; remainingMs: number; deadline: number | null };
 export type CanopyRoom = CanopyTimer & {
+  collaboration?: { agenda:string; tasks:{id:string; title:string; done:boolean; removable:boolean}[] } | null;
   id: string; name: string; host: boolean; publicGroup: boolean; durationMs: number; members: {seat: number; you: boolean}[];
 };
 export type CanopyListItem = Pick<CanopyRoom, "id" | "name" | "status" | "publicGroup">;
@@ -31,4 +32,23 @@ export function transitionTimer(timer: CanopyTimer, action: TimerAction, now: nu
     return { status: "finished", remainingMs: remainingTime(t, now), deadline: null };
   }
   return null;
+}
+
+export const canopyReportReasons = [
+  ["personal-details","Personal details are being shared"],
+  ["harassment","Harassment or bullying"],
+  ["unsafe-content","Unsafe or inappropriate content"],
+  ["other","Another safety concern"],
+] as const;
+
+export function cleanCanopyPlanText(input: unknown, max: number, min = 0) {
+  if(typeof input !== "string" || /[\u0000-\u001f\u007f]/u.test(input)) return;
+  const text=input.trim().replace(/\s+/gu," ");
+  if(text.length<min || text.length>max || /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:https?:\/\/|www\.|\b[a-z\d-]+\.(?:com|org|net|app|co\.uk)\b)|\+?\d(?:[\s().-]?\d){7,}/iu.test(text)) return;
+  return text;
+}
+
+export function freeCanopySeat(members: {seat:number}[]): number | undefined {
+  const occupied = new Set(members.map(m=>m.seat));
+  return [2,3,4,5,6,7,8].find(seat=>!occupied.has(seat));
 }

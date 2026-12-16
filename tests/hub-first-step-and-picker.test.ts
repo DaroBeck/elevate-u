@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { NextRequest } from "next/server";
 import { GET } from "../src/app/api/hub/course-picker/route";
-import { hubFirstStep } from "../src/lib/hubFirstStep";
+import { alternativeHubSteps, hubFirstStep } from "../src/lib/hubFirstStep";
 import { courseAvailabilityLabel, matchingPickerBoards, type CoursePickerSubject } from "../src/lib/studyCoursePicker";
 import type { TodayStudyAction } from "../src/lib/todayStudyAction";
 
@@ -38,4 +38,25 @@ test("the real course picker supports board/subject aliases and exact official c
     if (term === "H645") assert.deepEqual(matches, ["a-level/further-mathematics/ocr-b"]);
   }
   assert.deepEqual(rows.flatMap(row => matchingPickerBoards(row, "H635").map(board => `${row.level}/${row.slug}/${board.code}`)), ["as-level/further-mathematics/ocr-b"]);
+});
+
+
+test("Today gives the exact due retry even with no pinned subjects", () => {
+  const first = hubFirstStep({ subjects: [], recommendation: { ...action, kind: "retry", minutes: 15, href: "/hub?view=mistakes&review=first" }, availability: {} });
+  assert.equal(first.kind, "open");
+  if (first.kind !== "open") return;
+  assert.equal(first.href, "/hub?view=mistakes&review=first");
+  const choices = alternativeHubSteps({ first, subjects: [], visits: [], availability: {}, retries: [] });
+  assert.deepEqual(choices.map(x => x.href), ["/hub?view=plan"]);
+});
+
+test("alternatives do not repeat the active action or invent available practice", () => {
+  const due:TodayStudyAction = { ...action, kind: "retry", href: "/hub?view=mistakes&review=due", minutes: 15 };
+  const first = hubFirstStep({ subjects: [subject], recommendation: due, availability: {} });
+  if (first.kind !== "open") assert.fail("Expected actionable retry");
+  const second = { ...due, href: "/hub?view=mistakes&review=second" };
+  const choices = alternativeHubSteps({ first, subjects: [subject], visits: [], retries: [due, second, second],
+    availability: { [subject.path]: overviewOnly } });
+  assert.deepEqual(choices.map(x => x.href), [second.href, "/hub?view=plan"]);
+  assert.ok(choices.every(x => x.minutes));
 });

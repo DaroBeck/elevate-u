@@ -167,3 +167,11 @@ body {
   background-color: var(--color-brain);
   border-radius: 9999px;
 }
+
+
+/* Keep the last resource-page controls and footer reachable above the phone bar. */
+@media (width < 80rem) {
+  body:has([data-subject-resource-bar]) {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}

@@ -37,3 +37,17 @@ export async function submitSuggestion(formData: FormData): Promise<SubmitSugges
 
   return { ok: true };
 }
+
+export async function suggestQualification(formData: FormData): Promise<SubmitSuggestionResult> {
+  const qualification = String(formData.get("qualification") ?? "").trim();
+  const rationale = String(formData.get("rationale") ?? "").trim();
+  if (qualification.length < 2 || qualification.length > 120 || rationale.length < 3 || rationale.length > 500) {
+    return { ok: false, error: "Enter a qualification name and a short reason (up to 500 characters)." };
+  }
+  try {
+    await prisma.suggestion.create({ data: { message: `Qualification suggestion: ${qualification}\n\nReason: ${rationale}` } });
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "Your suggestion couldn’t be saved. Keep a copy and try again later." };
+  }
+}

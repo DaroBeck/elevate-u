@@ -1,6 +1,7 @@
+import { cleanSubjectDefaults, type StudySubjectDefaults } from "./studySubjectDefaults";
 import mirrorBase from "./paperArchives/mirror/base.json";
 
-export type StudySubject = { path: string; name: string; level: string; board: string };
+export type StudySubject = { path: string; name: string; level: string; board: string; defaults?: StudySubjectDefaults };
 export type StudyVisit = { subject: StudySubject; href: string; label: string; at: number };
 export type Mistake = {
   id: string; title: string; subject: string; question: string; notes: string;
@@ -57,7 +58,8 @@ function cleanSubject(value: unknown): StudySubject | undefined {
   const row = value as Record<string, unknown>;
   const path = field(row.path, 210), name = field(row.name, 110);
   if (!subjectPattern.test(path) || !name) return;
-  return { path, name, level: field(row.level, 40), board: field(row.board, 70) };
+  const defaults = cleanSubjectDefaults(row.defaults);
+  return { path, name, level: field(row.level, 40), board: field(row.board, 70), ...(defaults && { defaults }) };
 }
 
 export function parseStudy(raw: string | null): StudyWorkspace {

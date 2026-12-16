@@ -3,7 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import type { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import {
-  canopyDurations, canopyIdPattern, canopyInvitePattern, transitionTimer, visibleTimer,
+  canopyDurations, canopyIdPattern, cleanCanopyPlanText, canopyReportReasons, freeCanopySeat, canopyInvitePattern, transitionTimer, visibleTimer,
   type CanopyRoom, type CanopyTimer, type TimerAction,
 } from "@/lib/canopy";
 import { canopyEnabled } from "@/lib/canopyConfig";
@@ -29,6 +29,13 @@ const asTimer = (row: RoomRow): CanopyTimer => ({ status: row.status, remainingM
 const isId = (x: unknown): x is string => typeof x === "string" && canopyIdPattern.test(x);
 const clockActions: readonly string[] = ["start","pause","resume","finish","reset"];
 
+async function collaborationReady(db: Db) {
+  const [row] = await db.$queryRaw<{ ready:boolean }[]>`
+    SELECT to_regclass('"CanopyRoomPlan"') IS NOT NULL AND to_regclass('"CanopyRoomTask"') IS NOT NULL
+       AND to_regclass('"CanopyRoomBlock"') IS NOT NULL AND to_regclass('"CanopyRoomReport"') IS NOT NULL AS ready`;
+  return row?.ready === true;
+}
+
 async function memberRoom(db: Db, id: string, userId: string): Promise<CanopyRoom | null> {
   const [row] = await db.$queryRaw<RoomRow[]>`
     SELECT r.*, EXISTS (SELECT 1 FROM "CanopyPublicGroup" p WHERE p."roomId"=r."id") AS "publicGroup" FROM "CanopyRoom" r JOIN "CanopyMember" m ON m."roomId"=r."id"
@@ -36,7 +43,18 @@ async function memberRoom(db: Db, id: string, userId: string): Promise<CanopyRoo
   if (!row) return null;
   const members = await db.$queryRaw<{seat:number;you:boolean}[]>`
     SELECT "seat", "userId"=${userId} AS "you" FROM "CanopyMember" WHERE "roomId"=${id}::uuid ORDER BY "seat"`;
-  return {id: row.id, name: row.name, host: row.ownerId === userId, durationMs: row.durationMs, publicGroup:row.publicGroup===true, members,
+  let collaboration:CanopyRoom["collaboration"];
+  if (await collaborationReady(db)) {
+    collaboration = null;
+    if (!row.publicGroup) {
+      const [agenda] = await db.$queryRaw<{ agenda:string }[]>`SELECT "agenda" FROM "CanopyRoomPlan" WHERE "roomId"=${id}::uuid`;
+      const tasks = await db.$queryRaw<{ id:string; title:string; done:boolean; removable:boolean }[]>`
+        SELECT "id","title","done", ("authorId"=${userId} OR ${row.ownerId===userId}) AS removable
+        FROM "CanopyRoomTask" WHERE "roomId"=${id}::uuid ORDER BY "createdAt","id" LIMIT 30`;
+      collaboration = { agenda:agenda?.agenda ?? "", tasks };
+    }
+  }
+  return {id: row.id, name: row.name, collaboration, host: row.ownerId === userId, durationMs: row.durationMs, publicGroup:row.publicGroup===true, members,
     ...visibleTimer(asTimer(row), Date.now())};
 }
 
@@ -47,6 +65,13 @@ export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
   const id = params.get("room");
   try {
+    if (params.has("blocked")) {
+      if (!await collaborationReady(prisma)) return respond({blocked:null});
+      const blocked = await prisma.$queryRaw<{id:string;name:string}[]>`
+        SELECT r."id", r."name" FROM "CanopyRoomBlock" b JOIN "CanopyRoom" r ON r."id"=b."roomId"
+        WHERE b."userId"=${userId} AND r."expiresAt">now() ORDER BY lower(r."name"),r."id"`;
+      return respond({blocked});
+    }
     if (params.has("find")) {
       const query = (params.get("find") ?? "").trim().slice(0,48);
       const groups = await prisma.$queryRaw<{id:string;name:string;members:number;joined:boolean}[]>`
@@ -56,7 +81,10 @@ export async function GET(req: Request) {
         LEFT JOIN "CanopyMember" m ON m."roomId"=r."id"
         WHERE r."expiresAt">now() AND strpos(lower(r."name"),lower(${query}))>0
         GROUP BY r."id",r."name" ORDER BY lower(r."name"),r."id" LIMIT 30`;
-      return respond({groups});
+      if (!(await collaborationReady(prisma))) return respond({groups});
+      const blocked = await prisma.$queryRaw<{roomId:string}[]>`SELECT "roomId" FROM "CanopyRoomBlock" WHERE "userId"=${userId}`;
+      const ids = new Set(blocked.map(row=>row.roomId));
+      return respond({groups:groups.filter(g=>!ids.has(g.id))});
     }
     if (id !== null) {
       if (!isId(id)) return missing();
@@ -90,6 +118,12 @@ export async function POST(req: Request) {
   } catch { return error("Invalid request.",400); }
   const {action, room: id, code, minutes} = payload;
   try {
+    if (action === "unblock-group" && isId(id)) {
+      if (!await collaborationReady(prisma)) return error("Group block storage isn’t connected on this preview.",503);
+      await prisma.$executeRaw`DELETE FROM "CanopyRoomBlock" WHERE "roomId"=${id}::uuid AND "userId"=${userId}`;
+      // Removing a block does not create membership, return room details, or bypass invite checks.
+      return respond({unblocked:true});
+    }
     if (action === "create") {
       const name = typeof payload.name === "string" ? payload.name.trim().replace(/\s+/g," ") : "";
       if (name.length < 2 || name.length > 48 || /[\u0000-\u001f\u007f]/.test(name)) return error("Use a group name of 2–48 characters.",400);
@@ -127,13 +161,83 @@ export async function POST(req: Request) {
         }
         const members = await tx.$queryRaw<{userId:string;seat:number}[]>`SELECT "userId", "seat" FROM "CanopyMember" WHERE "roomId"=${row.id}::uuid ORDER BY "seat"`;
         if (members.some(m=>m.userId === userId)) return row.id;
-        if (members.length >= 8) return "full";
-        await tx.$executeRaw`INSERT INTO "CanopyMember" ("roomId","userId","seat") VALUES (${row.id}::uuid,${userId},${members.length+1})`;
+        if (await collaborationReady(tx)) {
+          const [blocked] = await tx.$queryRaw<{ blocked:number }[]>`SELECT 1 AS blocked FROM "CanopyRoomBlock" WHERE "roomId"=${row.id}::uuid AND "userId"=${userId}`;
+          if (blocked) return null;
+        }
+        const seat = freeCanopySeat(members);
+        if (!seat) return "full";
+        await tx.$executeRaw`INSERT INTO "CanopyMember" ("roomId","userId","seat") VALUES (${row.id}::uuid,${userId},${seat})`;
         return row.id;
       });
       if (!result) return missing();
       if (result === "full") return error("This room already has eight people.",409);
       return respond({room:await memberRoom(prisma,result,userId)});
+    }
+    if (isId(id) && ["leave","block-group","report-group","agenda","task-add","task-state","task-remove"].includes(String(action))) {
+      const result = await prisma.$transaction(async tx => {
+        const [r] = await tx.$queryRaw<{ host:boolean; publicGroup:boolean }[]>`
+          SELECT r."ownerId"=${userId} AS host,
+          EXISTS (SELECT 1 FROM "CanopyPublicGroup" p WHERE p."roomId"=r."id") AS "publicGroup"
+          FROM "CanopyRoom" r JOIN "CanopyMember" m ON m."roomId"=r."id"
+          WHERE r."id"=${id}::uuid AND m."userId"=${userId} AND r."expiresAt">now() FOR UPDATE OF r`;
+        if (!r) return "missing";
+        if (action !== "leave" && !await collaborationReady(tx)) return "unavailable";
+        if (action === "leave" || action === "block-group") {
+          if (r.host) {
+            if (action === "block-group" || payload.confirmClose !== true) return "forbidden";
+            await tx.$executeRaw`UPDATE "CanopyRoom" SET "expiresAt"=now() WHERE "id"=${id}::uuid`;
+          } else {
+            if (action === "block-group") await tx.$executeRaw`
+              INSERT INTO "CanopyRoomBlock" ("roomId","userId") VALUES (${id}::uuid,${userId}) ON CONFLICT DO NOTHING`;
+            await tx.$executeRaw`DELETE FROM "CanopyMember" WHERE "roomId"=${id}::uuid AND "userId"=${userId}`;
+          }
+          return "left";
+        }
+        if (action === "report-group") {
+          if (typeof payload.reason !== "string" || !canopyReportReasons.some(([value])=>value===payload.reason)) return "invalid";
+          await tx.$executeRaw`INSERT INTO "CanopyRoomReport" ("roomId","userId","reason")
+             VALUES (${id}::uuid,${userId},${payload.reason}) ON CONFLICT ("roomId","userId") DO NOTHING`;
+          return "reported";
+        }
+        if (r.publicGroup) return "forbidden";
+        if (action === "agenda") {
+          if (!r.host) return "forbidden";
+          const text = cleanCanopyPlanText(payload.text,160);
+          if (text === undefined) return "invalid";
+          await tx.$executeRaw`INSERT INTO "CanopyRoomPlan" ("roomId","agenda") VALUES (${id}::uuid,${text})
+            ON CONFLICT ("roomId") DO UPDATE SET "agenda"=EXCLUDED."agenda"`;
+          return "saved";
+        }
+        if (action === "task-add") {
+          const text = cleanCanopyPlanText(payload.text,120,2);
+          if (text === undefined) return "invalid";
+          const [limit] = await tx.$queryRaw<{n:number}[]>`SELECT count(*)::integer AS n FROM "CanopyRoomTask" WHERE "roomId"=${id}::uuid`;
+          if (limit.n>=30) return "full";
+          await tx.$executeRaw`INSERT INTO "CanopyRoomTask" ("id","roomId","authorId","title")
+            VALUES (${randomUUID()}::uuid,${id}::uuid,${userId},${text})`;
+          return "saved";
+        }
+        const task=payload.task;
+        if (!isId(task)) return "invalid";
+        if (action==="task-state" && typeof payload.done==="boolean") {
+          const rows=await tx.$executeRaw`UPDATE "CanopyRoomTask" SET "done"=${payload.done} WHERE "id"=${task}::uuid AND "roomId"=${id}::uuid`;
+          return rows ? "saved" : "missing";
+        }
+        if (action==="task-remove") {
+          const rows=await tx.$executeRaw`DELETE FROM "CanopyRoomTask" WHERE "id"=${task}::uuid AND "roomId"=${id}::uuid AND ("authorId"=${userId} OR ${r.host})`;
+          return rows ? "saved" : "missing";
+        }
+        return "invalid";
+      });
+      if (result==="left") return respond({left:true});
+      if (result==="reported") return respond({reported:true});
+      if (result==="saved") return respond({room:await memberRoom(prisma,id,userId)});
+      if (result==="missing") return missing();
+      if (result==="unavailable") return error("Group planning and reporting storage isn’t connected on this preview.",503);
+      if (result==="full") return error("This group already has 30 project tasks.",409);
+      if (result==="forbidden") return error("That change isn’t available for your role or group.",403);
+      return error("Check your input. Use plain text without contact details or links.",400);
     }
     if (action === "make-private" && isId(id)) {
       const done = await prisma.$transaction(async tx=>{

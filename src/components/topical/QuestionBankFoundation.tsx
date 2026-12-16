@@ -1,4 +1,6 @@
 "use client";
+import { useStudy } from "@/components/study/studyStorage";
+import { questionBankDefaultFormat, questionBankDefaultTier } from "@/lib/studySubjectDefaults";
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -335,6 +337,22 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const extraTiers = indexed ? [...new Set(questionRefs.flatMap(q => q.tier ? [q.tier] : []))]
     .filter(t => !activeTiers.some(x => x.id === t)).map(id => ({id,label:id[0].toUpperCase()+id.slice(1)})) : [];
   const showTier = !showLevel && (activeTiers.length + extraTiers.length > 0);
+  const savedDefaults = useStudy().subjects.find(s => s.path === subjectPath)?.defaults;
+  const savedTier = savedDefaults?.tier, savedFormat = savedDefaults?.format;
+  const preferenceOutlineIds = outlines.map(option => option.id).join("|");
+  const preferenceTierIds = showTier ? [...activeTiers, ...extraTiers].map(option => option.id).sort().join("|") : "";
+  useEffect(() => {
+    if (!preferenceTierIds) return;
+    const params = new URLSearchParams(window.location.search);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional one-time browser default, not a filter lock
+    setTier(questionBankDefaultTier(params, preferenceTierIds.split("|"), savedTier));
+  }, [preferenceTierIds, savedTier, subjectPath]);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const format = questionBankDefaultFormat(params, preferenceOutlineIds.split("|"), savedFormat);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restore a course default once, without restricting the selector
+    if (format) setSpec(format);
+  }, [preferenceOutlineIds, savedFormat, subjectPath]);
   const unfilteredGroups = useMemo(() => outline?.groups ?? [], [outline]);
   const labels = useMemo(() => getBankPickerLabels(unfilteredGroups), [unfilteredGroups]);
   const resultTags = getBankResultTags(outline, labels);
