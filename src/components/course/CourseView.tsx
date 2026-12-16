@@ -43,11 +43,11 @@ export function CourseView({
   const resources = current?.lesson.resources.filter(resource => isCourseAttachmentUrl(resource.url)) ?? [];
 
   return (
-    <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(215px,275px)]">
+    <div className="mt-6 grid min-w-0 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(13rem,27%)]">
       {/* Topic → subtopic → lesson tree */}
-      <aside aria-label="Course chapters" className="xl:col-start-2 xl:row-start-1 xl:sticky xl:top-6 xl:self-start">
+      <aside aria-label="Course chapters" className="min-w-0 md:col-start-2 md:row-start-1 2xl:sticky 2xl:top-24 2xl:self-start">
         <h2 className="mb-3 text-sm font-semibold text-foreground">Course chapters</h2>
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-2">
+        <div className="max-h-72 overflow-y-auto rounded-2xl border border-white/10 bg-white/5 p-2 md:max-h-[calc(100dvh-7rem)]">
           {!course.topics.length && <p className="p-3 text-sm text-secondary">{locked ? "Chapters are available to Gold members." : "No chapters published yet."}</p>}
           {course.topics.map((topic) => {
             const open = openTopics.has(topic.id);
@@ -106,7 +106,7 @@ export function CourseView({
       </aside>
 
       {/* Lesson pane */}
-      <div className="min-w-0 xl:col-start-1 xl:row-start-1">
+      <div className="min-w-0 md:col-start-1 md:row-start-1">
         {current ? <>
         <p className="text-xs font-semibold uppercase tracking-wider text-secondary/80">
           {current.topic.title} · {current.subtopic.title}

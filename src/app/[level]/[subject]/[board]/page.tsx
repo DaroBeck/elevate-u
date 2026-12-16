@@ -268,7 +268,7 @@ export default async function SubjectBoardPage({
             const labelText = assessmentOnly ? "Assessment resources" : slug === "past-papers" && level === "ap" ? "Released assessment materials" : label;
             const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline." : description;
             const tierNote = slug === "revision-notes"
-              ? resources[slug] && revisionNotes.topics.flatMap(topic => topic.subtopics).slice(0, 1).some(subtopic => hasRichContent(subtopic.html))
+              ? resources[slug] && revisionNotes.topics.flatMap(topic => topic.subtopics).slice(0, 1).some(subtopic => Boolean(subtopic.bundle?.pages) || hasRichContent(subtopic.html))
                 ? "Free sample · all notes with Silver"
                 : "Full collection planned for Silver"
               : accessNote;

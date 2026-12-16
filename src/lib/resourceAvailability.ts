@@ -47,7 +47,7 @@ export function getAvailableResources({
         : hasContentBlock(item.block))),
     )),
     "revision-notes": revisionNotes.topics.some((topic) => topic.subtopics.some((subtopic) =>
-      Boolean(subtopic.pdfUrl?.trim()) || hasRichContent(subtopic.html),
+      Boolean(subtopic.bundle?.pages || subtopic.pdfUrl?.trim()) || hasRichContent(subtopic.html),
     )),
     "question-bank": onlyTopicalSource(topicalQuestions, "past-paper").topics.length > 0,
     "topic-practice": onlyTopicalSource(topicalQuestions, "original").topics.length > 0,
