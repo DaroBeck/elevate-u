@@ -1,4 +1,5 @@
 "use client";
+import { findBankPracticeTopic } from "@/lib/checklistPractice";
 import { useStudy } from "@/components/study/studyStorage";
 import { questionBankDefaultFormat, questionBankDefaultTier } from "@/lib/studySubjectDefaults";
 
@@ -266,20 +267,12 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
 
   const displayOutlines = examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
-  // "?topic=2.1.5": the Student Hub's link to practise one topic. Select it, and open its group.
+  // Open the exact course option and topic from the checklist or Student Hub.
   useEffect(() => {
-    const code = new URLSearchParams(window.location.search).get("topic");
-    if (!code) return;
-    const find = (topics: readonly BankTopic[]): BankTopic | undefined => {
-      for (const t of topics) { const hit = t.displayNumber === code ? t : find(t.children ?? []); if (hit) return hit; }
-    };
-    for (const o of outlines) for (const group of o.groups) {
-      const topic = find(group.topics);
-      if (!topic) continue;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
-      setSpec(o.id); setChosen(new Set(bankLeafIds(topic))); setOpenGroups([group.id]);
-      return;
-    }
+    const match=findBankPracticeTopic(outlines,new URLSearchParams(window.location.search));
+    if (!match) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
+    setSpec(match.outline.id); setChosen(new Set(bankLeafIds(match.topic))); setOpenGroups([match.group.id]);
   }, [outlines]);
   const indexed = questionRefs.length > 0;
   const pictured = questionRefs.some(q => q.images);

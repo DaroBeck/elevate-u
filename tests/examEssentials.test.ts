@@ -34,3 +34,42 @@ test("materials omit legacy, modified, cross-qualification, nonofficial and unof
   assert.deepEqual(result.officialExams, []);
   assert.deepEqual(result.briefs, []);
 });
+
+test("next sitting is exact, sourced and rolls over by the UK exam date", async () => {
+  const {nextOfficialSitting}=await import("../src/lib/examEssentials");
+  const path="/gcse/biology/aqa";
+  assert.equal(nextOfficialSitting(path,new Date("2026-12-16T08:00:00Z"))?.date,"2027-05-11");
+  assert.equal(nextOfficialSitting(path,new Date("2027-05-11T22:59:59Z"))?.date,"2027-05-11");
+  assert.equal(nextOfficialSitting(path,new Date("2027-05-11T23:00:00Z"))?.date,"2027-06-10");
+  assert.equal(nextOfficialSitting(path,new Date("2027-06-11T12:00:00Z")),undefined);
+  assert.equal(nextOfficialSitting("/gcse/biology/no-such-board"),undefined);
+});
+
+test("International GCSE dates use the final standard Pearson series and the exact route", async () => {
+  const {nextOfficialSitting}=await import("../src/lib/examEssentials");
+  const now=new Date("2026-12-16T08:00:00Z");
+  assert.equal(nextOfficialSitting("/igcse/biology/edexcel",now)?.date,"2027-05-11");
+  assert.equal(nextOfficialSitting("/igcse/chemistry/edexcel",now)?.date,"2027-05-18");
+  assert.equal(nextOfficialSitting("/igcse/physics/edexcel",now)?.date,"2027-05-25");
+  assert.equal(nextOfficialSitting("/igcse/mathematics/edexcel-a",now)?.date,"2027-05-14");
+  assert.equal(nextOfficialSitting("/igcse/mathematics/edexcel-b",now)?.date,"2027-06-07");
+  assert.equal(nextOfficialSitting("/igcse/mathematics/edexcel",now),undefined);
+  const biology=officialExamsForPath("/igcse/biology/edexcel");
+  assert.ok(biology.every(row=>row.codes.some(code=>code.startsWith("4WBI")) && row.sourceUrl.includes("int-gcse-summer-2027-final.pdf")));
+  assert.ok(officialExamsForPath("/igcse/mathematics/edexcel-b").every(row=>row.codes.every(code=>code.startsWith("4MB1/"))));
+});
+
+test("all imported standard International GCSE rows match a current catalogue route and have unique IDs", async () => {
+  const {examBoardsFor,resolveSubjectForLevel}=await import("../src/lib/subjects");
+  const {default: data}=await import("../src/lib/examRunway2027.json");
+  const rows=data.exams.filter(row=>row.source==="ed-igcse-summer-2027");
+  assert.equal(rows.length,25);
+  assert.equal(new Set(rows.map(row=>row.id)).size,rows.length);
+  assert.equal(new Set(rows.map(row=>row.subjectPath)).size,12);
+  for (const row of rows) {
+    const [,level,subject,board]=row.subjectPath.split("/");
+    assert.equal(level,"igcse");
+    const name=resolveSubjectForLevel("igcse",subject);
+    assert.ok(name && examBoardsFor("igcse",name).some(b=>b.code===board),row.subjectPath);
+  }
+});
