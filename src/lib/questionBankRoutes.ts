@@ -6,10 +6,16 @@ export const questionBankRoutes = [
   { path: "/as-level/biology/ocr-a", name: "Biology A", level: "AS Level", board: "OCR" },
   { path: "/a-level/chemistry/edexcel", name: "Chemistry", level: "A Level", board: "Pearson Edexcel" },
   { path: "/as-level/chemistry/edexcel", name: "Chemistry", level: "AS Level", board: "Pearson Edexcel" },
+  { path: "/a-level/mathematics/edexcel", name: "Mathematics", level: "A Level", board: "Pearson Edexcel" },
   { path: "/a-level/mathematics/ocr-b", name: "Mathematics B (MEI)", level: "A Level", board: "OCR" },
   { path: "/as-level/mathematics/ocr-b", name: "Mathematics B (MEI)", level: "AS Level", board: "OCR" },
   { path: "/a-level/further-mathematics/ocr-b", name: "Further Mathematics B (MEI)", level: "A Level", board: "OCR" },
   { path: "/as-level/further-mathematics/ocr-b", name: "Further Mathematics B (MEI)", level: "AS Level", board: "OCR" },
+  { path: "/gcse/mathematics/aqa", name: "Mathematics", level: "GCSE", board: "AQA" },
+  { path: "/gcse/biology/aqa", name: "Biology", level: "GCSE", board: "AQA" },
+  { path: "/gcse/chemistry/aqa", name: "Chemistry", level: "GCSE", board: "AQA" },
+  { path: "/gcse/physics/aqa", name: "Physics", level: "GCSE", board: "AQA" },
+  { path: "/gcse/geography/aqa", name: "Geography", level: "GCSE", board: "AQA" },
 ] as const;
 export type QuestionBankRoute = (typeof questionBankRoutes)[number];
 

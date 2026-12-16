@@ -308,7 +308,7 @@ export const markBands = [
 const namedTiers = ["Foundation", "Intermediate", "Higher", "Core", "Extended"] as const;
 type NamedTier = typeof namedTiers[number];
 
-function archiveBankTier(paper: PastPaper, knownRoute: boolean) {
+export function archiveBankTier(paper: PastPaper, knownRoute: boolean) {
   const field = [paper.variant, paper.title].filter(Boolean).join(" ");
   // Core/Extended are Cambridge tier labels, but "Core Pure" and "Extended
   // Response" elsewhere are not tiers.

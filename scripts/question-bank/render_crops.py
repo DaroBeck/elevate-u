@@ -88,7 +88,7 @@ def strip(pages, path, region, kind):
     return trim(page.crop(box), bars=kind != "scheme")
 
 
-FOOTER = re.compile(r"\*P\d{4,}[A-Z0-9]*\*|^Turn over$|^©|^END OF QUESTION PAPER$")
+FOOTER = re.compile(r"\*P\d{4,}[A-Z0-9]*\*|^Turn over$|^©|^END OF QUESTION PAPER$|^Turn over for the next question$|^END OF QUESTIONS$")
 
 
 def edges(pages, path, region, kind):
@@ -143,8 +143,17 @@ def page_frame(pages, path, pno):
     """(x0, x1) of a box drawn round the page's text area, if there is one (Pearson's papers)."""
     page = pages.docs.setdefault(path, pymupdf.open(path))[pno]
     W, H = page.rect.width, page.rect.height
-    boxes = [d["rect"] for d in page.get_drawings() if d["rect"].height > 0.6 * H and d["rect"].width > 0.7 * W]
-    return (boxes[0].x0, boxes[0].x1) if boxes else None
+    drawings = page.get_drawings()
+    # on the page: the Sample Assessment Materials also carry boxes drawn off it (9MA0 specimens)
+    boxes = [d["rect"] for d in drawings if d["rect"].height > 0.6 * H and d["rect"].width > 0.7 * W
+             and d["rect"].x0 > -2 and d["rect"].x1 < W + 2]
+    if boxes:
+        return (boxes[0].x0, boxes[0].x1)
+    # AQA draws the frame as four separate rules: its two tall sides.
+    sides = sorted(d["rect"].x0 for d in drawings if d["rect"].height > 0.6 * H and d["rect"].width < 3)
+    if len(sides) >= 2 and sides[-1] - sides[0] > 0.7 * W:
+        return (sides[0], sides[-1])
+    return None
 
 
 def rule_ys(page):
