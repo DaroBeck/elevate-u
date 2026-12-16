@@ -22,6 +22,13 @@ const legacy: Series[] = [
   [2014, "243798-question-paper", undefined, undefined, ["Printed answer book", "243799-printed-answer-book"]],
 ];
 
+const fep = (path: string) => `https://freeexampapers.com/exam-papers/FSMQ/OCR/${path}`;
+const archived: [year: number, question?: string, markScheme?: string, report?: string][] = [
+  [2008, "Additional-Maths/2008-Jun/FSMQ_Additional_Maths_MS_Jun_2008.pdf", "Additional-Maths/2008-Jun/FSMQ_Add_Maths_MS_Jun_2008.pdf", "Foundations-of-Advanced-Mathematics/2008-Jun/FSMQ_FA_Maths_6993_CER_Jun_2008.pdf"],
+  [2007, "Additional-Maths/2007-Jun/FSMQ_Additional_Mathematics_6993_01_June_2007_Question_Paper.pdf", "Additional-Maths/2007-Jun/FSMQ_Additional_Maths_MS_Jun_07.pdf"],
+  [2006, undefined, undefined, "Additional-Maths/2006-Jun/FSMQ_Add_Maths_CER_June_06.pdf"],
+];
+
 function papers(series: Series[], legacy = false): PastPaper[] {
   return series.map(([year, question, markScheme, report, extra]) => ({
     year,
@@ -71,6 +78,15 @@ export const ocrFsmq: SubjectPastPapers = {
       questionPaper: pdf("67819-specimen-paper-unit-6993-01-additional-mathematics-advanced-level"),
       markScheme: pdf("67819-specimen-paper-unit-6993-01-additional-mathematics-advanced-level") + "#page=9",
     },
+    // Archived copies of OCR's original 2006-2008 files (freeexampapers.com, no
+    // added watermark). The 2008 question paper is filed there under a mark
+    // scheme name; its cover reads 6993/01, Friday 6 June 2008.
+    ...archived.map(([year, question, markScheme, report]) => ({
+      year, session: `June ${year}`,
+      title: question ? "Additional Mathematics" : "Additional Mathematics · examiner report only",
+      group: "Paper 1", code: "6993/01", legacy: true, durationMinutes: 120, maxMarks: 100,
+      questionPaper: question && fep(question), markScheme: markScheme && fep(markScheme), examinerReport: report && fep(report),
+    })),
     {
       year: 2012, session: "June 2012", title: "Additional Mathematics · mark scheme only",
       group: "Paper 1", code: "6993/01", legacy: true,

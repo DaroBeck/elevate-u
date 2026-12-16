@@ -78,6 +78,50 @@ export type PastPaper = {
   // Papers on a withdrawn/legacy specification are shown in their own section
   // lower down the page.
   legacy?: boolean;
+  // Which old specification a legacy paper belongs to (a LegacySpec id).
+  legacySpec?: string;
+};
+
+// How an older specification relates to the current course:
+//   direct  the specification the current one replaced
+//   split   one of several specifications the current one replaced (e.g. AQA
+//           GCSE Geography 8035 replaced both Geography A 9030 and Geography B 9035)
+//   older   an earlier generation, before the direct predecessor
+//   close   not a predecessor, but covers much of the same content
+export type LegacyRelation = "direct" | "split" | "older" | "close";
+// `codes` is a pattern for the unit codes of the specification's papers, used to
+// place legacy papers that were listed without a legacySpec.
+export type LegacySpec = { id: string; name: string; code?: string; relation: LegacyRelation; years?: string; note?: string; codes?: string };
+
+// A unit code without its specification prefix or paper suffix: "4405/BL1FP" -> "BL1F".
+export function legacyUnitCode(code: string): string {
+  return code.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^\d{4}(?=[A-Z])/, "").replace(/([FH])P$/, "$1");
+}
+
+// Gives each legacy paper listed without a specification the first one whose
+// unit codes match it. Papers already placed, and archives with no
+// specifications, are returned as they are.
+export function placeLegacyPapers(archive: SubjectPastPapers): SubjectPastPapers {
+  const specs = (archive.legacySpecs ?? []).filter(spec => spec.codes);
+  if (!specs.length || !archive.papers.some(paper => paper.legacy && !paper.legacySpec)) return archive;
+  const patterns = specs.map(spec => ({ id: spec.id, pattern: new RegExp(spec.codes!) }));
+  return {
+    ...archive,
+    papers: archive.papers.map(paper => {
+      if (!paper.legacy || paper.legacySpec || !paper.code) return paper;
+      const unit = legacyUnitCode(paper.code);
+      const whole = paper.code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const match = patterns.find(({ pattern }) => pattern.test(unit) || pattern.test(whole));
+      return match ? { ...paper, legacySpec: match.id } : paper;
+    }),
+  };
+}
+
+export const legacyRelationText: Record<LegacyRelation, string> = {
+  direct: "The specification this course replaced",
+  split: "One of the specifications this course replaced",
+  older: "An earlier version of this course",
+  close: "A related course that covers much of the same content",
 };
 
 export type SubjectPastPapers = {
@@ -88,6 +132,8 @@ export type SubjectPastPapers = {
   // Optional source and qualification notes for a verified archive.
   source?: { label: string; url: string };
   legacySource?: { label: string; url: string };
+  // Older specifications whose papers are listed under Legacy, newest first.
+  legacySpecs?: LegacySpec[];
   archiveNote?: string;
   // Shown when some files are served from ElevateU's hosted copies.
   hostedCopyNote?: string;

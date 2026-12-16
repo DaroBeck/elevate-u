@@ -5,7 +5,8 @@ import { pastPaperKey } from "../src/lib/pastPapers";
 import { combineALevelArchives, getPastPapers, tagPaperQualification } from "../src/lib/paperCatalog";
 
 const biologyArchive = getPastPapers("gcse", "biology", "aqa")!;
-const biology = { ...biologyArchive, papers: biologyArchive.papers.filter((paper) => !paper.modified) };
+// The current 8461 papers only; the old 4401/4411 papers are checked in legacySpecs.test.ts.
+const biology = { ...biologyArchive, papers: biologyArchive.papers.filter((paper) => !paper.modified && !paper.legacy) };
 const all = { group: "", year: "", variant: "", order: "newest" as const };
 
 test("the Biology archive remains specific to standalone AQA GCSE Biology", () => {

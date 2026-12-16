@@ -27,7 +27,9 @@ import { cleanPaperHref, cleanPaperTarget, cleanQuestionRef } from "@/lib/cleanR
 import { nextArchivePaper } from "@/lib/nextArchivePaper";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import {
+  legacyRelationText,
   pastPaperKey,
+  type LegacySpec,
   type PastPaper,
   type SubjectPastPapers,
 } from "@/lib/pastPapers";
@@ -66,6 +68,8 @@ export function PastPapersView({
   const [showModified, setShowModified] = useState(false);
   const defaultLegacy = pilot && defaultLegacyArchive(data?.papers ?? []);
   const [legacy, setLegacy] = useState(defaultLegacy);
+  // "" = every old specification; otherwise a LegacySpec id.
+  const [legacySpec, setLegacySpec] = useState("");
   const [family, setFamily] = useState<ArchiveFamily>();
   const [filters, setFilters] = useState(defaultFilters);
   const [locationReady, setLocationReady] = useState(false);
@@ -388,7 +392,8 @@ export function PastPapersView({
   const hasModified = allPapers.some((p) => p.modified && (!pilot || Boolean(p.legacy) === legacy));
   const scoped = allPapers.filter((p) => Boolean(p.modified) === showModified);
   const currentPapers = scoped.filter((p) => !p.legacy);
-  const legacyPapers = scoped.filter((p) => p.legacy);
+  const legacySpecs = (data?.legacySpecs ?? []).filter(spec => scoped.some(p => p.legacy && p.legacySpec === spec.id));
+  const legacyPapers = scoped.filter((p) => p.legacy && (!legacySpec || p.legacySpec === legacySpec));
   const pilotScope = legacy ? legacyPapers : currentPapers;
   const matchedPapers = pilot ? filterArchive(pilotScope, filters, storageKey, familyProfile) : [];
   const doneCount = matchedPapers.filter(p => checked.has(pastPaperKey(p))).length;
@@ -630,6 +635,7 @@ export function PastPapersView({
               <DocumentLink href={data.legacySource.url} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">
                 {data.legacySource.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
               </DocumentLink></>}</p>}
+            {legacy && legacySpecs.length > 0 && <LegacySpecPicker specs={legacySpecs} value={legacySpec} onChange={value => { setLegacySpec(value); setFilters(defaultFilters); }} />}
             {data.archiveNote && <p>{data.archiveNote}</p>}
           </div>
         )}
@@ -773,12 +779,33 @@ export function PastPapersView({
             These papers are from a withdrawn specification and may not match the
             current course.
           </p>
+          {legacySpecs.length > 0 && <div className="text-sm text-secondary"><LegacySpecPicker specs={legacySpecs} value={legacySpec} onChange={setLegacySpec} /></div>}
           <PaperGroups papers={legacyPapers.filter(showPaper)} totalsPapers={legacyPapers.filter(searchMatches)} {...groupProps} />
         </div>
       )}
       </>}
     </div>
   );
+}
+
+// Which old specification(s) the Legacy view covers, and how each relates to the current course.
+function LegacySpecPicker({ specs, value, onChange }: { specs: LegacySpec[]; value: string; onChange: (value: string) => void }) {
+  const shown = value ? specs.filter(spec => spec.id === value) : specs;
+  return <div className="mt-2 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3">
+    {specs.length > 1 && <label className="flex flex-wrap items-center gap-2 text-sm font-semibold text-foreground">Old specification
+      <select className="min-h-10 rounded-lg border border-[var(--surface-border)] bg-primary px-2 text-sm font-normal" value={value} onChange={event => onChange(event.target.value)}>
+        <option value="">All ({specs.length})</option>
+        {specs.map(spec => <option key={spec.id} value={spec.id}>{spec.name}{spec.code ? ` (${spec.code})` : ""}</option>)}
+      </select>
+    </label>}
+    <ul className={specs.length > 1 ? "mt-2 space-y-1" : "space-y-1"}>
+      {shown.map(spec => <li key={spec.id}>
+        <strong className="text-foreground">{spec.name}{spec.code ? ` (${spec.code})` : ""}</strong>
+        {spec.years && <span className="tabular-nums"> · {spec.years}</span>}
+        <span> · {legacyRelationText[spec.relation]}{spec.note ? `. ${spec.note}` : ""}</span>
+      </li>)}
+    </ul>
+  </div>;
 }
 
 function ArchiveSelect({
