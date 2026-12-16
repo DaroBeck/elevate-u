@@ -261,7 +261,7 @@ export default async function SubjectBoardPage({
                 ? "Free sample · all notes with Novice"
                 : "Full collection planned for Novice"
               : accessNote;
-            if (!resources[slug] && !assessmentOnly && slug !== "question-bank") {
+            if (!resources[slug] && !assessmentOnly && slug !== "question-bank" && slug !== "learning-checklist") {
               return (
                 <Link
                   key={slug}

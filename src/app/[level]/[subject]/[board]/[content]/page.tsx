@@ -1,3 +1,4 @@
+import { LearningChecklist } from "@/components/subjects/LearningChecklist";
 import { SubjectResourceNavigation } from "@/components/subjects/SubjectResourceNavigation";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
@@ -101,6 +102,7 @@ export default async function SubjectContentPage({
   const isRevisionNotes = contentType.slug === "revision-notes";
   const isCourse = contentType.slug === "full-course";
   const isQuestionBank = contentType.slug === "question-bank";
+  const isChecklist = contentType.slug === "learning-checklist";
   const isTopicPractice = contentType.slug === "topic-practice";
   if (content === "topical-questions") redirect(`/${level}/${subject}/${board}/question-bank`);
   const isSubjectMastery = contentType.slug === "subject-mastery";
@@ -214,6 +216,9 @@ export default async function SubjectContentPage({
             initialXp={masteryXp.total}
             signedIn={Boolean(masteryUser)}
           />
+        ) : isChecklist ? (
+          <LearningChecklist coursePath={studySubject.path}
+            outlines={buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, await getBankSpecificationDetails(level, subject, board))} />
         ) : isQuestionBank ? (
           <QuestionBankFoundation
             outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}

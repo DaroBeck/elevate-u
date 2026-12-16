@@ -1,6 +1,7 @@
 import {
   BarChart3,
   BookOpen,
+  ClipboardCheck,
   ClipboardList,
   FileStack,
   GraduationCap,
@@ -19,7 +20,7 @@ export type ContentType = {
   description: string;
 };
 
-// The nine standard content blocks shown on every subject/board page, in a
+// The standard content blocks shown on every subject/board page, in a
 // fixed order. Each links to /[level]/[subject]/[board]/[content].
 export const contentTypes: ContentType[] = [
   {
@@ -57,6 +58,12 @@ export const contentTypes: ContentType[] = [
     label: "Mind Maps",
     icon: Network,
     description: "Visual maps linking topics and key concepts together.",
+  },
+  {
+    slug: "learning-checklist",
+    label: "Learning Checklist",
+    icon: ClipboardCheck,
+    description: "Track which syllabus topics you know and which still need practice.",
   },
   {
     slug: "subject-mastery",

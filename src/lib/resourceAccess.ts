@@ -25,6 +25,7 @@ export const resourceAccessByContent: Readonly<Record<string, { access: Resource
   "revision-notes": { access: "novice" },
   "flashcards": { access: "novice", note: "In-site study with Novice · exports planned for Master" },
   "mindmaps": { access: "novice" },
+  "learning-checklist": { access: "public" },
   "subject-mastery": { access: "account", note: "Free account to track your progress" },
   "mock-papers": { access: "master" },
   "full-course": { access: "master" },
