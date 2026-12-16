@@ -2,6 +2,36 @@
 // Existing topic keys are untouched. Add a curated skill beneath its verified parent only.
 const enrichment = {
   "gcse/history/edexcel": {
+    "[\"1hi0\",\"option-1\",\"option-1:1\"]": [
+      "Explain what shifted responsibility for enforcement from communities to professional police",
+      "Compare the purposes of transportation and nineteenth-century prison reform",
+      "Explain how crowded housing affected policing in Whitechapel",
+      "Judge what one surviving local record can and cannot reveal about crime"
+    ],
+    "[\"1hi0\",\"option-1\",\"option-1:2\"]": [
+      "Contrast an explanation based on miasma with one based on germ theory",
+      "Explain why a scientific discovery does not immediately change medical practice",
+      "Trace a wounded soldier’s route from the front line to longer-term care",
+      "Explain how one problem on the Western Front shaped the way injuries were treated"
+    ],
+    "[\"1hi0\",\"option-2\",\"option-2:4\"]": [
+      "Explain what the religious settlement tried to achieve and why it faced opposition",
+      "Connect a political or religious threat to a specific decision by Elizabeth’s government",
+      "Compare two reasons why relations with Spain deteriorated",
+      "Explain how schooling or leisure varied with social position"
+    ],
+    "[\"1hi0\",\"option-3\",\"option-3:4\"]": [
+      "Explain how disagreements about postwar Europe made cooperation harder",
+      "Explain the significance of the Berlin Blockade for relations between the superpowers",
+      "Connect the outcome of the Cuban Missile Crisis to later efforts to limit escalation",
+      "Explain how Gorbachev’s policies contributed to the end of the Cold War"
+    ],
+    "[\"1hi0\",\"option-4\",\"option-4:2\"]": [
+      "Explain how the Weimar government confronted one economic crisis and one political threat",
+      "Compare two reasons for the Nazis’ electoral gains after 1929",
+      "Distinguish Hitler’s appointment as chancellor from the later consolidation of dictatorship",
+      "Compare how Nazi policies affected the daily lives of two different groups"
+    ],
     "[\"1hi0\",\"specification-topics\",\"1\"]": [
       "Build a timeline that identifies a turning point and a long-running continuity",
       "Compare the rate of change across two periods using evidence from both",
@@ -1146,19 +1176,23 @@ const enrichment = {
   "igcse/biology/cambridge": {
     "[\"0970-extended\",\"1\",\"1\"]": [
       "Identify each characteristic of life from an unfamiliar example",
-      "Use a dichotomous key to identify an organism from observable features"
+      "Use a dichotomous key to identify an organism from observable features",
+      "Use a description of reproduction to decide whether two organisms meet the species definition"
     ],
     "[\"0970-core\",\"1\",\"1\"]": [
       "Identify each characteristic of life from an unfamiliar example",
-      "Use a dichotomous key to identify an organism from observable features"
+      "Use a dichotomous key to identify an organism from observable features",
+      "Use a description of reproduction to decide whether two organisms meet the species definition"
     ],
     "[\"0610-extended\",\"1\",\"1\"]": [
       "Identify each characteristic of life from an unfamiliar example",
-      "Use a dichotomous key to identify an organism from observable features"
+      "Use a dichotomous key to identify an organism from observable features",
+      "Use a description of reproduction to decide whether two organisms meet the species definition"
     ],
     "[\"0610-core\",\"1\",\"1\"]": [
       "Identify each characteristic of life from an unfamiliar example",
-      "Use a dichotomous key to identify an organism from observable features"
+      "Use a dichotomous key to identify an organism from observable features",
+      "Use a description of reproduction to decide whether two organisms meet the species definition"
     ],
     "[\"0970-extended\",\"19\",\"19~19.1:1\"]": [
       "Identify trophic levels in a food chain or food web",
@@ -1191,6 +1225,258 @@ const enrichment = {
     "[\"0610-core\",\"20\",\"20\"]": [
       "Explain how habitat destruction affects biodiversity",
       "Evaluate a conservation measure against a named threat"
+    ],
+    "[\"0610-core\",\"2\",\"2\"]": [
+      "Find actual cell size in millimetres from a measured image and its magnification",
+      "Distinguish a bacterial plasmid from the main circular DNA on a diagram"
+    ],
+    "[\"0610-core\",\"3\",\"3\"]": [
+      "Predict the net movement of a dissolved substance when the concentration gradient is reversed",
+      "Predict whether a piece of potato gains or loses water in a more concentrated solution"
+    ],
+    "[\"0610-core\",\"4\",\"4\"]": [
+      "Choose the correct food test to distinguish starch from reducing sugar",
+      "Explain which observation in the emulsion test indicates lipid"
+    ],
+    "[\"0610-core\",\"5\",\"5\"]": [
+      "Read the optimum temperature from a graph and explain why the rate falls at higher temperatures"
+    ],
+    "[\"0610-core\",\"6\",\"6\"]": [
+      "Use a variegated leaf starch-test result to link chlorophyll to photosynthesis",
+      "Identify the reactants and products in the word equation for photosynthesis"
+    ],
+    "[\"0610-core\",\"7\",\"7\"]": [
+      "Follow food through the alimentary canal and identify where absorption occurs",
+      "Distinguish mechanical digestion from chemical digestion using a named example"
+    ],
+    "[\"0610-core\",\"8\",\"8\"]": [
+      "Identify xylem in a stem cross-section and trace the route water takes to a leaf"
+    ],
+    "[\"0610-core\",\"9\",\"9\"]": [
+      "Trace a red blood cell from the body through both sides of the heart and the lungs",
+      "Explain why valves matter when pressure changes during a heartbeat"
+    ],
+    "[\"0610-core\",\"10\",\"10\"]": [
+      "Distinguish a pathogen from the disease it causes",
+      "Match a physical or chemical defence to how it helps keep pathogens out"
+    ],
+    "[\"0610-core\",\"11\",\"11\"]": [
+      "Identify the lungs, diaphragm and ribs from a diagram of the thorax",
+      "Compare the oxygen and carbon dioxide content of inhaled and exhaled air"
+    ],
+    "[\"0610-core\",\"13\",\"13\"]": [
+      "Distinguish excretion from egestion using a product removed by the kidneys"
+    ],
+    "[\"0610-core\",\"12\",\"12~12.2:1\"]": [
+      "Use the word equation to distinguish the inputs and outputs of aerobic respiration"
+    ],
+    "[\"0610-core\",\"12\",\"12~12.3:2\"]": [
+      "Compare the products of anaerobic respiration in yeast and muscle cells"
+    ],
+    "[\"0610-core\",\"14\",\"14~14.3:2\"]": [
+      "Recognise an example of hormone action and identify what carries the signal"
+    ],
+    "[\"0610-core\",\"16\",\"16~16.3:3\"]": [
+      "Use flower features to infer whether its pollen is carried by insects or wind"
+    ],
+    "[\"0610-core\",\"17\",\"17~17.4:4\"]": [
+      "Use a Punnett square to predict offspring proportions from given parental alleles"
+    ],
+    "[\"0610-core\",\"18\",\"18~18.1:1\"]": [
+      "Classify variation shown in two datasets as continuous or discontinuous"
+    ],
+    "[\"0610-core\",\"19\",\"19~19.2:2\"]": [
+      "Use arrows in a food web to trace the direction of energy transfer"
+    ],
+    "[\"0610-extended\",\"2\",\"2\"]": [
+      "Find actual cell size in millimetres from a measured image and its magnification",
+      "Distinguish a bacterial plasmid from the main circular DNA on a diagram",
+      "Calculate magnification when image and actual size are given in different units"
+    ],
+    "[\"0610-extended\",\"3\",\"3\"]": [
+      "Predict the net movement of a dissolved substance when the concentration gradient is reversed",
+      "Predict whether a piece of potato gains or loses water in a more concentrated solution"
+    ],
+    "[\"0610-extended\",\"4\",\"4\"]": [
+      "Choose the correct food test to distinguish starch from reducing sugar",
+      "Explain which observation in the emulsion test indicates lipid"
+    ],
+    "[\"0610-extended\",\"5\",\"5\"]": [
+      "Read the optimum temperature from a graph and explain why the rate falls at higher temperatures"
+    ],
+    "[\"0610-extended\",\"6\",\"6\"]": [
+      "Use a variegated leaf starch-test result to link chlorophyll to photosynthesis",
+      "Identify the reactants and products in the word equation for photosynthesis",
+      "Explain which factor limits photosynthesis when increasing light no longer increases the rate"
+    ],
+    "[\"0610-extended\",\"7\",\"7\"]": [
+      "Follow food through the alimentary canal and identify where absorption occurs",
+      "Distinguish mechanical digestion from chemical digestion using a named example"
+    ],
+    "[\"0610-extended\",\"8\",\"8\"]": [
+      "Identify xylem in a stem cross-section and trace the route water takes to a leaf"
+    ],
+    "[\"0610-extended\",\"9\",\"9\"]": [
+      "Trace a red blood cell from the body through both sides of the heart and the lungs",
+      "Explain why valves matter when pressure changes during a heartbeat"
+    ],
+    "[\"0610-extended\",\"10\",\"10\"]": [
+      "Distinguish a pathogen from the disease it causes",
+      "Match a physical or chemical defence to how it helps keep pathogens out"
+    ],
+    "[\"0610-extended\",\"11\",\"11\"]": [
+      "Identify the lungs, diaphragm and ribs from a diagram of the thorax",
+      "Compare the oxygen and carbon dioxide content of inhaled and exhaled air"
+    ],
+    "[\"0610-extended\",\"13\",\"13\"]": [
+      "Distinguish excretion from egestion using a product removed by the kidneys"
+    ],
+    "[\"0610-extended\",\"12\",\"12~12.2:1\"]": [
+      "Use the word equation to distinguish the inputs and outputs of aerobic respiration"
+    ],
+    "[\"0610-extended\",\"12\",\"12~12.3:2\"]": [
+      "Compare the products of anaerobic respiration in yeast and muscle cells"
+    ],
+    "[\"0610-extended\",\"14\",\"14~14.3:2\"]": [
+      "Recognise an example of hormone action and identify what carries the signal"
+    ],
+    "[\"0610-extended\",\"16\",\"16~16.3:3\"]": [
+      "Use flower features to infer whether its pollen is carried by insects or wind"
+    ],
+    "[\"0610-extended\",\"17\",\"17~17.4:4\"]": [
+      "Use a Punnett square to predict offspring proportions from given parental alleles"
+    ],
+    "[\"0610-extended\",\"18\",\"18~18.1:1\"]": [
+      "Classify variation shown in two datasets as continuous or discontinuous"
+    ],
+    "[\"0610-extended\",\"19\",\"19~19.2:2\"]": [
+      "Use arrows in a food web to trace the direction of energy transfer"
+    ],
+    "[\"0970-core\",\"2\",\"2\"]": [
+      "Find actual cell size in millimetres from a measured image and its magnification",
+      "Distinguish a bacterial plasmid from the main circular DNA on a diagram"
+    ],
+    "[\"0970-core\",\"3\",\"3\"]": [
+      "Predict the net movement of a dissolved substance when the concentration gradient is reversed",
+      "Predict whether a piece of potato gains or loses water in a more concentrated solution"
+    ],
+    "[\"0970-core\",\"4\",\"4\"]": [
+      "Choose the correct food test to distinguish starch from reducing sugar",
+      "Explain which observation in the emulsion test indicates lipid"
+    ],
+    "[\"0970-core\",\"5\",\"5\"]": [
+      "Read the optimum temperature from a graph and explain why the rate falls at higher temperatures"
+    ],
+    "[\"0970-core\",\"6\",\"6\"]": [
+      "Use a variegated leaf starch-test result to link chlorophyll to photosynthesis",
+      "Identify the reactants and products in the word equation for photosynthesis"
+    ],
+    "[\"0970-core\",\"7\",\"7\"]": [
+      "Follow food through the alimentary canal and identify where absorption occurs",
+      "Distinguish mechanical digestion from chemical digestion using a named example"
+    ],
+    "[\"0970-core\",\"8\",\"8\"]": [
+      "Identify xylem in a stem cross-section and trace the route water takes to a leaf"
+    ],
+    "[\"0970-core\",\"9\",\"9\"]": [
+      "Trace a red blood cell from the body through both sides of the heart and the lungs",
+      "Explain why valves matter when pressure changes during a heartbeat"
+    ],
+    "[\"0970-core\",\"10\",\"10\"]": [
+      "Distinguish a pathogen from the disease it causes",
+      "Match a physical or chemical defence to how it helps keep pathogens out"
+    ],
+    "[\"0970-core\",\"11\",\"11\"]": [
+      "Identify the lungs, diaphragm and ribs from a diagram of the thorax",
+      "Compare the oxygen and carbon dioxide content of inhaled and exhaled air"
+    ],
+    "[\"0970-core\",\"13\",\"13\"]": [
+      "Distinguish excretion from egestion using a product removed by the kidneys"
+    ],
+    "[\"0970-core\",\"12\",\"12~12.2:1\"]": [
+      "Use the word equation to distinguish the inputs and outputs of aerobic respiration"
+    ],
+    "[\"0970-core\",\"12\",\"12~12.3:2\"]": [
+      "Compare the products of anaerobic respiration in yeast and muscle cells"
+    ],
+    "[\"0970-core\",\"14\",\"14~14.3:2\"]": [
+      "Recognise an example of hormone action and identify what carries the signal"
+    ],
+    "[\"0970-core\",\"16\",\"16~16.3:3\"]": [
+      "Use flower features to infer whether its pollen is carried by insects or wind"
+    ],
+    "[\"0970-core\",\"17\",\"17~17.4:4\"]": [
+      "Use a Punnett square to predict offspring proportions from given parental alleles"
+    ],
+    "[\"0970-core\",\"18\",\"18~18.1:1\"]": [
+      "Classify variation shown in two datasets as continuous or discontinuous"
+    ],
+    "[\"0970-core\",\"19\",\"19~19.2:2\"]": [
+      "Use arrows in a food web to trace the direction of energy transfer"
+    ],
+    "[\"0970-extended\",\"2\",\"2\"]": [
+      "Find actual cell size in millimetres from a measured image and its magnification",
+      "Distinguish a bacterial plasmid from the main circular DNA on a diagram",
+      "Calculate magnification when image and actual size are given in different units"
+    ],
+    "[\"0970-extended\",\"3\",\"3\"]": [
+      "Predict the net movement of a dissolved substance when the concentration gradient is reversed",
+      "Predict whether a piece of potato gains or loses water in a more concentrated solution"
+    ],
+    "[\"0970-extended\",\"4\",\"4\"]": [
+      "Choose the correct food test to distinguish starch from reducing sugar",
+      "Explain which observation in the emulsion test indicates lipid"
+    ],
+    "[\"0970-extended\",\"5\",\"5\"]": [
+      "Read the optimum temperature from a graph and explain why the rate falls at higher temperatures"
+    ],
+    "[\"0970-extended\",\"6\",\"6\"]": [
+      "Use a variegated leaf starch-test result to link chlorophyll to photosynthesis",
+      "Identify the reactants and products in the word equation for photosynthesis",
+      "Explain which factor limits photosynthesis when increasing light no longer increases the rate"
+    ],
+    "[\"0970-extended\",\"7\",\"7\"]": [
+      "Follow food through the alimentary canal and identify where absorption occurs",
+      "Distinguish mechanical digestion from chemical digestion using a named example"
+    ],
+    "[\"0970-extended\",\"8\",\"8\"]": [
+      "Identify xylem in a stem cross-section and trace the route water takes to a leaf"
+    ],
+    "[\"0970-extended\",\"9\",\"9\"]": [
+      "Trace a red blood cell from the body through both sides of the heart and the lungs",
+      "Explain why valves matter when pressure changes during a heartbeat"
+    ],
+    "[\"0970-extended\",\"10\",\"10\"]": [
+      "Distinguish a pathogen from the disease it causes",
+      "Match a physical or chemical defence to how it helps keep pathogens out"
+    ],
+    "[\"0970-extended\",\"11\",\"11\"]": [
+      "Identify the lungs, diaphragm and ribs from a diagram of the thorax",
+      "Compare the oxygen and carbon dioxide content of inhaled and exhaled air"
+    ],
+    "[\"0970-extended\",\"13\",\"13\"]": [
+      "Distinguish excretion from egestion using a product removed by the kidneys"
+    ],
+    "[\"0970-extended\",\"12\",\"12~12.2:1\"]": [
+      "Use the word equation to distinguish the inputs and outputs of aerobic respiration"
+    ],
+    "[\"0970-extended\",\"12\",\"12~12.3:2\"]": [
+      "Compare the products of anaerobic respiration in yeast and muscle cells"
+    ],
+    "[\"0970-extended\",\"14\",\"14~14.3:2\"]": [
+      "Recognise an example of hormone action and identify what carries the signal"
+    ],
+    "[\"0970-extended\",\"16\",\"16~16.3:3\"]": [
+      "Use flower features to infer whether its pollen is carried by insects or wind"
+    ],
+    "[\"0970-extended\",\"17\",\"17~17.4:4\"]": [
+      "Use a Punnett square to predict offspring proportions from given parental alleles"
+    ],
+    "[\"0970-extended\",\"18\",\"18~18.1:1\"]": [
+      "Classify variation shown in two datasets as continuous or discontinuous"
+    ],
+    "[\"0970-extended\",\"19\",\"19~19.2:2\"]": [
+      "Use arrows in a food web to trace the direction of energy transfer"
     ]
   },
   "igcse/chemistry/cambridge": {
