@@ -5,7 +5,8 @@ import { ocrFsmqTopics } from "../src/lib/ocrFsmqTopics";
 import { buildBankOutline, bankTopicTitleKey, getBankPickerLabels } from "../src/lib/questionBank";
 import { getBankSpecificationDetails } from "../src/lib/questionBankSpecDetails";
 import { allFsmqPractice, fsmqPracticeMetadata } from "../src/lib/topicPracticeFsmq";
-import { isPracticeKind, practiceDocumentHref } from "../src/lib/topicPracticeDocuments";
+import { isPracticeKind, isPracticeSolution, practiceDocumentHref, practiceExerciseSet } from "../src/lib/topicPracticeDocuments";
+import { renderTopicPracticeWord } from "../src/lib/topicPracticeWord";
 import { topicPracticePreviewEnabled } from "../src/lib/topicPracticePreview";
 
 test("only review deployments and deliberately enabled local development expose pilot documents", () => {
@@ -56,8 +57,36 @@ test("every FSMQ worksheet maps to exactly one visible chapter or skill in the Q
 });
 
 test("document URLs are same-origin and reject unknown variants", ()=>{
-  assert.equal(practiceDocumentHref("surds-and-indices","solutions"),"/api/topic-practice/fsmq/surds-and-indices/solutions");
+  assert.equal(practiceDocumentHref("surds-and-indices","worksheet-solutions"),"/api/topic-practice/fsmq/surds-and-indices/worksheet-solutions");
+  assert.equal(practiceDocumentHref("surds-and-indices","exam-solutions"),"/api/topic-practice/fsmq/surds-and-indices/exam-solutions");
+  assert.equal(isPracticeKind("solutions"),false);
+  assert.equal(isPracticeSolution("exam"),false);
+  assert.equal(isPracticeSolution("worksheet-solutions"),true);
+  assert.equal(practiceExerciseSet("exam-solutions"),"exam");
+  assert.equal(practiceExerciseSet("worksheet-solutions"),"worksheet");
   assert.equal(isPracticeKind("exam"),true);
   assert.equal(isPracticeKind("constructor"),false);
   assert.equal(isPracticeKind("answer"),false);
+});
+
+test("Word solution packages contain only their own set, editable maths and branding", () => {
+  const pack = {
+    key:"test", chapter:"Test", title:"Indices & roots", spec:"AL1",
+    worksheet:[{prompt:"Worksheet: simplify √4",steps:["Square root = 2"]}],
+    exam:[{marks:3,prompt:"Exam: solve a < 7",steps:["All a less than 7"]}],
+  };
+  const ws = renderTopicPracticeWord(pack,"worksheet-solutions",new Uint8Array([137,80,78,71]));
+  const exam = renderTopicPracticeWord(pack,"exam-solutions",new Uint8Array([137,80,78,71]));
+  for (const buf of [ws,exam]) {
+    assert.equal(buf.readUInt32LE(0),0x04034b50);
+    const xml=buf.toString("utf8");
+    assert.match(xml,/Indices &amp; roots/);
+    assert.match(xml,/\[Content_Types\]\.xml/);
+    assert.match(xml,/word\/media\/logo\.png/);
+    assert.match(xml,/© 2026 ElevateU/);
+  }
+  assert.match(ws.toString("utf8"),/Worksheet: simplify √4/);
+  assert.doesNotMatch(ws.toString("utf8"),/All a less than 7/);
+  assert.match(exam.toString("utf8"),/Exam: solve a &lt; 7 \[3 marks\]/);
+  assert.doesNotMatch(exam.toString("utf8"),/Square root = 2/);
 });

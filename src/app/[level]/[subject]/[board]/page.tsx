@@ -255,7 +255,7 @@ export default async function SubjectBoardPage({
           className="font-semibold text-accent underline-offset-4 hover:underline"><time dateTime={nextSitting.date}>{sittingDate}</time></DocumentLink> : "No verified date yet"}
       </p>
 
-      <section className="mt-8" aria-label="Subject content">
+      <section id="subject-resources" className="mt-8 scroll-mt-24" aria-label="Subject content">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="text-xs text-secondary">Locks show the planned access level. Coming soon means the resource isn’t published yet.</p>
           <Link href="/memberships" className="text-xs font-semibold text-accent hover:underline">Compare memberships</Link>

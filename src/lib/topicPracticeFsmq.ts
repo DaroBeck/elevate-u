@@ -39,6 +39,8 @@ const chapterOnePractice: readonly FsmqPracticePack[] = [
       q("Simplify 5/(x − 2) − 2/(x + 1).", "Use denominator (x − 2)(x + 1). The numerator is 5(x + 1) − 2(x − 2).", "It simplifies to (3x + 9)/((x − 2)(x + 1)), with x ≠ 2, −1."),
       q("Simplify 2/x + 3/(2x), stating the restriction.", "The common denominator is 2x, and 2/x = 4/(2x).", "Add numerators: 7/(2x), with x ≠ 0."),
       q("Simplify (x² − 16)/(x + 3) × (x + 3)/(x − 4).", "Factor x² − 16 = (x − 4)(x + 4).", "Cancel common factors to get x + 4; the original expression requires x ≠ −3, 4."),
+      q("A student cancels x in (x + 6)/(2x) and gets 7/2. Explain the error and rewrite the expression as two terms.", "You can cancel common factors, not terms joined by addition. The numerator is not a multiple of x.", "Split the numerator to obtain x/(2x) + 6/(2x) = 1/2 + 3/x, for x ≠ 0."),
+      q("Simplify (x² − 9)/(x² − x − 6) × (x + 2)/(x − 1). Keep every original restriction.", "Factor to get [(x − 3)(x + 3)/((x − 3)(x + 2))] × (x + 2)/(x − 1).", "Cancel common factors: (x + 3)/(x − 1). The original denominators rule out x = −2, 1 and 3."),
     ],
     exam:[
       e(5,"Show that 4/(x − 3) − 4/(x + 3) = k/(x² − 9) for all permitted x. Find k and state which x values are excluded.", "The common denominator is (x − 3)(x + 3) = x² − 9.", "The numerator is 4(x + 3) − 4(x − 3) = 24, so k = 24.", "Both original denominators must be non-zero, so x ≠ −3, 3."),
@@ -67,6 +69,8 @@ const chapterOnePractice: readonly FsmqPracticePack[] = [
       q("Simplify (√7 + 2)(√7 − 2).", "Apply the difference of squares: (√7)² − 2².", "The result is 7 − 4 = 3."),
       q("Simplify a⁵ × a⁻² ÷ a for a ≠ 0.", "Add exponents when multiplying and subtract when dividing.", "The exponent is 5 − 2 − 1 = 2, so the answer is a²."),
       q("Evaluate 27^(2/3) and 16^(−3/4).", "Cube root 27 is 3: 27^(2/3) = 3² = 9.", "Fourth root 16 is 2: 16^(−3/4) = 1/2³ = 1/8."),
+      q("Simplify √(48a²) when a < 0. Explain why the sign matters.", "Since √48 = 4√3 and √(a²) = |a|, the expression is 4√3 |a|.", "For negative a, |a| = −a, so the answer is −4a√3. It is positive, as a square root must be here."),
+      q("For y > 0, write (y^(3/2) × y^(−1/4)) ÷ √y as one power of y.", "Write √y as y^(1/2).", "The exponent is 3/2 − 1/4 − 1/2 = 3/4, so the answer is y^(3/4)."),
     ],
     exam:[
       e(5,"Express (2√6 + √3)(√6 − √3) in the form a + b√2, where a and b are integers.", "Expand: 12 − 2√18 + √18 − 3.", "Combine terms and use √18 = 3√2.", "The result is 9 − 3√2."),

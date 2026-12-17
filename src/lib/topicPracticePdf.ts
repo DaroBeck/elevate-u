@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import fontkit from "@pdf-lib/fontkit";
 import { degrees, PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
-import { practiceDocumentLabels, type PracticeKind } from "./topicPracticeDocuments";
+import { isPracticeSolution, practiceDocumentLabels, practiceExerciseSet, type PracticeKind } from "./topicPracticeDocuments";
 import type { FsmqPracticePack, PracticeExercise } from "./topicPracticeFsmq";
 
 const size:[number,number]=[595.28,841.89];
@@ -89,17 +89,14 @@ export async function renderTopicPracticePdf(pack:FsmqPracticePack,kind:Practice
     y-=13;
   }
   newPage(true);
-  if(kind==="solutions"){
-    section("Worksheet · worked solutions");
-    pack.worksheet.forEach((item,n)=>exercise(item,n,true));
-    section("Exam-style questions · worked solutions");
-    pack.exam.forEach((item,n)=>exercise(item,n,true));
-  } else {
-    const selected=kind==="worksheet"?pack.worksheet:pack.exam;
-    const marks=selected.reduce((sum,item)=>sum+(item.marks??0),0);
-    section(kind==="worksheet"?"Skill practice · show your working":"Exam practice · "+marks+" marks");
-    selected.forEach((item,n)=>exercise(item,n,false));
-  }
+  const set=practiceExerciseSet(kind);
+  const selected=pack[set];
+  const showSolutions=isPracticeSolution(kind);
+  const marks=selected.reduce((sum,item)=>sum+(item.marks??0),0);
+  section(showSolutions
+    ? (set==="worksheet"?"Worked solutions · worksheet":"Worked solutions · exam-style questions")
+    : (set==="worksheet"?"Skill practice · show your working":"Exam practice · "+marks+" marks"));
+  selected.forEach((item,n)=>exercise(item,n,showSolutions));
   pages.forEach((p,i)=>{
     page=p;
     const w=88,h=w*logo.height/logo.width;

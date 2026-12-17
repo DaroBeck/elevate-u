@@ -3,7 +3,7 @@
 import { BookOpen, ChevronDown, Download, ExternalLink, FileText, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { bankTopicTitleKey, getBankPickerLabels, type BankOutline, type BankTopic } from "@/lib/questionBank";
-import { practiceDocumentHref, practiceDocumentLabels, type FsmqPracticeMetadata, type PracticeKind } from "@/lib/topicPracticeDocuments";
+import { isPracticeSolution, practiceDocumentGroups, practiceDocumentHref, practiceDocumentLabels, type FsmqPracticeMetadata, type PracticeKind } from "@/lib/topicPracticeDocuments";
 import { TopicPracticePdfReader } from "./TopicPracticePdfReader";
 
 const keys=Object.keys(practiceDocumentLabels) as PracticeKind[];
@@ -58,11 +58,15 @@ export function TopicPracticeCatalogue({outlines,packs}:{outlines:readonly BankO
           <h4 className="min-w-0 text-sm font-bold text-foreground">{pack.title}</h4>
           <span className="text-xs text-secondary">{pack.exerciseCount} questions · {pack.spec}</span>
         </div>
-        <div className="mt-1 flex flex-wrap gap-1">
-          {keys.map(kind=><button key={kind} type="button" className={control+(kind==="worksheet"?active:plain)}
-            onClick={event=>select(pack,kind,event.currentTarget)} aria-label={practiceDocumentLabels[kind]+": "+pack.title}>
-            <FileText aria-hidden="true" className="size-3.5 shrink-0"/>{practiceDocumentLabels[kind]}
-          </button>)}
+        <div className="mt-2 grid gap-1 divide-y divide-[var(--surface-border)]">
+          {practiceDocumentGroups.map(({questions,solutions})=><div key={questions} className="flex flex-wrap items-center gap-x-1 pt-1">
+            <button type="button" className={control+(questions==="worksheet"?active:plain)}
+              onClick={event=>select(pack,questions,event.currentTarget)} aria-label={practiceDocumentLabels[questions]+": "+pack.title}>
+              <FileText aria-hidden="true" className="size-3.5 shrink-0"/>{practiceDocumentLabels[questions]}
+            </button>
+            <button type="button" className={control+plain} aria-label={practiceDocumentLabels[solutions]+": "+pack.title}
+              onClick={event=>select(pack,solutions,event.currentTarget)}>Worked solutions</button>
+          </div>)}
         </div>
       </li>)}
     </ul>;
@@ -98,7 +102,7 @@ export function TopicPracticeCatalogue({outlines,packs}:{outlines:readonly BankO
     <div className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 sm:p-6">
       <div className="mb-2 flex items-center gap-2 text-accent"><BookOpen aria-hidden="true" className="size-4"/><p className="text-xs font-bold uppercase tracking-wide">Topic practice</p></div>
       <h2 className="text-2xl font-bold text-foreground">Practise one skill at a time</h2>
-      <p className="mt-2 max-w-prose text-sm leading-relaxed text-secondary">Find a specific skill in the syllabus, build fluency with its worksheet, then try original exam-style questions. Worked solutions are separate so you can check your method when you’re ready.</p>
+      <p className="mt-2 max-w-prose text-sm leading-relaxed text-secondary">Find a specific skill in the syllabus, build fluency with its worksheet, then try original exam-style questions. Each worksheet and exam-style set has its own worked solutions, so you only reveal the answers you want.</p>
       {packs.length>0 && <p className="mt-3 text-sm font-semibold text-accent">Pilot: {packs.length} practice packs · more skills will be added later</p>}
     </div>
     {selection&&href&&<section aria-labelledby="practice-reader-title" className="overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]">
@@ -115,7 +119,8 @@ export function TopicPracticeCatalogue({outlines,packs}:{outlines:readonly BankO
       </div>
       <TopicPracticePdfReader key={href} href={href} label={practiceDocumentLabels[selection.kind]}/>
       <div className="flex flex-wrap gap-2 border-t border-[var(--surface-border)] p-2">
-        <a href={href+"?download=1"} download className={control+active}><Download aria-hidden="true" className="size-4"/>Download {practiceDocumentLabels[selection.kind].toLowerCase()}</a>
+        <a href={href+"?download=1"} download className={control+active}><Download aria-hidden="true" className="size-4"/>Download PDF</a>
+        {isPracticeSolution(selection.kind)&&<a href={href+"?format=docx"} download className={control+plain}><Download aria-hidden="true" className="size-4"/>Download Word (.docx)</a>}
         <a href={href} target="_blank" rel="noopener noreferrer" className={control+plain}><ExternalLink aria-hidden="true" className="size-4"/>Open PDF separately</a>
       </div>
     </section>}

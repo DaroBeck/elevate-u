@@ -1,3 +1,4 @@
+import { practiceDocumentHref as worksheet } from "./topicPracticeDocuments";
 import type { Course, CourseSubtopic, CourseTopic } from "./course";
 
 export const fsmqFullCourseKey = "level-3/additional-maths/ocr";
@@ -14,7 +15,6 @@ const algebraicManipulation = chapter(1, "Algebraic Manipulation", [
   "Distinguish equations, identities and expressions, and use algebraic notation accurately.",
   "Simplify algebraic fractions and square roots, and solve equations involving algebraic fractions.",
 ]);
-const worksheet = (skill: string, kind: "worksheet" | "exam" | "solutions") => `/api/topic-practice/fsmq/${skill}/${kind}`;
 algebraicManipulation.lessons = [
   {
     id: "fsmq-algebraic-fractions", title: "1 - Simplifying Algebraic Fractions",
@@ -28,7 +28,8 @@ algebraicManipulation.lessons = [
       {label: "Lesson slides", kind: "pdf", url: "/api/fsmq-course-preview/slides/algebraic-fractions"},
       {label: "Practice worksheet", kind: "pdf", url: worksheet("simplifying-algebraic-fractions", "worksheet")},
       {label: "Exam-style questions", kind: "pdf", url: worksheet("simplifying-algebraic-fractions", "exam")},
-      {label: "Worked solutions", kind: "pdf", url: worksheet("simplifying-algebraic-fractions", "solutions")},
+      {label: "Worksheet worked solutions", kind: "pdf", url: worksheet("simplifying-algebraic-fractions", "worksheet-solutions")},
+      {label: "Exam-style worked solutions", kind: "pdf", url: worksheet("simplifying-algebraic-fractions", "exam-solutions")},
     ],
   },
   {
@@ -43,7 +44,8 @@ algebraicManipulation.lessons = [
       {label: "Lesson slides", kind: "pdf", url: "/api/fsmq-course-preview/slides/surds-and-indices"},
       {label: "Practice worksheet", kind: "pdf", url: worksheet("surds-and-indices", "worksheet")},
       {label: "Exam-style questions", kind: "pdf", url: worksheet("surds-and-indices", "exam")},
-      {label: "Worked solutions", kind: "pdf", url: worksheet("surds-and-indices", "solutions")},
+      {label: "Worksheet worked solutions", kind: "pdf", url: worksheet("surds-and-indices", "worksheet-solutions")},
+      {label: "Exam-style worked solutions", kind: "pdf", url: worksheet("surds-and-indices", "exam-solutions")},
     ],
   },
 ];
