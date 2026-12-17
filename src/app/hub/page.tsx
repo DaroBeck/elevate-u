@@ -1,6 +1,7 @@
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import { StudentHub } from "@/components/hub/StudentHub";
+import { coursePlanIdPattern } from "@/lib/coursePlan";
 import { canopyIdPattern } from "@/lib/canopy";
 import { canopyEnabled } from "@/lib/canopyConfig";
 import { isClerkConfigured } from "@/lib/clerk";
@@ -28,5 +29,5 @@ export default async function HubPage({searchParams}: {searchParams: Promise<Rec
   const updatedAt = user?.publicMetadata?.subjectsUpdatedAt;
   const status = subjectChangeStatus(typeof updatedAt === "number" ? updatedAt : undefined);
   return <StudentHub accountsEnabled={isClerkConfigured} canopyPreview={canopyEnabled()} canopyAvailable={canopyEnabled()} canopyRoom={typeof params.room === "string" && canopyIdPattern.test(params.room) ? params.room : undefined} userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
-    view={typeof params.view === "string" ? params.view : undefined} initialDay={initialDay} initialReview={typeof params.review==="string"&&/^[a-zA-Z0-9-]{1,80}$/.test(params.review)?params.review:undefined} serverTime={serverTime} accountChangeAt={status.locked ? status.nextChangeAt ?? undefined : undefined} />;
+    view={typeof params.view === "string" ? params.view : undefined} initialDay={initialDay} initialCoursePlan={typeof params.coursePlan==="string"&&coursePlanIdPattern.test(params.coursePlan)?params.coursePlan:undefined} initialReview={typeof params.review==="string"&&/^[a-zA-Z0-9-]{1,80}$/.test(params.review)?params.review:undefined} serverTime={serverTime} accountChangeAt={status.locked ? status.nextChangeAt ?? undefined : undefined} />;
 }

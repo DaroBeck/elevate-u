@@ -1,4 +1,4 @@
-export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string; originalDuration?:number; completedOn?:string; reviewStage?:number; reviewHandled?:true; noReview?:true};
+export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string; originalDuration?:number; completedOn?:string; reviewStage?:number; reviewHandled?:true; noReview?:true; planKey?:string; sourceHref?:string};
 export type PlannerSubject = { key: string; label: string };
 
 const pad = (n:number) => String(n).padStart(2,"0");
@@ -30,6 +30,9 @@ export function parsePlanner(raw:string):PlannerEntry[] {
       if (v.reviewHandled===true) item.reviewHandled=true;
       if (v.noReview===true) item.noReview=true;
       if (Number.isInteger(v.originalDuration) && v.originalDuration >= 5 && v.originalDuration <= 480) item.originalDuration = v.originalDuration;
+      if (typeof v.planKey === "string" && v.planKey.length<=691 && !/[\u0000-\u001f]/.test(v.planKey))item.planKey=v.planKey;
+      if (typeof v.sourceHref === "string" && v.sourceHref.length<=1400 &&
+          /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+\/full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?$/.test(v.sourceHref))item.sourceHref=v.sourceHref;
       if (item.status === "done" && typeof v.completedOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.completedOn)
         && Number.isFinite(+dayAt(v.completedOn)) && dateKey(dayAt(v.completedOn)) === v.completedOn) item.completedOn = v.completedOn;
       return [item];

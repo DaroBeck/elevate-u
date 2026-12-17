@@ -35,6 +35,7 @@ import { Canopy } from "@/components/canopy/Canopy";
 import { HubCalendarExport } from "./HubCalendarExport";
 import { FocusTimer } from "./FocusTimer";
 import { StudyPlanner, usePlannerEntries } from "./StudyPlanner";
+import { useCoursePlanRequest } from "./CoursePlanPreview";
 import { ApplyPlanChange } from "./PlanPreferences";
 import { useCourseAvailability } from "./courseAvailability";
 import { useSubjectPaperProgress } from "./paperProgressStorage";
@@ -164,7 +165,7 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
   </section>;
 }
 
-export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, serverTime, accountChangeAt, canopyPreview, canopyAvailable, canopyRoom }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; serverTime: number; accountChangeAt?: number; canopyPreview?: boolean; canopyAvailable?: boolean; canopyRoom?: string }) {
+export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyPreview, canopyAvailable, canopyRoom }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyPreview?: boolean; canopyAvailable?: boolean; canopyRoom?: string }) {
   const current: Section = sections.some(([id]) => id === view && (id !== "canopy" || canopyPreview)) ? view as Section : "today";
   const workspace = useStudy();
   const syncStatus = useSyncStatus();
@@ -194,10 +195,15 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
     setMessage(ok ? `${subject.name} pinned.` : "Couldn’t save this subject.");
     return ok;
   }
-  const planned = subjects.map(s => ({ key:s.path, label:`${s.name} · ${s.board}` }));
   const today = browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now);
   const prefs = useWeekPreferences(userId,weekStart(today));
+  const coursePlan=useCoursePlanRequest(current==="plan"?initialCoursePlan:undefined);
+  const plannerRunwaySubjects=coursePlan&&!subjects.some(s=>s.path===coursePlan.course.path)?[...subjects,coursePlan.course]:subjects;
   const {runway, confidence} = useQuickRunway(userId,subjects);
+  const {runway:coursePlanningRunway}=useQuickRunway(userId,plannerRunwaySubjects);
+  const plannerSubjects=plannerRunwaySubjects.map(s=>({key:s.path,label:`${s.name} · ${s.board}`}));
+  const savedPlannerSubjects=subjects.map(s=>({key:s.path,label:`${s.name} · ${s.board}`}));
+
   const activeSubjects = subjects.filter(s=>!prefs.paused.includes(s.path));
   const activeVisits = workspace.recent.filter(v=>!prefs.paused.includes(v.subject.path));
   const activeMistakes = workspace.mistakes.filter(m=>!prefs.paused.some(path=>m.href===path||m.href?.startsWith(path+"/")));
@@ -212,7 +218,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   function toggleBusy() { setMessage(prefs.setBusy(!prefs.busy) ? "" : "Couldn’t save week settings in this browser."); }
   const due = workspace.mistakes.filter(m => mistakeIsDue(m, now)).length;
   const calendarExport = (current === "exams" || current === "plan") ? <HubCalendarExport
-    key={current} exams={runway} entries={entries} subjects={planned} today={today} initialScope={current === "exams" ? "exams" : "plan"} /> : undefined;
+    key={current} exams={runway} entries={entries} subjects={savedPlannerSubjects} today={today} initialScope={current === "exams" ? "exams" : "plan"} /> : undefined;
   const hour = new Date(now).getHours();
   const greeting = browserTime === undefined ? "Welcome back" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const max = Math.max(1800, ...stats.days.map(x => x.seconds));
@@ -315,7 +321,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} display={display} />}
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} calendarExport={calendarExport} />}
-          {current === "plan" && <StudyPlanner key={initialDay ?? "plan"} userId={userId} subjects={planned} busy={prefs.busy} onToggleBusy={toggleBusy} pausedPaths={prefs.paused} runway={runway} calendarExport={calendarExport} examDates={runway.map(r=>r.exam.date)} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
+          {current === "plan" && <StudyPlanner key={initialCoursePlan ?? initialDay ?? "plan"} userId={userId} subjects={plannerSubjects} savedSubjects={savedPlannerSubjects} coursePlan={coursePlan} coursePlanningRunway={coursePlanningRunway} busy={prefs.busy} onToggleBusy={toggleBusy} pausedPaths={prefs.paused} runway={runway} calendarExport={calendarExport} examDates={runway.map(r=>r.exam.date)} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {(current === "saved" || current === "mistakes") && <><HHeading title="Saved & retries" description="Bookmarks, questions to retry, and questions you’ve retried. Use the filters to switch views." /><MistakeBank key={current + (initialReview ?? "all")} initialReview={initialReview} initialFilter={current === "saved" ? "saved" : "all"} /></>}
           {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
             <StudySyncPanel />

@@ -1,6 +1,8 @@
 "use client";
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
+import { examRoutePaperCodes, paperMatchesExamRoute } from "@/lib/myExamRoute";
+import { useExamRoutes } from "@/lib/myExamRouteBrowser";
 import { studyDataChanged } from "@/lib/accountStudyScope";
 import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
 
@@ -50,6 +52,8 @@ export function PastPapersView({
   examDeskEnabled = false,
   studySubject,
   initialSharedPaper = null,
+  examRouteOwner = "visitor",
+  initialExamRoute = false,
 }: {
   data: SubjectPastPapers | null;
   storageKey: string;
@@ -58,12 +62,18 @@ export function PastPapersView({
   examDeskEnabled?: boolean;
   studySubject?: StudySubject;
   initialSharedPaper?: string | null;
+  examRouteOwner?: string;
+  initialExamRoute?: boolean;
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("year");
   const [variant, setVariant] = useState<string | null>(
     data?.variants?.[0] ?? null,
   );
   const [showModified, setShowModified] = useState(false);
+  const [routeOnly, setRouteOnly] = useState(initialExamRoute);
+  const savedRoutes = useExamRoutes(examRouteOwner);
+  const routePath = "/" + storageKey;
+  const routeCodes = examRoutePaperCodes(routePath, savedRoutes[routePath]);
   const defaultLegacy = pilot && defaultLegacyArchive(data?.papers ?? []);
   const [legacy, setLegacy] = useState(defaultLegacy);
   const [family, setFamily] = useState<ArchiveFamily>();
@@ -279,6 +289,7 @@ export function PastPapersView({
       const params = new URLSearchParams(window.location.search);
       const selection = readArchiveSelection(params, archivePapers, storageKey, familyProfile, defaults);
       setHideCompleted(params.get("unfinished") === "1");
+      setRouteOnly(params.get("myRoute") === "1");
       setFilters(selection.filters);
       setGroupBy(selection.groupBy);
       setLegacy(selection.legacy);
@@ -310,13 +321,15 @@ export function PastPapersView({
     if (!url.searchParams.has("format") && defaults?.format === activeFamily) next.searchParams.delete("format");
     if (hideCompleted) next.searchParams.set("unfinished", "1");
     else next.searchParams.delete("unfinished");
+    if (routeOnly) next.searchParams.set("myRoute", "1");
+    else next.searchParams.delete("myRoute");
     try {
       rememberArchiveView(window.sessionStorage, "/" + storageKey, next.searchParams);
       window.dispatchEvent(new Event(archiveViewChanged));
     }
     catch { /* Private browsing can block access to sessionStorage. */ }
     if (next.href !== url.href) window.history.replaceState(null, "", next);
-  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, sharedKey, showModified, storageKey]);
+  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, routeOnly, sharedKey, showModified, storageKey]);
 
   async function copyFilterLink() {
     const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");
@@ -324,6 +337,7 @@ export function PastPapersView({
     next.searchParams.delete(sharedPaperParam);
     next.searchParams.delete("retryPaper");
     next.searchParams.delete("retryQuestion");
+    next.searchParams.delete("myRoute");
     try {
       await navigator.clipboard.writeText(next.href);
       setManualLink("");
@@ -389,7 +403,10 @@ export function PastPapersView({
   const scoped = allPapers.filter((p) => Boolean(p.modified) === showModified);
   const currentPapers = scoped.filter((p) => !p.legacy);
   const legacyPapers = scoped.filter((p) => p.legacy);
-  const pilotScope = legacy ? legacyPapers : currentPapers;
+  const canFilterRoute = Boolean(routeCodes && currentPapers.some(p=>paperMatchesExamRoute(p,routePath,routeCodes)));
+  const currentRouteScope = routeOnly && routeCodes && canFilterRoute
+    ? currentPapers.filter(p=>paperMatchesExamRoute(p,routePath,routeCodes)) : currentPapers;
+  const pilotScope = legacy ? legacyPapers : currentRouteScope;
   const matchedPapers = pilot ? filterArchive(pilotScope, filters, storageKey, familyProfile) : [];
   const doneCount = matchedPapers.filter(p => checked.has(pastPaperKey(p))).length;
   const archiveResult = hideCompleted ? matchedPapers.filter(p => !checked.has(pastPaperKey(p))) : matchedPapers;
@@ -513,6 +530,13 @@ export function PastPapersView({
     return (
       <div className="mt-6 space-y-3">
         {sharedPaperNotice}
+        {!sharedPaper && !legacy && (canFilterRoute || initialExamRoute) && <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-[var(--surface-border)] p-2.5 text-sm">
+          {canFilterRoute ? <label className="inline-flex min-h-11 items-center gap-2 font-semibold">
+            <input type="checkbox" className="size-4 shrink-0 accent-accent" checked={routeOnly} onChange={event=>{setRouteOnly(event.target.checked);}}/>
+            My Exam Route only
+          </label> : <p className="text-secondary">No matching saved route here, so the full archive is shown.</p>}
+          <Link href={routePath+"/my-exam-route"} className="inline-flex min-h-11 items-center text-accent underline">Manage My Exam Route</Link>
+        </div>}
         {sharedPaper && <div className="mt-3">{viewControls}<PaperTable {...groupProps} papers={[sharedPaper]} groupBy="group" /></div>}
         {!sharedPaper && <div className="z-30 rounded-2xl border border-[var(--surface-border)] bg-primary-light/95 p-2.5 shadow-lg shadow-black/20 backdrop-blur lg:sticky lg:top-[var(--paper-filter-top,7.75rem)]">
           <div className="flex flex-wrap items-center gap-2">

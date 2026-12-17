@@ -28,6 +28,7 @@ import {
   type Level,
 } from "@/lib/subjects";
 import { ArrowUpRight, Download } from "lucide-react";
+import { supportsExamRouteArchive } from "@/lib/myExamRoute";
 import { isClerkConfigured } from "@/lib/clerk";
 import { findContentType } from "@/lib/subjectContent";
 import { getPastPapers } from "@/lib/paperCatalog";
@@ -53,7 +54,7 @@ import {
 import { toPublicMastery } from "@/lib/mastery";
 import { getMembershipStatus } from "@/lib/membership.server";
 import { flattenSubtopics, noteIndicesForChoice, revisionReaderData } from "@/lib/revisionNotes";
-import { currentUser } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
 import { getCourseOverview } from "@/lib/courseOverview";
@@ -100,7 +101,7 @@ export default async function SubjectContentPage({
   params, searchParams,
 }: {
   params: Promise<PageParams>;
-  searchParams: Promise<{ print?: string | string[]; variant?: string | string[]; focusPaper?: string | string[] }>;
+  searchParams: Promise<{ print?: string | string[]; variant?: string | string[]; focusPaper?: string | string[]; myRoute?: string | string[] }>;
 }) {
   const { level, subject, board, content } = await params;
   const resolved = resolveParams(await params);
@@ -115,6 +116,9 @@ export default async function SubjectContentPage({
   const displayedArchive = isPastPapers ? await getDisplayPastPapers(level, subject, board) : null;
   const shareTarget = isPastPapers ? (await searchParams).focusPaper : undefined;
   const initialSharedPaper = typeof shareTarget === "string" && shareTarget.length <= 1300 ? shareTarget : null;
+  const examRouteAvailable = isPastPapers && supportsExamRouteArchive(studySubject.path);
+  const examRouteOwner = examRouteAvailable && isClerkConfigured ? (await auth()).userId ?? "visitor" : "visitor";
+  const initialExamRoute = examRouteAvailable && (await searchParams).myRoute === "1";
   const displayLabel = isPastPapers && level === "ap" ? "Released assessment materials"
     : seededArchive && seededArchive.papers.length === 0 ? "Assessment resources"
     : contentType.label;
@@ -312,6 +316,8 @@ export default async function SubjectContentPage({
                 examDeskEnabled={isClerkConfigured}
                 studySubject={studySubject}
                 initialSharedPaper={initialSharedPaper}
+                examRouteOwner={examRouteOwner}
+                initialExamRoute={initialExamRoute}
               />
             </div>
             <ReportResource target={{ level, subject, board, section: contentType.slug }} />

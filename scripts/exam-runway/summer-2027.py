@@ -113,6 +113,17 @@ for level,code,label in options:
  if len(found)!=1:raise ValueError(code)
  day,month,session=found.pop()
  out.append(dict(id=f"board-2027-summer-ocr-al-{code.lower()}",title=f"Further Mathematics B (MEI) · {label}",date=dt.date(2027,5 if month=="May" else 6,int(day)).isoformat(),session=session.upper(),subjectPath=f"/{level}/further-mathematics/ocr-b",codes=[code],source="ocr-al",optional=True))
+# AQA 8145 has four independent choices but two common fixed sessions.
+# Only the publisher's aggregate two-hour rows count as exams, not the
+# one-hour lines for individual choices, which sit within those same slots.
+aqa_gcse=(SOURCE_DIR/"aqa-gcse.txt").read_text()
+for n,label in [(1,"Understanding the modern world"),(2,"Shaping the nation")]:
+ found=set(re.findall(r"(?m)^\s*"+re.escape(label)+r"[^\n]+?\b2h\s+(\d{1,2})\s+(May|June)\s+2027\s+(am|pm)[ \t]*$",aqa_gcse))
+ if len(found)!=1:raise ValueError("AQA 8145 aggregate timetable row "+str(n))
+ day,month,session=found.pop()
+ out.append(dict(id=f"board-2027-summer-aqa-gcse-8145-{n}",title=f"History · Paper {n}: {label}",
+  date=dt.date(2027,5 if month=="May" else 6,int(day)).isoformat(),session=session.upper(),
+  subjectPath="/gcse/history/aqa",codes=[f"8145/{n}"],source="aqa-gcse"))
 print('{"sources":'+json.dumps(SOURCES)+',"exams":[')
 print(",\n".join(json.dumps(row,ensure_ascii=False,separators=(",",":")) for row in out))
 print("]}")

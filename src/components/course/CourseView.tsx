@@ -1,17 +1,18 @@
 "use client";
 
-import { ArrowLeft, BookOpen, ChevronDown, Download, ExternalLink, FileText, PlayCircle } from "lucide-react";
+import { ArrowLeft, BookOpen, CalendarPlus, ChevronDown, Download, ExternalLink, FileText, PlayCircle } from "lucide-react";
 import Link from "next/link";
 import { MathText } from "@/components/shared/MathText";
 import { CourseRichContent } from "@/components/shared/CourseRichContent";
 import { courseRichTextPlain, type CourseRichText } from "@/lib/courseRichText";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { courseResourcePresentation, flattenCourseLessons, toEmbedUrl, type Course, type CourseResource } from "@/lib/course";
+import { courseResourcePresentation, flattenCourseLessons, toEmbedUrl, type Course, type CourseResource, type CourseSubtopic, type CourseTopic } from "@/lib/course";
 import type { CourseSyllabus, CourseSyllabusTopic } from "@/lib/courseTemplate";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { TopicPracticePdfReader } from "@/components/topical/TopicPracticePdfReader";
 import { useStudyItem } from "@/components/study/useStudyItem";
+import { coursePlanRequestKey, parseCoursePlanRequest, type CoursePlanUnit } from "@/lib/coursePlan";
 
 const panel = "rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]";
 const action = "inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -82,6 +83,7 @@ export function CourseView({
   course: Course; locked?: boolean; subjectName: string; boardName: string;
   studySubject?: StudySubject; specificationPdf?: string; syllabus?: CourseSyllabus; courseTitle?: string; showRecordingStatus?: boolean;
 }) {
+  const [planError,setPlanError]=useState("");
   const flat = useMemo(() => flattenCourseLessons(course), [course]);
   const chapters = useMemo(() => course.topics.flatMap(topic =>
     topic.subtopics.map(chapter => ({topic, chapter, itemId: `chapter:${topic.id}:${chapter.id}`}))), [course]);
@@ -107,6 +109,33 @@ export function CourseView({
   const treeButton = "flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-accent";
   const activeClass = " bg-accent/10 text-accent";
   const chapterPath = studySubject?.path;
+
+  function addToPlan(topic:CourseTopic,chapter?:CourseSubtopic) {
+    if(!studySubject)return;
+    const chapterItem=(part:CourseSubtopic)=>`chapter:${topic.id}:${part.id}`;
+    const units:CoursePlanUnit[]=chapter
+      ? chapter.lessons.length ? chapter.lessons.map(lesson=>({key:`lesson:${topic.id}:${chapter.id}:${lesson.id}`,title:lesson.title,item:lesson.id}))
+        : syllabus?.[chapter.id]?.length ? syllabus[chapter.id].map((part,index)=>({key:`topic:${topic.id}:${chapter.id}:${index}`,title:part.title,item:chapterItem(chapter)}))
+          : [{key:chapterItem(chapter),title:chapter.title,item:chapterItem(chapter)}]
+      : topic.subtopics.map(part=>({key:chapterItem(part),title:part.title,item:chapterItem(part)}));
+    const title=chapter?`${topic.title} · ${chapter.title}`:topic.title;
+    try {
+      const payload=parseCoursePlanRequest(JSON.stringify({course:studySubject,title,units}));
+      if(!payload)throw new Error("Invalid plan request");
+      const id=crypto.randomUUID();
+      const oldest=Object.keys(sessionStorage).filter(key=>key.startsWith("elevateu:course-plan-request:v1:"));
+      oldest.slice(0,Math.max(0,oldest.length-11)).forEach(key=>sessionStorage.removeItem(key));
+      sessionStorage.setItem(coursePlanRequestKey(id),JSON.stringify(payload));
+      setPlanError("");
+      window.location.assign("/hub?view=plan&coursePlan="+id+"#course-plan-draft");
+    }catch{setPlanError("Couldn’t open this preview. Check that browser storage is allowed.");}
+  }
+  function planButton(topic:CourseTopic,chapter?:CourseSubtopic){
+    return studySubject && <button type="button" className={action+" shrink-0"} onClick={()=>addToPlan(topic,chapter)}
+      aria-label={"Add "+(chapter?"chapter":"section")+" to My Plan: "+(chapter?.title??topic.title)}>
+      <CalendarPlus className="size-4 shrink-0" aria-hidden/>Add to My Plan
+    </button>;
+  }
 
   function expand(id: string, defaultValue: boolean) {
     setOpen(prev=>({...prev,[id]:!(prev[id] ?? defaultValue)}));
@@ -137,6 +166,7 @@ export function CourseView({
   return (
     <div className="mt-6 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,30%)]">
       <div id="course-main" className="min-w-0 lg:col-start-1 lg:row-start-1" aria-live="polite">
+        {planError && <p role="status" className="mb-3 text-sm text-secondary">{planError}</p>}
         {current ? <>
           <button type="button" className={action+" mb-4"} onClick={()=>selectChapter(current.topic.id,current.subtopic.id)}>
             <ArrowLeft aria-hidden="true" className="size-4 shrink-0"/>Back to chapter
@@ -159,6 +189,7 @@ export function CourseView({
         </> : selectedChapter ? <section className={panel+" p-5 sm:p-7"}>
           <p className={sectionLabel}>{selectedChapter.topic.title}</p>
           <h2 ref={contentHeading} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent"><MathText text={selectedChapter.chapter.title}/></h2>
+          <div className="mt-3 flex flex-wrap gap-2">{planButton(selectedChapter.topic,selectedChapter.chapter)}</div>
           <Objectives doc={selectedChapter.chapter.richObjectives}/>
           {selectedChapter.chapter.lessons.length > 0 ? <>
             <h3 className="mt-5 text-sm font-semibold">Lessons</h3>
@@ -199,13 +230,15 @@ export function CourseView({
                       {count>0 && <span className="shrink-0 text-xs font-medium text-secondary">{count} {count===1?"lesson":"lessons"}</span>}
                       <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-secondary group-open:rotate-180"/>
                     </summary>
+                    <div className="flex flex-wrap justify-end px-3.5 pb-2">{planButton(topic)}</div>
                     <ol aria-label={topic.title+" chapters"} className="divide-y divide-[var(--surface-border)] border-t border-[var(--surface-border)] px-3.5">
-                      {topic.subtopics.map(chapter=><li key={chapter.id}>
-                        <button type="button" aria-controls="course-main" className="flex min-h-11 w-full items-center gap-3 py-2 text-left text-sm text-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+                      {topic.subtopics.map(chapter=><li key={chapter.id} className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-0 py-1">
+                        <button type="button" aria-controls="course-main" className="flex min-h-11 min-w-0 grow items-center gap-3 py-2 text-left text-sm text-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
                           onClick={()=>selectChapter(topic.id,chapter.id)}>
                           <span className="min-w-0 flex-1 break-words"><MathText text={chapter.title}/></span>
                           {chapter.lessons.length > 0 && <span className="shrink-0 text-xs">{chapter.lessons.length} {chapter.lessons.length===1?"lesson":"lessons"}</span>}
                         </button>
+                        {planButton(topic,chapter)}
                       </li>)}
                     </ol>
                   </details>

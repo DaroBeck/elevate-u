@@ -77,6 +77,7 @@ export default async function ResourceCoveragePage({searchParams}:{searchParams:
         <p className="text-xs font-semibold uppercase tracking-wider text-brain">Staff tools</p>
         <h1 className="mt-1 text-3xl font-extrabold">Resource coverage</h1>
         <p className="mt-2 max-w-3xl text-sm text-secondary">See what ElevateU links for {rows.length} core GCSE, IGCSE and A Level courses. This is an editorial shortlist, not a traffic ranking.</p>
+        <Link className={linkStyle + " mt-2 text-sm"} href={coveragePath + "/catalogue"}>Browse coverage for every course</Link>
       </header>
       <p className={panel + " text-sm text-secondary"}>Recent means {year-2} onward. Checks exclude specimens, legacy and modified papers. Only explicitly verified releases can be flagged as an unlisted sitting; catalogue presence is not proof a link works. A course page instead of a direct PDF may be intentional.</p>
       <form action={coveragePath} className="flex flex-wrap items-end gap-3">

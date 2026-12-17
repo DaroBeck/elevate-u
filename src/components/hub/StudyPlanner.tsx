@@ -7,6 +7,8 @@ import { useCallback, useEffect, useId, useState, useSyncExternalStore, type For
 import { busyWeekSlots } from "@/lib/hubWeek";
 import { slotsOverlap } from "@/lib/revisionGuide";
 import { allowedSlot, defaultAvailability, realisticPlan, validTime, type Availability, type Suggestion, type PlanExam } from "@/lib/realisticPlan";
+import { canAcceptCoursePlan, type CoursePlanRequest, type CoursePlanSuggestion } from "@/lib/coursePlan";
+import { CoursePlanPreview } from "./CoursePlanPreview";
 import { readPlanPreferences, writePlanPreferences } from "./PlanPreferences";
 import { calendarDays, dateKey, dayAt, googleCalendarUrl, parsePlanner, studyCalendarFile, type PlannerEntry, type PlannerSubject } from "@/lib/studyPlanner";
 
@@ -52,7 +54,8 @@ const control="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-
 const primary="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-accent px-3 text-sm font-semibold text-white hover:bg-accent/90";
 const input="block w-full min-w-0 rounded-xl border border-[var(--surface-border-strong)] bg-[var(--surface)] px-3 py-2 text-base text-foreground";
 function format(value:string, opts:Intl.DateTimeFormatOptions) {
-  return dayAt(value).toLocaleDateString("en-GB",opts);
+  // Node and browser ICU releases disagree about the weekday comma in en-GB.
+  return new Intl.DateTimeFormat("en-GB",opts).formatToParts(dayAt(value)).map(part=>part.type==="literal"?part.value.replaceAll(",",""):part.value).join("");
 }
 function download(entries:PlannerEntry[],subjects:PlannerSubject[],name:string) {
   const blob = new Blob([studyCalendarFile(entries,subjects)], {type:"text/calendar;charset=utf-8"});
@@ -65,7 +68,7 @@ function download(entries:PlannerEntry[],subjects:PlannerSubject[],name:string) 
   anchor.remove();
   window.setTimeout(()=>URL.revokeObjectURL(href),1000);
 }
-export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,onToggleBusy,pausedPaths=[],examDates=[],runway=[],calendarExport}:{userId:string;subjects?:PlannerSubject[];initialDay?:string;todayIso?:string;busy?:boolean;onToggleBusy?:()=>void;pausedPaths?:readonly string[];examDates?:readonly string[];runway?:readonly PlanExam[];calendarExport?:React.ReactNode}) {
+export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,initialDay,todayIso,busy=false,onToggleBusy,pausedPaths=[],examDates=[],runway=[],calendarExport,coursePlan,coursePlanningRunway=runway}:{userId:string;subjects?:PlannerSubject[];savedSubjects?:PlannerSubject[];initialDay?:string;todayIso?:string;busy?:boolean;onToggleBusy?:()=>void;pausedPaths?:readonly string[];examDates?:readonly string[];runway?:readonly PlanExam[];calendarExport?:React.ReactNode;coursePlan?:CoursePlanRequest;coursePlanningRunway?:readonly PlanExam[]}) {
   const reviewKey=storageKey(userId)+":auto-review";
   const readReview=useCallback(()=>{
     try{return localStorage.getItem(reviewKey)!=="off";}catch{return true;}
@@ -166,7 +169,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
       : status==="done" ? "Session marked done." : status==="skipped" ? "Session skipped. Nothing was moved to another day." : "Session reopened.";
     persist(review?.status==="added"?[...updated,review.entry]:updated,message);
   }
-  const planSubjects=subjects.filter(s=>!pausedPaths.includes(s.key));
+  const planSubjects=savedSubjects.filter(s=>!pausedPaths.includes(s.key));
   const weeklyMinutes=busy?Math.min(15,weekMinutes):weekMinutes;
   function previewWeek(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -216,6 +219,16 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
       setWeekNotice(additions.length===1?"Session added. You can edit or remove it from your planner.":`${additions.length} sessions added. You can edit or remove each one from your planner.`);
     }
   }
+  function acceptCoursePreview(chosen:readonly CoursePlanSuggestion[],duration:number,limit:number) {
+    if(!coursePlan)return false;
+    const now=Date.now(), existing=snapshot(storageKey(userId)), prefs=readPlanPreferences(userId);
+    if(!canAcceptCoursePlan({request:coursePlan,existing,exams:coursePlanningRunway,now,availability:prefs.availability,busy,pausedPaths,duration,limit,adjustment:prefs.adjustment},chosen))return false;
+    const additions=chosen.map(({date,time,duration,title,subjectKey,planKey,sourceHref})=>({id:crypto.randomUUID(),date,time,duration,title,subjectKey,planKey,sourceHref}));
+    if(!persist([...existing,...additions],additions.length===1?"Study session added.":`${additions.length} study sessions added.`))return false;
+    if(prefs.adjustment)writePlanPreferences(userId,{availability:prefs.availability});
+    setView("month");setMonth(additions[0].date.slice(0,7));setSelected(additions[0].date);
+    return true;
+  }
   return <section aria-labelledby={heading} className="space-y-4">
     <div className={frame+" flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5"}>
       <div>
@@ -230,6 +243,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
       </div>
       <p className="basis-full text-xs text-secondary">Saved in this browser. Google Calendar links and .ics files for Apple Calendar make copies, not a live sync.</p>
     </div>
+    {coursePlan && <CoursePlanPreview request={coursePlan} userId={userId} entries={entries} runway={coursePlanningRunway} busy={busy} pausedPaths={pausedPaths} accept={acceptCoursePreview}/>}
     {calendarExport}
     <section className={frame+" space-y-3 p-4 sm:p-5"} aria-label="Spaced review">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -248,7 +262,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
       <summary className="flex min-h-12 cursor-pointer items-center gap-2 py-3 text-sm font-bold"><Sparkles size={17} className="text-accent" aria-hidden /> Build my revision week <ChevronRight size={16} className="ml-auto text-accent" aria-hidden /></summary>
       <div className="space-y-3 pb-4">
         <p className="text-sm text-secondary">{busy ? "Keep this week to two planned sessions. Suggestions are 15 minutes or less, stop on Sunday and skip subjects you’ve paused." : "Spread revision across your saved subjects over the next seven days. The draft checks your saved planner and avoids exam days in Exam Runway. It does not read your external calendars."}</p>
-        {subjects.length ? <>
+        {savedSubjects.length ? <>
           <form onSubmit={previewWeek} className="space-y-3">
             <div className="grid gap-2 sm:grid-cols-2">
               {(["school","weekend"] as const).map(kind=>{
@@ -351,6 +365,7 @@ export function StudyPlanner({userId,subjects=[],initialDay,todayIso,busy=false,
               <div className="flex min-w-0 items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h4 className="break-words font-semibold">{entry.title}</h4>
+                  {entry.sourceHref&&<Link href={entry.sourceHref} className="hub-link mt-1 text-xs">Open course topic</Link>}
                   {entry.reviewStage!==undefined&&<p className="text-xs font-medium text-accent">Spaced review · Try from memory first</p>}
                   <p className="text-xs text-secondary">{entry.status==="done"?"Done":entry.status==="skipped"?"Skipped":entry.status==="moved"?"Moved":"Planned"}{entry.movedFrom ? " · moved from "+format(entry.movedFrom,{day:"numeric",month:"short"}) : ""}</p>
                   <p className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-secondary"><Clock3 size={13} aria-hidden />{view==="agenda"&&format(entry.date,{day:"numeric",month:"short"})+" · "}{entry.time} · {entry.duration} min{subject&&" · "+subject}</p>

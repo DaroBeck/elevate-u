@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Pencil, Plus, X } from "lucide-react";
 import { useCallback, useState, useSyncExternalStore, type FormEvent } from "react";
 import data from "@/lib/examRunway2027.json";
+import { applyExamRoutesToRunway, examRoutePaperCodes, meiCodes, type ExamRoutes } from "@/lib/myExamRoute";
+import { useExamRoutes } from "@/lib/myExamRouteBrowser";
 import { cleanExam, emptyRunway, examDaysLeft, examPrep, finalWeek, mergeRunway, nominalBoardTime, parseRunway, personalTimingChanged, restoreBoardExam, runwayOrigin, type BoardExam, type Exam, type Runway } from "@/lib/examRunway";
 import { dayAt } from "@/lib/studyPlanner";
 import { slotsOverlap } from "@/lib/revisionGuide";
@@ -51,14 +53,19 @@ function dateAndTime({exam,official}:Matched) {
   if(official&&exam.date===official.date)return `${headingDate(exam.date)} · ${nominalBoardTime(official)} UK (${official.session}, published start)`;
   return `${headingDate(exam.date)} · Time not set`;
 }
-function matching(state:Runway, subjects:readonly StudySubject[]) { return mergeRunway(state,rows,subjects.map(s=>s.path)); }
+function matching(state:Runway, subjects:readonly StudySubject[], preferences:ExamRoutes) {
+  const paths=subjects.map(s=>s.path);
+  return mergeRunway(applyExamRoutesToRunway(state,rows,preferences,paths),rows,paths);
+}
 export function useQuickRunway(userId:string, subjects:readonly StudySubject[]) {
   const state=useRunway(userId);
-  return {runway:matching(state,subjects),confidence:state.confidence};
+  const preferences=useExamRoutes(userId);
+  return {runway:matching(state,subjects,preferences),confidence:state.confidence};
 }
 export function RunwayTeaser({userId,subjects,today}:{userId:string;subjects:readonly StudySubject[];today:string}) {
   const state=useRunway(userId);
-  const next=matching(state,subjects).find(r=>r.exam.date>=today);
+  const preferences=useExamRoutes(userId);
+  const next=matching(state,subjects,preferences).find(r=>r.exam.date>=today);
   return <Link className="hub-shortcut" href="/hub?view=exams">
     <CalendarDays className="size-5 shrink-0 text-accent" aria-hidden="true" />
     <span className="min-w-0 flex-1">
@@ -70,6 +77,7 @@ export function RunwayTeaser({userId,subjects,today}:{userId:string;subjects:rea
 }
 export function ExamRunway({userId,subjects,today,now,calendarExport}:{userId:string;subjects:readonly StudySubject[];today:string;now:number;calendarExport?:React.ReactNode}) {
   const state=useRunway(userId);
+  const preferences=useExamRoutes(userId);
   const planner=usePlannerEntries(userId);
   const [draft,setDraft]=useState<Exam|null>(null);
   const [draftOfficial,setDraftOfficial]=useState(false);
@@ -77,10 +85,11 @@ export function ExamRunway({userId,subjects,today,now,calendarExport}:{userId:st
   const [editingPlan,setEditingPlan]=useState<string>();
   const [prepTime,setPrepTime]=useState("17:00");
   const paths=new Set(subjects.map(s=>s.path));
-  const exams=matching(state,subjects);
+  const routedPaths=subjects.filter(s=>Object.hasOwn(meiCodes,s.path)&&examRoutePaperCodes(s.path,preferences[s.path]));
+  const exams=matching(state,subjects,preferences);
   const upcoming=exams.filter(r=>r.exam.date>=today), earlier=exams.filter(r=>r.exam.date<today);
   const available=rows.filter(r=>r.date>=today&&paths.has(r.subjectPath));
-  const optional=available.filter(r=>r.optional);
+  const optional=available.filter(r=>r.optional&&!routedPaths.some(s=>s.path===r.subjectPath));
   const unmatched=subjects.filter(s=>!available.some(row=>row.subjectPath===s.path));
   const hiddenCount=available.filter(r=>state.hidden.includes(r.id)).length;
   const next=upcoming[0];
@@ -187,6 +196,10 @@ export function ExamRunway({userId,subjects,today,now,calendarExport}:{userId:st
     <header className="hub-hero">
       <p className="text-xs font-bold uppercase tracking-wider text-brain">Your exam timetable</p>
       <h2 className="mt-1 text-3xl font-extrabold">Exam Runway</h2>
+      {state.auto && routedPaths.length>0 && <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 rounded-xl border border-[var(--surface-border)] p-3 text-sm">
+        <span className="font-semibold">Using your saved exam routes:</span>
+        {routedPaths.map(subject=><Link key={subject.path} href={subject.path+"/my-exam-route"} className="text-accent underline">{subject.name}</Link>)}
+      </div>}
       {state.auto && optionalSubjects.length>0 && <section aria-labelledby="runway-optional" className="mt-3 rounded-xl border border-[var(--surface-border)] bg-primary-light p-3">
         <h3 id="runway-optional" className="text-sm font-bold">Choose your optional papers</h3>
         <p className="mt-1 text-xs text-secondary">Check the modules on your school timetable. Until selected, optional papers won’t appear in your countdown or calendar. Compulsory papers stay included.</p>
