@@ -1,3 +1,4 @@
+import { fsmqLessonsByChapter } from "./fsmqCourseLessons";
 import { practiceDocumentHref as worksheet } from "./topicPracticeDocuments";
 import type { Course, CourseSubtopic, CourseTopic } from "./course";
 
@@ -5,7 +6,7 @@ export const fsmqFullCourseKey = "level-3/additional-maths/ocr";
 export const ocrFsmqSpecificationPdf = "https://www.ocr.org.uk/Images/457916-specification-from-2018-.pdf";
 
 const chapter = (n: number, title: string, objectives: string[]): CourseSubtopic => ({
-  id: `fsmq-chapter-${n}`, title: `${n} - ${title}`, objectives, lessons: [],
+  id: `fsmq-chapter-${n}`, title: `${n} - ${title}`, objectives, lessons: fsmqLessonsByChapter[n] ?? [],
 });
 const section = (n: number, title: string, subtopics: CourseSubtopic[]): CourseTopic => ({
   id: `fsmq-section-${n}`, title: `${n} - ${title}`, subtopics,
@@ -50,8 +51,8 @@ algebraicManipulation.lessons = [
   },
 ];
 
-const previewCourse: Course = {
-  description: "Welcome to OCR Level 3 FSMQ Additional Maths (6993). This course builds on Higher GCSE Mathematics and gives you a first look at the methods you’ll use in AS and A Level Maths. Start with algebraic manipulation, then work through geometry, trigonometry, counting, numerical techniques and calculus. Use the lesson objectives to check what you should be able to do, then try the worksheet and exam-style questions before opening the worked solutions.",
+const publishedCourse: Course = {
+  description: "OCR Level 3 FSMQ Additional Maths (6993) builds on Higher GCSE Mathematics and introduces techniques used in AS and A Level Maths. Use the scheme of work to study in order or jump to a chapter you want to practise.",
   topics: [
     section(1, "Algebraic Manipulation", [
       algebraicManipulation,
@@ -84,23 +85,12 @@ const previewCourse: Course = {
   ],
 };
 
-export function isFsmqFullCoursePreview(courseKey: string, vercelEnv = process.env.VERCEL_ENV, nodeEnv = process.env.NODE_ENV) {
-  return courseKey === fsmqFullCourseKey && vercelEnv !== "production" &&
-    (vercelEnv === "preview" || nodeEnv === "development");
+export function getPublishedFsmqCourse(courseKey: string): Course | undefined {
+  return courseKey === fsmqFullCourseKey ? publishedCourse : undefined;
 }
 
-export function getFsmqFullCoursePreview(courseKey: string) {
-  return isFsmqFullCoursePreview(courseKey) ? previewCourse : undefined;
-}
-
-// Import only the user-authored plan and learning objectives. Demo attachment
-// routes are deliberately ephemeral and must never be persisted into live data.
+// Copy the built-in curriculum into an editable staff draft. Importing never publishes it.
 export function getFsmqCourseStarter(courseKey: string): Course | undefined {
-  if (courseKey !== fsmqFullCourseKey) return;
-  return {
-    ...previewCourse,
-    topics: previewCourse.topics.map(topic => ({...topic, subtopics: topic.subtopics.map(chapter => ({
-      ...chapter, lessons: chapter.lessons.map(lesson => ({ ...lesson, resources: [] })),
-    }))})),
-  };
+  const course = getPublishedFsmqCourse(courseKey);
+  return course && structuredClone(course);
 }

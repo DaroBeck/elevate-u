@@ -3,7 +3,9 @@ import test from "node:test";
 import { courseTarget, validCourseDraft } from "../src/lib/courseEditorial";
 import { courseForViewer, courseResourcePresentation, flattenCourseLessons, isCourseAttachmentUrl, parseCourse, toEmbedUrl, parseCourseTopics } from "../src/lib/course";
 
-import { fsmqFullCourseKey, getFsmqCourseStarter, isFsmqFullCoursePreview } from "../src/lib/fsmqFullCoursePreview";
+import { getFsmqPractice } from "../src/lib/topicPracticeFsmq";
+import { isPracticeKind } from "../src/lib/topicPracticeDocuments";
+import { fsmqFullCourseKey, getFsmqCourseStarter, getPublishedFsmqCourse } from "../src/lib/fsmqFullCoursePreview";
 const course = [{ id: "chapter", title: "Getting started", subtopics: [{id: "section", title: "The idea", lessons: [{id: "lesson", title: "A worked example", videoUrl: "https://youtu.be/bu6f8t-8NBA", resources: [{label: "Download worksheet", url: "https://elevate-u-one.vercel.app/worksheet.pdf"}]}]}]}];
 
 test("only exact catalogue course targets are allowed", () => {
@@ -39,17 +41,28 @@ test("keep authored course descriptions and objectives, including legacy flat le
   assert.equal(validCourseDraft([{...raw.topics[0],subtopics:[{...raw.topics[0].subtopics[0],objectives:[{html:"invalid"}]}]}]),false);
 });
 
-test("FSMQ deliberately demos only two lessons and supplies an editable starter without preview links", () => {
-  assert.equal(isFsmqFullCoursePreview(fsmqFullCourseKey,"preview","production"),true);
-  assert.equal(isFsmqFullCoursePreview(fsmqFullCourseKey,"production","development"),false);
-  assert.equal(isFsmqFullCoursePreview(fsmqFullCourseKey,undefined,"production"),false);
-  assert.equal(isFsmqFullCoursePreview("gcse/biology/aqa","preview","production"),false);
+test("the published FSMQ outline contains all 36 lessons and remains editable", () => {
+  assert.equal(getPublishedFsmqCourse("gcse/biology/aqa"),undefined);
+  const published=getPublishedFsmqCourse(fsmqFullCourseKey)!;
   const starter = getFsmqCourseStarter(fsmqFullCourseKey)!;
+  assert.deepEqual(starter,published);
+  assert.notEqual(starter.topics,published.topics);
   assert.deepEqual(starter.topics.map(t=>t.subtopics.length),[4,3,2,2,2,3]);
-  assert.deepEqual(starter.topics[2].subtopics.map(chapter=>chapter.title),["8 - Trigonometric Functions","9 - Applications of Trigonometry"]);
-  const lessons=flattenCourseLessons(starter);
-  assert.deepEqual(lessons.map(row=>row.lesson.title),["1 - Simplifying Algebraic Fractions","2 - Surds, Indices & Square Roots"]);
-  assert.ok(lessons.every(row=>row.subtopic===starter.topics[0].subtopics[0] && row.lesson.resources.length===0));
+  assert.deepEqual(starter.topics.flatMap(t=>t.subtopics).map(c=>c.lessons.length),[2,2,2,1,2,2,3,3,2,3,3,3,2,2,2,2]);
+  const lessons=flattenCourseLessons(published);
+  assert.equal(lessons.length,36);
+  assert.equal(new Set(lessons.map(row=>row.lesson.id)).size,36);
+  assert.ok(lessons.every(({lesson})=>lesson.objectives?.every(Boolean) && !lesson.videoUrl));
+  assert.equal(lessons[0].lesson.id,"fsmq-algebraic-fractions");
+  assert.ok(lessons[1].lesson.title.includes("Surds"));
+  assert.ok(lessons.find(({lesson})=>lesson.title.includes("Identities"))?.lesson.objectives?.some(o=>o.includes("sin² θ + cos² θ = 1")));
+  assert.ok(lessons.find(({lesson})=>lesson.title.includes("Linear Form"))?.lesson.objectives?.some(o=>o.includes("y = kaˣ") && o.includes("y = kxⁿ")));
+  for (const {lesson} of lessons) for (const resource of lesson.resources) {
+    if (!resource.url.startsWith("/api/topic-practice/fsmq/")) continue;
+    const [, , , , key, kind] = resource.url.split("/");
+    assert.ok(getFsmqPractice(key),key);
+    assert.ok(isPracticeKind(kind),kind);
+  }
   assert.equal(validCourseDraft(starter.topics),true);
 });
 
@@ -77,7 +90,6 @@ test("the student payload removes legacy video downloads before crossing the ser
   ]}]}]};
   const lessons=flattenCourseLessons(courseForViewer(course)).map(entry=>entry.lesson);
   assert.equal(lessons[0].videoUrl,undefined);
-  assert.deepEqual(lessons[0].resources,[{label:"Worksheet",url:"/worksheet.pdf"}]);
+  assert.deepEqual(lessons[0].resources,[{label:"Demo",url:demo},{label:"Worksheet",url:"/worksheet.pdf"}]);
   assert.equal(lessons[1].videoUrl,"https://player.vimeo.com/video/123?h=abc123");
-  assert.equal(flattenCourseLessons(courseForViewer(course,true))[0].lesson.resources[0].url,demo);
 });

@@ -318,8 +318,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} whole={whole} filterInfo={filterInfo} topics={paperTopics} fixed={paperSet}
       practise={(chosen, minutes) => start(chosen, minutes ?? false)} />}
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
-      <span>{pictured ? `Questions © ${copyrightHolder(rows[0]?.boardName) ?? "the exam board"}, from published past papers · Topics and difficulty are ElevateU’s own tagging`
-        : rows.some(q=>q.indexingStage) ? "Official past-paper references · Topic tags are still being verified" : "AQA Cell biology pilot · June 2022 and 2023"} · Scores saved in this browser</span>
+      <span>{pictured ? `Past-paper questions © ${copyrightHolder(rows[0]?.boardName) ?? "the exam board"}`
+        : rows.some(q=>q.indexingStage) ? "Some topics are still being checked" : "AQA Cell Biology · June 2022 and June 2023"} · Scores saved in this browser</span>
       <Link className="text-accent hover:underline" href={`${subjectPath}/past-papers`}>View whole past papers →</Link>
     </div>
     {status && <p className="text-sm text-accent" role="status">{status}</p>}
@@ -378,7 +378,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         return <article id={questionId(q.id)} key={q.id}
           className="grid scroll-mt-24 gap-3 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[9rem_minmax(0,1fr)_15rem]">
           <aside aria-label={`Topics for question ${number}`} className="flex min-w-0 flex-wrap gap-x-4 gap-y-2 sm:flex-col sm:items-start">
-            {!details.length && <span className="text-xs text-secondary">Topic not tagged yet</span>}
+            {!details.length && <span className="text-xs text-secondary">Topic not assigned</span>}
             {details.map(tag => <div key={tag.code} className="min-w-0">
               <p className={styles.topicPath}>{tag.parent}</p>
               <button type="button" className="min-h-9 text-left text-sm font-medium text-accent underline-offset-4 hover:underline aria-pressed:underline"
@@ -392,7 +392,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               <h3 className="text-lg font-semibold">Q{number}</h3>
               <span className="text-sm text-secondary">{sourceLabel(q)}</span>
               <span className="text-sm font-medium">· {plural(marks, "mark")}</span>
-              {!isWhole && q.difficulty && <span title="ElevateU’s estimate" className="inline-flex items-center gap-1.5 text-sm text-secondary">
+              {!isWhole && q.difficulty && <span title="Estimated difficulty" className="inline-flex items-center gap-1.5 text-sm text-secondary">
                 · {bars !== undefined && <Bars n={bars} />}{bankDifficultyLabels[q.difficulty]}</span>}
               {!isWhole && q.skills.map(s => <span key={s} className="rounded-full border border-[var(--surface-border)] px-2 py-0.5 text-xs text-secondary">{skills[s] ?? s}</span>)}
             </header>

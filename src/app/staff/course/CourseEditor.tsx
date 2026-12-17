@@ -127,8 +127,8 @@ export function CourseEditor({
           setDescription(starter.description ?? "");
           setSelectedId(starter.topics[0]?.subtopics[0]?.lessons[0]?.id ?? null);
           setReviewed(false);
-          setSyncMsg("Loaded the 16-chapter FSMQ plan into your draft. No resources or videos were published.");
-        }}>Load FSMQ starter outline</button>}
+          setSyncMsg("Loaded the FSMQ course into your draft. Review it before publishing.");
+        }}>Load the FSMQ course</button>}
         {syncMsg && <span className="text-xs text-secondary">{syncMsg}</span>}
       </div>
 

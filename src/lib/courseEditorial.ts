@@ -1,5 +1,5 @@
 import { examBoardsFor, levelLabels, resolveSubjectForLevel, type Level } from "./subjects";
-import { courseResourceKinds, isCourseAttachmentUrl, isCourseDemoResourceUrl, toEmbedUrl, type CourseTopic } from "./course";
+import { courseResourceKinds, isCourseAttachmentUrl, toEmbedUrl, type CourseTopic } from "./course";
 
 export function courseTarget(level: string, subjectSlug: string, boardCode: string) {
   if (!Object.hasOwn(levelLabels, level) || ![level, subjectSlug, boardCode].every(x => /^[a-z0-9][a-z0-9-]{0,99}$/.test(x))) return null;
@@ -24,5 +24,5 @@ export function validCourseDraft(value: unknown): value is CourseTopic[] {
     node(s) && objectives(s.objectives) && list(s.lessons, 100) && s.lessons.every(l => node(l) && l.id !== "course-description" && objectives(l.objectives) &&
       (l.videoUrl === undefined || (typeof l.videoUrl === "string" && l.videoUrl.length <= 2048 && !!toEmbedUrl(l.videoUrl))) &&
       (l.description === undefined || (typeof l.description === "string" && l.description.length < 8000)) &&
-      list(l.resources, 40) && l.resources.every(r => object(r) && title(r.label) && (r.kind === undefined || courseResourceKinds.some(kind => kind === r.kind)) && isCourseAttachmentUrl(r.url) && !isCourseDemoResourceUrl(r.url)))));
+      list(l.resources, 40) && l.resources.every(r => object(r) && title(r.label) && (r.kind === undefined || courseResourceKinds.some(kind => kind === r.kind)) && isCourseAttachmentUrl(r.url)))));
 }

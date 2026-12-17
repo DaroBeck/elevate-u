@@ -44,12 +44,12 @@ const slides: Readonly<Record<string,Deck>> = {
   },
 };
 
-export function fsmqSlidesAllowed(env: { VERCEL_ENV?: string; NODE_ENV?: string }) {
-  return env.VERCEL_ENV === "preview" || (!env.VERCEL_ENV && env.NODE_ENV === "development");
+export function isPublishedFsmqSlide(key:string) {
+  return Object.hasOwn(slides,key);
 }
 
 export async function renderFsmqLessonSlides(key:string,logoBytes:Uint8Array) {
-  if (!Object.hasOwn(slides,key)) return null;
+  if (!isPublishedFsmqSlide(key)) return null;
   const deck=slides[key];
   const pdf=await PDFDocument.create();
   pdf.setTitle(deck.title+" – ElevateU teaching slides");
@@ -76,7 +76,7 @@ export async function renderFsmqLessonSlides(key:string,logoBytes:Uint8Array) {
       y-=16;
     }
     p.drawLine({start:{x:38,y:50},end:{x:802,y:50},color:rgb(.78,.80,.87),thickness:1});
-    p.drawText("© ElevateU 2026  •  Original teaching material  •  Preview",{x:38,y:29,size:10,font:regular,color:grey});
+    p.drawText("© ElevateU 2026  •  Original teaching material",{x:38,y:29,size:10,font:regular,color:grey});
     p.drawText(`${i+1} / ${deck.slides.length}`,{x:770,y:29,size:10,font:bold,color:grey});
   }
   return pdf.save();

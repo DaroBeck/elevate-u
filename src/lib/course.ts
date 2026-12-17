@@ -218,17 +218,17 @@ export function isCourseAttachmentUrl(value: unknown): value is string {
 }
 
 
-export function isCourseDemoResourceUrl(value: string) {
-  return /^(?:\/api\/(?:fsmq-course-preview\/slides|topic-practice\/fsmq))\//.test(value);
+export function isBuiltInCoursePdf(value: string) {
+  return /^\/api\/(?:fsmq-course-preview\/slides\/(?:algebraic-fractions|surds-and-indices)|topic-practice\/fsmq\/[a-z0-9-]+\/(?:worksheet|exam|worksheet-solutions|exam-solutions))$/.test(value);
 }
 
 // Deliver only approved player URLs and document/link attachments to the reader.
-export function courseForViewer(course: Course, preview = false): Course {
+export function courseForViewer(course: Course): Course {
   return {...course, topics:course.topics.map(section=>({...section,subtopics:section.subtopics.map(chapter=>({
     ...chapter,lessons:chapter.lessons.map(({videoUrl,resources,...lesson})=>{
       const player=toEmbedUrl(videoUrl);
       return {...lesson,...(player?{videoUrl:player}:{}),resources:resources.filter(resource=>
-        isCourseAttachmentUrl(resource.url) && (preview || !isCourseDemoResourceUrl(resource.url)))};
+        isCourseAttachmentUrl(resource.url))};
     }),
   }))}))};
 }
@@ -237,8 +237,8 @@ export function courseResourcePresentation(resource: CourseResource) {
   if (!isCourseAttachmentUrl(resource.url)) return null;
   const { url, kind } = resource;
   const parsed = new URL(url, "https://elevate-u.example");
-  const demoPdf = isCourseDemoResourceUrl(url);
-  const pdf = kind === "pdf" || /\.pdf$/i.test(decodeURIComponent(parsed.pathname)) || demoPdf;
+  const builtInPdf = isBuiltInCoursePdf(url);
+  const pdf = kind === "pdf" || /\.pdf$/i.test(decodeURIComponent(parsed.pathname)) || builtInPdf;
   const googleSlides = parsed.hostname === "docs.google.com" && parsed.pathname.match(/^\/presentation\/d\/([\w-]+)\/(?:edit|view|preview|embed|present)\/?$/);
   if (googleSlides && kind !== "link") {
     const id = googleSlides[1];
@@ -246,7 +246,7 @@ export function courseResourcePresentation(resource: CourseResource) {
   }
   if (pdf) {
     const file = url.split("#")[0];
-    const download = demoPdf ? file + (file.includes("?") ? "&" : "?") + "download=1" : file;
+    const download = builtInPdf ? file + (file.includes("?") ? "&" : "?") + "download=1" : file;
     return {embed: file, download, pdf: true};
   }
   if (kind === "file" || kind === "slides" || /\.(pptx?|docx?|xlsx?|zip)$/i.test(parsed.pathname)) return {download: url, pdf: false};

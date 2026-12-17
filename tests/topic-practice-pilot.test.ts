@@ -7,16 +7,6 @@ import { getBankSpecificationDetails } from "../src/lib/questionBankSpecDetails"
 import { allFsmqPractice, fsmqPracticeMetadata } from "../src/lib/topicPracticeFsmq";
 import { isPracticeKind, isPracticeSolution, practiceDocumentHref, practiceExerciseSet } from "../src/lib/topicPracticeDocuments";
 import { renderTopicPracticeWord } from "../src/lib/topicPracticeWord";
-import { topicPracticePreviewEnabled } from "../src/lib/topicPracticePreview";
-
-test("only review deployments and deliberately enabled local development expose pilot documents", () => {
-  assert.equal(topicPracticePreviewEnabled({VERCEL_ENV:"preview",NODE_ENV:"production"}),true);
-  assert.equal(topicPracticePreviewEnabled({NODE_ENV:"development"}),true);
-  assert.equal(topicPracticePreviewEnabled({ELEVATE_TOPIC_PRACTICE_PREVIEW:"1"}),true);
-  assert.equal(topicPracticePreviewEnabled({VERCEL_ENV:"production",NODE_ENV:"development",ELEVATE_TOPIC_PRACTICE_PREVIEW:"1"}),false);
-  assert.equal(topicPracticePreviewEnabled({NODE_ENV:"production"}),false);
-});
-
 test("practice packs use unique stable IDs and publish prompts and worked steps in both sets", () => {
   const keys=new Set<string>();
   for(const pack of allFsmqPractice){

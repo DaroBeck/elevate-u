@@ -4,12 +4,10 @@ import { join } from "node:path";
 import { isPracticeKind, isPracticeSolution } from "@/lib/topicPracticeDocuments";
 import { renderTopicPracticePdf } from "@/lib/topicPracticePdf";
 import { renderTopicPracticeWord } from "@/lib/topicPracticeWord";
-import { topicPracticePreviewEnabled } from "@/lib/topicPracticePreview";
 
 export const runtime="nodejs";
 
 export async function GET(request:Request,{params}:{params:Promise<{skill:string;kind:string}>}) {
-  if(!topicPracticePreviewEnabled()) return new Response(null,{status:404});
   const {skill,kind}=await params;
   if(!isPracticeKind(kind)) return new Response(null,{status:404});
   const pack=getFsmqPractice(skill);
@@ -26,6 +24,5 @@ export async function GET(request:Request,{params}:{params:Promise<{skill:string
     "Content-Disposition": mode+'; filename="elevateu-fsmq-'+pack.key+"-"+kind+"."+format+'"',
     "Cache-Control":"private, max-age=600",
     "X-Content-Type-Options":"nosniff",
-    "X-Robots-Tag":"noindex, nofollow",
   }});
 }

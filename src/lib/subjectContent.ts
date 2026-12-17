@@ -41,7 +41,7 @@ export const contentTypes: ContentType[] = [
     slug: "topic-frequency",
     label: "Topic Frequency Heatmap",
     icon: Grid3X3,
-    description: "See how often topics appeared in indexed sittings. Past patterns, not predictions.",
+    description: "Compare topic appearances across past sittings.",
   },
   {
     slug: "question-bank",
@@ -59,7 +59,7 @@ export const contentTypes: ContentType[] = [
     slug: "topic-practice",
     label: "Topic Practice",
     icon: BookOpen,
-    description: "Original skill-by-skill worksheets, exam-style questions and worked solutions.",
+    description: "Worksheets, exam-style questions and worked solutions.",
   },
   {
     slug: "blurt-mode",

@@ -505,7 +505,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <Segments label="Specification" items={[{id:"current",label:"Current specification"},{id:"legacy",label:"Legacy practice"}]} value={specEra} change={setSpecEra} />
           <div role="group" aria-label="Difficulty" className="flex flex-wrap items-center gap-2">
-            <span className={fieldLabel} title={indexed ? "ElevateU’s estimate from marks, question type and skills" : undefined}>Difficulty</span>
+            <span className={fieldLabel} title={indexed ? "Estimated from marks, question type and skills" : undefined}>Difficulty</span>
             <div className="flex flex-wrap gap-1.5">
               {difficulty.map((item, index) => {
                 const isOn = difficultyChoice.includes(item.id);
@@ -545,7 +545,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     {indexed ? <QuestionBankResults key={matches.length + ":" + (matches[0]?.id ?? "")} matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
       tags={resultTags} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} filterInfo={filterInfo} paperTopics={paperTopics} />
       : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
-      <p>No verified question and mark-scheme pairs have been indexed here yet.</p>
+      <p>No questions with verified mark schemes yet.</p>
       <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>
     </div>}
   </div>;

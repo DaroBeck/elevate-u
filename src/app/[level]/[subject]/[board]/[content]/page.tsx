@@ -44,7 +44,7 @@ import FullCourseWorkspace from "@/components/course/FullCourseWorkspace";
 import { ResourceOutlineView } from "@/components/resources/ResourceOutlineView";
 import { resourceChapters } from "@/lib/resourceChapters";
 import { fsmqPracticeMetadata } from "@/lib/topicPracticeFsmq";
-import { topicPracticePreviewEnabled } from "@/lib/topicPracticePreview";
+import { fsmqFullCourseKey } from "@/lib/fsmqFullCoursePreview";
 import {
   getDisplayMastery,
   getUserCorrectQuestionIds,
@@ -161,7 +161,7 @@ export default async function SubjectContentPage({
           buildBankOutline(tagged,level,subject,board,outlineDetails),revisionNotes,new Set(indices))}] as const;
       })
     )) : {};
-  const isFsmqPracticePreview = isTopicPractice && studySubject.path === "/level-3/additional-maths/ocr" && topicPracticePreviewEnabled();
+  const hasFsmqPractice = isTopicPractice && studySubject.path === `/${fsmqFullCourseKey}`;
   const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
   const currentRefs = isChecklist || isQuestionBank || isFrequency
     ? hasIndexedQuestions(level, subject, board) ? getIndexedQuestionRefs(level, subject, board)
@@ -273,7 +273,7 @@ export default async function SubjectContentPage({
           <Suspense fallback={<p className="mt-6 text-secondary">Loading Topic Practice…</p>}>
             <TopicPracticeCatalogue
               outlines={buildBankOutline(catalogueVariants, level, subject, board, outlineDetails)}
-              packs={isFsmqPracticePreview ? fsmqPracticeMetadata : []}
+              packs={hasFsmqPractice ? fsmqPracticeMetadata : []}
             />
           </Suspense>
         ) : isCourse ? (

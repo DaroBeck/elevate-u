@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen, ChevronDown, Download, ExternalLink, FileText, Pla
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { courseResourcePresentation, flattenCourseLessons, toEmbedUrl, type Course, type CourseResource } from "@/lib/course";
+import type { CourseSyllabus, CourseSyllabusTopic } from "@/lib/courseTemplate";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { TopicPracticePdfReader } from "@/components/topical/TopicPracticePdfReader";
@@ -20,11 +21,11 @@ function LessonResources({ resources }: { resources: CourseResource[] }) {
     return presentation ? [{resource,...presentation}] : [];
   });
   const current = entries[selected];
+  if (!entries.length) return null;
   return (
     <section className="mt-6" aria-label="Course resources">
       <h3 className="text-lg font-semibold">Course resources</h3>
-      <p className="mt-1 text-sm text-secondary">Open a worksheet or slides here and download a copy if you need one.</p>
-      {entries.length ? <div className={panel+" mt-3 divide-y divide-[var(--surface-border)] overflow-hidden"}>
+      <div className={panel+" mt-3 divide-y divide-[var(--surface-border)] overflow-hidden"}>
         {entries.map((entry,index) => <div key={entry.resource.url+index} className="flex flex-wrap items-center justify-between gap-2 p-3">
           {entry.embed ? <button type="button" aria-expanded={index===selected} aria-controls="course-resource-preview" className={action+(index===selected?" border-accent text-accent":"")} onClick={() => setSelected(current && index===selected ? -1 : index)}>
             <FileText aria-hidden="true" className="size-4 shrink-0"/>{entry.resource.label}
@@ -35,7 +36,7 @@ function LessonResources({ resources }: { resources: CourseResource[] }) {
             <Download aria-hidden="true" className="size-4 shrink-0"/>Download
           </a>}
         </div>)}
-      </div> : <p className="mt-2 text-sm text-secondary">No attachments for this lesson yet.</p>}
+      </div>
       <div id="course-resource-preview">
         {current?.embed && <div className={panel+" mt-4 overflow-hidden"}>
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5">
@@ -63,11 +64,19 @@ function Objectives({ objectives }: { objectives?: string[] }) {
   </section>;
 }
 
+function SyllabusItems({topics}: {topics: readonly CourseSyllabusTopic[]}) {
+  return <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-secondary">
+    {topics.map((topic,index)=><li key={`${index}-${topic.title}`}>{topic.title}
+      {topic.children.length > 0 && <SyllabusItems topics={topic.children}/>}
+    </li>)}
+  </ul>;
+}
+
 export function CourseView({
-  course, locked = false, subjectName, boardName, studySubject, preview = false, specificationPdf,
+  course, locked = false, subjectName, boardName, studySubject, specificationPdf, syllabus, courseTitle, showRecordingStatus,
 }: {
   course: Course; locked?: boolean; subjectName: string; boardName: string;
-  studySubject?: StudySubject; preview?: boolean; specificationPdf?: string;
+  studySubject?: StudySubject; specificationPdf?: string; syllabus?: CourseSyllabus; courseTitle?: string; showRecordingStatus?: boolean;
 }) {
   const flat = useMemo(() => flattenCourseLessons(course), [course]);
   const chapters = useMemo(() => course.topics.flatMap(topic =>
@@ -88,7 +97,8 @@ export function CourseView({
   }, [selected]);
   const current = flat[selected - 1];
   const selectedChapter = chapters[selected - flat.length - 1];
-  const courseName = preview ? "OCR FSMQ Additional Maths" : [boardName,subjectName].filter(Boolean).join(" ");
+  const courseName = courseTitle ?? [boardName,subjectName].filter(Boolean).join(" ");
+  const totalLessons = flat.length;
   const embedUrl = toEmbedUrl(current?.lesson.videoUrl);
   const treeButton = "flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-accent";
   const activeClass = " bg-accent/10 text-accent";
@@ -122,6 +132,82 @@ export function CourseView({
 
   return (
     <div className="mt-6 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,30%)]">
+      <div id="course-main" className="min-w-0 lg:col-start-1 lg:row-start-1" aria-live="polite">
+        {current ? <>
+          <button type="button" className={action+" mb-4"} onClick={()=>selectChapter(current.topic.id,current.subtopic.id)}>
+            <ArrowLeft aria-hidden="true" className="size-4 shrink-0"/>Back to chapter
+          </button>
+          <p className={sectionLabel}>{current.topic.title} · {current.subtopic.title}</p>
+          <h2 ref={contentHeading} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent">{current.lesson.title}</h2>
+          <Objectives objectives={current.lesson.objectives} />
+          {current.lesson.description && <p className="mt-4 text-sm leading-relaxed text-secondary">{current.lesson.description}</p>}
+          {embedUrl && <section className="mt-6" aria-label="Lesson video">
+            <h3 className="text-lg font-semibold">Lesson video</h3>
+            <div className="mt-3 aspect-video w-full overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-black">
+              <iframe src={embedUrl} title={current.lesson.title+" video"} className="h-full w-full"
+                loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+                sandbox="allow-same-origin allow-scripts allow-presentation"
+                allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+            </div>
+          </section>}
+          <LessonResources key={current.lesson.id} resources={current.lesson.resources}/>
+        </> : selectedChapter ? <section className={panel+" p-5 sm:p-7"}>
+          <p className={sectionLabel}>{selectedChapter.topic.title}</p>
+          <h2 ref={contentHeading} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent">{selectedChapter.chapter.title}</h2>
+          {selectedChapter.chapter.lessons.length > 0 ? <>
+            <h3 className="mt-5 text-sm font-semibold">Lessons</h3>
+            <ol className="mt-2 grid gap-2">
+              {selectedChapter.chapter.lessons.map(lesson=><li key={lesson.id}>
+                <button type="button" className={action+" w-full justify-between py-2 text-left"} onClick={()=>selectLesson(flat.findIndex(entry=>entry.lesson===lesson)+1)}>
+                  <span>{lesson.title}</span><PlayCircle aria-hidden="true" className="size-5 shrink-0 text-accent"/>
+                </button>
+              </li>)}
+            </ol>
+          </> : syllabus?.[selectedChapter.chapter.id]?.length ? <section className="mt-5">
+            <h3 className="text-sm font-semibold">Syllabus topics</h3>
+            <SyllabusItems topics={syllabus[selectedChapter.chapter.id]} />
+          </section> : <p className="mt-4 text-sm text-secondary">{locked?"Recorded lessons are available to Gold members.":"No lessons published yet."}</p>}
+        </section> : <section className={panel+" p-5 sm:p-7"}>
+          <h2 ref={contentHeading} tabIndex={-1} className="scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent">Course Description</h2>
+          {!!courseName && <h3 className="mt-3 text-lg font-semibold">{courseName}</h3>}
+          {course.description && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-secondary">{course.description}</p>}
+          {locked && <p className="mt-3 text-sm text-secondary">Gold members can watch recorded lessons and use their attachments here.</p>}
+          {!locked && <p className="mt-3 text-sm font-semibold">{totalLessons>0 ? `${totalLessons} ${totalLessons===1 ? "lesson" : "lessons"}` : "No lessons published yet."}</p>}
+          {showRecordingStatus && <p className="mt-2 text-sm text-secondary">Learning objectives and practice resources are available. Recordings aren’t published yet.</p>}
+          <div className="mt-5 flex flex-wrap gap-2">
+            {flat.length > 0 && <button type="button" className={action+" border-accent text-accent"} onClick={()=>selectLesson(1)}>Start Lesson 1</button>}
+            {specificationPdf ? <DocumentLink href={specificationPdf} documentType="pdf" className={action}>Specification</DocumentLink> : chapterPath &&
+              <Link href={chapterPath+"#content-structure-heading"} className={action}>Specification</Link>}
+            {chapterPath && <Link href={chapterPath+"#subject-resources"} className={action}>Subject resources</Link>}
+          </div>
+          {course.topics.length > 0 && <section aria-labelledby="suggested-scheme-of-work" className="mt-8 border-t border-[var(--surface-border)] pt-5">
+            <h3 id="suggested-scheme-of-work" className="text-lg font-semibold">Suggested scheme of work</h3>
+            <ol className="mt-3 divide-y divide-[var(--surface-border)] overflow-hidden rounded-xl border border-[var(--surface-border)]">
+              {course.topics.map(topic=>{
+                const count=topic.subtopics.reduce((sum,chapter)=>sum+chapter.lessons.length,0);
+                return <li key={topic.id}>
+                  <details className="group">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-3.5 py-2.5 text-sm font-semibold hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+                      <span className="min-w-0 flex-1">{topic.title}</span>
+                      {count>0 && <span className="shrink-0 text-xs font-medium text-secondary">{count} {count===1?"lesson":"lessons"}</span>}
+                      <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-secondary group-open:rotate-180"/>
+                    </summary>
+                    <ol aria-label={topic.title+" chapters"} className="divide-y divide-[var(--surface-border)] border-t border-[var(--surface-border)] px-3.5">
+                      {topic.subtopics.map(chapter=><li key={chapter.id}>
+                        <button type="button" aria-controls="course-main" className="flex min-h-11 w-full items-center gap-3 py-2 text-left text-sm text-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+                          onClick={()=>selectChapter(topic.id,chapter.id)}>
+                          <span className="min-w-0 flex-1 break-words">{chapter.title}</span>
+                          {chapter.lessons.length > 0 && <span className="shrink-0 text-xs">{chapter.lessons.length} {chapter.lessons.length===1?"lesson":"lessons"}</span>}
+                        </button>
+                      </li>)}
+                    </ol>
+                  </details>
+                </li>;
+              })}
+            </ol>
+          </section>}
+        </section>}
+      </div>
       <aside aria-label="Course chapters" className="min-w-0 lg:col-start-2 lg:row-start-1 xl:sticky xl:top-24 xl:self-start">
         <h2 className="mb-3 text-sm font-semibold">Course chapters</h2>
         <div className={panel+" max-h-80 overflow-y-auto p-2 lg:max-h-[calc(100dvh-10rem)]"}>
@@ -165,65 +251,9 @@ export function CourseView({
                 </li>;
               })}</ul>}
             </li>;
-          })}</ul> : <p className="p-3 text-sm text-secondary">{locked ? "Chapters are available to Gold members." : "No chapters published yet."}</p>}
+          })}</ul> : <p className="p-3 text-sm text-secondary">Course outline not available.</p>}
         </div>
       </aside>
-
-      <div id="course-main" className="min-w-0 lg:col-start-1 lg:row-start-1" aria-live="polite">
-        {current ? <>
-          <button type="button" className={action+" mb-4"} onClick={()=>selectChapter(current.topic.id,current.subtopic.id)}>
-            <ArrowLeft aria-hidden="true" className="size-4 shrink-0"/>Back to chapter
-          </button>
-          <p className={sectionLabel}>{current.topic.title} · {current.subtopic.title}</p>
-          <h2 ref={contentHeading} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent">{current.lesson.title}</h2>
-          <Objectives objectives={current.lesson.objectives} />
-          {current.lesson.description && <p className="mt-4 text-sm leading-relaxed text-secondary">{current.lesson.description}</p>}
-          <section className="mt-6" aria-label="Lesson video">
-            <h3 className="text-lg font-semibold">Lesson video</h3>
-            {embedUrl ? (
-              <div className="mt-3 aspect-video w-full overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-black">
-                <iframe src={embedUrl} title={current.lesson.title+" video"} className="h-full w-full"
-                  loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
-                  sandbox="allow-same-origin allow-scripts allow-presentation"
-                  allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-              </div>
-            ) : <div className={panel+" mt-3 flex min-h-36 flex-col items-center justify-center gap-2 px-4 py-6 text-center"}>
-              <PlayCircle aria-hidden="true" className="size-7 text-accent"/>
-              <p className="text-sm font-semibold">{preview?"No recording in this preview":"Video not published yet"}</p>
-              <p className="text-xs text-secondary">Lesson recordings play here when available.</p>
-            </div>}
-          </section>
-          <LessonResources key={current.lesson.id} resources={current.lesson.resources}/>
-        </> : selectedChapter ? <section className={panel+" p-5 sm:p-7"}>
-          <p className={sectionLabel}>{selectedChapter.topic.title}</p>
-          <h2 ref={contentHeading} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent">{selectedChapter.chapter.title}</h2>
-          {selectedChapter.chapter.lessons.length > 0 ? <>
-            <h3 className="mt-5 text-sm font-semibold">Lessons</h3>
-            <ol className="mt-2 grid gap-2">
-              {selectedChapter.chapter.lessons.map(lesson=><li key={lesson.id}>
-                <button type="button" className={action+" w-full justify-between py-2 text-left"} onClick={()=>selectLesson(flat.findIndex(entry=>entry.lesson===lesson)+1)}>
-                  <span>{lesson.title}</span><PlayCircle aria-hidden="true" className="size-5 shrink-0 text-accent"/>
-                </button>
-              </li>)}
-            </ol>
-          </> : <p className="mt-4 text-sm text-secondary">{preview?"No lessons in this preview.":"Lessons not published yet."}</p>}
-        </section> : <section className={panel+" p-5 sm:p-7"}>
-          <p className={sectionLabel}>{preview?"Course preview · OCR 6993":"Full Course"}</p>
-          <h2 ref={contentHeading} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent">Course Description</h2>
-          {!!courseName && <h3 className="mt-3 text-lg font-semibold">{courseName}</h3>}
-          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-secondary">{course.description ??
-            (locked ? "Gold members can watch recorded lessons and use their attachments here." :
-              flat.length ? "Choose a chapter and lesson to work through in your own time. Each lesson can include a recording and resources to practise with." :
-                "Recorded lessons, worksheets and slides will appear here once they’re published.")}</p>
-          {preview && <p className="mt-3 text-sm text-secondary">The outline shows all six sections and 16 chapters. Only Chapter 1 contains sample lessons.</p>}
-          <div className="mt-5 flex flex-wrap gap-2">
-            {preview && flat[0] && <button type="button" className={action+" border-accent text-accent"} onClick={()=>selectLesson(1)}>Start Lesson 1</button>}
-            {specificationPdf ? <DocumentLink href={specificationPdf} documentType="pdf" className={action}>Specification</DocumentLink> : chapterPath &&
-              <Link href={chapterPath+"#content-structure-heading"} className={action}>Specification</Link>}
-            {chapterPath && <Link href={chapterPath+"#subject-resources"} className={action}>Subject resources</Link>}
-          </div>
-        </section>}
-      </div>
     </div>
   );
 }

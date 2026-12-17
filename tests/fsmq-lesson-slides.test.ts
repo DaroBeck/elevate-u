@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
 import {PDFDocument} from "pdf-lib";
-import {fsmqSlidesAllowed,renderFsmqLessonSlides} from "../src/lib/fsmqLessonSlides";
+import {isPublishedFsmqSlide,renderFsmqLessonSlides} from "../src/lib/fsmqLessonSlides";
 
-test("sample teaching slides stay off production",()=>{
-  assert.equal(fsmqSlidesAllowed({VERCEL_ENV:"production",NODE_ENV:"development"}),false);
-  assert.equal(fsmqSlidesAllowed({VERCEL_ENV:undefined,NODE_ENV:"production"}),false);
-  assert.equal(fsmqSlidesAllowed({VERCEL_ENV:"preview",NODE_ENV:"production"}),true);
-  assert.equal(fsmqSlidesAllowed({VERCEL_ENV:undefined,NODE_ENV:"development"}),true);
+test("only the two original, published teaching decks resolve",()=>{
+  assert.equal(isPublishedFsmqSlide("algebraic-fractions"),true);
+  assert.equal(isPublishedFsmqSlide("surds-and-indices"),true);
+  assert.equal(isPublishedFsmqSlide("constructor"),false);
+  assert.equal(isPublishedFsmqSlide("nonexistent"),false);
 });
 
 test("both original FSMQ slide decks generate branded three-page PDFs",async()=>{

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, ChevronDown, Download, ExternalLink, FileText, X } from "lucide-react";
+import { ChevronDown, Download, ExternalLink, FileText, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { bankTopicTitleKey, getBankPickerLabels, type BankOutline, type BankTopic } from "@/lib/questionBank";
 import { isPracticeSolution, practiceDocumentGroups, practiceDocumentHref, practiceDocumentLabels, type FsmqPracticeMetadata, type PracticeKind } from "@/lib/topicPracticeDocuments";
@@ -21,26 +21,24 @@ export function TopicPracticeCatalogue({outlines,packs}:{outlines:readonly BankO
   const [selection,setSelection]=useState<Selection|null>(null);
   const readerHeading=useRef<HTMLHeadingElement>(null);
   const sourceButton=useRef<HTMLButtonElement|null>(null);
+  const focusReader=useRef(false);
   const topicIndex=useRef<HTMLHeadingElement>(null);
   const outline=outlines.find(item=>item.id===outlineId)??outlines[0];
   const labels=getBankPickerLabels(outline?.groups??[]);
   const titleKey=(text:string)=>bankTopicTitleKey(text);
-  const counts=new Map<string,number>();
-  for(const pack of packs){
-    const chapter=titleKey(pack.chapter);
-    counts.set(chapter,(counts.get(chapter)??0)+1);
-  }
   const visiblePacks=(chapter:string,skill?:string)=>packs.filter(p=>titleKey(p.chapter)===titleKey(chapter)&&(
     skill ? p.skill && titleKey(p.skill)===titleKey(skill) : !p.skill
   ));
   useEffect(()=>{
-    if(!selection)return;
+    if(!selection || !focusReader.current)return;
+    focusReader.current=false;
     const heading=readerHeading.current;
     heading?.focus({preventScroll:true});
     heading?.scrollIntoView({block:"start"});
   },[selection]);
   function select(pack:FsmqPracticeMetadata,kind:PracticeKind,button:HTMLButtonElement) {
     sourceButton.current=button;
+    focusReader.current=true;
     setSelection({pack,kind});
   }
   function closeReader() {
@@ -80,7 +78,7 @@ export function TopicPracticeCatalogue({outlines,packs}:{outlines:readonly BankO
       const children=node.children??[];
       if(!children.length && !rows.length) return <div key={node.id} className="flex min-h-11 flex-wrap items-center gap-x-2 border-b border-[var(--surface-border)] p-2">
         {label?.number&&<span className={numberStyle}>{label.number}</span>}<span className="text-sm text-foreground">{title}</span>
-        <span className="ml-auto text-xs text-secondary">No pack yet</span>
+        {packs.length>0&&<span className="ml-auto text-xs text-secondary">No worksheet yet</span>}
       </div>;
       if(!children.length) return <section key={node.id} className="space-y-2 rounded-lg p-2">
         <h4 className="flex flex-wrap items-center gap-x-2 text-sm font-semibold text-foreground">
@@ -99,17 +97,12 @@ export function TopicPracticeCatalogue({outlines,packs}:{outlines:readonly BankO
   }
   const href=selection&&practiceDocumentHref(selection.pack.key,selection.kind);
   return <section className="min-w-0 space-y-5">
-    <div className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 sm:p-6">
-      <div className="mb-2 flex items-center gap-2 text-accent"><BookOpen aria-hidden="true" className="size-4"/><p className="text-xs font-bold uppercase tracking-wide">Topic practice</p></div>
-      <h2 className="text-2xl font-bold text-foreground">Practise one skill at a time</h2>
-      <p className="mt-2 max-w-prose text-sm leading-relaxed text-secondary">Find a specific skill in the syllabus, build fluency with its worksheet, then try original exam-style questions. Each worksheet and exam-style set has its own worked solutions, so you only reveal the answers you want.</p>
-      {packs.length>0 && <p className="mt-3 text-sm font-semibold text-accent">Pilot: {packs.length} practice packs · more skills will be added later</p>}
-    </div>
-    {selection&&href&&<section aria-labelledby="practice-reader-title" className="overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]">
+    {selection&&href&&<section aria-labelledby="practice-reader-title" className="overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]"
+      onKeyDown={event=>{if(event.key==="Escape"&&!event.defaultPrevented){event.preventDefault();closeReader();}}}>
       <div className="flex flex-wrap items-start justify-between gap-2 p-4">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-accent">{selection.pack.chapter} · {selection.pack.spec}</p>
-          <h3 ref={readerHeading} tabIndex={-1} id="practice-reader-title" className="scroll-mt-28 text-lg font-bold text-foreground">{selection.pack.title}</h3>
+          <h2 ref={readerHeading} tabIndex={-1} id="practice-reader-title" className="scroll-mt-28 text-lg font-bold text-foreground">{selection.pack.title}</h2>
         </div>
         <button type="button" className={control+plain} onClick={closeReader}><X aria-hidden="true" className="size-4"/>Back to topics</button>
       </div>
@@ -125,11 +118,11 @@ export function TopicPracticeCatalogue({outlines,packs}:{outlines:readonly BankO
       </div>
     </section>}
     <div>
-      <h3 ref={topicIndex} tabIndex={-1} className="text-lg font-bold text-foreground">Find a topic</h3>
-      {!packs.length&&<p className="mt-1 text-sm text-secondary">Practice packs aren’t published for this course yet. Browse its syllabus topics below.</p>}
+      <h2 ref={topicIndex} tabIndex={-1} className="text-lg font-bold text-foreground">Syllabus topics</h2>
+      {!packs.length&&<p className="mt-1 text-sm text-secondary">No worksheets published yet.</p>}
       {outlines.length>1&&<label className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold text-foreground">
         Specification
-        <select className={control+" border border-[var(--surface-border)] bg-[var(--surface)]"} value={outline?.id??""} onChange={event=>{setOutlineId(event.target.value);setSelection(null);}}>
+        <select className={control+" min-w-0 max-w-full border border-[var(--surface-border)] bg-[var(--surface)]"} value={outline?.id??""} onChange={event=>{setOutlineId(event.target.value);setSelection(null);}}>
           {outlines.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
         </select>
       </label>}
@@ -137,11 +130,8 @@ export function TopicPracticeCatalogue({outlines,packs}:{outlines:readonly BankO
     {outline?.groups.length ? <div className="space-y-2">
       {outline.groups.map((group,index)=>{
         const label=labels.sections.get(group.id);
-        const listed=group.topics.filter(t=>Boolean(counts.get(titleKey(labels.topics.get(t.id)?.title??t.title)))).length;
         return <details key={outline.id+"-"+group.id} open={index===0||undefined} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]">
-          <summary className={disclosure}>{label?.number&&<span className={numberStyle}>{label.number}</span>}<span>{label?.title??group.title}</span>
-            {listed>0&&<span className="ml-auto text-xs text-secondary">{listed} {listed===1?"topic":"topics"} with packs</span>}{chevron}
-          </summary>
+          <summary className={disclosure}>{label?.number&&<span className={numberStyle}>{label.number}</span>}<span>{label?.title??group.title}</span>{chevron}</summary>
           <div className="space-y-2 border-t border-[var(--surface-border)] p-2 sm:p-3">
             {topicRows(group.topics)}
           </div>
