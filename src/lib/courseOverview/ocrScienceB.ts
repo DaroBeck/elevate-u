@@ -1,7 +1,7 @@
 import type { CourseOverviewVariant } from "./model";
 const base="https://www.ocr.org.uk/";
 const data=[
- ["biology","Biology","J257","B","You and your genes|Keeping healthy|Food and ecosystems|Using food and controlling growth|The human body and staying alive|Life on Earth: past, present and future"],
+ ["biology","Biology","J257","B","You and your genes|Keeping healthy|Living together – food and ecosystems|Using food and controlling growth|The human body – staying alive|Life on Earth – past, present and future"],
  ["chemistry","Chemistry","J258","C","Air and water|Chemical patterns|Chemicals of the natural environment|Material choices|Chemical analysis|Making useful chemicals"],
  ["physics","Physics","J259","P","Radiation and waves|Sustainable energy|Electric circuits|Explaining motion|Radioactive materials|Models of matter"],
 ] as const;

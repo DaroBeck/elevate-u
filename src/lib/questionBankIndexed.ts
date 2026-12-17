@@ -13,6 +13,7 @@ import aqaGcsePhysics from "./questionBankData/aqa-gcse-physics.json";
 import edexcelChemistry from "./questionBankData/edexcel-chemistry.json";
 import edexcelGcseBiology from "./questionBankData/edexcel-gcse-biology.json";
 import ocrGcseBiologyA from "./questionBankData/ocr-gcse-biology-a.json";
+import ocrGcseBiologyB from "./questionBankData/ocr-gcse-biology-b.json";
 import edexcelMaths from "./questionBankData/edexcel-maths.json";
 import ocrBiologyA from "./questionBankData/ocr-biology-a.json";
 import ocrMeiFurtherMaths from "./questionBankData/ocr-mei-further-maths.json";
@@ -33,6 +34,7 @@ const indexed: Record<string, IndexedRoute> = {
   ...(edexcelChemistry as unknown as Record<string, IndexedRoute>),
   ...(edexcelGcseBiology as unknown as Record<string, IndexedRoute>),
   ...(ocrGcseBiologyA as unknown as Record<string, IndexedRoute>),
+  ...(ocrGcseBiologyB as unknown as Record<string, IndexedRoute>),
   ...(edexcelMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiFurtherMaths as unknown as Record<string, IndexedRoute>),
@@ -50,6 +52,7 @@ const base = (mirrorBase as { base: string }).base.replace(/\/+$/, "");
 // Keyed by subject and board slug.
 const boards: Record<string, { board: string; subject: string }> = {
   "biology/ocr-a": { board: "OCR", subject: "Biology A" },
+  "biology/ocr-b": { board: "OCR", subject: "Biology B" },
   "chemistry/edexcel": { board: "Pearson Edexcel", subject: "Chemistry" },
   "biology/edexcel": { board: "Pearson Edexcel", subject: "Biology" },
   "mathematics/edexcel": { board: "Pearson Edexcel", subject: "Mathematics" },

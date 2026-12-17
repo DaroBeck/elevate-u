@@ -1,6 +1,9 @@
 """Index OCR GCSE Biology A (Gateway, J247) past papers into question-bank parts.
 
-    python3 build_ocr_gcse_biology.py papers.json out.json
+    python3 build_ocr_gcse_biology.py papers.json out.json [topics module]
+
+The topics module defaults to ocr_gcse_biology_topics (Biology A); pass
+ocr_gcse_biology_b_topics for Biology B (J257).
 
 papers.json is as for build_ocr_biology.py. Each question paper is split by
 ocr_split, each part's mark-scheme rows found by ocr_split.split_scheme, and
@@ -15,9 +18,14 @@ import math
 import re
 import sys
 
+import importlib
+
 import ocr_split
 from build_ocr_biology import classify_skills, combine, difficulty, lead_ins, pick, title_for
-from ocr_gcse_biology_topics import PAPER_TOPICS, PRACTICAL, PRIMARY, TOPICS, topic_of
+
+spec = importlib.import_module(sys.argv[3] if len(sys.argv) > 3 else "ocr_gcse_biology_topics")
+PAPER_TOPICS, PRACTICAL, TOPICS, topic_of = spec.PAPER_TOPICS, spec.PRACTICAL, spec.TOPICS, spec.topic_of
+PRIMARY = getattr(spec, "PRIMARY", {})
 
 COMPILED = {
     code: [(re.compile(r"(?<![\w-])(?:" + (m.group(1) if (m := re.fullmatch(r"(.*):(\d+)", t)) else t) + r")(?![\w-])", re.I),
@@ -29,12 +37,41 @@ COMPILED = {
 # (paper, session, part) -> codes.
 TOPIC_OVERRIDES = {
     ("J247/01", "Specimen", "14"): ["B1.3d"],     # Benedict's test; "Lipid" is only an option
+} | getattr(spec, "TOPIC_OVERRIDES", {})
+
+# Marks tokens the print does not give as text: (paper, session) -> [(page, y, marks)].
+EXTRA_MARKS = {
+    ("J257/04", "Specimen"): [(2, 312, 1)],         # 1(a)(ii): the table's "[1]" is not in the text
+    ("J257/03", "June 2022"): [(20, 235, 1)],       # 11(d): the scan's last "[1]" is not read
+}
+
+# Labels a scan's splitting gets wrong, as the scheme prints them: (paper, session) -> {ref: ref}.
+# J257/03 November 2020: 10(c) is read as a new question 11, so 11 and 12 come out as 12 and 13.
+REF_FIX = {
+    ("J257/03", "November 2020"): {"11(i)": "10(c)(i)", "11(ii)": "10(c)(ii)", "11(iii)": "10(c)(iii)", "11(d)": "10(d)",
+                                   "12(a)": "11(a)", "12(b)": "11(b)", "13": "12(a)", "13(b)(i)": "12(b)(i)", "13(b)(ii)": "12(b)(ii)"},
 }
 
 # Scheme rows the splitter files under another label: (paper, session) -> {(label, index): label}.
 MS_ALIAS = {}
 
 ASSUMED_WEIGHT = 0.5
+PAPER_TOTAL = 90          # every J247 and J257 paper; a scan's cover may not give it
+
+
+def repair_refs(parts, ms):
+    """Labels the splitter got without their letter, mended from the scheme's own:
+    "4" for "4(a)" and "4(i)" for "4(a)(i)", where only the scheme's form exists."""
+    for x in parts:
+        q, ref = x["q"], x["ref"]
+        if ref in ms:
+            continue
+        if ref == q and f"{q}(a)" in ms and not any(y["ref"].startswith(f"{q}(a)") for y in parts):
+            x["ref"] = f"{q}(a)"
+        elif (m := re.fullmatch(r"(\d+)\(([ivx]+)\)", ref)) and f"{q}(a)({m.group(2)})" in ms:
+            x["ref"] = f"{q}(a)({m.group(2)})"
+        elif ref == q and f"{q}(a)(i)" in ms and not any(y["ref"].startswith(f"{q}(a)") for y in parts):
+            x["ref"] = f"{q}(a)(i)"
 
 
 def topic_scores(text, allowed, primary=None):
@@ -53,12 +90,18 @@ def build(papers):
     for p in papers:
         if p.get("skip"):
             continue
-        doc, parts, total = ocr_split.split_paper(p["qp_file"])
+        split = ocr_split.split_scanned if p.get("scanned") else ocr_split.split_paper
+        doc, parts, total = split(p["qp_file"], EXTRA_MARKS.get((p["code"], p["session"]), ()))
+        total = total or PAPER_TOTAL
         got = sum(x["marks"] for x in parts)
-        if not parts or (total and got != total):
+        if not parts or got != total:
             print("skipped:", p["code"], p["session"], "marks", got, "of", total, file=sys.stderr)
             continue
         md, ms = ocr_split.split_scheme(p["ms_file"])
+        for x in parts:
+            if (to := REF_FIX.get((p["code"], p["session"]), {}).get(x["ref"])):
+                x["ref"], x["q"] = to, to.split("(")[0]
+        repair_refs(parts, ms)
         for (k, n), to in MS_ALIAS.get((p["code"], p["session"]), {}).items():
             if k in ms and len(ms[k]) > n:
                 ms[to] = ms[k][n:n + 1] if n else ms.pop(k)

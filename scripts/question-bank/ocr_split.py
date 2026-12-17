@@ -38,7 +38,7 @@ def _glued_marks(spans):
     return out
 
 
-def split_paper(path):
+def split_paper(path, extra=()):
     doc = pymupdf.open(path)
     events = []                     # (page, y0, y1, kind, value)
     total = None
@@ -108,11 +108,11 @@ def split_paper(path):
                 if rn:
                     events.append((pno, y0, y1, "i", rn))
                     last_i = NUMERALS.index(rn) + 1 if rn in NUMERALS else last_i
-            elif x1 > 0.8 * W and (mk := re.fullmatch(r"(?:Answer\b[^\[\]]*?\.{4,}[^\[\].]{0,20}?)?[.…\s]*\[(\d{1,2})\]", t)) and (x0 > 0.8 * W or t[0] != "["
+            elif x1 > 0.8 * W and (mk := re.fullmatch(r"(?:Answer\b[^\[\]]*?\.{4,}[^\[\].]{0,20}?|[A-Za-z0-9]{1,3}\s*[:=]?\s+(?=[.…]{4}))?[.…\s]*\[(\d{1,2})\]", t)) and (x0 > 0.8 * W or t[0] != "["
                                                                                      or x1 - x0 < 0.75 * W):
                 # the marks token, on its own or at the end of an answer line's dots
                 events.append((pno, y0, y1, "m", int(mk.group(1))))
-    return doc, assemble(events), total
+    return doc, assemble(with_marks(events, extra)), total
 
 
 def _ink_blobs(page, x0, x1, zoom=3):
@@ -154,7 +154,7 @@ def _read_marks(page, x0, y0, x1, y1):
     return int(m.group(1)) if m else None
 
 
-def split_scanned(path):
+def split_scanned(path, extra=()):
     """Split a scanned paper that has been given an OCR text layer.
 
     OCR misses the lone bold question numbers and garbles some marks tokens,
@@ -197,7 +197,15 @@ def split_scanned(path):
                     events.append((pno, y0, y1, "a", al))
                 if rn and rn in ROMAN:
                     events.append((pno, y0, y1, "i", rn))
-    return doc, assemble(events), None
+    return doc, assemble(with_marks(events, extra)), None
+
+
+def with_marks(events, extra):
+    """Add marks tokens the print does not give as text ((page, y, marks), e.g. a "[1]"
+    lost from a scan), in page order; events at one place keep their order."""
+    if not extra:
+        return events
+    return sorted(events + [(pno, y, y + 12, "m", n) for pno, y, n in extra], key=lambda e: (e[0], e[1]))
 
 
 def assemble(events):
