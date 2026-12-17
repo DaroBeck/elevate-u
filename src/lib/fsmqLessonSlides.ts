@@ -44,7 +44,7 @@ const slides: Readonly<Record<string,Deck>> = {
   },
 };
 
-export function fsmqSlidesAllowed(env: Pick<NodeJS.ProcessEnv,"VERCEL_ENV"|"NODE_ENV">) {
+export function fsmqSlidesAllowed(env: { VERCEL_ENV?: string; NODE_ENV?: string }) {
   return env.VERCEL_ENV === "preview" || (!env.VERCEL_ENV && env.NODE_ENV === "development");
 }
 
