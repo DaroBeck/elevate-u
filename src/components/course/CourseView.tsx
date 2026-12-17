@@ -3,6 +3,8 @@
 import { ArrowLeft, BookOpen, ChevronDown, Download, ExternalLink, FileText, PlayCircle } from "lucide-react";
 import Link from "next/link";
 import { MathText } from "@/components/shared/MathText";
+import { CourseRichContent } from "@/components/shared/CourseRichContent";
+import { courseRichTextPlain, type CourseRichText } from "@/lib/courseRichText";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { courseResourcePresentation, flattenCourseLessons, toEmbedUrl, type Course, type CourseResource } from "@/lib/course";
 import type { CourseSyllabus, CourseSyllabusTopic } from "@/lib/courseTemplate";
@@ -55,13 +57,14 @@ function LessonResources({ resources }: { resources: CourseResource[] }) {
   );
 }
 
-function Objectives({ objectives }: { objectives?: string[] }) {
-  if (!objectives?.length) return null;
+function Objectives({ objectives, doc }: { objectives?: string[]; doc?: CourseRichText }) {
+  const formatted=doc && !!courseRichTextPlain(doc);
+  if (!formatted && !objectives?.length) return null;
   return <section className={panel+" mt-4 px-4 py-3"}>
     <h3 className="text-sm font-semibold">Learning objectives</h3>
-    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-secondary">
-      {objectives.map((objective,i)=><li key={i}><MathText text={objective}/></li>)}
-    </ul>
+    {formatted ? <CourseRichContent doc={doc} className="mt-2"/> : <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-secondary">
+      {objectives?.map((objective,i)=><li key={i}><MathText text={objective}/></li>)}
+    </ul>}
   </section>;
 }
 
@@ -140,8 +143,9 @@ export function CourseView({
           </button>
           <p className={sectionLabel}>{current.topic.title} · {current.subtopic.title}</p>
           <h2 ref={contentHeading} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent"><MathText text={current.lesson.title}/></h2>
-          <Objectives objectives={current.lesson.objectives} />
-          {current.lesson.description && <p className="mt-4 text-sm leading-relaxed text-secondary"><MathText text={current.lesson.description}/></p>}
+          <Objectives objectives={current.lesson.objectives} doc={current.lesson.richObjectives} />
+          {current.lesson.richDescription && courseRichTextPlain(current.lesson.richDescription) ? <CourseRichContent doc={current.lesson.richDescription} className="mt-4"/>
+            : current.lesson.description && <p className="mt-4 text-sm leading-relaxed text-secondary"><MathText text={current.lesson.description}/></p>}
           {embedUrl && <section className="mt-6" aria-label="Lesson video">
             <h3 className="text-lg font-semibold">Lesson video</h3>
             <div className="mt-3 aspect-video w-full overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-black">
@@ -155,6 +159,7 @@ export function CourseView({
         </> : selectedChapter ? <section className={panel+" p-5 sm:p-7"}>
           <p className={sectionLabel}>{selectedChapter.topic.title}</p>
           <h2 ref={contentHeading} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent"><MathText text={selectedChapter.chapter.title}/></h2>
+          <Objectives doc={selectedChapter.chapter.richObjectives}/>
           {selectedChapter.chapter.lessons.length > 0 ? <>
             <h3 className="mt-5 text-sm font-semibold">Lessons</h3>
             <ol className="mt-2 grid gap-2">
@@ -171,7 +176,8 @@ export function CourseView({
         </section> : <section className={panel+" p-5 sm:p-7"}>
           <h2 ref={contentHeading} tabIndex={-1} className="scroll-mt-24 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-accent">Course Description</h2>
           {!!courseName && <h3 className="mt-3 text-lg font-semibold">{courseName}</h3>}
-          {course.description && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-secondary"><MathText text={course.description}/></p>}
+          {course.richDescription && courseRichTextPlain(course.richDescription) ? <CourseRichContent doc={course.richDescription} className="mt-2"/>
+            : course.description && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-secondary"><MathText text={course.description}/></p>}
           {locked && <p className="mt-3 text-sm text-secondary">Gold members can watch recorded lessons and use their attachments here.</p>}
           {!locked && <p className="mt-3 text-sm font-semibold">{totalLessons>0 ? `${totalLessons} ${totalLessons===1 ? "lesson" : "lessons"}` : "No lessons published yet."}</p>}
           {showRecordingStatus && <p className="mt-2 text-sm text-secondary">Learning objectives and practice resources are available. Recordings aren’t published yet.</p>}

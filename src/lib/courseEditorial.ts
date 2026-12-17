@@ -1,3 +1,4 @@
+import { validCourseRichText } from "./courseRichText";
 import { examBoardsFor, levelLabels, resolveSubjectForLevel, type Level } from "./subjects";
 import { courseResourceKinds, isCourseAttachmentUrl, toEmbedUrl, type CourseTopic } from "./course";
 
@@ -21,7 +22,7 @@ export function validCourseDraft(value: unknown): value is CourseTopic[] {
     ids.add(v.id); return true;
   }
   return list(value, 150) && value.every(t => node(t) && list(t.subtopics, 100) && t.subtopics.every(s =>
-    node(s) && objectives(s.objectives) && list(s.lessons, 100) && s.lessons.every(l => node(l) && l.id !== "course-description" && objectives(l.objectives) &&
+    node(s) && objectives(s.objectives) && validCourseRichText(s.richObjectives) && list(s.lessons, 100) && s.lessons.every(l => node(l) && l.id !== "course-description" && objectives(l.objectives) && validCourseRichText(l.richObjectives) && validCourseRichText(l.richDescription) &&
       (l.videoUrl === undefined || (typeof l.videoUrl === "string" && l.videoUrl.length <= 2048 && !!toEmbedUrl(l.videoUrl))) &&
       (l.description === undefined || (typeof l.description === "string" && l.description.length < 8000)) &&
       list(l.resources, 40) && l.resources.every(r => object(r) && title(r.label) && (r.kind === undefined || courseResourceKinds.some(kind => kind === r.kind)) && isCourseAttachmentUrl(r.url)))));

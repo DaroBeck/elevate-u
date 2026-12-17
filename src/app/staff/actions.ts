@@ -3,7 +3,8 @@
 import { Prisma } from "@prisma/client";
 import { currentUser } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
-import { courseTarget, validCourseDraft } from "@/lib/courseEditorial";
+import { courseTarget } from "@/lib/courseEditorial";
+import { decodeCoursePublishDraft } from "@/lib/coursePublishDraft";
 import { getStaffActor, staffAdminModeActive } from "@/lib/staffAdminMode.server";
 import {
   feedbackFor,
@@ -777,15 +778,14 @@ export async function saveCourse(formData: FormData): Promise<ActionResult> {
   if (!isDatabaseConfigured) return { ok: false, message: "Connect the course database before publishing." };
   const target = courseTarget(...(["level", "subjectSlug", "boardCode"].map(k => String(formData.get(k) ?? "")) as [string, string, string]));
   if (!target) return { ok: false, message: "Pick a valid course first." };
-  const raw = formData.get("topics");
-  const description = String(formData.get("description") ?? "").trim();
   const version = String(formData.get("version") ?? "");
-  if (formData.get("reviewed") !== "yes" || typeof raw !== "string" || raw.length > 500000 || !version) return { ok: false, message: "Review your draft before publishing." };
+  if (formData.get("reviewed") !== "yes" || !version) return { ok: false, message: "Review your draft before publishing." };
   const stale = { ok: false, message: "This course changed in another tab. Keep your draft and reopen the editor before publishing." };
+  const canonical = decodeCoursePublishDraft(formData);
+  if (!canonical) return {ok:false,message:"Check the course text, formatting, player links and attachments before publishing."};
   try {
-    const topics: unknown = JSON.parse(raw);
-    if (description.length > 8000 || !validCourseDraft(topics)) return { ok: false, message: "Check the course description, chapter and lesson names, objectives, player links and attachment URLs before publishing." };
-    const data = {topics: (description ? {description, topics} : topics) as Prisma.InputJsonValue, updatedBy: actor.id};
+    // The same JSON column stores both the structured text and plain fallback.
+    const data = {topics: (canonical.description || canonical.richDescription ? canonical : canonical.topics) as Prisma.InputJsonValue, updatedBy:actor.id};
     if (version === "new") await prisma.courseSet.create({data: {...target, ...data}});
     else {
       const updatedAt = new Date(version);

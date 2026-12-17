@@ -1,3 +1,5 @@
+import { parseCourseRichText, type CourseRichText } from "./courseRichText";
+
 // A course is Sections → Chapters → Lessons. Existing stored topic and
 // subtopic keys are retained so published courses need no migration.
 
@@ -10,13 +12,16 @@ export type CourseLesson = {
   videoUrl?: string;
   // Optional short intro shown above the resources.
   description?: string;
+  richDescription?: CourseRichText;
   objectives?: string[];
+  richObjectives?: CourseRichText;
   resources: CourseResource[];
 };
 export type CourseSubtopic = {
   id: string;
   title: string;
   objectives?: string[];
+  richObjectives?: CourseRichText;
   lessons: CourseLesson[];
 };
 export type CourseTopic = {
@@ -24,7 +29,7 @@ export type CourseTopic = {
   title: string;
   subtopics: CourseSubtopic[];
 };
-export type Course = { description?: string; topics: CourseTopic[] };
+export type Course = { description?: string; richDescription?: CourseRichText; topics: CourseTopic[] };
 
 let idCounter = 0;
 function nextId(prefix: string) {
@@ -52,7 +57,8 @@ export function parseCourse(value: unknown): Course {
   if (!value || typeof value !== "object") return {topics: []};
   const raw = value as Record<string, unknown>;
   const description = typeof raw.description === "string" ? raw.description.trim().slice(0,8000) : "";
-  return { ...(description && {description}), topics: parseCourseTopics(raw.topics) };
+  const richDescription=parseCourseRichText(raw.richDescription);
+  return { ...(description && {description}), ...(richDescription && {richDescription}), topics: parseCourseTopics(raw.topics) };
 }
 
 function parseLesson(raw: unknown): CourseLesson | null {
@@ -69,6 +75,7 @@ function parseLesson(raw: unknown): CourseLesson | null {
       if (label && url) resources.push({ label, url, ...(kind && {kind}) });
     }
   }
+  const richDescription=parseCourseRichText(l.richDescription), richObjectives=parseCourseRichText(l.richObjectives);
   return {
     id: typeof l.id === "string" ? l.id : nextId("l"),
     title: String(l.title ?? ""),
@@ -79,6 +86,7 @@ function parseLesson(raw: unknown): CourseLesson | null {
       ? { description: l.description }
       : {}),
     ...(Array.isArray(l.objectives) && {objectives: parseObjectives(l.objectives)}),
+    ...(richDescription && {richDescription}), ...(richObjectives && {richObjectives}),
     resources,
   };
 }
@@ -101,10 +109,12 @@ export function parseCourseTopics(value: unknown): CourseTopic[] {
             if (lesson) lessons.push(lesson);
           }
         }
+        const richObjectives=parseCourseRichText(s.richObjectives);
         subtopics.push({
           id: typeof s.id === "string" ? s.id : nextId("cs"),
           title: String(s.title ?? ""),
           ...(Array.isArray(s.objectives) && {objectives: parseObjectives(s.objectives)}),
+          ...(richObjectives && {richObjectives}),
           lessons,
         });
       }
