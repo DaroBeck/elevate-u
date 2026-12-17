@@ -1,3 +1,4 @@
+import { getCourseStudyOptions } from "@/lib/courseStudyOptions.server";
 import type { Metadata } from "next";
 import { parseRevisionTopics } from "@/lib/revisionNotes";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
@@ -80,6 +81,7 @@ export default async function StaffRevisionNotesPage({
               boardCode={boardCode}
               initialExamCode={initialExamCode}
               initialTopics={initialTopics}
+              noteOptions={await getCourseStudyOptions(level,subjectSlug,boardCode)}
             />
           ) : (
             <p className="mt-4 rounded-xl border border-white/10 bg-white/5 px-4 py-6 text-sm text-secondary">

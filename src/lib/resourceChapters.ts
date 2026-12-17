@@ -21,7 +21,7 @@ function fromTopic(topic: BankTopic, id: string, labels: PickerTopics): Resource
   };
 }
 
-export function resourceChapters(outlines: BankOutline[], notes?: RevisionNotes): ResourceChapterSection[] {
+export function resourceChapters(outlines: BankOutline[], notes?: RevisionNotes, included?: ReadonlySet<number>): ResourceChapterSection[] {
   const sections = outlines.filter(outline => outline.groups.length).map((outline, i) => {
     const labels = getBankPickerLabels(outline.groups);
     return {
@@ -44,7 +44,7 @@ export function resourceChapters(outlines: BankOutline[], notes?: RevisionNotes)
   const nodes = (list: ResourceChapter[]): ResourceChapter[] => list.flatMap(node => [node, ...nodes(node.children ?? [])]);
   const extras = new Map<string, ResourceChapter>();
   for (const { topic, sub, globalIndex } of flattenSubtopics(notes)) {
-    if (sub.bundle?.courseReader) continue;
+    if (sub.bundle?.courseReader || (included && !included.has(globalIndex))) continue;
     const title = bankTopicTitleKey(sub.title);
     const matches = sections.flatMap(section => nodes(section.chapters)).filter(chapter => bankTopicTitleKey(chapter.title) === title);
     const exact = matches.length === 1 ? matches[0] : undefined;

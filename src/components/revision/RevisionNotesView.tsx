@@ -10,29 +10,42 @@ import { normaliseRichLinkTargets } from "@/lib/navigationTarget";
 import { noteAssetPath } from "@/lib/revisionNoteAssets";
 import type { revisionReaderData } from "@/lib/revisionNotes";
 import { activeResourceChapter, documentResourceChapters, type ResourceChapter, type ResourceChapterSection } from "@/lib/resourceChapters";
+import { useNotesVariant } from "./NotesVariantControls";
+import { noteVariantKey } from "@/lib/noteVariants";
+import type { SubjectDefaultOptions } from "@/lib/studySubjectDefaults";
 import type { NoteNavigation } from "@/lib/revisionNoteNavigation";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
 const prose =
   "text-sm leading-relaxed text-secondary [overflow-wrap:anywhere] [&_a]:text-accent [&_a]:underline [&_h3]:mt-5 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-foreground [&_li]:my-1 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_strong]:text-foreground [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5";
 
-export function RevisionNotesView({ reader, itemIds, sections, tier, onTrial, studySubject }: {
+type ReaderProps = {
+
   reader: ReturnType<typeof revisionReaderData>;
   itemIds: string[];
-  sections: ResourceChapterSection[];
+  options: SubjectDefaultOptions;
+  views: Record<string,{sections:ResourceChapterSection[];indices:number[]}>;
   tier: MembershipTier;
   onTrial: boolean;
   studySubject: StudySubject;
+};
+export function RevisionNotesView({options,views,...props}: ReaderProps) {
+  const key=noteVariantKey(useNotesVariant(props.studySubject.path,options));
+  const view=views[key] ?? {indices:[],sections:[]};
+  return <SelectedNotes key={key} {...props} sections={view.sections} indices={view.indices}/>;
+}
+function SelectedNotes({reader,itemIds,sections,indices,tier,onTrial,studySubject}: Omit<ReaderProps,"options"|"views"> & {
+  sections:ResourceChapterSection[]; indices:number[];
 }) {
   const items = useMemo(() => reader.map((item, i) => ({
-    id:itemIds[i], title:item.title, available:item.available,
-  })), [itemIds,reader]);
-  const courseIndex=reader.findIndex(item=>item.courseReader);
+    id:itemIds[i], title:item.title, available:item.available && indices.includes(i),
+  })), [itemIds,reader,indices]);
+  const courseIndex=indices.find(i=>reader[i].courseReader && reader[i].available);
   const [index,selectIndex] = useStudyItem(items,studySubject,
-    courseIndex>=0 && reader[courseIndex].available ? courseIndex : 0);
+    courseIndex ?? indices[0] ?? 0);
   const [selectedHeading,setSelectedHeading] = useState<ResourceChapter>();
   const [jump,setJump] = useState<{index:number; page:number; chapter:string}>();
-  const selected=selectedHeading ? undefined : reader[index];
+  const selected=selectedHeading || !indices.includes(index) ? undefined : reader[index];
   const unlocked=Boolean(selected?.available);
   const documentSections=selected?.courseReader && unlocked
     ? documentResourceChapters(selected.navigation?.chapters ?? [],index) : undefined;

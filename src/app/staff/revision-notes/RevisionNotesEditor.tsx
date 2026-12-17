@@ -19,6 +19,8 @@ import {
   type RnTopic,
 } from "@/lib/revisionNotes";
 import { legacyNotesLink, noteUploadMaxBytes } from "@/lib/revisionNoteAssets";
+import { readNoteVariant } from "@/lib/noteVariants";
+import { studyFormatLabels, type SubjectDefaultOptions } from "@/lib/studySubjectDefaults";
 import { noteChapterMap } from "@/lib/revisionNoteNavigation";
 import { renderNotePreview } from "@/components/revision/renderNotePreview.client";
 import { RichTextEditor } from "../content-overview/RichTextEditor";
@@ -45,12 +47,14 @@ export function RevisionNotesEditor({
   boardCode,
   initialExamCode,
   initialTopics,
+  noteOptions,
 }: {
   level: string;
   subjectSlug: string;
   boardCode: string;
   initialExamCode: string;
   initialTopics: RnTopic[];
+  noteOptions: SubjectDefaultOptions;
 }) {
   const router = useRouter();
   const [examCode, setExamCode] = useState(initialExamCode);
@@ -262,6 +266,18 @@ export function RevisionNotesEditor({
                 />
               </label>
 
+              {(noteOptions.formats.length>1 || noteOptions.tiers.length>1) && <div className="flex flex-wrap gap-3">
+                {noteOptions.formats.length>1 && <label className="grid flex-1 gap-1 text-sm text-secondary">Notes format
+                  <select className={field} value={selected.variant?.format ?? ""} onChange={e=>patchSub(selected.id,{variant:readNoteVariant({...selected.variant,format:e.target.value})})}>
+                    <option value="">Shared across formats</option>{noteOptions.formats.map(f=><option key={f} value={f}>{studyFormatLabels[f]}</option>)}
+                  </select>
+                </label>}
+                {noteOptions.tiers.length>1 && <label className="grid flex-1 gap-1 text-sm text-secondary">Notes tier
+                  <select className={field} value={selected.variant?.tier ?? ""} onChange={e=>patchSub(selected.id,{variant:readNoteVariant({...selected.variant,tier:e.target.value})})}>
+                    <option value="">Shared across tiers</option>{noteOptions.tiers.map(t=><option key={t}>{t}</option>)}
+                  </select>
+                </label>}
+              </div>}
               <PdfSection
                 subtopic={selected}
                 level={level}

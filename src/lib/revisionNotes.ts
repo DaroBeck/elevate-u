@@ -1,3 +1,4 @@
+import { noteMatchesChoice, readNoteVariant, type NoteVariant } from "./noteVariants";
 import { canViewSubtopic, type MembershipTier } from "./membership";
 import { legacyNotesLink, parseNoteBundle, type NoteBundle } from "./revisionNoteAssets";
 
@@ -12,6 +13,7 @@ export type RnSubtopic = {
   // The downloadable PDF version (R2 / external link).
   pdfUrl?: string;
   bundle?: NoteBundle;
+  variant?: NoteVariant;
 };
 export type RnTopic = { id: string; title: string; subtopics: RnSubtopic[] };
 export type RevisionNotes = {
@@ -46,10 +48,12 @@ export function parseRevisionTopics(value: unknown): RnTopic[] {
         if (!rawSub || typeof rawSub !== "object") continue;
         const s = rawSub as Record<string, unknown>;
         const bundle = parseNoteBundle(s.bundle);
+        const variant=readNoteVariant(s.variant);
         subs.push({
           id: typeof s.id === "string" ? s.id : nextId("s"),
           title: String(s.title ?? ""),
           ...(bundle ? {bundle} : {}),
+          ...(variant ? {variant} : {}),
           html: String(s.html ?? ""),
           ...(typeof s.pdfUrl === "string" && s.pdfUrl
             ? { pdfUrl: s.pdfUrl }
@@ -143,4 +147,21 @@ export function revisionReaderData(notes: RevisionNotes, tier: MembershipTier) {
     courseReader:sub.bundle?.courseReader === true,
     navigation:allowed ? sub.bundle?.navigation : undefined,
   }); });
+}
+
+
+/** Shared notes apply to every view; an exact note replaces the shared version
+ * of the same topic/subtopic, without changing the permanent PDF asset index. */
+export function noteIndicesForChoice(notes: RevisionNotes, choice: NoteVariant) {
+  const key=(topic:string,sub:string,course:boolean)=>course?"whole-course":
+    JSON.stringify([topic.trim().toLowerCase(),sub.trim().toLowerCase()]);
+  const eligible=flattenSubtopics(notes).filter(({sub})=>noteMatchesChoice(sub.variant,choice));
+  const specificity=(sub:RnSubtopic)=>Number(Boolean(sub.variant?.tier))+Number(Boolean(sub.variant?.format));
+  const greatest=new Map<string,number>();
+  for(const {topic,sub} of eligible) {
+    const k=key(topic.title,sub.title,Boolean(sub.bundle?.courseReader));
+    greatest.set(k,Math.max(greatest.get(k) ?? 0,specificity(sub)));
+  }
+  return eligible.filter(({topic,sub})=>specificity(sub)===greatest.get(key(topic.title,sub.title,Boolean(sub.bundle?.courseReader))))
+    .map(({globalIndex})=>globalIndex);
 }

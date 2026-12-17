@@ -14,3 +14,9 @@ Flashcards and Mind Maps intentionally render only a course-specific topic brows
 - Upload the PDF as usual, then select **Use as the full-course notes PDF** on one upload. This reader starts at its cover (first PDF page) and the next pages follow by scrolling or using the arrows. The full document is Silver and Gold only, even when it is the first upload. A paid Gold member can download the original.
 - The right-hand chapters are taken from the PDF's bookmarks. Edit the map in Staff if needed: enter the PDF page number, a vertical bar and the title (e.g. `5 | Atomic structure`). Indent subtopics by two spaces. Use PDF page numbers counted from the cover, not the printed page labels. Cover and Contents entries are excluded from the sidebar.
 - Actual links to pages in the PDF are preserved as clickable areas. A printed topic name or number without an embedded link will not behave like a link. Re-upload older PDFs to pick up bookmarks and page links. The web reader still never exposes the original PDF to non-downloadable memberships.
+
+## Tier and format
+
+Revision Notes starts with the student's saved choice in My Subjects. Header switches only change the current visit; they do not overwrite the saved tier or format. Where a course has separate syllabus outlines, the right-hand chapters follow that selection.
+
+In Staff → Revision Notes, leave the subtopic's audience set to **Shared** to use the same material in multiple versions, or choose a format or tier when it needs different notes. A matching specialised version takes precedence over a shared version with the same topic and subtopic title. For a complete course PDF, the matching specialised full PDF takes precedence over a shared full PDF. Existing untargeted uploads remain shared.

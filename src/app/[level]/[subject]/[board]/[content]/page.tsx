@@ -1,5 +1,9 @@
 import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
 import { DocumentLink } from "@/components/shared/DocumentLink";
+import { NotesVariantControls } from "@/components/revision/NotesVariantControls";
+import { getCourseStudyOptions } from "@/lib/courseStudyOptions.server";
+import { noteMatchesChoice, noteVariantFromLabel, noteVariantKey } from "@/lib/noteVariants";
+import { hasSubjectDefaultOptions, emptySubjectDefaultOptions } from "@/lib/studySubjectDefaults";
 import { CourseContext } from "@/components/study/CourseContext";
 import { Suspense } from "react";
 import { BlurtMode } from "@/components/subjects/BlurtMode";
@@ -48,7 +52,7 @@ import {
 } from "@/lib/masteryStore";
 import { toPublicMastery } from "@/lib/mastery";
 import { getMembershipStatus } from "@/lib/membership.server";
-import { flattenSubtopics, revisionReaderData } from "@/lib/revisionNotes";
+import { flattenSubtopics, noteIndicesForChoice, revisionReaderData } from "@/lib/revisionNotes";
 import { currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
@@ -139,10 +143,24 @@ export default async function SubjectContentPage({
   const revisionNotes = isRevisionNotes || isBlurt
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
-  const chapterSections = isRevisionNotes || isOutlineResource
-    ? resourceChapters(buildBankOutline(getCourseOverview(level, subject, board), level, subject, board,
-        await getBankSpecificationDetails(level, subject, board)), revisionNotes ?? undefined)
-    : [];
+  const catalogueVariants=getCourseOverview(level, subject, board);
+  const outlineDetails=isRevisionNotes || isOutlineResource ? await getBankSpecificationDetails(level,subject,board) : undefined;
+  const chapterSections = isOutlineResource
+    ? resourceChapters(buildBankOutline(catalogueVariants,level,subject,board,outlineDetails)) : [];
+  const notesOptions=isRevisionNotes ? await getCourseStudyOptions(level,subject,board) : emptySubjectDefaultOptions;
+  const notesViews=isRevisionNotes && revisionNotes ? Object.fromEntries(
+    (notesOptions.formats.length ? notesOptions.formats : [undefined]).flatMap(format=>
+      (notesOptions.tiers.length ? notesOptions.tiers : [undefined]).map(tier=>{
+        const choice={format,tier};
+        const tagged=catalogueVariants?.filter(variant=>{
+          const scope=noteVariantFromLabel(variant);
+          return noteMatchesChoice({format:format && scope.format,tier:tier && scope.tier},choice);
+        });
+        const indices=noteIndicesForChoice(revisionNotes,choice);
+        return [noteVariantKey(choice),{indices,sections:resourceChapters(
+          buildBankOutline(tagged,level,subject,board,outlineDetails),revisionNotes,new Set(indices))}] as const;
+      })
+    )) : {};
   const topicalQuestions = isTopicPractice
     ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
     : null;
@@ -215,9 +233,10 @@ export default async function SubjectContentPage({
         <SubjectPageHeading resource levelHref={`/${level}`} levelLabel={levelLabel} courseHref={studySubject.path}
           courseName={level === "ap" ? subjectName : `${subjectName} · ${examBoard.name}`}
           title={displayLabel} description={isPastPapers ? "" : contentType.description}
-          context={<Suspense fallback={null}><CourseContext coursePath={studySubject.path} specs={setupSpecs} /></Suspense>}>
+          context={isRevisionNotes && hasSubjectDefaultOptions(notesOptions) ? undefined : <Suspense fallback={null}><CourseContext coursePath={studySubject.path} specs={setupSpecs} /></Suspense>}>
           <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
           <SubjectStudyActions subject={studySubject} label={displayLabel} specs={setupSpecs} />
+          {isRevisionNotes && <Suspense fallback={null}><NotesVariantControls coursePath={studySubject.path} options={notesOptions}/></Suspense>}
         </SubjectPageHeading>
         {!isPastPapers && <ReportResource target={{ level, subject, board, section: contentType.slug }} />}
 
@@ -265,14 +284,14 @@ export default async function SubjectContentPage({
           <FullCourseWorkspace courseKey={`${level}/${subject}/${board}`} studySubject={studySubject}
             subjectName={subjectName} boardName={level === "ap" ? "" : examBoard.name} />
         ) : isRevisionNotes && revisionNotes ? (
-          <RevisionNotesView
-            sections={chapterSections}
+          <Suspense fallback={null}><RevisionNotesView
+            options={notesOptions} views={notesViews}
             reader={revisionReaderData(revisionNotes, membershipTier)}
             itemIds={flattenSubtopics(revisionNotes).map(({topic, sub}) => topic.id + "/" + sub.id)}
             tier={membershipTier}
             onTrial={membership.onTrial}
             studySubject={studySubject}
-          />
+          /></Suspense>
         ) : isOutlineResource ? (
           <ResourceOutlineView sections={chapterSections} label={contentType.label} />
         ) : isPastPapers ? (
