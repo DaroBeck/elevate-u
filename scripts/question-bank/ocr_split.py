@@ -331,7 +331,7 @@ def split_scheme(path, centred_labels=False):
     rows = []                         # (page, y0, ref)
     table_pages = []
     def is_table(p):
-        return re.search(r"^\s*Question\s*$", doc[p].get_text(), re.M)
+        return re.search(r"^\s*Questio(?:n)?\s*$", doc[p].get_text(), re.M)   # Pearson sometimes wraps it: "Questio" / "n"
     first = next((p for p in range(doc.page_count) if is_table(p)), doc.page_count)
     for pno in range(doc.page_count):
         if pno < first or (pno > first and not is_table(pno) and is_instructions(doc[pno])):
@@ -344,7 +344,7 @@ def split_scheme(path, centred_labels=False):
         M = page.rotation_matrix
         qcol = 0.12 * W
         for t, bbox, bold in _spans(page):
-            if t == "Question":
+            if t in ("Question", "Questio"):
                 qcol = max(qcol, (pymupdf.Rect(bbox) * M).x0 + 30)
         for t, bbox, bold in _spans(page):
             r = pymupdf.Rect(bbox) * M
@@ -367,6 +367,8 @@ def split_scheme(path, centred_labels=False):
         for k, (y0, x0, t) in enumerate(line_items):
             if re.fullmatch(r"(?:\d{1,2})?(?:\([a-h]\))?\([a-hivx]+", t):
                 tail = next((j for j, (y, x, u) in enumerate(line_items) if abs(y - y0) <= 2 and 0 < x - x0 < 30 and u == ")"), None)
+                if tail is None:      # "10(a)(iii" wrapped in a narrow cell, ")" on the line below
+                    tail = next((j for j, (y, x, u) in enumerate(line_items) if 0 < y - y0 <= 18 and abs(x - x0) < 4 and u == ")"), None)
                 if tail is not None:
                     line_items[k] = (y0, x0, t + ")")
                     line_items[tail] = (line_items[tail][0], line_items[tail][1], "")
@@ -392,6 +394,10 @@ def split_scheme(path, centred_labels=False):
             t = re.sub(r"^\*\s*|(?<=\))\s*\*$", "", t)                      # "* (b)", "(iii)*": extended-response marker
             t = re.sub(r"(?<=\))\s*DR$", "", t)                              # "(b)(ii) DR": detailed reasoning
             t = re.sub(r"^(\d{1,2})([a-h])(?=\()", r"\1(\2)", t)              # "1b(iii)"
+            t = re.sub(r"^(\d{1,2})\s*(\([a-h]\))\s*([ivx]+)$", r"\1\2(\3)", t)   # "2(c)ii", "3 (d) ii"
+            t = re.sub(r"^Q?(\d{1,2})([a-h])$", r"\1(\2)", t)                     # "Q8c", "6c"
+            t = re.sub(r"^(\d{1,2})\s*\(([a-h])([ivx]+)\)$", r"\1(\2)(\3)", t)    # "1(ci)", "10 (ai)"
+            t = re.sub(r"^(\d{1,2})\s*\*\s*(\([a-h]\))", r"\1\2", t)               # "7 *(d)": extended-response marker
             t = re.sub(r"^(\d{1,2})\s+([a-h])$", r"\1 (\2)", t)          # "1 a" in some years
             t = re.sub(r"^(\([ivx]+\))\s+\d{1,2}$", r"\1", t)           # "(iii) 1": a numbered marking point follows
             t = re.sub(r"^(\d{1,2}\s*\([a-h]\)\s*\([ivx]+\))\*?\s+([A-Za-z]|\d).*$", r"\1", t)  # "20 (a) (iii) any two from:"

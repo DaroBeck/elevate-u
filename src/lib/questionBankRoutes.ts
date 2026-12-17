@@ -13,6 +13,7 @@ export const questionBankRoutes = [
   { path: "/as-level/further-mathematics/ocr-b", name: "Further Mathematics B (MEI)", level: "AS Level", board: "OCR" },
   { path: "/gcse/mathematics/aqa", name: "Mathematics", level: "GCSE", board: "AQA" },
   { path: "/gcse/biology/aqa", name: "Biology", level: "GCSE", board: "AQA" },
+  { path: "/gcse/biology/edexcel", name: "Biology", level: "GCSE", board: "Pearson Edexcel" },
   { path: "/gcse/chemistry/aqa", name: "Chemistry", level: "GCSE", board: "AQA" },
   { path: "/gcse/physics/aqa", name: "Physics", level: "GCSE", board: "AQA" },
   { path: "/gcse/geography/aqa", name: "Geography", level: "GCSE", board: "AQA" },

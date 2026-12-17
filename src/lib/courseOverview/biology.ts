@@ -14,7 +14,7 @@ export const aqaGcseBiology: CourseOverviewVariant[] = [{
     { id: paperOne, label: "Paper 1", code: "8461/1F or 8461/1H", minutes: 105, marks: 100, weight: "50%", summary: "Topics 1–4, with skills and key ideas from across the course. " + aqaExamFormat },
     { id: paperTwo, label: "Paper 2", code: "8461/2F or 8461/2H", minutes: 105, marks: 100, weight: "50%", summary: "Topics 5–7, with skills and key ideas from across the course. " + aqaExamFormat },
   ],
-  topicNote: "These are the main topics listed for each paper. Core biological ideas and practical and data skills can be applied in unfamiliar contexts.",
+  topicNote: "These are the seven topics, split between the two papers. AQA also lists \"key ideas\" (such as the link between structure and function); they are not a separate topic, and any paper can ask you to apply them, along with practical and data skills, in unfamiliar contexts.",
   topics: [
     { number: "1", title: "Cell biology", assessedIn: [paperOne] },
     { number: "2", title: "Organisation", assessedIn: [paperOne] },
@@ -23,7 +23,6 @@ export const aqaGcseBiology: CourseOverviewVariant[] = [{
     { number: "5", title: "Homeostasis and response", assessedIn: [paperTwo] },
     { number: "6", title: "Inheritance, variation and evolution", assessedIn: [paperTwo] },
     { number: "7", title: "Ecology", assessedIn: [paperTwo] },
-    { number: "8", title: "Key ideas", assessedIn: [paperOne, paperTwo], note: "These underpin the course and can be applied in either paper. There is no separate paper for this section." },
   ],
   requirements: [
     { label: "Ten required practicals", text: "You must carry out all ten and keep a record of the work. At least 15% of the GCSE marks assess practical knowledge or skills in the written exams. There is no separate practical exam or coursework mark. The labels below show each practical’s main topic, not a prediction of what will appear in a particular paper.", items: [

@@ -30388,7 +30388,7 @@
     "group": "Paper 1",
     "title": "Paper 1 Listening Higher",
     "code": "8638/LH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638LH-QP-JUN23.pdf",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-8638LH-MS-JUN23.pdf",
     "examinerReport": "https://papers.tryplumi.app/aqa/AQA-8638LH-ER-JUN23.pdf"
@@ -30410,7 +30410,7 @@
     "group": "Paper 3",
     "title": "Paper 3 Reading Higher",
     "code": "8638/RH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638RH-QP-JUN23.pdf",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-8638RH-MS-JUN23.pdf",
     "examinerReport": "https://papers.tryplumi.app/aqa/AQA-8638RH-ER-JUN23.pdf"
@@ -30431,7 +30431,7 @@
     "group": "Paper 1",
     "title": "Paper 1 Listening Higher",
     "code": "8638/LH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638LH-QP-NOV21.pdf",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-8638LH-MS-NOV21.pdf"
    },
@@ -30451,7 +30451,7 @@
     "group": "Paper 3",
     "title": "Paper 3 Reading Higher",
     "code": "8638/RH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638RH-QP-NOV21.pdf",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-8638RH-MS-NOV21.pdf"
    },
@@ -30471,7 +30471,7 @@
     "group": "Paper 4",
     "title": "Paper 4 Writing Higher",
     "code": "8638/WH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638WH-QP-NOV21.pdf",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-8638WH-MS-NOV21.pdf"
    },
@@ -30491,7 +30491,7 @@
     "group": "Paper 1",
     "title": "Paper 1 Listening Higher",
     "code": "8638/LH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638LH-QP-NOV20.pdf",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-8638LH-MS-NOV20.pdf"
    },
@@ -30511,7 +30511,7 @@
     "group": "Paper 3",
     "title": "Paper 3 Reading Higher",
     "code": "8638/RH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638RH-QP-NOV20.pdf",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-8638RH-MS-NOV20.pdf"
    },
@@ -30531,7 +30531,7 @@
     "group": "Paper 4",
     "title": "Paper 4 Writing Higher",
     "code": "8638/WH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8638WH-QP-NOV20.pdf",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-8638WH-MS-NOV20.pdf"
    }
@@ -30556,7 +30556,7 @@
     "group": "Paper 1",
     "title": "Paper 1 (Higher)",
     "code": "1BI0/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1bi0-1h-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1bi0-1h-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1bi0-1h-er-jun19.pdf"
@@ -30578,7 +30578,7 @@
     "group": "Paper 2",
     "title": "Paper 2 (Higher)",
     "code": "1BI0/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1bi0-2h-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1bi0-2h-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1bi0-2h-er-jun19.pdf"
@@ -30600,7 +30600,7 @@
     "group": "Paper 1",
     "title": "Paper 1 (Higher)",
     "code": "1BI0/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1bi0-1h-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1bi0-1h-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1bi0-1h-er-jun18.pdf"
@@ -30622,7 +30622,7 @@
     "group": "Paper 2",
     "title": "Paper 2 (Higher)",
     "code": "1BI0/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1bi0-2h-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1bi0-2h-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1bi0-2h-er-jun18.pdf"
@@ -30645,7 +30645,7 @@
     "title": "Paper 1 (Higher)",
     "kind": "specimen",
     "code": "1BI0/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1bi0-1h-qp-spec.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1bi0-1h-ms-spec.pdf"
    },
@@ -30667,7 +30667,7 @@
     "title": "Paper 2 (Higher)",
     "kind": "specimen",
     "code": "1BI0/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1bi0-2h-qp-spec.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1bi0-2h-ms-spec.pdf"
    }
@@ -31190,7 +31190,7 @@
     "group": "Paper 1",
     "title": "Paper 1 (Higher)",
     "code": "8462/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-84621H-MS-JUN21.pdf"
    },
    {
@@ -31284,7 +31284,7 @@
     "group": "Paper 1",
     "title": "Paper 1 (Higher)",
     "code": "1CH0/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ch0-1h-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ch0-1h-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1ch0-1h-er-jun19.pdf"
@@ -31306,7 +31306,7 @@
     "group": "Paper 2",
     "title": "Paper 2 (Higher)",
     "code": "1CH0/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ch0-2h-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ch0-2h-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1ch0-2h-er-jun19.pdf"
@@ -31328,7 +31328,7 @@
     "group": "Paper 1",
     "title": "Paper 1 (Higher)",
     "code": "1CH0/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ch0-1h-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ch0-1h-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1ch0-1h-er-jun18.pdf"
@@ -31350,7 +31350,7 @@
     "group": "Paper 2",
     "title": "Paper 2 (Higher)",
     "code": "1CH0/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ch0-2h-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ch0-2h-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1ch0-2h-er-jun18.pdf"
@@ -31373,7 +31373,7 @@
     "title": "Paper 1 (Higher)",
     "kind": "specimen",
     "code": "1CH0/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ch0-1h-qp-spec.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ch0-1h-ms-spec.pdf"
    },
@@ -31395,7 +31395,7 @@
     "title": "Paper 2 (Higher)",
     "kind": "specimen",
     "code": "1CH0/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ch0-2h-qp-spec.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ch0-2h-ms-spec.pdf"
    }
@@ -32090,7 +32090,7 @@
     "group": "Biology Paper 1 Higher",
     "title": "Biology Paper 1 Higher",
     "code": "1SC0/1BH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-1bh-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-1bh-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-1bh-er-jun19.pdf"
@@ -32112,7 +32112,7 @@
     "group": "Biology Paper 2 Higher",
     "title": "Biology Paper 2 Higher",
     "code": "1SC0/2BH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-2bh-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-2bh-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-2bh-er-jun19.pdf"
@@ -32134,7 +32134,7 @@
     "group": "Chemistry Paper 1 Higher",
     "title": "Chemistry Paper 1 Higher",
     "code": "1SC0/1CH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-1ch-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-1ch-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-1ch-er-jun19.pdf"
@@ -32156,7 +32156,7 @@
     "group": "Chemistry Paper 2 Higher",
     "title": "Chemistry Paper 2 Higher",
     "code": "1SC0/2CH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-2ch-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-2ch-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-2ch-er-jun19.pdf"
@@ -32178,7 +32178,7 @@
     "group": "Physics Paper 1 Higher",
     "title": "Physics Paper 1 Higher",
     "code": "1SC0/1PH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-1ph-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-1ph-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-1ph-er-jun19.pdf"
@@ -32200,7 +32200,7 @@
     "group": "Physics Paper 2 Higher",
     "title": "Physics Paper 2 Higher",
     "code": "1SC0/2PH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-2ph-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-2ph-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-2ph-er-jun19.pdf"
@@ -32222,7 +32222,7 @@
     "group": "Biology Paper 1 Higher",
     "title": "Biology Paper 1 Higher",
     "code": "1SC0/1BH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-1bh-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-1bh-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-1bh-er-jun18.pdf"
@@ -32244,7 +32244,7 @@
     "group": "Biology Paper 2 Higher",
     "title": "Biology Paper 2 Higher",
     "code": "1SC0/2BH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-2bh-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-2bh-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-2bh-er-jun18.pdf"
@@ -32266,7 +32266,7 @@
     "group": "Chemistry Paper 1 Higher",
     "title": "Chemistry Paper 1 Higher",
     "code": "1SC0/1CH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-1ch-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-1ch-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-1ch-er-jun18.pdf"
@@ -32288,7 +32288,7 @@
     "group": "Chemistry Paper 2 Higher",
     "title": "Chemistry Paper 2 Higher",
     "code": "1SC0/2CH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-2ch-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-2ch-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-2ch-er-jun18.pdf"
@@ -32310,7 +32310,7 @@
     "group": "Physics Paper 1 Higher",
     "title": "Physics Paper 1 Higher",
     "code": "1SC0/1PH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-1ph-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-1ph-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-1ph-er-jun18.pdf"
@@ -32332,7 +32332,7 @@
     "group": "Physics Paper 2 Higher",
     "title": "Physics Paper 2 Higher",
     "code": "1SC0/2PH",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1sc0-2ph-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1sc0-2ph-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1sc0-2ph-er-jun18.pdf"
@@ -32369,7 +32369,7 @@
     "group": "Biology Paper 7 Higher",
     "title": "Biology Paper 7 Higher",
     "code": "J250/07",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-07-QP-JUN25.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-07-MS-JUN25.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-07-ER-JUN25.pdf"
@@ -32380,7 +32380,7 @@
     "group": "Biology Paper 8 Higher",
     "title": "Biology Paper 8 Higher",
     "code": "J250/08",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-08-QP-JUN25.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-08-MS-JUN25.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-08-ER-JUN25.pdf"
@@ -32423,7 +32423,7 @@
     "group": "Chemistry Paper 9 Higher",
     "title": "Chemistry Paper 9 Higher",
     "code": "J250/09",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-09-QP-JUN25.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-09-MS-JUN25.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-09-ER-JUN25.pdf"
@@ -32500,7 +32500,7 @@
     "group": "Biology Paper 7 Higher",
     "title": "Biology Paper 7 Higher",
     "code": "J250/07",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-07-QP-JUN24.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-07-MS-JUN24.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-07-ER-JUN24.pdf"
@@ -32511,7 +32511,7 @@
     "group": "Biology Paper 8 Higher",
     "title": "Biology Paper 8 Higher",
     "code": "J250/08",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-08-QP-JUN24.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-08-MS-JUN24.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-08-ER-JUN24.pdf"
@@ -32555,7 +32555,7 @@
     "group": "Chemistry Paper 9 Higher",
     "title": "Chemistry Paper 9 Higher",
     "code": "J250/09",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-09-QP-JUN24.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-09-MS-JUN24.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-09-ER-JUN24.pdf"
@@ -32632,7 +32632,7 @@
     "group": "Biology Paper 7 Higher",
     "title": "Biology Paper 7 Higher",
     "code": "J250/07",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-07-QP-JUN23.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-07-MS-JUN23.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-07-ER-JUN23.pdf"
@@ -32643,7 +32643,7 @@
     "group": "Biology Paper 8 Higher",
     "title": "Biology Paper 8 Higher",
     "code": "J250/08",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-08-QP-JUN23.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-08-MS-JUN23.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-08-ER-JUN23.pdf"
@@ -32687,7 +32687,7 @@
     "group": "Chemistry Paper 9 Higher",
     "title": "Chemistry Paper 9 Higher",
     "code": "J250/09",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-09-QP-JUN23.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-09-MS-JUN23.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-09-ER-JUN23.pdf"
@@ -32764,7 +32764,7 @@
     "group": "Biology Paper 7 Higher",
     "title": "Biology Paper 7 Higher",
     "code": "J250/07",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-07-QP-JUN22.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-07-MS-JUN22.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-07-ER-JUN22.pdf"
@@ -32775,7 +32775,7 @@
     "group": "Biology Paper 8 Higher",
     "title": "Biology Paper 8 Higher",
     "code": "J250/08",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-08-QP-JUN22.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-08-MS-JUN22.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-08-ER-JUN22.pdf"
@@ -32819,7 +32819,7 @@
     "group": "Chemistry Paper 9 Higher",
     "title": "Chemistry Paper 9 Higher",
     "code": "J250/09",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-09-QP-JUN22.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-09-MS-JUN22.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-09-ER-JUN22.pdf"
@@ -32896,7 +32896,7 @@
     "group": "Biology Paper 7 Higher",
     "title": "Biology Paper 7 Higher",
     "code": "J250/07",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-07-QP-JUN19.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-07-MS-JUN19.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-07-ER-JUN19.pdf"
@@ -32907,7 +32907,7 @@
     "group": "Biology Paper 8 Higher",
     "title": "Biology Paper 8 Higher",
     "code": "J250/08",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-08-QP-JUN19.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-08-MS-JUN19.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-08-ER-JUN19.pdf"
@@ -32951,7 +32951,7 @@
     "group": "Chemistry Paper 9 Higher",
     "title": "Chemistry Paper 9 Higher",
     "code": "J250/09",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/ocr/OCR-J250-09-QP-JUN19.pdf",
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J250-09-MS-JUN19.pdf",
     "examinerReport": "https://papers.tryplumi.app/ocr/OCR-J250-09-ER-JUN19.pdf"
@@ -38452,7 +38452,7 @@
     "group": "Paper 1",
     "title": "Paper 1 (Higher)",
     "code": "1MA1/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/EDX-1MA1-1H-QP-JAN20.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/EDX-1MA1-1H-MS-JAN20.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/EDX-1MA1-1H-ER-JAN20.pdf"
@@ -38474,7 +38474,7 @@
     "group": "Paper 2",
     "title": "Paper 2 (Higher)",
     "code": "1MA1/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/EDX-1MA1-2H-QP-JAN20.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/EDX-1MA1-2H-MS-JAN20.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/EDX-1MA1-2H-ER-JAN20.pdf"
@@ -38496,7 +38496,7 @@
     "group": "Paper 3",
     "title": "Paper 3 (Higher)",
     "code": "1MA1/3H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/EDX-1MA1-3H-QP-JAN20.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/EDX-1MA1-3H-MS-JAN20.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/EDX-1MA1-3H-ER-JAN20.pdf"
@@ -38612,7 +38612,7 @@
     "group": "Paper 4",
     "title": "Paper 4 (Higher)",
     "code": "J567/04",
-    "variant": "Foundation",
+    "variant": "Higher",
     "legacy": true,
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-J567-04-MS-NOV15.pdf"
    },
@@ -38632,7 +38632,7 @@
     "group": "Unit A",
     "title": "Unit A (Higher)",
     "code": "A501/02",
-    "variant": "Foundation",
+    "variant": "Higher",
     "legacy": true,
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-A501-02-MS-NOV15.pdf"
    },
@@ -38662,7 +38662,7 @@
     "group": "Unit C",
     "title": "Unit C (Higher)",
     "code": "A503/02",
-    "variant": "Foundation",
+    "variant": "Higher",
     "legacy": true,
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-A503-02-MS-NOV15.pdf"
    }
@@ -39769,7 +39769,7 @@
     "group": "Paper 1",
     "title": "Paper 1 (Higher)",
     "code": "1PH0/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ph0-1h-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ph0-1h-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1ph0-1h-er-jun19.pdf"
@@ -39791,7 +39791,7 @@
     "group": "Paper 2",
     "title": "Paper 2 (Higher)",
     "code": "1PH0/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ph0-2h-qp-jun19.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ph0-2h-ms-jun19.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1ph0-2h-er-jun19.pdf"
@@ -39813,7 +39813,7 @@
     "group": "Paper 1",
     "title": "Paper 1 (Higher)",
     "code": "1PH0/1H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ph0-1h-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ph0-1h-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1ph0-1h-er-jun18.pdf"
@@ -39835,7 +39835,7 @@
     "group": "Paper 2",
     "title": "Paper 2 (Higher)",
     "code": "1PH0/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/edexcel/1ph0-2h-qp-jun18.pdf",
     "markScheme": "https://papers.tryplumi.app/edexcel/1ph0-2h-ms-jun18.pdf",
     "examinerReport": "https://papers.tryplumi.app/edexcel/1ph0-2h-er-jun18.pdf"
@@ -39876,7 +39876,7 @@
     "group": "A182",
     "title": "A182 (Higher)",
     "code": "A182/02",
-    "variant": "Foundation",
+    "variant": "Higher",
     "legacy": true,
     "markScheme": "https://papers.tryplumi.app/ocr/OCR-A182-02-MS-JUN14.pdf"
    }
@@ -41197,7 +41197,7 @@
     "group": "Paper 2",
     "title": "Paper 2 Higher",
     "code": "8382/2H",
-    "variant": "Foundation",
+    "variant": "Higher",
     "questionPaper": "https://papers.tryplumi.app/aqa/AQA-83822H-QP-JUN19.pdf",
     "markScheme": "https://papers.tryplumi.app/aqa/AQA-83822H-MS-JUN19.pdf",
     "examinerReport": "https://papers.tryplumi.app/aqa/AQA-83822H-ER-JUN19.pdf",
