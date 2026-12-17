@@ -1,4 +1,6 @@
 import { getCourseOverview } from "@/lib/courseOverview";
+import { mergeCourseStudyOptions } from "@/lib/noteVariants";
+import { canHaveSubjectDefaults, emptySubjectDefaultOptions } from "@/lib/studySubjectDefaults";
 import { archiveDefaultOptions } from "@/lib/paperPractice";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { hasIndexedQuestions } from "@/lib/questionBankIndexed";
@@ -23,14 +25,17 @@ export async function GET(request: NextRequest) {
     const [archive, questions] = await Promise.all([
       getDisplayPastPapers(level, slug, board), getDisplayTopicalQuestions(level, slug, board),
     ]);
+    const variants=getCourseOverview(level,slug,board) ?? [];
     available[path] = {
-      defaultOptions: archiveDefaultOptions(path.slice(1), archive?.papers ?? []),
+      defaultOptions: canHaveSubjectDefaults(path)
+        ? mergeCourseStudyOptions(archiveDefaultOptions(path.slice(1),archive?.papers ?? []),variants)
+        : emptySubjectDefaultOptions,
       papers: !!archive?.papers.some(p => Boolean(p.questionPaper?.trim())),
       bank: hasIndexedQuestions(level, slug, board) || getQuestionBankPilot(level, slug, board).length > 0 ||
         getRolloutQuestionRefs(level, slug, board).length > 0 || onlyTopicalSource(questions, "past-paper").topics.length > 0,
       practice: onlyTopicalSource(questions, "original").topics.length > 0,
       flashcards: false, // No public Flashcards store yet.
-      overview: !!getCourseOverview(level, slug, board)?.length,
+      overview: variants.length>0,
       specification: getSpecificationDocs(level, slug, board).length > 0,
     };
   }));
