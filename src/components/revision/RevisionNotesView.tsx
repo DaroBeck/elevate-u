@@ -2,14 +2,15 @@
 
 import { BookOpen, ChevronLeft, ChevronRight, Download, Lock } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ResourceChapterSidebar, resourceChapterLayout } from "@/components/resources/ResourceChapterSidebar";
 import { useStudyItem } from "@/components/study/useStudyItem";
-import { canDownloadNotes, canViewSubtopic, type MembershipTier } from "@/lib/membership";
+import { canDownloadNotes, type MembershipTier } from "@/lib/membership";
 import { normaliseRichLinkTargets } from "@/lib/navigationTarget";
 import { noteAssetPath } from "@/lib/revisionNoteAssets";
 import type { revisionReaderData } from "@/lib/revisionNotes";
-import { activeResourceChapter, type ResourceChapter, type ResourceChapterSection } from "@/lib/resourceChapters";
+import { activeResourceChapter, documentResourceChapters, type ResourceChapter, type ResourceChapterSection } from "@/lib/resourceChapters";
+import type { NoteNavigation } from "@/lib/revisionNoteNavigation";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
 const prose =
@@ -24,13 +25,21 @@ export function RevisionNotesView({ reader, itemIds, sections, tier, onTrial, st
   studySubject: StudySubject;
 }) {
   const items = useMemo(() => reader.map((item, i) => ({
-    id:itemIds[i], title:item.title, available:canViewSubtopic(i, tier),
-  })), [itemIds, reader, tier]);
-  const [index, selectIndex] = useStudyItem(items, studySubject);
-  const [selectedHeading, setSelectedHeading] = useState<ResourceChapter>();
-  const active = selectedHeading ?? activeResourceChapter(sections, undefined, index) ?? sections[0]?.chapters[0];
-  const selected = selectedHeading ? undefined : reader[index];
-  const unlocked = Boolean(selected && canViewSubtopic(index, tier));
+    id:itemIds[i], title:item.title, available:item.available,
+  })), [itemIds,reader]);
+  const courseIndex=reader.findIndex(item=>item.courseReader);
+  const [index,selectIndex] = useStudyItem(items,studySubject,
+    courseIndex>=0 && reader[courseIndex].available ? courseIndex : 0);
+  const [selectedHeading,setSelectedHeading] = useState<ResourceChapter>();
+  const [jump,setJump] = useState<{index:number; page:number; chapter:string}>();
+  const selected=selectedHeading ? undefined : reader[index];
+  const unlocked=Boolean(selected?.available);
+  const documentSections=selected?.courseReader && unlocked
+    ? documentResourceChapters(selected.navigation?.chapters ?? [],index) : undefined;
+  const currentSections=documentSections ?? sections;
+  const active=selectedHeading ?? (selected?.courseReader
+    ? activeResourceChapter(currentSections,jump?.index===index ? jump.chapter : undefined,undefined)
+    : activeResourceChapter(currentSections,undefined,index));
   const downloadable = Boolean(selected?.hasDownload && unlocked && canDownloadNotes(tier, onTrial));
   const title = selected?.title || active?.title || "Revision notes";
   const typed = Boolean(selected?.html.replace(/<[^>]*>/g, "").trim() || /<img/i.test(selected?.html ?? ""));
@@ -52,12 +61,12 @@ export function RevisionNotesView({ reader, itemIds, sections, tier, onTrial, st
         <div className="px-6 py-10 text-center">
           <Lock className="mx-auto mb-3 size-5 text-accent" aria-hidden="true"/>
           <h3 className="font-semibold text-foreground">Read all revision notes with Silver</h3>
-          <p className="mt-2 text-sm text-secondary">The first published subtopic is free to read.</p>
+          <p className="mt-2 text-sm text-secondary">{selected.courseReader ? "The full notes PDF is available with Silver and Gold." : "The first published subtopic is free to read."}</p>
           <Link href="/memberships" className="mt-4 inline-block text-sm font-semibold text-accent underline">View memberships</Link>
         </div>
       ) : unlocked && selected && (selected.pages > 0 || typed) ? (
         <>
-          {selected.pages > 0 && <PageReader key={index + ":" + selected.pages} coursePath={studySubject.path} item={index} title={title} pages={selected.pages}/>}
+          {selected.pages > 0 && <PageReader key={index + ":" + selected.pages} coursePath={studySubject.path} item={index} title={title} pages={selected.pages} navigation={selected.navigation} jump={jump?.index===index ? jump : undefined}/>}
           {typed && (selected.pages > 0 ? <details className="px-4 py-4 sm:px-6">
             <summary className="cursor-pointer text-sm font-semibold text-foreground">Read text version</summary>
             <div className={`mt-3 ${prose}`} dangerouslySetInnerHTML={{__html:normaliseRichLinkTargets(selected.html)}}/>
@@ -69,32 +78,103 @@ export function RevisionNotesView({ reader, itemIds, sections, tier, onTrial, st
         <p className="mt-2 text-sm text-secondary">{active?.children?.length ? "Choose a subtopic to see what’s available." : "This topic is listed so you can browse the course outline."}</p>
       </div>}
     </section>
-    <ResourceChapterSidebar sections={sections} selected={active?.id} isLocked={i=>!canViewSubtopic(i,tier)} onSelect={chapter => {
+    <ResourceChapterSidebar sections={currentSections} selected={active?.id} isLocked={i=>!reader[i]?.available} onSelect={chapter => {
       if (chapter.notesIndex === undefined) setSelectedHeading(chapter);
-      else {setSelectedHeading(undefined); selectIndex(chapter.notesIndex);}
+      else {
+        setSelectedHeading(undefined);
+        if (chapter.documentPage) {
+          if (chapter.notesIndex!==index) selectIndex(chapter.notesIndex);
+          setJump({index:chapter.notesIndex,page:chapter.documentPage,chapter:chapter.id});
+        } else {
+          setJump(undefined);
+          selectIndex(chapter.notesIndex);
+        }
+      }
     }}/>
   </div>;
 }
 
-function PageReader({ coursePath, item, title, pages }: {coursePath:string; item:number; title:string; pages:number}) {
-  const [page,setPage] = useState(1);
-  const [size,setSize] = useState<"fit"|"large">("fit");
-  const [failed, setFailed] = useState<number>();
-  const action = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg border border-white/10 px-2 text-sm text-foreground disabled:opacity-40 hover:bg-white/5";
+function PageReader({ coursePath,item,title,pages,navigation,jump }: {
+  coursePath:string; item:number; title:string; pages:number; navigation?:NoteNavigation; jump?:{page:number};
+}) {
+  const [page,setPage]=useState(1);
+  const [size,setSize]=useState<"fit"|"large">("fit");
+  const [failed,setFailed]=useState<Set<number>>(()=>new Set());
+  const viewport=useRef<HTMLDivElement>(null);
+  const layouts=useRef<Array<HTMLElement|null>>([]);
+  const zoomAt=useRef<number|null>(null);
+  const tail=useRef<HTMLDivElement>(null);
+  const action="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg border border-white/10 px-2 text-sm text-foreground disabled:opacity-40 hover:bg-white/5";
+
+  function go(to:number, reveal=false, moveFocus=false) {
+    const box=viewport.current, target=layouts.current[to-1];
+    if (!box || !target || to<1 || to>pages) return;
+    box.scrollTo({top:box.scrollTop+target.getBoundingClientRect().top-box.getBoundingClientRect().top-10,behavior:"instant"});
+    setPage(to);
+    if (reveal) {
+      const rect=box.getBoundingClientRect();
+      if (rect.top>window.innerHeight-140 || rect.bottom<140) box.scrollIntoView({block:"start",behavior:"instant"});
+    }
+    if (moveFocus) target.focus({preventScroll:true});
+  }
+
+  useLayoutEffect(()=>{
+    if (jump) go(jump.page,true);
+    // Only an explicit chapter selection requests a new jump.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[jump]);
+  useLayoutEffect(()=>{
+    if (zoomAt.current!==null) {
+      go(zoomAt.current);
+      zoomAt.current=null;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[size]);
+
+  useEffect(()=>{
+    const box=viewport.current, last=layouts.current[pages-1], spacer=tail.current;
+    if (!box || !last || !spacer) return;
+    // Keep the final paper page reachable at the top, including short landscape pages.
+    const resize=()=>{spacer.style.height=Math.max(0,box.clientHeight-last.offsetHeight-20)+"px";};
+    const observer=new ResizeObserver(resize);
+    observer.observe(box); observer.observe(last); resize();
+    return ()=>observer.disconnect();
+  },[pages]);
+
+  function onScroll() {
+    const box=viewport.current;
+    if (!box) return;
+    const edge=box.getBoundingClientRect().top+20;
+    const current=layouts.current.findIndex(el=>el && el.getBoundingClientRect().bottom>edge);
+    if (current>=0) setPage(current+1);
+  }
+
   return <div className="print:hidden">
     <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2.5">
-      <button type="button" className={action} aria-label="Previous page" disabled={page<=1} onClick={()=>setPage(p=>p-1)}><ChevronLeft className="size-4" aria-hidden="true"/></button>
+      <button type="button" className={action} aria-label="Previous page" disabled={page<=1} onClick={()=>go(page-1)}><ChevronLeft className="size-4" aria-hidden="true"/></button>
       <span className="min-w-20 text-center text-sm text-secondary" aria-live="polite">Page {page} of {pages}</span>
-      <button type="button" className={action} aria-label="Next page" disabled={page>=pages} onClick={()=>setPage(p=>p+1)}><ChevronRight className="size-4" aria-hidden="true"/></button>
-      <button type="button" className={action + " ml-auto"} aria-pressed={size==="large"} onClick={()=>setSize(s=>s==="large"?"fit":"large")}>{size==="large"?"Fit width":"Zoom in"}</button>
+      <button type="button" className={action} aria-label="Next page" disabled={page>=pages} onClick={()=>go(page+1)}><ChevronRight className="size-4" aria-hidden="true"/></button>
+      <button type="button" className={action+" ml-auto"} aria-pressed={size==="large"} onClick={()=>{zoomAt.current=page;setSize(s=>s==="large"?"fit":"large");}}>{size==="large"?"Fit width":"Zoom in"}</button>
     </div>
-    <div tabIndex={size==="large"?0:undefined} aria-label={size==="large"?"Zoomed note page":undefined} className="min-w-0 overflow-auto bg-black/20 p-2.5 sm:p-4">
-      {failed===page ? <p role="status" className="p-3 text-sm text-secondary">This preview didn’t load. Try refreshing or use the text version if it’s available.</p> :
-        // Images are private, membership-checked, and must not be routed through a public image cache.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={page} src={noteAssetPath(coursePath,item,"p"+page)} alt={`${title}, page ${page} of ${pages}`}
-          onError={()=>setFailed(page)} draggable={false}
-          className={`mx-auto bg-white shadow-lg ${size==="large"?"w-[155%] max-w-none":"h-auto w-full"}`}/>}
+    <div ref={viewport} onScroll={onScroll} tabIndex={0} role="region" aria-label="Scrollable PDF pages" className="max-h-[min(75dvh,56rem)] min-w-0 scroll-mt-20 overflow-auto bg-black/20 p-2.5 sm:p-4">
+      <div className={size==="large" ? "w-[155%] space-y-3" : "w-full space-y-3"}>
+        {Array.from({length:pages},(_,i)=>{
+          const n=i+1, layout=navigation?.pages[i];
+          return <figure key={n} tabIndex={-1} ref={el=>{layouts.current[i]=el;}} aria-label={"Page "+n}
+            className="relative mx-auto w-full bg-white shadow-lg" style={{aspectRatio:layout?.ratio ?? 0.707}}>
+            {failed.has(n) ? <p role="status" className="p-3 text-sm text-slate-700">This preview page couldn’t load. Refresh to try again.</p> :
+              // Images are private, membership-checked, and must not be routed through a public image cache.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={noteAssetPath(coursePath,item,"p"+n)} alt={title+", page "+n+" of "+pages} loading={n===1 || n===page ? "eager" : "lazy"}
+                onError={()=>setFailed(old=>new Set(old).add(n))} draggable={false} className="absolute inset-0 size-full object-contain"/>}
+            {!failed.has(n) && layout?.links.map(({to,box:[x,y,w,h]},link)=><button key={link} type="button"
+              aria-label={"Jump to page "+to} title={"Jump to page "+to}
+              onClick={()=>go(to,false,true)} style={{left:x*100+"%",top:y*100+"%",width:w*100+"%",height:h*100+"%"}}
+              className="absolute rounded-sm hover:bg-blue-500/20 focus-visible:bg-blue-500/25 focus-visible:outline-2 focus-visible:outline-blue-700"/>)}
+          </figure>;
+        })}
+        <div ref={tail} aria-hidden="true"/>
+      </div>
     </div>
   </div>;
 }

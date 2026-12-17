@@ -48,7 +48,6 @@ import {
 } from "@/lib/masteryStore";
 import { toPublicMastery } from "@/lib/mastery";
 import { getMembershipStatus } from "@/lib/membership.server";
-import { canViewSubtopic } from "@/lib/membership";
 import { flattenSubtopics, revisionReaderData } from "@/lib/revisionNotes";
 import { currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
@@ -268,7 +267,7 @@ export default async function SubjectContentPage({
         ) : isRevisionNotes && revisionNotes ? (
           <RevisionNotesView
             sections={chapterSections}
-            reader={revisionReaderData(revisionNotes, index => canViewSubtopic(index, membershipTier))}
+            reader={revisionReaderData(revisionNotes, membershipTier)}
             itemIds={flattenSubtopics(revisionNotes).map(({topic, sub}) => topic.id + "/" + sub.id)}
             tier={membershipTier}
             onTrial={membership.onTrial}

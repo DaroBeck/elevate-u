@@ -8,3 +8,9 @@
 6. Failed or abandoned uploads can leave unreferenced objects under `notes/<course>/<bundle-id>/`. Remove unreferenced bundles after checking existing saved notes, not by applying a blanket expiry to the whole prefix.
 
 Flashcards and Mind Maps intentionally render only a course-specific topic browser, with no generated content. The public Full Course uses individually arranged lessons from Staff → Admin View → Full Course. The chapter order is independent from the specification. Verify video sharing and attachment links before publishing. This batch does not enable payments, create storage, or configure production Clerk.
+
+## One PDF for the whole course
+
+- Upload the PDF as usual, then select **Use as the full-course notes PDF** on one upload. This reader starts at its cover (first PDF page) and the next pages follow by scrolling or using the arrows. The full document is Silver and Gold only, even when it is the first upload. A paid Gold member can download the original.
+- The right-hand chapters are taken from the PDF's bookmarks. Edit the map in Staff if needed: enter the PDF page number, a vertical bar and the title (e.g. `5 | Atomic structure`). Indent subtopics by two spaces. Use PDF page numbers counted from the cover, not the printed page labels. Cover and Contents entries are excluded from the sidebar.
+- Actual links to pages in the PDF are preserved as clickable areas. A printed topic name or number without an embedded link will not behave like a link. Re-upload older PDFs to pick up bookmarks and page links. The web reader still never exposes the original PDF to non-downloadable memberships.

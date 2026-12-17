@@ -1,7 +1,7 @@
 import { getMembershipStatus } from "@/lib/membership.server";
-import { canDownloadNotes, canViewSubtopic } from "@/lib/membership";
+import { canDownloadNotes } from "@/lib/membership";
 import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
-import { flattenSubtopics } from "@/lib/revisionNotes";
+import { canReadNote, flattenSubtopics } from "@/lib/revisionNotes";
 import { legacyNotesLink, noteAssetAllowed, noteAssetNumber } from "@/lib/revisionNoteAssets";
 import { readNoteAsset } from "@/lib/revisionNoteStorage.server";
 import { examBoardsFor, levelLabels, resolveSubjectForLevel, slugify, type Level } from "@/lib/subjects";
@@ -17,12 +17,12 @@ export async function GET(_request: Request, {params}: {params: Promise<{level: 
   if (!name || slugify(name) !== subject || !examBoardsFor(level as Level, name).some(entry => entry.code === board)) return missing();
   const membership = await getMembershipStatus();
   const index = Number(item);
-  const view = canViewSubtopic(index, membership.tier);
+  const {sub} = flattenSubtopics(await getDisplayRevisionNotes(level, subject, board))[index] ?? {};
+  const view = canReadNote(sub,index,membership.tier);
   const download = canDownloadNotes(membership.tier, membership.onTrial);
   if (!view || (asset === "download" && !download)) {
     return new Response(null, {status:403, headers});
   }
-  const {sub} = flattenSubtopics(await getDisplayRevisionNotes(level, subject, board))[index] ?? {};
   if (!sub || !noteAssetAllowed(asset, sub.bundle?.pages ?? 0, view, download)) return missing();
   if (asset === "download" && !sub.bundle) {
     const href = legacyNotesLink(sub.pdfUrl);

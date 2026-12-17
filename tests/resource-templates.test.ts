@@ -1,9 +1,10 @@
+import { noteChapterMap, parseNoteNavigation } from "../src/lib/revisionNoteNavigation";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { canDownloadNotes, canViewSubtopic } from "../src/lib/membership";
+import { canDownloadNotes } from "../src/lib/membership";
 import { noteAssetAllowed, noteAssetNumber, parseNoteBundle } from "../src/lib/revisionNoteAssets";
-import { revisionReaderData, type RevisionNotes } from "../src/lib/revisionNotes";
-import { activeResourceChapter, resourceChapters } from "../src/lib/resourceChapters";
+import { canReadNote, revisionReaderData, type RevisionNotes } from "../src/lib/revisionNotes";
+import { activeResourceChapter, documentResourceChapters, resourceChapters } from "../src/lib/resourceChapters";
 import { buildBankOutline } from "../src/lib/questionBank";
 import { getCourseOverview } from "../src/lib/courseOverview";
 import { getBankSpecificationDetails } from "../src/lib/questionBankSpecDetails";
@@ -27,7 +28,7 @@ test("revision preview access and original download checks are independent", () 
 });
 
 test("page props never contain original note URLs or object keys and omit locked bodies", () => {
-  const data = revisionReaderData(notes, i=>canViewSubtopic(i,"free"));
+  const data = revisionReaderData(notes, "free");
   assert.deepEqual(data.map(({pages,html})=>({pages,html})),[{pages:2,html:"First page"},{pages:0,html:""}]);
   assert.doesNotMatch(JSON.stringify(data),/secret-original|df1561b0|Members only/);
 });
@@ -52,4 +53,28 @@ test("the WJEC legacy Numeracy route has the direct PDF, and either unit can tes
   const courses = getCourseOverview("gcse","mathematics-numeracy","wjec");
   assert.equal(courses?.length,3);
   for (const variant of courses ?? []) for (const topic of variant.topics ?? []) assert.deepEqual(topic.assessedIn,["u1","u2"]);
+});
+
+test("full course PDF is not the free taster and its cover and contents are not topics", () => {
+  const chapters=noteChapterMap("1 | Front cover\n2 | Contents\n3 | Cells\n  4 | Membranes\n61 | Bad page",57);
+  assert.deepEqual(chapters,[{title:"Cells",page:3,depth:0},{title:"Membranes",page:4,depth:1}]);
+  const outline=documentResourceChapters(chapters,0);
+  assert.equal(outline[0].chapters[0].documentPage,3);
+  assert.equal(outline[0].chapters[0].children?.[0].documentPage,4);
+  const full = {id:"full",title:"Full notes",html:"Locked notes",bundle:{...bundle,pages:57,courseReader:true as const,navigation:{pages:[],chapters}}};
+  const authored = {topics:[{id:"course",title:"Course",subtopics:[full]}]};
+  assert.equal(canReadNote(full,0,"free"),false);
+  assert.equal(revisionReaderData(authored,"free")[0].navigation,undefined);
+  assert.equal(revisionReaderData(authored,"free")[0].html,"");
+  assert.equal(revisionReaderData(authored,"novice")[0].pages,57);
+  assert.deepEqual(resourceChapters([],authored),[]);
+});
+
+test("only valid in-document link bounds and destinations survive saved metadata", () => {
+  const valid={to:2,box:[0.1,0.2,0.3,0.4]};
+  const data=parseNoteNavigation({pages:[{ratio:1.6,links:[valid,
+    {to:3,box:[0,0,1,1]}, {to:1,box:[0.9,0.1,0.2,0.1]}, {to:1,box:[0,0,0,0]},
+    {to:"javascript:alert(1)",box:[0,0,1,1]},
+  ]}],chapters:[{title:"Table of contents",page:1,depth:0},{title:"First topic",page:2,depth:0}]},2);
+  assert.deepEqual(data,{pages:[{ratio:1.6,links:[valid]}],chapters:[{title:"First topic",page:2,depth:0}]});
 });

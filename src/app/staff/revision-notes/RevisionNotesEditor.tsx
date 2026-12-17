@@ -19,6 +19,7 @@ import {
   type RnTopic,
 } from "@/lib/revisionNotes";
 import { legacyNotesLink, noteUploadMaxBytes } from "@/lib/revisionNoteAssets";
+import { noteChapterMap } from "@/lib/revisionNoteNavigation";
 import { renderNotePreview } from "@/components/revision/renderNotePreview.client";
 import { RichTextEditor } from "../content-overview/RichTextEditor";
 import {
@@ -348,10 +349,10 @@ function PdfSection({
       if (!response.ok) throw new Error(response.message);
     }
     try {
-      const pages = await renderNotePreview(file, (page, image) => upload("p" + page, image, "p" + page + ".webp"),
+      const rendered = await renderNotePreview(file, (page, image) => upload("p" + page, image, "p" + page + ".webp"),
         (page,count) => setMsg(`Preparing preview page ${page} of ${count}…`));
       await upload("original", file, file.name);
-      onChange({bundle:{id,pages}, pdfUrl:undefined});
+      onChange({bundle:{id,...rendered,...(subtopic.bundle?.courseReader ? {courseReader:true as const} : {})}, pdfUrl:undefined});
       setMsg("Preview and original uploaded. Save the notes to make them available.");
     } catch (error) {
       setMsg(error instanceof Error ? error.message : "Could not prepare that PDF.");
@@ -401,6 +402,19 @@ function PdfSection({
           </label>
           <p className="self-center text-xs text-secondary">PDF only, up to 4 MB. Include typed notes below for a selectable reading alternative.</p>
         </div>
+        {subtopic.bundle && <div className="mt-3 space-y-2 text-xs text-secondary">
+          <label className="flex items-center gap-2"><input type="checkbox" checked={Boolean(subtopic.bundle.courseReader)}
+            onChange={e=>{const bundle=subtopic.bundle; if(bundle) onChange({bundle:{...bundle,courseReader:e.target.checked ? true : undefined}});}} />
+            Use as the full-course notes PDF (Silver and Gold; opens at the cover)</label>
+          {subtopic.bundle.courseReader && <label className="block">Chapters and page numbers
+            <textarea key={subtopic.bundle.id} className="mt-1 block w-full rounded-lg border border-white/15 bg-black/15 p-2 font-mono"
+              rows={4} defaultValue={subtopic.bundle.navigation?.chapters.map(ch=>"  ".repeat(ch.depth)+ch.page+" | "+ch.title).join("\n") ?? ""}
+              onChange={e=>{const bundle=subtopic.bundle; if(bundle) onChange({bundle:{...bundle,navigation:{
+                pages:bundle.navigation?.pages ?? [],chapters:noteChapterMap(e.target.value,bundle.pages),
+              }}});}} />
+            PDF bookmarks fill this in automatically. For manual entries, use “5 | Atomic structure” on its own line; indent two spaces for subtopics. Cover and Contents stay off the topic list.
+          </label>}
+        </div>}
         {msg && <p role="status" className="mt-2 text-xs text-secondary">{msg}</p>}
       </div>
     </div>

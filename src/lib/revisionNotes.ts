@@ -1,3 +1,4 @@
+import { canViewSubtopic, type MembershipTier } from "./membership";
 import { legacyNotesLink, parseNoteBundle, type NoteBundle } from "./revisionNoteAssets";
 
 // Revision notes are organised as Topics → Subtopics, each subtopic holding
@@ -124,12 +125,22 @@ export function notesForMember(notes: RevisionNotes, canView: (globalIndex: numb
   };
 }
 
+export function canReadNote(sub: RnSubtopic | undefined, index: number, tier: MembershipTier) {
+  // A whole-course PDF must not accidentally become the free first-subtopic taster.
+  return sub?.bundle?.courseReader ? tier !== "free" : canViewSubtopic(index,tier);
+}
+
 /** Information needed for the viewer, without any bucket keys or source links. */
-export function revisionReaderData(notes: RevisionNotes, canView: (index: number) => boolean) {
-  return flattenSubtopics(notes).map(({sub, globalIndex}) => ({
+export function revisionReaderData(notes: RevisionNotes, tier: MembershipTier) {
+  return flattenSubtopics(notes).map(({sub, globalIndex}) => {
+    const allowed=canReadNote(sub,globalIndex,tier);
+    return ({
     title: sub.title,
-    html: canView(globalIndex) ? sub.html : "",
-    pages: canView(globalIndex) ? sub.bundle?.pages ?? 0 : 0,
-    hasDownload: canView(globalIndex) && Boolean(sub.bundle || legacyNotesLink(sub.pdfUrl)),
-  }));
+    html: allowed ? sub.html : "",
+    pages: allowed ? sub.bundle?.pages ?? 0 : 0,
+    hasDownload: allowed && Boolean(sub.bundle || legacyNotesLink(sub.pdfUrl)),
+    available:allowed,
+    courseReader:sub.bundle?.courseReader === true,
+    navigation:allowed ? sub.bundle?.navigation : undefined,
+  }); });
 }

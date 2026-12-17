@@ -1,4 +1,5 @@
 import { bankTopicTitleKey, getBankPickerLabels, type BankOutline, type BankTopic } from "./questionBank";
+import type { NoteChapter } from "./revisionNoteNavigation";
 import { flattenSubtopics, type RevisionNotes } from "./revisionNotes";
 
 export type ResourceChapter = {
@@ -7,6 +8,7 @@ export type ResourceChapter = {
   number?: string;
   children?: ResourceChapter[];
   notesIndex?: number;
+  documentPage?: number;
 };
 export type ResourceChapterSection = { id: string; label: string; chapters: ResourceChapter[] };
 
@@ -42,6 +44,7 @@ export function resourceChapters(outlines: BankOutline[], notes?: RevisionNotes)
   const nodes = (list: ResourceChapter[]): ResourceChapter[] => list.flatMap(node => [node, ...nodes(node.children ?? [])]);
   const extras = new Map<string, ResourceChapter>();
   for (const { topic, sub, globalIndex } of flattenSubtopics(notes)) {
+    if (sub.bundle?.courseReader) continue;
     const title = bankTopicTitleKey(sub.title);
     const matches = sections.flatMap(section => nodes(section.chapters)).filter(chapter => bankTopicTitleKey(chapter.title) === title);
     const exact = matches.length === 1 ? matches[0] : undefined;
@@ -69,4 +72,18 @@ export function activeResourceChapter(sections: ResourceChapterSection[], id: st
     const chapter = find(section.chapters);
     if (chapter) return chapter;
   }
+}
+
+
+export function documentResourceChapters(chapters: NoteChapter[], notesIndex: number): ResourceChapterSection[] {
+  const roots: ResourceChapter[] = [];
+  const path: ResourceChapter[] = [];
+  for (const [i,chapter] of chapters.entries()) {
+    const depth = Math.min(chapter.depth,path.length);
+    const node: ResourceChapter = {id:"pdf-"+i,title:chapter.title,notesIndex,documentPage:chapter.page};
+    if (!depth) roots.push(node);
+    else (path[depth-1].children ??= []).push(node);
+    path.splice(depth, path.length-depth,node);
+  }
+  return [{id:"pdf-outline",label:"Chapters and topics",chapters:roots}];
 }
