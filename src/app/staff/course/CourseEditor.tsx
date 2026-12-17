@@ -141,9 +141,9 @@ export function CourseEditor({
         {syncMsg && <span className="text-xs text-secondary">{syncMsg}</span>}
       </div>
 
-      <div className="mt-4 grid gap-5 lg:grid-cols-[320px_1fr]">
+      <div className="mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
         {/* Outline: topics → subtopics → lessons */}
-        <div className="lg:sticky lg:top-6 lg:self-start">
+        <div className="min-w-0 lg:sticky lg:top-6 lg:self-start">
           <p className="mb-2 text-sm font-semibold text-foreground">
             Sections · chapters · lessons
           </p>
@@ -162,7 +162,7 @@ export function CourseEditor({
                       setTopic(topic.id, (t) => ({ ...t, title: e.target.value }))
                     }
                     placeholder="Section title"
-                    className="w-full rounded-lg bg-transparent px-2 py-1.5 text-sm font-semibold text-foreground placeholder:text-secondary/60 focus:bg-primary focus:outline-none"
+                    className="min-w-0 flex-1 rounded-lg bg-transparent px-2 py-1.5 text-sm font-semibold text-foreground placeholder:text-secondary/60 focus:bg-primary focus:outline-none"
                   />
                   <MiniBtn label="Move section up" disabled={ti === 0} onClick={() => {setReviewed(false);setTopics((ts) => moveInArray(ts, ti, -1));}}>
                     <ArrowUp className="size-3.5" aria-hidden="true" />
@@ -190,7 +190,7 @@ export function CourseEditor({
                             }))
                           }
                           placeholder="Chapter title"
-                          className="w-full rounded-lg bg-transparent px-2 py-1 text-xs font-semibold uppercase tracking-wide text-secondary placeholder:text-secondary/50 focus:bg-primary focus:text-foreground focus:outline-none"
+                          className="min-w-0 flex-1 rounded-lg bg-transparent px-2 py-1 text-xs font-semibold uppercase tracking-wide text-secondary placeholder:text-secondary/50 focus:bg-primary focus:text-foreground focus:outline-none"
                         />
                         <MiniBtn label="Move chapter up" disabled={si === 0} onClick={() => setTopic(topic.id, (t) => ({ ...t, subtopics: moveInArray(t.subtopics, si, -1) }))}>
                           <ArrowUp className="size-3.5" aria-hidden="true" />
@@ -212,7 +212,7 @@ export function CourseEditor({
                             <button
                               type="button"
                               onClick={() => setSelectedId(lesson.id)}
-                              className={`flex-1 truncate rounded-lg px-2 py-1.5 text-left text-sm transition-colors ${
+                              className={`min-w-0 flex-1 truncate rounded-lg px-2 py-1.5 text-left text-sm transition-colors ${
                                 selectedId === lesson.id
                                   ? "bg-accent/15 font-medium text-accent"
                                   : "text-secondary hover:bg-white/5 hover:text-foreground"
@@ -271,7 +271,7 @@ export function CourseEditor({
         </div>
 
         {/* Lesson content */}
-        <div>
+        <div className="min-w-0">
           {selected ? (
             <LessonEditor
               key={selected.id}
@@ -458,10 +458,10 @@ function ResourceRow({
   }
 
   return (
-    <div className="grid items-center gap-2 sm:grid-cols-[1fr_1fr_auto_auto_auto]">
-      <input value={res.label} onChange={(e) => onChange({ label: e.target.value })} placeholder="Label (e.g. Worksheet)" className={field} />
-      <input value={res.url} onChange={(e) => onChange({ url: e.target.value })} placeholder="Link, or upload →" className={field} />
-      <select aria-label="Resource type" value={res.kind ?? ""} onChange={e=>onChange({kind:courseResourceKinds.find(value=>value===e.target.value)})} className={field}>
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+      <input value={res.label} onChange={(e) => onChange({ label: e.target.value })} placeholder="Label (e.g. Worksheet)" className={field+" col-span-full min-w-0 sm:col-span-1"} />
+      <input value={res.url} onChange={(e) => onChange({ url: e.target.value })} placeholder="Link, or upload →" className={field+" col-span-full min-w-0 sm:col-span-2"} />
+      <select aria-label="Resource type" value={res.kind ?? ""} onChange={e=>onChange({kind:courseResourceKinds.find(value=>value===e.target.value)})} className={field+" col-span-full min-w-0 sm:col-span-1"}>
         <option value="">Auto-detect</option><option value="pdf">PDF preview + download</option><option value="slides">Slides</option>
         <option value="file">Downloadable file</option><option value="link">Link</option>
       </select>
@@ -470,8 +470,8 @@ function ResourceRow({
         {uploading ? "…" : "Upload"}
         <input type="file" accept=".pdf,.pptx,.docx,.xlsx" onChange={onPick} disabled={uploading} className="hidden" />
       </label>
-      {uploadError && <p role="status" className="text-xs text-gold sm:col-span-full">{uploadError}</p>}
-      <button type="button" onClick={onRemove} aria-label="Remove resource" className="rounded-full p-1.5 text-secondary hover:bg-red-400/10 hover:text-red-400 transition-colors">
+      {uploadError && <p role="status" className="order-last col-span-full text-xs text-gold">{uploadError}</p>}
+      <button type="button" onClick={onRemove} aria-label="Remove resource" className="justify-self-end rounded-full p-1.5 text-secondary hover:bg-red-400/10 hover:text-red-400 transition-colors">
         <X className="size-4" aria-hidden="true" />
       </button>
     </div>
