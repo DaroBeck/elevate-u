@@ -18,9 +18,11 @@ test("the Biology archive remains specific to standalone AQA GCSE Biology", () =
     assert.deepEqual(filterArchive(biology.papers, { ...all, year }).map((paper) => paper.code),
       ["8461/1F", "8461/1H", "8461/2F", "8461/2H"]);
   }
+  // AQA's own files, plus archived copies of the June 2018 papers AQA no longer hosts.
+  const official = (url?: string) => url?.startsWith("https://www.aqa.org.uk/files/") ||
+    url?.startsWith("https://freeexampapers.com/exam-papers/GCSE/Biology/AQA/8461/");
   assert.ok(biology.papers.every((paper) => paper.durationMinutes === 105 &&
-    paper.questionPaper?.startsWith("https://www.aqa.org.uk/files/") &&
-    paper.markScheme?.startsWith("https://www.aqa.org.uk/files/")));
+    official(paper.questionPaper) && official(paper.markScheme)));
 });
 
 test("archive can combine filters and sort by year in either direction", () => {

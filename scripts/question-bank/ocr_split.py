@@ -45,6 +45,7 @@ def split_paper(path):
     last_q = 0
     last_a = ""                     # the current question's last part letter
     last_i = 0                      # ...and the current part's last numeral, by its place in NUMERALS
+    q_x = None                      # where the question numbers sit in the margin
     for pno in range(doc.page_count):
         page = doc[pno]
         text = page.get_text()
@@ -56,7 +57,9 @@ def split_paper(path):
             if re.search(r"ADDITIONAL ANSWER SPACE|BLANK PAGE|END OF QUESTION PAPER", text) and not re.search(r"\[\d+\]", text):
                 continue
         H, W = page.rect.height, page.rect.width
-        for t, (x0, y0, x1, y1), bold in _glued_marks(list(_spans(page))):
+        spans = _glued_marks(list(_spans(page)))
+        numbers = [(b[0], b[1]) for t, b, bold in spans if bold and re.fullmatch(r"\d{1,2}", t.strip())]
+        for t, (x0, y0, x1, y1), bold in spans:
             if y0 < 0.06 * H or y0 > 0.95 * H:
                 continue
             if y0 > 0.915 * H and not (re.fullmatch(r"[.…\s]*\[\d{1,2}\]", t) or (bold and re.fullmatch(r"\([a-h]\)\*?", t))):
@@ -74,6 +77,9 @@ def split_paper(path):
                     continue
                 if qn and x0 >= 0.11 * W and int(qn) != last_q + 1:
                     continue                 # a numbered list just inside the margin, not a question
+                if (qn and not (al or rn) and q_x is not None and x0 > q_x + 0.025 * W
+                        and any(abs(nx - x0) < 4 and 0 < y0 - ny < 40 for nx, ny in numbers)):
+                    continue                 # ...or a list indented from the margin's question numbers
                 if qn and int(qn) <= last_q:
                     if not (al or rn):
                         continue             # questions only count up: a bold number in a figure
@@ -90,6 +96,7 @@ def split_paper(path):
                 if rn and not qn and not al and rn in NUMERALS and NUMERALS.index(rn) + 1 <= last_i:
                     continue                 # "parts (iii) and (iv)": numerals only count up too
                 if qn:
+                    q_x = x0 if q_x is None else min(q_x, x0)
                     events.append((pno, y0, y1, "q", qn))
                     last_q = max(last_q, int(qn))
                     last_a = ""
@@ -101,7 +108,7 @@ def split_paper(path):
                 if rn:
                     events.append((pno, y0, y1, "i", rn))
                     last_i = NUMERALS.index(rn) + 1 if rn in NUMERALS else last_i
-            elif x1 > 0.8 * W and (mk := re.fullmatch(r"[.…\s]*\[(\d{1,2})\]", t)) and (x0 > 0.8 * W or t[0] != "["
+            elif x1 > 0.8 * W and (mk := re.fullmatch(r"(?:Answer\b[^\[\]]*?\.{4,}[^\[\].]{0,20}?)?[.…\s]*\[(\d{1,2})\]", t)) and (x0 > 0.8 * W or t[0] != "["
                                                                                      or x1 - x0 < 0.75 * W):
                 # the marks token, on its own or at the end of an answer line's dots
                 events.append((pno, y0, y1, "m", int(mk.group(1))))

@@ -14,6 +14,7 @@ export const questionBankRoutes = [
   { path: "/gcse/mathematics/aqa", name: "Mathematics", level: "GCSE", board: "AQA" },
   { path: "/gcse/biology/aqa", name: "Biology", level: "GCSE", board: "AQA" },
   { path: "/gcse/biology/edexcel", name: "Biology", level: "GCSE", board: "Pearson Edexcel" },
+  { path: "/gcse/biology/ocr-a", name: "Biology A (Gateway)", level: "GCSE", board: "OCR" },
   { path: "/gcse/chemistry/aqa", name: "Chemistry", level: "GCSE", board: "AQA" },
   { path: "/gcse/physics/aqa", name: "Physics", level: "GCSE", board: "AQA" },
   { path: "/gcse/geography/aqa", name: "Geography", level: "GCSE", board: "AQA" },

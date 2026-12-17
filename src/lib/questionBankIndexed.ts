@@ -12,6 +12,7 @@ import aqaGcseChemistry from "./questionBankData/aqa-gcse-chemistry.json";
 import aqaGcsePhysics from "./questionBankData/aqa-gcse-physics.json";
 import edexcelChemistry from "./questionBankData/edexcel-chemistry.json";
 import edexcelGcseBiology from "./questionBankData/edexcel-gcse-biology.json";
+import ocrGcseBiologyA from "./questionBankData/ocr-gcse-biology-a.json";
 import edexcelMaths from "./questionBankData/edexcel-maths.json";
 import ocrBiologyA from "./questionBankData/ocr-biology-a.json";
 import ocrMeiFurtherMaths from "./questionBankData/ocr-mei-further-maths.json";
@@ -31,6 +32,7 @@ const indexed: Record<string, IndexedRoute> = {
   ...(ocrBiologyA as unknown as Record<string, IndexedRoute>),
   ...(edexcelChemistry as unknown as Record<string, IndexedRoute>),
   ...(edexcelGcseBiology as unknown as Record<string, IndexedRoute>),
+  ...(ocrGcseBiologyA as unknown as Record<string, IndexedRoute>),
   ...(edexcelMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiFurtherMaths as unknown as Record<string, IndexedRoute>),
