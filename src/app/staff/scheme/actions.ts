@@ -1,7 +1,6 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { parseCourseTopics, type CourseSubtopic } from "@/lib/course";
 import { parseMasteryTopics, type MasterySubtopicT } from "@/lib/mastery";
 import {
   parseRevisionTopics,
@@ -66,11 +65,10 @@ export async function saveSchemeAndSync(input: {
       create: { ...base, topics: master },
     });
 
-    // 2) Reconcile all four content types to match the scheme verbatim,
+    // 2) Reconcile the scheme-linked content types to match the scheme verbatim,
     //    carrying each existing subtopic's content onto the matching node.
-    const [rnRow, courseRow, masteryRow, tqRow] = await Promise.all([
+    const [rnRow, masteryRow, tqRow] = await Promise.all([
       prisma.revisionNoteSet.findUnique({ where }),
-      prisma.courseSet.findUnique({ where }),
       prisma.masterySet.findUnique({ where }),
       prisma.topicalQuestionSet.findUnique({ where }),
     ]);
@@ -79,12 +77,6 @@ export async function saveSchemeAndSync(input: {
       parseRevisionTopics(rnRow?.topics),
       schemeNodes,
       (id, title): RnSubtopic => ({ id, title, html: "" }),
-      (id, title, subtopics) => ({ id, title, subtopics }),
-    );
-    const courseTopics = reconcileToScheme(
-      parseCourseTopics(courseRow?.topics),
-      schemeNodes,
-      (id, title): CourseSubtopic => ({ id, title, lessons: [] }),
       (id, title, subtopics) => ({ id, title, subtopics }),
     );
     const masteryTopics = reconcileToScheme(
@@ -106,11 +98,6 @@ export async function saveSchemeAndSync(input: {
         update: { topics: rnTopics },
         create: { ...base, topics: rnTopics },
       }),
-      prisma.courseSet.upsert({
-        where,
-        update: { topics: courseTopics },
-        create: { ...base, topics: courseTopics },
-      }),
       prisma.masterySet.upsert({
         where,
         update: { topics: masteryTopics },
@@ -125,7 +112,6 @@ export async function saveSchemeAndSync(input: {
 
     for (const p of [
       "revision-notes",
-      "course",
       "subject-mastery",
       "question-bank",
       "topic-practice",
@@ -139,7 +125,7 @@ export async function saveSchemeAndSync(input: {
     const subCount = master.reduce((n, t) => n + t.subtopics.length, 0);
     return {
       ok: true,
-      message: `Saved ${topicCount} topics / ${subCount} subtopics and synced to Revision Notes, Subject Mastery, Course and Topical Questions.`,
+      message: `Saved ${topicCount} topics / ${subCount} subtopics and synced to Revision Notes, Subject Mastery and Topical Questions.`,
     };
   } catch (error) {
     return { ok: false, message: describeSaveError(error) };

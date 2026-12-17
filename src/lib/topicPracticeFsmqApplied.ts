@@ -1,0 +1,178 @@
+import type { FsmqPracticePack, PracticeExercise } from "./topicPracticeFsmq";
+
+const q = (prompt:string, ...steps:string[]):PracticeExercise => ({prompt,steps});
+const e = (marks:number,prompt:string,...steps:string[]):PracticeExercise => ({prompt,steps,marks});
+const trig = "Applications of trigonometry";
+const counting = "Permutations and combinations";
+const binomial = "Binomial expansion and distribution";
+
+export const fsmqAppliedPractice: readonly FsmqPracticePack[] = [
+  {
+    key:"ambiguous-sine-rule",title:"Find both triangles in the ambiguous sine-rule case",chapter:trig,skill:"Sine rule and the ambiguous case",spec:"PT2",
+    worksheet:[
+      q("In triangle ABC, a = 10, b = 10√2 and A = 30°. Find all possible values of B.",
+        "The sine rule gives sin B = b sin A/a = √2/2.",
+        "B can be 45° or 135°. Both leave a positive angle C, so both are possible."),
+      q("In triangle ABC, a = 4, b = 10 and A = 30°. Explain why this triangle cannot exist.",
+        "The sine rule would give sin B = 10(1/2)/4 = 1.25.",
+        "No real angle has this sine, so no triangle fits the data."),
+      q("In triangle ABC, a = 12, b = 6√3 and A = 60°. Show that there is only one possible value of B.",
+        "sin B = (6√3)(√3/2)/12 = 3/4. The acute candidate is about 48.6°.",
+        "The other candidate is about 131.4°. Together with A = 60° this exceeds 180°, so only 48.6° is possible."),
+    ],
+    exam:[
+      e(6,"In triangle PQR, P = 30°, QR = 8 cm and PR = 8√3 cm. Find the two possible ordered pairs (Q, R). For each triangle, find PQ, giving exact values.",
+        "QR is opposite P and PR is opposite Q. Thus sin Q = (8√3)(1/2)/8 = √3/2.",
+        "Q = 60° or 120°; R = 90° or 30° respectively.",
+        "By the sine rule, PQ = 8 sin R/sin 30° = 16 sin R.",
+        "The solutions are (Q,R) = (60°,90°) with PQ = 16 cm, and (120°,30°) with PQ = 8 cm."),
+    ],
+  },
+  {
+    key:"cosine-rule-sides-and-angles",title:"Choose the cosine rule for two sides and an angle, or three sides",chapter:trig,skill:"Cosine rule",spec:"PT2",
+    worksheet:[
+      q("Two sides of a triangle are 5 cm and 8 cm, with included angle 60°. Find the opposite side.",
+        "The cosine rule gives c² = 5² + 8² − 2(5)(8)cos 60° = 49.",
+        "Take the positive square root: c = 7 cm."),
+      q("A triangle has side lengths 5, 7 and 8 cm. Find the angle opposite its 8 cm side to 1 decimal place.",
+        "cos C = (5² + 7² − 8²)/(2 × 5 × 7) = 1/7.",
+        "C = cos⁻¹(1/7) = 81.8° to 1 decimal place."),
+      q("Two 6 m poles meet at an angle of 120°. Find the distance between their free ends, in exact form.",
+        "The included angle is obtuse, so cos 120° = −1/2.",
+        "The squared distance is 36 + 36 − 72(−1/2) = 108, so the distance is 6√3 m."),
+    ],
+    exam:[
+      e(6,"A triangle has sides AB = 9 cm, AC = 11 cm and angle BAC = 60°. Find BC exactly. Then find angle ABC to 1 decimal place.",
+        "Use the included angle: BC² = 9² + 11² − 2(9)(11)(1/2) = 103. Thus BC = √103 cm.",
+        "The side opposite angle ABC is AC = 11 cm. Apply the cosine rule again.",
+        "cos ABC = (9² + 103 − 11²)/(2 × 9 × √103) = 63/(18√103).",
+        "Angle ABC = cos⁻¹[63/(18√103)] = 69.8° to 1 decimal place."),
+    ],
+  },
+  {
+    key:"three-dimensional-slope",title:"Use the horizontal projection to find a three-dimensional slope",chapter:trig,skill:"Pythagoras and trigonometry in two and three dimensions",spec:"PT6",
+    worksheet:[
+      q("A cuboid has base 6 cm by 8 cm and height 10 cm. Find the angle between its space diagonal and the base.",
+        "The horizontal projection is the base diagonal: √(6² + 8²) = 10 cm.",
+        "tan θ = rise/run = 10/10 = 1, so θ = 45°."),
+      q("A straight tunnel runs 12 m east, 9 m north and 8 m down. Find its length.",
+        "The horizontal run is √(12² + 9²) = 15 m.",
+        "The tunnel length is √(15² + 8²) = 17 m."),
+      q("A crane cable makes an angle of 30° with the horizontal and rises 7 m. Find the length of its horizontal projection in exact form.",
+        "Let d be the horizontal projection. tan 30° = 7/d.",
+        "d = 7/tan 30° = 7√3 m."),
+    ],
+    exam:[
+      e(6,"The base of a roof is a horizontal rectangle 12 m by 16 m. Its apex is vertically above the centre and 7.5 m above the base plane. Find the length of a beam from a base corner to the apex. Find its inclination to the base plane, to 1 decimal place.",
+        "The horizontal projection reaches the centre and has components 6 m and 8 m.",
+        "Its length is √(6² + 8²) = 10 m.",
+        "The beam is √(10² + 7.5²) = √156.25 = 12.5 m long.",
+        "The inclination is tan⁻¹(7.5/10) = 36.9° to 1 decimal place."),
+    ],
+  },
+  {
+    key:"product-rule-and-factorials",title:"Count choices with the product rule and factorials",chapter:counting,skill:"The product rule and factorials",spec:"EN3",
+    worksheet:[
+      q("A lunch menu has 4 soups, 3 sandwiches and 5 fruit choices. How many lunches contain one of each?",
+        "Each soup can be paired with any of the 3 sandwiches and any of the 5 fruits.",
+        "Multiply the independent choice counts: 4 × 3 × 5 = 60."),
+      q("Find the number of orders in which six distinct books can be placed in a row.",
+        "The numbers of choices for successive positions are 6, 5, 4, 3, 2 and 1.",
+        "There are 6! = 720 orders."),
+      q("A code has two letters from A–D followed by one digit from 0–5. The letters must be different. How many codes are possible?",
+        "The first letter has 4 choices, the second has 3 remaining choices, and the digit has 6 choices.",
+        "There are 4 × 3 × 6 = 72 codes."),
+    ],
+    exam:[
+      e(6,"A three-digit number uses each of its digits once. The digits come from {0,1,2,3,4,5}. How many such numbers are even?",
+        "An even number must finish in 0, 2 or 4. The first digit cannot be 0.",
+        "If it ends in 0, there are 5 choices for the first digit and then 4 for the middle digit, giving 20.",
+        "If it ends in 2 or 4, choose the final digit in 2 ways. There are 4 allowed first digits and then 4 remaining middle digits, giving 32.",
+        "The cases are disjoint, so the total is 20 + 32 = 52."),
+    ],
+  },
+  {
+    key:"ordered-permutations",title:"Count ordered selections, including positions that must stay together",chapter:counting,skill:"Ordered selections and permutations",spec:"EN4",
+    worksheet:[
+      q("Eight runners compete for gold, silver and bronze. How many medal lists are possible?",
+        "There are 8 choices for gold, then 7 and 6 for silver and bronze.",
+        "The order of prizes matters, so the count is 8P3 = 8 × 7 × 6 = 336."),
+      q("Five distinct photos are placed in a row. The same photo has to appear first. How many orders are possible?",
+        "The first slot is fixed. Only the four remaining photos can move.",
+        "The count is 4! = 24."),
+      q("How many orders of six distinct cards have cards A and B next to each other?",
+        "Treat A and B as a single block, leaving five objects to order.",
+        "The block can be AB or BA, so the number is 5! × 2 = 240."),
+    ],
+    exam:[
+      e(6,"Seven pupils line up for a photo. Avery and Rowan must stand next to one another, but neither may stand at an end. How many line-ups are possible?",
+        "Consider pairs of consecutive positions. The permitted pairs are (2,3), (3,4), (4,5) and (5,6), giving 4 choices.",
+        "For each pair, Avery and Rowan can be placed in 2 orders.",
+        "The remaining 5 pupils can be arranged in 5! orders.",
+        "The count is 4 × 2 × 120 = 960. Each line-up is counted once."),
+    ],
+  },
+  {
+    key:"unordered-combinations",title:"Choose a team without counting the same team twice",chapter:counting,skill:"Unordered selections and combinations",spec:"EN5–EN6",
+    worksheet:[
+      q("A club chooses three of eight players for a team, with no assigned roles. How many teams are possible?",
+        "The order of names is irrelevant, so use 8C3 = (8 × 7 × 6)/(3 × 2 × 1).",
+        "This gives 56 teams."),
+      q("Choose a group of four from six older and five younger pupils, with exactly two from each age group.",
+        "Choose two older pupils in 6C2 = 15 ways and two younger ones in 5C2 = 10 ways.",
+        "Each older pair can be joined to any younger pair: 15 × 10 = 150 groups."),
+      q("A library offers nine books. How many five-book selections include a particular fixed book?",
+        "The fixed book is already chosen. Choose four more from the other eight.",
+        "The count is 8C4 = 70."),
+    ],
+    exam:[
+      e(6,"A club chooses four pupils from six Year 11 pupils and five Year 12 pupils. At least two must be from Year 12. Find the number of groups. If every possible four-person group is equally likely before this restriction, find the probability of meeting it.",
+        "Count exactly 2, 3 and 4 Year 12 pupils separately.",
+        "The counts are (5C2)(6C2) = 150, (5C3)(6C1) = 60, and (5C4)(6C0) = 5.",
+        "There are 150 + 60 + 5 = 215 valid groups.",
+        "There are 11C4 = 330 groups before restriction. The probability is 215/330 = 43/66."),
+    ],
+  },
+  {
+    key:"binomial-coefficients",title:"Find specific coefficients in a positive integer binomial expansion",chapter:binomial,skill:"Binomial coefficients and positive integer powers",spec:"EN1",
+    worksheet:[
+      q("Find the coefficient of x² in (1 + 2x)^5.",
+        "An x² term chooses 2x from exactly two factors and 1 from the other three.",
+        "The coefficient is (5C2)2² = 40."),
+      q("Expand (3 − x)^3 in ascending powers of x.",
+        "Use binomial coefficients 1, 3, 3, 1 and terms 3 and −x.",
+        "The result is 27 − 27x + 9x² − x³."),
+      q("Find the coefficient of x³ in (2 − 3x)^4.",
+        "Choose the power term (−3x) three times and the constant 2 once.",
+        "The coefficient is (4C3)(−3)³(2) = −216."),
+    ],
+    exam:[
+      e(6,"The coefficient of x² in (1 + kx)^5 is 90, where k is positive. Find k, then find the coefficient of x² in (2 − x)(1 + kx)^5.",
+        "The first x² coefficient is (5C2)k² = 10k². Since k > 0 and k² = 9, k = 3.",
+        "The x coefficient in (1 + 3x)^5 is (5C1)3 = 15.",
+        "Only 2 times the x² term and −x times the x term contribute.",
+        "The new coefficient is 2(90) − 15 = 165."),
+    ],
+  },
+  {
+    key:"two-way-tables-outcomes",title:"Complete a two-way table and use the correct denominator",chapter:counting,skill:"Counting with trees, two-way tables and Venn diagrams",spec:"EN2; EN6",
+    worksheet:[
+      q("In a class of 30, 17 walk to school, 18 bring lunch and 10 do both. How many do neither?",
+        "There are 17 + 18 − 10 = 25 who do at least one. Subtracting 10 prevents double counting.",
+        "30 − 25 = 5 do neither."),
+      q("Out of 40 pupils, 25 take a bus. Of those taking a bus, 10 are Year 11. Find the probability that a random bus pupil is Year 11.",
+        "The word 'bus' restricts the group to 25 pupils.",
+        "Of those, 10 are Year 11, so the probability is 10/25 = 2/5."),
+      q("A box contains three blue and two green counters. Draw two without replacement. Find the probability of one of each.",
+        "The two possible branches are blue then green and green then blue.",
+        "Add (3/5)(2/4) + (2/5)(3/4) = 3/5."),
+    ],
+    exam:[
+      e(6,"Of 80 pupils, 47 choose drama, 38 choose music and 16 choose neither. Complete the four cells of the two-way table. Then find the probability that a randomly selected music pupil also chooses drama.",
+        "64 pupils choose at least one. The overlap is 47 + 38 − 64 = 21.",
+        "Drama only = 47 − 21 = 26. Music only = 38 − 21 = 17. Neither = 16.",
+        "The four cells are 21, 26, 17 and 16, which sum to 80.",
+        "The sample is restricted to the 38 music pupils; the probability is 21/38."),
+    ],
+  },
+];

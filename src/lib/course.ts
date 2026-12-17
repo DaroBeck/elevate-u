@@ -1,18 +1,22 @@
-// A course is Topics → Subtopics → Lessons. Each lesson page shows an
-// embedded, non-downloadable video and a list of resources.
+// A course is Sections → Chapters → Lessons. Existing stored topic and
+// subtopic keys are retained so published courses need no migration.
 
-export type CourseResource = { label: string; url: string };
+export const courseResourceKinds = ["pdf", "slides", "file", "link"] as const;
+export type CourseResourceKind = (typeof courseResourceKinds)[number];
+export type CourseResource = { label: string; url: string; kind?: CourseResourceKind };
 export type CourseLesson = {
   id: string;
   title: string;
   videoUrl?: string;
   // Optional short intro shown above the resources.
   description?: string;
+  objectives?: string[];
   resources: CourseResource[];
 };
 export type CourseSubtopic = {
   id: string;
   title: string;
+  objectives?: string[];
   lessons: CourseLesson[];
 };
 export type CourseTopic = {
@@ -20,7 +24,7 @@ export type CourseTopic = {
   title: string;
   subtopics: CourseSubtopic[];
 };
-export type Course = { topics: CourseTopic[] };
+export type Course = { description?: string; topics: CourseTopic[] };
 
 let idCounter = 0;
 function nextId(prefix: string) {
@@ -31,11 +35,24 @@ function nextId(prefix: string) {
 export function makeLesson(): CourseLesson {
   return { id: nextId("l"), title: "New lesson", resources: [] };
 }
-export function makeCourseSubtopic(title = "New subtopic"): CourseSubtopic {
+export function makeCourseSubtopic(title = "New chapter"): CourseSubtopic {
   return { id: nextId("cs"), title, lessons: [makeLesson()] };
 }
-export function makeCourseTopic(title = "New topic"): CourseTopic {
+export function makeCourseTopic(title = "New section"): CourseTopic {
   return { id: nextId("c"), title, subtopics: [makeCourseSubtopic()] };
+}
+
+function parseObjectives(raw: unknown): string[] {
+  return Array.isArray(raw) ? raw.filter((value): value is string => typeof value === "string")
+    .map(value => value.trim().slice(0,350)).filter(Boolean).slice(0,30) : [];
+}
+
+export function parseCourse(value: unknown): Course {
+  if (Array.isArray(value)) return {topics: parseCourseTopics(value)};
+  if (!value || typeof value !== "object") return {topics: []};
+  const raw = value as Record<string, unknown>;
+  const description = typeof raw.description === "string" ? raw.description.trim().slice(0,8000) : "";
+  return { ...(description && {description}), topics: parseCourseTopics(raw.topics) };
 }
 
 function parseLesson(raw: unknown): CourseLesson | null {
@@ -48,7 +65,8 @@ function parseLesson(raw: unknown): CourseLesson | null {
       const r = rawR as Record<string, unknown>;
       const label = String(r.label ?? "").trim();
       const url = String(r.url ?? "").trim();
-      if (label && url) resources.push({ label, url });
+      const kind = courseResourceKinds.find(kind => kind === r.kind);
+      if (label && url) resources.push({ label, url, ...(kind && {kind}) });
     }
   }
   return {
@@ -60,6 +78,7 @@ function parseLesson(raw: unknown): CourseLesson | null {
     ...(typeof l.description === "string" && l.description
       ? { description: l.description }
       : {}),
+    ...(Array.isArray(l.objectives) && {objectives: parseObjectives(l.objectives)}),
     resources,
   };
 }
@@ -85,6 +104,7 @@ export function parseCourseTopics(value: unknown): CourseTopic[] {
         subtopics.push({
           id: typeof s.id === "string" ? s.id : nextId("cs"),
           title: String(s.title ?? ""),
+          ...(Array.isArray(s.objectives) && {objectives: parseObjectives(s.objectives)}),
           lessons,
         });
       }
@@ -157,7 +177,8 @@ export function mergeCourseOutline(
   return next;
 }
 
-// Normalise common video URLs to an embeddable form (YouTube / Vimeo / Drive).
+// Only provider player URLs: never attach a raw video file or use Drive’s
+// preview player, which can expose a download action.
 export function toEmbedUrl(url: string | undefined): string | null {
   if (!url) return null;
   const u = url.trim();
@@ -171,12 +192,11 @@ export function toEmbedUrl(url: string | undefined): string | null {
         ? parsed.searchParams.get("v") ?? parsed.pathname.match(/^\/(?:embed|shorts)\/([^/]+)$/)?.[1] : null;
     if (youtubeId && /^[\w-]{11}$/.test(youtubeId)) return `https://www.youtube-nocookie.com/embed/${youtubeId}`;
     if (["vimeo.com", "player.vimeo.com"].includes(host)) {
-      const id = parsed.pathname.match(/^\/(?:video\/)?(\d+)\/?$/)?.[1];
-      if (id) return `https://player.vimeo.com/video/${id}`;
-    }
-    if (host === "drive.google.com") {
-      const id = parsed.pathname.match(/^\/file\/d\/([\w-]+)(?:\/|$)/)?.[1];
-      if (id) return `https://drive.google.com/file/d/${id}/preview`;
+      const id = parsed.pathname.match(/^\/(?:video\/)?(\d+)(?:\/[a-z0-9]{6,40})?\/?$/i)?.[1];
+      if (id) {
+        const h = parsed.searchParams.get("h") ?? parsed.pathname.match(/^\/\d+\/([a-z0-9]{6,40})\/?$/i)?.[1];
+        return `https://player.vimeo.com/video/${id}${h && /^[a-z0-9]{6,40}$/i.test(h) ? "?h=" + h : ""}`;
+      }
     }
     return null;
   } catch {
@@ -186,9 +206,49 @@ export function toEmbedUrl(url: string | undefined): string | null {
 
 export function isCourseAttachmentUrl(value: unknown): value is string {
   if (typeof value !== "string" || value.length > 2048 || /[\\\s]/.test(value)) return false;
-  if (value.startsWith("/") && !value.startsWith("//")) return true;
   try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password;
+    const internal = value.startsWith("/") && !value.startsWith("//");
+    const url = internal ? new URL(value, "https://elevate-u.example") : new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password) return false;
+    const host = url.hostname.replace(/^www\./,"");
+    if (["youtube.com","m.youtube.com","youtu.be","youtube-nocookie.com","vimeo.com","player.vimeo.com"].includes(host)) return false;
+    if (host === "drive.google.com" && (/^\/file\/d\//.test(url.pathname) || url.pathname === "/uc")) return false;
+    return !/\.(mp4|m4v|mov|webm|avi|mkv|m3u8|mpd|ogv)$/i.test(decodeURIComponent(url.pathname));
   } catch { return false; }
+}
+
+
+export function isCourseDemoResourceUrl(value: string) {
+  return /^(?:\/api\/(?:fsmq-course-preview\/slides|topic-practice\/fsmq))\//.test(value);
+}
+
+// Deliver only approved player URLs and document/link attachments to the reader.
+export function courseForViewer(course: Course, preview = false): Course {
+  return {...course, topics:course.topics.map(section=>({...section,subtopics:section.subtopics.map(chapter=>({
+    ...chapter,lessons:chapter.lessons.map(({videoUrl,resources,...lesson})=>{
+      const player=toEmbedUrl(videoUrl);
+      return {...lesson,...(player?{videoUrl:player}:{}),resources:resources.filter(resource=>
+        isCourseAttachmentUrl(resource.url) && (preview || !isCourseDemoResourceUrl(resource.url)))};
+    }),
+  }))}))};
+}
+
+export function courseResourcePresentation(resource: CourseResource) {
+  if (!isCourseAttachmentUrl(resource.url)) return null;
+  const { url, kind } = resource;
+  const parsed = new URL(url, "https://elevate-u.example");
+  const demoPdf = isCourseDemoResourceUrl(url);
+  const pdf = kind === "pdf" || /\.pdf$/i.test(decodeURIComponent(parsed.pathname)) || demoPdf;
+  const googleSlides = parsed.hostname === "docs.google.com" && parsed.pathname.match(/^\/presentation\/d\/([\w-]+)\/(?:edit|view|preview|embed|present)\/?$/);
+  if (googleSlides && kind !== "link") {
+    const id = googleSlides[1];
+    return {embed: `https://docs.google.com/presentation/d/${id}/embed`, download: `https://docs.google.com/presentation/d/${id}/export/pptx`, pdf: false};
+  }
+  if (pdf) {
+    const file = url.split("#")[0];
+    const download = demoPdf ? file + (file.includes("?") ? "&" : "?") + "download=1" : file;
+    return {embed: file, download, pdf: true};
+  }
+  if (kind === "file" || kind === "slides" || /\.(pptx?|docx?|xlsx?|zip)$/i.test(parsed.pathname)) return {download: url, pdf: false};
+  return { href: url, pdf: false };
 }

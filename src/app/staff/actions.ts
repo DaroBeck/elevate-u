@@ -778,13 +778,14 @@ export async function saveCourse(formData: FormData): Promise<ActionResult> {
   const target = courseTarget(...(["level", "subjectSlug", "boardCode"].map(k => String(formData.get(k) ?? "")) as [string, string, string]));
   if (!target) return { ok: false, message: "Pick a valid course first." };
   const raw = formData.get("topics");
+  const description = String(formData.get("description") ?? "").trim();
   const version = String(formData.get("version") ?? "");
   if (formData.get("reviewed") !== "yes" || typeof raw !== "string" || raw.length > 500000 || !version) return { ok: false, message: "Review your draft before publishing." };
   const stale = { ok: false, message: "This course changed in another tab. Keep your draft and reopen the editor before publishing." };
   try {
     const topics: unknown = JSON.parse(raw);
-    if (!validCourseDraft(topics)) return { ok: false, message: "Check chapter and lesson names, video links (YouTube, Vimeo or Drive) and attachment links before publishing." };
-    const data = {topics: topics as Prisma.InputJsonValue, updatedBy: actor.id};
+    if (description.length > 8000 || !validCourseDraft(topics)) return { ok: false, message: "Check the course description, chapter and lesson names, objectives, player links and attachment URLs before publishing." };
+    const data = {topics: (description ? {description, topics} : topics) as Prisma.InputJsonValue, updatedBy: actor.id};
     if (version === "new") await prisma.courseSet.create({data: {...target, ...data}});
     else {
       const updatedAt = new Date(version);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { parseCourseTopics } from "@/lib/course";
+import { parseCourse, type Course } from "@/lib/course";
+import { getFsmqCourseStarter } from "@/lib/fsmqFullCoursePreview";
 import { parseRevisionTopics } from "@/lib/revisionNotes";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 import { toSchemeNodes, type SchemeNode } from "@/lib/schemeSync";
@@ -22,7 +23,7 @@ export default async function StaffCoursePage({
   const boardCode = (sp.board ?? "").trim();
   const hasTarget = Boolean(courseTarget(level, subjectSlug, boardCode));
 
-  let initialTopics: ReturnType<typeof parseCourseTopics> = [];
+  let initialCourse: Course = {topics: []};
   let schemeNodes: SchemeNode[] = [];
   let dbError = false;
   let version = "new";
@@ -45,7 +46,7 @@ export default async function StaffCoursePage({
           },
         }),
       ]);
-      initialTopics = parseCourseTopics(course?.topics);
+      initialCourse = parseCourse(course?.topics);
       version = course?.updatedAt.toISOString() ?? "new";
       schemeNodes = toSchemeNodes(parseRevisionTopics(scheme?.topics ?? rn?.topics));
     } catch {
@@ -57,7 +58,7 @@ export default async function StaffCoursePage({
     <div>
       <h1 className="text-2xl font-bold text-foreground">Manage Course</h1>
       <p className="mt-1 text-sm text-secondary">
-        Pick a level, subject and board, then build the course as Chapters → sections → lessons. Each lesson has an embedded video and resources.
+        Pick a level, subject and board, then build the course as Sections → chapters → lessons. Each lesson has an embedded video and resources.
       </p>
 
       <PaperTargetPicker
@@ -91,7 +92,8 @@ export default async function StaffCoursePage({
               level={level}
               subjectSlug={subjectSlug}
               boardCode={boardCode}
-              initialTopics={initialTopics}
+              initialCourse={initialCourse}
+              starter={getFsmqCourseStarter(`${level}/${subjectSlug}/${boardCode}`)}
               schemeNodes={schemeNodes}
             />
           ) : (

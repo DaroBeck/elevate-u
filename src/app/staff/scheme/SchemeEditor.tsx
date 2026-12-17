@@ -18,7 +18,7 @@ function move<T>(arr: T[], i: number, dir: -1 | 1): T[] {
 }
 
 // One editor for the whole scheme of work. Editing here rewrites Revision Notes
-// (the master) and merges the outline into Subject Mastery, Course and Topical
+// (the master) and merges the outline into Subject Mastery and Topical
 // Questions — so topics only get typed once.
 export function SchemeEditor({
   level,

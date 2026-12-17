@@ -43,8 +43,8 @@ import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
 import FullCourseWorkspace from "@/components/course/FullCourseWorkspace";
 import { ResourceOutlineView } from "@/components/resources/ResourceOutlineView";
 import { resourceChapters } from "@/lib/resourceChapters";
-import { getDisplayTopicalQuestions } from "@/lib/topicalQuestionsStore";
-import { onlyTopicalSource } from "@/lib/topicalQuestions";
+import { fsmqPracticeMetadata } from "@/lib/topicPracticeFsmq";
+import { topicPracticePreviewEnabled } from "@/lib/topicPracticePreview";
 import {
   getDisplayMastery,
   getUserCorrectQuestionIds,
@@ -62,7 +62,7 @@ import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
 import { getIndexedQuestionRefs, hasIndexedQuestions } from "@/lib/questionBankIndexed";
 import { getQuestionBankPilot } from "@/lib/questionBankPilot";
 import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
-import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
+import { TopicPracticeCatalogue } from "@/components/topical/TopicPracticeCatalogue";
 import { MasteryView } from "@/components/mastery/MasteryView";
 
 function isLevel(value: string): value is Level {
@@ -144,7 +144,7 @@ export default async function SubjectContentPage({
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
   const catalogueVariants=getCourseOverview(level, subject, board);
-  const outlineDetails=isRevisionNotes || isOutlineResource ? await getBankSpecificationDetails(level,subject,board) : undefined;
+  const outlineDetails=isRevisionNotes || isOutlineResource || isTopicPractice ? await getBankSpecificationDetails(level,subject,board) : undefined;
   const chapterSections = isOutlineResource
     ? resourceChapters(buildBankOutline(catalogueVariants,level,subject,board,outlineDetails)) : [];
   const notesOptions=isRevisionNotes ? await getCourseStudyOptions(level,subject,board) : emptySubjectDefaultOptions;
@@ -161,9 +161,7 @@ export default async function SubjectContentPage({
           buildBankOutline(tagged,level,subject,board,outlineDetails),revisionNotes,new Set(indices))}] as const;
       })
     )) : {};
-  const topicalQuestions = isTopicPractice
-    ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
-    : null;
+  const isFsmqPracticePreview = isTopicPractice && studySubject.path === "/level-3/additional-maths/ocr" && topicPracticePreviewEnabled();
   const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
   const currentRefs = isChecklist || isQuestionBank || isFrequency
     ? hasIndexedQuestions(level, subject, board) ? getIndexedQuestionRefs(level, subject, board)
@@ -271,15 +269,13 @@ export default async function SubjectContentPage({
             questionStyles={buildBankQuestionStyles(subject, bankCourses, bankArchive)}
             {...buildBankPaperFilters(bankArchive, `${level}/${subject}/${board}`, bankCourses)}
           />
-        ) : topicalQuestions ? (
-          <TopicalQuestionsView
-            data={topicalQuestions}
-            studySubject={studySubject}
-            subjectName={subjectName}
-            boardName={level === "ap" ? "" : examBoard.name}
-            label={contentType.label}
-            emptyMessage="Original exam-style practice questions are coming soon for this course."
-          />
+        ) : isTopicPractice ? (
+          <Suspense fallback={<p className="mt-6 text-secondary">Loading Topic Practice…</p>}>
+            <TopicPracticeCatalogue
+              outlines={buildBankOutline(catalogueVariants, level, subject, board, outlineDetails)}
+              packs={isFsmqPracticePreview ? fsmqPracticeMetadata : []}
+            />
+          </Suspense>
         ) : isCourse ? (
           <FullCourseWorkspace courseKey={`${level}/${subject}/${board}`} studySubject={studySubject}
             subjectName={subjectName} boardName={level === "ap" ? "" : examBoard.name} />

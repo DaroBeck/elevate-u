@@ -59,7 +59,7 @@ export const contentTypes: ContentType[] = [
     slug: "topic-practice",
     label: "Topic Practice",
     icon: BookOpen,
-    description: "Original exam-style questions to test your knowledge by topic.",
+    description: "Original skill-by-skill worksheets, exam-style questions and worked solutions.",
   },
   {
     slug: "blurt-mode",

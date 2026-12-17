@@ -1,5 +1,5 @@
 import "server-only";
-import { parseCourseTopics, type Course } from "@/lib/course";
+import { parseCourse, type Course } from "@/lib/course";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 
 // The authored course for a subject/board (empty until staff add it).
@@ -15,7 +15,7 @@ export async function getDisplayCourse(
         level_subjectSlug_boardCode: { level, subjectSlug, boardCode },
       },
     });
-    return { topics: parseCourseTopics(row?.topics) };
+    return parseCourse(row?.topics);
   } catch {
     return { topics: [] };
   }
