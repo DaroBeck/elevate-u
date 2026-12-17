@@ -1,5 +1,7 @@
 "use client";
 
+import { MathText } from "@/components/shared/MathText";
+
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { rememberExactStudy } from "@/components/study/ExactResume";
 import { readTopicRecoveryIds } from "@/lib/questionBankRoutes";
@@ -327,7 +329,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       {!setRows.length ? <p className="text-sm text-secondary">Use “Add to set” on any question.</p> : <>
         <ul className="mb-3 space-y-1 text-sm">
           {setRows.map(q => <li className="flex flex-wrap items-center justify-between gap-x-3" key={q.id}>
-            <span>Q{q.ref} · {q.sitting} · {q.title}</span>
+            <span>Q{q.ref} · {q.sitting} · <MathText text={q.title}/></span>
             <button type="button" aria-label={`Remove Q${q.ref} from set`} className="min-h-9 text-accent hover:underline" onClick={() => toggleSet([q])}>Remove</button>
           </li>)}
         </ul>
@@ -404,7 +406,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               {images.length ? <Crops base={q.images!.base} images={images} label={`Question ${number}: ${q.title}`} />
                 : <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-secondary">{isWhole ? "Question overview" : formats[q.format] ?? "Question preview"}</p>
-                {!isWhole && <h4 className="mt-1 font-semibold">{q.title}</h4>}
+                {!isWhole && <h4 className="mt-1 font-semibold"><MathText text={q.title}/></h4>}
                 {isWhole ? <ul className="mt-2 space-y-1 text-sm text-secondary">
                   {parts.map(part => <li key={part.id}><DocumentLink className="text-accent hover:underline" href={questionPdfPage(part.questionPdf,part.questionPage)}>Q{part.ref}</DocumentLink>{` · ${part.title} · ${plural(part.marks, "mark")}`}</li>)}
                 </ul> : showPreview && <p className="mt-2 text-sm leading-relaxed text-secondary">{q.preview}</p>}

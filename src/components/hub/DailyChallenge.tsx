@@ -1,5 +1,7 @@
 "use client";
 
+import { MathText } from "@/components/shared/MathText";
+
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
 import { ArrowUpRight, Check, Flame, Sparkles, Star, Trophy } from "lucide-react";
@@ -55,7 +57,7 @@ function DailyPrompt({q,label,lane,maximum,result,submit,hidePoints}:{q:DailyQue
       {!hidePoints && <span className="rounded-full bg-[var(--surface-strong)] px-2.5 py-1 text-xs font-bold">{result ? "+"+dailyPoints(lane,result) : "Up to "+maximum} pts</span>}
     </div>
     <p className="mt-2 text-xs text-secondary">{q.kind==="original"?"Original exam-style question":"Official past-paper question"+(q.tier?" · "+q.tier:"")+" · "+q.max+" marks"}</p>
-    <p className="mt-1 break-words text-sm font-semibold">{q.prompt}</p>
+    <p className="mt-1 break-words text-sm font-semibold"><MathText text={q.prompt}/></p>
     {q.kind==="source"&&<p className="my-2"><DocumentLink className={control} href={q.question}>Open question <ArrowUpRight size={15} aria-hidden="true"/></DocumentLink></p>}
     <form className="mt-3 space-y-3" onSubmit={e=>{
       e.preventDefault();
@@ -67,7 +69,7 @@ function DailyPrompt({q,label,lane,maximum,result,submit,hidePoints}:{q:DailyQue
         <legend className="pb-1 text-xs text-secondary">{q.kind==="source"?"Use the order of the options in the original paper. ":""}{required>1?"Select "+required+" choices.":"Choose one answer."}</legend>
         {options.map((option,i)=><label key={i} className={"flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-sm "+(checked(i+1)?"border-accent font-semibold":picks.includes(i+1)?"border-[var(--surface-border-strong)] bg-[var(--surface-strong)]":"border-[var(--surface-border)]")}>
           <input type={required===1?"radio":"checkbox"} name={id} className="size-4 shrink-0 accent-accent" checked={picks.includes(i+1)} disabled={required>1&&picks.length===required&&!picks.includes(i+1)} onChange={()=>select(i+1)}/>
-          <span className="min-w-0 flex-1 break-words">{option}</span>{checked(i+1)&&<Check size={15} aria-label="Correct answer" className="shrink-0 text-accent"/>}
+          <span className="min-w-0 flex-1 break-words"><MathText text={option}/></span>{checked(i+1)&&<Check size={15} aria-label="Correct answer" className="shrink-0 text-accent"/>}
         </label>)}
       </fieldset>}
       {q.kind==="source"&&!objective&&!result&&<>
@@ -81,7 +83,7 @@ function DailyPrompt({q,label,lane,maximum,result,submit,hidePoints}:{q:DailyQue
       {!result?(options.length>0||review)&&<button className="hub-primary disabled:opacity-50" type="submit" disabled={options.length>0?selected.length!==required:!/^\d{1,2}$/.test(marks)||Number(marks)>q.max}>{options.length?"Check answer":"Record my marks"}</button>:
         <div role="status" className="rounded-xl bg-[var(--surface-strong)] p-3 text-sm">
           <strong>{full?"Nice work!":result.awarded?"Partly correct":"Not quite."}</strong> {result.awarded}/{result.max} {result.method==="self"?"self-marked":"checked"}.
-          {q.kind==="original"?<p className="mt-1 text-secondary">{q.explanation}</p>:<DocumentLink className="hub-link mt-1" href={q.scheme}>Official mark scheme <ArrowUpRight size={14} aria-hidden="true"/></DocumentLink>}
+          {q.kind==="original"?<p className="mt-1 text-secondary"><MathText text={q.explanation}/></p>:<DocumentLink className="hub-link mt-1" href={q.scheme}>Official mark scheme <ArrowUpRight size={14} aria-hidden="true"/></DocumentLink>}
         </div>}
       {error&&<p role="alert" className="text-sm text-secondary">{error}</p>}
     </form>

@@ -90,17 +90,25 @@ export function searchTerms(search: string) {
   return [...search.toLowerCase().matchAll(/"([^"]+)"|(\S+)/g)].map(m => (m[1] ?? m[2]).trim()).filter(Boolean);
 }
 
-export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOutline | undefined, filters: BankQuestionFilter) {
-  const codes = new Set<string>();
-  const topicTitles = new Map<string,string>();
+/** The same selected-leaf → topic-code relationship for questions and statistics. */
+export function bankTopicCodeIndex(outline: BankOutline | undefined) {
+  const result = new Map<string,{title:string; leaves:Set<string>}>();
   function inspect(topic: BankTopic) {
     if (topic.displayNumber) {
-      topicTitles.set(topic.displayNumber, topic.title);
-      if (bankLeafIds(topic).some(id => filters.topicIds.has(id))) codes.add(topic.displayNumber);
+      const entry = result.get(topic.displayNumber) ?? {title:topic.title,leaves:new Set<string>()};
+      entry.title=topic.title;
+      for (const id of bankLeafIds(topic)) entry.leaves.add(id);
+      result.set(topic.displayNumber,entry);
     }
     topic.children?.forEach(inspect);
   }
   outline?.groups.forEach(group => group.topics.forEach(inspect));
+  return result;
+}
+
+export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOutline | undefined, filters: BankQuestionFilter) {
+  const index=bankTopicCodeIndex(outline);
+  const codes = new Set([...index].filter(([,entry])=>[...entry.leaves].some(id=>filters.topicIds.has(id))).map(([code])=>code));
   const words = searchTerms(filters.search);
   return rows.filter(q => {
     if (filters.era === "legacy") return false;
@@ -121,7 +129,7 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
     if (filters.difficulties?.length && (!q.difficulty || !filters.difficulties.includes(q.difficulty))) return false;
     const matchingSkills = filters.skills.some(skill => q.skills.includes(skill));
     if (filters.skills.length && (filters.skillMode === "exclude" ? matchingSkills : !matchingSkills)) return false;
-    const haystack = [q.title,q.paperTitle,q.ref,`Q${q.ref}`,q.paperCode,q.paperLabel,q.sitting,q.tier,...q.codes.map(code => topicTitles.get(code)),...q.skills].join(" ").toLowerCase();
+    const haystack = [q.title,q.paperTitle,q.ref,`Q${q.ref}`,q.paperCode,q.paperLabel,q.sitting,q.tier,...q.codes.map(code => index.get(code)?.title),...q.skills].join(" ").toLowerCase();
     return words.every(word => haystack.includes(word));
   }).sort((a,b) => {
     const year = filters.sort === "oldest" ? a.year-b.year : b.year-a.year;

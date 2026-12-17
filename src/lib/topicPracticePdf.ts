@@ -5,6 +5,7 @@ import fontkit from "@pdf-lib/fontkit";
 import { degrees, PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { isPracticeSolution, practiceDocumentLabels, practiceExerciseSet, type PracticeKind } from "./topicPracticeDocuments";
 import type { FsmqPracticePack, PracticeExercise } from "./topicPracticeFsmq";
+import { wrapPdfMath } from "./pdfMathLayout";
 
 const size:[number,number]=[595.28,841.89];
 const margin=46, width=size[0]-2*margin;
@@ -74,15 +75,15 @@ export async function renderTopicPracticePdf(pack:FsmqPracticePack,kind:Practice
   };
   function exercise(item:PracticeExercise,index:number,showSolutions:boolean) {
     const right=item.marks ? "["+item.marks+" marks]" : "";
-    const prompts=wrap(item.prompt,font,11,width-32-(right?65:0));
-    const steps=showSolutions?item.steps.map(step=>wrap(step,font,10,width-44)):[];
+    const prompts=wrapPdfMath(item.prompt,font,11,width-32-(right?65:0),16);
+    const steps=showSolutions?item.steps.map(step=>wrapPdfMath(step,font,10,width-44,14)):[];
     const answerLines=showSolutions?0:Math.max(2,Math.min(item.marks??2,6));
-    ensure(30+prompts.length*16+steps.reduce((sum,lines)=>sum+lines.length*14+4,0)+answerLines*16);
+    ensure(30+prompts.reduce((sum,row)=>sum+row.advance,0)+steps.reduce((sum,lines)=>sum+lines.reduce((n,row)=>n+row.advance,0)+4,0)+answerLines*16);
     text(String(index+1)+".",margin,y,11,true,plum);
     if(right)text(right,size[0]-margin-bold.widthOfTextAtSize(right,9),y,9,true,grey);
-    for(const row of prompts){text(row,margin+25,y,11);y-=16;}
+    for(const row of prompts){row.draw(page,margin+25,y-row.lift,ink);y-=row.advance;}
     if(showSolutions){
-      for(const rows of steps){for(const row of rows){text(row,margin+32,y,10,false,grey);y-=14;}y-=3;}
+      for(const rows of steps){for(const row of rows){row.draw(page,margin+32,y-row.lift,grey);y-=row.advance;}y-=3;}
     } else {
       for(let row=0;row<answerLines;row++){line(y);y-=16;}
     }

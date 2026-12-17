@@ -49,8 +49,8 @@ export const fsmqLessonsByChapter: Readonly<Record<number,CourseLesson[]|undefin
       "Identify parallel and perpendicular lines and find the equation of one passing through a given point.",
     ],[...practice("midpoint-distance-coordinate","Distance and midpoint"),...practice("lines-gradients-equations","Line equations")]),
     lesson(5,2,"Circle Geometry",[
-      "Use x² + y² = r² for a circle centred at the origin.",
-      "Use (x − a)² + (y − b)² = r² for a circle with centre (a, b) and radius r.",
+      "Use \\(x^2 + y^2 = r^2\\) for a circle centred at the origin.",
+      "Use \\((x-a)^2 + (y-b)^2 = r^2\\) for a circle with centre (a, b) and radius r.",
       "Identify the centre and radius from the equation, rearranging or completing the square where needed.",
     ],practice("circle-centres-radii","Circles")),
   ],
@@ -82,14 +82,14 @@ export const fsmqLessonsByChapter: Readonly<Record<number,CourseLesson[]|undefin
   ],
   8: [
     lesson(8,1,"Trigonometric Functions & The Unit Circle",[
-      "Use the unit circle to define sin θ, cos θ and tan θ for angles in degrees, noting where tan θ is undefined.",
+      "Use the unit circle to define \\(\\sin \\theta\\), \\(\\cos \\theta\\) and \\(\\tan \\theta\\) for angles in degrees, noting where tan θ is undefined.",
       "Sketch and interpret the graphs, periods and signs of sine, cosine and tangent.",
       "Use the CAST diagram or the unit circle to determine the sign of each ratio in all four quadrants.",
     ]),
     lesson(8,2,"Trigonometric Equations and Identities",[
       "Solve simple trigonometric equations over a stated interval, including all permitted solutions.",
-      "Use tan θ = sin θ / cos θ where cos θ ≠ 0.",
-      "Use sin² θ + cos² θ = 1.",
+      "Use \\(\\tan \\theta = \\frac{\\sin \\theta}{\\cos \\theta}\\) where \\(\\cos \\theta \\ne 0\\).",
+      "Use \\(\\sin^2 \\theta + \\cos^2 \\theta = 1\\).",
     ],practice("trig-equations-interval","Trigonometric equations")),
     lesson(8,3,"Trigonometric Rules and Mixed Applications",[
       "Choose and use the sine and cosine rules to calculate missing sides and angles.",
@@ -115,8 +115,8 @@ export const fsmqLessonsByChapter: Readonly<Record<number,CourseLesson[]|undefin
       "Use the product rule to count outcomes of choices made in stages.",
     ],practice("product-rule-and-factorials","Counting")),
     lesson(10,3,"Permutations and Combinations",[
-      "Use ⁿPᵣ to count ordered selections of r objects from n distinct objects.",
-      "Use ⁿCᵣ to count unordered selections of r objects from n distinct objects.",
+      "Use \\({}^{n}P_{r}\\) to count ordered selections of r objects from n distinct objects.",
+      "Use \\({}^{n}C_{r}\\) to count unordered selections of r objects from n distinct objects.",
       "Decide whether order matters and use the appropriate method in counting and probability problems.",
     ],[...practice("ordered-permutations","Permutations"),...practice("unordered-combinations","Combinations")]),
   ],
@@ -126,7 +126,7 @@ export const fsmqLessonsByChapter: Readonly<Record<number,CourseLesson[]|undefin
       "Expand binomials, applying the powers to both terms and tracking negative signs.",
     ]),
     lesson(11,2,"Binomial Expansion - nCr Function",[
-      "Use ⁿCᵣ to expand (a + b)ⁿ for positive integer n.",
+      "Use \\({}^{n}C_{r}\\) to expand (a + b)ⁿ for positive integer n.",
       "Find a single term or coefficient without writing out the full expansion.",
     ],practice("binomial-coefficients","Binomial terms")),
     lesson(11,3,"The Binomial Distribution",[
@@ -136,16 +136,16 @@ export const fsmqLessonsByChapter: Readonly<Record<number,CourseLesson[]|undefin
   ],
   12: [
     lesson(12,1,"Properties of the Exponential Function",[
-      "Use y = kaˣ and its graph for a > 0; distinguish growth when a > 1 from decay when 0 < a < 1 in positive models.",
-      "Interpret the initial value k and the multiplier a, and solve equations of the form aˣ = b for x where the logarithm is defined.",
+      "Use \\(y = ka^x\\) and its graph for \\(a > 0\\); distinguish growth when a > 1 from decay when 0 < a < 1 in positive models.",
+      "Interpret the initial value k and the multiplier a, and solve equations of the form \\(a^x = b\\) for x where the logarithm is defined.",
     ],practice("exponential-growth-decay","Growth and decay")),
     lesson(12,2,"Properties of Logarithms",[
-      "Use logₐ x as the inverse of aˣ for a > 0, a ≠ 1 and x > 0.",
+      "Use \\(\\log_{a} x\\) as the inverse of \\(a^x\\) for a > 0, a ≠ 1 and x > 0.",
       "Apply the product, quotient and power laws of logarithms.",
       "Use logarithms to solve for an unknown exponent in growth or decay problems.",
     ]),
     lesson(12,3,"Reduction to Linear Form",[
-      "Linearise y = kaˣ and y = kxⁿ using logarithms where the logged terms are positive.",
+      "Linearise \\(y = ka^x\\) and \\(y = kx^n\\) using logarithms where the logged terms are positive.",
       "Choose suitable axes and use the gradient and intercept to estimate k and a, or k and n.",
     ],practice("linearise-power-model","Reduction to linear form")),
   ],
@@ -164,11 +164,11 @@ export const fsmqLessonsByChapter: Readonly<Record<number,CourseLesson[]|undefin
   ],
   14: [
     lesson(14,1,"Differentiation of Polynomials",[
-      "Use derivative notation such as dy/dx, f′(x) and dot notation such as ẋ (for a derivative with respect to time).",
-      "Interpret dy/dx as the tangent gradient and the rate of change of y with respect to x.",
+      "Use derivative notation such as \\(\\frac{dy}{dx}\\), \\(f′(x)\\) and dot notation such as ẋ (for a derivative with respect to time).",
+      "Interpret \\(\\frac{dy}{dx}\\) as the tangent gradient and the rate of change of y with respect to x.",
       "Find tangent and normal equations, including the normal to a horizontal tangent.",
       "Derive a simple polynomial derivative from first principles as an extension.",
-      "Differentiate kxⁿ and sums of these terms for non-negative integers n.",
+      "Differentiate \\(kx^n\\) and sums of these terms for non-negative integers n.",
     ]),
     lesson(14,2,"Stationary Points",[
       "Find stationary points by setting the first derivative equal to zero.",
@@ -179,7 +179,7 @@ export const fsmqLessonsByChapter: Readonly<Record<number,CourseLesson[]|undefin
   15: [
     lesson(15,1,"Indefinite and Definite Integration",[
       "Understand integration as the reverse of differentiation.",
-      "Integrate kxⁿ and sums of these terms for non-negative integers n.",
+      "Integrate \\(kx^n\\) and sums of these terms for non-negative integers n.",
       "Distinguish indefinite integrals (including the constant of integration) from definite integrals; evaluate definite integrals using their bounds.",
     ]),
     lesson(15,2,"Area Between Curves and/or Axes",[

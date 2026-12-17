@@ -2,6 +2,8 @@
 
 import { ArrowDown, ArrowUp, Plus, RefreshCw, Trash2, Upload, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { MathText } from "@/components/shared/MathText";
+import { MathTextarea } from "@/components/shared/MathTextarea";
 import { useActionState, useEffect, useState } from "react";
 import {
   courseResourceKinds,
@@ -107,11 +109,9 @@ export function CourseEditor({
       <input type="hidden" name="subjectSlug" value={subjectSlug} />
       <input type="hidden" name="boardCode" value={boardCode} />
       <input type="hidden" name="topics" value={JSON.stringify(topics)} />
-      <label className="mt-4 block text-sm font-semibold">Course Description
-        <textarea name="description" rows={4} maxLength={8000} className={field+" mt-1 font-normal"} value={description}
-          placeholder="A welcome message and what students can expect"
-          onChange={(e)=>setDescription(e.target.value)}/>
-      </label>
+      <MathTextarea label="Course Description" name="description" rows={4} maxLength={8000}
+        className={field} value={description} placeholder="What will students learn?"
+        onValue={value=>{setDescription(value);setReviewed(false);}}/>
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
@@ -285,7 +285,7 @@ export function CourseEditor({
       <p className="mt-4 text-xs text-secondary">Uploaded files get a shareable URL immediately. Lesson changes are not visible until you publish.</p>
       <div className="mt-6 rounded-xl border border-white/10 p-4">
         <h2 className="font-semibold">Review course outline</h2>
-        {description && <p className="mt-2 whitespace-pre-line text-sm text-secondary">{description}</p>}
+        {description && <p className="mt-2 whitespace-pre-line text-sm text-secondary"><MathText text={description}/></p>}
         {topics.length ? <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">{topics.map(topic => <li key={topic.id}>{topic.title}<ul className="pl-4 text-secondary">{topic.subtopics.map(section => <li key={section.id}>{section.title}: {section.lessons.map(lesson => lesson.title).join(", ") || "No lessons"}</li>)}</ul></li>)}</ol> : <p className="text-sm text-secondary">An empty course will display as coming soon.</p>}
         <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={reviewed} onChange={e => { e.stopPropagation(); setReviewed(e.target.checked); }} /> I’ve reviewed this course and want to publish it.</label>
       </div>
@@ -365,16 +365,8 @@ function LessonEditor({
         ) : null}
       </div>
 
-      <label className="block text-sm">
-        <span className="mb-1 block text-secondary">Short description (optional)</span>
-        <textarea
-          value={lesson.description ?? ""}
-          onChange={(e) => onPatch({ description: e.target.value || undefined })}
-          rows={3}
-          placeholder="A sentence or two about this lesson…"
-          className={`${field} leading-relaxed`}
-        />
-      </label>
+      <MathTextarea label="Short description (optional)" value={lesson.description ?? ""} maxLength={7999}
+        onValue={value=>onPatch({description:value || undefined})} className={field+" leading-relaxed"}/>
 
       <ObjectiveField label="Lesson objectives, one per line" objectives={lesson.objectives} onChange={objectives=>onPatch({objectives})}/>
       <div>
@@ -502,12 +494,8 @@ function MiniBtn({
 function ObjectiveField({label,objectives,onChange}:{label:string;objectives?:string[];onChange:(objectives:string[])=>void}) {
   // Keep raw line breaks while typing; store clean, non-empty objective lines.
   const [value,setValue]=useState(objectives?.join("\n")??"");
-  return <label className="block text-sm">
-    <span className="mb-1 block text-secondary">{label}</span>
-    <textarea className={field} rows={3} maxLength={10530} value={value} onChange={e=>{
-      const next=e.target.value;
-      setValue(next);
-      onChange(next.split("\n").map(line=>line.trim().slice(0,350)).filter(Boolean).slice(0,30));
-    }}/>
-  </label>;
+  return <MathTextarea label={label} className={field} maxLength={10530} maxLineLength={350} value={value} onValue={next=>{
+    setValue(next);
+    onChange(next.split("\n").map(line=>line.trim().slice(0,350)).filter(Boolean).slice(0,30));
+  }}/>;
 }

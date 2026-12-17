@@ -269,11 +269,14 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
   // Open the exact course option and topic from the checklist or Student Hub.
   useEffect(() => {
-    const match=findBankPracticeTopic(outlines,new URLSearchParams(window.location.search));
+    const params=new URLSearchParams(window.location.search);
+    const requested=params.get("examLevel");
+    const examLevel=aLevel && (requested==="a-level" || (requested==="as-level" && hasAs)) ? requested : "all";
+    const match=findBankPracticeTopic(examLevel==="as-level"?alternateOutlines:outlines,params);
     if (!match) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
-    setSpec(match.outline.id); setChosen(new Set(bankLeafIds(match.topic))); setOpenGroups([match.group.id]);
-  }, [outlines]);
+    setExamLevel(examLevel); setSpec(match.outline.id); setChosen(new Set(bankLeafIds(match.topic))); setOpenGroups([match.group.id]);
+  }, [outlines,alternateOutlines,aLevel,hasAs]);
   const indexed = questionRefs.length > 0;
   const pictured = questionRefs.some(q => q.images);
   const labelsForFormat: Record<string,string> = {

@@ -162,10 +162,18 @@ export default async function SubjectContentPage({
       })
     )) : {};
   const hasFsmqPractice = isTopicPractice && studySubject.path === `/${fsmqFullCourseKey}`;
-  const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
+  const bankAs = (isQuestionBank || isFrequency) && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
   const currentRefs = isChecklist || isQuestionBank || isFrequency
     ? hasIndexedQuestions(level, subject, board) ? getIndexedQuestionRefs(level, subject, board)
       : [...getQuestionBankPilot(level, subject, board), ...getRolloutQuestionRefs(level, subject, board)]
+    : [];
+  const bankRefs = bankAs ? [...currentRefs, ...(hasIndexedQuestions(level, subject, board)
+    ? getIndexedQuestionRefs("as-level", subject, board) : getRolloutQuestionRefs("as-level", subject, board))] : currentRefs;
+  const bankAlternateOutlines = bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board),
+    "as-level", subject, board, await getBankSpecificationDetails("as-level", subject, board)) : [];
+  // The A Level archive already tags and combines its AS archive, when offered.
+  const frequencyArchive = isFrequency
+    ? (await getDisplayPastPapers(level, subject, board))?.papers ?? []
     : [];
   const bankCourses = isQuestionBank ? getCourseOverview(level, subject, board) : undefined;
   const bankArchive = isQuestionBank ? getPastPapers(level, subject, board)?.papers ?? [] : [];
@@ -256,16 +264,15 @@ export default async function SubjectContentPage({
           <BlurtMode topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
             outline.groups.flatMap(group=> group.topics.map(topic=>topic.title))))], studySubject.path)} />
         ) : isFrequency ? (
-          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, currentRefs, (await getDisplayPastPapers(level, subject, board))?.papers ?? [])} coursePath={studySubject.path} />
+          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, bankRefs, frequencyArchive, {asOutlines:bankAlternateOutlines})} coursePath={studySubject.path} />
         ) : isQuestionBank ? (
           <QuestionBankFoundation
             outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}
-            alternateOutlines={bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board), "as-level", subject, board, await getBankSpecificationDetails("as-level", subject, board)) : []}
+            alternateOutlines={bankAlternateOutlines}
             level={level}
             hasAs={bankAs}
             subjectPath={studySubject.path}
-            questionRefs={bankAs ? [...currentRefs, ...(hasIndexedQuestions(level, subject, board)
-              ? getIndexedQuestionRefs("as-level", subject, board) : getRolloutQuestionRefs("as-level", subject, board))] : currentRefs}
+            questionRefs={bankRefs}
             questionStyles={buildBankQuestionStyles(subject, bankCourses, bankArchive)}
             {...buildBankPaperFilters(bankArchive, `${level}/${subject}/${board}`, bankCourses)}
           />

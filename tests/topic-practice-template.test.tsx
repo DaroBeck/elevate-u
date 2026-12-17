@@ -45,3 +45,20 @@ test("the FSMQ catalogue groups worksheet and exam documents with their own work
   assert.match(html,/No worksheet yet/);
   assert.doesNotMatch(html,/No worksheets published yet|Pilot:/);
 });
+
+
+test("each pack has an initially collapsed preview immediately below its own controls",async()=>{
+  const variants=await outline("level-3","additional-maths","ocr");
+  const html=renderToStaticMarkup(<TopicPracticeCatalogue outlines={variants} packs={fsmqPracticeMetadata}/>);
+  for(const pack of fsmqPracticeMetadata){
+    const controlled=new RegExp('aria-expanded="false" aria-controls="([^"]+-'+pack.key+')"','g');
+    const controls=[...html.matchAll(controlled)];
+    assert.equal(controls.length,4,pack.key);
+    const id=controls[0][1];
+    const rowEnd=html.indexOf("</li>",controls[0].index);
+    for(const control of controls) assert.ok(control.index<rowEnd,pack.key);
+    const preview=html.indexOf('id="'+id+'" hidden=""',controls.at(-1)!.index);
+    assert.ok(preview>0 && preview<rowEnd,pack.key+" preview is inside its pack");
+  }
+  assert.doesNotMatch(html,/Loading PDF|Download PDF|Back to topics/);
+});

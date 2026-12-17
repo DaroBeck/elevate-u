@@ -1,4 +1,5 @@
 import { PDFDocument, StandardFonts, degrees, rgb } from "pdf-lib";
+import { wrapPdfMath } from "./pdfMathLayout";
 
 type Slide = {title:string; groups:readonly {label:string; lines:readonly string[]}[]};
 type Deck = {title:string; lesson:number; slides:readonly Slide[]};
@@ -12,7 +13,7 @@ const slides: Readonly<Record<string,Deck>> = {
         group("QUICK CHECK","Is 2(x + 3) = 2x + 6 an equation or an identity? Why?"),
       ]},
       {title:"Factor first, then cancel",groups:[
-        group("WORKED EXAMPLE","Simplify (x^2 - 25)/(x^2 - 3x - 10).","Factor to get (x - 5)(x + 5) / [(x - 5)(x + 2)].","Cancel the common factor to obtain (x + 5)/(x + 2)."),
+        group("WORKED EXAMPLE","Simplify (x^2 - 25)/(x^2 - 3x - 10).",String.raw`Factor to get \frac{(x - 5)(x + 5)}{(x - 5)(x + 2)}.`,"Cancel the common factor to obtain (x + 5)/(x + 2)."),
         group("KEEP THE ORIGINAL RESTRICTIONS","The starting denominator is zero at 5 and -2. Both still stay out.","You can cancel factors, not individual terms in a sum."),
         group("TRY IT","Simplify (x^2 - 16)/(x^2 + x - 20) and state the excluded values."),
       ]},
@@ -71,9 +72,11 @@ export async function renderFsmqLessonSlides(key:string,logoBytes:Uint8Array) {
     p.drawText(slide.title,{x:38,y:391,size:32,font:bold,color:rgb(1,1,1)});
     let y=331;
     for (const g of slide.groups) {
-      p.drawText(g.label,{x:40,y,size:11,font:bold,color:magenta}); y-=25;
-      for (const line of g.lines) {p.drawText(line,{x:40,y,size:15,font:regular,color:navy});y-=23;}
-      y-=16;
+      p.drawText(g.label,{x:40,y,size:11,font:bold,color:magenta}); y-=22;
+      for (const line of g.lines) {
+        for (const row of wrapPdfMath(line.replace(/\^2(?![0-9])/g,"²").replace(/\^3(?![0-9])/g,"³"),regular,14,754,20.5)) { row.draw(p,40,y-row.lift,navy); y-=row.advance; }
+      }
+      y-=13;
     }
     p.drawLine({start:{x:38,y:50},end:{x:802,y:50},color:rgb(.78,.80,.87),thickness:1});
     p.drawText("© ElevateU 2026  •  Original teaching material",{x:38,y:29,size:10,font:regular,color:grey});

@@ -55,8 +55,8 @@ test("the published FSMQ outline contains all 36 lessons and remains editable", 
   assert.ok(lessons.every(({lesson})=>lesson.objectives?.every(Boolean) && !lesson.videoUrl));
   assert.equal(lessons[0].lesson.id,"fsmq-algebraic-fractions");
   assert.ok(lessons[1].lesson.title.includes("Surds"));
-  assert.ok(lessons.find(({lesson})=>lesson.title.includes("Identities"))?.lesson.objectives?.some(o=>o.includes("sin² θ + cos² θ = 1")));
-  assert.ok(lessons.find(({lesson})=>lesson.title.includes("Linear Form"))?.lesson.objectives?.some(o=>o.includes("y = kaˣ") && o.includes("y = kxⁿ")));
+  assert.ok(lessons.find(({lesson})=>lesson.title.includes("Identities"))?.lesson.objectives?.some(o=>o.includes(String.raw`\sin^2 \theta + \cos^2 \theta = 1`)));
+  assert.ok(lessons.find(({lesson})=>lesson.title.includes("Linear Form"))?.lesson.objectives?.some(o=>o.includes("y = ka^x") && o.includes("y = kx^n")));
   for (const {lesson} of lessons) for (const resource of lesson.resources) {
     if (!resource.url.startsWith("/api/topic-practice/fsmq/")) continue;
     const [, , , , key, kind] = resource.url.split("/");
