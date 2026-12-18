@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Check, Lock, Sprout, Trees } from "lucide-react";
+import { ArrowRight, Check, Flower2, Lock, Moon, Sprout, Sun, Trees, Trophy } from "lucide-react";
 import { flowerSize, gardenGrowth, gardenSeed, gardenSeeds, gardenWeekDays, plantStages, weeklyBed, type GroveTree } from "@/lib/garden";
 import type { HubActivity } from "@/lib/hubActivity";
+import { GardenLandscape } from "./GardenLandscape";
 import { useGrove } from "./groveStorage";
 import { chooseGardenSeed, useGardenSeed } from "./gardenSeedStorage";
 
@@ -79,25 +80,12 @@ function Grove({ trees, canopy }: { trees: GroveTree[]; canopy: boolean }) {
   </section>;
 }
 
-function Habitat({ stage, seed }: { stage: number; seed: typeof gardenSeeds[number] }) {
-  return <div className="garden-habitat relative isolate flex min-h-48 items-center justify-center overflow-hidden rounded-2xl sm:min-h-64">
-    <svg aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
-      <circle cx="301" cy="52" r="27" fill={seed.centre} opacity=".47" />
-      <path d="M34 57q9-12 20-1 11-10 22 2m234 28q8-9 17-1 8-8 17 0" stroke={seed.leaf} strokeOpacity=".48" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-      <path d="M0 174q133-73 262 9 61 28 138-10v67H0Z" fill={seed.light} opacity=".23" />
-      <path d="M0 212q148-36 282-13 67 9 118-13v54H0Z" fill={seed.edge} opacity=".21" />
-      {[32, 61, 109, 259, 293, 357, 375].map((x,i) => <path key={x} d={`M${x} ${206 + i % 2 * 16}l-3-8m3 8 5-5`} stroke={seed.leaf} strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" />)}
-    </svg>
-    <Plant className="h-auto w-44 sm:w-56" stage={stage} seed={seed} />
-    <span className="absolute bottom-3 left-3 rounded-full border border-[var(--surface-border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-foreground">{seed.name}</span>
-  </div>;
-}
-
 export function Garden({ studiedDays, rows, now, compact = false, canopy = false }: { studiedDays: number; rows: HubActivity[]; now: number; compact?: boolean; canopy?: boolean }) {
   const plant = gardenGrowth(studiedDays);
   const trees = useGrove();
   const seed = gardenSeed(useGardenSeed(), plant.days);
   const [selectedWeek, setSelectedWeek] = useState<number | null>(null);
+  const [dusk, setDusk] = useState(false);
   const growth = plant.next ? `${plant.next.daysToGo} more study ${plant.next.daysToGo === 1 ? "day" : "days"} to ${plant.next.label.toLowerCase()}` : "Fully grown";
   if (compact) return <section className="hub-garden hub-card p-4 sm:p-5">
     <div className="flex items-center gap-3">
@@ -118,20 +106,34 @@ export function Garden({ studiedDays, rows, now, compact = false, canopy = false
   const fullDate = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" });
   const didStudyToday = gardenWeekDays(rows, bed[bed.length - 1].start, now).some(day => day.date.toDateString() === new Date(now).toDateString() && day.complete);
   return <div className="min-w-0 space-y-4">
-    <section className="hub-card grid min-w-0 items-stretch gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-labelledby="garden-plant">
-      <Habitat stage={plant.index} seed={seed} />
-      <div className="min-w-0 self-center">
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-secondary">Your plant</p>
-        <h2 id="garden-plant" className="mt-2 text-3xl font-bold">{plant.label}</h2>
-        <p className="mt-1 text-sm text-secondary">{plant.days} total study {plant.days === 1 ? "day" : "days"} · {growth}</p>
-        <progress className="garden-growth mt-3 w-full" value={plant.progress} max={1} aria-label={plant.next ? `Progress towards ${plant.next.label.toLowerCase()}` : "Fully grown"} />
-        <p className="mt-3 text-sm leading-relaxed text-secondary">{didStudyToday ? "You’ve watered your plant today. Resting tomorrow won’t undo your progress." : "A finished focus session or paper, or a marked question counts as watering. You only need one study day at a time."}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Link className="hub-primary" href="/hub#focus-sprint">Start a focus session<ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
-          <span className="text-xs text-secondary">No streak required. Plants don’t wilt.</span>
+    <section className="garden-scene" aria-labelledby="garden-plant">
+      <GardenLandscape dusk={dusk}><Plant stage={plant.index} seed={seed} /></GardenLandscape>
+      <div className="garden-scene-overlay">
+        <div className="garden-scene-caption">
+          <span className="garden-scene-eyebrow"><Sprout className="size-4" aria-hidden="true" /> My plot</span>
+          <h2 id="garden-plant">{seed.name}</h2>
+          <p>{plant.label} · {plant.days} study {plant.days === 1 ? "day" : "days"}</p>
         </div>
+        <button type="button" className="garden-light" aria-pressed={dusk} onClick={() => setDusk(value => !value)}>
+          {dusk ? <Moon className="size-4" aria-hidden="true" /> : <Sun className="size-4" aria-hidden="true" />} Dusk
+        </button>
+        <span className="garden-scene-status">{didStudyToday ? <Check className="size-4" aria-hidden="true" /> : <Flower2 className="size-4" aria-hidden="true" />}{didStudyToday ? "Watered today" : "Ready to grow"}</span>
+      </div>
+      <div className="garden-scene-footer">
+        <div className="garden-scene-growth">
+          <p><strong>{growth}</strong></p>
+          <progress className="garden-growth w-full" value={plant.progress} max={1} aria-label={plant.next ? `Progress towards ${plant.next.label.toLowerCase()}` : "Fully grown"} />
+          <p>{didStudyToday ? "Rest days won’t undo your progress." : "Finish a focus session or paper, or mark a question to water your plant."}</p>
+        </div>
+        <Link className="garden-scene-start" href="/hub#focus-sprint">Start a focus session <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
       </div>
     </section>
+    <nav className="garden-waypoints" aria-label="Explore your garden">
+      <a href="#garden-seeds"><Sprout aria-hidden="true" /> Seeds</a>
+      <a href="#garden-bed"><Flower2 aria-hidden="true" /> Flower bed</a>
+      <a href="#garden-grove"><Trees aria-hidden="true" /> Grove</a>
+      <a href="#garden-leaderboards"><Trophy aria-hidden="true" /> Leaderboards</a>
+    </nav>
     <section className="hub-card p-4 sm:p-6" aria-labelledby="garden-seeds">
       <h3 id="garden-seeds" className="flex items-center gap-2 font-bold"><Sprout className="size-5 text-accent" aria-hidden="true" /> Seed collection</h3>
       <p className="mt-1 text-sm text-secondary">Pick a seed to change how your plant looks. Switching keeps all your growth.</p>
@@ -185,5 +187,12 @@ export function Garden({ studiedDays, rows, now, compact = false, canopy = false
       </div>
     </section>
     <Grove trees={trees} canopy={canopy} />
+    <section className="hub-card p-5 sm:p-6" aria-labelledby="garden-leaderboards">
+      <h3 id="garden-leaderboards" className="flex items-center gap-2 font-bold"><Trophy className="size-5 text-accent" aria-hidden="true" /> Group leaderboards</h3>
+      <p className="mt-2 text-sm text-secondary">Compare weekly focus time with friends in a private Canopy group. Only people who opt in appear on the board. Your solo study and private logs stay private.</p>
+      {canopy
+        ? <Link className="hub-link mt-3" href="/hub?view=canopy" scroll={false}>Open Canopy<ArrowRight className="size-4" aria-hidden="true" /></Link>
+        : <p className="mt-2 text-xs font-semibold text-secondary">Not available yet. Shared rooms need to be open first.</p>}
+    </section>
   </div>;
 }
