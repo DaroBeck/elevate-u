@@ -1,3 +1,5 @@
+import { OcrFsmqArchiveLinks } from "@/components/subjects/OcrFsmqArchiveLinks";
+import { ocrAdditionalMaths } from "@/lib/paperArchives/ocrFsmqRoutes";
 import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { NotesVariantControls } from "@/components/revision/NotesVariantControls";
@@ -307,6 +309,7 @@ export default async function SubjectContentPage({
               <ManagePapersLink level={level} subject={subject} board={board} />
             )}
             <ExamEssentials data={examEssentials(studySubject.path, getCourseOverview(level, subject, board) ?? [], seededArchive?.papers ?? [])} />
+            {studySubject.path === ocrAdditionalMaths && <OcrFsmqArchiveLinks foundationsOnly />}
             <div id="paper-filters" tabIndex={-1} className="scroll-mt-32 focus:outline-none">
               <PastPapersView
                 data={displayedArchive}
@@ -318,6 +321,7 @@ export default async function SubjectContentPage({
                 initialSharedPaper={initialSharedPaper}
                 examRouteOwner={examRouteOwner}
                 initialExamRoute={initialExamRoute}
+                specificationLabels={studySubject.path === ocrAdditionalMaths ? { current: "Current · 6993 from 2019", legacy: "Legacy · 6993 (2003–2018)" } : undefined}
               />
             </div>
             <ReportResource target={{ level, subject, board, section: contentType.slug }} />

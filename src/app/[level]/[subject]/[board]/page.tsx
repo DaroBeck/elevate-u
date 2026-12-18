@@ -1,3 +1,5 @@
+import { OcrFsmqArchiveLinks } from "@/components/subjects/OcrFsmqArchiveLinks";
+import { ocrAdditionalMaths } from "@/lib/paperArchives/ocrFsmqRoutes";
 import { fsmqFullCourseKey, getPublishedFsmqCourse } from "@/lib/fsmqFullCoursePreview";
 import { formulaSheetFor } from "@/lib/studySheets/data";
 import { CourseResourceLink } from "@/components/subjects/CourseResourceLink";
@@ -231,6 +233,7 @@ export default async function SubjectBoardPage({
         <SubjectStudyActions subject={studySubject} label="Subject overview" specs={setupSpecs} />
       </SubjectPageHeading>
       <ReportResource target={{ level, subject, board }} />
+      {studySubject.path === ocrAdditionalMaths && <OcrFsmqArchiveLinks />}
 
       {qualificationNote && (
         <p className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">

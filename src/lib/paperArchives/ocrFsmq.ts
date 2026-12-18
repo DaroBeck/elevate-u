@@ -1,4 +1,5 @@
 import type { PastPaper, SubjectPastPapers } from "../pastPapers";
+import { ocrLegacyAdditionalSpecification } from "./ocrFsmqRoutes";
 
 const hub = "https://www.ocr.org.uk/qualifications/fsmq/additional-mathematics/assessment/";
 const teacherPracticeSource = "https://www.ocr.org.uk/blog/level3-fsmq-additional-maths-introducing-the-enumeration-section/";
@@ -71,7 +72,7 @@ const modifiedPapers: PastPaper[] = modifiedFiles.map(([year, id]) => ({
 
 export const ocrFsmq: SubjectPastPapers = {
   source: { label: "OCR assessment resources", url: hub },
-  legacySource: { label: "OCR legacy specification", url: "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/fsmq-amendment-240118/" },
+  legacySource: { label: "OCR 2002 specification (archived PDF)", url: ocrLegacyAdditionalSpecification },
   papers: [
     ...papers(current),
     ...([1, 2] as const).map((set): PastPaper => ({

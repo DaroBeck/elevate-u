@@ -69,6 +69,7 @@ import eduqasGcseCatalog from "./paperArchives/gcse/eduqas.json";
 import { pastPaperKey, type SubjectPastPapers } from "./pastPapers";
 import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
 import { ocrFsmq } from "./paperArchives/ocrFsmq";
+import { ocrFoundations, ocrFoundationsArchive } from "./paperArchives/ocrFsmqRoutes";
 import { aqaFurtherMaths } from "./paperArchives/aqaFurtherMaths";
 import { wjecAdditionalMaths } from "./paperArchives/wjecAdditionalMaths";
 import { addVerifiedTimings } from "./paperArchives/verifiedPaperTimings";
@@ -84,6 +85,7 @@ const pastPapers: Record<string, SubjectPastPapers> = {
   ...eduqasGcseCatalog,
   "gcse/biology/aqa": aqaGcseBiology,
   "level-3/additional-maths/ocr": ocrFsmq,
+  [ocrFoundations.slice(1)]: ocrFoundationsArchive,
   "level-2/further-maths/aqa": aqaFurtherMaths,
   "level-2/additional-maths/wjec": wjecAdditionalMaths,
 };

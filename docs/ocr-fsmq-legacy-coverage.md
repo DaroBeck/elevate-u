@@ -23,3 +23,9 @@ Standalone OCR originals are retained unchanged. The early 2003–2008 archive d
 Physical page numbers include OCR covers, copyright pages and any thresholds packaged in a mark scheme or report section. The 2012 exam date is printed as 30 May, but its official series is June.
 
 References: [OCR legacy specification transition](https://www.ocr.org.uk/administration/support-and-tools/subject-updates/fsmq-amendment-240118/), [OCR assessment archive](https://www.ocr.org.uk/qualifications/fsmq/additional-mathematics/assessment/), [OCR practice-paper access](https://www.ocr.org.uk/blog/level3-fsmq-additional-maths-introducing-the-enumeration-section/).
+
+## Separate Intermediate FSMQ
+
+OCR classified [6989 Foundations of Advanced Mathematics (MEI)](https://www.ocr.org.uk/images/67821-specification.pdf) as Level 2. It was a separate qualification, not a 6993 specification or tier. OCR offered January and June assessments in its final year and [withdrew 6989 after June 2018](https://www.ocr.org.uk/administration/support-and-tools/subject-updates/fsmq-withdrawal-280917/). ElevateU lists its verified OCR documents separately at `/level-2/foundations-of-advanced-mathematics/ocr/past-papers`, outside the current qualification catalogue. Its documents and scores do not mix with the Level 3 archive.
+
+The full [2002 Advanced 6993 specification](https://freeexampapers.com/exam-papers/FSMQ/OCR/Additional-Maths/Resources/Specificat13169.pdf) is an archived copy of the OCR document, distinct from the 2002 specimen.

@@ -54,6 +54,7 @@ export function PastPapersView({
   initialSharedPaper = null,
   examRouteOwner = "visitor",
   initialExamRoute = false,
+  specificationLabels,
 }: {
   data: SubjectPastPapers | null;
   storageKey: string;
@@ -64,6 +65,7 @@ export function PastPapersView({
   initialSharedPaper?: string | null;
   examRouteOwner?: string;
   initialExamRoute?: boolean;
+  specificationLabels?: { current: string; legacy: string };
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("year");
   const [variant, setVariant] = useState<string | null>(
@@ -608,8 +610,8 @@ export function PastPapersView({
               <ToggleButton quiet active={groupBy === "group"} onClick={() => setGroupBy("group")}>By paper</ToggleButton>
             </div>
             <div aria-label="Specification" role="group" className={quietToggleGroup}>
-              <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>Current spec</ToggleButton>
-              <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>Legacy</ToggleButton>
+              <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>{specificationLabels?.current ?? "Current spec"}</ToggleButton>
+              <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>{specificationLabels?.legacy ?? "Legacy"}</ToggleButton>
             </div>
             {familyProfile && (
               <div aria-label={familyProfile.kind === "edexcel" ? "Course format" : "Grading scale"} role="group" className={quietToggleGroup}>
