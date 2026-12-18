@@ -66,7 +66,7 @@ function Grove({ trees, canopy }: { trees: GroveTree[]; canopy: boolean }) {
   return <section className="hub-card p-5 sm:p-6" aria-labelledby="garden-grove">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 id="garden-grove" className="flex items-center gap-2 font-bold"><Trees className="size-5 text-emerald-500" aria-hidden="true" /> Your grove</h3>
-      {canopy && <Link className="hub-link" href="/hub?view=canopy" scroll={false}>Open Canopy<ArrowRight className="size-4" aria-hidden="true" /></Link>}
+      <Link className="hub-link" href="/hub?view=canopy" scroll={false}>{canopy ? "Open Canopy" : "About Canopy"}<ArrowRight className="size-4" aria-hidden="true" /></Link>
     </div>
     <p className="mt-1 text-sm text-secondary">Trees you’ve grown with friends. Finish a shared Canopy focus session with at least one friend and a tree is planted here.</p>
     {trees.length ? <>

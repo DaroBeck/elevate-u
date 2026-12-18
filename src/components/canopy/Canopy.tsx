@@ -32,8 +32,37 @@ function storage(key:string,value?:string) {
 }
 
 export function Canopy({ available, initialRoom, subjects }: { available:boolean; initialRoom?:string; subjects:StudySubject[] }) {
-  if (!available) return <CanopyWorkspace initialRoom={initialRoom} status="unavailable" />;
+  if (!available) return <CanopyLanding />;
   return <ClerkCanopy initialRoom={initialRoom} subjects={subjects} />;
+}
+
+// Keep the Hub entry available without mounting room hooks or consuming an invite
+// when account and storage support aren't ready on this deployment.
+function CanopyLanding() {
+  return <section className="space-y-4" aria-labelledby="canopy-title">
+    <header className="hub-garden hub-card relative overflow-hidden p-5 sm:p-8">
+      <div className="relative z-10 max-w-lg">
+        <h2 id="canopy-title" className="text-3xl font-bold tracking-tight sm:text-4xl">Canopy</h2>
+        <p className="mt-2 text-sm leading-relaxed text-secondary">Study with friends, even when you’re working on different subjects.</p>
+        <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[var(--surface-border-strong)] px-3 py-1.5 text-xs font-semibold">
+          <LockKeyhole className="size-3.5" aria-hidden="true" /> Shared rooms aren’t open here yet
+        </p>
+      </div>
+      <Trees className="absolute bottom-3 right-3 size-20 text-emerald-400 opacity-20 sm:size-28" aria-hidden="true" />
+    </header>
+    <div className="hub-card p-5">
+      <h3 className="font-bold">How Canopy works</h3>
+      <ul className="mt-3 grid gap-3 text-sm leading-6 text-secondary sm:grid-cols-3">
+        <li><strong className="block text-foreground">Invite a friend</strong>Meet in a private study room using a link or code.</li>
+        <li><strong className="block text-foreground">Focus together</strong>Run a shared timer while each of you works on your own task.</li>
+        <li><strong className="block text-foreground">Grow your grove</strong>Finish a shared session to add a tree to your Garden.</li>
+      </ul>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link className={button} href="/hub#focus-sprint">Start a solo focus session</Link>
+        <Link className="hub-link min-h-11" href="/hub?view=garden" scroll={false}>Open Garden</Link>
+      </div>
+    </div>
+  </section>;
 }
 
 function ClerkCanopy({ initialRoom, subjects }: { initialRoom?:string; subjects:StudySubject[] }) {
@@ -44,7 +73,7 @@ function ClerkCanopy({ initialRoom, subjects }: { initialRoom?:string; subjects:
 }
 
 function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
-  status: "unavailable" | "loading" | "signed-out" | "signed-in";
+  status: "loading" | "signed-out" | "signed-in";
   initialRoom?:string;
   subjects?:StudySubject[];
   getToken?: (options?: {skipCache?:boolean}) => Promise<string | null>;
@@ -237,8 +266,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[] }: {
       </div>
       <Trees aria-hidden="true" className="absolute bottom-3 right-3 size-20 text-emerald-400 opacity-20 sm:bottom-4 sm:right-8 sm:size-28"/>
     </header>
-    {status === "unavailable" ? <p className="hub-card p-5 text-sm">This preview doesn’t have sign-in or storage connected yet.</p> :
-      status === "loading" ? <p className="hub-card p-5 text-sm" role="status">Checking your sign-in…</p> :
+    {status === "loading" ? <p className="hub-card p-5 text-sm" role="status">Checking your sign-in…</p> :
       !signedIn ? <div className="hub-card p-5"><h3 className="font-bold">Sign in to study with friends</h3><p className="mt-1 text-sm text-secondary">Use your ElevateU account to create or join a private room.</p>
         <SignInButton mode="modal" forceRedirectUrl={roomUrl(initialRoom)}><button type="button" className={button+" mt-3 inline-flex"}>Sign in</button></SignInButton>
       </div> :

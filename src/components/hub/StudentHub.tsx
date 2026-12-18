@@ -52,7 +52,7 @@ const sections = [
   ["progress", "Progress", BarChart3], ["garden", "Garden", Sprout],
   ["lab", "Lab", FlaskConical], ["canopy", "Canopy", Trees],
 ] as const;
-/** The sidebar, in groups. Lab stays reachable by link but is left out until it has experiments; Canopy shows only in preview. */
+/** The sidebar, in groups. Lab stays reachable by link but is left out until it has experiments. */
 const navGroups: readonly (readonly [string | undefined, readonly Section[]])[] = [
   [undefined, ["today", "daily", "subjects", "canopy"]],
   ["Plan", ["plan", "exams"]],
@@ -165,8 +165,8 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
   </section>;
 }
 
-export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyPreview, canopyAvailable, canopyRoom }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyPreview?: boolean; canopyAvailable?: boolean; canopyRoom?: string }) {
-  const current: Section = sections.some(([id]) => id === view && (id !== "canopy" || canopyPreview)) ? view as Section : "today";
+export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyRoom }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyRoom?: string }) {
+  const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
   const workspace = useStudy();
   const syncStatus = useSyncStatus();
   const { display } = useHubDisplay(userId);
@@ -230,7 +230,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
         <nav aria-label="Student Hub" className="flex items-center gap-1 overflow-x-auto px-1 pb-1 lg:grid lg:grid-cols-1 lg:items-stretch lg:overflow-visible lg:px-0 lg:pb-0">
           {navGroups.map(([heading, ids]) => <Fragment key={heading ?? "main"}>
             {heading && <p className="shrink-0 px-2 text-[10px] font-bold uppercase tracking-[.16em] text-secondary lg:mt-3 lg:pb-0.5">{heading}</p>}
-            {ids.filter(id => id !== "canopy" || canopyPreview).map(id => { const [, label, Icon] = sections.find(s => s[0] === id)!;
+            {ids.map(id => { const [, label, Icon] = sections.find(s => s[0] === id)!;
               return <Link key={id} href={hubLink(id)} scroll={false} aria-current={current === id ? "page" : undefined} className="hub-nav shrink-0 whitespace-nowrap lg:whitespace-normal">
                 <Icon className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0">{label}</span>
               </Link>; })}
@@ -304,14 +304,14 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <Link href={hubLink("daily")} scroll={false} className="hub-shortcut"><Pictogram icon={Trophy}/><span className="min-w-0 flex-1"><strong className="block text-sm">Daily Challenge</strong><span className="text-xs text-secondary">{display.hidePoints || display.hideStreak ? "Two difficulties, with fresh questions each day." : "Two difficulties. Earn points and build a streak."}</span></span><ArrowRight className="size-4 shrink-0" aria-hidden="true"/></Link>
               {!display.hideStreak && <StreakCard stats={weekStats} />}
               <WeeklyGoals userId={userId} stats={weekStats} />
-              <FocusTimer userId={userId} />
+              <FocusTimer userId={userId} savedSubjects={subjects} />
               <Link href="/hub?view=progress#share-progress" scroll={false} className="hub-shortcut"><Pictogram icon={Share2}/><span className="min-w-0 flex-1"><strong className="block text-sm">Share your progress</strong><span className="text-xs text-secondary">A read-only link for a parent or tutor</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Link href={hubLink("cards")} scroll={false} className="hub-shortcut"><Pictogram icon={Layers}/><span className="min-w-0 flex-1"><strong className="block text-sm">Flashcards</strong><span className="text-xs text-secondary">Browse decks by subject</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
               <Link href={hubLink("mistakes")} scroll={false} className="hub-shortcut"><Pictogram icon={NotebookPen}/><span className="min-w-0 flex-1"><strong className="block text-sm">Saved &amp; retries</strong><span className="text-xs text-secondary">{due ? `${due} ready to review` : "Review tricky questions"}</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
-              <Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={canopyPreview} compact />
+              <Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={Boolean(canopyAvailable)} compact />
             </div>
           </div> : <>
-            <FocusTimer userId={userId} />
+            <FocusTimer userId={userId} savedSubjects={subjects} />
           </>}
         </div> : <>
           <p className="mb-3 text-xs font-bold uppercase tracking-[.19em] text-accent">Student Hub <ArrowDownRight className="inline size-3" aria-hidden="true" /></p>
@@ -375,7 +375,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <p className="mt-2 text-xs text-secondary">{stats.studiedDays} recorded {stats.studiedDays === 1 ? "study day" : "study days"} on this browser.</p>
             </section>}
           </>}
-          {current === "garden" && <><HHeading title="Garden" description="Grow a plant with the days you study. Take breaks without losing your progress." /><Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={canopyPreview} /></>}
+          {current === "garden" && <><HHeading title="Garden" description="Grow a plant with the days you study. Take breaks without losing your progress." /><Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={Boolean(canopyAvailable)} /></>}
           {current === "lab" && <section className="hub-card p-5 sm:p-8"><Pictogram icon={FlaskConical} /><div className="mt-4"><HHeading title="Virtual Lab" description="Coming later: simulated science practicals. There aren’t any experiments to run yet." /></div><Internal view="today">Back to Today</Internal></section>}
         </>}
       </div>
