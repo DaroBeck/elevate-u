@@ -212,7 +212,7 @@
 
 :global([data-theme="cozy"]) .panel {
   --bank-panel: var(--site-feature); --bank-module: var(--color-primary-light); --bank-topic: var(--color-primary-light); --bank-detail: var(--surface);
-  --bank-border: #b0a18c; --bank-label: #395848; --bank-number: #8c4260; --bank-parent-number: #55584b; --bank-selected-border: #527565;
+  --bank-border: #b0a18c; --bank-label: #395848; --bank-number: var(--site-brand-end); --bank-parent-number: #55584b; --bank-selected-border: #527565;
 }
 :global([data-theme="cozy"]) .card { background-color: #fffaf1; border-color: #b0a18c; }
 :global([data-theme="cozy"]) .cardPrimary { background: linear-gradient(135deg,var(--site-chip-papers),var(--site-chip-spec)); }

@@ -251,7 +251,8 @@ body {
   --site-header: #f6f8ff;
   --site-footer: #e3e9f8;
   --site-action: #4239bf;
-  --site-brand-end: #923d75;
+  --color-brain: #744799;
+  --site-brand-end: #744799;
   --site-feature: #eaf0fe;
   --site-chip-spec: #e3dcfa;
   --site-chip-papers: #dce8fc;
@@ -286,8 +287,8 @@ body {
   --color-gold: #7a571b;
   --color-plum: #efe3d6;
   --color-plum-light: #e7decf;
-  --color-brain: #963d64;
-  --color-cap: #4d458d;
+  --color-brain: #85521d;
+  --color-cap: #365b49;
   --color-diploma: #685138;
   --tier-bronze: #81462d;
   --tier-silver: #455465;
@@ -315,7 +316,7 @@ body {
   --desk-select: #e8eddc;
   --desk-event: #e7ead8;
   --desk-date-current: #eed9bd;
-  --desk-star: #963d64;
+  --desk-star: #85521d;
   --desk-ink: #253f34;
   --desk-depth-color: #4c3d241c;
   --desk-folder-a: #edc9ca;
