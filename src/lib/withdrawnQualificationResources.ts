@@ -4,6 +4,7 @@ import verifiedPaperCompanions from "./paperArchives/addons/verified-withdrawn-p
 import { archivedQualifications, qualificationArchivePath } from "./qualificationArchive";
 import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
 import { withdrawalCollections, type ArchiveResource, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
+import { scottishHistoricalExamPapers } from "./scottishHistoricalExamPapers";
 import { historicalArchiveSubjects, historicalPlaceholderTitles } from "./withdrawnQualificationHistorical";
 import { recoveredWithdrawnDocuments, withdrawnDiscoveryFolders } from "./paperArchives/freeExamPapersArchive";
 import { additionalArchiveResources, archivedExamCodes } from "./withdrawnQualificationDocuments";
@@ -35,6 +36,7 @@ export const archiveResourceCollections = [
     ...section, records: section.records.filter(record => !historicalPlaceholderTitles.has(record.title)),
   } : section),
   ...historicalArchiveSubjects,
+  ...scottishHistoricalExamPapers,
 ];
 
 const index = new Map(archiveResourceCollections.map(group => [
@@ -110,6 +112,7 @@ export function isExamMaterial(resource: ArchiveResource) {
 
 export function isArchiveQuestionPaper(resource: ArchiveResource) {
   const { href, label } = resource;
+  if (/^\d{4} paper insert or companion\b/i.test(label)) return false;
   if (href.startsWith("/archive/") && /browse all available .*past papers/i.test(label)) return true;
   if (!/\.(?:pdf|ashx|jpe?g|png)(?:[?#]|$)/i.test(href)) return false;
   if (/mark(?:ing)? (?:scheme|instructions)|scoring|report|commentary|formula/i.test(label)

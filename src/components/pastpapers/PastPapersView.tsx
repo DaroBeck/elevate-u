@@ -20,6 +20,7 @@ import { ReportResource } from "@/components/subjects/ReportResource";
 import { TableDensityControl, useTableDensity } from "@/components/ui/TableDensity";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { PaperPackDownloads, PaperPackLink } from "./PaperPackDownloads";
+import { LegacyMeiPacks } from "./LegacyMeiPacks";
 import { forgetExactPaper, rememberExactStudy } from "@/components/study/ExactResume";
 import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
 import { comparablePaperScores, paperModes, isPaperMode, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore, type PaperMode, type PaperScoreAttempt, type PaperScoreHistory } from "@/lib/paperScoreHistory";
@@ -668,6 +669,7 @@ export function PastPapersView({
                 {data.legacySource.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
               </DocumentLink></>}</p>}
             {legacy && legacyContext}
+            {legacy && <LegacyMeiPacks archive={storageKey} qualification={filters.qualification} />}
             {data.archiveNote && <p>{data.archiveNote}</p>}
           </div>
         )}

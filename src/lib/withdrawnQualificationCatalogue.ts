@@ -1,7 +1,7 @@
 export type ArchiveResource = {
   label: string;
   href: string;
-  attribution?: { source: string; licence: string; notice: string };
+  attribution?: { source: string; licence: string; licenceLabel?: string; notice: string };
 };
 export type WithdrawalRecord = {
   title: string; code?: string; date?: string; detail?: string;

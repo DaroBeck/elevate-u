@@ -34,7 +34,7 @@ function ResourceList({ resources }: { resources: readonly ArchiveResource[] }) 
       </DocumentLink>
       {attribution && <p className="mt-1.5 px-3 text-xs text-secondary">
         {attribution.notice} <DocumentLink href={attribution.source} className="underline">Original PDF</DocumentLink>{" · "}
-        <a href={attribution.licence} className="underline">Open Government Licence</a>
+        <a href={attribution.licence} className="underline">{attribution.licenceLabel ?? "Open Government Licence"}</a>
       </p>}
     </li>)}
   </ul>;
