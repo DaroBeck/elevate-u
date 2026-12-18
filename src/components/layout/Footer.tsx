@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/header/Logo";
 import { levelNav, secondaryMenu } from "@/lib/navigation";
 
 const companyLinks = secondaryMenu.filter((item) =>
@@ -12,7 +13,7 @@ export function Footer() {
     <footer className="site-footer relative border-t border-[var(--surface-border)] bg-[var(--site-footer)] px-4 py-12 text-sm">
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-4">
         <div>
-          <p className="text-lg font-bold text-foreground">Elevate<span className="text-brain">U</span></p>
+          <p className="flex items-center gap-2 text-lg font-bold text-foreground"><BrandMark compact /><span>Elevate<span className="text-[var(--site-brand-end)]">U</span></span></p>
           <p className="mt-2 max-w-xs text-secondary">
             Exam prep, courses and tuition for students working towards
             GCSE, IGCSE, O Level, AS, A Level and IB.

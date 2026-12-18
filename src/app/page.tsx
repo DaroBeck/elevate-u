@@ -15,9 +15,9 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visi
 const biology = "/gcse/biology/aqa";
 
 const coursePreview = [
-  { title: "Course overview", detail: "See what each paper assesses", href: biology + "/course-overview", icon: BookOpen, colour: "bg-[#eee7ff] text-[#51358d]" },
-  { title: "Past papers", detail: "Question papers and mark schemes by sitting", href: biology + "/past-papers", icon: FileText, colour: "bg-[#e3edff] text-[#28548e]" },
-  { title: "Question bank", detail: "Practise past-paper questions by topic", href: biology + "/question-bank", icon: Layers3, colour: "bg-[#fbe7ef] text-[#8a3657]" },
+  { title: "Course overview", detail: "See what each paper assesses", href: biology + "/course-overview", icon: BookOpen, colour: "bg-[var(--site-chip-spec)] text-foreground" },
+  { title: "Past papers", detail: "Question papers and mark schemes by sitting", href: biology + "/past-papers", icon: FileText, colour: "bg-[var(--site-chip-papers)] text-foreground" },
+  { title: "Question bank", detail: "Practise past-paper questions by topic", href: biology + "/question-bank", icon: Layers3, colour: "bg-[var(--site-chip-practice)] text-foreground" },
 ];
 
 const qualificationLevels = [
@@ -62,28 +62,28 @@ export default function Home() {
             <HomeAccountActions />
           </div>
 
-          <div className="relative min-w-0 rounded-[1.6rem] border border-[#e3daf5] bg-[#fcf9ff] p-4 text-[#201844] shadow-sm sm:p-6">
+          <div className="relative min-w-0 rounded-[1.6rem] border border-[var(--surface-border)] bg-[var(--site-feature)] p-4 text-foreground shadow-sm sm:p-6">
             <div aria-hidden="true" className="brand-stripe absolute inset-x-8 top-0 rounded-full" />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#6d54a2]">COURSE EXAMPLE</p>
-              <p className="rounded-full bg-[#eee7ff] px-2.5 py-1 text-xs font-semibold text-[#50388a]">AQA · 8461</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">COURSE EXAMPLE</p>
+              <p className="rounded-full bg-[var(--site-chip-spec)] px-2.5 py-1 text-xs font-semibold text-foreground">AQA · 8461</p>
             </div>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">GCSE Biology</h2>
             <ul className="mt-4 grid gap-2">
               {coursePreview.map(({title, detail, href, icon: Icon, colour}) => (
                 <li key={href}>
-                  <Link href={href} prefetch={false} className="group flex min-h-14 items-center gap-3 rounded-xl border border-[#e8e0f3] bg-white px-3 py-2 hover:border-[#b098e3] hover:bg-[#f8f3ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6849d7]">
+                  <Link href={href} prefetch={false} className="group flex min-h-14 items-center gap-3 rounded-xl border border-[var(--surface-border)] bg-primary-light px-3 py-2 hover:border-accent hover:bg-[var(--surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                     <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${colour}`}><Icon className="size-4" aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-bold">{title}</span>
-                      <span className="block text-xs leading-5 text-[#5f5674]">{detail}</span>
+                      <span className="block text-xs leading-5 text-secondary">{detail}</span>
                     </span>
-                    <ArrowRight className="size-4 shrink-0 text-[#6446a2]" aria-hidden="true" />
+                    <ArrowRight className="size-4 shrink-0 text-accent" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href={biology} prefetch={false} className="mt-2 inline-flex min-h-11 items-center gap-2 rounded text-sm font-bold text-[#513491] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6849d7]">
+            <Link href={biology} prefetch={false} className="mt-2 inline-flex min-h-11 items-center gap-2 rounded text-sm font-bold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
               Open the Biology course <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
@@ -102,7 +102,7 @@ export default function Home() {
               <Search className="size-4 shrink-0 text-secondary" aria-hidden="true" />
               <input id="home-course-search" type="search" name="q" placeholder="e.g. AQA Biology or 8461" className={`min-h-11 w-full min-w-0 rounded bg-transparent text-sm text-foreground placeholder:text-secondary ${focus}`} />
             </div>
-            <button className={`min-h-11 rounded-xl bg-[#6849d7] px-3 text-sm font-bold text-white hover:bg-[#5637c5] sm:px-4 ${focus}`} type="submit">Search</button>
+            <button className={`min-h-11 rounded-xl bg-[var(--site-action)] px-3 text-sm font-bold text-white hover:opacity-90 sm:px-4 ${focus}`} type="submit">Search</button>
           </form>
         </div>
         <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">

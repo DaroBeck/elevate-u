@@ -35,50 +35,46 @@ export function ClerkProviderGate({
           socialButtonsVariant: "blockButton",
         },
         variables: {
-          colorPrimary: "#4a9eff",
-          colorBackground: "#0b0b1a",
-          colorInput: "#131347",
-          colorInputForeground: "#f5f5f7",
-          colorForeground: "#f5f5f7",
-          colorMutedForeground: "#cccccc",
+          colorPrimary: "var(--site-action)",
+          colorBackground: "var(--color-primary-light)",
+          colorInput: "var(--color-primary)",
+          colorInputForeground: "var(--foreground)",
+          colorForeground: "var(--foreground)",
+          colorMutedForeground: "var(--color-secondary)",
           borderRadius: "0.75rem",
         },
         elements: {
           rootBox: "w-full max-w-sm",
-          card: "rounded-3xl border border-white/10 bg-[#0b0b1a] shadow-2xl shadow-black/40",
+          card: "rounded-3xl border border-[var(--surface-border)] bg-primary-light shadow-2xl shadow-black/40",
           headerTitle: "text-foreground",
           headerSubtitle: "text-secondary",
           socialButtonsBlockButton:
-            "border border-white/15 hover:bg-white/5 text-foreground",
-          socialButtonsBlockButtonText: "text-white",
-          dividerLine: "bg-white/10",
+            "border border-[var(--surface-border-strong)] hover:bg-[var(--surface)] text-foreground",
+          socialButtonsBlockButtonText: "text-foreground",
+          dividerLine: "bg-[var(--surface-border)]",
           dividerText: "text-secondary",
           formFieldLabel: "text-foreground",
           formFieldInput:
-            "border border-white/15 bg-primary-light text-foreground focus:border-accent",
+            "border border-[var(--surface-border-strong)] bg-primary-light text-foreground focus:border-accent",
           formButtonPrimary:
-            "bg-white text-primary hover:bg-white/90 normal-case",
+            "bg-[var(--site-action)] text-white hover:opacity-90 normal-case",
           footer: "bg-transparent",
           footerActionText: "text-secondary",
           footerActionLink: "text-accent hover:text-accent/80",
           identityPreviewText: "text-foreground",
           identityPreviewEditButtonIcon: "text-accent",
 
-          // <UserButton /> popover (avatar menu — "Manage account", "Sign
-          // out", etc.). The card is always dark (#0b0b1a), so its text must
-          // use FIXED light colors — not text-foreground, which flips to a
-          // dark value in light mode and becomes unreadable on the dark card.
-          userButtonPopoverRootBox: "text-[#f5f5f7]",
+          userButtonPopoverRootBox: "text-foreground",
           userButtonPopoverCard:
-            "rounded-2xl border border-white/10 bg-[#0b0b1a] shadow-2xl shadow-black/40",
+            "rounded-2xl border border-[var(--surface-border)] bg-primary-light shadow-2xl shadow-black/40",
           userButtonPopoverMain: "bg-transparent",
           userButtonPopoverActionButton:
-            "text-[#f5f5f7] hover:bg-white/10 data-[color=danger]:text-[#f5f5f7]",
-          userButtonPopoverActionButtonText: "text-[#f5f5f7]",
-          userButtonPopoverActionButtonIcon: "text-[#9aa0b4]",
+            "text-foreground hover:bg-[var(--surface-strong)] data-[color=danger]:text-foreground",
+          userButtonPopoverActionButtonText: "text-foreground",
+          userButtonPopoverActionButtonIcon: "text-secondary",
           userButtonPopoverFooter: "bg-transparent",
-          userPreviewMainIdentifierText: "text-[#f5f5f7]",
-          userPreviewSecondaryIdentifier: "text-[#aab0c4]",
+          userPreviewMainIdentifierText: "text-foreground",
+          userPreviewSecondaryIdentifier: "text-secondary",
         },
       }}
     >

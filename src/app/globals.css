@@ -123,32 +123,18 @@ body {
   margin-inline: auto;
 }
 
-/* Clerk <UserButton /> avatar-menu popover. Its card is always our dark navy,
-   so force readable light-on-dark text regardless of the app's light/dark
-   theme. Targets Clerk's stable cl- classes with !important so it wins over
-   Clerk's own injected styles (which override the appearance.elements classes
-   for this popover). */
+/* Clerk injects popover styles after our app CSS; keep the same palette
+   on its portal controls as well. */
 .cl-userButtonPopoverCard {
-  background-color: #0b0b1a !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background-color: var(--color-primary-light) !important;
+  border: 1px solid var(--surface-border) !important;
 }
-.cl-userButtonPopoverMain,
-.cl-userButtonPopoverFooter {
-  background-color: transparent !important;
+.cl-userButtonPopoverMain,.cl-userButtonPopoverFooter { background-color: transparent !important; }
+.cl-userButtonPopoverActionButton,.cl-userButtonPopoverActionButtonText,.cl-userPreviewMainIdentifier {
+  color: var(--foreground) !important;
 }
-.cl-userButtonPopoverActionButton,
-.cl-userButtonPopoverActionButtonText,
-.cl-userPreviewMainIdentifier,
-.cl-userButtonPopoverActionButton * {
-  color: #f5f5f7 !important;
-}
-.cl-userButtonPopoverActionButtonIcon,
-.cl-userPreviewSecondaryIdentifier {
-  color: #aab0c4 !important;
-}
-.cl-userButtonPopoverActionButton:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-}
+.cl-userButtonPopoverActionButtonIcon,.cl-userPreviewSecondaryIdentifier { color: var(--color-secondary) !important; }
+.cl-userButtonPopoverActionButton:hover { background-color: var(--surface-strong) !important; }
 
 .scroll-thin {
   scrollbar-width: thin;
@@ -230,7 +216,12 @@ body {
   color-scheme: dark;
   --site-header: #100d30;
   --site-footer: #14102f;
-  --site-action: #4b46d6;
+  --site-action: #4349ca;
+  --site-brand-end: #ee9abd;
+  --site-feature: #241c46;
+  --site-chip-spec: #443367;
+  --site-chip-papers: #303f77;
+  --site-chip-practice: #593458;
   --desk-paper: #1b1738;
   --desk-rule: #c6b7ff14;
   --desk-panel: #231e45;
@@ -260,6 +251,12 @@ body {
   --site-header: #f6f8ff;
   --site-footer: #e3e9f8;
   --site-action: #4239bf;
+  --site-brand-end: #923d75;
+  --site-feature: #eaf0fe;
+  --site-chip-spec: #e3dcfa;
+  --site-chip-papers: #dce8fc;
+  --site-chip-practice: #f2dfed;
+  --brand-stripe: linear-gradient(90deg,#9689de,#7399d6 56%,#dab0c8);
   --desk-paper: #edf1fb;
   --desk-rule: #4b46d614;
   --desk-panel: #fdfdff;
@@ -280,7 +277,7 @@ body {
 }
 :root[data-theme="cozy"] {
   color-scheme: light;
-  --background: #fbf1df;
+  --background: #fbefdb;
   --foreground: #282b24;
   --color-primary: #faf0e0;
   --color-primary-light: #fffaf1;
@@ -299,16 +296,22 @@ body {
   --surface-strong: #eae2cf;
   --surface-border: #d1c4ae;
   --surface-border-strong: #a69a83;
-  --site-header: #fcf4e5;
-  --site-footer: #f0e4cf;
+  --site-header: #fcf2e1;
+  --site-footer: #f0e1ca;
   --site-action: #365b49;
-  --desk-paper: #fbf1df;
+  --site-brand-end: #85521d;
+  --site-feature: #fbefdc;
+  --site-chip-spec: #e7ebd9;
+  --site-chip-papers: #f0e0c3;
+  --site-chip-practice: #efdfd1;
+  --brand-stripe: linear-gradient(90deg,#7f9a79,#c5955e 60%,#ead0a5);
+  --desk-paper: #fbefdb;
   --desk-rule: #66593916;
   --desk-panel: #fffbf3;
   --desk-rail: #fcf7eb;
   --desk-label: #e6ebd9;
-  --desk-hero-start: #f6e6ca;
-  --desk-hero-end: #e6ecda;
+  --desk-hero-start: #f7e4c4;
+  --desk-hero-end: #e9ebd7;
   --desk-select: #e8eddc;
   --desk-event: #e7ead8;
   --desk-date-current: #eed9bd;
@@ -337,3 +340,28 @@ body {
 .site-theme-picker button[aria-pressed="true"] { color: #fff; background: var(--site-action); }
 .site-theme-picker button:not([aria-pressed="true"]):hover { background: var(--surface-strong); }
 .site-theme-picker button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+
+.site-brand-mark {
+  display: inline-block; flex: none; position: relative; overflow: hidden;
+  width: 64px; height: 54px; border-radius: .72rem;
+}
+.site-brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.site-brand-mark:not([data-mark="dark"]) img {
+  position: absolute; width: 136px; max-width: none; height: auto;
+  top: -18px; left: 50%; transform: translateX(-52%);
+}
+.site-brand-mark[data-mark="light"] { background: #dce5fa; }
+.site-brand-mark[data-mark="cozy"] { background: #063300; }
+.site-brand-mark.site-brand-mark-small { width: 40px; height: 34px; border-radius: .45rem; }
+.site-brand-mark-small:not([data-mark="dark"]) img { width: 86px; top: -11px; }
+
+/* Earlier layouts used translucent white on navy. On the two paper modes,
+   these legacy chrome tokens become tinted surfaces, not invisible borders.
+   Opaque white content (papers, annotation canvases and print) is untouched. */
+:where([data-theme="light"],[data-theme="cozy"]) :is(.bg-white\/5,.bg-white\/\[0\.02\]) { background-color: var(--surface); }
+:where([data-theme="light"],[data-theme="cozy"]) :is(.bg-white\/10,.hover\:bg-white\/5:hover,.hover\:bg-white\/10:hover) { background-color: var(--surface-strong); }
+:where([data-theme="light"],[data-theme="cozy"]) :is(.border-white\/10,.border-white\/15) { border-color: var(--surface-border); }
+:where([data-theme="light"],[data-theme="cozy"]) :is(.border-white\/20,.border-white\/30) { border-color: var(--surface-border-strong); }
+:where(.site-header) :is(button,a,input,label) { transition-property: opacity,box-shadow; }
+.bg-accent.text-white { background-color: var(--site-action); }

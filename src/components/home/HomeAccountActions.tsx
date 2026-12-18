@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useAccountStatus } from "@/components/auth/AccountStatus";
 
-const mainButton = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#6849d7] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#5637c5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+const mainButton = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--site-action)] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 const outlineButton = "inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--surface-border-strong)] px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
 export function HomeAccountActions() {

@@ -22,6 +22,10 @@ export function SiteThemeProvider({ initial, children }: { initial: SiteTheme; c
   return <ThemeContext.Provider value={{ theme, change }}>{children}</ThemeContext.Provider>;
 }
 
+export function useSiteTheme(): SiteTheme {
+  return useContext(ThemeContext)?.theme ?? "dark";
+}
+
 export function ThemePicker({ className = "" }: { className?: string }) {
   const state = useContext(ThemeContext);
   if (!state) return null;
