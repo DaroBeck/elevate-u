@@ -15,13 +15,28 @@ test("historic document feeds cannot introduce current or incorrectly labelled A
       assert.ok(row.year<2018);
       if (route.startsWith("as-level/")) assert.equal(row.qualificationLevel,"as-level");
       for (const url of [row.questionPaper,row.markScheme,row.examinerReport]) {
-        if (url) assert.match(url,/^https:\/\/(?:www\.freeexampapers\.com\/exam-papers\/|www\.ocr\.org\.uk\/Images\/)/);
+        if (url) assert.match(url,/^https:\/\/(?:www\.freeexampapers\.com\/exam-papers\/|www\.ocr\.org\.uk\/Images\/|forbiddenacademic\.weebly\.com\/uploads\/)/);
       }
     }
   }
   assert.ok(getExactPastPapers("gcse","biology","aqa")?.papers.some(p=>p.legacy&&p.code==="BL1FP"&&p.year===2013&&p.questionPaper));
   assert.ok(getExactPastPapers("as-level","psychology","aqa")?.papers.some(p=>p.legacy&&p.code==="PSYA1"));
   assert.ok(!getExactPastPapers("as-level","psychology","aqa")?.papers.some(p=>p.legacy&&p.code==="PSYA3"));
+});
+
+test("legacy AQA Biology keeps AS and A2 units, specimens and large-print papers distinct", () => {
+  const as = getExactPastPapers("as-level", "biology", "aqa")!.papers.filter(p => p.legacy);
+  const a = getExactPastPapers("a-level", "biology", "aqa")!.papers.filter(p => p.legacy);
+  assert.ok(as.every(p => /BIOL[12]$/.test(p.code ?? "")));
+  assert.ok(a.every(p => /BIOL[45]R?$/.test(p.code ?? "")));
+  assert.equal(as.filter(p => p.kind === "specimen" && p.markScheme).length, 2);
+  assert.equal(a.filter(p => p.kind === "specimen" && p.markScheme).length, 2);
+  assert.equal(as.filter(p => p.modified).length, 2);
+  assert.equal(a.filter(p => p.modified).length, 2);
+  assert.ok(as.some(p => p.session === "January 2009" && p.code === "BIOL1" && p.examinerReport));
+  assert.ok(a.some(p => p.session === "June 2017" && p.code === "BIOL5" && p.questionPaper && p.markScheme));
+  assert.ok(getExactPastPapers("a-level", "physics", "ocr-a")!.papers.some(p =>
+    p.code === "G484/01" && p.session === "June 2015" && p.examinerReport?.includes("251555")));
 });
 
 test("verified attachments fill only exact unambiguous legacy rows and preserve old score keys", () => {

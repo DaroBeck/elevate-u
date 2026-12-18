@@ -1,0 +1,122 @@
+{
+  "a-level/biology/aqa": {
+    "papers": [
+      {
+        "year": 2010,
+        "session": "Specimen (legacy specification)",
+        "group": "Unit 4",
+        "title": "Unit 4: Populations and environment",
+        "code": "BIOL4",
+        "legacy": true,
+        "qualificationLevel": "a-level",
+        "durationMinutes": 90,
+        "maxMarks": 75,
+        "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/Specimen/AQA-BIOL4-W-SMS-07.PDF",
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/Specimen/AQA-BIOL4-W-SQP-07.PDF",
+        "kind": "specimen"
+      },
+      {
+        "year": 2010,
+        "session": "Specimen (legacy specification)",
+        "group": "Unit 5",
+        "title": "Unit 5: Control in cells and in organisms",
+        "code": "BIOL5",
+        "legacy": true,
+        "qualificationLevel": "a-level",
+        "durationMinutes": 135,
+        "maxMarks": 100,
+        "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/Specimen/AQA-BIOL5-W-SMS-07.PDF",
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/Specimen/AQA-BIOL5-W-SQP-07.PDF",
+        "kind": "specimen"
+      },
+      {
+        "year": 2010,
+        "session": "June 2010",
+        "group": "Unit 4",
+        "title": "Unit 4: Populations and environment",
+        "code": "BIOL4",
+        "legacy": true,
+        "qualificationLevel": "a-level",
+        "durationMinutes": 90,
+        "maxMarks": 75,
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/2010-Jun/AQA-BIOL4-18PT-W-QP-JUN10.PDF",
+        "modified": true,
+        "modificationLabel": "Modified 18pt"
+      },
+      {
+        "year": 2010,
+        "session": "June 2010",
+        "group": "Unit 5",
+        "title": "Unit 5: Control in cells and in organisms",
+        "code": "BIOL5",
+        "legacy": true,
+        "qualificationLevel": "a-level",
+        "durationMinutes": 135,
+        "maxMarks": 100,
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/2010-Jun/AQA-BIOL5-18PT-W-QP-JUN10.PDF",
+        "modified": true,
+        "modificationLabel": "Modified 18pt"
+      }
+    ]
+  },
+  "as-level/biology/aqa": {
+    "papers": [
+      {
+        "year": 2009,
+        "session": "Specimen (legacy specification)",
+        "group": "Unit 1",
+        "title": "Unit 1: Biology and disease",
+        "code": "BIOL1",
+        "legacy": true,
+        "qualificationLevel": "as-level",
+        "durationMinutes": 75,
+        "maxMarks": 60,
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/Specimen/AQA-BIOL1-W-SQP.PDF",
+        "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/Specimen/AQA-BIOL1-W-SMS.PDF",
+        "kind": "specimen"
+      },
+      {
+        "year": 2009,
+        "session": "Specimen (legacy specification)",
+        "group": "Unit 2",
+        "title": "Unit 2: The variety of living organisms",
+        "code": "BIOL2",
+        "legacy": true,
+        "qualificationLevel": "as-level",
+        "durationMinutes": 105,
+        "maxMarks": 85,
+        "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/Specimen/AQA-BIOL2-W-SMS-07.PDF",
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/Specimen/AQA-BIOL2-W-SQP-07.PDF",
+        "kind": "specimen"
+      },
+      {
+        "year": 2010,
+        "session": "June 2010",
+        "group": "Unit 1",
+        "title": "Unit 1: Biology and disease",
+        "code": "BIOL1",
+        "legacy": true,
+        "qualificationLevel": "as-level",
+        "durationMinutes": 75,
+        "maxMarks": 60,
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/2010-Jun/AQA-BIOL1-18PT-W-QP-JUN10.PDF",
+        "modified": true,
+        "modificationLabel": "Modified 18pt"
+      },
+      {
+        "year": 2010,
+        "session": "June 2010",
+        "group": "Unit 2",
+        "title": "Unit 2: The variety of living organisms",
+        "code": "BIOL2",
+        "legacy": true,
+        "qualificationLevel": "as-level",
+        "durationMinutes": 105,
+        "maxMarks": 85,
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/2010-Jun/AQA-BIOL2-18PT-W-QP-JUN10.PDF",
+        "modified": true,
+        "modificationLabel": "Modified 18pt"
+      }
+    ]
+  }
+}

@@ -9,7 +9,8 @@ function lookup<T>(data: Readonly<Record<string, T>>, key: string) {
 
 /** A folder is a discovery source, never evidence that every file is clean. */
 export function legacyDiscoveryFolders(courseKey: string): readonly ArchiveResource[] {
-  return lookup(legacyFolders as Record<string, ArchiveResource[]>, courseKey) ?? [];
+  const folderKey = courseKey === "as-level/biology/aqa" ? "a-level/biology/aqa" : courseKey;
+  return lookup(legacyFolders as Record<string, ArchiveResource[]>, folderKey) ?? [];
 }
 
 export function withdrawnDiscoveryFolders(category: string, subject: string, code?: string): readonly ArchiveResource[] {
@@ -44,6 +45,13 @@ const gcseLegacySpecifications: Readonly<Record<string, ArchiveResource[]>> = {
 };
 
 export function verifiedLegacySupport(courseKey: string): readonly ArchiveResource[] {
+  if (/^(?:as|a)-level\/biology\/aqa$/.test(courseKey)) {
+    return [{ label: "AQA legacy Biology specification (AS 1411 / A Level 2411)", href: "https://mppe.org.uk/AQA-2410-W-SP.PDF" }];
+  }
+  if (/^(?:as|a)-level\/physics\/ocr-a$/.test(courseKey)) {
+    return [{ label: "OCR legacy Physics A specification (H158 / H558)", href: "https://www.ocr.org.uk/Images/81024-specification.pdf" }];
+  }
+
   if (/^(?:as|a)-level\/(?:further-)?mathematics\/ocr-[ab]$/.test(courseKey)) {
     return [courseKey.endsWith("ocr-a") ? ocrLegacySpecifications.ocr : ocrLegacySpecifications.mei];
   }
