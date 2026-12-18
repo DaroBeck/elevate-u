@@ -56,7 +56,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
   const hosted = category === "14-19-diploma" || category === "principal-learning"
     ? (hostedOfqualDocuments as Readonly<Record<string, string>>)[subject]
     : undefined;
-  const genuinelyHosted = resources.map(resource => {
+  const genuinelyHosted = resources.map<ArchiveResource>(resource => {
     // Only substitute the named, individually cleared Ofqual PDF. In particular,
     // Pearson, AQA and other exam papers remain links to the publisher or archive.
     if (!hosted || !/^https:\/\/assets\.publishing\.service\.gov\.uk\//i.test(resource.href)
