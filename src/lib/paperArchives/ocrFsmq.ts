@@ -1,6 +1,8 @@
 import type { PastPaper, SubjectPastPapers } from "../pastPapers";
 
 const hub = "https://www.ocr.org.uk/qualifications/fsmq/additional-mathematics/assessment/";
+const teacherPracticeSource = "https://www.ocr.org.uk/blog/level3-fsmq-additional-maths-introducing-the-enumeration-section/";
+const teacherPractice = { state: "not-released", source: teacherPracticeSource, checkedOn: "2026-12-18" } as const;
 const june2026 = { state: "not-released", source: hub, checkedOn: "2026-12-16" } as const;
 const pdf = (file: string) => `https://www.ocr.org.uk/Images/${file}.pdf`;
 
@@ -23,19 +25,20 @@ const documentUrl = (file: string) => file.startsWith("/") ? file : pdf(file);
 const legacy: Series[] = [
   [2018, "537601-question-paper", "529784-mark-scheme", "538384-examiners-report", ["Printed answer book", "537602-printed-answer-book"]],
   [2017, "469377-question-paper", "470570-mark-scheme", "415362-examiners-report", ["Printed answer book", "469392-printed-answer-book"]],
-  [2016, "407120-question-paper", "409688-mark-scheme", undefined, ["Printed answer book", "407121-printed-answer-book"]],
+  [2016, "407120-question-paper", "409688-mark-scheme", saved(2016, "examiners-report"), ["Printed answer book", "407121-printed-answer-book"]],
   [2015, "318351-question-paper", "319665-mark-scheme", saved(2015, "examiners-report"), ["Printed answer book", "318352-printed-answer-book"]],
   [2014, "243798-question-paper", saved(2014, "mark-scheme"), saved(2014, "examiners-report"), ["Printed answer book", "243799-printed-answer-book"]],
   [2013, saved(2013, "question-paper"), saved(2013, "mark-scheme"), saved(2013, "examiners-report"), ["Printed answer book", saved(2013, "printed-answer-book")]],
   [2012, saved(2012, "question-paper"), "135673-mark-scheme-unit-6963-additional-mathematics-june", saved(2012, "examiners-report"), ["Printed answer book", saved(2012, "printed-answer-book")]],
-  [2011, undefined, undefined, saved(2011, "examiners-report")],
-  [2010, undefined, undefined, saved(2010, "examiners-report")],
-  [2009, undefined, undefined, saved(2009, "examiners-report")],
-  [2007, saved(2007, "question-paper")],
-  [2006, saved(2006, "question-paper")],
-  [2005, saved(2005, "question-paper")],
-  [2004, saved(2004, "question-paper")],
-  [2003, saved(2003, "question-paper")],
+  [2011, saved(2011, "question-paper"), saved(2011, "mark-scheme"), saved(2011, "examiners-report"), ["Printed answer book", saved(2011, "printed-answer-book")]],
+  [2010, saved(2010, "question-paper"), saved(2010, "mark-scheme"), saved(2010, "examiners-report"), ["Specimen printed answer book", saved(2010, "printed-answer-book")]],
+  [2009, saved(2009, "question-paper"), saved(2009, "mark-scheme"), saved(2009, "examiners-report"), ["Specimen printed answer book", saved(2009, "printed-answer-book")]],
+  [2008, saved(2008, "question-paper"), saved(2008, "mark-scheme")],
+  [2007, saved(2007, "question-paper"), saved(2007, "mark-scheme"), saved(2007, "examiners-report")],
+  [2006, saved(2006, "question-paper"), saved(2006, "mark-scheme"), saved(2006, "examiners-report")],
+  [2005, saved(2005, "question-paper"), saved(2005, "mark-scheme"), saved(2005, "examiners-report")],
+  [2004, saved(2004, "question-paper"), saved(2004, "mark-scheme"), saved(2004, "examiners-report")],
+  [2003, saved(2003, "question-paper"), saved(2003, "mark-scheme"), saved(2003, "examiners-report")],
 ];
 
 function papers(series: Series[], legacy = false): PastPaper[] {
@@ -71,6 +74,13 @@ export const ocrFsmq: SubjectPastPapers = {
   legacySource: { label: "OCR legacy specification", url: "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/fsmq-amendment-240118/" },
   papers: [
     ...papers(current),
+    ...([1, 2] as const).map((set): PastPaper => ({
+      year: 0, kind: "practice", session: `Practice Paper · Set ${set}`,
+      title: `Practice Paper · Set ${set}`, group: "Paper 1", code: "6993/01",
+      durationMinutes: 120, maxMarks: 100,
+      extras: [{ label: "Teach Cambridge (teacher login)", url: "https://teachcambridge.org/" }],
+      documentAvailability: { questionPaper: teacherPractice, markScheme: teacherPractice },
+    })),
     {
       year: 2026, session: "June 2026", title: "Additional Mathematics", group: "Paper 1", code: "6993/01",
       durationMinutes: 120, maxMarks: 100,

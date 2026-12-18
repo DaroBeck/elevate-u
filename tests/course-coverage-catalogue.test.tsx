@@ -23,11 +23,13 @@ test("every exact route is covered by one workbook row in each tab",()=>{
   assert.equal(fsmq["Legacy years"],"2003–2018");
   assert.equal(fsmq["Legacy completeness"],"Not verified");
   assert.equal(fsmq["Specimen papers"],2);
-  assert.equal(fsmq["Status"],"Missing on ElevateU");
-  assert.match(fsmq["Known issues"],/2003 · 6993\/01: released legacy mark scheme not listed/);
-  assert.match(fsmq["Known issues"],/2008 · 6993\/01: released legacy question paper and mark scheme not listed/);
-  assert.doesNotMatch(fsmq["Known issues"],/2013 · 6993\/01/);
-  assert.match(fsmq["Known issues evidence"],/mei\.org\.uk/);
+  assert.equal(fsmq["Status"],"Needs verification");
+  assert.equal(fsmq["Legacy sittings"],16);
+  assert.equal(fsmq["Legacy papers"],16);
+  assert.equal(fsmq["Known missing"],0);
+  assert.equal(fsmq["Practice papers"],0); // Teacher-only rows are not public PDFs.
+  const archive=rows.find(r=>r.course.path==="/level-3/additional-maths/ocr")!.pastPapers;
+  assert.ok(archive.furtherCheck.some(issue=>issue.label==="June 2008 · 6993/01: Examiner report"));
   assert.ok(sheet.specifications.some(r=>r["Linked document edition stated"]==="Version 2.0 (June 2026)"&&r["First assessment stated"]==="2019"));
   assert.equal(sheet.specifications.filter(r=>r["Direct specification PDFs"]>0).length,1391);
   assert.equal(sheet.otherResources.find(x=>x["Course URL"].endsWith("/level-3/additional-maths/ocr"))?.["Topic Practice"],"37 packs, with worked solutions");
