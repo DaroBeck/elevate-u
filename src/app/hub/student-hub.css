@@ -255,11 +255,17 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 .desk-book-resources > summary { width: fit-content; padding-inline: 0; color: var(--color-secondary); }
 .desk-event[data-done="true"] { text-decoration: line-through; opacity: .8; }
 .elevate-desk .hub-day { min-height: 5.35rem; }
+.desk-mobile-rail { display: none; }
 @media (width >= 1024px) {
   .desk-preview-nav { display: grid; }
 }
 @media (width < 1024px) {
-  .desk-rail-books { display: none; }
+  .desk-desktop-rail { display: none; }
+  .desk-mobile-rail { display: block; }
+  .desk-layout-compare > span { flex-basis: 100%; padding-top: .25rem; }
+  .desk-layout-compare .hub-nav { flex: 1; }
+  .desk-mobile-more > summary { min-height: 2.75rem; }
+
 }
 @media (width >= 640px) {
   .desk-today-book { grid-template-columns: auto minmax(0,1fr) auto; }

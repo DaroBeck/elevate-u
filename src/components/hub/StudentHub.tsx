@@ -290,8 +290,29 @@ export function StudentHub({ previewLayout = "subjects", accountsEnabled = false
     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)]">
       <aside className="hub-card hub-sidebar min-w-0 px-2 py-3 lg:sticky lg:top-34 lg:p-3">
         <p className="desk-sidebar-label px-2 pb-2 text-[11px] font-bold uppercase tracking-[.2em] text-secondary">My Desk</p>
-        <DeskNavigation current={current} subjects={subjects} layout={previewLayout} />
-        <ThemePicker className="desk-mode-picker mt-3" />
+        <div className="desk-mobile-rail">
+          <nav aria-label="My Desk" className="desk-preview-nav">
+            {sections.filter(([id])=>id==="today"||id==="plan"||id==="progress").map(([id,label,Icon])=>
+              <Link key={id} href={layoutHref(id,previewLayout)} scroll={false} className="hub-nav"
+                aria-current={current===id?"page":id==="plan"&&current==="exams"?"location":undefined}><Icon size={16} aria-hidden="true" />{id==="plan"?"Plan":label}</Link>
+            )}
+          </nav>
+          <details className="desk-mobile-more desk-tools">
+            <summary>More from My Desk <ChevronDown size={16} aria-hidden="true" /></summary>
+            <nav className="desk-preview-nav" aria-label="More from My Desk">
+              {sections.filter(([id])=>["subjects","garden","canopy","practice","papers","cards","saved","mistakes"].includes(id)).map(([id,label,Icon])=>
+                <Link key={id} href={layoutHref(id,previewLayout)} scroll={false} className="hub-nav"
+                  aria-current={current===id?"page":undefined}><Icon size={16} aria-hidden="true" />{id==="subjects"?"My Subjects":label}</Link>
+              )}
+              <Link href={libraryHref} className="hub-nav"><LibraryBig size={16} aria-hidden="true" />Browse the Library</Link>
+            </nav>
+            <ThemePicker className="desk-mode-picker mt-3" />
+          </details>
+        </div>
+        <div className="desk-desktop-rail">
+          <DeskNavigation current={current} subjects={subjects} layout={previewLayout} />
+          <ThemePicker className="desk-mode-picker mt-3" />
+        </div>
         {userId === "visitor" ? accountsEnabled
           ? <div className="mt-3 rounded-xl border border-accent/30 bg-accent/10 p-3 text-xs leading-relaxed text-secondary lg:mt-4">
               <p><strong className="text-foreground">Your progress is only saved on this browser.</strong> Create a free account to keep it on every device.</p>
