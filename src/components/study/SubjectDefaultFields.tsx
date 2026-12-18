@@ -60,7 +60,7 @@ export function SubjectDefaultsDialog({ subject, options, specs = [], editing = 
       {error && <p role="alert" className="mt-2 text-sm text-secondary">{error}</p>}
       <div className="mt-4 flex flex-wrap justify-end gap-2">
         <button type="button" onClick={onClose} className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 text-sm">Cancel</button>
-        <button className="min-h-11 rounded-lg bg-accent/20 px-3 text-sm font-semibold">{editing ? "Save defaults" : "Add this subject"}</button>
+        <button className="min-h-11 rounded-lg bg-accent/20 px-3 text-sm font-semibold">{editing ? "Save defaults" : "Add to my desk"}</button>
       </div>
     </form>
   </dialog>;

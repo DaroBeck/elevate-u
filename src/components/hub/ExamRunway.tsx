@@ -224,7 +224,7 @@ export function ExamRunway({userId,subjects,today,now,calendarExport}:{userId:st
     {calendarExport}
     <section className={section}>
       <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-bold"><input type="checkbox" className="size-4 accent-accent" checked={state.auto}
-        onChange={e=>write(s=>({...s,auto:e.target.checked}))} /> Automatically show exams for My Subjects</label>
+        onChange={e=>write(s=>({...s,auto:e.target.checked}))} /> Automatically show exams for subjects on my desk</label>
       <p className="text-sm text-secondary">Verified May/June 2027 entries from AQA, OCR and Pearson Edexcel appear for matching courses. These aren’t proof you’re entered. For UK exams, the published time is shown; check your school’s timetable for the actual start, clashes, and room.</p>
       {hiddenCount>0 && <button className="hub-link mt-1" type="button" onClick={()=>write(s=>({...s,hidden:[]}),"Hidden board exams restored.")}>Restore hidden exams ({hiddenCount})</button>}
       {unmatched.length>0 && <details className="mt-1"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">{unmatched.length} saved {unmatched.length===1?"course has":"courses have"} no automatic dates</summary><ul className="list-disc space-y-1 pl-5 text-xs text-secondary">{unmatched.map(s=><li key={s.path}>{s.name} · {s.level} · {s.board}</li>)}</ul></details>}

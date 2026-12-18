@@ -23,7 +23,7 @@ export function InlineExamRouteFields({path,model,value,onChange}:{path:string;m
   const groups=model.groups;
   return <fieldset className="mt-4 min-w-0 rounded-xl border border-[var(--surface-border)] p-3">
     <legend className="px-1 text-sm font-bold">My Exam Route</legend>
-    <p className="text-xs text-secondary">Choose the papers or texts your school uses. You can leave this blank and set it later in Student Hub → My Subjects.</p>
+    <p className="text-xs text-secondary">Choose the papers or texts your school uses. You can leave this blank and set it later in My Desk → Subjects.</p>
     {options&&<>
       <p className="mt-2 text-xs text-secondary">{path===meiAPath?"Core Pure plus a major and a different minor, or at least three minors.":"Core Pure plus at least two optional papers."}</p>
       <div className="mt-2 grid gap-x-2 sm:grid-cols-2">{options.map(code=><label key={code} className="flex min-h-11 items-center gap-2 text-sm">

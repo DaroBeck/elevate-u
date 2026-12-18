@@ -29,7 +29,7 @@ export default async function MyExamRoutePage({searchParams}:{searchParams:Promi
   const dates=data.exams.filter(e=>e.subjectPath===path).map(e=>({codes:e.codes,date:e.date,session:e.session as "AM"|"PM",source:sources[e.source]}));
   return <div className="mx-auto max-w-4xl px-4 py-7 sm:px-5 sm:py-10">
     <header className="mb-5">
-      <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline" href="/hub?view=subjects">← Student Hub · My Subjects</Link>
+      <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline" href="/hub?view=subjects">← My Desk · Subjects</Link>
       <h1 className="brand-underline mt-2 text-3xl font-bold">My Exam Route</h1>
       <p className="mt-2 text-sm text-secondary">{subjectName} · {levelLabels[courseLevel]} · {examBoard.name}</p>
     </header>

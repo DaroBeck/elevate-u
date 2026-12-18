@@ -53,7 +53,7 @@ export function CoursePlanPreview({request,userId,entries,runway,busy,pausedPath
     setDraft(suggestions);
     setRejected([]);
     setNotice(suggestions.length?"Review these sessions. Nothing has been added yet.":paused?
-      "This subject is paused. Unpause it in My Subjects before planning more study.":
+      "This subject is paused. Resume it on My Desk before planning more study.":
       busy&&busyWeekSlots(entries,dateKey(new Date(now))).remaining===0?
         "You’ve already planned two sessions this week. Busy week keeps those and adds nothing.":
         "There are no unscheduled topics that fit your available slots in the next seven days.");
@@ -87,7 +87,7 @@ export function CoursePlanPreview({request,userId,entries,runway,busy,pausedPath
       <Link className="hub-link" href={request.course.path+"/full-course"}>Back to course</Link>
     </div>
     <p className="text-sm text-secondary">Get up to three short sessions based on your planner, the selected topics and the exams in Exam Runway. Edit your free times under “Build my revision week”.</p>
-    {paused ? <p className="text-sm text-secondary">This subject is paused this week. <Link className="hub-link" href="/hub?view=subjects">Open My Subjects</Link></p> :
+    {paused ? <p className="text-sm text-secondary">This subject is paused this week. <Link className="hub-link" href="/hub?view=subjects">Manage subjects</Link></p> :
       <form onSubmit={makeDraft} className="flex flex-wrap items-end gap-3">
         <label className="grid gap-1 text-sm font-medium">Session length
           <select className={selectStyle} value={length} disabled={busy} onChange={event=>{setDuration(Number(event.target.value));setDraft(null);setNotice("");}}>

@@ -313,7 +313,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
             <label className="block text-sm">Subject
               <select className={input} required value={selection?.value??""} onChange={e=>setDraft(old=>({...old,subject:e.target.value}))}>
                 {!saved.length&&!extras.length&&<option value="">Add a subject to start</option>}
-                {saved.length>0&&<optgroup label="My Subjects">{saved.map(s=><option key={s.value} value={s.value}>{s.label}{s.meta?" · "+s.meta:""}</option>)}</optgroup>}
+                {saved.length>0&&<optgroup label="Subjects on my desk">{saved.map(s=><option key={s.value} value={s.value}>{s.label}{s.meta?" · "+s.meta:""}</option>)}</optgroup>}
                 {extras.length>0&&<optgroup label="Custom subjects">{extras.map(s=><option key={s.value} value={s.value}>{s.label}</option>)}</optgroup>}
               </select>
             </label>

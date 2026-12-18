@@ -64,6 +64,10 @@ export function updateStudySubjectDefaults(path: string, defaults?: StudySubject
   return change(s => ({ ...s, subjects: s.subjects.map(item => item.path === path ? { ...item, defaults: cleaned } : item) }));
 }
 
+export function removeStudySubject(path: string) {
+  return change(s => ({ ...s, subjects: s.subjects.filter(subject => subject.path !== path) }));
+}
+
 export function toggleStudySubject(subject: StudySubject) {
   return change(s => s.subjects.some(x => x.path === subject.path)
     ? { ...s, subjects: s.subjects.filter(x => x.path !== subject.path) }

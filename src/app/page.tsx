@@ -57,7 +57,7 @@ export default function Home() {
               Find your course. <span className="text-brain">Get revising.</span>
             </h1>
             <p className="mb-6 mt-5 max-w-md text-pretty text-base leading-7 text-secondary sm:text-lg">
-              Past papers, mark schemes and topic questions for your exam board. Keep track of what you’ve done in the Student Hub.
+              Past papers, mark schemes and topic questions for your exam board. Keep track of what you’ve done in My Desk.
             </p>
             <HomeAccountActions />
           </div>
@@ -126,7 +126,7 @@ export default function Home() {
           <h2 id="practice-heading" className="text-3xl font-extrabold tracking-tight sm:text-4xl">Try a past-paper question</h2>
           <p className="mt-3 max-w-sm text-secondary">Try it before opening the mark scheme. Save your mark to revisit the question later.</p>
           <Link href="/hub" prefetch={false} className={`mt-3 inline-flex min-h-11 items-center gap-2 rounded font-semibold text-accent underline underline-offset-4 ${focus}`}>
-            <CalendarDays className="size-4" aria-hidden="true" /> Explore the Student Hub
+            <CalendarDays className="size-4" aria-hidden="true" /> Explore the My Desk
           </Link>
         </div>
         {question && sample?.images ? (

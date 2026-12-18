@@ -25,7 +25,7 @@ export function ReviewQueue({entries,mistakes,today,now,paused,busy}:{
           <span className="block text-xs text-secondary">{item.source} · {item.source==="Saved retry"?"About ":""}{item.minutes} min{item.detail?" · "+item.detail:""}</span></span>
         <ArrowRight className="size-4 shrink-0" aria-hidden="true"/>
       </Link></li>)}</ul>
-    <div className="flex flex-wrap gap-x-4"><Link className="hub-link min-h-11" href="/hub?view=plan">Study Plan</Link><Link className="hub-link min-h-11" href="/hub?view=mistakes">Saved &amp; retries</Link></div>
+    <div className="flex flex-wrap gap-x-4"><Link className="hub-link min-h-11" href="/hub?view=plan">Study Plan</Link><Link className="hub-link min-h-11" href="/hub?view=mistakes">Mistake Bank</Link></div>
   </section>;
 }
 

@@ -35,7 +35,7 @@ const plans = [
       { title: "Full Question Bank", detail: "Every past-paper question, with saved questions, retries and a mistake bank." },
       { title: "Progress on every device", detail: "Checklist ratings, paper scores and your Student Hub kept on your account and synced." },
       { title: "Score history and grade predictor", detail: "Log past-paper marks and see which grade you’re heading for." },
-      { title: "Student Hub", detail: "My Subjects, exam countdowns, Daily Challenge, streaks, your garden and basic blurting." },
+      { title: "My Desk", detail: "Subject folders, exam countdowns, Daily Challenge, streaks, your garden and basic blurting." },
       { title: "Share your progress with a parent or tutor", detail: "A read-only link showing your streak, this week’s study and how each subject is going." },
       { title: "Subject Mastery", detail: "Short guided steps and quick checks to build confidence with the basics." },
     ],

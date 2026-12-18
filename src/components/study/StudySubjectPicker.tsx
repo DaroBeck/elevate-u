@@ -1,7 +1,8 @@
 "use client";
 
-import { BookmarkPlus, Check, Search, X } from "lucide-react";
+import { FolderPlus, Check, Search, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { addToDeskLabel } from "@/lib/deskNavigation";
 import { matchingPickerBoards, type CoursePickerSubject } from "@/lib/studyCoursePicker";
 import { cleanSubjectDefaults, exactSetupSpecification, hasSubjectDefaultOptions, type StudySubjectDefaults } from "@/lib/studySubjectDefaults";
 import { SubjectDefaultFields } from "./SubjectDefaultFields";
@@ -112,7 +113,7 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd, userId = "vis
       <div className="p-4 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id={id + "-title"} className="text-xl font-bold">Add a subject{level ? " · " + levelLabels[level] : ""}</h2>
+            <h2 id={id + "-title"} className="text-xl font-bold">{addToDeskLabel}{level ? " · " + levelLabels[level] : ""}</h2>
             <p id={id + "-help"} className="mt-1 text-sm text-secondary">Find the exact course by name, exam board or specification code.</p>
           </div>
           <button type="button" onClick={onClose} aria-label="Close subject picker" className="flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--surface-strong)]">
@@ -170,7 +171,7 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd, userId = "vis
         </div>
         {selection && !alreadySaved && defaultOptions && hasSubjectDefaultOptions(defaultOptions) && <div className="mt-4 rounded-xl border border-[var(--surface-border)] p-3">
           <SubjectDefaultFields options={defaultOptions} value={chosenDefaults} onChange={value => {setDefaultsChoice({ path: selection.path, value });setSpecChoice(undefined);}} />
-          <p className="mt-2 text-xs text-secondary">This sets your starting filters. Change the default later in My Subjects, or switch filters for a one-off.</p>
+          <p className="mt-2 text-xs text-secondary">This sets your starting filters. Change the default later in My Desk, or switch filters for a one-off.</p>
         </div>}
         {selection && !alreadySaved && defaultsPending && <p role="status" className="mt-3 text-xs text-secondary">Checking whether this course has tier or format options…</p>}
         {selection && !alreadySaved && defaultsFailed && <p role="status" className="mt-3 text-xs text-secondary">Couldn’t load the default options. You can still add the subject and edit it later.</p>}
@@ -207,14 +208,14 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd, userId = "vis
                 return;
               }
               if (addStudySubject(pinned)) {
-                setMessage(selection.name + " added to My Subjects.");
+                setMessage(selection.name + " added to My Desk.");
                 onAdd(pinned);
               } else {
                 setMessage("Couldn’t add this subject. Check browser storage or remove a saved subject if you’ve reached the limit.");
               }
             }}>
-            {alreadySaved ? <Check className="size-4" aria-hidden="true" /> : <BookmarkPlus className="size-4" aria-hidden="true" />}
-            {alreadySaved ? "Already added" : "Add this subject"}
+            {alreadySaved ? <Check className="size-4" aria-hidden="true" /> : <FolderPlus className="size-4" aria-hidden="true" />}
+            {alreadySaved ? "On my desk" : addToDeskLabel}
           </button>
         </div>
       </div>

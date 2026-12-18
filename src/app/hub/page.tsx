@@ -9,7 +9,7 @@ import { parseSelections, subjectChangeStatus } from "@/lib/onboarding";
 import { levelLabels } from "@/lib/subjects";
 import "./student-hub.css";
 
-export const metadata: Metadata = { title: { absolute: "Student Hub | ElevateU" } };
+export const metadata: Metadata = { title: { absolute: "My Desk | ElevateU" } };
 
 export default async function HubPage({searchParams}: {searchParams: Promise<Record<string, string | string[] | undefined>>}) {
   // Guests can use browser-only study tools even if account sign-in is unavailable.

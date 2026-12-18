@@ -1,3 +1,4 @@
+import { deskHref, deskSubjectsHref, libraryHref, bookmarksHref, mistakeBankHref } from "./deskNavigation";
 import { qualificationArchivePath } from "./qualificationArchive";
 
 export type NavItem = {
@@ -8,7 +9,7 @@ export type NavItem = {
 
 // Top-level exam levels shown inline in the desktop header.
 // Each of these opens a subject -> exam board flyout (see subjects.ts).
-// Student Hub lives in the study menu (hamburger)
+// My Desk lives in the study menu (hamburger)
 // instead, since it isn't an exam level with subjects of its own.
 export const levelNav: NavItem[] = [
   { label: "GCSE", href: "/gcse" },
@@ -33,9 +34,11 @@ export const otherDropdown: NavItem[] = [
 
 // Contents of the hamburger (utility) menu, present at every breakpoint.
 export const studyMenu: NavItem[] = [
-  { label: "Student Hub", href: "/hub" },
-  { label: "My Subjects", href: "/my-subjects" },
-  { label: "Mistake Bank", href: "/mistake-bank" },
+  { label: "My Desk", href: deskHref },
+  { label: "Library", href: libraryHref },
+  { label: "Subjects on my desk", href: deskSubjectsHref },
+  { label: "Bookmarks", href: bookmarksHref },
+  { label: "Mistake Bank", href: mistakeBankHref },
   { label: "Book tuition", href: "/tuition" },
 ];
 

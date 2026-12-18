@@ -24,7 +24,7 @@ export function CourseContext({coursePath,specs}:{coursePath:string;specs:SetupS
         {!!options?.formats.length&&<label className="grid gap-1">Format <select className="min-h-11 rounded bg-primary px-2" name="format" defaultValue={format??""}><option value="">Use the course default</option>{options.formats.map(f=><option key={f} value={f}>{f==="linear"?"Linear":"Modular"}</option>)}</select></label>}
         <button className="min-h-11 rounded border border-accent px-3 font-semibold">Apply to browsing</button>
       </form>
-      <p className="mt-2 text-xs text-secondary">These choices don’t change your saved defaults in My Subjects. Resource filters apply where the resource supports them.</p>
+      <p className="mt-2 text-xs text-secondary">These choices don’t change your saved defaults on My Desk. Resource filters apply where the resource supports them.</p>
     </details>}
   </section>;
 }

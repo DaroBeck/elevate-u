@@ -121,8 +121,8 @@ function ExamRouteDraft({path,variants,dates,saved,onSave,initialId}:{path:strin
         <Link className={button} href="/hub?view=exams"><CalendarDays className="size-4" aria-hidden="true"/>Exam Runway</Link>
       </div>
       {activeCodes&&<p className="mt-2 text-xs text-secondary">{history
-        ? "Both official exam dates are shown in Exam Runway when this course is in My Subjects."
-        : "If this course is in My Subjects, your verified optional entries are picked up in Exam Runway. Your manual exam details aren’t changed."}</p>}
+        ? "Both official exam dates are shown in Exam Runway when this course is on My Desk."
+        : "If this course is on My Desk, your verified optional entries are picked up in Exam Runway. Your manual exam details aren’t changed."}</p>}
     </section>
     {Boolean(variant?.sources.length)&&<details className={panel}>
       <summary className="cursor-pointer text-sm font-semibold">Sources</summary>

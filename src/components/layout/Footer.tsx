@@ -21,8 +21,9 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="font-semibold text-diploma">Levels</p>
+          <p className="font-semibold text-diploma">The Library</p>
           <ul className="mt-3 flex flex-col gap-2">
+            <li><Link href="/library" className="font-semibold text-accent hover:underline">Browse all qualifications</Link></li>
             {levelNav.map((item) => (
               <li key={item.href}>
                 <Link

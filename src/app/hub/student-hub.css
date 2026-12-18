@@ -203,3 +203,19 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 @media (width < 1024px) {
   .desk-mode-picker { max-width: 16rem; margin-inline: .22rem; }
 }
+
+.desk-library-link {
+  display: flex;
+  border: 1px solid var(--surface-border);
+  background: var(--desk-select);
+  color: var(--foreground);
+}
+.desk-resume {
+  align-self: flex-start;
+  padding-inline: .48rem;
+  background: var(--surface);
+  text-wrap: pretty;
+}
+@media (width >= 1024px) {
+  .elevate-desk .hub-sidebar { max-height: calc(100dvh - 10rem); overflow-y: auto; overscroll-behavior-y: contain; }
+}

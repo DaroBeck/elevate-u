@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { deskHref, libraryHref } from "@/lib/deskNavigation";
 import { useAccountStatus } from "@/components/auth/AccountStatus";
 
 const mainButton = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--site-action)] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
@@ -14,11 +15,11 @@ export function HomeAccountActions() {
   return (
     <div>
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <Link href={signedIn ? "/hub" : configured ? "/sign-up" : "#find-exam-level"} prefetch={false} className={mainButton}>
-          {signedIn ? "Open Student Hub" : configured ? "Create a free account" : "Find your subject"} <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+        <Link href={signedIn ? deskHref : configured ? "/sign-up" : libraryHref} prefetch={false} className={mainButton}>
+          {signedIn ? "Open my desk" : configured ? "Create a free account" : "Browse the Library"} <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
         </Link>
         {configured ? (
-          <Link href="#find-exam-level" className={outlineButton}>Browse without an account</Link>
+          <Link href={libraryHref} className={outlineButton}>Browse the Library</Link>
         ) : (
           <Link href="#free-account" className={outlineButton}>See free account benefits</Link>
         )}
@@ -41,7 +42,7 @@ export function BronzeAccountLink() {
   const signedIn = status === "signed-in";
   return (
     <Link href={signedIn ? "/hub" : "/sign-up"} prefetch={false} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4">
-      {signedIn ? "Open Student Hub" : "Create a free account"} <ArrowRight className="size-4" aria-hidden="true" />
+      {signedIn ? "Open my desk" : "Create a free account"} <ArrowRight className="size-4" aria-hidden="true" />
     </Link>
   );
 }

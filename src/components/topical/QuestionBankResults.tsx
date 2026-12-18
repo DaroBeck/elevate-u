@@ -243,7 +243,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
 
   function bookmark(parts: BankQuestionRef[], save: boolean) {
     const ok = updateSavedQuestionRefs(parts.map(q => q.id), save);
-    setStatus(ok ? (save ? "Saved to Saved & retries." : "Bookmark removed.") : "This browser could not update your saved questions.");
+    setStatus(ok ? (save ? "Added to Bookmarks on My Desk." : "Bookmark removed.") : "This browser could not update your saved questions.");
   }
 
   const resumable = !practice && stored && stored.ids.every(id => rowsById.has(id)) ? stored : undefined;

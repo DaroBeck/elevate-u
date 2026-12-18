@@ -2,6 +2,7 @@
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
+import { bookmarksHref, libraryHref, mistakeBankHref } from "@/lib/deskNavigation";
 import { ArrowUpRight } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { DAY, mistakeIsDue, type Mistake } from "@/lib/studyWorkspace";
@@ -59,44 +60,49 @@ export function MistakeForm({ source, onSaved }: { source?: MistakeSource; onSav
 }
 
 const views = [
-  ["all", "All"], ["saved", "Saved"], ["retry", "Needs retry"], ["retried", "Retried"], ["mastered", "Mastered"],
+  ["all", "All retries"], ["retry", "Needs retry"], ["retried", "Retried"], ["mastered", "Mastered"],
 ] as const;
 type ReviewFilter = typeof views[number][0];
 
-export function MistakeBank({initialReview, initialFilter = "all"}:{initialReview?:string; initialFilter?:ReviewFilter}={}) {
+export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:string; mode?:"mistakes"|"bookmarks"}={}) {
   const { mistakes } = useStudy();
   const bookmarks = useSavedQuestionRefs();
   const scores = useQuestionScores();
   const [review,setReview] = useState(initialReview);
-  const [filter, setFilter] = useState<ReviewFilter>(initialFilter);
+  const [filter, setFilter] = useState<ReviewFilter>("all");
   const [now, setNow] = useState(() => Date.now());
   const [status, setStatus] = useState("");
-  const rows = buildSavedRevision(bookmarks, scores, mistakes, now);
-  const shown = rows.filter(row => review ? row.mistakes.some(m => m.id === review) :
-    filter === "all" || row.state === filter || (filter === "saved" && row.bookmark));
+  const isBookmarks = mode === "bookmarks";
+  const rows = buildSavedRevision(bookmarks, scores, mistakes, now).filter(row =>
+    isBookmarks ? Boolean(row.bookmark) : row.mistakes.length > 0 || row.state === "retry");
+  const shown = isBookmarks ? rows : rows.filter(row => review ? row.mistakes.some(m => m.id === review) :
+    filter === "all" || row.state === filter);
   return (
     <div className="mt-7 space-y-7">
-      <p className="text-sm text-secondary">Try the question from memory first. Choose Not yet to revisit it tomorrow, or Got it to check again in three days.</p>
+      {!isBookmarks && <><p className="text-sm text-secondary">Try the question from memory first. Choose Not yet to revisit it tomorrow, or Got it to check again in three days.</p>
       <Link href={pilotReviewHref} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-4 text-sm font-semibold text-accent hover:underline">Start a five-minute review</Link>
       <details className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
         <summary className="min-h-9 cursor-pointer font-semibold">Add a mistake</summary>
         <div className="mt-3"><MistakeForm onSaved={() => { setNow(Date.now()); setReview(undefined); setFilter("retry"); }} /></div>
-      </details>
+      </details></>}
       <section aria-labelledby="mistake-list">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="mistake-list" className="text-lg font-bold">{review ? "Selected retry" : "Your questions"}</h2>
-          <div className="flex flex-wrap gap-2 text-sm" role="group" aria-label="Filter your questions">
+          <h2 id="mistake-list" className="text-lg font-bold">{isBookmarks ? "Saved questions" : review ? "Selected retry" : "Your retries"}</h2>
+          {!isBookmarks && <div className="flex flex-wrap gap-2 text-sm" role="group" aria-label="Filter your questions">
             {views.map(([id,label]) => <button key={id} type="button" aria-pressed={!review && filter === id}
               className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 aria-pressed:bg-accent/15"
-              onClick={() => { setNow(Date.now()); setReview(undefined); setFilter(id); }}>{label} ({rows.filter(row => id === "all" || row.state === id || (id === "saved" && row.bookmark)).length})</button>)}
-          </div>
+              onClick={() => { setNow(Date.now()); setReview(undefined); setFilter(id); }}>{label} ({rows.filter(row => id === "all" || row.state === id).length})</button>)}
+          </div>}
         </div>
         <p className="mt-2 text-sm text-secondary" aria-live="polite">{status}</p>
-        {!shown.length && <p className="mt-3 rounded-xl border border-[var(--surface-border)] p-4 text-sm text-secondary">{review ? "This retry is no longer saved. Choose All to see the rest." : "No questions in this view yet. Bookmark a question or add one to retry."}</p>}
+        {!shown.length && <div className="mt-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 text-sm text-secondary">
+          {isBookmarks ? <>Use the bookmark in a Question Bank to save a question for later. <Link className="hub-link min-h-11" href={libraryHref}>Browse the Library</Link></>
+            : review ? "This retry is no longer saved. Choose All retries to see the rest." : "No retries in this view yet. Add a question you want to try again."}
+        </div>}
         <ul className="mt-3 space-y-3">
           {shown.map(row => {
             const m = row.mistakes[0];
-            const clean = (m || row.state === "retry") && cleanRetryHref(row.href,m?.question);
+            const clean = !isBookmarks && (m || row.state === "retry") && cleanRetryHref(row.href,m?.question);
             const next = m && row.state !== "mastered" && !mistakeIsDue(m, now) ? new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(m.dueAt) : undefined;
             function move(reviewed: boolean) {
               const ok = m ? reviewStudyMistake(m.id, reviewed) : row.href && addStudyMistake({
@@ -108,22 +114,23 @@ export function MistakeBank({initialReview, initialFilter = "all"}:{initialRevie
             return <li key={row.key} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="break-all font-semibold">{row.title}</h3>
-                <span className="text-xs font-medium text-secondary">{views.find(([id]) => id === row.state)?.[1]}{next ? " · Review " + next : m && row.state !== "mastered" ? " · Due now" : ""}</span>
+                <span className="text-xs font-medium text-secondary">{isBookmarks ? (m ? "Also in Mistake Bank" : "Bookmarked") : <>{views.find(([id]) => id === row.state)?.[1]}{next ? " · Review " + next : m && row.state !== "mastered" ? " · Due now" : ""}</>}</span>
               </div>
               {(row.subject || m?.question) && <p className="mt-1 text-sm text-secondary">{[row.subject, m?.question && "Question " + m.question].filter(Boolean).join(" · ")}</p>}
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
-                {clean ? <a href={clean} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again</a> :
+                {isBookmarks ? (row.href && <Link href={row.href} className="hub-link min-h-11">Open saved question</Link>) : clean ? <a href={clean} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again</a> :
                   m?.paperUrl ? <DocumentLink href={m.paperUrl} className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again <ArrowUpRight aria-hidden="true" className="size-3.5" /></DocumentLink> :
                   row.href ? <Link href={row.href} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again</Link> :
                   <details className="max-w-full"><summary className="inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-accent/15 px-3 text-accent">Try again</summary><p className="mt-1 text-xs text-secondary">Explain this topic or redo the question from memory before revealing your notes.</p></details>}
-                {(m || row.href) && !m?.guidedReview && <>
+                {!isBookmarks && (m || row.href) && !m?.guidedReview && <>
                   <button type="button" className="min-h-11 px-1 text-secondary hover:underline" onClick={() => move(false)}>Not yet</button>
                   <button type="button" className="min-h-11 px-1 text-accent hover:underline" onClick={() => move(true)}>Got it</button>
                 </>}
-                {row.bookmark && <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(updateSavedQuestionRefs([row.bookmark!], false) ? "Bookmark removed." : "This browser couldn’t remove the bookmark.")}>Remove bookmark</button>}
-                {m && <button type="button" aria-label={"Remove retry for " + m.title} className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(row.mistakes.map(entry => removeStudyMistake(entry.id)).every(Boolean) ? "Retry removed." : "This browser couldn’t remove the retry.")}>Remove retry</button>}
+                {isBookmarks && !m && row.href && <button type="button" className="min-h-11 text-accent hover:underline" onClick={() => { const ok=addStudyMistake({title:row.title,subject:row.subject,href:row.href,question:"",notes:""},Date.now());setStatus(ok ? "Added to Mistake Bank. Your bookmark is still here." : "Couldn’t add this to Mistake Bank."); }}>Add to Mistake Bank</button>}
+                {isBookmarks && row.bookmark && <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(updateSavedQuestionRefs([row.bookmark!], false) ? "Bookmark removed." : "This browser couldn’t remove the bookmark.")}>Remove bookmark</button>}
+                {!isBookmarks && m && <button type="button" aria-label={"Remove retry for " + m.title} className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(row.mistakes.map(entry => removeStudyMistake(entry.id)).every(Boolean) ? "Retry removed." : "This browser couldn’t remove the retry.")}>Remove retry</button>}
               </div>
-              {(row.score || m?.guidedReview || row.notes.length>0) && <details className="mt-2 border-t border-[var(--surface-border)] text-sm">
+              {!isBookmarks && (row.score || m?.guidedReview || row.notes.length>0) && <details className="mt-2 border-t border-[var(--surface-border)] text-sm">
                 <summary className="flex min-h-11 cursor-pointer items-center text-secondary">Previous notes and marks</summary>
                 {m?.guidedReview?.original && <p className="text-secondary">First mark: {m.guidedReview.original.awarded}/{m.guidedReview.original.max}</p>}
                 {m?.guidedReview?.attempts.map(mark => <p key={mark.at} className="text-secondary">Retry: {mark.awarded}/{mark.max} · {new Date(mark.at).toLocaleDateString("en-GB")}</p>)}
@@ -134,6 +141,9 @@ export function MistakeBank({initialReview, initialFilter = "all"}:{initialRevie
           })}
         </ul>
       </section>
+      <Link className="hub-link min-h-11" href={isBookmarks ? mistakeBankHref : bookmarksHref}>
+        {isBookmarks ? "Open Mistake Bank" : "Open Bookmarks"}
+      </Link>
     </div>
   );
 }

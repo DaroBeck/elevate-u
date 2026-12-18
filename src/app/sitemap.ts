@@ -11,7 +11,7 @@ import { allSubjectsForLevel, examBoardsFor, levelLabels, slugify, type Level } 
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (isPreviewDeployment()) return [];
-  const paths = new Set(["/", "/about", "/contact", "/faq", "/support", "/memberships", "/news", qualificationArchivePath, ...archivedQualifications.map(item => item.href)]);
+  const paths = new Set(["/", "/library", "/about", "/contact", "/faq", "/support", "/memberships", "/news", qualificationArchivePath, ...archivedQualifications.map(item => item.href)]);
   for (const category of archiveDirectoryEntries()) {
     for (const record of category.records) {
       if (record.hasMaterials) paths.add(archiveResourcePath(category.id, record.subject));

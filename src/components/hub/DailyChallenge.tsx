@@ -122,7 +122,7 @@ export function DailyChallenge({subjects,userId,now,display=defaultHubDisplay}:{
           {courses.map(s=><option key={s.path} value={s.path}>{s.name} · {s.level} · {s.board}{isDailySupported(s.path)?"":" (not available yet)"}</option>)}
         </select>
       </label>
-      <p className="mt-2 text-xs text-secondary">{subjects.length?`${supported.length} of ${subjects.length} saved courses have a daily pair.`:"You’re trying the GCSE Maths challenge. Pin your own courses to see their daily pairs."} <Link className="font-semibold text-accent underline" href="/hub?view=subjects">Manage My Subjects</Link></p>
+      <p className="mt-2 text-xs text-secondary">{subjects.length?`${supported.length} of ${subjects.length} saved courses have a daily pair.`:"You’re trying the GCSE Maths challenge. Add courses to your desk to see their daily pairs."} <Link className="font-semibold text-accent underline" href="/hub?view=subjects">Manage subjects</Link></p>
     </section>
     {isDailySupported(subject.path)?<>
       {both&&<p role="status" className="hub-card flex items-center gap-2 p-3 text-sm font-semibold"><Trophy size={18} className="text-accent" aria-hidden="true"/> {display.hidePoints ? "Clean sweep! Both questions fully correct." : "Clean sweep! +5 bonus points for both questions fully correct."}</p>}
