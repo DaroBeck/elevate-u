@@ -6,14 +6,14 @@ import { legacyFsmqPdfPath } from "../src/lib/legacyFsmqPdf";
 import { combineALevelArchives, getPastPapers, tagPaperQualification } from "../src/lib/paperCatalog";
 
 const biologyArchive = getPastPapers("gcse", "biology", "aqa")!;
-const biology = { ...biologyArchive, papers: biologyArchive.papers.filter((paper) => !paper.modified) };
+const biology = { ...biologyArchive, papers: biologyArchive.papers.filter((paper) => !paper.modified && !paper.legacy) };
 const all = { group: "", year: "", variant: "", order: "newest" as const };
 
-test("the Biology archive remains specific to standalone AQA GCSE Biology", () => {
+test("the current Biology archive remains specific to standalone AQA GCSE Biology", () => {
   assert.ok(biology?.papers.length);
   assert.ok(getPastPapers("a-level", "biology", "aqa")?.papers.every(p => !p.code?.startsWith("8461/")));
-  const keyed = new Set(biology.papers.map(pastPaperKey));
-  assert.equal(keyed.size, biology.papers.length);
+  const keyed = new Set(biologyArchive.papers.map(pastPaperKey));
+  assert.equal(keyed.size, biologyArchive.papers.length);
   for (const year of ["2022", "2023", "2024", "2025"]) {
     assert.deepEqual(filterArchive(biology.papers, { ...all, year }).map((paper) => paper.code),
       ["8461/1F", "8461/1H", "8461/2F", "8461/2H"]);
