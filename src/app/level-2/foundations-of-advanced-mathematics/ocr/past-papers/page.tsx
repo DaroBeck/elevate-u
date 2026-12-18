@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DocumentLink } from "@/components/shared/DocumentLink";
+import { qualificationArchivePath } from "@/lib/qualificationArchive";
 import { PastPapersView } from "@/components/pastpapers/PastPapersView";
 import { OcrFsmqArchiveLinks } from "@/components/subjects/OcrFsmqArchiveLinks";
 import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
@@ -14,7 +15,7 @@ export default async function FoundationsArchivePage({searchParams}:{searchParam
   const {focusPaper}=await searchParams;
   const shared=typeof focusPaper==="string"&&focusPaper.length<=1300?focusPaper:null;
   return <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-    <SubjectPageHeading levelHref="/level-2" levelLabel="Level 2 archive" courseHref={ocrFoundations}
+    <SubjectPageHeading levelHref={qualificationArchivePath} levelLabel="Qualification Archive" courseHref={ocrFoundations}
       courseName="OCR · Intermediate FSMQ (6989)" title="Foundations of Advanced Mathematics (MEI)"
       description="Withdrawn qualification. The final assessment was June 2018; no resit was offered. This was not a tier or a specification of 6993 Additional Maths." />
     <OcrFsmqArchiveLinks onFoundations />
