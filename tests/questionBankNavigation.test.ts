@@ -6,8 +6,8 @@ import { getAvailableResources } from "../src/lib/resourceAvailability";
 
 test("the subject grid shows twelve cards in the approved order", () => {
   assert.deepEqual(contentTypes.map(c => c.slug), [
-    "learning-checklist", "past-papers", "topic-frequency", "question-bank", "subject-mastery", "topic-practice", "blurt-mode",
-    "revision-notes", "flashcards", "mindmaps",
+    "learning-checklist", "topic-frequency", "blurt-mode", "past-papers", "question-bank", "subject-mastery",
+    "revision-notes", "topic-practice", "flashcards", "mindmaps",
     "mock-papers",
     "full-course",
   ]);
