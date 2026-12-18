@@ -144,7 +144,7 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
   border-bottom: 3px solid transparent;
   color: var(--desk-ink);
 }
-.elevate-desk .hub-nav[aria-current="page"] { background: var(--desk-select); }
+.elevate-desk .hub-nav:is([aria-current="page"],[aria-current="location"]) { background: var(--desk-select); }
 .student-hub.elevate-desk .hub-hero {
   background: linear-gradient(108deg,var(--desk-hero-start),var(--desk-hero-end));
   border-color: var(--surface-border-strong);
@@ -218,4 +218,54 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 }
 @media (width >= 1024px) {
   .elevate-desk .hub-sidebar { max-height: calc(100dvh - 10rem); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: var(--surface-border-strong) transparent; }
+}
+
+/* My Desk: course folders, compact navigation and a week at a glance. */
+.desk-plan-views { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; padding: .3rem .55rem; }
+.desk-compact-nav { display: flex; flex-wrap: wrap; gap: .15rem; }
+.desk-rail-folders, .desk-tools { margin-top: .45rem; padding-top: .4rem; border-top: 1px solid var(--surface-border); }
+.desk-rail-heading { display: flex; justify-content: space-between; gap: .25rem; }
+.desk-rail-heading > :first-child { flex: 1; min-width: 0; }
+.desk-icon-link { justify-content: center; width: 2.75rem; padding: 0; }
+.desk-rail-course { min-height: 2.75rem; display: flex; align-items: center; gap: .55rem; padding: .25rem .5rem; font-size: .8rem; font-weight: 650; border-radius: .38rem; overflow-wrap: anywhere; }
+.desk-rail-course:hover { background: var(--desk-select); }
+.desk-rail-course small { font-size: .68rem; font-weight: 500; }
+.desk-tools > summary, .desk-book-resources > summary { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding-inline: .55rem; cursor: pointer; list-style: none; font-size: .78rem; font-weight: 650; }
+.desk-tools > summary { justify-content: space-between; }
+.desk-tools > summary::-webkit-details-marker, .desk-book-resources > summary::-webkit-details-marker { display: none; }
+:is(.desk-tools,.desk-book-resources)[open] > summary svg { transform: rotate(180deg); }
+.desk-tools > summary:hover, .desk-book-resources > summary:hover { color: var(--color-accent); }
+.desk-spine-0 { --desk-spine: var(--hub-blue); }
+.desk-spine-1 { --desk-spine: var(--hub-mint); }
+.desk-spine-2 { --desk-spine: var(--hub-lavender); }
+.desk-spine-3 { --desk-spine: var(--hub-peach); }
+.desk-book {
+  flex: none; display: grid; place-items: center; width: 3.15rem; height: 3.45rem; align-self: start;
+  color: var(--foreground); background: color-mix(in srgb,var(--desk-spine) 56%,var(--desk-panel));
+  border: 1px solid var(--surface-border-strong); border-radius: .24rem .58rem .58rem .24rem;
+  box-shadow: inset 5px 0 0 color-mix(in srgb,var(--foreground) 18%,transparent), inset 0 -4px 0 var(--desk-panel), 0 2px 0 var(--desk-depth-color);
+}
+.desk-book-small { width: 1.62rem; height: 1.82rem; align-self: center; box-shadow: inset 3px 0 0 color-mix(in srgb,var(--foreground) 18%,transparent), inset 0 -2px 0 var(--desk-panel); }
+.desk-today-book { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .25rem .75rem; align-items: center; border-top: 1px dashed var(--surface-border-strong); padding: .78rem .1rem; }
+.desk-book-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.desk-book-title { display: inline-block; font-size: 1.02rem; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
+.desk-book-title:hover { text-decoration: underline; }
+.desk-book-resources { grid-column: 2; }
+.desk-book-resources > summary { width: fit-content; padding-inline: 0; color: var(--color-secondary); }
+.desk-event[data-done="true"] { text-decoration: line-through; opacity: .8; }
+.elevate-desk .hub-day { min-height: 5.35rem; }
+.desk-mobile-rail { display: none; }
+@media (width >= 1024px) {
+  .desk-compact-nav { display: grid; }
+}
+@media (width < 1024px) {
+  .desk-desktop-rail { display: none; }
+  .desk-mobile-rail { display: block; }
+  .desk-mobile-more > summary { min-height: 2.75rem; }
+
+}
+@media (width >= 640px) {
+  .desk-today-book { grid-template-columns: auto minmax(0,1fr) auto; }
+  .desk-book-resources { grid-column: 3; align-self: start; }
+  .desk-book-resources[open] { grid-column: 2 / -1; }
 }
