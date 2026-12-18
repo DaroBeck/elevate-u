@@ -9,8 +9,9 @@ import pearsonPrincipalLearning from "./paperArchives/addons/verified-pearson-wi
 import cambridgeWithdrawnPreU from "./paperArchives/addons/verified-cambridge-withdrawn-pre-u.json";
 import { archivedQualifications, qualificationArchivePath } from "./qualificationArchive";
 import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
-import { withdrawalCollections, type ArchiveResource, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
+import { withdrawalCollections, type ArchiveResource, type WithdrawalCollection, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
 import { scottishHistoricalExamPapers } from "./scottishHistoricalExamPapers";
+import { scottishLegacyHigherPapers } from "./scottishLegacyHigherPapers";
 import { historicalArchiveSubjects, historicalPlaceholderTitles } from "./withdrawnQualificationHistorical";
 import { recoveredWithdrawnDocuments, withdrawnDiscoveryFolders } from "./paperArchives/freeExamPapersArchive";
 import { additionalArchiveResources, archivedExamCodes } from "./withdrawnQualificationDocuments";
@@ -36,13 +37,14 @@ const standalone = {
   })),
 };
 
-export const archiveResourceCollections = [
+export const archiveResourceCollections: readonly WithdrawalCollection[] = [
   standalone,
   ...withdrawalCollections.map(section => section.id === "historical-uk" ? {
     ...section, records: section.records.filter(record => !historicalPlaceholderTitles.has(record.title)),
   } : section),
   ...historicalArchiveSubjects,
   ...scottishHistoricalExamPapers,
+  ...scottishLegacyHigherPapers,
 ];
 
 const index = new Map(archiveResourceCollections.map(group => [

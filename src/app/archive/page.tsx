@@ -4,7 +4,7 @@ import { ArchiveCatalogue } from "./ArchiveCatalogue";
 
 export const metadata: Metadata = {
   title: "Qualification Archive | ElevateU",
-  description: "Browse withdrawn qualifications, see where they ended, and find available historical syllabuses and exam materials.",
+  description: "Browse withdrawn qualifications, legacy syllabuses and past exam papers.",
 };
 
 export default async function QualificationArchivePage({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
@@ -16,8 +16,7 @@ export default async function QualificationArchivePage({ searchParams }: { searc
       <p className="text-sm font-semibold text-accent">Other qualifications</p>
       <h1 className="brand-underline mt-2 text-4xl font-bold tracking-tight">Qualification Archive</h1>
       <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
-        Browse qualifications that are no longer offered in the listed exam system. Older specifications of courses that still run stay on their own Past Papers pages.
-        Some historical entries have a syllabus or papers; others have only an official record so far.
+        Browse withdrawn qualifications and their exam materials. Older specifications usually sit on a course’s Past Papers page. Scottish Higher and Advanced Higher legacy papers are listed separately here; both qualifications still run.
       </p>
     </header>
     <ArchiveCatalogue directory={directory} initialOpen={initialOpen}/>

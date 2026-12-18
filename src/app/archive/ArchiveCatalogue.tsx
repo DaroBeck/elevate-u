@@ -21,7 +21,7 @@ export function ArchiveCatalogue({ directory, initialOpen }: { directory: Archiv
 
   return <>
     <div className="mt-6 max-w-xl">
-      <label htmlFor="qualification-archive-search" className="text-sm font-semibold">Find a withdrawn qualification</label>
+      <label htmlFor="qualification-archive-search" className="text-sm font-semibold">Find an archived subject or qualification</label>
       <div className="relative mt-2">
         <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-3.5 size-4 text-secondary"/>
         <input id="qualification-archive-search" type="search" value={query} onChange={event => setQuery(event.target.value)}
