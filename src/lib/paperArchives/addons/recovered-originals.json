@@ -1368,7 +1368,8 @@
     "legacy": true,
     "qualificationLevel": "a-level",
     "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA51-W-QP-JUN10.PDF",
-    "maxMarks": 40
+    "maxMarks": 40,
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52A-W-MS-JUN10.PDF"
    },
    {
     "year": 2015,
@@ -1427,7 +1428,8 @@
     "legacy": true,
     "qualificationLevel": "a-level",
     "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5-2B-QP-JUN15.pdf",
-    "maxMarks": 35
+    "maxMarks": 35,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5B-W-MS-JUN15.pdf"
    },
    {
     "year": 2015,
@@ -1438,7 +1440,8 @@
     "legacy": true,
     "qualificationLevel": "a-level",
     "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5-2C-QP-JUN15.pdf",
-    "maxMarks": 35
+    "maxMarks": 35,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5C-W-MS-JUN15.pdf"
    },
    {
     "year": 2015,
@@ -1449,7 +1452,8 @@
     "legacy": true,
     "qualificationLevel": "a-level",
     "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5-2D-QP-JUN15.pdf",
-    "maxMarks": 35
+    "maxMarks": 35,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5D-W-MS-JUN15.pdf"
    },
    {
     "year": 2016,
