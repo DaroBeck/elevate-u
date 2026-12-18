@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { archiveDirectoryEntries } from "@/lib/withdrawnQualificationResources";
 import { ArchiveCatalogue } from "./ArchiveCatalogue";
 
 export const metadata: Metadata = {
@@ -6,7 +7,10 @@ export const metadata: Metadata = {
   description: "Browse withdrawn qualifications, see where they ended, and find available historical syllabuses and exam materials.",
 };
 
-export default function QualificationArchivePage() {
+export default async function QualificationArchivePage({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
+  const { category } = await searchParams;
+  const directory = archiveDirectoryEntries();
+  const initialOpen = typeof category === "string" && directory.some(group => group.id === category) ? category : undefined;
   return <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
     <header className="max-w-2xl">
       <p className="text-sm font-semibold text-accent">Other qualifications</p>
@@ -16,6 +20,6 @@ export default function QualificationArchivePage() {
         Some historical entries have a syllabus or papers; others have only an official record so far.
       </p>
     </header>
-    <ArchiveCatalogue/>
+    <ArchiveCatalogue directory={directory} initialOpen={initialOpen}/>
   </div>;
 }

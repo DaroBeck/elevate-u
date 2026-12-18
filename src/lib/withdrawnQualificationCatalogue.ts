@@ -72,10 +72,16 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
   {
     id:"aea",title:"Advanced Extension Awards (AEA)",scope:"Level 3 · UK",
     summary:"Non-mathematics awards from the former AEA suite. Pearson Edexcel AEA Mathematics (9811) still has scheduled exams and remains in the current catalogue.",
-    sources:[{label:"Pearson statement on withdrawal",href:pearsonAEA},{label:"JCQ 2009 results",href:aeaResults},{label:"WJEC 2009 results",href:aeaGeogWelsh}],
+    sources:[{label:"Pearson statement on withdrawal",href:pearsonAEA},{label:"JCQ 2009 results",href:aeaResults},{label:"WJEC 2009 results",href:aeaGeogWelsh},{label:"UCAS archive of AEA subjects and boards",href:"https://www.ucas.com/sites/default/files/2015-uk-qualifications.pdf#page=231"}],
     records:[
-      ...names(["Biology","Business","Chemistry","Classical Subjects","Critical Thinking","Economics","English","French","Geography","German","History","Irish","Physics","Psychology","Religious Studies","Spanish"]).map(record => ({...record,date:"June 2009"})),
-      ...["Welsh (First Language)","Welsh (Second Language)"].map(title=>({title,date:"June 2009",source:aeaGeogWelsh})),
+      ...[
+        ["Biology (including Human Biology)","AQA"], ["Business","OCR"], ["Chemistry","AQA"],
+        ["Critical Thinking","OCR"], ["Economics","AQA"], ["English","OCR"], ["French","OCR"],
+        ["Geography","WJEC"], ["German","CCEA"], ["History","Pearson Edexcel"], ["Irish","CCEA"],
+        ["Latin","OCR"], ["Physics","CCEA"], ["Psychology","AQA"], ["Religious Studies","Pearson Edexcel"],
+        ["Spanish","Pearson Edexcel"],
+      ].map(([title,detail])=>({title,detail,date:"June 2009"})),
+      ...["Welsh (First Language)","Welsh (Second Language)"].map(title=>({title,date:"June 2009",detail:"WJEC",source:aeaGeogWelsh})),
     ],
   },
   {
