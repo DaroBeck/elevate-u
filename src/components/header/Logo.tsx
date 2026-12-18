@@ -4,18 +4,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSiteTheme } from "@/components/layout/ThemePicker";
 
-const marks = {
-  dark: "/branding/logo.png",
-  light: "/branding/logo-light.png",
-  cozy: "/branding/logo-forest.png",
-};
+const markSrc = "/branding/logo.png";
 
 export function BrandMark({ compact = false }: { compact?: boolean }) {
-  const theme = useSiteTheme();
-  return <span className={`site-brand-mark ${compact ? "site-brand-mark-small" : ""}`} data-mark={theme} aria-hidden="true">
-    <Image src={marks[theme]} alt="" width={theme === "dark" ? 64 : 600} height={theme === "dark" ? 54 : 478}
-      sizes={theme === "dark" ? "70px" : "138px"} preload={!compact && theme === "dark"} />
+  return <span className={`site-brand-mark ${compact ? "site-brand-mark-small" : ""}`} aria-hidden="true">
+    <Image src={markSrc} alt="" width={compact ? 40 : 64} height={compact ? 34 : 54} sizes={compact ? "40px" : "64px"} preload={!compact} />
   </span>;
+}
+
+/** For places that ask for the full lockup, not navigation or printed marks. */
+export function FullBrandLogo({ className = "" }: { className?: string }) {
+  const theme = useSiteTheme();
+  if (theme === "dark") return <span className={`inline-flex items-center gap-2 font-bold text-foreground ${className}`}>
+    <BrandMark />
+    <span>Elevate<span className="text-[var(--site-brand-end)]">U</span></span>
+  </span>;
+  return <Image
+    src={theme === "cozy" ? "/branding/logo-forest.png" : "/branding/logo-light.png"}
+    alt="ElevateU" width={600} height={478} sizes="(max-width: 640px) 160px, 240px"
+    className={`h-auto w-40 max-w-full rounded-xl sm:w-60 ${className}`}
+  />;
 }
 
 export function Logo() {

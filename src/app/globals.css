@@ -344,18 +344,10 @@ body {
 
 
 .site-brand-mark {
-  display: inline-block; flex: none; position: relative; overflow: hidden;
-  width: 64px; height: 54px; border-radius: .72rem;
+  display: inline-block; flex: none; width: 64px; height: 54px;
 }
 .site-brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.site-brand-mark:not([data-mark="dark"]) img {
-  position: absolute; width: 136px; max-width: none; height: auto;
-  top: -18px; left: 50%; transform: translateX(-52%);
-}
-.site-brand-mark[data-mark="light"] { background: #dfe9ff; }
-.site-brand-mark[data-mark="cozy"] { background: #013300; }
-.site-brand-mark.site-brand-mark-small { width: 40px; height: 34px; border-radius: .45rem; }
-.site-brand-mark-small:not([data-mark="dark"]) img { width: 86px; top: -11px; }
+.site-brand-mark.site-brand-mark-small { width: 40px; height: 34px; }
 
 /* Earlier layouts used translucent white on navy. On the two paper modes,
    these legacy chrome tokens become tinted surfaces, not invisible borders.
