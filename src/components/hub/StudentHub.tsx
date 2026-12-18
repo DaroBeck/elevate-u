@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, Layers, NotebookPen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, GraduationCap, Layers, NotebookPen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 import { courseAvailabilityLabel, type HubCourseAvailabilityMap } from "@/lib/studyCoursePicker";
 import { bestRecordedStudyDay } from "@/lib/hubDisplay";
@@ -74,28 +74,27 @@ function Internal({ view, children }: { view: Section; children: React.ReactNode
   return <Link className="hub-link" href={hubLink(view)} scroll={false}>{children}<ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>;
 }
 function HeroIllustration() {
-  return <svg className="hub-illustration" viewBox="0 0 500 252" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-    <defs><linearGradient id="hub-mountain" x1="230" y1="75" x2="406" y2="247" gradientUnits="userSpaceOnUse"><stop stopColor="#8f9fff" stopOpacity=".65"/><stop offset="1" stopColor="#4a9eff" stopOpacity=".10"/></linearGradient></defs>
-    <ellipse cx="335" cy="120" rx="126" ry="65" transform="rotate(-20 335 120)" stroke="currentColor" strokeOpacity=".25"/>
-    <ellipse cx="335" cy="120" rx="154" ry="32" transform="rotate(-20 335 120)" stroke="currentColor" strokeOpacity=".23"/>
-    <circle cx="396" cy="96" r="44" fill="#98b6ff" fillOpacity=".24" stroke="currentColor" strokeOpacity=".33"/>
-    <path d="M95 252L253 103a15 15 0 0 1 20 0l72 65 41-43a12 12 0 0 1 18 1l96 99v27H95Z" fill="url(#hub-mountain)"/>
-    <path d="M253 104l-32 66 33-14 16 18 18-22 47 12-62-60a15 15 0 0 0-20 0Z" fill="#c7d5ff" fillOpacity=".28"/>
-    <path d="M79 252c79-48 111-31 164-44 60-14 87-25 165-4 54 14 70-2 92-13v61H79Z" fill="#72a7ff" fillOpacity=".22"/>
-    <path d="M133 252c140-17 146-60 263-28 49 13 72 3 104-6v34H133Z" fill="#9aacff" fillOpacity=".27"/>
-    <g stroke="currentColor" strokeOpacity=".72" strokeLinecap="round"><path d="M299 51v20m-10-10h20M444 45v14m-7-7h14M467 125v16m-8-8h16M190 111v10m-5-5h10"/><circle cx="225" cy="64" r="2"/><circle cx="472" cy="86" r="2"/></g>
-  </svg>;
+  return <div className="desk-art" aria-hidden="true">
+    <span className="desk-art-orbit" />
+    <span className="desk-art-cap"><GraduationCap size={52} strokeWidth={1.35} /></span>
+    <span className="desk-art-star">✦</span>
+    <span className="desk-art-dot" />
+  </div>;
 }
 function WeekPlan({ now, entries }: { now: number; entries: PlannerEntry[] }) {
   const week = activityOverview([], now).days;
   const date = dayKey(now);
   const upcoming = entries.filter(item => item.status!=="done" && item.status!=="skipped" && +new Date(item.date + "T" + item.time) + item.duration * 60000 > now).slice(0, 3);
-  return <section className="hub-card p-4 sm:p-5" aria-labelledby="week-plan">
+  return <section className="hub-card desk-week p-4 sm:p-5" aria-labelledby="week-plan">
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 id="week-plan" className="font-bold">This week</h2><Internal view="plan">Open plan</Internal></div>
-    <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
-      {week.map(d => <Link key={d.key} href={`/hub?view=plan&day=${d.key}`} scroll={false} aria-current={d.key === date ? "date" : undefined} className="hub-day" aria-label={`${d.date.toLocaleDateString("en-GB", {day:"numeric", month:"long", weekday:"long"})}, ${entries.filter(e => e.date === d.key).length} sessions`}>
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-secondary">{d.date.toLocaleDateString("en-GB",{weekday:"short"})}</span><span className="font-bold">{d.date.getDate()}</span><span className={entries.some(e => e.date === d.key) ? "size-1.5 rounded-full bg-accent" : "size-1.5"} />
-      </Link>)}
+    <div className="desk-calendar grid grid-cols-4 gap-1.5 sm:grid-cols-7 sm:gap-2">
+      {week.map(d => {
+        const sessions = entries.filter(e => e.date === d.key && e.status !== "skipped");
+        return <Link key={d.key} href={`/hub?view=plan&day=${d.key}`} scroll={false} aria-current={d.key === date ? "date" : undefined} className="hub-day" aria-label={`${d.date.toLocaleDateString("en-GB", {day:"numeric", month:"long", weekday:"long"})}, ${sessions.length} ${sessions.length === 1 ? "session" : "sessions"}`}>
+          <span className="desk-date"><span>{d.date.toLocaleDateString("en-GB",{weekday:"short"})}</span><strong>{d.date.getDate()}</strong></span>
+          {sessions.length ? <span className="desk-event" title={sessions[0].title}>{sessions[0].title}{sessions.length>1&&<small> +{sessions.length-1}</small>}</span> : <span className="desk-no-event" aria-hidden="true">–</span>}
+        </Link>;
+      })}
     </div>
     {upcoming.length ? <ul className="mt-3 divide-y divide-[var(--surface-border)]">
       {upcoming.map(entry => <li key={entry.id} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="min-w-0 break-words font-semibold">{entry.title}</span><span className="shrink-0 text-xs text-secondary">{dayAt(entry.date).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · {entry.time}</span></li>)}
@@ -222,15 +221,16 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const hour = new Date(now).getHours();
   const greeting = browserTime === undefined ? "Welcome back" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const max = Math.max(1800, ...stats.days.map(x => x.seconds));
-  return <div className="student-hub mx-auto max-w-[88rem] px-3 py-4 sm:px-6 sm:py-7">
+  return <div className={`student-hub ${current === "today" ? "elevate-desk" : ""} mx-auto max-w-[88rem] px-3 py-4 sm:px-6 sm:py-7`}>
     <h1 className="sr-only">Student Hub</h1>
     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)]">
-      <aside className="hub-card min-w-0 px-2 py-3 lg:sticky lg:top-34 lg:p-3">
-        <p className="px-2 pb-2 text-[11px] font-bold uppercase tracking-[.2em] text-secondary">Student Hub</p>
+      <aside className="hub-card hub-sidebar min-w-0 px-2 py-3 lg:sticky lg:top-34 lg:p-3">
+        <p className="desk-sidebar-label px-2 pb-2 text-[11px] font-bold uppercase tracking-[.2em] text-secondary">{current === "today" ? "My desk" : "Student Hub"}</p>
         <nav aria-label="Student Hub" className="flex items-center gap-1 overflow-x-auto px-1 pb-1 lg:grid lg:grid-cols-1 lg:items-stretch lg:overflow-visible lg:px-0 lg:pb-0">
           {navGroups.map(([heading, ids]) => <Fragment key={heading ?? "main"}>
             {heading && <p className="shrink-0 px-2 text-[10px] font-bold uppercase tracking-[.16em] text-secondary lg:mt-3 lg:pb-0.5">{heading}</p>}
-            {ids.map(id => { const [, label, Icon] = sections.find(s => s[0] === id)!;
+            {ids.map(id => { const [, name, Icon] = sections.find(s => s[0] === id)!;
+              const label = current === "today" && id === "subjects" ? "My subjects" : name;
               return <Link key={id} href={hubLink(id)} scroll={false} aria-current={current === id ? "page" : undefined} className="hub-nav shrink-0 whitespace-nowrap lg:whitespace-normal">
                 <Icon className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0">{label}</span>
               </Link>; })}
@@ -252,12 +252,30 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
         {current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
           <section className="hub-hero" aria-labelledby="today-action-title">
             <HeroIllustration />
-            <div className="relative z-10 max-w-[36rem]">
+            <div className="desk-hero-copy relative z-10 max-w-[36rem]">
               <p className="text-xs font-bold text-accent">{greeting}{firstName ? `, ${firstName}` : ""}.</p>
               <TodayStudyAction userId={userId} subjects={activeSubjects} visits={activeVisits} mistakes={activeMistakes} pausedOnly={subjects.length>0&&!activeSubjects.length} busy={prefs.busy} now={now} today={today} availability={availability} onAdd={() => setPickerOpen(true)} />
               <ExactResumeLink now={now} />
             </div>
           </section>
+              <section className="hub-card desk-subjects p-4 sm:p-5" aria-labelledby="hub-my-subjects">
+                <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="hub-my-subjects" className="font-bold">My desk</h2><div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  {subjects.length > 0 && <Internal view="subjects">Manage subjects</Internal>}
+                  <button type="button" aria-haspopup="dialog" className="hub-soft desk-add" onClick={() => setPickerOpen(true)}><Plus className="size-4" aria-hidden="true"/>Add to desk</button>
+                </div></div>
+                {subjects.length > 0 ? <ul className="desk-folder-grid mt-3">{subjects.slice(0,6).map((s,i) => <li key={s.path} className={`hub-subject hub-course-card ${cardColors[i%4]}`}>
+                  <Link className="flex min-h-11 items-center gap-2 rounded-md hover:underline" href={s.path}><Pictogram icon={BookOpen}/><span className="min-w-0 flex-1"><strong className="block break-words text-sm">{s.name}</strong><span className="mt-0.5 block text-xs text-secondary">{s.level} · {s.board}</span></span><ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
+                  <p className="text-xs text-secondary">{courseAvailabilityLabel(availability[s.path])}</p>
+                  {prefs.paused.includes(s.path)&&<p className="text-xs font-semibold">Paused this week</p>}
+                  {availability[s.path]?.papers && <p className="text-xs text-secondary">{progressLabel(paperProgress[s.path.slice(1)])}</p>}
+                  <div className="flex flex-wrap gap-x-4">
+                    {availability[s.path]?.papers && <Link className="hub-link min-h-11" href={s.path + "/past-papers"}>Past papers</Link>}
+                    {availability[s.path]?.bank && <Link className="hub-link min-h-11" href={s.path + "/question-bank"}>Question Bank</Link>}
+                    <Link className="hub-link min-h-11" href={s.path + "/past-papers#report-resource"}><Flag className="size-3.5" aria-hidden="true" /> Report a resource</Link>
+                  </div>
+                </li>)}</ul> : <p className="mt-2 text-sm text-secondary">Your saved subjects will appear here.</p>}
+              </section>
+              {browserTime !== undefined ? <WeekPlan now={now} entries={entries} /> : <section className="hub-card p-4 sm:p-5"><h2 className="font-bold">This week</h2></section>}
           {!prefs.paused.includes("/gcse/biology/aqa") && <section className="hub-card p-4 sm:p-5" aria-labelledby="guided-retry-heading">
             <h2 id="guided-retry-heading" className="font-bold">Five-minute Mistake Bank review</h2>
             <p className="mt-1 text-sm text-secondary">Retry a few AQA GCSE Biology questions you missed, with the answers hidden until you’re ready to mark.</p>
@@ -271,27 +289,12 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           </div>}
           {subjects.length > 0 ? <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(16rem,1fr)]">
             <div className="min-w-0 space-y-4">
-              <section className="hub-card p-4 sm:p-5" aria-labelledby="hub-my-subjects">
-                <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="hub-my-subjects" className="font-bold">My Subjects</h2><Internal view="subjects">Manage subjects</Internal></div>
-                <ul className="mt-3 grid gap-2 sm:grid-cols-2">{subjects.slice(0,6).map((s,i) => <li key={s.path} className={`hub-subject hub-course-card ${cardColors[i%4]}`}>
-                  <Link className="flex min-h-11 items-center gap-2 rounded-md hover:underline" href={s.path}><Pictogram icon={BookOpen}/><span className="min-w-0 flex-1"><strong className="block break-words text-sm">{s.name}</strong><span className="mt-0.5 block text-xs text-secondary">{s.level} · {s.board}</span></span><ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
-                  <p className="text-xs text-secondary">{courseAvailabilityLabel(availability[s.path])}</p>
-                  {prefs.paused.includes(s.path)&&<p className="text-xs font-semibold">Paused this week</p>}
-                  {availability[s.path]?.papers && <p className="text-xs text-secondary">{progressLabel(paperProgress[s.path.slice(1)])}</p>}
-                  <div className="flex flex-wrap gap-x-4">
-                    {availability[s.path]?.papers && <Link className="hub-link min-h-11" href={s.path + "/past-papers"}>Past papers</Link>}
-                    {availability[s.path]?.bank && <Link className="hub-link min-h-11" href={s.path + "/question-bank"}>Question Bank</Link>}
-                    <Link className="hub-link min-h-11" href={s.path + "/past-papers#report-resource"}><Flag className="size-3.5" aria-hidden="true" /> Report a resource</Link>
-                  </div>
-                </li>)}</ul>
-              </section>
               <RunwayTeaser userId={userId} subjects={subjects} today={today} />
               <BankProgress subjects={subjects} now={now} />
               <details className="hub-card p-4"><summary className="cursor-pointer text-sm font-semibold">Choose my own session length</summary>
                 <QuickRevision userId={userId} subjects={activeSubjects} visits={activeVisits} mistakes={activeMistakes} now={now} today={today} />
               </details>
               <p className="px-1 text-sm italic text-secondary">“{prompts[browserTime === undefined ? 0 : new Date(now).getDay()]}”</p>
-              {browserTime !== undefined ? <WeekPlan now={now} entries={entries} /> : <section className="hub-card p-4 sm:p-5"><h2 className="font-bold">This week</h2></section>}
               {workspace.recent.length > 0 && <section className="hub-card p-4 sm:p-5"><h2 className="mb-2 font-bold">Recently opened</h2><ul className="divide-y divide-[var(--surface-border)]">
                 {workspace.recent.slice(0,4).map(v => <li key={v.subject.path}><Link href={studyResumeHref(v.subject,v)} className="flex min-h-11 items-center justify-between gap-2 py-2 text-sm hover:text-accent"><span>{v.subject.name} <span className="text-xs text-secondary">· {v.label}</span></span><ArrowRight className="size-4 shrink-0" aria-hidden="true"/></Link></li>)}
               </ul></section>}

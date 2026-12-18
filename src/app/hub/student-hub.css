@@ -121,3 +121,94 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
   border-color: #32966f;
   background: color-mix(in srgb, #32966f 21%, var(--surface));
 }
+
+/* The ElevateU Desk: a paper workspace inside the existing Today view. */
+.student-hub.elevate-desk {
+  --background: #f2eff9;
+  --foreground: #151438;
+  --color-primary: #f4f0fa;
+  --color-primary-light: #fffdfb;
+  --color-secondary: #504a68;
+  --color-accent: #3c35bd;
+  --color-plum: #e8def7;
+  --color-plum-light: #f5eafa;
+  --surface: #f5f1fb;
+  --surface-strong: #ebe5f8;
+  --surface-border: #d6cde6;
+  --surface-border-strong: #ac9fc9;
+  --hub-soft-surface: #fffdfb;
+  --hub-blue: #dbe6ff;
+  --hub-mint: #f8cadc;
+  --hub-lavender: #dcd5ff;
+  --hub-peach: #eee0c7;
+  --desk-depth: 0 2px 0 #0000301b;
+  color: var(--foreground);
+  color-scheme: light;
+  background: repeating-linear-gradient(to bottom, transparent 0 26px, #4b46d610 26px 27px), var(--background);
+  border-radius: 0 0 1.2rem 1.2rem;
+}
+.elevate-desk :is(.hub-card,.hub-hero,.hub-shortcut) { border-radius: .8rem; box-shadow: var(--desk-depth); }
+.elevate-desk .hub-sidebar { background: #faf7ff; padding-top: 0; }
+.elevate-desk .desk-sidebar-label {
+  margin: 0 -.5rem .55rem;
+  padding: .76rem .86rem .64rem;
+  border-radius: .75rem .75rem 0 0;
+  background: linear-gradient(#000030,#000030) padding-box, var(--brand-stripe) border-box;
+  border-bottom: 3px solid transparent;
+  color: #fff;
+}
+.elevate-desk .hub-nav[aria-current="page"] { background: #eae3fa; }
+.elevate-desk .hub-hero {
+  background: linear-gradient(108deg,#ece8ff,#fae5ef);
+  border-color: #c3b8dc;
+  min-height: 11rem;
+}
+.elevate-desk .hub-primary { background: #4b46d6; border-color: #3c35bd; }
+.elevate-desk .hub-primary:hover { background: #3c35bd; }
+.elevate-desk .desk-add { background: #fffdfb; }
+.elevate-desk .desk-add:hover { background: #ede9fc; }
+.desk-art {
+  pointer-events: none; position: absolute; right: clamp(.7rem, 5vw, 5rem);
+  top: 50%; transform: translateY(-50%); width: 118px; height: 118px;
+  display: grid; place-items: center;
+}
+.desk-art-orbit { position: absolute; inset: .25rem; border: 1px solid #4b46d660; border-radius: 50%; transform: skewX(-15deg) rotate(-30deg); }
+.desk-art-cap {
+  display: grid; place-items: center; width: 74px; height: 74px; background: #4b46d6; color: #fff;
+  border: 1px solid #fff; border-radius: 1.25rem; transform: rotate(-10deg);
+  box-shadow: 3px 4px 0 #00003022;
+}
+.desk-art-star { position: absolute; top: -.13rem; right: .02rem; color: #b34671; font-size: 1.5rem; }
+.desk-art-dot { position: absolute; bottom: .42rem; left: .58rem; width: 8px; height: 8px; border-radius: 50%; background: #b34671; }
+.desk-folder-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .6rem; }
+.elevate-desk .hub-course-card {
+  border: 1px solid var(--surface-border); border-top: 5px solid var(--tile);
+  border-radius: .55rem;
+  background: color-mix(in srgb,var(--tile) 22%,var(--hub-soft-surface));
+}
+.elevate-desk .hub-course-card:nth-child(1) { --tile:var(--hub-mint); }
+.elevate-desk .hub-course-card:nth-child(2) { --tile:var(--hub-lavender); }
+.elevate-desk .hub-course-card:nth-child(3) { --tile:var(--hub-peach); }
+.elevate-desk .hub-course-card .hub-icon {
+  color: var(--foreground); background: var(--tile);
+  border: 1px solid var(--surface-border-strong); border-radius: .16rem .36rem .36rem .16rem;
+  box-shadow: inset 4px 0 #00003022;
+}
+.elevate-desk .hub-day { padding: 0; gap: .22rem; align-items: stretch; min-height: 3.9rem; overflow: hidden; background: var(--hub-soft-surface); }
+.desk-date { display: flex; gap: .22rem; flex-wrap: wrap; justify-content: space-between; padding: .29rem .4rem; background: #efebfa; font-size: .7rem; }
+.hub-day[aria-current="date"] .desk-date { background: #f5d8e5; }
+.desk-event {
+  display: block; min-width: 0; margin: 0 .23rem .22rem; padding: .15rem .24rem;
+  color: #2c2465; background: #e7e0fa; border-radius: .24rem;
+  font-size: .69rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.desk-no-event { text-align: center; color: var(--color-secondary); font-size: .8rem; }
+@media (width >= 1024px) {
+  .elevate-desk .desk-sidebar-label { margin-inline: -.75rem; }
+}
+@media (width >= 640px) {
+  .desk-hero-copy { margin-right: 7.25rem; }
+}
+@media (width < 640px) {
+  .desk-art { top: 1.8rem; transform: scale(.64); transform-origin: top right; opacity: .22; }
+}
