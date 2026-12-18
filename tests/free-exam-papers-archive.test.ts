@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import legacy from "../src/lib/paperArchives/addons/free-exam-papers-legacy-papers.json";
-import { getArchiveResourceEntry } from "../src/lib/withdrawnQualificationResources";
+import { getArchiveResourceEntry, isExamMaterial } from "../src/lib/withdrawnQualificationResources";
 import { legacyDiscoveryFolders, verifiedLegacySupport } from "../src/lib/paperArchives/freeExamPapersArchive";
 import { mergeVerifiedLegacyDocuments } from "../src/lib/paperArchives/mergeLegacyDocuments";
 import { getExactPastPapers } from "../src/lib/paperCatalog";
@@ -40,6 +40,8 @@ test("verified attachments fill only exact unambiguous legacy rows and preserve 
 test("source indexes stay separate from verified exam documents and are matched by subject",()=>{
  const physics=getArchiveResourceEntry("pre-u","physics")!;
  const philosophy=getArchiveResourceEntry("pre-u","philosophy-and-theology")!;
+ const heritage=getArchiveResourceEntry("pre-u","classical-heritage")!;
+ assert.ok(heritage.resources.some(item=>isExamMaterial(item)&&/9786 specimen/.test(item.label)&&!/^1483/.test(item.label)));
  assert.ok(physics.discovery.some(item=>item.href.endsWith("/Physics/")));
  assert.ok(!philosophy.resources.some(item=>item.href.includes("9792_s13")));
  assert.ok(getArchiveResourceEntry("aea","business")?.resources.some(item=>item.href.includes("AEA_Business_9914")));

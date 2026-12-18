@@ -75,6 +75,6 @@ export type ArchiveDirectory = ReturnType<typeof archiveDirectoryEntries>;
 export type ArchiveResourceEntry = NonNullable<ReturnType<typeof getArchiveResourceEntry>>;
 
 export function isExamMaterial(resource: ArchiveResource) {
-  return /(?:\bpast (?:exam |question )?papers?\b|\bpaper\b|\bmark(?:ing)? (?:scheme|instructions)\b|examiner.?s? report|exam commentary|free.response questions)/i.test(resource.label)
+  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions)/i.test(resource.label)
     && !/past-paper finder/i.test(resource.label);
 }
