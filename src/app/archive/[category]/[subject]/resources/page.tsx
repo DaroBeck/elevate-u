@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen, FileText } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, FileText } from "lucide-react";
 import { LegacyArchiveSources } from "@/components/pastpapers/LegacyArchiveSources";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import {
   archiveCategoryPath, getArchiveResourceEntry, isArchiveQuestionPaper, isExamMaterial,
 } from "@/lib/withdrawnQualificationResources";
 import { publicSiteOrigin } from "@/lib/siteDiscovery";
+import { archivedQualificationSuccessor } from "@/lib/withdrawnQualificationSuccessors";
 import type { ArchiveResource } from "@/lib/withdrawnQualificationCatalogue";
 
 type Props = { params: Promise<{ category: string; subject: string }> };
@@ -44,6 +45,7 @@ export default async function ArchivedSubjectResourcesPage({ params }: Props) {
   const entry = getArchiveResourceEntry(category, subject);
   if (!entry) notFound();
   const { group, record, code, resources, discovery } = entry;
+  const successor = archivedQualificationSuccessor(category, subject);
   const papers = resources.filter(isExamMaterial);
   const hasQuestionPapers = resources.some(isArchiveQuestionPaper);
   const official = resources.filter(resource=>!isExamMaterial(resource));
@@ -64,6 +66,23 @@ export default async function ArchivedSubjectResourcesPage({ params }: Props) {
       <p className="mt-3 text-xl font-semibold">{record.title}</p>
       {(record.date || record.detail) && <p className="mt-2 max-w-2xl text-sm text-secondary">{[record.date, record.detail].filter(Boolean).join(" · ")}</p>}
     </header>
+    {successor && <section aria-labelledby="archive-successor" className="mt-6 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-5">
+      <h2 id="archive-successor" className="flex items-center gap-2 text-lg font-bold">
+        <ArrowRight className="size-5 shrink-0 text-accent" aria-hidden="true"/>
+        {successor.kind === "replacement" ? "What replaced this?" : successor.kind === "alternative" ? "Suggested alternatives" : "Current qualification pathway"}
+      </h2>
+      <p className="mt-2 max-w-2xl text-sm text-secondary">{successor.detail}</p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {successor.options.map(option => <li key={option.href}>
+          <DocumentLink href={option.href} className="flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-accent underline hover:bg-accent/10">
+            {option.label}
+          </DocumentLink>
+        </li>)}
+      </ul>
+      <DocumentLink href={successor.source.href} className="mt-1 inline-flex min-h-11 items-center text-xs text-secondary underline">
+        Source: {successor.source.label}
+      </DocumentLink>
+    </section>}
     <section aria-labelledby="archive-papers" className="mt-6 rounded-2xl border border-[var(--surface-border)] p-5">
       <h2 id="archive-papers" className="mb-3 flex items-center gap-2 text-lg font-bold"><FileText className="size-5 text-accent" aria-hidden="true"/>Past papers</h2>
       {!hasQuestionPapers && <p className="mb-3 text-sm text-secondary">No public question papers have been verified for this entry yet.</p>}
