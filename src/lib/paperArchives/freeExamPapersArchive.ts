@@ -9,7 +9,7 @@ function lookup<T>(data: Readonly<Record<string, T>>, key: string) {
 
 /** A folder is a discovery source, never evidence that every file is clean. */
 export function legacyDiscoveryFolders(courseKey: string): readonly ArchiveResource[] {
-  const folderKey = courseKey === "as-level/biology/aqa" ? "a-level/biology/aqa" : courseKey;
+  const folderKey = /^as-level\/(?:biology|physics)\/aqa$/.test(courseKey) ? courseKey.replace(/^as-level/, "a-level") : courseKey;
   return lookup(legacyFolders as Record<string, ArchiveResource[]>, folderKey) ?? [];
 }
 
@@ -47,6 +47,17 @@ const gcseLegacySpecifications: Readonly<Record<string, ArchiveResource[]>> = {
 export function verifiedLegacySupport(courseKey: string): readonly ArchiveResource[] {
   if (/^(?:as|a)-level\/biology\/aqa$/.test(courseKey)) {
     return [{ label: "AQA legacy Biology specification (AS 1411 / A Level 2411)", href: "https://mppe.org.uk/AQA-2410-W-SP.PDF" }];
+  }
+  if (/^(?:as|a)-level\/physics\/aqa$/.test(courseKey)) {
+    const as = courseKey.startsWith("as-level/");
+    const booklets = [
+      { label: "Legacy AS data and formulae booklet (PHYA1 / PHYA2)", href: "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Resources/AQA-PHYA1-PHYA2-W-AS-DFB.PDF" },
+      { label: "Legacy A2 data and formulae booklet (PHYA4 / PHYA5)", href: "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Resources/AQA-PHYA4-PHYA5-W-A2-DFB.PDF" },
+    ];
+    return [
+      { label: "AQA legacy Physics A specification (2009 AS / 2010 A2, approved version)", href: "https://www.egsphysics.co.uk/files/exam_spec/AQA-2450-W-SP-10.PDF.pdf" },
+      ...(as ? booklets.slice(0, 1) : booklets),
+    ];
   }
   if (/^(?:as|a)-level\/physics\/ocr-a$/.test(courseKey)) {
     return [{ label: "OCR legacy Physics A specification (H158 / H558)", href: "https://www.ocr.org.uk/Images/81024-specification.pdf" }];

@@ -818,26 +818,6 @@
    {
     "year": 2014,
     "session": "June 2014",
-    "group": "PHYA1",
-    "title": "PHYA1 (old spec)",
-    "code": "PHYA1",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA1-QP-JUN14.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA1-W-MS-JUN14.PDF"
-   },
-   {
-    "year": 2014,
-    "session": "June 2014",
-    "group": "PHYA2",
-    "title": "PHYA2 (old spec)",
-    "code": "PHYA2",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA2-QP-JUN14.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA2-W-MS-JUN14.PDF"
-   },
-   {
-    "year": 2014,
-    "session": "June 2014",
     "group": "PHYA4",
     "title": "PHYA4 Section A (old spec)",
     "code": "PHYA4A",
@@ -873,7 +853,8 @@
     "code": "PHYA5BA",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2A-QP-JUN14.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2A-W-MS-JUN14.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2A-W-MS-JUN14.PDF",
+    "maxMarks": 35
    },
    {
     "year": 2014,
@@ -883,7 +864,8 @@
     "code": "PHYA5BB",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2B-QP-JUN14.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2B-W-MS-JUN14.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-2B-W-MS-JUN14.PDF",
+    "maxMarks": 35
    },
    {
     "year": 2014,
@@ -893,7 +875,8 @@
     "code": "PHYA5A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA51-QP-JUN14.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-1-W-MS-JUN14.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA5-1-W-MS-JUN14.PDF",
+    "maxMarks": 40
    },
    {
     "year": 2014,
@@ -908,52 +891,13 @@
    {
     "year": 2013,
     "session": "June 2013",
-    "group": "PHYA1",
-    "title": "PHYA1 (old spec)",
-    "code": "PHYA1",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA1-QP-JUN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA1-W-MS-JUN13.PDF"
-   },
-   {
-    "year": 2013,
-    "session": "January 2013",
-    "group": "PHYA1",
-    "title": "PHYA1 (old spec)",
-    "code": "PHYA1",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA1-QP-JAN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA1-W-MS-JAN13.PDF"
-   },
-   {
-    "year": 2013,
-    "session": "June 2013",
-    "group": "PHYA2",
-    "title": "PHYA2 (old spec)",
-    "code": "PHYA2",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA2-QP-JUN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA2-W-MS-JUN13.PDF"
-   },
-   {
-    "year": 2013,
-    "session": "January 2013",
-    "group": "PHYA2",
-    "title": "PHYA2 (old spec)",
-    "code": "PHYA2",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA2-QP-JAN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA2-W-MS-JAN13.PDF"
-   },
-   {
-    "year": 2013,
-    "session": "June 2013",
     "group": "PHYA4",
     "title": "PHYA4 Section A (old spec)",
     "code": "PHYA4A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA41-QP-JUN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA4-W-MS-JUN13.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA4-W-MS-JUN13.PDF",
+    "maxMarks": 25
    },
    {
     "year": 2013,
@@ -963,7 +907,8 @@
     "code": "PHYA4A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA41-QP-JAN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA4-W-MS-JAN13.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA4-W-MS-JAN13.PDF",
+    "maxMarks": 25
    },
    {
     "year": 2013,
@@ -973,7 +918,8 @@
     "code": "PHYA4B",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA4-2-QP-JUN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA4-W-MS-JUN13.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA4-W-MS-JUN13.PDF",
+    "maxMarks": 50
    },
    {
     "year": 2013,
@@ -983,7 +929,8 @@
     "code": "PHYA4B",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA4-2-QP-JAN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA4-W-MS-JAN13.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA4-W-MS-JAN13.PDF",
+    "maxMarks": 50
    },
    {
     "year": 2013,
@@ -993,7 +940,8 @@
     "code": "PHYA5BC",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-2C-QP-JUN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5C-W-MS-JUN13.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5C-W-MS-JUN13.PDF",
+    "maxMarks": 35
    },
    {
     "year": 2013,
@@ -1003,7 +951,8 @@
     "code": "PHYA5BA",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-2A-QP-JUN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5A-W-MS-JUN13.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5A-W-MS-JUN13.PDF",
+    "maxMarks": 35
    },
    {
     "year": 2013,
@@ -1013,7 +962,8 @@
     "code": "PHYA5BB",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-2B-QP-JUN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5B-W-MS-JUN13.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5B-W-MS-JUN13.PDF",
+    "maxMarks": 35
    },
    {
     "year": 2013,
@@ -1023,7 +973,8 @@
     "code": "PHYA5A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-1-QP-JUN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5A-W-MS-JUN13.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5A-W-MS-JUN13.PDF",
+    "maxMarks": 40
    },
    {
     "year": 2013,
@@ -1033,47 +984,8 @@
     "code": "PHYA5BD",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5-2D-QP-JUN13.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5D-W-MS-JUN13.PDF"
-   },
-   {
-    "year": 2012,
-    "session": "June 2012",
-    "group": "PHYA1",
-    "title": "PHYA1 (old spec)",
-    "code": "PHYA1",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA1-QP-JUN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA1-W-MS-JUN12.PDF"
-   },
-   {
-    "year": 2012,
-    "session": "January 2012",
-    "group": "PHYA1",
-    "title": "PHYA1 (old spec)",
-    "code": "PHYA1",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA1-QP-JAN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA1-W-MS-JAN12.PDF"
-   },
-   {
-    "year": 2012,
-    "session": "June 2012",
-    "group": "PHYA2",
-    "title": "PHYA2 (old spec)",
-    "code": "PHYA2",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA2-QP-JUN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA2-W-MS-JUN12.PDF"
-   },
-   {
-    "year": 2012,
-    "session": "January 2012",
-    "group": "PHYA2",
-    "title": "PHYA2 (old spec)",
-    "code": "PHYA2",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA2-QP-JAN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA2-W-MS-JAN12.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA5D-W-MS-JUN13.PDF",
+    "maxMarks": 35
    },
    {
     "year": 2012,
@@ -1083,7 +995,9 @@
     "code": "PHYA4A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-1-QP-JUN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-W-MS-JUN12.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-W-MS-JUN12.PDF",
+    "maxMarks": 25,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-WRE-JUN12.PDF"
    },
    {
     "year": 2012,
@@ -1103,7 +1017,9 @@
     "code": "PHYA4B",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-2-QP-JUN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-W-MS-JUN12.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-W-MS-JUN12.PDF",
+    "maxMarks": 50,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA4-WRE-JUN12.PDF"
    },
    {
     "year": 2012,
@@ -1123,7 +1039,9 @@
     "code": "PHYA5BC",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-2C-QP-JUN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52C-W-MS-JUN12.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52C-W-MS-JUN12.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52C-WRE-JUN12.PDF"
    },
    {
     "year": 2012,
@@ -1133,7 +1051,9 @@
     "code": "PHYA5BA",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-2A-QP-JUN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52A-W-MS-JUN12.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52A-W-MS-JUN12.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52A-WRE-JUN12.PDF"
    },
    {
     "year": 2012,
@@ -1143,7 +1063,9 @@
     "code": "PHYA5BB",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-2B-QP-JUN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52B-W-MS-JUN12.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52B-W-MS-JUN12.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52B-WRE-JUN12.PDF"
    },
    {
     "year": 2012,
@@ -1153,7 +1075,8 @@
     "code": "PHYA5A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-1-QP-JUN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52A-W-MS-JUN12.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52A-W-MS-JUN12.PDF",
+    "maxMarks": 40
    },
    {
     "year": 2012,
@@ -1163,47 +1086,9 @@
     "code": "PHYA5BD",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA5-2D-QP-JUN12.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52D-W-MS-JUN12.PDF"
-   },
-   {
-    "year": 2011,
-    "session": "June 2011",
-    "group": "PHYA1",
-    "title": "PHYA1 (old spec)",
-    "code": "PHYA1",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA1-W-QP-JUN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA1-W-MS-JUN11.PDF"
-   },
-   {
-    "year": 2011,
-    "session": "January 2011",
-    "group": "PHYA1",
-    "title": "PHYA1 (old spec)",
-    "code": "PHYA1",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA1-W-QP-JAN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA1-W-MS-JAN11.PDF"
-   },
-   {
-    "year": 2011,
-    "session": "June 2011",
-    "group": "PHYA2",
-    "title": "PHYA2 (old spec)",
-    "code": "PHYA2",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA2-W-QP-JUN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA2-W-MS-JUN11.PDF"
-   },
-   {
-    "year": 2011,
-    "session": "January 2011",
-    "group": "PHYA2",
-    "title": "PHYA2 (old spec)",
-    "code": "PHYA2",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA2-W-QP-JAN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA2-W-MS-JAN11.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52D-W-MS-JUN12.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA52D-WRE-JUN12.PDF"
    },
    {
     "year": 2011,
@@ -1213,7 +1098,15 @@
     "code": "PHYA4A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-1-W-QP-JUN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-W-MS-JUN11.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-W-MS-JUN11.PDF",
+    "maxMarks": 25,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-WRE-JUN11.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-W-INS-JUN11.PDF"
+     }
+    ]
    },
    {
     "year": 2011,
@@ -1223,7 +1116,9 @@
     "code": "PHYA4A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-ERRATUM-JAN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-W-MS-JAN11.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-W-MS-JAN11.PDF",
+    "maxMarks": 25,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-WRE-JAN11.PDF"
    },
    {
     "year": 2011,
@@ -1233,7 +1128,15 @@
     "code": "PHYA4B",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-2-W-QP-JUN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-W-MS-JUN11.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-W-MS-JUN11.PDF",
+    "maxMarks": 50,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-WRE-JUN11.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA4-W-INS-JUN11.PDF"
+     }
+    ]
    },
    {
     "year": 2011,
@@ -1243,7 +1146,9 @@
     "code": "PHYA4B",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-2-W-QP-JAN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-W-MS-JAN11.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-W-MS-JAN11.PDF",
+    "maxMarks": 50,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA4-WRE-JAN11.PDF"
    },
    {
     "year": 2011,
@@ -1253,7 +1158,8 @@
     "code": "PHYA5BC",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-2C-W-QPE-JUN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52C-W-MS-JUN11.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52C-W-MS-JUN11.PDF",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52C-WRE-JUN11.PDF"
    },
    {
     "year": 2011,
@@ -1263,7 +1169,9 @@
     "code": "PHYA5BA",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-2A-W-QP-JUN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52A-W-MS-JUN11.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52A-W-MS-JUN11.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52A-WRE-JUN11.PDF"
    },
    {
     "year": 2011,
@@ -1273,7 +1181,9 @@
     "code": "PHYA5BB",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-2B-W-QP-JUN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52B-W-MS-JUN11.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52B-W-MS-JUN11.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52B-WRE-JUN11.PDF"
    },
    {
     "year": 2011,
@@ -1283,7 +1193,14 @@
     "code": "PHYA5A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-1-W-QP-JUN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52A-W-MS-JUN11.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52A-W-MS-JUN11.PDF",
+    "maxMarks": 40,
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-1-W-INS-JUN11.PDF"
+     }
+    ]
    },
    {
     "year": 2011,
@@ -1293,27 +1210,8 @@
     "code": "PHYA5BD",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA5-2D-W-QP-JUN11.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52D-W-MS-JUN11.PDF"
-   },
-   {
-    "year": 2010,
-    "session": "June 2010",
-    "group": "PHYA1",
-    "title": "PHYA1 (old spec)",
-    "code": "PHYA1",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA1-W-QP-JUN10.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA1-W-MS-JUN10.PDF"
-   },
-   {
-    "year": 2010,
-    "session": "June 2010",
-    "group": "PHYA2",
-    "title": "PHYA2 (old spec)",
-    "code": "PHYA2",
-    "legacy": true,
-    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA2-W-QP-JUN10.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA2-W-MS-JUN10.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA52D-W-MS-JUN11.PDF",
+    "maxMarks": 35
    },
    {
     "year": 2010,
@@ -1323,7 +1221,15 @@
     "code": "PHYA4A",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-1-W-QP-JUN10.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-MS-JUN10.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-MS-JUN10.PDF",
+    "maxMarks": 25,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-WRE-JUN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-INS-JUN10.PDF"
+     }
+    ]
    },
    {
     "year": 2010,
@@ -1333,7 +1239,15 @@
     "code": "PHYA4B",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-2-W-QP-JUN10.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-MS-JUN10.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-MS-JUN10.PDF",
+    "maxMarks": 50,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-WRE-JUN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA4-W-INS-JUN10.PDF"
+     }
+    ]
    },
    {
     "year": 2010,
@@ -1343,7 +1257,15 @@
     "code": "PHYA5BC",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-2-C-W-QP-JUN10.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52C-W-MS-JUN10.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52C-W-MS-JUN10.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52C-W-WRE-JUN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-C-W-INS-JUN10.PDF"
+     }
+    ]
    },
    {
     "year": 2010,
@@ -1353,7 +1275,15 @@
     "code": "PHYA5BA",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-2-A-W-QP-JUN10.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52A-W-MS-JUN10.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52A-W-MS-JUN10.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52A-W-WRE-JUN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-A-W-INS-JUN10.PDF"
+     }
+    ]
    },
    {
     "year": 2010,
@@ -1363,7 +1293,15 @@
     "code": "PHYA5BB",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-2-B-W-QP-JUN10.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52B-W-MS-JUN10.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52B-W-MS-JUN10.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52B-W-WRE-JUN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-B-W-INS-JUN10.PDF"
+     }
+    ]
    },
    {
     "year": 2010,
@@ -1373,7 +1311,313 @@
     "code": "PHYA5BD",
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-2-D-W-QP-JUN10.PDF",
-    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52D-W-MS-JUN10.PDF"
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52D-W-MS-JUN10.PDF",
+    "maxMarks": 35,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA52D-W-WRE-JUN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA5-D-W-INS-JUN10.PDF"
+     }
+    ]
+   },
+   {
+    "year": 2010,
+    "session": "January 2010",
+    "title": "Fields and further mechanics · Section A",
+    "group": "PHYA4",
+    "code": "PHYA4A",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA4-1-W-QP-JAN10.PDF",
+    "maxMarks": 25,
+    "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA4-W-MS-JAN10.PDF",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA4-W-WRE-JAN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA4-W-INS-JAN10.PDF"
+     }
+    ]
+   },
+   {
+    "year": 2010,
+    "session": "January 2010",
+    "title": "Fields and further mechanics · Section B",
+    "group": "PHYA4",
+    "code": "PHYA4B",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA4-2-W-QP-JAN10.PDF",
+    "maxMarks": 50,
+    "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA4-W-MS-JAN10.PDF",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA4-W-WRE-JAN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA4-W-INS-JAN10.PDF"
+     }
+    ]
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "title": "Nuclear and thermal physics · Section A",
+    "group": "PHYA5",
+    "code": "PHYA5A",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA51-W-QP-JUN10.PDF",
+    "maxMarks": 40
+   },
+   {
+    "year": 2015,
+    "session": "June 2015",
+    "title": "Fields and further mechanics · Section A",
+    "group": "PHYA4",
+    "code": "PHYA4A",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA4-1-QP-JUN15.pdf",
+    "maxMarks": 25,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA4-W-MS-JUN15.pdf"
+   },
+   {
+    "year": 2015,
+    "session": "June 2015",
+    "title": "Fields and further mechanics · Section B",
+    "group": "PHYA4",
+    "code": "PHYA4B",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA4-2-QP-JUN15.pdf",
+    "maxMarks": 50,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA4-W-MS-JUN15.pdf"
+   },
+   {
+    "year": 2015,
+    "session": "June 2015",
+    "title": "Nuclear and thermal physics · Section A (replacement)",
+    "group": "PHYA5",
+    "code": "PHYA5/1R",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5-1-QP-JUN15.pdf",
+    "maxMarks": 40,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5-W-MS-JUN15.pdf"
+   },
+   {
+    "year": 2015,
+    "session": "June 2015",
+    "title": "Astrophysics · Section B (replacement)",
+    "group": "PHYA5",
+    "code": "PHYA5/2AR",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5-2A-QP-JUN15.pdf",
+    "maxMarks": 35,
+    "markScheme": "https://expert-tuition.co.uk/wp-content/uploads/2019/08/AQA-PHYA5-2AR-W-MS-JUN15.pdf"
+   },
+   {
+    "year": 2015,
+    "session": "June 2015",
+    "title": "Medical physics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BB",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5-2B-QP-JUN15.pdf",
+    "maxMarks": 35
+   },
+   {
+    "year": 2015,
+    "session": "June 2015",
+    "title": "Applied physics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BC",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5-2C-QP-JUN15.pdf",
+    "maxMarks": 35
+   },
+   {
+    "year": 2015,
+    "session": "June 2015",
+    "title": "Turning points in physics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BD",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA5-2D-QP-JUN15.pdf",
+    "maxMarks": 35
+   },
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "title": "Fields and further mechanics · Section A",
+    "group": "PHYA4",
+    "code": "PHYA4A",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA4-1-QP-JUN16.PDF",
+    "maxMarks": 25,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA4-W-MS-JUN16.PDF"
+   },
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "title": "Fields and further mechanics · Section B",
+    "group": "PHYA4",
+    "code": "PHYA4B",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA4-2-QP-JUN16.PDF",
+    "maxMarks": 50,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA4-W-MS-JUN16.PDF"
+   },
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "title": "Nuclear and thermal physics · Section A",
+    "group": "PHYA5",
+    "code": "PHYA5A",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA5-1-QP-JUN16.PDF",
+    "maxMarks": 40,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA5-W-MS-JUN16.PDF"
+   },
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "title": "Astrophysics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BA",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA52A-QP-JUN16.PDF",
+    "maxMarks": 35,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA5-2A-W-MS-JUN16.PDF"
+   },
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "title": "Medical physics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BB",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA52B-QP-JUN16.PDF",
+    "maxMarks": 35,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA5-2B-W-MS-JUN16.PDF"
+   },
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "title": "Applied physics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BC",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA52C-QP-JUN16.PDF",
+    "maxMarks": 35,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA5-2C-W-MS-JUN16.PDF"
+   },
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "title": "Turning points in physics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BD",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA52D-QP-JUN16.PDF",
+    "maxMarks": 35,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA5-2D-W-MS-JUN16.PDF"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "title": "Fields and further mechanics · Section A",
+    "group": "PHYA4",
+    "code": "PHYA4A",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://umutech.net/PHYA4_1-QP-PhysicsA-A-15Jun17-AM.pdf",
+    "maxMarks": 25,
+    "markScheme": "https://umutech.net/AQA-PHYA4-2-W-MS-Jun17.pdf"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "title": "Fields and further mechanics · Section B",
+    "group": "PHYA4",
+    "code": "PHYA4B",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://umutech.net/PHYA4_2-QP-PhysicsA-A-15Jun17-AM.pdf",
+    "maxMarks": 50,
+    "markScheme": "https://umutech.net/AQA-PHYA4-2-W-MS-Jun17.pdf"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "title": "Nuclear and thermal physics · Section A",
+    "group": "PHYA5",
+    "code": "PHYA5A",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://umutech.net/PHYA5_1-QP-PhysicsA-A-21Jun17-AM.pdf",
+    "maxMarks": 40,
+    "markScheme": "https://umutech.net/AQA-PHYA5-1-W-MS-Jun17.pdf"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "title": "Astrophysics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BA",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://umutech.net/PHYA5_2A-QP-PhysicsA-A-21Jun17-AM.pdf",
+    "maxMarks": 35,
+    "markScheme": "https://umutech.net/AQA-PHYA5-2A-W-MS-Jun17.pdf"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "title": "Medical physics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BB",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://umutech.net/PHYA5_2B-QP-PhysicsA-A-21Jun17-AM.pdf",
+    "maxMarks": 35,
+    "markScheme": "https://umutech.net/AQA-PHYA5-2B-W-MS-Jun17.pdf"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "title": "Applied physics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BC",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://umutech.net/PHYA5_2C-QP-PhysicsA-A-21Jun17-AM.pdf",
+    "maxMarks": 35,
+    "markScheme": "https://umutech.net/AQA-PHYA5-2C-W-MS-Jun17.pdf"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "title": "Turning points in physics · Section B",
+    "group": "PHYA5",
+    "code": "PHYA5BD",
+    "legacy": true,
+    "qualificationLevel": "a-level",
+    "questionPaper": "https://umutech.net/PHYA5_2D-QP-PhysicsA-A-21Jun17-AM.pdf",
+    "maxMarks": 35,
+    "markScheme": "https://umutech.net/AQA-PHYA5-2D-W-MS-Jun17.pdf"
    }
   ]
  },
@@ -1543,6 +1787,395 @@
     "legacy": true,
     "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_57459_pp_10_jun_gce_4733.pdf",
     "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/2010-Jun/ocr_56228_ms_10_gce_4733.pdf"
+   }
+  ]
+ },
+ "as-level/physics/aqa": {
+  "papers": [
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA1-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA1-W-MS-JUN14.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70
+   },
+   {
+    "year": 2014,
+    "session": "June 2014",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA2-QP-JUN14.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2014-Jun/AQA-PHYA2-W-MS-JUN14.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA1-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA1-W-MS-JUN13.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA1-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA1-W-MS-JAN13.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70
+   },
+   {
+    "year": 2013,
+    "session": "June 2013",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA2-QP-JUN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jun/AQA-PHYA2-W-MS-JUN13.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70
+   },
+   {
+    "year": 2013,
+    "session": "January 2013",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA2-QP-JAN13.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2013-Jan/AQA-PHYA2-W-MS-JAN13.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA1-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA1-W-MS-JUN12.PDF",
+    "qualificationLevel": "as-level"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA1-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA1-W-MS-JAN12.PDF",
+    "qualificationLevel": "as-level"
+   },
+   {
+    "year": 2012,
+    "session": "June 2012",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA2-QP-JUN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA2-W-MS-JUN12.PDF",
+    "qualificationLevel": "as-level",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jun/AQA-PHYA2-WRE-JUN12.PDF"
+   },
+   {
+    "year": 2012,
+    "session": "January 2012",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA2-QP-JAN12.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2012-Jan/AQA-PHYA2-W-MS-JAN12.PDF",
+    "qualificationLevel": "as-level"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA1-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA1-W-MS-JUN11.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA1-WRE-JUN11.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA1-W-INS-JUN11.PDF"
+     }
+    ]
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA1-W-QP-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA1-W-MS-JAN11.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA1-WRE-JAN11.PDF"
+   },
+   {
+    "year": 2011,
+    "session": "June 2011",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA2-W-QP-JUN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA2-W-MS-JUN11.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA2-WRE-JUN11.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jun/AQA-PHYA2-W-INS-JUN11.PDF"
+     }
+    ]
+   },
+   {
+    "year": 2011,
+    "session": "January 2011",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA2-W-QP-JAN11.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA2-W-MS-JAN11.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2011-Jan/AQA-PHYA2-WRE-JAN11.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA1",
+    "title": "PHYA1 (old spec)",
+    "code": "PHYA1",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA1-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA1-W-MS-JUN10.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA1-W-WRE-JUN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA1-W-INS-JUN10.PDF"
+     }
+    ]
+   },
+   {
+    "year": 2010,
+    "session": "June 2010",
+    "group": "PHYA2",
+    "title": "PHYA2 (old spec)",
+    "code": "PHYA2",
+    "legacy": true,
+    "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA2-W-QP-JUN10.PDF",
+    "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA2-W-MS-JUN10.PDF",
+    "qualificationLevel": "as-level",
+    "maxMarks": 70,
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA2-W-WRE-JUN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jun/AQA-PHYA2-W-INS-JUN10.PDF"
+     }
+    ]
+   },
+   {
+    "year": 2009,
+    "session": "January 2009",
+    "title": "Particles, quantum phenomena and electricity",
+    "group": "PHYA1",
+    "code": "PHYA1",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jan/AQA-PHYA1-W-QP-JAN09.PDF",
+    "maxMarks": 70,
+    "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jan/AQA-PHYA1-W-MS-JAN09.PDF",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jan/AQA-PHYA1-WRE-JAN09.PDF"
+   },
+   {
+    "year": 2009,
+    "session": "January 2009",
+    "title": "Mechanics, materials and waves",
+    "group": "PHYA2",
+    "code": "PHYA2",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jan/AQA-PHYA2-W-QP-JAN09.PDF",
+    "maxMarks": 70,
+    "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jan/AQA-PHYA2-W-MS-JAN09.PDF",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jan/AQA-PHYA2-WRE-JAN09.PDF"
+   },
+   {
+    "year": 2009,
+    "session": "June 2009",
+    "title": "Particles, quantum phenomena and electricity",
+    "group": "PHYA1",
+    "code": "PHYA1",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jun/AQA-PHYA1-W-QP-JUN09.PDF",
+    "maxMarks": 70,
+    "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jun/AQA-PHYA1-W-MS-JUN09.PDF",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jun/AQA-PHYA1-W-WRE-JUN09.PDF"
+   },
+   {
+    "year": 2009,
+    "session": "June 2009",
+    "title": "Mechanics, materials and waves",
+    "group": "PHYA2",
+    "code": "PHYA2",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jun/AQA-PHYA2-W-QP-JUN09.PDF",
+    "maxMarks": 70,
+    "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jun/AQA-PHYA2-W-MS-JUN09.PDF",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2009-Jun/AQA-PHYA2-W-WRE-JUN09.PDF"
+   },
+   {
+    "year": 2010,
+    "session": "January 2010",
+    "title": "Particles, quantum phenomena and electricity",
+    "group": "PHYA1",
+    "code": "PHYA1",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA1-W-QP-JAN10.PDF",
+    "maxMarks": 70,
+    "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA1-W-MS-JAN10.PDF",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA1-W-WRE-JAN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA1-W-INS-JAN10.PDF"
+     }
+    ]
+   },
+   {
+    "year": 2010,
+    "session": "January 2010",
+    "title": "Mechanics, materials and waves",
+    "group": "PHYA2",
+    "code": "PHYA2",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA2-W-QP-JAN10.PDF",
+    "maxMarks": 70,
+    "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA2-W-MS-JAN10.PDF",
+    "examinerReport": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA2-W-WRE-JAN10.PDF",
+    "extras": [
+     {
+      "label": "Data and formulae booklet",
+      "url": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/2010-Jan/AQA-PHYA2-W-INS-JAN10.PDF"
+     }
+    ]
+   },
+   {
+    "year": 2015,
+    "session": "June 2015",
+    "title": "Particles, quantum phenomena and electricity",
+    "group": "PHYA1",
+    "code": "PHYA1",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA1-QP-JUN15.pdf",
+    "maxMarks": 70,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA1-W-MS-JUN15.pdf"
+   },
+   {
+    "year": 2015,
+    "session": "June 2015",
+    "title": "Mechanics, materials and waves",
+    "group": "PHYA2",
+    "code": "PHYA2",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA2-QP-JUN15.pdf",
+    "maxMarks": 70,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2015/AQA-PHYA2-W-MS-JUN15.pdf"
+   },
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "title": "Particles, quantum phenomena and electricity",
+    "group": "PHYA1",
+    "code": "PHYA1",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA1-QP-JUN16.PDF",
+    "maxMarks": 70,
+    "durationMinutes": 75,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA1-W-MS-JUN16.PDF"
+   },
+   {
+    "year": 2016,
+    "session": "June 2016",
+    "title": "Mechanics, materials and waves",
+    "group": "PHYA2",
+    "code": "PHYA2",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA2-QP-JUN16.PDF",
+    "maxMarks": 70,
+    "durationMinutes": 75,
+    "markScheme": "https://www.egsphysics.co.uk/files/a_level_past_papers_new/Jun%2016/AQA-PHYA2-W-MS-JUN16.PDF"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "title": "Particles, quantum phenomena and electricity",
+    "group": "PHYA1",
+    "code": "PHYA1",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://umutech.net/PHYA1-QP-PhysicsA%C2%BFAS%C2%BF23May17%C2%BFAM.pdf",
+    "maxMarks": 70,
+    "durationMinutes": 75,
+    "markScheme": "https://umutech.net/AQA-PHYA1-W-MS-Jun17.pdf"
+   },
+   {
+    "year": 2017,
+    "session": "June 2017",
+    "title": "Mechanics, materials and waves",
+    "group": "PHYA2",
+    "code": "PHYA2",
+    "legacy": true,
+    "qualificationLevel": "as-level",
+    "questionPaper": "https://umutech.net/PHYA2-QP-PhysicsA-AS-8Jun17-PM.pdf",
+    "maxMarks": 70,
+    "durationMinutes": 75,
+    "markScheme": "https://umutech.net/AQA-PHYA2-W-MS-Jun17.pdf"
    }
   ]
  }
