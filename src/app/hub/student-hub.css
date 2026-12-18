@@ -203,7 +203,7 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 }
 
 /* A notebook surface inside ElevateU; site navigation and account theme stay unchanged. */
-.student-hub.hub-notebook {
+:root .student-hub.hub-notebook {
   --background: #f3eddf;
   --foreground: #352c37;
   --color-primary: #f3eddf;
@@ -252,7 +252,7 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 .hub-notebook .hub-primary { background: #5c4784; color: #fffaf0; border-color: #473761; box-shadow: 0 2px 0 #473761; }
 .hub-notebook .hub-primary:hover { background: #493765; }
 .hub-notebook .hub-link { color: #523c79; }
-.hub-notebook .hub-hero {
+:root .hub-notebook .hub-hero {
   border: 2px solid var(--hub-ink);
   border-radius: .95rem;
   background: #d8e3f4;
@@ -262,6 +262,7 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 .hub-notebook .hub-illustration { right: .15rem; width: 46%; top: 0; opacity: 1; }
 .hub-notebook-greeting { color: #392d43; line-height: 1.1; font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin-bottom: .55rem; }
 .hub-notebook-greeting span { color: #8a4531; }
+.hub-notebook #today-action-title { font-size: clamp(1.22rem, 2.2vw, 1.55rem); line-height: 1.19; }
 .hub-notebook .hub-hero > div { max-width: min(100%, 34rem); }
 .hub-notebook .hub-icon { border-radius: .55rem; border: 1px solid color-mix(in srgb, var(--tile, #b193c7) 60%, #625069); background: color-mix(in srgb, var(--tile, #b193c7) 35%, #fffaf0); color: #41354b; }
 .hub-notebook-section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem .75rem; padding: .75rem clamp(.75rem, 2vw, 1.15rem); border-bottom: 1px dashed var(--surface-border); }
@@ -284,6 +285,12 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 .hub-day-event { display: block; max-width: calc(100% - .4rem); padding: .2rem .3rem; background: #d8e7df; border-radius: .25rem; font-size: .67rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hub-day-more { font-size: .65rem; }
 .hub-day-empty { margin: auto; color: #67596b; }
+@media (min-width: 1024px) {
+  .hub-notebook .hub-notebook-nav { max-height: calc(100dvh - 9.5rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #a493ad transparent; }
+}
+@media (max-width: 1023px) {
+  .hub-notebook .hub-notebook-nav nav { scrollbar-width: thin; scrollbar-color: #a493ad transparent; }
+}
 @media (max-width: 640px) {
   .hub-notebook .hub-illustration { width: 46%; top: -.5rem; opacity: .33; }
   .hub-notebook-subject-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
