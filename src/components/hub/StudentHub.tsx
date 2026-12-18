@@ -233,6 +233,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)]">
       <aside className="hub-card hub-sidebar min-w-0 px-2 py-3 lg:sticky lg:top-34 lg:p-3">
         <p className="desk-sidebar-label px-2 pb-2 text-[11px] font-bold uppercase tracking-[.2em] text-secondary">My Desk</p>
+        <Link href={libraryHref} className="hub-nav desk-library-link mb-2"><LibraryBig className="size-4 shrink-0 text-accent" aria-hidden="true" /><span className="flex-1">Browse the Library</span><ArrowRight className="size-4" aria-hidden="true" /></Link>
         <nav aria-label="My Desk" className="flex items-center gap-1 overflow-x-auto px-1 pb-1 lg:grid lg:grid-cols-1 lg:items-stretch lg:overflow-visible lg:px-0 lg:pb-0">
           {navGroups.map(([heading, ids]) => <Fragment key={heading ?? "main"}>
             {heading && <p className="shrink-0 px-2 text-[10px] font-bold uppercase tracking-[.16em] text-secondary lg:mt-3 lg:pb-0.5">{heading}</p>}
@@ -243,7 +244,6 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               </Link>; })}
           </Fragment>)}
         </nav>
-        <Link href={libraryHref} className="hub-nav desk-library-link mt-2"><LibraryBig className="size-4 shrink-0 text-accent" aria-hidden="true" /><span className="flex-1">Browse the Library</span><ArrowRight className="size-4" aria-hidden="true" /></Link>
         <ThemePicker className="desk-mode-picker mt-3" />
         {userId === "visitor" ? accountsEnabled
           ? <div className="mt-3 rounded-xl border border-accent/30 bg-accent/10 p-3 text-xs leading-relaxed text-secondary lg:mt-4">

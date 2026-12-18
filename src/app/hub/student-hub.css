@@ -217,5 +217,5 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
   text-wrap: pretty;
 }
 @media (width >= 1024px) {
-  .elevate-desk .hub-sidebar { max-height: calc(100dvh - 10rem); overflow-y: auto; overscroll-behavior-y: contain; }
+  .elevate-desk .hub-sidebar { max-height: calc(100dvh - 10rem); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: var(--surface-border-strong) transparent; }
 }
