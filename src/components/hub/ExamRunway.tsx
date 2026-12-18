@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Pencil, Plus, X } from "lucide-react";
 import { useCallback, useState, useSyncExternalStore, type FormEvent } from "react";
 import data from "@/lib/examRunway2027.json";
-import { applyExamRoutesToRunway, examRoutePaperCodes, meiCodes, type ExamRoutes } from "@/lib/myExamRoute";
+import { examRouteHref, applyExamRoutesToRunway, examRoutePaperCodes, meiCodes, type ExamRoutes } from "@/lib/myExamRoute";
 import { useExamRoutes } from "@/lib/myExamRouteBrowser";
 import { cleanExam, emptyRunway, examDaysLeft, examPrep, finalWeek, mergeRunway, nominalBoardTime, parseRunway, personalTimingChanged, restoreBoardExam, runwayOrigin, type BoardExam, type Exam, type Runway } from "@/lib/examRunway";
 import { dayAt } from "@/lib/studyPlanner";
@@ -198,7 +198,7 @@ export function ExamRunway({userId,subjects,today,now,calendarExport}:{userId:st
       <h2 className="mt-1 text-3xl font-extrabold">Exam Runway</h2>
       {state.auto && routedPaths.length>0 && <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 rounded-xl border border-[var(--surface-border)] p-3 text-sm">
         <span className="font-semibold">Using your saved exam routes:</span>
-        {routedPaths.map(subject=><Link key={subject.path} href={subject.path+"/my-exam-route"} className="text-accent underline">{subject.name}</Link>)}
+        {routedPaths.map(subject=><Link key={subject.path} href={examRouteHref(subject.path)} className="text-accent underline">{subject.name}</Link>)}
       </div>}
       {state.auto && optionalSubjects.length>0 && <section aria-labelledby="runway-optional" className="mt-3 rounded-xl border border-[var(--surface-border)] bg-primary-light p-3">
         <h3 id="runway-optional" className="text-sm font-bold">Choose your optional papers</h3>

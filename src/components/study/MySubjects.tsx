@@ -8,6 +8,7 @@ import { courseAvailabilityLabel } from "@/lib/studyCoursePicker";
 import { levelLabels, type Level } from "@/lib/subjects";
 import { hasSubjectDefaultOptions, studyFormatLabels } from "@/lib/studySubjectDefaults";
 import { studyResumeHref, type StudySubject } from "@/lib/studyWorkspace";
+import { examRouteHref } from "@/lib/myExamRoute";
 import { StudySubjectPicker } from "./StudySubjectPicker";
 import { SubjectDefaultsDialog } from "./SubjectDefaultFields";
 import { toggleStudySubject, updateStudySubjectDefaults, useStudy } from "./studyStorage";
@@ -24,7 +25,7 @@ const browseLevels = [
   ["level-3", "Additional Level 3 qualifications"],
 ] as const satisfies readonly (readonly [Level, string])[];
 
-export function MySubjects({ embedded = false, paused = [], onPause }: { embedded?: boolean; paused?: readonly string[]; onPause?: (path:string,paused:boolean)=>boolean } = {}) {
+export function MySubjects({ embedded = false, userId = "visitor", paused = [], onPause }: { embedded?: boolean; userId?:string; paused?: readonly string[]; onPause?: (path:string,paused:boolean)=>boolean } = {}) {
   const { subjects, recent } = useStudy();
   const latest = recent[0];
   const [editing, setEditing] = useState<StudySubject>();
@@ -102,6 +103,7 @@ export function MySubjects({ embedded = false, paused = [], onPause }: { embedde
                     <Link className="inline-flex min-h-11 items-center gap-1.5 break-words text-sm font-semibold text-accent hover:underline" href={studyResumeHref(s, previous)}>
                       {previous ? "Resume " + previous.label : "Open subject"} <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                     </Link>
+                    {embedded && <Link href={examRouteHref(s.path)} className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-accent hover:underline">My Exam Route</Link>}
                     {hasSubjectDefaultOptions(availability[s.path]?.defaultOptions) && <button type="button" aria-label={"Edit defaults for " + s.name} aria-haspopup="dialog"
                       onClick={() => setEditing(s)} className="min-h-11 rounded-lg px-2 text-xs font-semibold text-accent hover:underline">Edit defaults</button>}
                     {onPause && <button type="button" className="min-h-11 px-2 text-xs font-semibold" aria-pressed={paused.includes(s.path)} onClick={()=>setStatus(onPause(s.path,!paused.includes(s.path))?(paused.includes(s.path)?s.name+" is back in this week’s suggestions.":s.name+" paused until next week. Your history stays saved."):"Couldn’t save this change in the browser.")}>{paused.includes(s.path)?"Resume this week":"Not this week"}</button>}
@@ -149,7 +151,7 @@ export function MySubjects({ embedded = false, paused = [], onPause }: { embedde
       </section>
       {editing && editOptions && <SubjectDefaultsDialog key={editing.path} subject={editing} options={editOptions} editing onClose={() => setEditing(undefined)}
         onSave={defaults => { const ok = updateStudySubjectDefaults(editing.path, defaults); if (ok) setStatus("Defaults updated for " + editing.name + "."); return ok; }} />}
-      {browseLevel && <StudySubjectPicker key={browseLevel} level={browseLevel === "all" ? undefined : browseLevel} saved={subjects} onClose={() => setBrowseLevel(null)} onAdd={subject => setStatus(subject.name + " added to My Subjects.")} />}
+      {browseLevel && <StudySubjectPicker userId={userId} key={browseLevel} level={browseLevel === "all" ? undefined : browseLevel} saved={subjects} onClose={() => setBrowseLevel(null)} onAdd={subject => setStatus(subject.name + " added to My Subjects.")} />}
     </div>
   );
 }

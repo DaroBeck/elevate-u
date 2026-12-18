@@ -83,3 +83,5 @@ export function applyExamRoutesToRunway(state:Runway, rows:readonly BoardExam[],
   }
   return changed?{...state,selected:[...selected]}:state;
 }
+
+export const examRouteHref=(path:string)=>"/hub/my-exam-route?course="+encodeURIComponent(path);

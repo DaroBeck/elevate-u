@@ -316,7 +316,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">From your account setup</h3>{accountChangeAt ? <span className="text-xs text-secondary">Editable from {new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeZone:"Europe/London"}).format(accountChangeAt)}</span> : <Link className="hub-link" href="/onboarding">Edit account choices</Link>}</div><p className="mt-1 text-sm text-secondary">Account choices appear in the Hub. Pin any of them to keep them in your browser’s My Subjects list as well.</p>
               <div className="mt-3 flex flex-wrap gap-2">{accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path)).map(s => <button key={s.path} type="button" className="hub-soft" onClick={() => hasSubjectDefaultOptions(availability[s.path]?.defaultOptions) ? setAccountPin(s) : pinAccountSubject(s)}><Plus className="size-3.5" aria-hidden="true" />{s.name} · {s.board}</button>)}</div><p role="status" className="mt-2 text-xs text-secondary">{message}</p>
             </section>}
-            <MySubjects embedded paused={prefs.paused} onPause={prefs.setPaused} />
+            <MySubjects userId={userId} embedded paused={prefs.paused} onPause={prefs.setPaused} />
           </>}
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} display={display} />}
@@ -377,6 +377,6 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
     </div>
     {accountPin && accountPinOptions && <SubjectDefaultsDialog key={accountPin.path} subject={accountPin} options={accountPinOptions}
       onClose={() => setAccountPin(undefined)} onSave={defaults => pinAccountSubject(accountPin, defaults)} />}
-    {pickerOpen && <StudySubjectPicker saved={subjects} onClose={() => setPickerOpen(false)} onAdd={() => setPickerOpen(false)} />}
+    {pickerOpen && <StudySubjectPicker userId={userId} saved={subjects} onClose={() => setPickerOpen(false)} onAdd={() => setPickerOpen(false)} />}
   </div>;
 }

@@ -11,10 +11,14 @@ import {
   allSubjectsForLevel, examBoardsFor, levelLabels, OTHER_SUBJECTS_LABEL,
   slugify, subjectDisplayLabel, type Level,
 } from "@/lib/subjects";
+import { inlineExamRouteVariant, InlineExamRouteFields, type InlineExamRouteVariant } from "./InlineExamRouteFields";
+import { meiCodes, meiRouteKind, type SavedExamRoute } from "@/lib/myExamRoute";
+import { saveExamRoute, useExamRoutes } from "@/lib/myExamRouteBrowser";
 import { addStudySubject } from "./studyStorage";
 
-export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
+export function StudySubjectPicker({ level, saved, onClose, onAdd, userId = "visitor" }: {
   level?: Level;
+  userId?: string;
   saved: readonly StudySubject[];
   onClose: () => void;
   onAdd: (subject: StudySubject) => void;
@@ -57,12 +61,34 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
   const selection = subject && board
     ? { path: `/${subject.level}/${subject.slug}/${board.code}`, name: subject.label, level: levelLabels[subject.level], board: board.name }
     : undefined;
+  const savedRoutes=useExamRoutes(userId);
+  const [routeChoice,setRouteChoice]=useState<{path:string; value:SavedExamRoute}>();
+  const priorRoute=selection?savedRoutes[selection.path]:undefined;
   const [specChoice,setSpecChoice]=useState<{path:string;code:string}>();
   const alreadySaved = !!selection && saved.some(item => item.path === selection.path);
   const { options: defaultOptions, pending: defaultsPending, failed: defaultsFailed } = useSubjectDefaultOptions(selection?.path);
   const chosenDefaults = defaultsChoice?.path === selection?.path ? defaultsChoice?.value : undefined;
 
   const exactSpec=exactSetupSpecification(board?.specifications??[], specChoice?.path===selection?.path ? specChoice?.code : undefined, chosenDefaults?.format, chosenDefaults?.tier);
+  const selectedPath=selection?.path;
+  const [routeMetadata,setRouteMetadata]=useState<{path:string;variants:InlineExamRouteVariant[]}>();
+  useEffect(()=>{
+    if(!selectedPath||alreadySaved)return;
+    const controller=new AbortController();
+    fetch("/api/hub/exam-route-options?"+new URLSearchParams({course:selectedPath}),{signal:controller.signal})
+      .then(response=>response.ok?response.json() as Promise<InlineExamRouteVariant[]>:[])
+      .then(variants=>{if(!controller.signal.aborted)setRouteMetadata({path:selectedPath,variants});})
+      .catch(()=>{if(!controller.signal.aborted)setRouteMetadata({path:selectedPath,variants:[]});});
+    return ()=>controller.abort();
+  },[selectedPath,alreadySaved]);
+  const routes=routeMetadata?.path===selectedPath?routeMetadata?.variants:undefined;
+  const routePending=Boolean(selectedPath && !alreadySaved && !routes);
+  const exactRoute=routes?.find(v=>v.code===exactSpec?.code)??(routes?.length===1?routes[0]:undefined);
+  const knownId=selectedPath?inlineExamRouteVariant(selectedPath):undefined;
+  const routeModel=exactRoute ?? (selectedPath&&knownId&&meiCodes[selectedPath]?{id:knownId,code:exactSpec?.code??"",groups:[]}:undefined);
+  const draftRoute=routeChoice && routeChoice.path===selectedPath && routeChoice.value.variant===routeModel?.id?routeChoice.value:undefined;
+  const invalidRoute=Boolean(selectedPath && meiCodes[selectedPath] && draftRoute?.papers.length && !meiRouteKind(selectedPath,draftRoute.papers));
+
 
   useEffect(() => {
     const element = dialog.current;
@@ -148,6 +174,8 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
         </div>}
         {selection && !alreadySaved && defaultsPending && <p role="status" className="mt-3 text-xs text-secondary">Checking whether this course has tier or format options…</p>}
         {selection && !alreadySaved && defaultsFailed && <p role="status" className="mt-3 text-xs text-secondary">Couldn’t load the default options. You can still add the subject and edit it later.</p>}
+        {selection && !alreadySaved && routeModel && (routeModel.groups.length>0 || meiCodes[selection.path]) && <InlineExamRouteFields path={selection.path} model={routeModel}
+          value={draftRoute??priorRoute} onChange={value=>setRouteChoice({path:selection.path,value})} />}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--surface-border)] pt-4">
           <div className="min-w-0 flex-1 text-sm">
             {selection && board && <><p className="font-semibold">{selection.name} · {selection.level} · {selection.board}</p>
@@ -164,16 +192,20 @@ export function StudySubjectPicker({ level, saved, onClose, onAdd }: {
             </>}
             <p role="status" className="text-xs text-secondary">{message}</p>
           </div>
-          <button type="button" disabled={!selection || alreadySaved || defaultsPending}
+          <button type="button" disabled={!selection || alreadySaved || defaultsPending || invalidRoute || routePending}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent/40 bg-accent/15 px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
             onClick={() => {
-              if (!selection || alreadySaved || defaultsPending) return;
+              if (!selection || alreadySaved || defaultsPending || invalidRoute || routePending) return;
               const defaults = cleanSubjectDefaults({
                 tier: defaultOptions?.tiers.find(t => t === chosenDefaults?.tier),
                 format: defaultOptions?.formats.find(f => f === chosenDefaults?.format),
                 specCode: exactSpec?.code,
               });
               const pinned = defaults ? { ...selection, defaults } : selection;
+              if (draftRoute && !saveExamRoute(userId,selection.path,draftRoute.papers.length || Object.keys(draftRoute.choices).length?draftRoute:undefined)) {
+                setMessage("Couldn’t save your exam route in this browser.");
+                return;
+              }
               if (addStudySubject(pinned)) {
                 setMessage(selection.name + " added to My Subjects.");
                 onAdd(pinned);

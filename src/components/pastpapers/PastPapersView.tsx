@@ -1,7 +1,7 @@
 "use client";
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
-import { examRoutePaperCodes, paperMatchesExamRoute } from "@/lib/myExamRoute";
+import { examRouteHref, examRoutePaperCodes, paperMatchesExamRoute } from "@/lib/myExamRoute";
 import { useExamRoutes } from "@/lib/myExamRouteBrowser";
 import { studyDataChanged } from "@/lib/accountStudyScope";
 import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
@@ -535,7 +535,7 @@ export function PastPapersView({
             <input type="checkbox" className="size-4 shrink-0 accent-accent" checked={routeOnly} onChange={event=>{setRouteOnly(event.target.checked);}}/>
             My Exam Route only
           </label> : <p className="text-secondary">No matching saved route here, so the full archive is shown.</p>}
-          <Link href={routePath+"/my-exam-route"} className="inline-flex min-h-11 items-center text-accent underline">Manage My Exam Route</Link>
+          <Link href={examRouteHref(routePath)} className="inline-flex min-h-11 items-center text-accent underline">Manage My Exam Route</Link>
         </div>}
         {sharedPaper && <div className="mt-3">{viewControls}<PaperTable {...groupProps} papers={[sharedPaper]} groupBy="group" /></div>}
         {!sharedPaper && <div className="z-30 rounded-2xl border border-[var(--surface-border)] bg-primary-light/95 p-2.5 shadow-lg shadow-black/20 backdrop-blur lg:sticky lg:top-[var(--paper-filter-top,7.75rem)]">

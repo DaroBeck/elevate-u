@@ -8,7 +8,7 @@ const litSource="https://www.aqa.org.uk/subjects/english/gcse/english-8702/speci
 const group=(id:string,label:string,names:string[],note?:string):RouteChoiceGroup=>({
   id:"choice-"+id,label,note,choices:names.map((name,index)=>({id:"option-"+(index+1),label:name})),
 });
-const englishTexts=[
+export const englishTexts=[
   group("shakespeare","Shakespeare",["Macbeth","Romeo and Juliet","The Tempest","The Merchant of Venice","Much Ado About Nothing","Julius Caesar"],"Paper 1 · Section A"),
   group("novel","19th-century novel",["The Strange Case of Dr Jekyll and Mr Hyde","A Christmas Carol","Great Expectations (1867)","Jane Eyre","Frankenstein (1831)","Pride and Prejudice","The Sign of Four"],"Paper 1 · Section B"),
   group("modern","Modern text",["An Inspector Calls","Blood Brothers (musical version)","DNA","A Taste of Honey","Princess & The Hustler","Leave Taking","Lord of the Flies","Telling Tales","Animal Farm","Anita and Me","Pigeon English","My Name is Leon"],"Paper 2 · Section A · current examination choices"),

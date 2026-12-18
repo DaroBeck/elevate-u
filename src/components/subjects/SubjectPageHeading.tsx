@@ -3,7 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import { CourseResourceLink } from "./CourseResourceLink";
 import { ChevronRight } from "lucide-react";
 
-export function SubjectPageHeading({ levelHref, levelLabel, courseHref, courseName, title, description, children, context, resource = false, hideExamRoute = false }: {
+export function SubjectPageHeading({ levelHref, levelLabel, courseHref, courseName, title, description, children, context, resource = false }: {
   levelHref: string;
   levelLabel: string;
   courseHref: string;
@@ -13,7 +13,6 @@ export function SubjectPageHeading({ levelHref, levelLabel, courseHref, courseNa
   children?: ReactNode;
   context?: ReactNode;
   resource?: boolean;
-  hideExamRoute?: boolean;
 }) {
   const isResource = resource;
   return (
@@ -36,7 +35,6 @@ export function SubjectPageHeading({ levelHref, levelLabel, courseHref, courseNa
       <div className="relative mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
         {isResource && <p className="min-w-0 break-words text-sm font-semibold text-foreground sm:text-base">{courseName}</p>}
         {children}
-        {!hideExamRoute && <Link href={courseHref+"/my-exam-route"} className="inline-flex min-h-10 items-center rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:border-accent">My Exam Route</Link>}
       </div>
       {context}
       {description && <p className="mt-2 text-sm text-secondary">{description}</p>}

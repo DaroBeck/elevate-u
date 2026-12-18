@@ -7,8 +7,8 @@ import { useCallback, useEffect, useId, useState, useSyncExternalStore, type For
 import { busyWeekSlots } from "@/lib/hubWeek";
 import { slotsOverlap } from "@/lib/revisionGuide";
 import { allowedSlot, defaultAvailability, realisticPlan, validTime, type Availability, type Suggestion, type PlanExam } from "@/lib/realisticPlan";
-import { canAcceptCoursePlan, type CoursePlanRequest, type CoursePlanSuggestion } from "@/lib/coursePlan";
-import { CoursePlanPreview } from "./CoursePlanPreview";
+import { coursePlanKey, coursePlanLink, type CoursePlanUnit, type CoursePlanRequest } from "@/lib/coursePlan";
+import { CoursePlanChoices, clearUndatedTopic } from "./CoursePlanChoices";
 import { readPlanPreferences, writePlanPreferences } from "./PlanPreferences";
 import { calendarDays, dateKey, dayAt, googleCalendarUrl, parsePlanner, studyCalendarFile, type PlannerEntry, type PlannerSubject } from "@/lib/studyPlanner";
 
@@ -148,7 +148,11 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,initialD
     const moved=previous && (previous.date!==draft.date || previous.time!==draft.time);
     const [valid]=parsePlanner(JSON.stringify([{...draft,title:draft.title.trim(),...(previous ? {originalDuration:previous.originalDuration??previous.duration} : {}),...(moved ? {status:previous.status==="done"||previous.status==="skipped"?previous.status:"moved",movedFrom:previous.movedFrom??previous.date} : {})}]));
     if(!valid) {setError("Enter a session name, valid date and time, and a duration from 5 to 480 minutes.");return;}
-    if(persist([...snapshot(storageKey(userId)).filter(e=>e.id!==valid.id),valid],"Study session saved.")) {
+    const existing=snapshot(storageKey(userId));
+    if(valid.planKey&&!previous&&(existing.some(entry=>entry.planKey===valid.planKey&&entry.status!=="skipped") || existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(entry,valid)))) {setError("This topic is already scheduled, or this slot overlaps another session.");return;}
+    if(valid.planKey&&!previous&&(+new Date(valid.date+"T"+valid.time)<=Date.now()||coursePlanningRunway.some(exam=>exam.exam.date===valid.date))) {setError("Choose an upcoming day without a scheduled exam.");return;}
+    if(persist([...existing.filter(e=>e.id!==valid.id),valid],"Study session saved.")) {
+      if(valid.planKey)clearUndatedTopic(userId,valid.planKey);
       setSelected(valid.date);
       setMonth(valid.date.slice(0,7));
       setDraft(null);
@@ -219,15 +223,10 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,initialD
       setWeekNotice(additions.length===1?"Session added. You can edit or remove it from your planner.":`${additions.length} sessions added. You can edit or remove each one from your planner.`);
     }
   }
-  function acceptCoursePreview(chosen:readonly CoursePlanSuggestion[],duration:number,limit:number) {
-    if(!coursePlan)return false;
-    const now=Date.now(), existing=snapshot(storageKey(userId)), prefs=readPlanPreferences(userId);
-    if(!canAcceptCoursePlan({request:coursePlan,existing,exams:coursePlanningRunway,now,availability:prefs.availability,busy,pausedPaths,duration,limit,adjustment:prefs.adjustment},chosen))return false;
-    const additions=chosen.map(({date,time,duration,title,subjectKey,planKey,sourceHref})=>({id:crypto.randomUUID(),date,time,duration,title,subjectKey,planKey,sourceHref}));
-    if(!persist([...existing,...additions],additions.length===1?"Study session added.":`${additions.length} study sessions added.`))return false;
-    if(prefs.adjustment)writePlanPreferences(userId,{availability:prefs.availability});
-    setView("month");setMonth(additions[0].date.slice(0,7));setSelected(additions[0].date);
-    return true;
+  const [calendarTopic,setCalendarTopic]=useState<{request:CoursePlanRequest;unit:CoursePlanUnit}>();
+  function scheduleTopic(request:CoursePlanRequest, unit:CoursePlanUnit) {
+    setView("month");setError("");setCalendarTopic(undefined);
+    setDraft({id:crypto.randomUUID(),title:unit.title.slice(0,100),date:selected,time:"17:00",duration:25,subjectKey:request.course.path,planKey:coursePlanKey(request,unit),sourceHref:coursePlanLink(request,unit)});
   }
   return <section aria-labelledby={heading} className="space-y-4">
     <div className={frame+" flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5"}>
@@ -243,7 +242,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,initialD
       </div>
       <p className="basis-full text-xs text-secondary">Saved in this browser. Google Calendar links and .ics files for Apple Calendar make copies, not a live sync.</p>
     </div>
-    {coursePlan && <CoursePlanPreview request={coursePlan} userId={userId} entries={entries} runway={coursePlanningRunway} busy={busy} pausedPaths={pausedPaths} accept={acceptCoursePreview}/>}
+    <CoursePlanChoices request={coursePlan} userId={userId} entries={entries} openCalendar={(request,unit)=>{setCalendarTopic({request,unit});setView("month");document.getElementById("study-plan-calendar")?.focus();}}/>
     {calendarExport}
     <section className={frame+" space-y-3 p-4 sm:p-5"} aria-label="Spaced review">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -313,7 +312,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,initialD
         <label className="space-y-1 text-sm font-medium">Session name<input autoFocus required maxLength={100} className={input} value={draft.title} placeholder="e.g. Biology: cell structure" onChange={e=>update({title:e.target.value})} /></label>
         <label className="space-y-1 text-sm font-medium">Subject<select className={input} value={draft.subjectKey??""} onChange={e=>update({subjectKey:e.target.value||undefined})}>
           <option value="">No subject</option>
-          {draft.subjectKey&&!subjects.some(s=>s.key===draft.subjectKey)&&<option value={draft.subjectKey}>Previously saved subject</option>}
+          {draft.subjectKey&&!subjects.some(s=>s.key===draft.subjectKey)&&<option value={draft.subjectKey}>{draft.planKey?"Course topic":"Previously saved subject"}</option>}
           {subjects.map(s=><option value={s.key} key={s.key}>{s.label}</option>)}
         </select></label>
         <label className="space-y-1 text-sm font-medium">Date<input type="date" required className={input} value={draft.date} onChange={e=>update({date:e.target.value})} /></label>
@@ -326,7 +325,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,initialD
       {error&&<p role="alert" className="text-sm text-red-400">{error}</p>}
       <button type="submit" className={primary}>Save session</button>
     </form>}
-    <div className={"grid gap-4 "+(view==="month"?"xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]":"")}>
+    <div id="study-plan-calendar" tabIndex={-1} className={"grid gap-4 "+(view==="month"?"xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]":"")}>
       <div className={frame+" min-w-0 p-3 sm:p-4"}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 aria-live="polite" className="text-base font-bold">{monthName}</h3>
@@ -356,6 +355,11 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,initialD
       </div>
       <div className={frame+" min-w-0 p-4"}>
         <h3 aria-live="polite" className="font-bold">{view==="month"?dateName:monthName+" agenda"}</h3>
+        {view==="month"&&calendarTopic&&<div className="mt-3 space-y-2 rounded-xl border border-accent p-3">
+          <p className="text-sm">Pick a day on the calendar for <strong>{calendarTopic.unit.title}</strong>.</p>
+          <button type="button" className={primary} onClick={()=>scheduleTopic(calendarTopic.request,calendarTopic.unit)}>Choose a time on {dateName}</button>{" "}
+          <button type="button" className={control} onClick={()=>setCalendarTopic(undefined)}>Cancel</button>
+        </div>}
         {visible.length===0 ? <div className="mt-4 space-y-2 rounded-xl border border-dashed border-[var(--surface-border-strong)] p-4 text-sm text-secondary">
           <p>No sessions planned {view==="month"?"for this day":"this month"}.</p><button type="button" onClick={newSession} className="min-h-9 font-semibold text-accent hover:underline">Add a session</button>
         </div> : <ul className="mt-3 space-y-2">
