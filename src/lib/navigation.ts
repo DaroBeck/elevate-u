@@ -1,3 +1,5 @@
+import { qualificationArchivePath } from "./qualificationArchive";
+
 export type NavItem = {
   label: string;
   href: string;
@@ -22,6 +24,7 @@ export const levelNav: NavItem[] = [
 export const otherDropdown: NavItem[] = [
   { label: "Level 2", href: "/level-2" },
   { label: "Level 3", href: "/level-3" },
+  { label: "Archive", href: qualificationArchivePath },
   { label: "University Advice", href: "/university-advice", locked: true },
   { label: "Admissions Test", href: "/admissions-test", locked: true },
   { label: "Personal Statement", href: "/personal-statement", locked: true },

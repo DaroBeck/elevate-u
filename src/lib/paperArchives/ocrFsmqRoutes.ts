@@ -7,11 +7,13 @@ export const ocrFoundationsWithdrawal = "https://www.ocr.org.uk/administration/s
 export const ocrLegacyAdditionalSpecification = "https://freeexampapers.com/exam-papers/FSMQ/OCR/Additional-Maths/Resources/Specificat13169.pdf";
 export const ocrFsmqRouting = [
   { key: "current", href: ocrAdditionalMaths + "/past-papers?spec=current", title: "Additional Maths · current", detail: "Level 3 · 6993 · first assessed in 2019" },
-  { key: "legacy", href: ocrAdditionalMaths + "/past-papers?spec=legacy", title: "Additional Maths · 2002 specification", detail: "Level 3 · 6993 · 2003–2018 sittings" },
+  { key: "late", href: ocrAdditionalMaths + "/past-papers?spec=legacy&period=2009-2018", title: "Additional Maths · 2009–2018", detail: "Level 3 · 6993 · legacy archive" },
+  { key: "early", href: ocrAdditionalMaths + "/past-papers?spec=legacy&period=2003-2008", title: "Additional Maths · 2003–2008", detail: "Level 3 · 6993 · legacy archive" },
   { key: "foundations", href: ocrFoundations + "/past-papers", title: "Foundations of Advanced Mathematics", detail: "Level 2 · 6989 · separate withdrawn qualification" },
 ] as const;
 
 const pdf = (file:string) => "https://www.ocr.org.uk/Images/" + file + ".pdf";
+const june2007Support = "https://kellymaths.com/assets/foam/markschemes/FoAM%20Mark%20Scheme%20June%202007.pdf";
 function row(year: number, month: "January" | "June", documents: Pick<PastPaper, "questionPaper" | "markScheme" | "examinerReport">): PastPaper {
   return { year, session: `${month} ${year}`, group: "Multiple choice", title: "Foundations of Advanced Mathematics (MEI)",
     code: "6989/01", legacy: true, durationMinutes: 120, maxMarks: 40, ...documents };
@@ -32,5 +34,7 @@ export const ocrFoundationsArchive: SubjectPastPapers = {
     row(2016, "January", {examinerReport:pdf("297001-examiners-report-january")}),
     row(2011, "June", {questionPaper:pdf("65979-question-paper-unit-6989-foundation-of-advanced-mathematics-intermediate-level")}),
     row(2009, "June", {questionPaper:pdf("65487-question-paper-unit-6989-01-foundation-of-advanced-mathematics-intermediate-level")}),
+    { ...row(2007, "June", {markScheme:june2007Support, examinerReport:june2007Support}), markSchemeLabel:"Mark scheme and report (combined)" },
+    row(2007, "January", {questionPaper:"https://kellymaths.com/assets/foam/questionpapers/2007%20Jan%20Foundations%20of%20Advanced%20Maths%20Past%20Paper.pdf"}),
   ],
 };

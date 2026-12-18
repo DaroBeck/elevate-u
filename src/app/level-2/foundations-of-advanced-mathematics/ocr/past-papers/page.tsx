@@ -28,7 +28,7 @@ export default async function FoundationsArchivePage({searchParams}:{searchParam
     </section>
     <div id="paper-filters" tabIndex={-1} className="scroll-mt-24 focus:outline-none">
       <PastPapersView data={ocrFoundationsArchive} storageKey={ocrFoundations.slice(1)} pilot initialSharedPaper={shared}
-        specificationLabels={{current:"Current specification",legacy:"Archived specification · 6989"}} />
+        legacyContext={<p>Both date bands belong to the withdrawn 6989 qualification. The date split is for browsing the archive, not a change of specification.</p>} />
     </div>
   </div>;
 }

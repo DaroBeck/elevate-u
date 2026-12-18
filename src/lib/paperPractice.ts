@@ -1,5 +1,7 @@
 import { canHaveSubjectDefaults, emptySubjectDefaultOptions, studyFormats, studyTiers, type StudySubjectDefaults, type SubjectDefaultOptions } from "./studySubjectDefaults";
 import type { PastPaper } from "./pastPapers";
+import { defaultFsmqLegacyPeriod, fsmqPeriodForSelection, legacyPeriodForFsmqPaper, usesFsmqLegacyPeriods, type FsmqLegacyPeriod } from "./ocrFsmqPeriods";
+import { findSharedPaper, sharedPaperParam } from "./sharedPaper";
 
 export type ArchiveFilters = {
   group: string;
@@ -223,6 +225,7 @@ export const defaultFilters: ArchiveFilters = { group: "", year: "", variant: ""
 
 export type ArchiveSelection = {
   legacy: boolean;
+  legacyPeriod?: FsmqLegacyPeriod;
   modified: boolean;
   groupBy: "year" | "group";
   family?: ArchiveFamily;
@@ -237,7 +240,12 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
   const spec = params.get("spec");
   const oldTier = params.get("tier") ?? "";
   const requestedFamily = params.get("format") ?? (profile?.kind === "cambridge" ? cambridgeGrade(oldTier) : (["linear","modular"].includes(oldTier.toLowerCase()) ? oldTier.toLowerCase() : undefined));
-  const legacy = spec === "legacy" || (spec !== "current" && defaultLegacyArchive(papers));
+  const datedFsmq = usesFsmqLegacyPeriods(storageKey);
+  const allLegacy = defaultLegacyArchive(papers);
+  const focusedPaper = datedFsmq ? findSharedPaper(papers, params.get(sharedPaperParam) ?? params.get("attempt") ?? params.get("retryPaper")) : undefined;
+  const chosenPeriod = datedFsmq ? fsmqPeriodForSelection(params, focusedPaper) : undefined;
+  const legacy = spec === "legacy" || (spec !== "current" && (allLegacy || Boolean(chosenPeriod))) || (datedFsmq && allLegacy);
+  const legacyPeriod = datedFsmq && legacy ? chosenPeriod ?? defaultFsmqLegacyPeriod : undefined;
   // Older share URLs omitted the board default. A paper/unit selector can
   // recover the format when only one family uses that exact selector.
   const linkedGroup = params.get("paper");
@@ -248,7 +256,8 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
     Boolean(p.legacy) === legacy && !p.modified && archiveFamily(p, profile.kind) === defaults?.format)
     ? profile.families.find(option => option === defaults?.format) : undefined;
   const family = profile?.families.find(option => option === requestedFamily) ?? linkedFamily ?? savedFamily ?? profile?.defaultFamily;
-  const pool = family && profile ? papers.filter(p => archiveFamily(p, profile.kind) === family) : papers;
+  const familyPool = family && profile ? papers.filter(p => archiveFamily(p, profile.kind) === family) : papers;
+  const pool = legacyPeriod ? familyPool.filter(p => legacyPeriodForFsmqPaper(p) === legacyPeriod) : familyPool;
   const modified = params.get("modified") === "1" && pool.some((p) => p.modified && Boolean(p.legacy) === legacy);
   const scope = pool.filter((p) => Boolean(p.legacy) === legacy && Boolean(p.modified) === modified);
   const group = params.get("paper") ?? "";
@@ -269,6 +278,7 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
     ? defaults.tier : explicitTier;
   return {
     legacy,
+    ...(legacyPeriod ? {legacyPeriod} : {}),
     modified,
     groupBy: params.get("view") === "paper" ? "group" : "year",
     ...(family ? { family } : {}),
@@ -283,11 +293,12 @@ export function readArchiveSelection(params: URLSearchParams, papers: PastPaper[
   };
 }
 
-export function writeArchiveSelection(url: URL, { legacy, modified, groupBy, family, filters }: ArchiveSelection, defaultLegacy = false, defaultFamily?: ArchiveFamily, keep: StudySubjectDefaults | "portable" = {}): URL {
+export function writeArchiveSelection(url: URL, { legacy, legacyPeriod, modified, groupBy, family, filters }: ArchiveSelection, defaultLegacy = false, defaultFamily?: ArchiveFamily, keep: StudySubjectDefaults | "portable" = {}): URL {
   const next = new URL(url);
   const changes: Record<string, string> = {
     format: family && (family !== defaultFamily || keep === "portable" || keep.format) ? family : "",
     spec: legacy ? "legacy" : defaultLegacy ? "current" : "",
+    ...(usesFsmqLegacyPeriods(next.pathname) ? {period: legacy ? legacyPeriod ?? "" : ""} : {}),
     modified: modified ? "1" : "",
     view: groupBy === "group" ? "paper" : "",
     tier: filters.variant || (keep === "portable" || keep.tier ? "all" : ""),

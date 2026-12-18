@@ -1,6 +1,7 @@
 "use client";
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
+import { defaultFsmqLegacyPeriod, fsmqLegacyPeriods, legacyPeriodForFsmqPaper, usesFsmqLegacyPeriods, type FsmqLegacyPeriod } from "@/lib/ocrFsmqPeriods";
 import { examRouteHref, examRoutePaperCodes, paperMatchesExamRoute } from "@/lib/myExamRoute";
 import { useExamRoutes } from "@/lib/myExamRouteBrowser";
 import { studyDataChanged } from "@/lib/accountStudyScope";
@@ -9,7 +10,7 @@ import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
 import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Headphones, Link2, MoreHorizontal, Search, SlidersHorizontal, X } from "lucide-react";
 import { isPlayableAudio } from "@/lib/paperAudio";
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
 import { paperQualificationSections, papersByMatrixColumn, paperCellTitle, sittingMatrixLayout } from "@/lib/pastPaperMatrix";
 import { checklistChange, checklistSnapshot, markPaperManually, notifyChecklistChanged, paperAttemptKey, paperScoresKey, rememberDeskPapers, rememberPaperScoreLabels, storeAutomaticCompletions, storePaperScoreLabel } from "@/lib/paperChecklist";
@@ -55,6 +56,7 @@ export function PastPapersView({
   examRouteOwner = "visitor",
   initialExamRoute = false,
   specificationLabels,
+  legacyContext,
 }: {
   data: SubjectPastPapers | null;
   storageKey: string;
@@ -66,6 +68,7 @@ export function PastPapersView({
   examRouteOwner?: string;
   initialExamRoute?: boolean;
   specificationLabels?: { current: string; legacy: string };
+  legacyContext?: ReactNode;
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("year");
   const [variant, setVariant] = useState<string | null>(
@@ -78,6 +81,9 @@ export function PastPapersView({
   const routeCodes = examRoutePaperCodes(routePath, savedRoutes[routePath]);
   const defaultLegacy = pilot && defaultLegacyArchive(data?.papers ?? []);
   const [legacy, setLegacy] = useState(defaultLegacy);
+  const [legacyPeriod, setLegacyPeriod] = useState<FsmqLegacyPeriod>(defaultFsmqLegacyPeriod);
+  const datedFsmq = usesFsmqLegacyPeriods(storageKey);
+  const selectedPeriod = datedFsmq && legacy ? legacyPeriod : undefined;
   const [family, setFamily] = useState<ArchiveFamily>();
   const [filters, setFilters] = useState(defaultFilters);
   const [locationReady, setLocationReady] = useState(false);
@@ -295,6 +301,7 @@ export function PastPapersView({
       setFilters(selection.filters);
       setGroupBy(selection.groupBy);
       setLegacy(selection.legacy);
+      setLegacyPeriod(selection.legacyPeriod ?? defaultFsmqLegacyPeriod);
       setFamily(selection.family);
       setShowModified(selection.modified);
       setLocationReady(true);
@@ -316,7 +323,7 @@ export function PastPapersView({
     if (!pilot || !locationReady || sharedKey !== null) return;
     const url = new URL(window.location.href);
     const defaults = readPinnedSubjectDefaults("/" + storageKey);
-    const next = writeArchiveSelection(url, { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, defaults);
+    const next = writeArchiveSelection(url, { legacy, legacyPeriod: selectedPeriod, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, defaults);
     // Opening an archive with no explicit filter should not turn a personal
     // default into a permanent override. A copied link still records it.
     if (!url.searchParams.has("tier") && defaults?.tier === filters.variant) next.searchParams.delete("tier");
@@ -331,10 +338,10 @@ export function PastPapersView({
     }
     catch { /* Private browsing can block access to sessionStorage. */ }
     if (next.href !== url.href) window.history.replaceState(null, "", next);
-  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, routeOnly, sharedKey, showModified, storageKey]);
+  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, routeOnly, selectedPeriod, sharedKey, showModified, storageKey]);
 
   async function copyFilterLink() {
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, legacyPeriod: selectedPeriod, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");
     next.searchParams.delete("attempt");
     next.searchParams.delete(sharedPaperParam);
     next.searchParams.delete("retryPaper");
@@ -401,8 +408,9 @@ export function PastPapersView({
       : data.papers;
   }, [activeFamily, data, familyProfile, pilot, variant]);
 
-  const hasModified = allPapers.some((p) => p.modified && (!pilot || Boolean(p.legacy) === legacy));
-  const scoped = allPapers.filter((p) => Boolean(p.modified) === showModified);
+  const periodPapers = selectedPeriod ? allPapers.filter(p => legacyPeriodForFsmqPaper(p) === selectedPeriod) : allPapers;
+  const hasModified = periodPapers.some((p) => p.modified && (!pilot || Boolean(p.legacy) === legacy));
+  const scoped = periodPapers.filter((p) => Boolean(p.modified) === showModified);
   const currentPapers = scoped.filter((p) => !p.legacy);
   const legacyPapers = scoped.filter((p) => p.legacy);
   const canFilterRoute = Boolean(routeCodes && currentPapers.some(p=>paperMatchesExamRoute(p,routePath,routeCodes)));
@@ -498,8 +506,9 @@ export function PastPapersView({
 
   if (pilot) {
     const hasFilters = filters.query || filters.group || filters.year || filters.variant || filters.order !== "newest" || filters.qualification || hideCompleted;
-    const setSpecification = (isLegacy: boolean) => {
+    const setSpecification = (isLegacy: boolean, period: FsmqLegacyPeriod = defaultFsmqLegacyPeriod) => {
       setLegacy(isLegacy);
+      setLegacyPeriod(period);
       setShowModified(false);
       setFilters(defaultFilters);
     };
@@ -609,9 +618,11 @@ export function PastPapersView({
               <ToggleButton quiet active={groupBy === "year"} onClick={() => setGroupBy("year")}>By sitting</ToggleButton>
               <ToggleButton quiet active={groupBy === "group"} onClick={() => setGroupBy("group")}>By paper</ToggleButton>
             </div>
-            <div aria-label="Specification" role="group" className={quietToggleGroup}>
-              <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>{specificationLabels?.current ?? "Current spec"}</ToggleButton>
-              <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>{specificationLabels?.legacy ?? "Legacy"}</ToggleButton>
+            <div aria-label={datedFsmq ? "Archive period" : "Specification"} role="group" className={quietToggleGroup}>
+              {(!datedFsmq || !defaultLegacy) && <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>{specificationLabels?.current ?? "Current spec"}</ToggleButton>}
+              {datedFsmq ? fsmqLegacyPeriods.map(period => <ToggleButton key={period.id} quiet active={selectedPeriod === period.id}
+                onClick={() => setSpecification(true, period.id)}>{period.label}</ToggleButton>)
+                : <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>{specificationLabels?.legacy ?? "Legacy"}</ToggleButton>}
             </div>
             {familyProfile && (
               <div aria-label={familyProfile.kind === "edexcel" ? "Course format" : "Grading scale"} role="group" className={quietToggleGroup}>
@@ -656,6 +667,7 @@ export function PastPapersView({
               <DocumentLink href={data.legacySource.url} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">
                 {data.legacySource.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
               </DocumentLink></>}</p>}
+            {legacy && legacyContext}
             {data.archiveNote && <p>{data.archiveNote}</p>}
           </div>
         )}

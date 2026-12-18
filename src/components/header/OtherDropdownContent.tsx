@@ -33,7 +33,7 @@ export function OtherDropdownContent() {
       {otherDropdown.map((item) => {
         const items = expandableItems[item.href];
         if (!items) {
-          return <LockedLink key={item.href} item={item} />;
+          return <LockedLink key={item.href} item={item} onNavigate={closeMenu} />;
         }
 
         const isActive = activeHref === item.href;

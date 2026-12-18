@@ -67,7 +67,7 @@ export function MobileMenu({
         <ul className="grid grid-cols-2 gap-1">
           {otherDropdown.map((item) => (
             <li key={item.href}>
-              <LockedLink item={item} className="min-h-11" />
+              <LockedLink item={item} className="min-h-11" onNavigate={onClose} />
             </li>
           ))}
         </ul>

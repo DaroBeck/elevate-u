@@ -1,5 +1,5 @@
-import { OcrFsmqArchiveLinks } from "@/components/subjects/OcrFsmqArchiveLinks";
-import { ocrAdditionalMaths } from "@/lib/paperArchives/ocrFsmqRoutes";
+import { ocrAdditionalMaths, ocrFoundations } from "@/lib/paperArchives/ocrFsmqRoutes";
+import { ocrFsmqFormulaChange } from "@/lib/ocrFsmqPeriods";
 import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { NotesVariantControls } from "@/components/revision/NotesVariantControls";
@@ -309,7 +309,6 @@ export default async function SubjectContentPage({
               <ManagePapersLink level={level} subject={subject} board={board} />
             )}
             <ExamEssentials data={examEssentials(studySubject.path, getCourseOverview(level, subject, board) ?? [], seededArchive?.papers ?? [])} />
-            {studySubject.path === ocrAdditionalMaths && <OcrFsmqArchiveLinks foundationsOnly />}
             <div id="paper-filters" tabIndex={-1} className="scroll-mt-32 focus:outline-none">
               <PastPapersView
                 data={displayedArchive}
@@ -321,7 +320,11 @@ export default async function SubjectContentPage({
                 initialSharedPaper={initialSharedPaper}
                 examRouteOwner={examRouteOwner}
                 initialExamRoute={initialExamRoute}
-                specificationLabels={studySubject.path === ocrAdditionalMaths ? { current: "Current · 6993 from 2019", legacy: "Legacy · 6993 (2003–2018)" } : undefined}
+                specificationLabels={studySubject.path === ocrAdditionalMaths ? { current: "Current · 2019 onward", legacy: "Legacy" } : undefined}
+                legacyContext={studySubject.path === ocrAdditionalMaths ? <>
+                  <p>Both legacy periods belong to OCR’s 2002 specification. <DocumentLink href={ocrFsmqFormulaChange} className="font-medium text-accent hover:underline">OCR introduced a formulae sheet in June 2009</DocumentLink>.</p>
+                  <p>Looking for the separate Level 2 qualification? <Link href={ocrFoundations + "/past-papers"} className="font-medium text-accent hover:underline">Foundations of Advanced Mathematics (6989)</Link> was withdrawn after June 2018. It is not the Advanced Additional Maths qualification.</p>
+                </> : undefined}
               />
             </div>
             <ReportResource target={{ level, subject, board, section: contentType.slug }} />
