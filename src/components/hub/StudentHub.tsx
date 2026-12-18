@@ -43,6 +43,7 @@ import { useCoursePlanRequest } from "./CoursePlanPreview";
 import { ApplyPlanChange } from "./PlanPreferences";
 import { useCourseAvailability } from "./courseAvailability";
 import { useSubjectPaperProgress } from "./paperProgressStorage";
+import { DeskGradeBadges } from "./DeskGradeBadges";
 import { useHubActivity } from "./hubActivityStorage";
 import { dayAt, type PlannerEntry } from "@/lib/studyPlanner";
 
@@ -230,7 +231,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const weekStats: WeekStats = { ...stats, todayKey: dayKey(now) };
   const bestDay = current === "progress" ? bestRecordedStudyDay(time, now) : 0;
   const subjects = Array.from(new Map([...workspace.subjects, ...accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path))].map(s => [s.path,s])).values());
-  const paperProgress = useSubjectPaperProgress(subjects);
+  const paperProgress = useSubjectPaperProgress(subjects, current === "today" || current === "subjects");
   const availability = useCourseAvailability(subjects);
   const accountPinOptions = accountPin && availability[accountPin.path]?.defaultOptions;
   function pinAccountSubject(subject: StudySubject, defaults?: StudySubjectDefaults) {
@@ -342,6 +343,8 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
                         exact || previous ? <Link className="hub-link min-h-11" href={exact?.href ?? studyResumeHref(s,previous)}>Continue {exact?.label ?? previous?.label} <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link> :
                         <Link className="hub-link min-h-11" href={course?.bank ? s.path+"/question-bank" : course?.papers ? s.path+"/past-papers" : s.path+"/learning-checklist"}>{course?.bank ? "Open Question Bank" : course?.papers ? "Find a past paper" : "Open Learning Checklist"} <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>}
                     </div>
+                    <div className="desk-book-tools">
+                    <DeskGradeBadges subject={s} userId={userId} scores={paperProgress[s.path.slice(1)]?.scores ?? []} />
                     <details className="desk-book-resources">
                       <summary aria-label={`${s.name} resources`}>Resources <ChevronDown size={14} aria-hidden="true" /></summary>
                       <div className="flex flex-wrap gap-x-3">
@@ -352,6 +355,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
                       </div>
                       {course?.papers && <p className="text-xs text-secondary">{progressLabel(paperProgress[s.path.slice(1)])}</p>}
                     </details>
+                    </div>
                   </li>;
                 })}</ul> : <div className="mt-3 rounded-lg border border-dashed border-[var(--surface-border-strong)] px-4 py-3 text-sm text-secondary">
                   <p>Save a subject to keep its papers, practice and next step on your desk.</p>
@@ -412,7 +416,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">From your account setup</h3>{accountChangeAt ? <span className="text-xs text-secondary">Editable from {new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeZone:"Europe/London"}).format(accountChangeAt)}</span> : <Link className="hub-link" href="/onboarding">Edit account choices</Link>}</div><p className="mt-1 text-sm text-secondary">These subjects are already shown on your desk. Add any of them to this browser’s list to manage their defaults here.</p>
               <div className="mt-3 flex flex-wrap gap-2">{accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path)).map(s => <button key={s.path} type="button" className="hub-soft" onClick={() => hasSubjectDefaultOptions(availability[s.path]?.defaultOptions) ? setAccountPin(s) : pinAccountSubject(s)}><Plus className="size-3.5" aria-hidden="true" />{s.name} · {s.board}</button>)}</div><p role="status" className="mt-2 text-xs text-secondary">{message}</p>
             </section>}
-            <MySubjects userId={userId} now={now} paused={prefs.paused} onPause={prefs.setPaused} />
+            <MySubjects userId={userId} now={now} paused={prefs.paused} onPause={prefs.setPaused} paperProgress={paperProgress} />
           </>}
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} display={display} />}
@@ -420,7 +424,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} calendarExport={calendarExport} />}
           {current === "plan" && <StudyPlanner key={initialCoursePlan ?? initialDay ?? "plan"} userId={userId} subjects={plannerSubjects} savedSubjects={savedPlannerSubjects} coursePlan={coursePlan} coursePlanningRunway={coursePlanningRunway} busy={prefs.busy} onToggleBusy={toggleBusy} pausedPaths={prefs.paused} runway={runway} calendarExport={calendarExport} examDates={runway.map(r=>r.exam.date)} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {(current === "saved" || current === "mistakes") && <><HHeading title={current === "saved" ? "Bookmarks" : "Mistake Bank"} description={current === "saved" ? "Questions you saved for later. A bookmark doesn’t schedule a retry." : "Revisit questions you got wrong or want to try again."} /><MistakeBank key={current + (initialReview ?? "all")} initialReview={current === "mistakes" ? initialReview : undefined} mode={current === "saved" ? "bookmarks" : "mistakes"} /></>}
-          {current === "progress" && <><HHeading title="Progress" description={`See which papers you’ve completed, saved scores, and study time${syncStatus === "saved" || syncStatus === "saving" ? " across your devices" : " on this browser"}.`} />
+          {current === "progress" && <><HHeading title="Progress" description="See your completed papers, saved scores and study time. Scores and study time stay on this browser." />
             <StudySyncPanel />
             <div className="mb-4" id="share-progress">{userId === "visitor" && accountsEnabled ? <ShareProgressLocked /> : <ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} />}</div>
             <PortableProgressPanel />

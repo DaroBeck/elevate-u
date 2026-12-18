@@ -26,7 +26,7 @@ export function scoreTier(score:SavedPaperScore):ScoreTier {
   return tier??"Untiered / not identified";
 }
 
-export function nextVerifiedBoundary(archive:string, score:SavedPaperScore): { kind: "notional" | "qualification"; source: string; grade?: string; gap?: number } | undefined {
+function exactVerifiedBoundary(archive:string, score:SavedPaperScore) {
   if(!Object.hasOwn(verified,archive))return;
   const rows=verified[archive];
   if(!Object.hasOwn(rows,score.key))return;
@@ -40,8 +40,22 @@ export function nextVerifiedBoundary(archive:string, score:SavedPaperScore): { k
   if(ordered.length!==entry.thresholds.length)return;
   if(!ordered.length||ordered.some(([grade,min],i)=>!grade||!Number.isInteger(min)||min<1||min>entry.max||
       (i>0&&ordered[i-1][1]===min)||ordered.filter(x=>x[0]===grade).length!==1))return;
+  return {kind, source:entry.source, ordered, mark} as const;
+}
+
+export function attainedVerifiedBoundary(archive:string, score:SavedPaperScore) {
+  const verified = exactVerifiedBoundary(archive,score);
+  if (!verified) return;
+  const {kind,source,ordered,mark} = verified;
+  return {kind,source,mark,grade:ordered.findLast(([,min])=>min<=mark)?.[0] ?? "U"} as const;
+}
+
+export function nextVerifiedBoundary(archive:string, score:SavedPaperScore) {
+  const verified = exactVerifiedBoundary(archive,score);
+  if (!verified) return;
+  const {kind,source,ordered,mark} = verified;
   const next=ordered.find(([,min])=>min>mark);
-  return {kind,source:entry.source, grade:next?.[0], gap:next?Math.round((next[1]-mark)*1000)/1000:undefined};
+  return {kind,source, grade:next?.[0], gap:next?Math.round((next[1]-mark)*1000)/1000:undefined};
 }
 function validMark(score:SavedPaperScore) {
   const n=Number(score.value);

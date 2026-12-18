@@ -269,3 +269,15 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
   .desk-book-resources { grid-column: 3; align-self: start; }
   .desk-book-resources[open] { grid-column: 2 / -1; }
 }
+
+.desk-book-tools { grid-column: 2; min-width: 0; max-width: 100%; align-self: start; }
+.desk-grade-edit { display: inline-flex; align-items: center; gap: .38rem; min-height: 2.75rem; max-width: 100%; border-radius: .48rem; color: var(--foreground); }
+.desk-grade-edit:hover { color: var(--color-accent); }
+.desk-grade-chip { display: grid; align-content: center; min-width: 3.5rem; min-height: 2.75rem; padding: .2rem .45rem; border: 1px solid var(--surface-border-strong); border-radius: .44rem; background: var(--desk-panel); text-align: center; overflow-wrap: anywhere; }
+.desk-grade-chip strong { line-height: 1.12; }
+.desk-grade-chip small { font-size: .65rem; line-height: 1.15; color: var(--color-secondary); }
+.desk-grade-target { background: var(--desk-select); }
+@media (width >= 640px) {
+  .desk-book-tools { grid-column: 3; }
+  .desk-book-tools:has(.desk-book-resources[open]) { grid-column: 2 / -1; }
+}

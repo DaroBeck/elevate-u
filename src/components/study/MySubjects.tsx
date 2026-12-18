@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ArrowRight, FolderClosed, Trash2 } from "lucide-react";
 import { useState } from "react";
+import { DeskGradeBadges } from "@/components/hub/DeskGradeBadges";
+import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { useCourseAvailability } from "@/components/hub/courseAvailability";
 import { courseAvailabilityLabel } from "@/lib/studyCoursePicker";
 import { hasSubjectDefaultOptions, studyFormatLabels } from "@/lib/studySubjectDefaults";
@@ -15,7 +17,7 @@ import { DeskCoursePicker } from "./DeskCoursePicker";
 import { SubjectDefaultsDialog } from "./SubjectDefaultFields";
 import { removeStudySubject, updateStudySubjectDefaults, useStudy } from "./studyStorage";
 
-export function MySubjects({ userId, now, paused, onPause }: { userId: string; now: number; paused: readonly string[]; onPause: (path:string,paused:boolean)=>boolean }) {
+export function MySubjects({ userId, now, paused, onPause, paperProgress = {} }: { userId: string; now: number; paused: readonly string[]; onPause: (path:string,paused:boolean)=>boolean; paperProgress?: Record<string,SubjectPaperProgress> }) {
   const { subjects, recent } = useStudy();
   const exactResume = useExactStudyResume(now);
   const [editing, setEditing] = useState<StudySubject>();
@@ -45,6 +47,7 @@ export function MySubjects({ userId, now, paused, onPause }: { userId: string; n
             <span className="hub-icon"><FolderClosed className="size-[19px]" aria-hidden="true" /></span>
             <span className="min-w-0 flex-1"><strong className="block break-words text-sm">{s.name}</strong><span className="mt-0.5 block text-xs text-secondary">{s.level} · {s.board}</span></span>
           </Link>
+          <DeskGradeBadges subject={s} userId={userId} scores={paperProgress[s.path.slice(1)]?.scores ?? []} />
           <p className="text-xs text-secondary">{courseAvailabilityLabel(availability[s.path])}</p>
           {defaults.length > 0 && <p className="text-xs font-semibold text-secondary">Starts with {defaults.join(" · ")}</p>}
           {paused.includes(s.path)&&<p className="text-xs font-semibold">Paused this week</p>}
