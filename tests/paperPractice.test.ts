@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { archiveSittingKey, compareArchiveSittings, archiveYearKey, archiveYearLabel, compareTiers, filterArchive, formatClock, hasRecordedScore, paperTimerSeconds, parseExtraTime, readArchiveSelection, secondsRemaining, writeArchiveSelection } from "../src/lib/paperPractice";
 import { pastPaperKey } from "../src/lib/pastPapers";
+import { legacyFsmqPdfPath } from "../src/lib/legacyFsmqPdf";
 import { combineALevelArchives, getPastPapers, tagPaperQualification } from "../src/lib/paperCatalog";
 
 const biologyArchive = getPastPapers("gcse", "biology", "aqa")!;
@@ -89,7 +90,7 @@ test("Level 2 and 3 archives preserve actual specs, with no artificial tiers", (
     assert.ok(archive.papers.every((paper) => {
       const mainFile = paper.questionPaper ?? paper.markScheme ?? paper.examinerReport;
       const sourcedNonrelease = paper.documentAvailability?.questionPaper;
-      return !paper.variant && (mainFile?.startsWith("https://") ||
+      return !paper.variant && (mainFile?.startsWith("https://") || legacyFsmqPdfPath(mainFile) ||
         (sourcedNonrelease?.state === "not-released" && sourcedNonrelease.source.startsWith("https://") &&
           paper.extras?.some(extra => extra.url.startsWith("https://"))));
     }));

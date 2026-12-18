@@ -1,5 +1,7 @@
 "use client";
 
+import { legacyFsmqPdfPath } from "@/lib/legacyFsmqPdf";
+
 import { cleanPaperHref } from "@/lib/cleanRetry";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
@@ -70,6 +72,8 @@ const resourceClass = "flex min-h-11 items-center gap-2 rounded-lg border border
 const selectClass = "min-h-11 w-full min-w-0 rounded-lg border border-[var(--surface-border)] bg-primary px-2.5 text-base text-foreground";
 
 function publicDoc(label: string, value: string, outboundOnly = false): PaperDocument | undefined {
+  const local = legacyFsmqPdfPath(value);
+  if (local) return { label, url: local, inline: !outboundOnly };
   try {
     const url = new URL(value);
     if (url.protocol !== "https:" || url.username || url.password) return;

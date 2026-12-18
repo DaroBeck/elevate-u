@@ -20,12 +20,13 @@ test("every exact route is covered by one workbook row in each tab",()=>{
   }
   const fsmq=sheet.pastPapers.find(row=>row["Course URL"].endsWith("/level-3/additional-maths/ocr"))!;
   assert.equal(fsmq["Current years"],"2019–2025");
-  assert.equal(fsmq["Legacy years"],"2014–2018");
+  assert.equal(fsmq["Legacy years"],"2003–2018");
   assert.equal(fsmq["Legacy completeness"],"Not verified");
   assert.equal(fsmq["Specimen papers"],2);
   assert.equal(fsmq["Status"],"Missing on ElevateU");
-  assert.match(fsmq["Known issues"],/2003.*6993\/01/);
-  assert.match(fsmq["Known issues"],/2013.*6993\/01/);
+  assert.match(fsmq["Known issues"],/2003 · 6993\/01: released legacy mark scheme not listed/);
+  assert.match(fsmq["Known issues"],/2008 · 6993\/01: released legacy question paper and mark scheme not listed/);
+  assert.doesNotMatch(fsmq["Known issues"],/2013 · 6993\/01/);
   assert.match(fsmq["Known issues evidence"],/mei\.org\.uk/);
   assert.ok(sheet.specifications.some(r=>r["Linked document edition stated"]==="Version 2.0 (June 2026)"&&r["First assessment stated"]==="2019"));
   assert.equal(sheet.specifications.filter(r=>r["Direct specification PDFs"]>0).length,1391);

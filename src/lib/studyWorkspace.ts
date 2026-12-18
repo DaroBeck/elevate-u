@@ -1,3 +1,4 @@
+import { legacyFsmqPdfPath } from "./legacyFsmqPdf";
 import { cleanSubjectDefaults, type StudySubjectDefaults } from "./studySubjectDefaults";
 import mirrorBase from "./paperArchives/mirror/base.json";
 
@@ -41,6 +42,8 @@ const mirrorHost = (() => {
 })();
 
 export function officialPaperLink(value: unknown): string | undefined {
+  const local = legacyFsmqPdfPath(value);
+  if (local) return local;
   if (typeof value !== "string" || value.length > 1600) return;
   try {
     const u = new URL(value);
