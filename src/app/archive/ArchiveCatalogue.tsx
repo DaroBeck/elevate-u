@@ -8,10 +8,12 @@ import { matchesArchiveQuery } from "@/lib/withdrawnQualificationCatalogue";
 
 export function ArchiveCatalogue({ directory, initialOpen }: { directory: ArchiveDirectory; initialOpen?: string }) {
   const [query, setQuery] = useState("");
-  const searching = query.trim().length > 0;
+  const [coverage, setCoverage] = useState("all");
+  const searching = query.trim().length > 0 || coverage !== "all";
+  const withPapers = directory.reduce((n, group) => n + group.records.filter(row => row.questionPaperCount > 0).length, 0);
   const sections = directory.map(section => ({
     ...section,
-    records: section.records.filter(record => matchesArchiveQuery(query, [
+    records: section.records.filter(record => (coverage === "all" || (coverage === "papers" ? record.questionPaperCount > 0 : record.questionPaperCount === 0)) && matchesArchiveQuery(query, [
       section.title, section.scope, record.title, record.code, record.detail, record.date,
     ])),
   })).filter(section => section.records.length);
@@ -26,9 +28,18 @@ export function ArchiveCatalogue({ directory, initialOpen }: { directory: Archiv
           placeholder="Search by title or code, e.g. Pre-U or 6989"
           className="min-h-11 w-full rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] py-2 pl-10 pr-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"/>
       </div>
-      <p role="status" className="mt-2 text-sm text-secondary">{count} {count === 1 ? "entry" : "entries"}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <label htmlFor="qualification-archive-coverage" className="text-sm font-semibold">Paper coverage</label>
+        <select id="qualification-archive-coverage" value={coverage} onChange={event => setCoverage(event.target.value)}
+          className="min-h-11 max-w-full rounded-md border border-[var(--surface-border)] bg-[var(--surface)] px-2 text-sm">
+          <option value="all">All entries</option>
+          <option value="papers">With question papers</option>
+          <option value="gaps">No verified question papers</option>
+        </select>
+      </div>
+      <p role="status" className="mt-2 text-sm text-secondary">{count} {count === 1 ? "entry" : "entries"} · {withPapers} with question papers across the archive</p>
     </div>
-    {!count && <p className="mt-5 rounded-xl border border-[var(--surface-border)] p-4 text-secondary">No results. Try a shorter name or the qualification code.</p>}
+    {!count && <p className="mt-5 rounded-xl border border-[var(--surface-border)] p-4 text-secondary">No results. Try a shorter name or change the paper-coverage filter.</p>}
     <div className="mt-5 grid gap-3">
       {sections.map(section => <details key={section.id + (searching ? "-search" : "")} id={section.id} open={searching || section.id === initialOpen || undefined}
         className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]">
@@ -49,6 +60,7 @@ export function ArchiveCatalogue({ directory, initialOpen }: { directory: Archiv
                   <span className="break-words font-semibold group-hover:underline">{record.title}</span>
                   {record.code && <span className="ml-2 whitespace-nowrap text-xs text-secondary">{record.code}</span>}
                   {record.date && <span className="mt-0.5 block text-xs text-secondary">{record.date}</span>}
+                  <span className="mt-0.5 block text-xs text-secondary">{record.questionPaperCount ? "Question papers available" : record.resourceCount ? "Resources listed · no verified question papers" : "No verified subject documents"}</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-accent">
                   <span className="sr-only sm:not-sr-only">Resources</span><ArrowRight className="size-4" aria-hidden="true"/>

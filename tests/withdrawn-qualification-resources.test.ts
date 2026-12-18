@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  archiveCategoryPath, archiveDirectoryEntries, archiveResourcePath, getArchiveResourceEntry, isExamMaterial,
+  archiveCategoryPath, archiveDirectoryEntries, archiveResourcePath, getArchiveResourceEntry, isArchiveQuestionPaper, isExamMaterial,
 } from "../src/lib/withdrawnQualificationResources";
 
 test("every listed archive record gets its own stable Resources path", () => {
@@ -40,6 +40,20 @@ test("historical categories use actual subject rows and don't substitute current
   assert.ok(getArchiveResourceEntry("scottish-standard-grade","chemistry"));
   assert.ok(getArchiveResourceEntry("scottish-intermediate-2","mathematics")?.resources.some(r=>/Maths.Int2.SQP/.test(r.href)));
   assert.ok(getArchiveResourceEntry("domestic-o-level","history")?.resources.some(r=>/sample-exam-material\/history/.test(r.href)));
-  assert.deepEqual(getArchiveResourceEntry("scottish-access-3","english")?.resources, []);
+  assert.ok(getArchiveResourceEntry("scottish-access-3","english")?.resources.some(r => /English_Access_3/.test(r.href)));
   assert.equal(getArchiveResourceEntry("gcse-england","mathematics"),null);
+});
+
+
+test("archive coverage counts question papers and specimens without counting indexes or mark schemes", () => {
+  const entries = archiveDirectoryEntries();
+  const get = (g: string, s: string) => entries.find(page => page.id === g)?.records.find(subject => subject.subject === s);
+  assert.ok((get("domestic-o-level","history")?.questionPaperCount ?? 0) >= 4);
+  assert.ok((get("principal-learning","engineering")?.questionPaperCount ?? 0) >= 5);
+  assert.ok((get("cambridge-international","igcse-physical-science")?.questionPaperCount ?? 0) >= 6);
+  assert.equal(get("scottish-access-3","english")?.questionPaperCount, 0);
+  assert.equal(get("cse","mathematics")?.questionPaperCount, 0);
+  assert.ok(!isArchiveQuestionPaper({label:"Official past papers",href:"https://example.org/past-papers/"}));
+  assert.ok(!isArchiveQuestionPaper({label:"Paper 1 specimen mark scheme",href:"https://example.org/official.pdf"}));
+  assert.ok(isArchiveQuestionPaper({label:"ITGS specimen papers and mark schemes",href:"https://example.org/official.pdf"}));
 });

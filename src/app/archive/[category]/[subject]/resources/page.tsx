@@ -5,7 +5,7 @@ import { ArrowLeft, BookOpen, FileText } from "lucide-react";
 import { LegacyArchiveSources } from "@/components/pastpapers/LegacyArchiveSources";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import {
-  archiveCategoryPath, getArchiveResourceEntry, isExamMaterial,
+  archiveCategoryPath, getArchiveResourceEntry, isArchiveQuestionPaper, isExamMaterial,
 } from "@/lib/withdrawnQualificationResources";
 import { publicSiteOrigin } from "@/lib/siteDiscovery";
 import type { ArchiveResource } from "@/lib/withdrawnQualificationCatalogue";
@@ -41,6 +41,7 @@ export default async function ArchivedSubjectResourcesPage({ params }: Props) {
   if (!entry) notFound();
   const { group, record, code, resources, discovery } = entry;
   const papers = resources.filter(isExamMaterial);
+  const hasQuestionPapers = resources.some(isArchiveQuestionPaper);
   const official = resources.filter(resource=>!isExamMaterial(resource));
   const sources = [
     ...(record.source ? [{label:"Official record for this entry",href:record.source}] : []),
@@ -61,7 +62,8 @@ export default async function ArchivedSubjectResourcesPage({ params }: Props) {
     </header>
     <section aria-labelledby="archive-papers" className="mt-6 rounded-2xl border border-[var(--surface-border)] p-5">
       <h2 id="archive-papers" className="mb-3 flex items-center gap-2 text-lg font-bold"><FileText className="size-5 text-accent" aria-hidden="true"/>Past papers</h2>
-      {papers.length ? <ResourceList resources={papers}/> : <p className="text-sm text-secondary">No public past papers have been verified for this entry yet.</p>}
+      {!hasQuestionPapers && <p className="mb-3 text-sm text-secondary">No public question papers have been verified for this entry yet.</p>}
+      {papers.length > 0 && <ResourceList resources={papers}/>}
     </section>
     <section aria-labelledby="archive-official" className="mt-4 rounded-2xl border border-[var(--surface-border)] p-5">
       <h2 id="archive-official" className="mb-3 flex items-center gap-2 text-lg font-bold"><BookOpen className="size-5 text-accent" aria-hidden="true"/>Specification and official resources</h2>

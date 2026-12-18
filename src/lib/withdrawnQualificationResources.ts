@@ -1,3 +1,4 @@
+import verifiedArchiveBatch from "./paperArchives/addons/verified-withdrawn-archive-batch.json";
 import { archivedQualifications, qualificationArchivePath } from "./qualificationArchive";
 import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
 import { withdrawalCollections, type ArchiveResource, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
@@ -45,14 +46,18 @@ export function getArchiveResourceEntry(category: string, subject: string) {
   const { group } = collection;
   const key = `${category}/${subject}`;
   const code = record.code || archivedExamCodes[key];
+  const batch = verifiedArchiveBatch as Readonly<Record<string, readonly ArchiveResource[]>>;
   const resources = [...(record.resources ?? []), ...(additionalArchiveResources[key] ?? []),
     ...(code && additionalArchiveResources[`${category}/${code}`] || []),
-    ...recoveredWithdrawnDocuments(category, subject, code)];
+    ...recoveredWithdrawnDocuments(category, subject, code),
+    ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : [])];
   const seen = new Set<string>();
   const unique = resources.filter(resource => {
+    // Cambridge and FreeExamPapers sometimes expose the same document under
+    // both www/non-www; Cambridge's asset paths are also case-insensitive.
     const signature = /^https:\/\/(?:www\.)?cambridgeinternational\.org\/images\//i.test(resource.href)
-      ? resource.href.toLowerCase().replace("://www.","://")
-      : resource.href;
+      ? resource.href.toLowerCase().replace("://www.", "://")
+      : resource.href.replace(/^https:\/\/www\.freeexampapers\.com\//i, "https://freeexampapers.com/");
     if (seen.has(signature)) return false;
     seen.add(signature);
     return true;
@@ -66,7 +71,10 @@ export function archiveDirectoryEntries() {
     records: group.records.map(record => {
       const subject = archiveSubjectKey(record);
       const entry = getArchiveResourceEntry(group.id, subject);
-      return { subject, title: record.title, code: entry?.code, date: record.date, detail: record.detail, hasMaterials: !!entry?.resources.length };
+      const resourceCount = entry?.resources.length ?? 0;
+      const questionPaperCount = entry?.resources.filter(isArchiveQuestionPaper).length ?? 0;
+      return { subject, title: record.title, code: entry?.code, date: record.date, detail: record.detail, resourceCount, questionPaperCount, hasMaterials: resourceCount > 0 };
+
     }).sort((a,b)=>a.title.localeCompare(b.title,"en")),
   }));
 }
@@ -75,6 +83,16 @@ export type ArchiveDirectory = ReturnType<typeof archiveDirectoryEntries>;
 export type ArchiveResourceEntry = NonNullable<ReturnType<typeof getArchiveResourceEntry>>;
 
 export function isExamMaterial(resource: ArchiveResource) {
-  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions)/i.test(resource.label)
+  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions|scoring guidelines|data and formulae booklet|moderator.?s? reports?|assessment materials|assessment instructions|paper insert)/i.test(resource.label)
     && !/past-paper finder/i.test(resource.label);
+}
+
+
+export function isArchiveQuestionPaper(resource: ArchiveResource) {
+  const { href, label } = resource;
+  if (href.startsWith("/archive/") && /browse all available .*past papers/i.test(label)) return true;
+  if (!/\.(?:pdf|ashx|jpe?g|png)(?:[?#]|$)/i.test(href)) return false;
+  if (/mark(?:ing)? (?:scheme|instructions)|scoring|report|commentary|formula/i.test(label)
+    && !/(?:question|specimen) papers? and (?:mark(?:ing)? (?:schemes?|instructions)|scoring)/i.test(label)) return false;
+  return /(?:\bquestion papers?\b|\b(?:specimen|sample|practice|past) (?:exam )?papers?\b|\bpaper \d|free.response questions|released exams|sample assessment booklet)/i.test(label);
 }
