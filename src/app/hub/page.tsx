@@ -1,5 +1,6 @@
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { StudentHub } from "@/components/hub/StudentHub";
 import { coursePlanIdPattern } from "@/lib/coursePlan";
 import { canopyIdPattern } from "@/lib/canopy";
@@ -17,6 +18,9 @@ export default async function HubPage({searchParams}: {searchParams: Promise<Rec
   const user = isClerkConfigured ? await currentUser() : null;
 
   const params = await searchParams;
+  const rememberedLayout = (await cookies()).get("elevateu-desk-preview")?.value;
+  const previewLayout = params.desk === "subjects" || params.desk === "shortcuts" ? params.desk
+    : rememberedLayout === "shortcuts" ? "shortcuts" : "subjects";
   const selectedDay = typeof params.day === "string" && /^20\d{2}-\d{2}-\d{2}$/.test(params.day) ? params.day : undefined;
   const selectedDate = selectedDay ? new Date(selectedDay + "T12:00:00Z") : undefined;
   const initialDay = selectedDate && Number.isFinite(+selectedDate) && selectedDate.toISOString().slice(0,10) === selectedDay ? selectedDay : undefined;
@@ -28,6 +32,6 @@ export default async function HubPage({searchParams}: {searchParams: Promise<Rec
   const serverTime = Date.now();
   const updatedAt = user?.publicMetadata?.subjectsUpdatedAt;
   const status = subjectChangeStatus(typeof updatedAt === "number" ? updatedAt : undefined);
-  return <StudentHub accountsEnabled={isClerkConfigured} canopyAvailable={canopyEnabled()} canopyRoom={typeof params.room === "string" && canopyIdPattern.test(params.room) ? params.room : undefined} userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
+  return <StudentHub previewLayout={previewLayout} accountsEnabled={isClerkConfigured} canopyAvailable={canopyEnabled()} canopyRoom={typeof params.room === "string" && canopyIdPattern.test(params.room) ? params.room : undefined} userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
     view={typeof params.view === "string" ? params.view : undefined} initialDay={initialDay} initialCoursePlan={typeof params.coursePlan==="string"&&coursePlanIdPattern.test(params.coursePlan)?params.coursePlan:undefined} initialReview={typeof params.review==="string"&&/^[a-zA-Z0-9-]{1,80}$/.test(params.review)?params.review:undefined} serverTime={serverTime} accountChangeAt={status.locked ? status.nextChangeAt ?? undefined : undefined} />;
 }
