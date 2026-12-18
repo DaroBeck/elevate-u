@@ -8,13 +8,16 @@ import { courseAvailabilityLabel } from "@/lib/studyCoursePicker";
 import { hasSubjectDefaultOptions, studyFormatLabels } from "@/lib/studySubjectDefaults";
 import { studyResumeHref, type StudySubject } from "@/lib/studyWorkspace";
 import { examRouteHref } from "@/lib/myExamRoute";
+import { resumeForCourse } from "@/lib/exactStudyResume";
+import { useExactStudyResume } from "./ExactResume";
 import { libraryHref } from "@/lib/deskNavigation";
 import { DeskCoursePicker } from "./DeskCoursePicker";
 import { SubjectDefaultsDialog } from "./SubjectDefaultFields";
 import { removeStudySubject, updateStudySubjectDefaults, useStudy } from "./studyStorage";
 
-export function MySubjects({ userId, paused, onPause }: { userId: string; paused: readonly string[]; onPause: (path:string,paused:boolean)=>boolean }) {
+export function MySubjects({ userId, now, paused, onPause }: { userId: string; now: number; paused: readonly string[]; onPause: (path:string,paused:boolean)=>boolean }) {
   const { subjects, recent } = useStudy();
+  const exactResume = useExactStudyResume(now);
   const [editing, setEditing] = useState<StudySubject>();
   const [removing, setRemoving] = useState<string>();
   const [status, setStatus] = useState("");
@@ -23,7 +26,7 @@ export function MySubjects({ userId, paused, onPause }: { userId: string; paused
 
   return <section aria-labelledby="saved-subjects" className="hub-card p-4 sm:p-5">
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><h3 id="saved-subjects" className="text-lg font-bold">Subjects on this browser</h3>
+      <div><h3 id="saved-subjects" className="text-lg font-bold">Course folders</h3>
         <p className="mt-1 text-sm text-secondary">{subjects.length ? `${subjects.length} ${subjects.length === 1 ? "subject" : "subjects"}` : "No subjects on your desk yet."}</p>
       </div>
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
@@ -34,7 +37,8 @@ export function MySubjects({ userId, paused, onPause }: { userId: string; paused
     {!subjects.length && <p className="mt-3 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-3 text-sm text-secondary">Add a course to keep its board and any tier or format choices handy.</p>}
     <ul className="desk-folder-grid mt-4">
       {subjects.map((s,i) => {
-        const previous = recent.find(v => v.subject.path === s.path);
+        const previous = recent.find(v => v.subject.path === s.path && v.href !== s.path);
+        const exact = resumeForCourse(exactResume,s.path);
         const defaults = [s.defaults?.tier, s.defaults?.format && studyFormatLabels[s.defaults.format],s.defaults?.specCode].filter(Boolean);
         return <li key={s.path} className={`hub-subject hub-course-card ${["hub-blue","hub-mint","hub-lavender","hub-peach"][i%4]}`}>
           <Link href={s.path} className="flex min-h-11 items-center gap-2 rounded-md hover:underline">
@@ -45,7 +49,7 @@ export function MySubjects({ userId, paused, onPause }: { userId: string; paused
           {defaults.length > 0 && <p className="text-xs font-semibold text-secondary">Starts with {defaults.join(" · ")}</p>}
           {paused.includes(s.path)&&<p className="text-xs font-semibold">Paused this week</p>}
           <div className="flex flex-wrap gap-x-3 border-t border-[var(--surface-border)] pt-1">
-            <Link className="hub-link min-h-11" href={studyResumeHref(s, previous)}>{previous && previous.href !== s.path ? "Continue " + previous.label : "Open subject"} <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
+            <Link className="hub-link min-h-11" href={exact?.href ?? studyResumeHref(s, previous)}>{exact || previous ? "Continue " + (exact?.label ?? previous?.label) : "Open subject"} <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
             <Link href={examRouteHref(s.path)} className="hub-link min-h-11">My Exam Route</Link>
             {hasSubjectDefaultOptions(availability[s.path]?.defaultOptions) && <button type="button" aria-label={"Edit defaults for " + s.name} aria-haspopup="dialog"
               onClick={() => setEditing(s)} className="min-h-11 text-xs font-semibold text-accent hover:underline">Edit defaults</button>}

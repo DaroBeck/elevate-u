@@ -7,7 +7,7 @@ import { paperAttemptKey } from "@/lib/paperChecklist";
 
 const changed="elevateu:exact-resume";
 const key=()=>scopedStudyKey("eu-exact-resume:v1"); // Outside the account sync namespace, including for guests.
-function read(){try{return localStorage.getItem(key());}catch{return null;}}
+function read(){try{return localStorage.getItem(key());}catch{return;}}
 function subscribe(cb:()=>void){
   const events=[changed,studyScopeChanged,"storage"];
   events.forEach(x=>window.addEventListener(x,cb));
@@ -24,14 +24,19 @@ export function forgetExactPaper(path:string,id:string){
   if(item?.kind!=="paper" || item.href!==path+"?"+new URLSearchParams({attempt:id}))return;
   try{localStorage.removeItem(key());window.dispatchEvent(new Event(changed));}catch{/* Browser storage may be unavailable. */}
 }
-export function ExactResumeLink({now}: {now:number}){
+export function useExactStudyResume(now: number) {
   const item=parseExactResume(useSyncExternalStore(subscribe,read,()=>null));
-  if(!item)return null;
+  if(!item)return;
   if(item.kind==="paper"){
     const [path,query]=item.href.split("?");
     try{
-      if(!livePaperResume(localStorage.getItem(paperAttemptKey(path.slice(1).replace(/\/past-papers$/,""),new URLSearchParams(query).get("attempt")??"")),now))return null;
-    }catch{return null;}
+      if(!livePaperResume(localStorage.getItem(paperAttemptKey(path.slice(1).replace(/\/past-papers$/,""),new URLSearchParams(query).get("attempt")??"")),now))return;
+    }catch{return;}
   }
+  return item;
+}
+export function ExactResumeLink({now}: {now:number}){
+  const item=useExactStudyResume(now);
+  if(!item)return null;
   return <p className="mt-3 text-sm"><Link className="hub-link min-h-11" href={item.href}>Resume {item.label}</Link> <span className="text-xs text-secondary">· On this browser</span></p>;
 }

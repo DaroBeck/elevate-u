@@ -5,6 +5,7 @@ import { ThemePicker } from "@/components/layout/ThemePicker";
 import dynamic from "next/dynamic";
 import { ArrowDownRight, ArrowRight, BarChart3, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, FolderClosed, GraduationCap, LibraryBig, Layers, NotebookPen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
+import { resumeForCourse } from "@/lib/exactStudyResume";
 import { addToDeskLabel, libraryHref, bookmarksHref } from "@/lib/deskNavigation";
 import { useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
 import { courseAvailabilityLabel, type HubCourseAvailabilityMap } from "@/lib/studyCoursePicker";
@@ -28,7 +29,7 @@ import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
 import { QuickRevision } from "./QuickRevision";
 import { shiftWeek, weekReview, weekStart, weeklyTrackedSeconds } from "@/lib/hubWeek";
 import { useWeekPreferences } from "./WeekPreferences";
-import { ExactResumeLink } from "@/components/study/ExactResume";
+import { ExactResumeLink, useExactStudyResume } from "@/components/study/ExactResume";
 import { TodayStudyAction } from "./TodayStudyAction";
 import { PaperScoreTrends } from "./PaperScoreTrends";
 import { PortableProgressPanel } from "@/components/study/PortableProgressPanel";
@@ -177,6 +178,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const entries = usePlannerEntries(userId);
   const [browserTime, setNow] = useState<number>();
   const now = browserTime ?? serverTime;
+  const exactResume = useExactStudyResume(now);
   const [message, setMessage] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [deskAdded, setDeskAdded] = useState("");
@@ -271,10 +273,10 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
                   <button type="button" aria-haspopup="dialog" className="hub-soft desk-add" onClick={() => setPickerOpen(true)}><Plus className="size-4" aria-hidden="true"/>{addToDeskLabel}</button>
                 </div></div>
                 {deskAdded && <p role="status" className="mt-2 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] px-3 py-2 text-sm">{deskAdded} added to My Desk.</p>}
-                {subjects.length > 0 ? <ul className="desk-folder-grid mt-3">{subjects.slice(0,6).map((s,i) => { const previous=workspace.recent.find(v=>v.subject.path===s.path && v.href!==s.path); return <li key={s.path} className={`hub-subject hub-course-card ${cardColors[i%4]}`}>
+                {subjects.length > 0 ? <ul className="desk-folder-grid mt-3">{subjects.slice(0,6).map((s,i) => { const previous=workspace.recent.find(v=>v.subject.path===s.path && v.href!==s.path); const exact=resumeForCourse(exactResume,s.path); return <li key={s.path} className={`hub-subject hub-course-card ${cardColors[i%4]}`}>
                   <Link className="flex min-h-11 items-center gap-2 rounded-md hover:underline" href={s.path}><Pictogram icon={FolderClosed}/><span className="min-w-0 flex-1"><strong className="block break-words text-sm">{s.name}</strong><span className="mt-0.5 block text-xs text-secondary">{s.level} · {s.board}</span></span><ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
                   <p className="text-xs text-secondary">{courseAvailabilityLabel(availability[s.path])}</p>
-                  {previous && <Link className="hub-link min-h-11 desk-resume" href={studyResumeHref(s,previous)}>Continue {previous.label} <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>}
+                  {(exact || previous) && <Link className="hub-link min-h-11 desk-resume" href={exact?.href ?? studyResumeHref(s,previous)}>Continue {exact?.label ?? previous?.label} <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>}
                   {prefs.paused.includes(s.path)&&<p className="text-xs font-semibold">Paused this week</p>}
                   {availability[s.path]?.papers && <p className="text-xs text-secondary">{progressLabel(paperProgress[s.path.slice(1)])}</p>}
                   <div className="flex flex-wrap gap-x-4">
@@ -337,7 +339,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">From your account setup</h3>{accountChangeAt ? <span className="text-xs text-secondary">Editable from {new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeZone:"Europe/London"}).format(accountChangeAt)}</span> : <Link className="hub-link" href="/onboarding">Edit account choices</Link>}</div><p className="mt-1 text-sm text-secondary">These subjects are already shown on your desk. Add any of them to this browser’s list to manage their defaults here.</p>
               <div className="mt-3 flex flex-wrap gap-2">{accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path)).map(s => <button key={s.path} type="button" className="hub-soft" onClick={() => hasSubjectDefaultOptions(availability[s.path]?.defaultOptions) ? setAccountPin(s) : pinAccountSubject(s)}><Plus className="size-3.5" aria-hidden="true" />{s.name} · {s.board}</button>)}</div><p role="status" className="mt-2 text-xs text-secondary">{message}</p>
             </section>}
-            <MySubjects userId={userId} paused={prefs.paused} onPause={prefs.setPaused} />
+            <MySubjects userId={userId} now={now} paused={prefs.paused} onPause={prefs.setPaused} />
           </>}
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} display={display} />}

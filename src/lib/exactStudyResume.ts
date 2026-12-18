@@ -22,3 +22,10 @@ export function livePaperResume(raw:string|null,now:number) {
     return Number.isFinite(x.endsAt)&&x.endsAt>0&&((Number.isFinite(x.pausedMs)&&x.pausedMs>0)||x.endsAt>now);
   }catch{return false;}
 }
+
+
+export function resumeForCourse(item: ExactResume | undefined, course: string) {
+  if (!item) return;
+  const pathname = item.href.split("?")[0];
+  return pathname.slice(0,pathname.lastIndexOf("/")) === course ? item : undefined;
+}

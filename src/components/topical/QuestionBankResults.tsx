@@ -195,6 +195,12 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     if (focusedId) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
   }, [focusedId]);
 
+  const focusedQuestion = focused?.id;
+  const focusedLabel = focused ? `Q${focused.ref} · ${focused.sitting} · ${focused.paperCode}` : "";
+  useEffect(() => {
+    if (focusedQuestion && !freshRetry) rememberExactStudy("question",subjectPath+"/question-bank",focusedQuestion,focusedLabel);
+  }, [focusedQuestion, focusedLabel, freshRetry, subjectPath]);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read URL only in the browser
