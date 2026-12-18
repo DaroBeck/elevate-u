@@ -32,16 +32,22 @@ export const contentTypes: ContentType[] = [
     description: "Track which syllabus topics you know and which still need practice.",
   },
   {
-    slug: "past-papers",
-    label: "Past Papers",
-    icon: FileStack,
-    description: "Official past papers and mark schemes by sitting.",
-  },
-  {
     slug: "topic-frequency",
     label: "Topic Frequency Heatmap",
     icon: Grid3X3,
     description: "Compare topic appearances across past sittings.",
+  },
+  {
+    slug: "blurt-mode",
+    label: "Blurt Mode",
+    icon: Timer,
+    description: "Write what you remember against the clock and check for gaps when reference notes are available.",
+  },
+  {
+    slug: "past-papers",
+    label: "Past Papers",
+    icon: FileStack,
+    description: "Official past papers and mark schemes by sitting.",
   },
   {
     slug: "question-bank",
@@ -56,22 +62,16 @@ export const contentTypes: ContentType[] = [
     description: "Get familiar with each topic through short guided steps and knowledge checks before you dive into the detailed notes.",
   },
   {
-    slug: "topic-practice",
-    label: "Topic Practice",
-    icon: BookOpen,
-    description: "Worksheets, exam-style questions and worked solutions.",
-  },
-  {
-    slug: "blurt-mode",
-    label: "Blurt Mode",
-    icon: Timer,
-    description: "Write what you remember against the clock and check for gaps when reference notes are available.",
-  },
-  {
     slug: "revision-notes",
     label: "Revision Notes",
     icon: NotebookText,
     description: "Detailed notes and explanations aligned to your exam board.",
+  },
+  {
+    slug: "topic-practice",
+    label: "Topic Practice",
+    icon: BookOpen,
+    description: "Worksheets, exam-style questions and worked solutions.",
   },
   {
     slug: "flashcards",

@@ -6,7 +6,11 @@ import { contentTypes } from "../src/lib/subjectContent";
 
 test("each resource shows matching-course links including grade boundaries and highlights only itself in each menu", () => {
   const coursePath = "/gcse/biology/aqa";
-  const expected = [...contentTypes.map(({ slug }) => coursePath + "/" + slug), coursePath + "/grade-boundaries"];
+  const approved = ["learning-checklist", "topic-frequency", "blurt-mode",
+    "past-papers", "question-bank", "subject-mastery", "revision-notes",
+    "topic-practice", "flashcards", "mindmaps", "mock-papers", "full-course"];
+  assert.deepEqual(contentTypes.map(({ slug }) => slug), approved);
+  const expected = [...approved, "grade-boundaries"].map(slug => coursePath + "/" + slug);
   for (const current of contentTypes) {
     const html = renderToStaticMarkup(<SubjectResourceNavigation
       coursePath={coursePath} courseName="Biology" examBoard="AQA" levelLabel="GCSE"
