@@ -14,7 +14,9 @@ test("the archive presents historic 6989 separately from both 6993 specification
   assert.ok(advanced.papers.every(p=>p.code==="6993/01"));
   assert.ok(intermediate.papers.every(p=>p.code==="6989/01" && p.legacy && p.maxMarks===40));
   assert.equal(intermediate.legacySource?.url,ocrFoundationsSpecification);
-  assert.equal(intermediate.papers.filter(p=>p.questionPaper).length,5);
+  assert.equal(intermediate.papers.filter(p=>p.questionPaper).length,7);
+  assert.ok(intermediate.papers.some(p=>p.session==="January 2012"&&p.questionPaper?.includes("79050")&&p.examinerReport?.includes("64431")));
+  assert.ok(intermediate.papers.some(p=>p.session==="June 2016"&&p.questionPaper?.includes("407123")&&p.markScheme?.includes("409689")));
   assert.equal(intermediate.papers.filter(p=>p.year===2018).length,2);
   assert.deepEqual(advanced.papers.filter(p=>p.legacy&&!p.modified&&p.questionPaper&&isExamSitting(archiveSittingKey(p))).map(p=>p.year).sort(),
     Array.from({length:16},(_,i)=>2003+i));

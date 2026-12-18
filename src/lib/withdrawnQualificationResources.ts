@@ -2,6 +2,7 @@ import { archivedQualifications, qualificationArchivePath } from "./qualificatio
 import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
 import { withdrawalCollections, type ArchiveResource, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
 import { historicalArchiveSubjects, historicalPlaceholderTitles } from "./withdrawnQualificationHistorical";
+import { recoveredWithdrawnDocuments, withdrawnDiscoveryFolders } from "./paperArchives/freeExamPapersArchive";
 import { additionalArchiveResources, archivedExamCodes } from "./withdrawnQualificationDocuments";
 
 export const archiveSubjectKey = (record: Pick<WithdrawalRecord, "title">) => record.title
@@ -45,14 +46,18 @@ export function getArchiveResourceEntry(category: string, subject: string) {
   const key = `${category}/${subject}`;
   const code = record.code || archivedExamCodes[key];
   const resources = [...(record.resources ?? []), ...(additionalArchiveResources[key] ?? []),
-    ...(code && additionalArchiveResources[`${category}/${code}`] || [])];
+    ...(code && additionalArchiveResources[`${category}/${code}`] || []),
+    ...recoveredWithdrawnDocuments(category, subject, code)];
   const seen = new Set<string>();
   const unique = resources.filter(resource => {
-    if (seen.has(resource.href)) return false;
-    seen.add(resource.href);
+    const signature = /^https:\/\/(?:www\.)?cambridgeinternational\.org\/images\//i.test(resource.href)
+      ? resource.href.toLowerCase().replace("://www.","://")
+      : resource.href;
+    if (seen.has(signature)) return false;
+    seen.add(signature);
     return true;
   });
-  return { group, record, code, subject, resources: unique, path: archiveResourcePath(category, subject) };
+  return { group, record, code, subject, resources: unique, discovery: withdrawnDiscoveryFolders(category, subject, code), path: archiveResourcePath(category, subject) };
 }
 
 export function archiveDirectoryEntries() {

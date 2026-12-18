@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BookOpen, FileText } from "lucide-react";
+import { LegacyArchiveSources } from "@/components/pastpapers/LegacyArchiveSources";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import {
   archiveCategoryPath, getArchiveResourceEntry, isExamMaterial,
@@ -38,7 +39,7 @@ export default async function ArchivedSubjectResourcesPage({ params }: Props) {
   const { category, subject } = await params;
   const entry = getArchiveResourceEntry(category, subject);
   if (!entry) notFound();
-  const { group, record, code, resources } = entry;
+  const { group, record, code, resources, discovery } = entry;
   const papers = resources.filter(isExamMaterial);
   const official = resources.filter(resource=>!isExamMaterial(resource));
   const sources = [
@@ -70,5 +71,6 @@ export default async function ArchivedSubjectResourcesPage({ params }: Props) {
         <ResourceList resources={sources}/>
       </>}
     </section>
+    <LegacyArchiveSources sources={discovery}/>
   </div>;
 }

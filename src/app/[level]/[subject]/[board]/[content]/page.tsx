@@ -41,6 +41,8 @@ import { getGradeBoundaryNotice } from "@/lib/gradeBoundaryNotices";
 import { GradeBoundarySeriesTable } from "@/components/pastpapers/GradeBoundarySeriesTable";
 import { ManageGradeBoundariesLink } from "@/components/pastpapers/ManageGradeBoundariesLink";
 import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
+import { LegacyArchiveSources } from "@/components/pastpapers/LegacyArchiveSources";
+import { legacyDiscoveryFolders, verifiedLegacySupport } from "@/lib/paperArchives/freeExamPapersArchive";
 import { PastPapersView } from "@/components/pastpapers/PastPapersView";
 import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
 import FullCourseWorkspace from "@/components/course/FullCourseWorkspace";
@@ -116,6 +118,9 @@ export default async function SubjectContentPage({
   const seededArchive = isPastPapers ? getPastPapers(level, subject, board) : undefined;
   const hasVerifiedArchive = Boolean(seededArchive);
   const displayedArchive = isPastPapers ? await getDisplayPastPapers(level, subject, board) : null;
+  const archiveKey = `${level}/${subject}/${board}`;
+  const sourceFolders = isPastPapers ? legacyDiscoveryFolders(archiveKey) : [];
+  const legacySupport = isPastPapers ? verifiedLegacySupport(archiveKey) : [];
   const shareTarget = isPastPapers ? (await searchParams).focusPaper : undefined;
   const initialSharedPaper = typeof shareTarget === "string" && shareTarget.length <= 1300 ? shareTarget : null;
   const examRouteAvailable = isPastPapers && supportsExamRouteArchive(studySubject.path);
@@ -321,11 +326,15 @@ export default async function SubjectContentPage({
                 examRouteOwner={examRouteOwner}
                 initialExamRoute={initialExamRoute}
                 specificationLabels={studySubject.path === ocrAdditionalMaths ? { current: "Current · 2019 onward", legacy: "Legacy" } : undefined}
-                legacyContext={studySubject.path === ocrAdditionalMaths ? <>
+                legacyContext={<>
+                {studySubject.path === ocrAdditionalMaths && <>
                   <p>Both legacy periods belong to OCR’s 2002 specification. <DocumentLink href={ocrFsmqFormulaChange} className="font-medium text-accent hover:underline">OCR introduced a formulae sheet in June 2009</DocumentLink>.</p>
                   <p>Looking for the separate Level 2 qualification? <Link href={ocrFoundations + "/past-papers"} className="font-medium text-accent hover:underline">Foundations of Advanced Mathematics (6989)</Link> was withdrawn after June 2018. It is not the Advanced Additional Maths qualification.</p>
-                </> : undefined}
+                </>}
+                {hasVerifiedArchive && Boolean(displayedArchive?.papers.length) && <LegacyArchiveSources sources={sourceFolders} support={legacySupport}/>}
+                </>}
               />
+              {(!hasVerifiedArchive || !displayedArchive?.papers.length) && <LegacyArchiveSources sources={sourceFolders} support={legacySupport}/>}
             </div>
             <ReportResource target={{ level, subject, board, section: contentType.slug }} />
           </>

@@ -66,7 +66,9 @@ import ocrGcseCatalog from "./paperArchives/gcse/ocr.json";
 import edexcelGcseCatalog from "./paperArchives/gcse/edexcel.json";
 import wjecGcseCatalog from "./paperArchives/gcse/wjec.json";
 import eduqasGcseCatalog from "./paperArchives/gcse/eduqas.json";
-import { pastPaperKey, type SubjectPastPapers } from "./pastPapers";
+import verifiedLegacyDocuments from "./paperArchives/addons/free-exam-papers-legacy-papers.json";
+import { mergeVerifiedLegacyDocuments } from "./paperArchives/mergeLegacyDocuments";
+import { pastPaperKey, type PastPaper, type SubjectPastPapers } from "./pastPapers";
 import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
 import { ocrFsmq } from "./paperArchives/ocrFsmq";
 import { ocrFoundations, ocrFoundationsArchive } from "./paperArchives/ocrFsmqRoutes";
@@ -194,7 +196,9 @@ export function getExactPastPapers(
   boardCode: string,
 ): SubjectPastPapers | undefined {
   const key = `${level}/${subjectSlug}/${boardCode}`;
-  const archive = fillVerifiedPaperAttachments(key, addVerifiedTimings(key, mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]))));
+  const base = mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]));
+  const verified = (verifiedLegacyDocuments as Readonly<Record<string, PastPaper[]>>)[key];
+  const archive = fillVerifiedPaperAttachments(key, addVerifiedTimings(key, mergeVerifiedLegacyDocuments(base, verified)));
   if (archive && level === "as-level" && boardCode === "aqa" && withdrawnAqaAS.has(subjectSlug)) {
     archive.archiveNote = "AQA withdrew this AS qualification in 2021. No public question-paper PDFs were verified for it. The separate A Level archive is linked below.";
   }
