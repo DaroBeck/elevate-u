@@ -27,10 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function ResourceList({ resources }: { resources: readonly ArchiveResource[] }) {
   return <ul className="grid gap-2 sm:grid-cols-2">
-    {resources.map(({href,label}) => <li key={href} className="min-w-0">
-      <DocumentLink href={href} className="flex h-full min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-accent underline hover:bg-accent/10">
+    {resources.map(({href,label,attribution}) => <li key={href} className="min-w-0">
+      <DocumentLink href={href} className={`flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-accent underline hover:bg-accent/10 ${attribution ? "" : "h-full"}`}>
         <FileText className="size-4 shrink-0" aria-hidden="true"/><span className="break-words">{label}</span>
       </DocumentLink>
+      {attribution && <p className="mt-1.5 px-3 text-xs text-secondary">
+        {attribution.notice} <DocumentLink href={attribution.source} className="underline">Original PDF</DocumentLink>{" · "}
+        <a href={attribution.licence} className="underline">Open Government Licence</a>
+      </p>}
     </li>)}
   </ul>;
 }

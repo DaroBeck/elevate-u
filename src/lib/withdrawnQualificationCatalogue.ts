@@ -1,4 +1,8 @@
-export type ArchiveResource = { label: string; href: string };
+export type ArchiveResource = {
+  label: string;
+  href: string;
+  attribution?: { source: string; licence: string; notice: string };
+};
 export type WithdrawalRecord = {
   title: string; code?: string; date?: string; detail?: string;
   source?: string; resources?: readonly ArchiveResource[];

@@ -1,3 +1,4 @@
+import hostedOfqualDocuments from "./paperArchives/addons/hosted-ofqual-archive.json";
 import verifiedArchiveBatch from "./paperArchives/addons/verified-withdrawn-archive-batch.json";
 import { archivedQualifications, qualificationArchivePath } from "./qualificationArchive";
 import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
@@ -52,7 +53,24 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...recoveredWithdrawnDocuments(category, subject, code),
     ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : [])];
   const seen = new Set<string>();
-  const unique = resources.filter(resource => {
+  const hosted = category === "14-19-diploma" || category === "principal-learning"
+    ? (hostedOfqualDocuments as Readonly<Record<string, string>>)[subject]
+    : undefined;
+  const genuinelyHosted = resources.map(resource => {
+    // Only substitute the named, individually cleared Ofqual PDF. In particular,
+    // Pearson, AQA and other exam papers remain links to the publisher or archive.
+    if (!hosted || !/^https:\/\/assets\.publishing\.service\.gov\.uk\//i.test(resource.href)
+      || resource.href.split("/").at(-1) !== hosted.split("/").at(-1)) return resource;
+    return {
+      ...resource,
+      href: `/archive-documents/ofqual-2011/${subject}.pdf`,
+      attribution: {
+        source: hosted, licence: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/open-government-licence.htm",
+        notice: "Ofqual, 2011. Contains public sector information licensed under the Open Government Licence. Publisher logo omitted; withdrawn status retained.",
+      },
+    };
+  });
+  const unique = genuinelyHosted.filter(resource => {
     // Cambridge and FreeExamPapers sometimes expose the same document under
     // both www/non-www; Cambridge's asset paths are also case-insensitive.
     const signature = /^https:\/\/(?:www\.)?cambridgeinternational\.org\/images\//i.test(resource.href)

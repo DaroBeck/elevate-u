@@ -57,3 +57,14 @@ test("archive coverage counts question papers and specimens without counting ind
   assert.ok(!isArchiveQuestionPaper({label:"Paper 1 specimen mark scheme",href:"https://example.org/official.pdf"}));
   assert.ok(isArchiveQuestionPaper({label:"ITGS specimen papers and mark schemes",href:"https://example.org/official.pdf"}));
 });
+
+test("only cleared Ofqual criteria resolve to site-hosted, attributed PDFs", () => {
+  const diploma = getArchiveResourceEntry("14-19-diploma", "engineering")!;
+  const pathway = getArchiveResourceEntry("principal-learning", "engineering")!;
+  const hosted = diploma.resources.find(r => r.href === "/archive-documents/ofqual-2011/engineering.pdf");
+  assert.ok(hosted?.attribution?.source.endsWith("11-10-17-criteria-diploma-in-engineering.pdf"));
+  assert.match(hosted.attribution.licence, /open-government-licence/);
+  assert.ok(pathway.resources.some(r => r.href === hosted.href));
+  assert.ok(pathway.resources.some(r => r.href.startsWith("https://qualifications.pearson.com") && isArchiveQuestionPaper(r)));
+  assert.equal(diploma.resources.filter(r => r.href.startsWith("/archive-documents/")).length, 1);
+});
