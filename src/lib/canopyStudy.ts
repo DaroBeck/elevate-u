@@ -12,9 +12,10 @@ export type StudyFeedItem = Omit<StudyLog,"detail"|"shared"> & { seat:number; yo
 export type StudyWeekRow = {day:string;subject:string;seconds:number};
 export type StudyWeek = {startsOn:string;offset:number;rows:StudyWeekRow[]};
 export type StudyGoal = {subject:string;sessions:number};
+export type CanopyWeeklyBoard = { joined:boolean; rows:{seat:number;you:boolean;seconds:number}[] };
 export type GroupStudy = {
   custom:string[]; mine: StudyLog[]; open:StudyLog|null; openGroup:{id:string;name:string}|null; feed: StudyFeedItem[];
-  totals:{seat:number;you:boolean;today:number;week:number;active:boolean;goalCount:number}[]; today:number; week:number; studyWeek:StudyWeek; goal:StudyGoal|null; canManageGoal:boolean; serverTime:number;
+  goalContributions:{seat:number;you:boolean;goalCount:number}[]; today:number; week:number; studyWeek:StudyWeek; goal:StudyGoal|null; canManageGoal:boolean; serverTime:number;
 };
 export function activityKind(value:unknown): value is StudyActivity {
   return typeof value==="string" && Object.hasOwn(canopyActivities,value);

@@ -94,10 +94,7 @@
 .hub-primary { max-width: 100%; }
 .hub-course-card { flex-direction: column; align-items: stretch; }
 
-/* The Garden: keep colour in the illustration so controls read like the Hub. */
-.garden-habitat {
-  background: linear-gradient(150deg, color-mix(in srgb, var(--hub-mint) 24%, var(--surface)), var(--surface) 70%);
-}
+/* Garden progress and seed controls. */
 .garden-growth {
   appearance: none;
   display: block;
@@ -195,10 +192,10 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 .garden-scene-start:hover { background: #284838; }
 .garden-waypoints { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
 .garden-waypoints a { min-height: 52px; display: flex; justify-content: center; align-items: center; gap: .4rem; padding: .35rem; text-align: center; border: 1px solid var(--surface-border); background: var(--surface); border-radius: .85rem; font-size: .8rem; font-weight: 700; }
-.garden-waypoints a:hover { border-color: var(--accent); }
-.garden-waypoints svg { width: 1rem; height: 1rem; flex: none; color: var(--accent); }
+.garden-waypoints a:hover { border-color: var(--color-accent); }
+.garden-waypoints svg { width: 1rem; height: 1rem; flex: none; color: var(--color-accent); }
 .garden-light:focus-visible { outline: 3px solid #544265; outline-offset: 3px; }
-.garden-waypoints a:focus-visible, .garden-scene-start:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.garden-waypoints a:focus-visible, .garden-scene-start:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 #garden-seeds, #garden-bed, #garden-grove, #garden-leaderboards { scroll-margin-top: 7rem; }
 @media (max-width: 510px) {
   .garden-waypoints { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -34,7 +34,7 @@ export async function GET(req:Request) {
       SELECT r."ownerId"=m."userId" AS "host" FROM "CanopyMember" m JOIN "CanopyRoom" r ON r."id"=m."roomId"
       WHERE m."roomId"=${id}::uuid AND m."userId"=${userId} AND r."expiresAt">now()`;
     if(!access.length) return missing();
-    const [subjects,mine,openRows,feed,totals,personal,weekRows,goals]=await Promise.all([
+    const [subjects,mine,openRows,feed,goalContributions,personal,weekRows,goals]=await Promise.all([
       prisma.$queryRaw<{label:string}[]>`SELECT "label" FROM "CanopySubject" WHERE "userId"=${userId} ORDER BY lower("label")`,
       prisma.$queryRaw<LogRow[]>`
         SELECT "id","subject","activity","detail","shared","source","seconds","startedAt","runningAt","completedAt"
@@ -52,15 +52,12 @@ export async function GET(req:Request) {
         FROM "CanopyStudyLog" l JOIN "CanopyMember" m ON m."roomId"=l."roomId" AND m."userId"=l."userId"
         WHERE l."roomId"=${id}::uuid AND l."shared" AND l."completedAt" IS NOT NULL
         ORDER BY l."completedAt" DESC LIMIT 30`,
-      prisma.$queryRaw<GroupStudy["totals"]>`
+      prisma.$queryRaw<GroupStudy["goalContributions"]>`
         SELECT m."seat",m."userId"=${userId} AS "you",
-          coalesce(sum(l."seconds") FILTER (WHERE l."completedAt">=date_trunc('day',now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London'),0)::integer AS "today",
-          coalesce(sum(l."seconds") FILTER (WHERE l."completedAt">=date_trunc('week',now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London'),0)::integer AS "week",
-          coalesce(bool_or(l."completedAt" IS NULL AND l."runningAt">now()-interval '12 hours'),false) AS "active",
           count(l."id") FILTER (WHERE g."roomId" IS NOT NULL AND l."completedAt" IS NOT NULL
             AND (g."subject"='' OR lower(l."subject")=lower(g."subject")))::integer AS "goalCount"
         FROM "CanopyMember" m LEFT JOIN "CanopyStudyLog" l ON l."userId"=m."userId" AND l."roomId"=m."roomId" AND l."shared"
-          AND (l."completedAt" IS NULL OR l."completedAt">=date_trunc('week',now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London')
+          AND l."completedAt">=date_trunc('week',now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London'
         LEFT JOIN "CanopyStudyGoal" g ON g."roomId"=m."roomId"
         WHERE m."roomId"=${id}::uuid GROUP BY m."seat",m."userId" ORDER BY m."seat"`,
       prisma.$queryRaw<{today:number;week:number}[]>`
@@ -93,7 +90,7 @@ export async function GET(req:Request) {
       studyWeek:{startsOn:weekRows[0].startsOn,offset,rows:weekRows.flatMap<StudyWeekRow>(({day,subject,seconds})=>
         day&&subject&&seconds!==null?[{day,subject,seconds}]:[])},
       goal:goals[0]??null,canManageGoal:access[0].host,
-      totals, today:personal[0].today, week:personal[0].week, serverTime:Date.now(),
+      goalContributions, today:personal[0].today, week:personal[0].week, serverTime:Date.now(),
     };
     return reply(result);
   } catch { return failure(); }
