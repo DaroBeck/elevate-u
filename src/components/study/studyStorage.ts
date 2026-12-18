@@ -1,4 +1,6 @@
 "use client";
+import { gradeRetry, pilotCoursePath, pilotQuestionId } from "@/lib/mistakeReview";
+import type { BankQuestionScore } from "@/lib/questionBankMarks";
 import { exactMistakeKey } from "@/lib/savedRevision";
 import { useSyncExternalStore } from "react";
 import { EMPTY_STUDY, nextReview, officialPaperLink, parseStudy, studyLink, type Mistake, type StudySubject, type StudyWorkspace } from "@/lib/studyWorkspace";
@@ -122,4 +124,22 @@ export function appendStudyMistakeReason(id: string, input: string) {
 
 export function removeStudyMistake(id: string) {
   return change(s => ({ ...s, mistakes: s.mistakes.filter(m => m.id !== id) }));
+}
+
+export function saveGuidedMistakeMark(id: string, title: string, question: string, score: BankQuestionScore, previous?: BankQuestionScore) {
+  if (!pilotQuestionId(id)) return;
+  const now = Date.now();
+  const href = pilotCoursePath + "/question-bank?item=" + encodeURIComponent(id);
+  const workspace = read();
+  const key = exactMistakeKey({ href, question });
+  const existing = workspace.mistakes.filter(m => exactMistakeKey(m) === key).sort((a,b) => b.createdAt-a.createdAt)[0];
+  if (existing && existing.dueAt > now) return;
+  if (!existing && workspace.mistakes.length >= 250) return;
+  const next = gradeRetry(existing?.guidedReview, previous, score, now);
+  if (!next) return;
+  const entry: Mistake = {
+    ...(existing ?? { id: crypto.randomUUID(), notes: "", subject: "AQA GCSE Biology", createdAt: now, title, question, href }),
+    dueAt: next.dueAt, reviewedAt: now, reviewOutcome: score.awarded === score.max ? "got-it" : "not-yet", guidedReview: next.history,
+  };
+  if (change(s => ({ ...s, mistakes: existing ? s.mistakes.map(m => m.id === existing.id ? entry : exactMistakeKey(m) === key ? { ...m, dueAt: entry.dueAt, reviewedAt: entry.reviewedAt, reviewOutcome: entry.reviewOutcome, guidedReview: next.history } : m) : [entry, ...s.mistakes] }))) return next;
 }

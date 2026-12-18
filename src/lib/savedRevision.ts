@@ -1,7 +1,8 @@
+import { masteredReview } from "./mistakeReview";
 import { allSubjectsForLevel, examBoardsFor, levelLabels, slugify, type Level } from "./subjects";
 import { studyLink, type Mistake } from "./studyWorkspace";
 
-export type RevisionStatus = "saved" | "retry" | "retried";
+export type RevisionStatus = "saved" | "retry" | "retried" | "mastered";
 type Score = { awarded: number; max: number; at?: number };
 type Course = { path: string; label: string };
 type Row = { key: string; title: string; subject: string; href?: string; bookmark?: string; mistakes: Mistake[]; state: RevisionStatus; score?: Score; notes: string[] };
@@ -69,7 +70,7 @@ export function buildSavedRevision(bookmarks: readonly string[], scores: Readonl
   }
   for (const row of grouped.values()) {
     const latest = row.mistakes[0];
-    if (latest) row.state = latest.reviewedAt != null && latest.reviewOutcome !== "not-yet" && latest.dueAt > now ? "retried" : "retry";
+    if (latest) row.state = masteredReview(latest.guidedReview) ? "mastered" : latest.reviewedAt != null && latest.reviewOutcome !== "not-yet" && latest.dueAt > now ? "retried" : "retry";
   }
   return [...grouped.values()].sort((a,b) => (b.mistakes[0]?.createdAt ?? b.score?.at ?? 0) - (a.mistakes[0]?.createdAt ?? a.score?.at ?? 0));
 }

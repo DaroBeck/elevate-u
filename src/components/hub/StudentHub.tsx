@@ -258,6 +258,11 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <ExactResumeLink now={now} />
             </div>
           </section>
+          {!prefs.paused.includes("/gcse/biology/aqa") && <section className="hub-card p-4 sm:p-5" aria-labelledby="guided-retry-heading">
+            <h2 id="guided-retry-heading" className="font-bold">Five-minute Mistake Bank review</h2>
+            <p className="mt-1 text-sm text-secondary">Retry a few AQA GCSE Biology questions you missed, with the answers hidden until you’re ready to mark.</p>
+            <Link className="hub-link min-h-11" href="/mistake-bank/review">Start a five-minute review</Link>
+          </section>}
           <ReviewQueue entries={entries} mistakes={workspace.mistakes} today={today} now={now} paused={prefs.paused} busy={prefs.busy} />
           {subjects.length>0&&<div className="hub-card flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4">
             <p className="text-sm"><strong>Busy week</strong> <span className="text-secondary">Shorter suggestions through Sunday. Nothing is rescheduled or carried over.</span></p>
