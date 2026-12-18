@@ -333,7 +333,7 @@ export function StudentHub({ previewLayout = "subjects", accountsEnabled = false
                   const course = availability[s.path];
                   return <li key={s.path} className="desk-today-book">
                     <Link href={s.path} aria-label={`Open ${s.name}, ${context}`} className={`desk-book desk-spine-${i%4}`}><Book size={22} aria-hidden="true" /></Link>
-                    <div className="min-w-0">
+                    <div className="desk-book-copy min-w-0">
                       <p className="text-xs text-secondary">{context}</p>
                       <Link className="desk-book-title" href={s.path}>{s.name}</Link>
                       {paused ? <p className="text-xs font-semibold">Paused this week</p> :

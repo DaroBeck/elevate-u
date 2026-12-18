@@ -248,6 +248,7 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 }
 .desk-book-small { width: 1.62rem; height: 1.82rem; align-self: center; box-shadow: inset 3px 0 0 color-mix(in srgb,var(--foreground) 18%,transparent), inset 0 -2px 0 var(--desk-panel); }
 .desk-today-book { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .25rem .75rem; align-items: center; border-top: 1px dashed var(--surface-border-strong); padding: .78rem .1rem; }
+.desk-book-copy { display: flex; flex-direction: column; align-items: flex-start; }
 .desk-book-title { display: inline-block; font-size: 1.02rem; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
 .desk-book-title:hover { text-decoration: underline; }
 .desk-book-resources { grid-column: 2; }
