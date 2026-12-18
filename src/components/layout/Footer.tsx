@@ -9,7 +9,7 @@ const companyLinks = secondaryMenu.filter((item) =>
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-plum px-4 py-12 text-sm">
+    <footer className="site-footer relative border-t border-[var(--surface-border)] bg-[var(--site-footer)] px-4 py-12 text-sm">
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-4">
         <div>
           <p className="text-lg font-bold text-foreground">Elevate<span className="text-brain">U</span></p>
@@ -69,7 +69,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center gap-3 border-t border-white/10 pt-6 text-xs text-secondary sm:flex-row sm:justify-between">
+      <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center gap-3 border-t border-[var(--surface-border)] pt-6 text-xs text-secondary sm:flex-row sm:justify-between">
         <p>&copy; {new Date().getFullYear()} ElevateU. All rights reserved.</p>
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/resource-report" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">Report a resource</Link>

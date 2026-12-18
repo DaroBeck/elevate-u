@@ -40,7 +40,8 @@
   font-family: "ElevateU Poppins", var(--font-geist-sans), system-ui, sans-serif;
 }
 
-:global([data-theme="light"]) .panel {
+:global([data-theme="light"]) .panel,
+:global([data-theme="cozy"]) .panel {
   --bank-panel: #f8f9fc;
   --bank-module: #fff;
   --bank-topic: #fff;
@@ -170,12 +171,14 @@
   border-color: #7789d3;
 }
 
-:global([data-theme="light"]) .card {
+:global([data-theme="light"]) .card,
+:global([data-theme="cozy"]) .card {
   background-color: #fff;
   border-color: #b1b6c8;
 }
 
-:global([data-theme="light"]) .cardPrimary {
+:global([data-theme="light"]) .cardPrimary,
+:global([data-theme="cozy"]) .cardPrimary {
   background: linear-gradient(135deg, #e5e9fb 0%, #d4dbf7 100%);
 }
 
@@ -202,6 +205,14 @@
   text-transform: uppercase;
 }
 
-:global([data-theme="light"]) .topicPath {
+:global([data-theme="light"]) .topicPath,
+:global([data-theme="cozy"]) .topicPath {
   color: #515976;
 }
+
+:global([data-theme="cozy"]) .panel {
+  --bank-panel: #f9edda; --bank-module: #fffaf1; --bank-topic: #fffaf1; --bank-detail: #fff5e5;
+  --bank-border: #b0a18c; --bank-label: #395848; --bank-number: #8c4260; --bank-parent-number: #55584b; --bank-selected-border: #527565;
+}
+:global([data-theme="cozy"]) .card { background-color: #fffaf1; border-color: #b0a18c; }
+:global([data-theme="cozy"]) .cardPrimary { background: linear-gradient(135deg,#f3e8ce,#e3ebd8); }

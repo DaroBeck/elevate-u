@@ -1,5 +1,6 @@
 import { Bookmark, LayoutDashboard, NotebookPen, Search } from "lucide-react";
 import Link from "next/link";
+import { ThemePicker } from "@/components/layout/ThemePicker";
 import { secondaryMenu, studyMenu } from "@/lib/navigation";
 
 export function DesktopSecondaryMenu({ onClose }: { onClose: () => void }) {
@@ -21,6 +22,7 @@ export function DesktopSecondaryMenu({ onClose }: { onClose: () => void }) {
           );
         })}
       </div>
+      <ThemePicker className="mb-3" />
       {secondaryMenu.map((item) => (
         <Link
           key={item.href}

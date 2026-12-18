@@ -72,7 +72,7 @@ function Check({ label, number, state, toggle, withLabel = false, count }: {
   return <label className={`flex min-h-9 cursor-pointer items-center gap-2 ${withLabel ? "px-3 py-2.5" : "min-w-12 justify-center px-3"}`}>
     <input type="checkbox" aria-label={number ? `${number} ${label}` : label} checked={state === true}
       ref={el => { if (el) el.indeterminate = state === "mixed"; }}
-      onChange={toggle} className={`size-4 shrink-0 cursor-pointer scheme-dark [[data-theme=light]_&]:scheme-light ${styles.checkbox} ${focus}`} />
+      onChange={toggle} className={`size-4 shrink-0 cursor-pointer scheme-dark [[data-theme=light]_&]:scheme-light [[data-theme=cozy]_&]:scheme-light ${styles.checkbox} ${focus}`} />
     {withLabel && <span className="flex min-w-0 items-baseline gap-2 text-sm font-medium leading-snug">
       {number && <span className={styles.number}>{number}</span>}
       <span className="min-w-0 [overflow-wrap:anywhere]">{label}<Count n={count} /></span>

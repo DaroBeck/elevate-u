@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ThemePicker } from "@/components/layout/ThemePicker";
 import dynamic from "next/dynamic";
 import { ArrowDownRight, ArrowRight, BarChart3, BookOpen, Bookmark, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, GraduationCap, Layers, NotebookPen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
@@ -236,6 +237,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               </Link>; })}
           </Fragment>)}
         </nav>
+        {current === "today" && <ThemePicker className="desk-mode-picker mt-3" />}
         {userId === "visitor" ? accountsEnabled
           ? <div className="mt-3 rounded-xl border border-accent/30 bg-accent/10 p-3 text-xs leading-relaxed text-secondary lg:mt-4">
               <p><strong className="text-foreground">Your progress is only saved on this browser.</strong> Create a free account to keep it on every device.</p>

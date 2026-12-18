@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ThemePicker } from "@/components/layout/ThemePicker";
 import { levelNav, otherDropdown, secondaryMenu, studyMenu } from "@/lib/navigation";
 import { AuthControls } from "./AuthControls";
 import { LockedLink } from "./LockedLink";
@@ -28,6 +29,7 @@ export function MobileMenu({
         />
       </div>
 
+      <ThemePicker className="mb-3" />
       <nav aria-label="Study" className="mb-5">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-secondary">Study</p>
         <ul className="grid grid-cols-2 gap-2">

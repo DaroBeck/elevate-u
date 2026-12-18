@@ -48,7 +48,7 @@ function traverse(delta: -1 | 1) {
 export function SiteHistoryControls() {
   const state = useSyncExternalStore(subscribe,getSnapshot,serverSnapshot);
   const button = "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-45 disabled:hover:bg-transparent disabled:hover:text-secondary";
-  return <div className="border-b border-[var(--surface-border)] bg-primary">
+  return <div className="site-history border-b border-[var(--surface-border)] bg-[var(--site-header)]">
     <div role="group" aria-label="Site history" className="mx-auto flex max-w-7xl items-center gap-0.5 px-3 py-0.5 sm:px-6">
       <button type="button" className={button} aria-label="Back" title="Back within ElevateU" disabled={!(state&1)} onClick={()=>traverse(-1)}><ArrowLeft aria-hidden="true" className="size-4"/> Back</button>
       <button type="button" className={button} aria-label="Forward" title="Forward within ElevateU" disabled={!(state&2)} onClick={()=>traverse(1)}>Forward <ArrowRight aria-hidden="true" className="size-4"/></button>
