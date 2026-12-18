@@ -70,6 +70,7 @@ import aqaPhysicsLegacySpecimens from "./paperArchives/addons/aqa-physics-legacy
 import aqaBiologyLegacySpecial from "./paperArchives/addons/aqa-biology-legacy-special.json";
 import verifiedLegacyDocuments from "./paperArchives/addons/free-exam-papers-legacy-papers.json";
 import { mergeVerifiedLegacyDocuments } from "./paperArchives/mergeLegacyDocuments";
+import { addPearsonModularMaths, isPearsonModularMathArchive } from "./paperArchives/pearsonModularMaths";
 import { pastPaperKey, type PastPaper, type SubjectPastPapers } from "./pastPapers";
 import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
 import { ocrFsmq } from "./paperArchives/ocrFsmq";
@@ -200,7 +201,10 @@ export function getExactPastPapers(
   const key = `${level}/${subjectSlug}/${boardCode}`;
   const base = mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]));
   const verified = (verifiedLegacyDocuments as Readonly<Record<string, PastPaper[]>>)[key];
-  const archive = fillVerifiedPaperAttachments(key, addVerifiedTimings(key, mergeVerifiedLegacyDocuments(base, verified)));
+  const officialLegacy = mergeVerifiedLegacyDocuments(base, verified);
+  const fullKey = level === "as-level" && isPearsonModularMathArchive(key) ? `a-level/${subjectSlug}/${boardCode}` : undefined;
+  const fullFallback = fullKey ? mergePaperArchives(pastPapers[fullKey], ...supplements.map((catalog) => catalog[fullKey])) : undefined;
+  const archive = fillVerifiedPaperAttachments(key, addVerifiedTimings(key, addPearsonModularMaths(key, officialLegacy, fullFallback)));
   if (archive && level === "as-level" && boardCode === "aqa" && withdrawnAqaAS.has(subjectSlug)) {
     archive.archiveNote = "AQA withdrew this AS qualification in 2021. No public question-paper PDFs were verified for it. The separate A Level archive is linked below.";
   }

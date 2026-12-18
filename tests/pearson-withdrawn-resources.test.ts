@@ -23,3 +23,20 @@ test("verified withdrawn Pearson resources resolve only to their exact subjects"
   assert.match(exam.label,/9846\/01$/);
   assert.ok(!getArchiveResourceEntry("aea","mathematics")?.resources.some(r=>r.href===exam.href));
 });
+
+test("the corroborated Pre-U resources use exact Cambridge subject pages", async () => {
+  const { default: resources } = await import("../src/lib/paperArchives/addons/verified-cambridge-withdrawn-pre-u.json");
+  const entries = Object.entries(resources);
+  assert.equal(entries.length,10);
+  assert.equal(entries.reduce((n,[,rows])=>n+rows.length,0),14);
+  for (const [key,rows] of entries) {
+    const [category,slug]=key.split("/");
+    assert.equal(category,"pre-u");
+    const archived=getArchiveResourceEntry(category,slug);
+    assert.ok(archived,key);
+    for (const row of rows) {
+      assert.match(row.href,/^https:\/\/www\.cambridgeinternational\.org\/Images\//i);
+      assert.equal(archived.resources.filter(item=>item.href===row.href).length,1);
+    }
+  }
+});

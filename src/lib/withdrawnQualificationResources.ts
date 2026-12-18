@@ -3,6 +3,7 @@ import verifiedArchiveBatch from "./paperArchives/addons/verified-withdrawn-arch
 import verifiedPaperCompanions from "./paperArchives/addons/verified-withdrawn-paper-companions.json";
 import pearsonWithdrawnGcse from "./paperArchives/addons/verified-pearson-withdrawn-gcse.json";
 import pearsonWithdrawnAea from "./paperArchives/addons/verified-pearson-withdrawn-aea.json";
+import cambridgeWithdrawnPreU from "./paperArchives/addons/verified-cambridge-withdrawn-pre-u.json";
 import { archivedQualifications, qualificationArchivePath } from "./qualificationArchive";
 import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
 import { withdrawalCollections, type ArchiveResource, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
@@ -45,9 +46,10 @@ const index = new Map(archiveResourceCollections.map(group => [
   group.id, { group, subjects: new Map(group.records.map(record => [archiveSubjectKey(record), record])) },
 ]));
 
-const verifiedPearsonResources: Readonly<Record<string,readonly ArchiveResource[]>> = {
+const newlyVerifiedPublisherResources: Readonly<Record<string,readonly ArchiveResource[]>> = {
   ...pearsonWithdrawnGcse,
   ...pearsonWithdrawnAea,
+  ...cambridgeWithdrawnPreU,
 };
 
 export function getArchiveResourceEntry(category: string, subject: string) {
@@ -63,7 +65,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...recoveredWithdrawnDocuments(category, subject, code),
     ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : []),
     ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
-    ...(verifiedPearsonResources[key] ?? [])];
+    ...(newlyVerifiedPublisherResources[key] ?? [])];
   const seen = new Set<string>();
   const hosted = category === "14-19-diploma" || category === "principal-learning"
     ? (hostedOfqualDocuments as Readonly<Record<string, string>>)[subject]
