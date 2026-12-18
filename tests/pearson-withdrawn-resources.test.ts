@@ -60,3 +60,20 @@ test("Pearson Diploma materials go only under their verified pathways and named 
   }
   assert.equal(pdfs.size,739);
 });
+
+test("Pearson withdrawn GCE links stay inside the exact England archive subject",async()=>{
+  const { default: data } = await import("../src/lib/paperArchives/addons/verified-pearson-withdrawn-a-level.json");
+  const unique=new Set<string>();
+  for (const [path,rows] of Object.entries(data)) {
+    const [category,subject]=path.split("/");
+    const entry=getArchiveResourceEntry(category,subject);
+    assert.ok(entry,path);
+    for (const doc of rows){
+      assert.match(doc.href,/^https:\/\/qualifications\.pearson\.com\/content\/dam\/pdf\//);
+      assert.equal(entry.resources.filter(item=>item.href===doc.href).length,1,doc.href);
+      unique.add(doc.href);
+    }
+  }
+  assert.equal(Object.keys(data).length,10);
+  assert.equal(unique.size,1619);
+});

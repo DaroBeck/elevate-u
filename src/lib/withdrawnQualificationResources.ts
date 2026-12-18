@@ -3,6 +3,7 @@ import verifiedArchiveBatch from "./paperArchives/addons/verified-withdrawn-arch
 import verifiedPaperCompanions from "./paperArchives/addons/verified-withdrawn-paper-companions.json";
 import pearsonWithdrawnGcse from "./paperArchives/addons/verified-pearson-withdrawn-gcse.json";
 import pearsonWithdrawnAea from "./paperArchives/addons/verified-pearson-withdrawn-aea.json";
+import pearsonWithdrawnGce from "./paperArchives/addons/verified-pearson-withdrawn-a-level.json";
 import pearsonWithdrawnDiploma from "./paperArchives/addons/verified-pearson-withdrawn-diploma.json";
 import pearsonPrincipalLearning from "./paperArchives/addons/verified-pearson-withdrawn-principal-learning.json";
 import cambridgeWithdrawnPreU from "./paperArchives/addons/verified-cambridge-withdrawn-pre-u.json";
@@ -51,6 +52,7 @@ const index = new Map(archiveResourceCollections.map(group => [
 const newlyVerifiedPublisherResources: Readonly<Record<string,readonly ArchiveResource[]>> = {
   ...pearsonWithdrawnGcse,
   ...pearsonWithdrawnAea,
+  ...pearsonWithdrawnGce,
   ...pearsonWithdrawnDiploma,
   ...pearsonPrincipalLearning,
   ...cambridgeWithdrawnPreU,

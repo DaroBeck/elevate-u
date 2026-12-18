@@ -71,6 +71,7 @@ import aqaBiologyLegacySpecial from "./paperArchives/addons/aqa-biology-legacy-s
 import verifiedLegacyDocuments from "./paperArchives/addons/free-exam-papers-legacy-papers.json";
 import pearsonGcseLegacyMaths from "./paperArchives/addons/pearson-gcse-legacy-maths.json";
 import { mergeVerifiedLegacyDocuments } from "./paperArchives/mergeLegacyDocuments";
+import { addPearsonLegacySubject, hasPearsonLegacySubject } from "./paperArchives/pearsonLegacySubject";
 import { addPearsonModularMaths, isPearsonModularMathArchive } from "./paperArchives/pearsonModularMaths";
 import { pastPaperKey, type PastPaper, type SubjectPastPapers } from "./pastPapers";
 import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
@@ -222,7 +223,13 @@ export function getExactPastPapers(
     source: { label: "Official qualification resources", url: added.source },
     archiveNote: "No public exam papers are linked here yet. See the official qualification resources for released materials or specimen assessments.",
   };
-  return tagPaperQualification(archive, level) ?? (level === "ib" ? getIbAssessmentGuide(subjectSlug, boardCode) : undefined);
+  const subjectLegacyFullKey = level === "as-level" && hasPearsonLegacySubject(key)
+    ? `a-level/${subjectSlug}/${boardCode}` : undefined;
+  const subjectLegacyFull = subjectLegacyFullKey
+    ? mergePaperArchives(pastPapers[subjectLegacyFullKey], ...supplements.map(catalog => catalog[subjectLegacyFullKey]))
+    : undefined;
+  const withLegacySubject = addPearsonLegacySubject(key, archive, subjectLegacyFull);
+  return tagPaperQualification(withLegacySubject, level) ?? (level === "ib" ? getIbAssessmentGuide(subjectSlug, boardCode) : undefined);
 }
 
 export function getPastPapers(level: string, subjectSlug: string, boardCode: string): SubjectPastPapers | undefined {
