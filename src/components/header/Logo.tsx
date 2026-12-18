@@ -7,7 +7,7 @@ import { useSiteTheme } from "@/components/layout/ThemePicker";
 const marks = {
   dark: "/branding/logo.png",
   light: "/branding/logo-light.png",
-  cozy: "/branding/logo-cozy.png",
+  cozy: "/branding/logo-forest.png",
 };
 
 export function BrandMark({ compact = false }: { compact?: boolean }) {
