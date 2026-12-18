@@ -7,7 +7,7 @@ import { paperAttemptKey } from "@/lib/paperChecklist";
 
 const changed="elevateu:exact-resume";
 const key=()=>scopedStudyKey("eu-exact-resume:v1"); // Outside the account sync namespace, including for guests.
-function read(){try{return localStorage.getItem(key());}catch{return;}}
+function read(): string | null {try{return localStorage.getItem(key());}catch{return null;}}
 function subscribe(cb:()=>void){
   const events=[changed,studyScopeChanged,"storage"];
   events.forEach(x=>window.addEventListener(x,cb));
