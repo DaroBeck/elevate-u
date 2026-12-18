@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import data from "../src/lib/paperArchives/addons/nls-scottish-exam-index.json";
+import type { ArchiveResource } from "../src/lib/withdrawnQualificationCatalogue";
 import {
   archiveDirectoryEntries, getArchiveResourceEntry, isArchiveQuestionPaper, isExamMaterial,
 } from "../src/lib/withdrawnQualificationResources";
 
 test("original NLS page references point to indexed PDF volumes and exact in-range pages", () => {
-  const volumes = data.volumes as Record<string, [number, string, number]>;
-  const subjects = data.subjects as Record<string, Record<string, [string, number, string, 0 | 1][]>>;
+  const volumes = data.volumes as unknown as Record<string, [number, string, number]>;
+  const subjects = data.subjects as unknown as Record<string, Record<string, [string, number, string, 0 | 1][]>>;
   assert.ok(Object.keys(volumes).length >= 55);
   for (const [year, url, pages] of Object.values(volumes)) {
     assert.ok(year >= 1888 && year <= 1963);
@@ -28,7 +29,7 @@ test("original NLS page references point to indexed PDF volumes and exact in-ran
         const [year, href, pages] = volumes[id];
         assert.ok(page >= 1 && page <= pages);
         assert.ok(heading.trim());
-        const resource = entry.resources[index];
+        const resource: ArchiveResource = entry.resources[index];
         assert.match(resource.label, new RegExp(`^${year} `));
         assert.equal(isExamMaterial(resource), true);
         assert.equal(isArchiveQuestionPaper(resource), type === 0);

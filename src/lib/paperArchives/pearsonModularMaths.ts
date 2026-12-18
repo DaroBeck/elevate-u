@@ -187,7 +187,7 @@ export function isPearsonModularMathArchive(key: string): boolean {
 }
 
 const byFullCourse = new Map<string, PastPaper[]>();
-for (const [year, month, unit, part, questionPaper, markScheme, examinerReport, durationMinutes, maxMarks] of sourceRows as VerifiedRow[]) {
+for (const [year, month, unit, part, questionPaper, markScheme, examinerReport, durationMinutes, maxMarks] of sourceRows as unknown as readonly VerifiedRow[]) {
   const [group, label, level, family] = unitNames[unit];
   const row: PastPaper = {
     year,
