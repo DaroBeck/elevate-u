@@ -6,7 +6,7 @@ import { bookmarksHref, libraryHref, mistakeBankHref } from "@/lib/deskNavigatio
 import { ArrowUpRight } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { DAY, mistakeIsDue, type Mistake } from "@/lib/studyWorkspace";
-import { addStudyMistake, removeStudyMistake, reviewStudyMistake, useStudy } from "./studyStorage";
+import { addStudyMistake, removeStudyMistakes, reviewStudyMistake, useStudy } from "./studyStorage";
 
 import { pilotReviewHref } from "@/lib/mistakeReview";
 import { cleanRetryHref } from "@/lib/cleanRetry";
@@ -114,7 +114,7 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
             return <li key={row.key} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="break-all font-semibold">{row.title}</h3>
-                <span className="text-xs font-medium text-secondary">{isBookmarks ? (m ? "Also in Mistake Bank" : "Bookmarked") : <>{views.find(([id]) => id === row.state)?.[1]}{next ? " · Review " + next : m && row.state !== "mastered" ? " · Due now" : ""}</>}</span>
+                <span className="text-xs font-medium text-secondary">{isBookmarks ? (m ? "Also in Mistake Bank" : row.suggestedByScore ? "Suggested in Mistake Bank" : "Bookmarked") : !m && row.suggestedByScore ? "Suggested from your saved mark" : <>{views.find(([id]) => id === row.state)?.[1]}{next ? " · Review " + next : m && row.state !== "mastered" ? " · Due now" : ""}</>}</span>
               </div>
               {(row.subject || m?.question) && <p className="mt-1 text-sm text-secondary">{[row.subject, m?.question && "Question " + m.question].filter(Boolean).join(" · ")}</p>}
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
@@ -128,7 +128,13 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
                 </>}
                 {isBookmarks && !m && row.href && <button type="button" className="min-h-11 text-accent hover:underline" onClick={() => { const ok=addStudyMistake({title:row.title,subject:row.subject,href:row.href,question:"",notes:""},Date.now());setStatus(ok ? "Added to Mistake Bank. Your bookmark is still here." : "Couldn’t add this to Mistake Bank."); }}>Add to Mistake Bank</button>}
                 {isBookmarks && row.bookmark && <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(updateSavedQuestionRefs([row.bookmark!], false) ? "Bookmark removed." : "This browser couldn’t remove the bookmark.")}>Remove bookmark</button>}
-                {!isBookmarks && m && <button type="button" aria-label={"Remove retry for " + m.title} className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(row.mistakes.map(entry => removeStudyMistake(entry.id)).every(Boolean) ? "Retry removed." : "This browser couldn’t remove the retry.")}>Remove retry</button>}
+                {!isBookmarks && m && <button type="button" aria-label={`${row.suggestedByScore ? "Remove retry record" : "Remove retry"} for ${m.title}`}
+                  className="min-h-11 text-secondary hover:underline" onClick={() => {
+                    const ok = removeStudyMistakes(row.mistakes.map(entry => entry.id));
+                    setStatus(!ok ? "This browser couldn’t remove the retry." : row.suggestedByScore
+                      ? "Retry record removed. Mistake Bank still suggests this question because of your saved mark."
+                      : "Retry removed.");
+                  }}>{row.suggestedByScore ? "Remove retry record" : "Remove retry"}</button>}
               </div>
               {!isBookmarks && (row.score || m?.guidedReview || row.notes.length>0) && <details className="mt-2 border-t border-[var(--surface-border)] text-sm">
                 <summary className="flex min-h-11 cursor-pointer items-center text-secondary">Previous notes and marks</summary>

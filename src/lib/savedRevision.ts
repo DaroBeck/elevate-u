@@ -5,7 +5,7 @@ import { studyLink, type Mistake } from "./studyWorkspace";
 export type RevisionStatus = "saved" | "retry" | "retried" | "mastered";
 type Score = { awarded: number; max: number; at?: number };
 type Course = { path: string; label: string };
-type Row = { key: string; title: string; subject: string; href?: string; bookmark?: string; mistakes: Mistake[]; state: RevisionStatus; score?: Score; notes: string[] };
+type Row = { key: string; title: string; subject: string; href?: string; bookmark?: string; mistakes: Mistake[]; state: RevisionStatus; suggestedByScore?: true; score?: Score; notes: string[] };
 
 let routes: Map<string, Course> | undefined;
 function courseForId(id: string) {
@@ -53,7 +53,11 @@ export function buildSavedRevision(bookmarks: readonly string[], scores: Readonl
   }
   for (const id of bookmarks) bankRow(id).bookmark = id;
   for (const [id, score] of Object.entries(scores)) {
-    if (score.awarded < score.max && courseForId(id)) bankRow(id).state = "retry";
+    if (score.awarded < score.max && courseForId(id)) {
+      const row = bankRow(id);
+      row.state = "retry";
+      row.suggestedByScore = true;
+    }
   }
   for (const mistake of mistakes) {
     const item = exactBankItem(mistake.href);

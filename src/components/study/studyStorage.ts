@@ -127,7 +127,12 @@ export function appendStudyMistakeReason(id: string, input: string) {
 }
 
 export function removeStudyMistake(id: string) {
-  return change(s => ({ ...s, mistakes: s.mistakes.filter(m => m.id !== id) }));
+  return removeStudyMistakes([id]);
+}
+
+export function removeStudyMistakes(ids: readonly string[]) {
+  const removing = new Set(ids);
+  return change(s => ({ ...s, mistakes: s.mistakes.filter(m => !removing.has(m.id)) }));
 }
 
 export function saveGuidedMistakeMark(id: string, title: string, question: string, score: BankQuestionScore, previous?: BankQuestionScore) {
