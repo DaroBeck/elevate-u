@@ -62,7 +62,8 @@ test("only cleared Ofqual criteria resolve to site-hosted, attributed PDFs", () 
   const diploma = getArchiveResourceEntry("14-19-diploma", "engineering")!;
   const pathway = getArchiveResourceEntry("principal-learning", "engineering")!;
   const hosted = diploma.resources.find(r => r.href === "/archive-documents/ofqual-2011/engineering.pdf");
-  assert.ok(hosted?.attribution?.source.endsWith("11-10-17-criteria-diploma-in-engineering.pdf"));
+  if (!hosted?.attribution) assert.fail("hosted PDF needs the original publisher and licence");
+  assert.ok(hosted.attribution.source.endsWith("11-10-17-criteria-diploma-in-engineering.pdf"));
   assert.match(hosted.attribution.licence, /open-government-licence/);
   assert.ok(pathway.resources.some(r => r.href === hosted.href));
   assert.ok(pathway.resources.some(r => r.href.startsWith("https://qualifications.pearson.com") && isArchiveQuestionPaper(r)));
