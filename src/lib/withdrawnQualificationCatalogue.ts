@@ -1,0 +1,180 @@
+export type ArchiveResource = { label: string; href: string };
+export type WithdrawalRecord = {
+  title: string; code?: string; date?: string; detail?: string;
+  source?: string; resources?: readonly ArchiveResource[];
+};
+export type WithdrawalCollection = {
+  id: string; title: string; scope: string; summary: string;
+  sources: readonly ArchiveResource[]; records: readonly WithdrawalRecord[];
+};
+
+const cambridge = "https://www.cambridgeinternational.org";
+const ofqualSubjects = "https://www.gov.uk/government/publications/gcse-as-and-a-level-subjects-that-are-not-being-reformed/gcse-as-and-a-level-subjects-that-are-not-being-reformed";
+const preU = cambridge + "/programmes-and-qualifications/cambridge-advanced/cambridge-pre-u/";
+const earlyPreU = cambridge + "/Images/286070-cambridge-pre-u-newsletter-issue-29-february-2016.pdf#page=7";
+const preUTimetable = cambridge + "/Images/663782-syllabus-changes-uk-.pdf#page=34";
+const aeaResults = "https://www.jcq.org.uk/wp-content/uploads/sites/2/2026/01/JCQ-GCE-Results-2009.pdf#page=119";
+const ibSubjects = "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/all-dp-subjects-list-en.pdf#page=7";
+const scotland = "https://www.gov.scot/publications/oecd-independent-review-curriculum-excellence-2020-2021-initial-evidence-pack/pages/5/";
+const historical = "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/798047/Modular_Linear_GCSE_summary_final.pdf#page=5";
+const technical = "https://www.gov.uk/government/publications/origins-and-evolution-of-the-caslo-approach-in-england/origins-and-evolution-of-the-caslo-approach-in-england-chapter-3-genesis";
+const examPaperFinder = "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html";
+const pearsonAEA = "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/about/aea-qualifications.html";
+const aeaGeogWelsh = "https://www.wjec.co.uk/media/k0whqzmm/gce-advanced-summer-2009.pdf#page=5";
+const oldOcr = "https://meirezblobs.blob.core.windows.net/24531af7-670c-4181-6320-08d952a14600/admat03ju_e3946y.pdf#page=13";
+const preUSubjects: readonly [string, string][] = [
+  ["Art & Design","9837"], ["Art History","9799"], ["Biology","9790"],
+  ["Business & Management","9771"], ["Chemistry","9791"], ["Classical Greek","9787"],
+  ["Economics","9772"], ["French","9779"], ["Further Mathematics","9795"],
+  ["Geography","9768"], ["German","9780"], ["Global Perspectives (Short Course)","1340"],
+  ["Global Perspectives and Independent Research","9777"], ["History","9769"],
+  ["Italian","9783"], ["Latin","9788"], ["Literature in English","9765"], ["Mandarin Chinese","9778"],
+  ["Mathematics","9794"], ["Music","9800"], ["Philosophy & Theology","9774"], ["Physics","9792"],
+  ["Psychology","9773"], ["Russian","9782"], ["Spanish","9781"],
+];
+const oldPreUSubjects: readonly [string, string][] = [
+  ["Mandarin Chinese (Short Course)","1341"], ["French (Short Course)","1342"],
+  ["German (Short Course)","1343"], ["Spanish (Short Course)","1344"],
+  ["Russian (Short Course)","1345"], ["Italian (Short Course)","1346"],
+  ["Mathematics: Statistics with Pure Mathematics (Short Course)","1347"],
+  ["Further Mathematics (Short Course)","1348"], ["Drama & Theatre","9801"],
+];
+const preUEarlyResitCodes = new Set(["9787", "9783", "9788", "9773", "9782"]);
+const preUResources: Record<string, ArchiveResource[]> = {
+  "9794": [
+    {label:"2023–24 syllabus", href:cambridge + "/Images/576697-2023-2024-syllabus.pdf"},
+    {label:"2022 syllabus", href:cambridge + "/Images/557659-2022-syllabus.pdf"},
+    {label:"June 2022 Paper 1", href:cambridge + "/Images/565675-june-2022-question-paper-01.pdf"},
+  ],
+};
+
+const names = (titles: string[], detail?: string): WithdrawalRecord[] => titles.map(title => ({title, detail}));
+
+// Use dated awarding-body/regulator evidence. No entry for a new code with substantially
+// the same subject, a regional withdrawal only, an upcoming final sitting or BTECs.
+export const withdrawalCollections: readonly WithdrawalCollection[] = [
+  {
+    id:"pre-u", title:"Cambridge Pre-U", scope:"Level 3 · Cambridge International",
+    summary:"Withdrawn in full. Most subjects last ran for new candidates in June 2023 and offered a final resit in June 2024. Some courses ended earlier.",
+    sources:[{label:"Cambridge withdrawal and subject list",href:preU},{label:"Final exam and resit schedule",href:preUTimetable},{label:"Earlier withdrawals",href:earlyPreU}],
+    records:[
+      {title:"Cambridge Pre-U Diploma",code:"PREU",resources:[{label:"Diploma syllabus",href:cambridge + "/images/184237-cambridge-pre-u-diploma-syllabus.pdf"}]},
+      ...preUSubjects.map(([title,code]) => ({
+        title,code,date:preUEarlyResitCodes.has(code) ? "June 2023 final resit" : "June 2024 final resit",
+        resources:preUResources[code],
+      })),
+      ...oldPreUSubjects.map(([title,code]) => ({title,code,date:"June 2018",source:earlyPreU})),
+      {title:"Classical Heritage",code:"9786",date:"June 2015",source:cambridge+"/images/164736-syllabus-changes-2014-including-cambridge-pre-u-.pdf#page=99"},
+      {title:"Comparative Government and Politics",code:"9770",source:cambridge+"/images/164736-syllabus-changes-2014-including-cambridge-pre-u-.pdf#page=99"},
+      {title:"Sports Science",code:"9793",date:"June 2015",source:cambridge+"/images/164736-syllabus-changes-2014-including-cambridge-pre-u-.pdf#page=53"},
+    ],
+  },
+  {
+    id:"aea",title:"Advanced Extension Awards (AEA)",scope:"Level 3 · UK",
+    summary:"Non-mathematics awards from the former AEA suite. Pearson Edexcel AEA Mathematics (9811) still has scheduled exams and remains in the current catalogue.",
+    sources:[{label:"Pearson statement on withdrawal",href:pearsonAEA},{label:"JCQ 2009 results",href:aeaResults},{label:"WJEC 2009 results",href:aeaGeogWelsh}],
+    records:[
+      ...names(["Biology","Business","Chemistry","Classical Subjects","Critical Thinking","Economics","English","French","Geography","German","History","Irish","Physics","Psychology","Religious Studies","Spanish"]).map(record => ({...record,date:"June 2009"})),
+      ...["Welsh (First Language)","Welsh (Second Language)"].map(title=>({title,date:"June 2009",source:aeaGeogWelsh})),
+    ],
+  },
+  {
+    id:"gcse-england",title:"Withdrawn GCSE subjects in England",scope:"Levels 1–2 · England",
+    summary:"Subjects or distinct awards that were not reformed as GCSEs in England. The same subject may still exist as a different qualification or in another country.",
+    sources:[{label:"Ofqual subject withdrawal list",href:ofqualSubjects}],
+    records:names([
+      "Additional Science","Further Additional Science","Additional Applied Science","Applications of Mathematics","Applied Business","Applied ICT","Applied Science",
+      "Business and Communication Systems","Business Communications","Business Studies and Economics","Catering","Design and Technology: Food Technology","Digital Communication",
+      "Environmental Science","Environmental and Land-based Science","Expressive Arts","General Studies","Health and Social Care","Home Economics: Child Development",
+      "Home Economics: Food and Nutrition","Home Economics: Textiles","Hospitality","Human Health and Physiology","Humanities","Information and Communication Technology","Law",
+      "Leisure and Tourism","Manufacturing","Performing Arts",
+    ]),
+  },
+  {
+    id:"gce-england",title:"Withdrawn AS and A Level subjects in England",scope:"Level 3 · England",
+    summary:"Subjects not reformed as AS or A levels in England. Alternatives and offerings outside England aren’t marked withdrawn by this list.",
+    sources:[{label:"Ofqual subject withdrawal list",href:ofqualSubjects}],
+    records:[
+      ...names([
+        "Anthropology","Applied Art and Design","Applied Business","Applied ICT","Applied Science","Citizenship Studies","Communication and Culture",
+        "Creative Writing","Critical Thinking","Economics and Business","Engineering","General Studies","Health and Social Care","Home Economics: Food, Nutrition and Health",
+        "Human Biology","Humanities","Information and Communication Technology","Leisure Studies","Media: Communication and Production","Performance Studies","Performing Arts",
+        "Pure Mathematics","Science in Society","Travel and Tourism","World Development",
+      ],"AS and A Level"),
+      ...names(["Quantitative Methods","Science","Use of Mathematics"],"AS Level only"),
+    ],
+  },
+  {
+    id:"historical-uk",title:"Historical UK school qualifications",scope:"UK · Levels vary",
+    summary:"Separate awards from earlier qualification systems. UK domestic GCE O Levels are not the same as Cambridge International O Levels still offered today.",
+    sources:[{label:"Ofqual history of GCSE reform",href:historical},{label:"Scottish Government qualification timeline",href:scotland},{label:"Ofqual vocational qualification history",href:technical}],
+    records:[
+      {title:"Certificate of Secondary Education (CSE)",date:"GCSE replacement began in 1988",source:historical},
+      {title:"UK domestic GCE Ordinary Level (O Level)",date:"GCSE replacement began in 1988",source:historical},
+      {title:"Scottish Standard Grade",date:"2013",source:scotland},
+      ...["Scottish Access 1","Scottish Access 2","Scottish Access 3","Scottish Intermediate 1","Scottish Intermediate 2"].map(title=>({title,date:"2015 final certification",source:scotland})),
+      {title:"General National Vocational Qualification (GNVQ)",source:technical},
+      {title:"Advanced Vocational Certificate of Education (AVCE)",source:technical},
+      {title:"14–19 Diploma (Foundation, Higher and Advanced)",source:"https://www.gov.uk/government/consultations/withdrawing-principal-learning-and-diploma-rules",resources:[{label:"Pearson past-paper finder",href:examPaperFinder}]},
+      {title:"Principal Learning",source:"https://www.gov.uk/government/consultations/withdrawing-principal-learning-and-diploma-rules",resources:[{label:"Pearson past-paper finder",href:examPaperFinder}]},
+      {title:"O&C Additional Mathematics",code:"8645",source:oldOcr},
+      {title:"MEI Additional Mathematics",code:"8647",source:oldOcr},
+    ],
+  },
+  {
+    id:"cambridge-international",title:"Withdrawn Cambridge International subjects",scope:"IGCSE · O Level",
+    summary:"Entries where the assessed subject or distinct qualification ended, rather than a routine specification update.",
+    sources:[{label:"Cambridge International syllabus changes",href:cambridge+"/Images/663781-syllabus-changes-international-.pdf#page=8"}],
+    records:[
+      {title:"IGCSE First Language English (US)",code:"0524",date:"June 2026",resources:[{label:"Official past papers",href:cambridge+"/programmes-and-qualifications/cambridge-igcse-english-first-language-us-0524/past-papers/"}]},
+      {title:"IGCSE Physical Science",code:"0652",date:"November 2026",resources:[{label:"Official past papers",href:cambridge+"/programmes-and-qualifications/cambridge-igcse-physical-science-0652/past-papers/"}]},
+      {title:"O Level Geography (Southern Africa)",code:"2223",date:"November 2014",source:cambridge+"/images/164736-syllabus-changes-2014-including-cambridge-pre-u-.pdf#page=83"},
+      {title:"O Level History (Central and Southern Africa)",code:"2160",date:"November 2014",source:cambridge+"/images/164736-syllabus-changes-2014-including-cambridge-pre-u-.pdf#page=84"},
+    ],
+  },
+  {
+    id:"ib-diploma",title:"Withdrawn IB Diploma Programme subjects",scope:"IB Diploma Programme",
+    summary:"Separate subjects on the IB discontinued list. An updated syllabus or straight rename of an otherwise continuing subject is not included.",
+    sources:[{label:"IB official discontinued subjects",href:ibSubjects}],
+    records:[
+      ["World Arts and Cultures","108714","2026","SL"],
+      ["Classical Greek and Roman Studies","100128","2025","SL"],
+      ["Modern History of Kazakhstan","158712","2025","SL"],
+      ["Political Thought","100462","2023","SL"],
+      ["Information Technology in a Global Society (ITGS)","100300","2023","SL / HL"],
+      ["Mathematical Studies","100385","2020","SL"],
+      ["Mathematics (former DP subject)","100386","2020","SL / HL"],
+      ["Further Mathematics","100218","2020","SL / HL"],
+      ["Chile and Pacific Basin","100117","2019","SL"],
+      ["Science, Technology and Society (Food Science and Technology)","158711","2017","SL"],
+      ["World Politics","100615","2016","SL"],
+      ["Peace and Conflict Studies","100442","2016","SL"],
+      ["Human Rights","100265","2016","SL"],
+      ["Chinese Studies","100125","2014","SL"],
+      ["Electronics","100171","2013","SL"],
+    ].map(([title,code,date,detail])=>({title,code,date,detail})),
+  },
+  {
+    id:"ap",title:"Withdrawn Advanced Placement courses",scope:"AP · College Board",
+    summary:"Retired AP courses, not updated versions of exams that students can still take.",
+    sources:[
+      {label:"College Board historical AP exam guide",href:"https://secure-media.collegeboard.org/digitalServices/pdf/ap/interpretive-guide-summary-ap-examination-scores-systems-consortiums.pdf#page=6"},
+      {label:"College Board 2009 withdrawals",href:"https://secure-media.collegeboard.org/digitalServices/public/pdf/ap/rtn/Ap-Report-to-the-Nation-SubjectMasterReport.pdf#page=3"},
+    ],
+    records:[
+      {title:"AP Physics B",date:"May 2014",detail:"Superseded by two distinct courses: AP Physics 1 and AP Physics 2.",resources:[{label:"2014 exam commentary",href:"https://secure-media.collegeboard.org/digitalServices/pdf/ap/apcentral/ap14-physics-b-qa.pdf"}]},
+      {title:"AP Computer Science AB",date:"May 2009",resources:[{label:"2009 free-response questions",href:"https://secure-media.collegeboard.org/apc/ap09_frq_computer_science_ab.pdf"}]},
+      {title:"AP French Literature",date:"May 2009"},
+      {title:"AP Latin Literature",date:"May 2009",resources:[{label:"2009 free-response questions",href:"https://secure-media.collegeboard.org/apc/ap09_frq_latin_literature.pdf"}]},
+    ],
+  },
+];
+
+export function archiveSearchTerms(input: string): string[] {
+  return input.toLowerCase().normalize("NFKD").replace(/\p{Mark}/gu, "").split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+export function matchesArchiveQuery(input: string, fields: readonly (string | undefined)[]): boolean {
+  const haystack = archiveSearchTerms(fields.filter(Boolean).join(" ")).join(" ");
+  return archiveSearchTerms(input).every(term => haystack.includes(term));
+}
