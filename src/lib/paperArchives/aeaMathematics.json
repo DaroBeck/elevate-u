@@ -7,7 +7,7 @@
     "label": "Pearson legacy AEA exam materials",
     "url": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html?Qualification-Family=Advanced-Extension-Award&Specification-Code=Pearson-UK%3ASpecification-Code%2F9801"
   },
-  "archiveNote": "Current papers use 9811; older papers use 9801 and appear under Legacy. The October 2020 paper retains the original June date on its cover. Pearson has not publicly released the June 2026 question paper.",
+  "archiveNote": "Current papers use 9811; older papers use 9801 and appear under Legacy. Pearson publishes some early legacy files as Word documents. The October 2020 paper retains the original June date on its cover. Pearson has not publicly released the June 2026 question paper.",
   "papers": [
     {
       "year": 2025,
@@ -544,6 +544,20 @@
       ]
     },
     {
+      "year": 2007,
+      "session": "June 2007",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/AEA_Mathematics_Paper_June_2007.doc",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/320260_AEA_Mathematics_Paper_June_2007_mark_scheme.doc",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/314473_9801_AEA_Mathematics_rep_20070809.pdf",
+      "markSchemeLabel": "Mark scheme (Word)"
+    },
+    {
       "year": 2006,
       "session": "June 2006",
       "kind": "past",
@@ -556,6 +570,60 @@
       "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/272499_9801_GCE_Mathematics_rep_20060803.pdf",
       "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/320261_AEA_Mathematices_Mark_Scheme_2006.pdf",
       "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/AEA_Mathematics_Paper_June_2006.pdf"
+    },
+    {
+      "year": 2005,
+      "session": "June 2005",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/AEA_Mathematics_July_2005.doc",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/320262_AEA_Mathematics_Mark_Scheme_July_2005.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/232902_Summer_Report_2005_Maths.pdf"
+    },
+    {
+      "year": 2004,
+      "session": "June 2004",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/AEA_Mathematics_June_2004.doc",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/320263_AEA_Mathematics_Mark_Scheme_June_2004.doc",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/320266_Subject_Report_June_2004.pdf",
+      "markSchemeLabel": "Mark scheme (Word)"
+    },
+    {
+      "year": 2003,
+      "session": "June 2003",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/AEA_Mathematics_June_2003.doc",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/320264_AEA_Mathematics_Mark_Scheme_June_2003.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/319760_AEA_Maths_Subject_Examiners_Report_Jun_03.pdf"
+    },
+    {
+      "year": 2002,
+      "session": "June 2002",
+      "kind": "past",
+      "group": "Paper 1",
+      "title": "Paper 1 · Mathematics",
+      "code": "9801/01",
+      "maxMarks": 100,
+      "durationMinutes": 180,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/AEA_Mathematics_June_2002.doc",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/320265_AEA_Mathematics_Mark_Scheme_June_2002.doc",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/Advanced%20Extension%20Award/Mathematics/2013/Exam%20materials/320267_Subject_Report_June_2002.doc",
+      "markSchemeLabel": "Mark scheme (Word)"
     },
     {
       "year": 2019,

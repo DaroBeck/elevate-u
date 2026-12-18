@@ -1,5 +1,6 @@
 import hostedOfqualDocuments from "./paperArchives/addons/hosted-ofqual-archive.json";
 import verifiedArchiveBatch from "./paperArchives/addons/verified-withdrawn-archive-batch.json";
+import verifiedPaperCompanions from "./paperArchives/addons/verified-withdrawn-paper-companions.json";
 import { archivedQualifications, qualificationArchivePath } from "./qualificationArchive";
 import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
 import { withdrawalCollections, type ArchiveResource, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
@@ -51,7 +52,8 @@ export function getArchiveResourceEntry(category: string, subject: string) {
   const resources = [...(record.resources ?? []), ...(additionalArchiveResources[key] ?? []),
     ...(code && additionalArchiveResources[`${category}/${code}`] || []),
     ...recoveredWithdrawnDocuments(category, subject, code),
-    ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : [])];
+    ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : []),
+    ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? [])];
   const seen = new Set<string>();
   const hosted = category === "14-19-diploma" || category === "principal-learning"
     ? (hostedOfqualDocuments as Readonly<Record<string, string>>)[subject]
