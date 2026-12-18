@@ -69,6 +69,7 @@ import eduqasGcseCatalog from "./paperArchives/gcse/eduqas.json";
 import aqaPhysicsLegacySpecimens from "./paperArchives/addons/aqa-physics-legacy-verified.json";
 import aqaBiologyLegacySpecial from "./paperArchives/addons/aqa-biology-legacy-special.json";
 import verifiedLegacyDocuments from "./paperArchives/addons/free-exam-papers-legacy-papers.json";
+import pearsonGcseLegacyMaths from "./paperArchives/addons/pearson-gcse-legacy-maths.json";
 import { mergeVerifiedLegacyDocuments } from "./paperArchives/mergeLegacyDocuments";
 import { addPearsonModularMaths, isPearsonModularMathArchive } from "./paperArchives/pearsonModularMaths";
 import { pastPaperKey, type PastPaper, type SubjectPastPapers } from "./pastPapers";
@@ -200,7 +201,10 @@ export function getExactPastPapers(
 ): SubjectPastPapers | undefined {
   const key = `${level}/${subjectSlug}/${boardCode}`;
   const base = mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]));
-  const verified = (verifiedLegacyDocuments as Readonly<Record<string, PastPaper[]>>)[key];
+  const legacyDocuments = (verifiedLegacyDocuments as Readonly<Record<string, PastPaper[]>>)[key];
+  const verified = key === "gcse/mathematics/edexcel"
+    ? [...(legacyDocuments ?? []), ...pearsonGcseLegacyMaths]
+    : legacyDocuments;
   const officialLegacy = mergeVerifiedLegacyDocuments(base, verified);
   const fullKey = level === "as-level" && isPearsonModularMathArchive(key) ? `a-level/${subjectSlug}/${boardCode}` : undefined;
   const fullFallback = fullKey ? mergePaperArchives(pastPapers[fullKey], ...supplements.map((catalog) => catalog[fullKey])) : undefined;

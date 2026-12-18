@@ -40,3 +40,23 @@ test("the corroborated Pre-U resources use exact Cambridge subject pages", async
     }
   }
 });
+
+test("Pearson Diploma materials go only under their verified pathways and named Principal Learning pages", async () => {
+  const { default: diplomas }=await import("../src/lib/paperArchives/addons/verified-pearson-withdrawn-diploma.json");
+  const { default: principals }=await import("../src/lib/paperArchives/addons/verified-pearson-withdrawn-principal-learning.json");
+  const all=[...Object.entries(diplomas),...Object.entries(principals)];
+  assert.equal(all.length,15);
+  const pdfs=new Set<string>();
+  for (const [route,rows] of all) {
+    const [category,subject]=route.split("/");
+    assert.ok(["14-19-diploma","principal-learning"].includes(category));
+    const entry=getArchiveResourceEntry(category,subject);
+    assert.ok(entry,route);
+    for (const r of rows) {
+      assert.match(r.href,/^https:\/\/qualifications\.pearson\.com\/content\/dam\/pdf\//);
+      assert.equal(entry.resources.filter(o=>o.href===r.href).length,1);
+      pdfs.add(r.href);
+    }
+  }
+  assert.equal(pdfs.size,739);
+});
