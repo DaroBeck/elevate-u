@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { ArrowRight, BookOpen, CalendarDays, Check, Clock, FlaskConical, GraduationCap, Grid2X2, Leaf, Library, NotebookPen, Pin, Plus, Ruler, Sparkles, Sprout, Sun, Trees, X } from "lucide-react";
@@ -19,7 +20,7 @@ function Dashboard({ look, subjects, onAdd }: { look: Look; subjects: Subject[];
   const remaining = extraSubjects.filter(course => !subjects.some(subject => subject.id === course.id));
   return <article className="look-preview" data-look={look.id} aria-labelledby={heading}>
     <header className="look-chrome">
-      <div className="look-logo"><GraduationCap size={20} aria-hidden="true"/> ElevateU</div>
+      <div className="look-logo">{look.id==="elevate-desk"?<Image src="/branding/logo.png" width={30} height={30} alt="" className="look-brand-image"/>:<GraduationCap size={20} aria-hidden="true"/>} ElevateU</div>
       <span className="look-view-title" id={heading}>{look.name}</span>
       <div className="look-chrome-tag">Theme preview</div>
     </header>
@@ -88,13 +89,13 @@ export function Lookbook({initial}: {initial:Look["id"]}) {
   function add(subject:Subject) {setSubjects(current=>current.some(s=>s.id===subject.id)?current:[...current,subject]);}
   return <div className="hub-lookbook">
     <header className="lookbook-header">
-      <div><p className="lookbook-kicker">ElevateU · Design preview</p><h1>Find the right feel.</h1><p>Eight looks, the same study tools. Try adding a sample subject or opening a day in the planner.</p></div>
+      <div><p className="lookbook-kicker">ElevateU · Design preview</p><h1>Find the right feel.</h1><p>Three new takes on your favourites. Try adding a sample subject or compare two looks side by side.</p></div>
       <a href="https://elevate-u-one.vercel.app/hub" className="lookbook-live">See the live Hub <ArrowRight size={16} aria-hidden="true"/></a>
     </header>
     <div className="lookbook-options" role="group" aria-label="Choose a theme">
       {looks.map((look,i)=><button type="button" className="lookbook-option" key={look.id} aria-pressed={choice===look.id} onClick={()=>select(look.id)}>
         <span className="lookbook-swatches" aria-hidden="true">{look.swatches.map(color=><i key={color} style={{backgroundColor:color}}/>)}</span>
-        <span><small>{String(i+1).padStart(2,"0")}</small> {look.name}</span>
+        <span><small>{String(i+1).padStart(2,"0")}</small> {look.name}{i>=8&&<em className="lookbook-new">New</em>}</span>
         {choice===look.id&&<Check size={16} aria-hidden="true"/>}
       </button>)}
     </div>

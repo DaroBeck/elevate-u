@@ -7,6 +7,9 @@ export const looks = [
   { id: "greenhouse", name: "The Greenhouse", place: "My subjects", action: "Add subject", planner: "This week", icon: "leaf", swatches: ["#e8f0e6","#2d6551","#deb788"], description: "Sage, terracotta and soft curves. Canopy and the Garden feel at home without taking over the Hub." },
   { id: "blueprint", name: "Blueprint Studio", place: "My projects", action: "Add a subject", planner: "Weekly schedule", icon: "ruler", swatches: ["#e8f3fc","#155778","#236e94"], description: "Graph paper, numbered course files and crisp edges. More design studio than school notebook." },
   { id: "common", name: "The Common Room", place: "My pinboard", action: "Pin a subject", planner: "This week", icon: "pin", swatches: ["#f7e8db","#315b67","#eaab9f"], description: "A soft retro pinboard with colourful cards. A playful option without points or rewards." },
+  { id: "elevate-desk", name: "The ElevateU Desk", place: "My desk", action: "Add to desk", planner: "This week", icon: "desk", swatches: ["#000030","#4b46d6","#ea8ca8","#dccdb2"], description: "The Study Desk’s folders, the Notebook’s ruled paper and the Library’s book spines, in ElevateU’s own colours." },
+  { id: "ring-binder", name: "The Ring Binder", place: "My binder", action: "Add a divider", planner: "Weekly planner", icon: "notebook", swatches: ["#eee9f6","#534171","#f1c5b9"], description: "A ring-bound planner with a lavender cover and coloured subject dividers. The most tactile of the new looks." },
+  { id: "study-shelf", name: "The Study Shelf", place: "My shelf", action: "Add to shelf", planner: "This week", icon: "library", swatches: ["#f5ede2","#4b505c","#857668"], description: "A quieter library: cream paper, slate labels and subjects lined up like slim books." },
 ] as const;
 export type Look = (typeof looks)[number];
 
