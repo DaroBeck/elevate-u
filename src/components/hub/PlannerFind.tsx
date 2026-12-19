@@ -3,7 +3,6 @@ import {useState} from "react";
 import {CalendarDays,Search} from "lucide-react";
 import {calendarSearch,validCalendarDate} from "@/lib/calendarEnhancements";
 import {dayAt,type PlannerEntry,type PlannerSubject} from "@/lib/studyPlanner";
-import {timetableStart} from "@/lib/examTimetable";
 import type {PlanExam} from "@/lib/realisticPlan";
 type Row={title:string;detail?:string;date:string;time?:string;entry?:PlannerEntry;exam?:PlanExam;id:string};
 export function PlannerFind({entries,exams,subjects,selected,today,onJump,onEdit,onExam}:{
@@ -16,8 +15,7 @@ export function PlannerFind({entries,exams,subjects,selected,today,onJump,onEdit
   const rows:Row[]=[
     ...entries.map(entry=>({id:"plan-"+entry.id,title:entry.title,date:entry.date,time:entry.time,
       detail:[subjectNames.get(entry.subjectKey??""),entry.status??"Planned",entry.resourceKind==="paper"?"Past paper":entry.resourceKind==="topic"?"Topic":entry.resourceKind==="cards"?"Flashcards":""].filter(Boolean).join(" · "),entry})),
-    ...exams.map(exam=>{const {time,published}=timetableStart(exam);return {id:"exam-"+exam.exam.id,title:exam.exam.title,date:exam.exam.date,time,
-      detail:published?"Exam · published UK start":"Exam",exam};}),
+    ...exams.map(exam=>({id:"exam-"+exam.exam.id,title:exam.exam.title,date:exam.exam.date,detail:exam.official?"Official exam date":"Exam",exam})),
   ];
   const found=calendarSearch(rows,query,today);
   return <div className="space-y-4">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ThemePicker } from "@/components/layout/ThemePicker";
 import dynamic from "next/dynamic";
 import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, FolderClosed, GraduationCap, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { resumeForCourse } from "@/lib/exactStudyResume";
 import { addToDeskLabel, libraryHref, bookmarksHref } from "@/lib/deskNavigation";
 import { useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
@@ -234,7 +234,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const stats = activityOverview(time, now);
   const weekStats: WeekStats = { ...stats, todayKey: dayKey(now) };
   const bestDay = current === "progress" ? bestRecordedStudyDay(time, now) : 0;
-  const subjects = Array.from(new Map([...workspace.subjects, ...accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path))].map(s => [s.path,s])).values());
+  const subjects = useMemo(()=>Array.from(new Map([...workspace.subjects, ...accountSubjects.filter(s => !workspace.subjects.some(p => p.path === s.path))].map(s => [s.path,s])).values()),[workspace.subjects,accountSubjects]);
   const paperProgress = useSubjectPaperProgress(subjects, current === "today" || current === "subjects");
   const availability = useCourseAvailability(subjects);
   const accountPinOptions = accountPin && availability[accountPin.path]?.defaultOptions;
@@ -266,7 +266,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   function toggleBusy() { setMessage(prefs.setBusy(!prefs.busy) ? "" : "Couldn’t save week settings in this browser."); }
   const due = workspace.mistakes.filter(m => mistakeIsDue(m, now)).length;
   const calendarExport = (current === "exams" || current === "plan") ? <HubCalendarExport
-    key={current} exams={runway} entries={entries} subjects={savedPlannerSubjects} today={today} initialScope={current === "exams" ? "exams" : "plan"} /> : undefined;
+    key={current} exams={runway} entries={entries} subjects={savedPlannerSubjects} today={today} initialScope="plan" onlyScope={current === "exams" ? "exams" : undefined} boardDatesOnly /> : undefined;
   const hour = new Date(now).getHours();
   const greeting = browserTime === undefined ? "Welcome back" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const plannedToday = entries.filter(entry => entry.date === today && entry.status !== "done" && entry.status !== "skipped").length;
@@ -435,7 +435,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} display={display} />}
           {(current === "plan" || current === "exams") && <PlanNavigation current={current} />}
-          {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} now={now} calendarExport={calendarExport} />}
+          {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} calendarExport={calendarExport} />}
           {current === "plan" && <StudyPlanner key={initialCoursePlan ?? initialDay ?? "plan"} userId={userId} subjects={plannerSubjects} savedSubjects={savedPlannerSubjects} exactSubjects={subjects} coursePlan={coursePlan} coursePlanningRunway={coursePlanningRunway} busy={prefs.busy} onToggleBusy={toggleBusy} pausedPaths={prefs.paused} runway={runway} calendarExport={calendarExport} examDates={runway.map(r=>r.exam.date)} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {(current === "saved" || current === "mistakes") && <><HHeading title={current === "saved" ? "Bookmarks" : "Mistake Bank"} description={current === "saved" ? "Questions you saved for later. A bookmark doesn’t schedule a retry." : "Revisit questions you got wrong or want to try again."} /><MistakeBank key={current + (initialReview ?? "all")} initialReview={current === "mistakes" ? initialReview : undefined} mode={current === "saved" ? "bookmarks" : "mistakes"} /></>}
           {current === "progress" && <><HHeading title="Progress" description="See your completed papers, saved scores and study time. Scores and study time stay on this browser." />

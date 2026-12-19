@@ -6,15 +6,15 @@ function uniqueBy<T>(rows:readonly T[], key:(row:T)=>string) {
   const seen=new Set<string>();
   return rows.filter(row=>{const id=key(row);if(seen.has(id))return false;seen.add(id);return true;});
 }
-export function exportHubCalendar({scope, exams, plan, subjects=[], today, localZone, now=new Date()}:{
+export function exportHubCalendar({scope, exams, plan, subjects=[], today, localZone,now=new Date(),boardDatesOnly=false}:{
   scope:CalendarScope; exams:readonly TimetableEntry[]; plan:readonly PlannerEntry[]; subjects?:readonly PlannerSubject[];
-  today:string; localZone:string; now?:Date;
+  today:string; localZone:string; now?:Date;boardDatesOnly?:boolean;
 }) {
-  // Runway entries have already been resolved against hidden rows, manual edits and optional selections.
-  const examRows=scope==="plan" ? [] : uniqueBy(exams.filter(row=>row.exam.date>=today),row=>row.exam.id);
+  // The caller resolves the displayed entries and their optional exam routes.
+  const examRows=scope==="plan" ? [] : uniqueBy(exams.filter(row=>boardDatesOnly ? Boolean(row.official&&row.official.date>=today) : row.exam.date>=today),row=>boardDatesOnly?row.official!.id:row.exam.id);
   const planRows=scope==="exams" ? [] : uniqueBy(plan.filter(row=>row.date>=today&&row.status!=="done"&&row.status!=="skipped"),row=>row.id);
   // Keep the folding and stable event UIDs of the existing Runway exporter.
-  const examLines=examRows.length ? exportExamCalendar(examRows,localZone,now).split("\r\n").slice(4,-2) : [];
+  const examLines=examRows.length ? exportExamCalendar(examRows,localZone,now,boardDatesOnly).split("\r\n").slice(4,-2) : [];
   let planCount=0, invalidPlanCount=0;
   const planLines=planRows.flatMap(entry=>{
     const start=instantInZone(entry.date,entry.time,localZone);

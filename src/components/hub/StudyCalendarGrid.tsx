@@ -4,7 +4,6 @@ import Link from "next/link";
 import {Bookmark, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock3, Copy, ListFilter, Plus, Search, Settings, Undo2, X} from "lucide-react";
 import {useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode} from "react";
 import type {PlanExam} from "@/lib/realisticPlan";
-import {timetableStart} from "@/lib/examTimetable";
 import {calendarDays,dayAt,type PlannerEntry,type PlannerSubject} from "@/lib/studyPlanner";
 import {asMinutes,atMinute,calendarViews,displayDays,layoutCalendarBlocks,moveCalendar,subjectCalendarColor,type CalendarBlock,type CalendarView,type PlannerColor} from "@/lib/plannerCalendar";
 import {matchesCalendarStatus,type CalendarStatus,type StudyCalendarPreferences} from "@/lib/calendarEnhancements";
@@ -99,7 +98,6 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
   const openBlocks=entries.filter(e=>week.includes(e.date)&&e.status!=="skipped");
   const minutes=openBlocks.reduce((n,e)=>n+e.duration,0);
   const done=openBlocks.filter(e=>e.status==="done").length;
-  const examStart=(entry:PlanExam)=>timetableStart(entry);
   const shown=(day:string):DisplayBlock[]=>[
     ...currentEntries.filter(e=>e.date===day).map(entry=>({...entry,entry,color:entry.color??subjectColors[entry.subjectKey??""]??subjectCalendarColor(entry.subjectKey??"")})),
     ...(showUsual?usual.filter(u=>u.date===day).map(item=>({id:item.id,title:item.title,date:item.date,time:item.start,duration:item.duration,color:item.color,usual:item})):[]),
@@ -204,7 +202,7 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
       </div>:view==="agenda"?<div className="planner-agenda" aria-label="Schedule">
         {dates.filter(day=>shown(day).length||activeExams.some(e=>e.exam.date===day)).map(day=><section key={day}><h3>{longDay(day)}</h3>
           {displayTimes(shown(day)).map(b=><button type="button" className="planner-agenda-item" data-color={b.color} key={b.id} id={b.entry?"plan-entry-"+b.entry.id:undefined} onClick={()=>b.entry?onEdit(b.entry):onUsual(b.usual?.templateId)}><span>{b.time}</span><strong>{b.title}</strong><span>{b.duration} min</span></button>)}
-          {activeExams.filter(e=>e.exam.date===day).map(e=><Link href="/hub?view=exams" key={e.exam.id} className="planner-agenda-item" data-color="rose"><span>{examStart(e).time??"Exam"}</span><strong>{e.exam.title}</strong><span>Exam</span></Link>)}
+          {activeExams.filter(e=>e.exam.date===day).map(e=><Link href="/hub?view=exams" key={e.exam.id} className="planner-agenda-item" data-color="rose"><span>{e.official?.session??"Exam"}</span><strong>{e.exam.title}</strong><span>Exam</span></Link>)}
         </section>)}
       </div>:<div ref={viewport} className="planner-timed-scroll" tabIndex={0} aria-label={calendarViews[view]+" hourly calendar, scroll for earlier and later times"}>
         <div className="planner-timed" style={{"--planner-days":dates.length,"--planner-hour":hourHeight+"px"} as React.CSSProperties}>
@@ -213,7 +211,7 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
             {dates.map(day=><div key={day} data-today={day===today} className="planner-date-cell">
               <button type="button" onClick={()=>openDay(day)} aria-label={"Open "+longDay(day)} aria-current={day===today?"date":undefined}><small>{label(day,{weekday:"short"})}</small><span>{Number(day.slice(-2))}</span></button>
               <button type="button" onClick={()=>onCreate(day)} className="planner-day-add" aria-label={"Add a block on "+longDay(day)}><Plus size={15} aria-hidden/></button>
-              {activeExams.filter(e=>e.exam.date===day).map(e=><Link className="planner-exam-tag" key={e.exam.id} href="/hub?view=exams" title={e.exam.title}>{examStart(e).time??"Exam"} · {e.exam.title}</Link>)}
+              {activeExams.filter(e=>e.exam.date===day).map(e=><Link className="planner-exam-tag" key={e.exam.id} href="/hub?view=exams" title={e.exam.title}>{e.official?.session??"Exam"} · {e.exam.title}</Link>)}
             </div>)}
           </div>
           <div className="planner-day-body" style={{height:hourHeight*24}}>

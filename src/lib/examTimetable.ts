@@ -50,21 +50,23 @@ export function foldLine(line: string) {
   return folded;
 }
 
-export function exportExamCalendar(entries: readonly TimetableEntry[], localZone: string, now = new Date()) {
+export function exportExamCalendar(entries: readonly TimetableEntry[], localZone: string, now = new Date(), boardDatesOnly = false) {
   const stamp = formatStamp(now);
   const events = entries.flatMap(entry => {
     const { exam } = entry;
     const { time, published } = timetableStart(entry);
-    const instant = time && instantInZone(exam.date, time, published ? "Europe/London" : localZone);
-    const summary = escapeText(exam.title);
-    const details = published
+    const useBoardDate=boardDatesOnly&&Boolean(entry.official);
+    const date=useBoardDate?entry.official!.date:exam.date;
+    const instant = !useBoardDate && time && instantInZone(date,time,published?"Europe/London":localZone);
+    const summary = escapeText(useBoardDate?entry.official!.title:exam.title);
+    const details = useBoardDate ? "Official board exam date. Check with your school or exam centre for your start time." : published
       ? `Published UK start: ${time}. Confirm the actual start with your school or exam centre.`
       : instant ? "Start time you entered in ElevateU." : "No confirmed start time. Check with your school or exam centre.";
     return [
       "BEGIN:VEVENT",
-      `UID:${exam.id}@elevate-u-one.vercel.app`,
+      `UID:${useBoardDate?entry.official!.id:exam.id}@elevate-u-one.vercel.app`,
       `DTSTAMP:${stamp}`,
-      instant ? `DTSTART:${formatStamp(instant)}` : `DTSTART;VALUE=DATE:${exam.date.replace(/-/g, "")}`,
+      instant ? `DTSTART:${formatStamp(instant)}` : `DTSTART;VALUE=DATE:${date.replace(/-/g, "")}`,
       `SUMMARY:${summary}`,
       `DESCRIPTION:${escapeText(details)}`,
       // These are timetable reminders, not busy blocks of unverified length.
