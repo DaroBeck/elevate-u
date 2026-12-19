@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import data from "../src/lib/paperArchives/addons/pearson-gcse-international-legacy.json";
 import { getExactPastPapers,getPastPapers } from "../src/lib/paperCatalog";
+import type { PastPaper } from "../src/lib/pastPapers";
 
 test("Pearson's early public papers are legacy and attach to the exact archived component",()=>{
   const links=new Set<string>();
@@ -12,7 +13,7 @@ test("Pearson's early public papers are legacy and attach to the exact archived 
     for(const row of rows){
       assert.equal(row.legacy,true);
       assert.ok(row.year<2020);
-      const match=exact.papers.filter(p=>p.session===row.session&&p.code===row.code);
+      const match: PastPaper[]=exact.papers.filter(p=>p.session===row.session&&p.code===row.code);
       assert.equal(match.length,1,`${path} ${row.session} ${row.code}`);
       if(!("questionPaper" in row))continue;
       assert.match(row.questionPaper,/^https:\/\/qualifications\.pearson\.com\/content\/dam\/pdf\//);

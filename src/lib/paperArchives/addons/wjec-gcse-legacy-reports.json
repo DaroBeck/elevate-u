@@ -1,0 +1,142 @@
+{
+  "gcse/art-and-design/wjec": {
+    "legacySource": {
+      "label": "WJEC legacy qualification and assessment resources",
+      "url": "https://www.wjec.co.uk/en/qualifications/art-and-design-gcse-legacy/"
+    },
+    "papers": [
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Examiner reports",
+        "title": "Portfolio examiner’s report",
+        "examinerReport": "https://www.wjec.co.uk/media/frojfmoq/wjec-gcse-art-and-design-report-s22.pdf",
+        "legacy": true
+      }
+    ]
+  },
+  "gcse/french/wjec": {
+    "legacySource": {
+      "label": "WJEC legacy qualification and assessment resources",
+      "url": "https://www.wjec.co.uk/en/qualifications/french-gcse-legacy/"
+    },
+    "papers": [
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 2",
+        "title": "Unit 2: Listening - Foundation",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3802-01.pdf",
+        "variant": "Foundation",
+        "legacy": true,
+        "extras": [
+          {
+            "label": "Resource",
+            "url": "https://pastpapers.download.wjec.co.uk/S18/S18-3800U20-1-Resource.mp3"
+          }
+        ],
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 4",
+        "title": "Unit 4: Writing - Higher",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3804-02.pdf",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-french10-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 3",
+        "title": "Unit 3: Reading - Higher",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3803-02.pdf",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-french9-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 3",
+        "title": "Unit 3: Reading - Foundation",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3803-01.pdf",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-french4-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 4",
+        "title": "Unit 4: Writing - Foundation",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3804-01.pdf",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-french5-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 2",
+        "title": "Unit 2: Listening - Higher",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3802-02.pdf",
+        "variant": "Higher",
+        "legacy": true,
+        "extras": [
+          {
+            "label": "Resource",
+            "url": "https://pastpapers.download.wjec.co.uk/S18/S18-3800UB0-1-Resource.mp3"
+          }
+        ],
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      }
+    ]
+  },
+  "gcse/english-literature/wjec": {
+    "legacySource": {
+      "label": "WJEC legacy qualification and assessment resources",
+      "url": "https://www.wjec.co.uk/en/qualifications/english-literature-gcse-legacy/"
+    },
+    "papers": [
+      {
+        "year": 2016,
+        "session": "June 2016",
+        "group": "Examiner reports",
+        "title": "Examiner’s report",
+        "examinerReport": "https://www.wjec.co.uk/media/umxhybjv/gcse-english-literature-examiners-report-june-2016.pdf",
+        "legacy": true
+      },
+      {
+        "year": 2016,
+        "session": "January 2016",
+        "group": "Examiner reports",
+        "title": "Examiner’s report",
+        "examinerReport": "https://www.wjec.co.uk/media/siemuxvh/gcse-english-literature-examiners-report-january-2016.pdf",
+        "legacy": true
+      }
+    ]
+  },
+  "gcse/music/wjec": {
+    "legacySource": {
+      "label": "WJEC legacy qualification and assessment resources",
+      "url": "https://www.wjec.co.uk/en/qualifications/music-gcse-legacy/"
+    },
+    "papers": [
+      {
+        "year": 2017,
+        "session": "June 2017",
+        "group": "Examiner reports",
+        "title": "Examiner’s report",
+        "examinerReport": "https://www.wjec.co.uk/media/eulbhuot/gcse-music-examiners-report-summer-2017.pdf",
+        "legacy": true
+      }
+    ]
+  }
+}
