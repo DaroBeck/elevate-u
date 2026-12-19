@@ -51,3 +51,14 @@ export function studyWeekSummary(week:StudyWeek) {
     subjects:[...subjects].map(([subject,seconds])=>({subject,seconds})).sort((a,b)=>b.seconds-a.seconds||a.subject.localeCompare(b.subject)),
   };
 }
+
+export type CanopyRankingPeriod = "today" | "week";
+
+export function rankCanopyMembers(totals: GroupStudy["totals"], period: CanopyRankingPeriod) {
+  const visible=totals.filter(row=>row[period]>0).sort((a,b)=>b[period]-a[period]||a.seat-b.seat);
+  let rank=0;
+  return visible.map((row,index)=>{
+    if(index===0 || row[period]!==visible[index-1][period]) rank=index+1;
+    return {seat:row.seat,you:row.you,seconds:row[period],rank};
+  });
+}

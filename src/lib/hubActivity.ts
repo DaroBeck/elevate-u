@@ -1,7 +1,7 @@
 import { cleanFocusDetails, type FocusDetails } from "./focusDetails";
 
 /** kind "questions": a day's question-bank marking (one row per day, `questions` counted up). */
-export type HubActivity = { id: string; endedAt: number; seconds: number; kind: "focus" | "paper" | "questions"; questions?: number; details?: FocusDetails };
+export type HubActivity = { id: string; endedAt: number; seconds: number; kind: "focus" | "paper" | "questions"; questions?: number; details?: FocusDetails; paperDetails?: FocusDetails };
 
 export function dayKey(ms: number) {
   const date = new Date(ms);
@@ -20,10 +20,10 @@ export function parseActivities(raw: string | null): HubActivity[] {
       (row.kind === "paper" || row.kind === "focus" || row.kind === "questions") &&
       (row.questions === undefined || Number.isInteger(row.questions) && row.questions >= 0 && row.questions <= 500))
       .map(row => {
-        if (row.details === undefined) return row;
-        const { details: input, ...rest } = row;
-        const details = row.kind === "focus" ? cleanFocusDetails(input) : undefined;
-        return details ? { ...rest, details } : rest;
+        const { details: focus, paperDetails: paper, ...rest } = row;
+        const details = row.kind === "focus" ? cleanFocusDetails(focus) : undefined;
+        const paperDetails = row.kind === "paper" ? cleanFocusDetails(paper) : undefined;
+        return details ? { ...rest, details } : paperDetails ? { ...rest, paperDetails } : rest;
       });
   } catch { return []; }
 }

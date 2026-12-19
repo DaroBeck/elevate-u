@@ -1,5 +1,16 @@
 export const canopyDurations = [15, 25, 45] as const;
 export const canopyInvitePattern = /^[a-f0-9]{24}$/;
+export function parseCanopyInvite(input: string): string | undefined {
+  const value=input.trim().toLowerCase();
+  if (canopyInvitePattern.test(value)) return value;
+  try {
+    const link=new URL(value);
+    if (!["https:","http:"].includes(link.protocol)) return undefined;
+    const code=new URLSearchParams(link.hash.slice(1)).get("invite");
+    if (code && canopyInvitePattern.test(code)) return code;
+  } catch { /* not an invite link */ }
+  return undefined;
+}
 export const canopyIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 export type TimerAction = "start" | "pause" | "resume" | "finish" | "reset";
 export type CanopyTimer = { status: "ready" | "running" | "paused" | "finished"; remainingMs: number; deadline: number | null };

@@ -106,6 +106,8 @@ export function TimedPaperSession({
   onRemember?: (started: boolean) => void;
 }) {
   const [level, subjectSlug, board] = storageKey.split("/");
+  const activitySubjectName = subject ? [subject.name, subject.level, subject.board].filter(Boolean).join(" · ") : "";
+  const activitySubjectKey = subject?.path;
   const deskLink = examDeskEnabled ? examDeskHref(storageKey, paper.questionPaper) : undefined;
   const paperKey = pastPaperKey(paper);
   const key = paperAttemptKey(storageKey, paperKey);
@@ -180,9 +182,9 @@ export function TimedPaperSession({
     if (expired && attempt.endsAt !== null && attempt.totalSeconds) {
       if (freshRetry) storeAutomaticCompletions(storageKey, { [paperKey]: attempt.endsAt });
       saveHubActivity({ id: `paper:${storageKey}:${paperKey}:${attempt.endsAt}`.slice(0, 300),
-        kind: "paper", endedAt: attempt.endsAt, seconds: attempt.totalSeconds });
+        kind: "paper", endedAt: attempt.endsAt, seconds: attempt.totalSeconds, paperDetails: { subject: activitySubjectName, subjectKey: activitySubjectKey, activity: "Past paper" } });
     }
-  }, [expired, attempt.endsAt, attempt.totalSeconds, storageKey, paperKey, freshRetry]);
+  }, [expired, attempt.endsAt, attempt.totalSeconds, storageKey, paperKey, freshRetry, activitySubjectName, activitySubjectKey]);
 
   function saveAttempt(next: Attempt) {
     setAttempt(next);
@@ -201,7 +203,7 @@ export function TimedPaperSession({
         const endedAt = Math.min(next.finishedAt, attempt.pausedMs === undefined ? attempt.endsAt : next.finishedAt);
         const left = attempt.pausedMs !== undefined ? Math.ceil(attempt.pausedMs / 1000) : secondsRemaining(attempt.endsAt, endedAt);
         saveHubActivity({ id: `paper:${storageKey}:${paperKey}:${endedAt}`.slice(0, 300),
-          kind: "paper", endedAt, seconds: examActiveSeconds(attempt.totalSeconds, left) });
+          kind: "paper", endedAt, seconds: examActiveSeconds(attempt.totalSeconds, left), paperDetails: { subject: activitySubjectName, subjectKey: activitySubjectKey, activity: "Past paper" } });
       }
       if (next.finishedAt !== attempt.finishedAt || next.endsAt !== attempt.endsAt || next.pausedMs !== attempt.pausedMs) notifyChecklistChanged();
       onRemember?.((next.endsAt !== null || next.startedAt !== undefined) && next.finishedAt === null);

@@ -10,6 +10,8 @@ import { addToDeskLabel, libraryHref, bookmarksHref } from "@/lib/deskNavigation
 import { useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
 import type { HubCourseAvailabilityMap } from "@/lib/studyCoursePicker";
 import { bestRecordedStudyDay } from "@/lib/hubDisplay";
+import { ProgressCanopyLeaderboard, readDemoCanopyLeaderboard } from "./ProgressCanopyLeaderboard";
+import { ProgressTracking } from "./ProgressTracking";
 import { HubDisplayPreferences, useHubDisplay } from "./HubDisplayPreferences";
 import type { SubjectPaperProgress } from "@/lib/paperChecklist";
 import { activityOverview, activityYear, dayKey, formatStudyTime } from "@/lib/hubActivity";
@@ -208,7 +210,7 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
   </section>;
 }
 
-export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyRoom }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyRoom?: string }) {
+export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyDemo, canopyRoom }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyDemo?:boolean; canopyRoom?: string }) {
   const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
   const workspace = useStudy();
   const { collapsed: sidebarCollapsed, toggle: toggleSidebar } = useDeskSidebar(userId);
@@ -270,7 +272,6 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const hour = new Date(now).getHours();
   const greeting = browserTime === undefined ? "Welcome back" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const plannedToday = entries.filter(entry => entry.date === today && entry.status !== "done" && entry.status !== "skipped").length;
-  const max = Math.max(1800, ...stats.days.map(x => x.seconds));
   return <div className="student-hub elevate-desk mx-auto max-w-[88rem] px-3 py-4 sm:px-6 sm:py-7">
     <h1 className="sr-only">My Desk</h1>
     <div className="desk-shell-layout grid min-w-0 items-start gap-4" data-sidebar-collapsed={sidebarCollapsed}>
@@ -322,7 +323,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
       </aside>
       <div className="min-w-0">
         {current !== "today" && <FocusTimer key={userId} userId={userId} compact />}
-        {current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
+        {current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} demo={Boolean(canopyDemo)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
           <section className="hub-hero" aria-labelledby="today-action-title">
             <HeroIllustration />
             <div className="desk-hero-copy relative z-10 max-w-[36rem]">
@@ -438,11 +439,9 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} calendarExport={calendarExport} />}
           {current === "plan" && <StudyPlanner key={initialCoursePlan ?? initialDay ?? "plan"} userId={userId} subjects={plannerSubjects} savedSubjects={savedPlannerSubjects} exactSubjects={subjects} coursePlan={coursePlan} coursePlanningRunway={coursePlanningRunway} busy={prefs.busy} onToggleBusy={toggleBusy} pausedPaths={prefs.paused} runway={runway} calendarExport={calendarExport} examDates={runway.map(r=>r.exam.date)} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {(current === "saved" || current === "mistakes") && <><HHeading title={current === "saved" ? "Bookmarks" : "Mistake Bank"} description={current === "saved" ? "Questions you saved for later. A bookmark doesn’t schedule a retry." : "Revisit questions you got wrong or want to try again."} /><MistakeBank key={current + (initialReview ?? "all")} initialReview={current === "mistakes" ? initialReview : undefined} mode={current === "saved" ? "bookmarks" : "mistakes"} /></>}
-          {current === "progress" && <><HHeading title="Progress" description="See your completed papers, saved scores and study time. Scores and study time stay on this browser." />
-            <StudySyncPanel />
-            <div className="mb-4" id="share-progress">{userId === "visitor" && accountsEnabled ? <ShareProgressLocked /> : <ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} />}</div>
-            <PortableProgressPanel />
-            <HubDisplayPreferences userId={userId} />
+          {current === "progress" && <><HHeading title="Progress" description="See your study time, weekly goals and past papers. Study time is tracked on this browser." />
+            <ProgressTracking activity={time} now={now} today={today} showCanopy={Boolean(canopyAvailable||canopyDemo)} />
+            <div className="mb-4 grid gap-3"><div className={"grid gap-3"+(display.hideStreak?"":" md:grid-cols-2")}>{!display.hideStreak && <StreakCard stats={weekStats} />}<WeeklyGoals userId={userId} stats={weekStats} /></div><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} /></div>
             <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby="weekly-review">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 id="weekly-review" className="font-bold">Weekly Review</h2>
@@ -460,14 +459,8 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <ApplyPlanChange userId={userId} review={week} />
               <Internal view="plan">Open study plan</Internal>
             </section>
-            <div className="mb-4 grid gap-3"><div className={"grid gap-3"+(display.hideStreak?"":" md:grid-cols-2")}>{!display.hideStreak && <StreakCard stats={weekStats} />}<WeeklyGoals userId={userId} stats={weekStats} /></div><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} /></div>
             <TopicsToRevisit subjects={subjects} now={now} runway={runway} confidence={confidence} paused={prefs.paused} />
             <BankTopicBreakdown />
-            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{[[formatStudyTime(stats.todaySeconds),"Studied today"],[formatStudyTime(stats.weekSeconds),"This week"],[`${stats.bestStreak} ${stats.bestStreak === 1 ? "day" : "days"}`,"Best streak"],[String(stats.weekPapers),"Papers finished this week"]].filter(([, label]) => label !== "Best streak" || !display.hideStreak).map(([value,label]) => <div className="hub-card p-4" key={label}><strong className="block text-xl">{value}</strong><span className="text-xs text-secondary">{label}</span></div>)}</div>
-            <section className="hub-card mt-4 p-4 sm:p-6"><h3 className="font-bold">Study time this week</h3>
-              <ul className="mt-4 space-y-2">{(browserTime === undefined ? [] : stats.days).map(day => <li key={day.key} className="grid grid-cols-[3.3rem_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs"><span>{day.date.toLocaleDateString("en-GB",{weekday:"short"})}</span><span className="h-3 overflow-hidden rounded-full bg-[var(--surface-strong)]"><span className="block h-full rounded-full bg-accent/80" style={{width:`${day.seconds/max*100}%`}} /></span><strong className="text-right">{formatStudyTime(day.seconds)}</strong></li>)}</ul>
-              <p className="mt-4 text-xs text-secondary">{stats.todaySessions} {stats.todaySessions === 1 ? "session" : "sessions"} and {stats.todayQuestions} {stats.todayQuestions === 1 ? "question" : "questions"} recorded today.</p>
-            </section>
             {browserTime !== undefined && <section className="hub-card mt-4 p-4 sm:p-6" aria-labelledby="year-activity">
               <h3 id="year-activity" className="font-bold">Your study year</h3>
               <p className="mt-1 text-xs text-secondary">The last 52 weeks. Brighter squares mean more time studying that day.</p>
@@ -484,6 +477,13 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               </div>
               <p className="mt-2 text-xs text-secondary">{stats.studiedDays} recorded {stats.studiedDays === 1 ? "study day" : "study days"} on this browser.</p>
             </section>}
+            <ProgressCanopyLeaderboard available={Boolean(canopyAvailable)} demoRequest={canopyDemo?readDemoCanopyLeaderboard:undefined}/>
+            <div className="mt-6 space-y-3" aria-label="Progress settings and downloads">
+              <HubDisplayPreferences userId={userId} />
+              <StudySyncPanel />
+              <div id="share-progress">{userId === "visitor" && accountsEnabled ? <ShareProgressLocked /> : <ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} />}</div>
+              <PortableProgressPanel />
+            </div>
           </>}
           {current === "garden" && <><HHeading title="Garden" description="Grow a plant with the days you study. Take breaks without losing your progress." /><Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={Boolean(canopyAvailable)} /></>}
           {current === "lab" && <section className="hub-card p-5 sm:p-8"><Pictogram icon={FlaskConical} /><div className="mt-4"><HHeading title="Virtual Lab" description="Coming later: simulated science practicals. There aren’t any experiments to run yet." /></div><Internal view="today">Back to Today</Internal></section>}
