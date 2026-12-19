@@ -123,7 +123,7 @@ function PdfPreview({file,noteId,initialPage=1,disabled,onSaveMark,onDeleteMark}
     {doc&&<NotebookPdfTextTools doc={doc} page={number} onJump={next=>{go(next);controls.current?.scrollIntoView({block:"nearest"});}}/>}
     <NotebookPdfAnnotationControls page={number} pages={previewPages} marks={marks} ready={ready} disabled={disabled||!onSaveMark||!onDeleteMark}
       pageReference={reference} drawing={drawing} onDrawing={active=>{setDrawing(active);setDrawNotice("");}} draft={draft}
-      onDraft={next=>{setDraft(next);if(next)setDrawNotice("");}} onJump={(next,scroll)=>{go(next,true);if(scroll)controls.current?.scrollIntoView({block:"nearest"});}} onSave={addMark} onDelete={removeMark}>
+      onDraft={next=>{setDraft(next);if(next)setDrawNotice("");}} onJump={next=>{go(next,true);controls.current?.scrollIntoView({block:"nearest"});}} onSave={addMark} onDelete={removeMark}>
       {drawNotice&&<p role="status" className={styles.muted}>{drawNotice}</p>}
       <div className={styles.pdfSheet} hidden={!ready}>
         <canvas className={styles.pdf} ref={canvas} role="img" aria-label={`${file.name}, page ${number}`}/>

@@ -61,7 +61,7 @@ export function NotebookReader({scope,title,content}:{scope:string;title:string;
   function speak(){
     if(!localVoice||!whole)return;
     const raw=settings.lineFocus?blocks[index]?.text:whole;
-    const chunks=(raw??"").slice(0,28_000).match(/.{1,800}(?:\s|$)|.{1,800}/gs)??[];
+    const chunks=(raw??"").slice(0,28_000).match(/[\s\S]{1,800}(?:\s|$)|[\s\S]{1,800}/g)??[];
     if(!chunks.length)return;
     if(started.current)stop();
     const marker=++pending.current.epoch;
