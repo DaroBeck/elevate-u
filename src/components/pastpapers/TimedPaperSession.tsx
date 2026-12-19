@@ -550,7 +550,7 @@ export function TimedPaperSession({
                 <h3 className="text-sm font-semibold">What next?</h3>
                 {(captureAnswers.trim() || working.some(sheet=>sheet.marks.length)) && <SavePaperToNotebook scope={notebookScope} className={resourceClass} label={working.some(sheet=>sheet.marks.length) ? "Save answers and working to My Notebook" : "Save answers to My Notebook"} capture={()=>{
                   const title=[paper.title,paper.session,paper.code].filter(Boolean).join(" · ");
-                  return {title,source:notebookPaperSource(storageKey,paperKey,title),responses:[{label:"My answers",answer:captureAnswers,marks:[]},...working.filter(sheet=>sheet.marks.length).map(({label,marks})=>({label,marks,answer:""}))]};
+                  return {title,source:notebookPaperSource(storageKey,paperKey,title),responses:[{label:"My answers",answer:captureAnswers,marks:[]},...working.filter(sheet=>sheet.marks.length).map(({label,marks,page})=>({label,marks,page,answer:""}))]};
                 }}/>}
                 <FinishedPaperReview archive={storageKey} paper={paper} scheme={markScheme || undefined} source={reviewSource} mode={activeMode} attemptId={`session:${attempt.startedAt ?? attempt.endsAt ?? attempt.finishedAt}`} onScoreSaved={onScoreSaved} />
                 {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}

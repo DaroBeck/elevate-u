@@ -1,8 +1,13 @@
 import { cleanExamMarks } from "./examDeskWork";
 import type { NotebookPaperResponse } from "./notebookPaperCapture";
 
-export type PaperWorking = Pick<NotebookPaperResponse,"label"|"marks"> & {id:string};
+export type PaperWorking = Pick<NotebookPaperResponse,"label"|"marks"|"page"> & {id:string};
 export const workingSheetLimit=24;
+export const workingPageMax=2000;
+export function readWorkingPage(value:unknown) {
+  const page=typeof value==="string"&&/^\d{1,4}$/.test(value.trim()) ? Number(value) : value;
+  return typeof page==="number"&&Number.isInteger(page)&&page>=1&&page<=workingPageMax ? page : undefined;
+}
 export const workingPointLimit=20_000;
 export const workingTextLimit=70_000;
 const workingMarkLimit=500;
@@ -23,7 +28,7 @@ export function readPaperWorking(raw:string|null):PaperWorking[] {
     const input=JSON.parse(raw);
     if(!Array.isArray(input)||input.length>workingSheetLimit)return [];
     const rows:PaperWorking[]=input.flatMap(r=>typeof r?.id==="string"&&/^[a-z0-9-]{1,80}$/i.test(r.id)&&typeof r.label==="string"
-      ? [{id:r.id,label:r.label.trim().slice(0,100)||"Working",marks:cleanExamMarks(r.marks)}]:[]);
+      ? [{id:r.id,label:r.label.trim().slice(0,100)||"Working",marks:cleanExamMarks(r.marks),...(readWorkingPage(r.page)!==undefined&&{page:readWorkingPage(r.page)})}]:[]);
     return workingFits(rows)?rows:[];
   }catch{return [];}
 }

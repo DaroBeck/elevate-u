@@ -173,3 +173,8 @@
  .surfacePicker select{flex:1;min-width:0;min-height:2.75rem;color:var(--foreground);background:var(--color-primary-light);border:1px solid var(--notebook-line);border-radius:.55rem;padding:.3rem .5rem;font-size:.85rem}
 }
 @media print{.surfacePicker,.mobileActions{display:none!important}}
+/* Compare/reading panes follow the space left by both Desk sidebars. */
+.page {container-type:inline-size}
+@container(max-width:42rem) {
+  .pageWorkArea[data-split="true"] {grid-template-columns:minmax(0,1fr)}
+}

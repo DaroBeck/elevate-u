@@ -57,3 +57,11 @@
 .libraryDock{margin:0 0 .7rem;border-radius:1rem}
 .libraryDock:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
 .closeLibrary{margin-inline-start:auto;flex:none;display:grid;place-items:center;min-height:44px;min-width:44px;border-radius:.65rem;border:1px solid var(--surface-border)}
+.linkedElsewhere{padding:.35rem 0;border-top:1px solid var(--surface-border);margin-top:.55rem;font-size:.74rem}
+.linkedElsewhere summary{cursor:pointer;min-height:2.6rem;align-content:center;color:var(--color-secondary)}
+.linkedElsewhere button{background:var(--surface);border-radius:.55rem;min-height:2.75rem;min-width:0;width:100%;text-align:left;padding:.35rem .55rem;overflow-wrap:anywhere}
+.linkedElsewhere button:hover{background:var(--surface-strong)}
+@container(max-width:42rem){.referenceJump{display:block}.reference{max-height:none;overflow:visible}}
+@media print{.referenceJump{display:none!important}}
+@media(prefers-reduced-motion:reduce){.library:focus-within,.reference:focus-within{scroll-behavior:auto}}
+.overviewReview{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}

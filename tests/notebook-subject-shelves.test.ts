@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
  createNotebook, createNotebookNote, createNotebookSection, emptyNotebookState, initialNotebookState, NOTEBOOK_LIMITS,
- renameNotebookSection, trashNotebookNote, validateNotebookState,
+ renameNotebookSection, trashNotebookNote, updateNotebookNote, validateNotebookState,
 } from "../src/lib/notebook";
 import {exportNotebookBackup, mergeNotebookBackup, parseNotebookBackup} from "../src/lib/notebookBackup";
 import {
@@ -136,4 +136,20 @@ test("unsafe, nonexact and unsupported routes cannot bind shelves or alter state
  assert.deepEqual(ensureNotebookSubjectShelf(state,"/gcse/bad"),{state,reason:"invalid-course"});
  const full={...state,sections:[...state.sections,...Array.from({length:NOTEBOOK_LIMITS.sections-1},(_,i)=>folder("custom-"+i,"Section "+i))]};
  assert.deepEqual(ensureNotebookSubjectShelf(full,aqa),{state:full,reason:"section-limit"});
+});
+
+test("the subject shelf finds multi-source notes filed elsewhere without moving or double counting", () => {
+  const own=ensureNotebookSubjectShelf(initialNotebookState(),"/gcse/biology/aqa");
+  const general=ensureNotebookSubjectShelf(own.state);
+  const created=createNotebookNote(general.state,general.sectionId!,"Healthy cells",{href:"/gcse/biology/aqa/question-bank?item=cells-1",title:"Cell biology"});
+  const updated=updateNotebookNote(created.state,created.id,{sources:[
+    {href:"/gcse/biology/aqa/revision-notes",title:"Cell biology notes",kind:"notes"},
+    {href:"/gcse/biology/aqa/past-papers",title:"Biology papers",kind:"paper"},
+    {href:"/a-level/biology/ocr-a/revision-notes",title:"Cell structure",kind:"notes"},
+  ]});
+  const biology={path:"/gcse/biology/aqa",name:"Biology",level:"GCSE",board:"AQA"};
+  const shelves=notebookSubjectShelves(updated,[biology]);
+  assert.equal(shelves[1].linkedElsewhereCount,1);
+  assert.equal(shelves[1].noteCount,0);
+  assert.equal(updated.notes[0].sectionId,general.sectionId);
 });

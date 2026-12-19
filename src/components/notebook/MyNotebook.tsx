@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { BookOpenText, LibraryBig, CalendarDays, ChevronDown, ChevronRight, CircleHelp, Download, FilePlus2, Files, FolderPlus, History, Link2, Maximize2, Minimize2, Network, NotebookPen, Plus, Search, Star, Trash2, X } from "lucide-react";
+import { BookOpenText, LibraryBig, CalendarDays, ChevronDown, ChevronRight, CircleHelp, Download, FilePlus2, Files, FolderPlus, History, Link2, Maximize2, Minimize2, Network, RotateCcw, NotebookPen, Plus, Search, Star, Trash2, X } from "lucide-react";
 import { useDeferredValue, useEffect, useEffectEvent, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import type { JSONContent } from "@tiptap/react";
 import {
@@ -27,6 +27,8 @@ import { NotebookCanvas } from "./NotebookCanvas";
 import { NotebookGraph, NotebookQuickSwitcher } from "./NotebookDiscovery";
 import { NotebookReader } from "./NotebookReader";
 import { NotebookRecall } from "./NotebookRecall";
+import { NotebookReviewQueue } from "./NotebookReviewQueue";
+import { rateNotebookRecall, type NotebookRecallRating } from "@/lib/notebookRecall";
 import { NotebookVersionDiff } from "./NotebookVersionDiff";
 import { NotebookPageTree } from "./NotebookPageTree";
 import { readNotebookRecent, rememberNotebookRecent } from "@/lib/notebookRecent";
@@ -41,7 +43,7 @@ import { NotebookHelp } from "./NotebookHelp";
 import { NotebookAssetFinder } from "./NotebookAssetFinder";
 import { NotebookOrganization } from "./NotebookOrganization";
 import { orderedNotebookPages } from "@/lib/notebookOrganization";
-import { ensureNotebookSubjectShelf, notebookCourseFromResource, notebookShelfSubject, notebookSubjectShelves, type NotebookSubjectShelf } from "@/lib/notebookSubjectShelves";
+import { ensureNotebookSubjectShelf, notebookCourseFromResource, notebookLinkedPagesElsewhere, notebookNoteCourses, notebookShelfSubject, notebookSubjectShelves, type NotebookSubjectShelf } from "@/lib/notebookSubjectShelves";
 import { clearNotebookPaperCapture, readNotebookPaperCapture, type NotebookPaperCapture } from "@/lib/notebookPaperCapture";
 import { clearNotebookStudyCapture, readNotebookStudyCapture, type NotebookStudyCapture } from "@/lib/notebookStudyCapture";
 import { notebookRevisionHref } from "@/lib/notebookRevisionReference";
@@ -91,6 +93,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const [collections,setCollections]=useState(false);
   const [quick,setQuick]=useState(false);
   const [showHelp,setShowHelp]=useState(false);
+  const [showReview,setShowReview]=useState(false);
   const [findFiles,setFindFiles]=useState(false);
   const [organize,setOrganize]=useState(false);
   const [showLibrary,setShowLibrary]=useState(false);
@@ -143,6 +146,9 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   })??[];
   const shelfList=state?notebookSubjectShelves(state,[...subjects,...remainingCourses]):[];
   const assignedCourse=section?.coursePath;
+  const linkedElsewhere=state&&assignedCourse&&!query&&!tagFilter&&view==="pages"
+    ? notebookLinkedPagesElsewhere(state,assignedCourse,section?.id) : [];
+
   const listing=state && view==="pages"&&!deferredQuery.trim()&&!tagFilter ? orderedNotebookPages(state,sectionKey) : state ? searchNotebookNotes(state,deferredQuery,{
     ...(view==="trash"?{onlyTrash:true}:view==="starred"?{favorite:true}:deferredQuery.trim()||tagFilter
       ? (searchAll?{}:{notebookId:activeBookKey})
@@ -361,6 +367,19 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     finishCapture();open(id);
     if(paper)setSurface({noteId:id,kind:"paper"});
     setNotice(wasArchived?"This copy is already in the trash. Restore it to keep editing.":"Saved to My Notebook.");
+  }
+  function rateReviewCard(noteId:string,cardId:string,rating:NotebookRecallRating){
+    let changed=false;
+    const when=Date.now();
+    const saved=commit(current=>{
+      const page=current.notes.find(item=>item.id===noteId&&item.archivedAt===null);
+      const cards=page?.recall??[];
+      const target=cards.find(card=>card.id===cardId&&card.dueAt<=when);
+      if(!page||!target)return current;
+      changed=true;
+      return updateNotebookNote(current,page.id,{recall:cards.map(card=>card.id===target.id?rateNotebookRecall(card,rating,when):card)},when);
+    });
+    return saved&&changed;
   }
   function openToday(){
     let id:string|undefined, sectionKey:string|undefined, notebookKey:string|undefined, created=false;
@@ -619,6 +638,10 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         <NotebookPageTree pages={listing} active={note?.id} openPage={id=>open(id,false,Boolean(query||tagFilter))} flat={Boolean(query||tagFilter||view!=="pages")}
           snippet={n=>query?textOnly(n.content).trim().slice(0,75)||headingDate(n.updatedAt):headingDate(n.updatedAt)}/>
         {listing.length===0&&<p className={styles.emptyList}>{query?"No matching pages. Try a shorter search.":view==="starred"?"Star a page to keep it here.":view==="trash"?"Your trash is empty.":"No pages in this section yet."}</p>}
+        {linkedElsewhere.length>0&&<details className={deskStyles.linkedElsewhere}><summary>{linkedElsewhere.length} linked {linkedElsewhere.length===1?"page":"pages"} filed elsewhere</summary>
+          <ul>{linkedElsewhere.slice(0,8).map(page=><li key={page.id}><button type="button" onClick={()=>open(page.id,false,true)}>{page.title}</button></li>)}</ul>
+          {linkedElsewhere.length>8&&<small>Showing the eight most recently edited.</small>}
+        </details>}
         <div className={styles.shelfFooter}><button type="button" className={styles.smallButton} onClick={()=>setShowImport(true)}>Import or export</button></div>
       </aside>}
       <article className={styles.page} aria-label="Open notebook page">
@@ -636,7 +659,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
           </div>
           {!allActive.length&&<button type="button" className={styles.smallButton} onClick={openExample}>Try an example notebook</button>}
           <h4>Continue writing</h4>{recentNotes.length?<ul className={styles.referenceList}>{recentNotes.slice(0,6).map(id=>allActive.find(p=>p.id===id)).map(p=>p&&<li key={p.id}><button type="button" onClick={()=>open(p.id,false,true)}>{p.title}</button></li>)}</ul>:<p>No active pages yet.</p>}
-          <h4>Review due</h4>{allActive.some(n=>n.recall?.some(c=>c.dueAt<=overviewAt))?<ul className={styles.referenceList}>{allActive.filter(n=>n.recall?.some(c=>c.dueAt<=overviewAt)).slice(0,8).map(p=><li key={p.id}><button type="button" onClick={()=>{open(p.id,false,true);setSurface({noteId:p.id,kind:"recall"});}}>{p.title} · {p.recall?.filter(c=>c.dueAt<=overviewAt).length} due</button></li>)}</ul>:<p>No study cards due. Add a few cards from any page to get started.</p>}
+          <div className={deskStyles.overviewReview}><h4>Review due</h4><button type="button" className={styles.smallButton} onClick={()=>setShowReview(true)}><RotateCcw size={16} aria-hidden="true"/> Review due cards</button></div>{allActive.some(n=>n.recall?.some(c=>c.dueAt<=overviewAt))?<ul className={styles.referenceList}>{allActive.filter(n=>n.recall?.some(c=>c.dueAt<=overviewAt)).slice(0,8).map(p=><li key={p.id}><button type="button" onClick={()=>{open(p.id,false,true);setSurface({noteId:p.id,kind:"recall"});}}>{p.title} · {p.recall?.filter(c=>c.dueAt<=overviewAt).length} due</button></li>)}</ul>:<p>No study cards due. Add a few cards from any page to get started.</p>}
         </div>:note?<><div className={styles.pageMeta}>
           <span className={styles.breadcrumb}>{state.notebooks.find(b=>b.id===state.sections.find(s=>s.id===note.sectionId)?.notebookId)?.title}<ChevronRight size={13} aria-hidden="true"/>{state.sections.find(s=>s.id===note.sectionId)?.title}{ancestors.map(parent=><span className={styles.ancestor} key={parent.id}><ChevronRight size={13} aria-hidden="true"/><button type="button" onClick={()=>open(parent.id,false,true)}>{parent.title}</button></span>)}</span>
           <div className={styles.pageActions}>
@@ -725,6 +748,10 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
       </aside>}
     </div>
     {quick&&<NotebookQuickSwitcher state={state} recentNoteIds={recentNotes} onOpenNote={id=>open(id,false,true)} onClose={()=>setQuick(false)}/>}
+    {showReview&&<NotebookReviewQueue notes={allActive} onRate={rateReviewCard} onClose={()=>{setShowReview(false);setOverviewAt(Date.now());}}
+      filters={shelfList.map(shelf=>({id:shelf.key,label:shelf.title,noteIds:allActive.filter(item=>
+        item.sectionId===shelf.sectionId||shelf.kind==="subject"&&notebookNoteCourses(item).includes(shelf.key)).map(item=>item.id)}))}
+      onOpenNote={id=>open(id,false,true)}/>}
     {showHelp&&<NotebookHelp onClose={()=>setShowHelp(false)}
       onGeneral={()=>{chooseShelf(shelfList[0]);requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('button[aria-label="Notebook help"]')?.focus());}}
       onSubjects={()=>{setFocus(false);setShowNav(true);requestAnimationFrame(()=>(shelfNav.current?.querySelector<HTMLSelectElement>('nav select')??search.current)?.focus());}}

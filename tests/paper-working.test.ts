@@ -16,3 +16,14 @@ test("refuse an over-cap draft without taking only some strokes or sheets",()=>{
   assert.equal(workingFits(Array.from({length:21},()=>row)),false);
   assert.deepEqual(readPaperWorking(JSON.stringify(Array.from({length:25},()=>row))),[]);
 });
+
+test("an optional original PDF page survives restore separately from pen marks",()=>{
+  const mark={id:"1",kind:"ink",width:5,opacity:1,color:"#000000",points:[{x:15,y:25,p:0.4}]} as const;
+  const row={id:"q4",label:"Question 4",marks:[mark],page:17};
+  assert.deepEqual(readPaperWorking(JSON.stringify([row])),[row]);
+  for(const invalid of [0,-1,2.5,2001,"https://example.net","1e2"]){
+    const [restored]=readPaperWorking(JSON.stringify([{...row,page:invalid}]));
+    assert.equal(restored.page,undefined);
+    assert.deepEqual(restored.marks,[mark]);
+  }
+});

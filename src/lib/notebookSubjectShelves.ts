@@ -110,6 +110,21 @@ function courseSection(state: NotebookState, subject: NotebookShelfSubject, inde
     a.section.createdAt - b.section.createdAt || a.section.id.localeCompare(b.section.id))[0]?.section;
 }
 
+export function notebookNoteCourses(note:NotebookState["notes"][number]):string[] {
+  const unique=new Set<string>();
+  for(const reference of [...(note.resource?[note.resource]:[]),...note.sources??[]]){
+    const course=notebookCourseFromResource(reference.href);
+    if(course)unique.add(course);
+  }
+  return [...unique];
+}
+export function notebookLinkedPagesElsewhere(state:NotebookState, coursePath:string, sectionId?:string){
+  const exact=notebookCoursePath(coursePath);
+  if(!exact)return [];
+  return state.notes.filter(note=>note.archivedAt===null&&note.sectionId!==sectionId&&notebookNoteCourses(note).includes(exact))
+    .sort((a,b)=>b.updatedAt-a.updatedAt||a.title.localeCompare(b.title));
+}
+
 export function notebookSubjectShelves(state: NotebookState, subjects: readonly NotebookShelfSubject[]): NotebookSubjectShelf[] {
   const home = homeNotebook(state);
   const index = noteIndex(state);
@@ -117,12 +132,12 @@ export function notebookSubjectShelves(state: NotebookState, subjects: readonly 
   const activeCount = (id: string | undefined) => id ? (index.get(id)?.filter(note=>note.archivedAt===null).length ?? 0) : 0;
   const refsByCourse = new Map<string, Map<string, number>>();
   for (const note of state.notes) {
-    if (note.archivedAt !== null || !note.resource) continue;
-    const path = notebookCourseFromResource(note.resource.href);
-    if (!path) continue;
-    const perSection = refsByCourse.get(path) ?? new Map<string,number>();
-    perSection.set(note.sectionId, (perSection.get(note.sectionId) ?? 0) + 1);
-    refsByCourse.set(path, perSection);
+    if(note.archivedAt!==null)continue;
+    for(const path of notebookNoteCourses(note)){
+      const perSection=refsByCourse.get(path)??new Map<string,number>();
+      perSection.set(note.sectionId,(perSection.get(note.sectionId)??0)+1);
+      refsByCourse.set(path,perSection);
+    }
   }
   const seen = new Set<string>();
   const result: NotebookSubjectShelf[] = [{
