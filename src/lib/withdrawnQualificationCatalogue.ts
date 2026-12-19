@@ -133,7 +133,7 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
     ],
   },
   {
-    id:"cambridge-international",title:"Withdrawn Cambridge International subjects",scope:"IGCSE · O Level",
+    id:"cambridge-international",title:"Withdrawn Cambridge International subjects",scope:"IGCSE · O Level · AS & A Level",
     summary:"Entries where the assessed subject or distinct qualification ended, rather than a routine specification update.",
     sources:[{label:"Cambridge International syllabus changes",href:cambridge+"/Images/663781-syllabus-changes-international-.pdf#page=8"}],
     records:[
@@ -141,6 +141,18 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       {title:"IGCSE Physical Science",code:"0652",date:"November 2026",resources:[{label:"Official past papers",href:cambridge+"/programmes-and-qualifications/cambridge-igcse-physical-science-0652/past-papers/"}]},
       {title:"O Level Geography (Southern Africa)",code:"2223",date:"November 2014",source:cambridge+"/images/164736-syllabus-changes-2014-including-cambridge-pre-u-.pdf#page=83"},
       {title:"O Level History (Central and Southern Africa)",code:"2160",date:"November 2014",source:cambridge+"/images/164736-syllabus-changes-2014-including-cambridge-pre-u-.pdf#page=84"},
+      {title:"IGCSE Development Studies",code:"0453",date:"November 2021",source:"https://www.cambridgeinternational.org/Images/525177-2020-2021-syllabus-update.pdf"},
+      {title:"IGCSE India Studies",code:"0447",date:"June 2019",source:"https://www.pastpapersinside.com/wp-content/uploads/2019/10/2069_Syllabus_changes_UK_schools_Version_1.0_September_2017.pdf#page=157"},
+      {title:"IGCSE First Language Dutch",code:"0503",date:"June 2019",source:"https://papers.xtremepape.rs/CAIE/O%20Level/Global%20Perspectives%20%282069%29/2069_Syllabus-changes-%28UK-schools%29-Version-1.0-September-2017.pdf#page=105"},
+      {title:"IGCSE Dutch (Foreign Language)",code:"0515",date:"June 2021",source:"https://gcsetime.com/wp-content/uploads/2021/09/9706-Syllabus-Changes-Uk-Schools-Version-1-February-2020.pdf#page=14"},
+      {title:"IGCSE First Language Korean",code:"0521",date:"June 2021",source:"https://gcsetime.com/wp-content/uploads/2021/09/9706-Syllabus-Changes-Uk-Schools-Version-1-February-2020.pdf#page=14"},
+      {title:"IGCSE First Language Russian",code:"0516",date:"June 2021",source:"https://gcsetime.com/wp-content/uploads/2021/09/9706-Syllabus-Changes-Uk-Schools-Version-1-February-2020.pdf#page=14"},
+      {title:"IGCSE Portuguese (Foreign Language)",code:"0540",date:"June 2021",source:"https://gcsetime.com/wp-content/uploads/2021/09/9706-Syllabus-Changes-Uk-Schools-Version-1-February-2020.pdf#page=14",detail:"Distinct from Cambridge IGCSE First Language Portuguese (0504)."},
+      {title:"O Level Marine Science",code:"5180",date:"November 2023",source:"https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-o-level/grade-threshold-tables/november-2023/",detail:"Cambridge's later sitting was November 2023. Cambridge IGCSE Marine Science (0697) is a separate qualification."},
+      {title:"O Level French",code:"3015",date:"June 2024",source:"https://www.cambridgeinternational.org/Images/417840-syllabus-changes-document-uk-.pdf#page=17",detail:"Cambridge lists IGCSE French (0520) as an alternative."},
+      {title:"O Level Human and Social Biology",code:"5096",date:"November 2013",source:"https://www.cambridgeinternational.org/Images/80801-syllabus-updates-for-cambridge-schools-2013.pdf#page=8",detail:"Cambridge lists O Level Biology (5090) as the alternative, not as the same course."},
+      {title:"International A Level Afrikaans",code:"9679",date:"November 2022",source:"https://www.cambridgeinternational.org/Images/417840-syllabus-changes-document-uk-.pdf#page=17",detail:"Distinct from Cambridge International AS Level Afrikaans Language (8679)."},
+      {title:"International AS Level Nepal Studies",code:"8024",date:"June 2020",source:"https://gcsetime.com/wp-content/uploads/2021/09/9706-Syllabus-Changes-Uk-Schools-Version-1-February-2020.pdf#page=14",detail:"June 2020 was the announced final series; this does not imply that it took place."},
     ],
   },
   {
