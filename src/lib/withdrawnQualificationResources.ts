@@ -1,3 +1,6 @@
+import apRetiredDocumentLinks from "./paperArchives/addons/ap-retired-document-links.json";
+import scottishStandardGradeBackfill from "./paperArchives/addons/scottish-standard-grade-backfill.json";
+import ukWithdrawnLegacy from "./paperArchives/addons/verified-uk-withdrawn-papers-20261219.json";
 import hostedOfqualDocuments from "./paperArchives/addons/hosted-ofqual-archive.json";
 import verifiedArchiveBatch from "./paperArchives/addons/verified-withdrawn-archive-batch.json";
 import verifiedPaperCompanions from "./paperArchives/addons/verified-withdrawn-paper-companions.json";
@@ -51,6 +54,9 @@ const index = new Map(archiveResourceCollections.map(group => [
   group.id, { group, subjects: new Map(group.records.map(record => [archiveSubjectKey(record), record])) },
 ]));
 
+const withdrawnApAssetUrls = new Set<string>(apRetiredDocumentLinks.confirmed);
+const scottishStandardGradeAdditions: Readonly<Record<string, readonly ArchiveResource[]>> = scottishStandardGradeBackfill;
+
 const newlyVerifiedPublisherResources: Readonly<Record<string,readonly ArchiveResource[]>> = {
   ...pearsonWithdrawnGcse,
   ...pearsonWithdrawnAea,
@@ -73,12 +79,16 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...recoveredWithdrawnDocuments(category, subject, code),
     ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : []),
     ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
-    ...(newlyVerifiedPublisherResources[key] ?? [])];
+    ...(newlyVerifiedPublisherResources[key] ?? []),
+    ...(scottishStandardGradeAdditions[key] ?? []),
+    ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? [])];
+  const isRetiredApAsset = ({href}: ArchiveResource) => category === "ap" && withdrawnApAssetUrls.has(href);
+  const hasRetiredApAssets = resources.some(isRetiredApAsset);
   const seen = new Set<string>();
   const hosted = category === "14-19-diploma" || category === "principal-learning"
     ? (hostedOfqualDocuments as Readonly<Record<string, string>>)[subject]
     : undefined;
-  const genuinelyHosted = resources.map<ArchiveResource>(resource => {
+  const genuinelyHosted = resources.filter(resource => !isRetiredApAsset(resource)).map<ArchiveResource>(resource => {
     // Only substitute the named, individually cleared Ofqual PDF. In particular,
     // Pearson, AQA and other exam papers remain links to the publisher or archive.
     if (!hosted || !/^https:\/\/assets\.publishing\.service\.gov\.uk\//i.test(resource.href)
@@ -102,7 +112,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     seen.add(signature);
     return true;
   });
-  return { group, record, code, subject, resources: unique, discovery: withdrawnDiscoveryFolders(category, subject, code), path: archiveResourcePath(category, subject) };
+  return { group, record, code, subject, resources: unique, hasRetiredApAssets, discovery: withdrawnDiscoveryFolders(category, subject, code), path: archiveResourcePath(category, subject) };
 }
 
 export function archiveDirectoryEntries() {

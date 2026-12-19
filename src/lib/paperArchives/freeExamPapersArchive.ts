@@ -1,5 +1,6 @@
 import type { ArchiveResource } from "../withdrawnQualificationCatalogue";
 import legacyFolders from "./addons/free-exam-papers-legacy-folders.json";
+import pearsonGcseSupport from "./addons/pearson-gcse-legacy-support.json";
 import archivedFolders from "./addons/free-exam-papers-withdrawn-folders.json";
 import cleanDocuments from "./addons/free-exam-papers-withdrawn-documents.json";
 
@@ -66,5 +67,8 @@ export function verifiedLegacySupport(courseKey: string): readonly ArchiveResour
   if (/^(?:as|a)-level\/(?:further-)?mathematics\/ocr-[ab]$/.test(courseKey)) {
     return [courseKey.endsWith("ocr-a") ? ocrLegacySpecifications.ocr : ocrLegacySpecifications.mei];
   }
-  return lookup(gcseLegacySpecifications, courseKey) ?? [];
+  return [
+    ...(lookup(gcseLegacySpecifications, courseKey) ?? []),
+    ...(lookup(pearsonGcseSupport as Readonly<Record<string, readonly ArchiveResource[]>>, courseKey) ?? []),
+  ];
 }

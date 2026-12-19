@@ -44,7 +44,7 @@ export default async function ArchivedSubjectResourcesPage({ params }: Props) {
   const { category, subject } = await params;
   const entry = getArchiveResourceEntry(category, subject);
   if (!entry) notFound();
-  const { group, record, code, resources, discovery } = entry;
+  const { group, record, code, resources, hasRetiredApAssets, discovery } = entry;
   const successor = archivedQualificationSuccessor(category, subject);
   const papers = resources.filter(isExamMaterial);
   const hasQuestionPapers = resources.some(isArchiveQuestionPaper);
@@ -85,6 +85,7 @@ export default async function ArchivedSubjectResourcesPage({ params }: Props) {
     </section>}
     <section aria-labelledby="archive-papers" className="mt-6 rounded-2xl border border-[var(--surface-border)] p-5">
       <h2 id="archive-papers" className="mb-3 flex items-center gap-2 text-lg font-bold"><FileText className="size-5 text-accent" aria-hidden="true"/>Past papers</h2>
+      {hasRetiredApAssets && <p className="mb-3 text-sm text-secondary">Some original College Board PDFs are no longer available at their published addresses. Those links are not listed as past papers.</p>}
       {!hasQuestionPapers && <p className="mb-3 text-sm text-secondary">No public question papers have been verified for this entry yet.</p>}
       {papers.length > 0 && <ResourceList resources={papers}/>}
     </section>

@@ -1,0 +1,9 @@
+# Pearson pre-reform GCSE legacy catalogue
+
+The papers manifest contains 112 exact legacy components on nine GCSE routes: 105 question papers, 81 mark schemes and 62 examiner reports (248 original publisher URLs). Seven components have a verified companion but no matched question paper. Seventeen additional paper components have explicit Pearson notices that a report will not be published; these notices are status evidence, not examiner reports. Coverage is partial. No PDFs or extracted exam content are hosted or bundled.
+
+Question-paper references, dates and duration/marks where supplied were checked against Pearson PDFs, not equated with the filename date. A May examination belongs to the June series, and filenames dated March may describe a January sitting. History A/B and the option code remain separate. Statistics tier is in the component code. Course options belonging solely to other historic Business awards were not put under Business Studies. The old Religious Studies award is identified in support material as separate from today's two specifications; its papers are not assigned to the modern routes.
+
+The separate support file adds 27 distinct publisher documents on 21 exact courses (28 route placements). Sample-assessment packs are labelled as such, not counted as sitting papers. Direct PDFs remain on the exam board’s website.
+
+Primary corroboration: [Pearson legacy archive announcement and subject list](https://qualifications.pearson.com/en/subjects/history.updates.html?article=%2Fcontent%2Fdemo%2Fen%2Fnews-policy%2Fqualifications%2Fgeneral-news%2Four-legacy-ELC-GCSE-AS-and-A-level-legacy-qualifications-are-being-archived), [Pearson June 2016 exams administration schedule](https://qualifications.pearson.com/content/dam/pdf/Support/Exam-administration-and-guidance/Admin-schedule.pdf), [Pearson past-paper search](https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html).

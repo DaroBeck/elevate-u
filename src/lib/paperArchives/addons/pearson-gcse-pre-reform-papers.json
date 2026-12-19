@@ -1,0 +1,1506 @@
+{
+  "gcse/astronomy/edexcel": [
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5AS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Understanding the Universe",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_que_20110609.pdf",
+      "maxMarks": 120,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "code": "5AS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Understanding the Universe",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_que_20130515.pdf",
+      "maxMarks": 120,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_msc_20130822.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_pef_20130822.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5AS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Understanding the Universe",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_que_20150515.pdf",
+      "maxMarks": 120,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_msc_20150819.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_pef_20150819.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5AS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Understanding the Universe",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_que_20160520.pdf",
+      "maxMarks": 120,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_rms_20160824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_pef_20160824.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5AS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Understanding the Universe",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_que_20170607.pdf",
+      "maxMarks": 120,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_rms_20170823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_pef_20170823.pdf"
+    },
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "code": "5AS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Understanding the Universe",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_que_20180607.pdf",
+      "maxMarks": 120,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Exam%20materials/5AS01_01_rms_20180822.pdf"
+    }
+  ],
+  "gcse/business/edexcel": [
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "code": "5BS01/01",
+      "title": "Unit 1 · Introduction to Small Business",
+      "group": "Unit 1",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_msc_20100716.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "code": "5BS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Introduction to Small Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_que_20110112.pdf",
+      "maxMarks": 40,
+      "durationMinutes": 45,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_rms_20110309.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5BS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Introduction to Small Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_que_20110527.pdf",
+      "maxMarks": 40,
+      "durationMinutes": 45,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5BS03/01",
+      "group": "Unit 3",
+      "title": "Unit 3 · Building a Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_que_20110606.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "code": "5BS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Introduction to Small Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_que_20120307.pdf",
+      "maxMarks": 40,
+      "durationMinutes": 45
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "code": "5BS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Introduction to Small Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_que_20130110.pdf",
+      "maxMarks": 40,
+      "durationMinutes": 45
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5BS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Introduction to Small Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/Question-paper-Unit-1-June-2014.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/Mark-scheme-Unit-1-June-2014.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5BS03/01",
+      "title": "Unit 3 · Building a Business",
+      "group": "Unit 3",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/Mark-scheme-Unit-3-June-2014.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5BS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Introduction to Small Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_que_20150520.pdf",
+      "maxMarks": 40,
+      "durationMinutes": 45,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_pef_20150819.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5BS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Introduction to Small Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_que_20160525.pdf",
+      "durationMinutes": 45,
+      "maxMarks": 40,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_rms_20160824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_pef_20160824.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5BS03/01",
+      "group": "Unit 3",
+      "title": "Unit 3 · Building a Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_que_20160610.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_rms_20160824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_pef_20160824.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5BS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Introduction to Small Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_que_20170525.pdf",
+      "maxMarks": 40,
+      "durationMinutes": 45,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_rms_20170823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_pef_20170823.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5BS03/01",
+      "group": "Unit 3",
+      "title": "Unit 3 · Building a Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_que_20170610.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_rms_20170823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_pef_20170823.pdf"
+    },
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "code": "5BS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Introduction to Small Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_que_20180524.pdf",
+      "maxMarks": 40,
+      "durationMinutes": 45,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_rms_20180822.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS01_01_pef_20180822.pdf"
+    },
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "code": "5BS03/01",
+      "group": "Unit 3",
+      "title": "Unit 3 · Building a Business",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_que_20180607.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_rms_20180822.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Exam%20materials/5BS03_01_pef_20180822.pdf"
+    }
+  ],
+  "gcse/french/edexcel": [
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "code": "5FR03/3H",
+      "title": "Unit 3 · Reading and Understanding in French · Higher",
+      "group": "Unit 3",
+      "legacy": true,
+      "variant": "Higher",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3H_pef_20100823.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5FR01/1H",
+      "title": "Unit 1 · Listening and Understanding in French · Higher",
+      "group": "Unit 1",
+      "legacy": true,
+      "variant": "Higher",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR01_1H_pef_20110824.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5FR03/3F",
+      "group": "Unit 3",
+      "title": "Unit 3 · Reading and Understanding in French · Foundation",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3F_que_20150512.pdf",
+      "variant": "Foundation",
+      "maxMarks": 40,
+      "durationMinutes": 35,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3F_pef_20150819.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3F_msc_20150819.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5FR03/3H",
+      "group": "Unit 3",
+      "title": "Unit 3 · Reading and Understanding in French · Higher",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3H_que_20150512.pdf",
+      "variant": "Higher",
+      "maxMarks": 40,
+      "durationMinutes": 50,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3H_pef_20150819.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3H_msc_20150819.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5FR03/3F",
+      "group": "Unit 3",
+      "title": "Unit 3 · Reading and Understanding in French · Foundation",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3F_que_20170517.pdf",
+      "variant": "Foundation",
+      "maxMarks": 40,
+      "durationMinutes": 35,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3F_rms_20170823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3F_pef_20170823.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5FR03/3H",
+      "group": "Unit 3",
+      "title": "Unit 3 · Reading and Understanding in French · Higher",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3H_que_20170517.pdf",
+      "variant": "Higher",
+      "maxMarks": 40,
+      "durationMinutes": 50,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3H_rms_20170823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Exam%20materials/5FR03_3H_pef_20170823.pdf"
+    }
+  ],
+  "gcse/history/edexcel": [
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "code": "5HA01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · History A: International Relations",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA01_01_que_20110121.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA01_01_rms_20110309.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "code": "5HA02/2A",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA02_2A_que_20110125.pdf",
+      "maxMarks": 50,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "code": "5HB01/1C",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1C_que_20110121.pdf",
+      "maxMarks": 50,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5HA01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · History A: International Relations",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA01_01_que_20110614.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA01_01_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA01_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5HA02/2A",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA02_2A_que_20110622.pdf",
+      "maxMarks": 50,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA02_2A_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA02_2A_pef_20110824.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5HB01/1B",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1B_que_20110614.pdf",
+      "maxMarks": 50,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1B_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1B_pef_20110824.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "code": "5HA01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · History A: International Relations",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA01_01_que_20120307.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "code": "5HA02/2A",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA02_2A_que_20120307.pdf",
+      "maxMarks": 50,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "code": "5HA02/2C",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA02_2C_que_20120307.pdf",
+      "maxMarks": 50,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "code": "5HB01/1A",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1A_que_20120307.pdf",
+      "maxMarks": 50,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "code": "5HA01/01",
+      "title": "Unit 1 · History A: International Relations",
+      "group": "Unit 1",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA01_01_rms_20120823.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "code": "5HB01/1B",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1B_que_20120615.pdf",
+      "maxMarks": 50,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1B_rms_20120823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1B_pef_20120823.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "code": "5HB01/1C",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1C_que_20120615.pdf",
+      "maxMarks": 50,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1C_rms_20120823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1C_pef_20120823.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "code": "5HA02/2C",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/5HA02_2C_que_20130123.pdf",
+      "maxMarks": 57,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "code": "5HB01/1A",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1A_que_20130118.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "code": "5HB01/1B",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1B_que_20130118.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "code": "5HB01/1C",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1C_que_20130604.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1C_msc_20130822.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/5HB01_1C_pef_20130822.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5HA03/3A",
+      "group": "Unit 3",
+      "title": "Unit 3 · History A: Modern World Depth Study · Option 3A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/Question-paper-Unit-3-Option-3A-June-2014.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/Mark-scheme-Unit-3-Option-3A-June-2014.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5HA03/3B",
+      "group": "Unit 3",
+      "title": "Unit 3 · History A: Modern World Depth Study · Option 3B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/Question-paper-Unit-3-Option-3B-June-2014.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Exam%20materials/Mark-scheme-Unit-3-Option-3B-June-2014.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5HB03/3B",
+      "group": "Unit 3",
+      "title": "Unit 3 · History B: Source Enquiry · Option 3B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/Question-paper-Unit-3-Option-3B-June-2014.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 53,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/Mark-scheme-Unit-3-Option-3B-June-2014.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5HB03/3C",
+      "group": "Unit 3",
+      "title": "Unit 3 · History B: Source Enquiry · Option 3C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/Question-paper-Unit-3-Option-3C-June-2014.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 53,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/Mark-scheme-Unit-3-Option-3C-June-2014.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5HB03/3D",
+      "group": "Unit 3",
+      "title": "Unit 3 · History B: Source Enquiry · Option 3D",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/Question-paper-Unit-3-Option-3D-June-2014.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 53,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Exam%20materials/Mark-scheme-Unit-3-Option-3D-June-2014.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5HA01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · History A: International Relations",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA01_01_que_20160606.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA01_01_pef_20160824.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5HA02/2B",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2B_que_20160614.pdf",
+      "maxMarks": 54,
+      "durationMinutes": 75,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2B_pef_20160824.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5HA02/2C",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2C_que_20160614.pdf",
+      "maxMarks": 54,
+      "durationMinutes": 75,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2C_pef_20160824.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5HB01/1A",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1A_que_20160606.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1A_pef_20160824.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HA01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · History A: International Relations",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA01_01_que_20170606.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA01_01_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA01_01_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HA02/2A",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2A_que_20170615.pdf",
+      "maxMarks": 54,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2A_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2A_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HA02/2B",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2B_que_20170615.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 54,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2B_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2B_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HA02/2C",
+      "group": "Unit 2",
+      "title": "Unit 2 · History A: Modern World Depth Study · Option 2C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2C_que_20170615.pdf",
+      "maxMarks": 54,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2C_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA02_2C_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HA03/3A",
+      "group": "Unit 3",
+      "title": "Unit 3 · History A: Modern World Source Enquiry · Option 3A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA03_3A_que_20170621.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 53,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA03_3A_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA03_3A_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HA03/3B",
+      "group": "Unit 3",
+      "title": "Unit 3 · History A: Modern World Source Enquiry · Option 3B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA03_3B_que_20170621.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA03_3B_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA03_3B_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HA03/3C",
+      "group": "Unit 3",
+      "title": "Unit 3 · History A: Modern World Source Enquiry · Option 3C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA03_3C_que_20170621.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA03_3C_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HA03_3C_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HB01/1A",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1A_que_20170606.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1A_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1A_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HB01/1B",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1B_que_20170606.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 53,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1B_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1B_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HB01/1C",
+      "group": "Unit 1",
+      "title": "Unit 1 · History B: Development Study · Option 1C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1C_que_20170606.pdf",
+      "maxMarks": 53,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1C_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB01_1C_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HB02/2A",
+      "group": "Unit 2",
+      "title": "Unit 2 · History B: Depth Study · Option 2A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB02_2A_que_20170615.pdf",
+      "maxMarks": 54,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB02_2A_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB02_2A_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HB02/2B",
+      "group": "Unit 2",
+      "title": "Unit 2 · History B: Depth Study · Option 2B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB02_2B_que_20170615.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 54,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB02_2B_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB02_2B_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HB02/2C",
+      "group": "Unit 2",
+      "title": "Unit 2 · History B: Depth Study · Option 2C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB02_2C_que_20170615.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 54,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB02_2C_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB02_2C_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HB03/3A",
+      "group": "Unit 3",
+      "title": "Unit 3 · History B: Source Enquiry · Option 3A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB03_3A_que_20170621.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 53,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB03_3A_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB03_3A_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HB03/3B",
+      "group": "Unit 3",
+      "title": "Unit 3 · History B: Source Enquiry · Option 3B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB03_3B_que_20170621.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 53,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB03_3B_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB03_3B_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5HB03/3C",
+      "group": "Unit 3",
+      "title": "Unit 3 · History B: Source Enquiry · Option 3C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB03_3C_que_20170621.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 53,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB03_3C_rms_20170823.pdf",
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2009/Exam-materials/5HB03_3C_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      }
+    }
+  ],
+  "gcse/music/edexcel": [
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5MU03/01",
+      "group": "Unit 3",
+      "title": "Unit 3 · Listening and Appraising",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_que_20110517.pdf",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "code": "5MU03/01",
+      "title": "Unit 3 · Listening and Appraising",
+      "group": "Unit 3",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_msc_20130822.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5MU03/01",
+      "group": "Unit 3",
+      "title": "Unit 3 · Listening and Appraising",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_que_20150605.pdf",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_msc_20150819.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_pef_20150819.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5MU03/01",
+      "group": "Unit 3",
+      "title": "Unit 3 · Listening and Appraising",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_que_20160610.pdf",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_rms_20160824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Exam%20materials/5MU03_01_pef_20160824.pdf"
+    }
+  ],
+  "gcse/physical-education/edexcel": [
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5PE01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · The Theory of Physical Education",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_que_20110524.pdf",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "code": "5PE01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · The Theory of Physical Education",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_que_20120523.pdf",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_rms_20120823.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "code": "5PE01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · The Theory of Physical Education",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_que_20130514.pdf",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_msc_20130822.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_pef_20130822.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5PE01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · The Theory of Physical Education",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/Question-paper-Unit-1-June-2014.pdf",
+      "durationMinutes": 90,
+      "maxMarks": 80,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/Mark-scheme-Unit-1-June-2014.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5PE01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · The Theory of Physical Education",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_que_20150515.pdf",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_msc_20150819.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_pef_20150819.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5PE01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · The Theory of Physical Education",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_que_20160523.pdf",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_pef_20160824.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5PE01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · The Theory of Physical Education",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_que_20170520.pdf",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "documentAvailability": {
+        "examinerReport": {
+          "state": "not-released",
+          "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_pef_20170823.pdf",
+          "checkedOn": "2026-12-19"
+        }
+      },
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Exam%20materials/5PE01_01_rms_20170823.pdf"
+    }
+  ],
+  "gcse/psychology/edexcel": [
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20110121.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20110517.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5PS02/01",
+      "group": "Unit 2",
+      "title": "Unit 2 · Social and Biological Psychological Debates",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_que_20110520.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 105,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20120307.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20120514.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_rms_20120823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_pef_20120823.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "code": "5PS02/01",
+      "group": "Unit 2",
+      "title": "Unit 2 · Social and Biological Psychological Debates",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_que_20120518.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 105,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_rms_20120823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_pef_20120823.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20130123.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20130603.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_pef_20130822.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "code": "5PS02/01",
+      "group": "Unit 2",
+      "title": "Unit 2 · Social and Biological Psychological Debates",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_que_20130607.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 105,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_pef_20130822.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/Question-paper-Unit-1-June-2014.pdf",
+      "durationMinutes": 75,
+      "maxMarks": 60,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/Mark-scheme-Unit-1-June-2014.pdf"
+    },
+    {
+      "year": 2014,
+      "session": "June 2014",
+      "code": "5PS02/01",
+      "group": "Unit 2",
+      "title": "Unit 2 · Social and Biological Psychological Debates",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/Question-paper-Unit-2-June-2014.pdf",
+      "durationMinutes": 105,
+      "maxMarks": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/Mark-scheme-Unit-2-June-2014.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20150601.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_msc_20150819.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_pef_20150819.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5PS02/01",
+      "group": "Unit 2",
+      "title": "Unit 2 · Social and Biological Psychological Debates",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_que_20150604.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 105,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_msc_20150819.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_pef_20150819.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20160606.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_rms_20160824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_pef_20160824.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5PS02/01",
+      "group": "Unit 2",
+      "title": "Unit 2 · Social and Biological Psychological Debates",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_que_20160609.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 105,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_pef_20160824.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20170710.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_pef_20170823.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5PS02/01",
+      "group": "Unit 2",
+      "title": "Unit 2 · Social and Biological Psychological Debates",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_que_20170710.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 105,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_pef_20170823.pdf"
+    },
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "code": "5PS01/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Perception and Dreaming",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_que_20180524.pdf",
+      "maxMarks": 60,
+      "durationMinutes": 75,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS01_01_rms_20180822.pdf"
+    },
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "code": "5PS02/01",
+      "group": "Unit 2",
+      "title": "Unit 2 · Social and Biological Psychological Debates",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_que_20180606.pdf",
+      "maxMarks": 90,
+      "durationMinutes": 105,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Exam%20materials/5PS02_01_rms_20180822.pdf"
+    }
+  ],
+  "gcse/spanish/edexcel": [
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "code": "5SP01/1H",
+      "title": "Unit 1 · Listening and Understanding in Spanish · Higher",
+      "group": "Unit 1",
+      "legacy": true,
+      "variant": "Higher",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Spanish/2009/Exam%20materials/5SP01_1H_pef_20100823.pdf"
+    }
+  ],
+  "gcse/statistics/edexcel": [
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5ST1F/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Foundation",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_que_20110627.pdf",
+      "variant": "Foundation",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "code": "5ST1H/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Higher",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_que_20110627.pdf",
+      "variant": "Higher",
+      "maxMarks": 100,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_rms_20110824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "code": "5ST1H/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Higher",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_que_20120618.pdf",
+      "variant": "Higher",
+      "maxMarks": 100,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_rms_20120823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_pef_20120823.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "code": "5ST1F/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Foundation",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_que_20130624.pdf",
+      "variant": "Foundation",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_pef_20130822.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5ST1F/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Foundation",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_que_20150618.pdf",
+      "variant": "Foundation",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_msc_20150819.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_pef_20150819.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "code": "5ST1H/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Higher",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_que_20150618.pdf",
+      "variant": "Higher",
+      "maxMarks": 100,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_msc_20150819.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_pef_20150819.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5ST1F/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Foundation",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_que_20160627.pdf",
+      "variant": "Foundation",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_rms_20160824.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_pef_20160824.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "code": "5ST1H/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Higher",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_que_20160627.pdf",
+      "variant": "Higher",
+      "maxMarks": 100,
+      "durationMinutes": 120,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_pef_20160824.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5ST1F/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Foundation",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_que_20170622.pdf",
+      "variant": "Foundation",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_rms_20170823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_pef_20170823.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "code": "5ST1H/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Higher",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_que_20170622.pdf",
+      "variant": "Higher",
+      "maxMarks": 100,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_rms_20170823.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_pef_20170823.pdf"
+    },
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "code": "5ST1F/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Foundation",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_que_20180622.pdf",
+      "variant": "Foundation",
+      "maxMarks": 80,
+      "durationMinutes": 90,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_rms_20180822.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1F_01_pef_20180822.pdf"
+    },
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "code": "5ST1H/01",
+      "group": "Unit 1",
+      "title": "Unit 1 · Statistics · Higher",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_que_20180622.pdf",
+      "variant": "Higher",
+      "maxMarks": 100,
+      "durationMinutes": 120,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_rms_20180822.pdf",
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/5ST1H_01_pef_20180822.pdf"
+    }
+  ]
+}

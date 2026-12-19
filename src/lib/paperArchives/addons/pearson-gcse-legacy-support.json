@@ -1,0 +1,156 @@
+{
+  "gcse/history/edexcel": [
+    {
+      "label": "History A legacy specification (2HA01, from 2015)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Specification%20and%20sample%20assessments/9781446907665_GCSE_Lin_History_A_for_WEB.pdf"
+    },
+    {
+      "label": "History A legacy sample assessments (2HA01)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Specification%20and%20sample%20assessments/GCSE_History_A_for_2013_SAMs.pdf"
+    },
+    {
+      "label": "History B legacy specification (2HB01, from 2015)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Specification%20and%20sample%20assessments/9781446907672_GCSE_Lin_History_B_Issue_5_for_WEB.pdf"
+    },
+    {
+      "label": "History B legacy sample assessments (2HB01)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Specification%20and%20sample%20assessments/GCSE_History%20B_for_2013_SAMs.pdf"
+    }
+  ],
+  "gcse/french/edexcel": [
+    {
+      "label": "French legacy specification (2FR01, Issue 3)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2009/Specification%20and%20sample%20assessments/GCSE%20French%20spec%20Issue%203%20UG025111_090112.pdf"
+    }
+  ],
+  "gcse/spanish/edexcel": [
+    {
+      "label": "Spanish legacy specification (2SP01, Issue 5)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Spanish/2009/Specification%20and%20sample%20assessments/UG033594_GCSE_Lin_Spanish_Issue_5_Print.pdf"
+    },
+    {
+      "label": "Spanish legacy sample assessments (2SP01)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Spanish/2009/Specification%20and%20sample%20assessments/Edexcel%20GCSE%202009%20Spanish%20-%20SAM.pdf"
+    }
+  ],
+  "gcse/german/edexcel": [
+    {
+      "label": "German legacy specification (2GN01, Issue 5)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/German/2009/Specification%20and%20sample%20assessments/UG033591_GCSE_Lin_German_spec_Iss5_print.pdf"
+    }
+  ],
+  "gcse/business/edexcel": [
+    {
+      "label": "Business Studies legacy specification (2BS01, Issue 3)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2009/Specification%20and%20sample%20assessments/GCSE_Business_Spec_2012.pdf"
+    }
+  ],
+  "gcse/psychology/edexcel": [
+    {
+      "label": "Psychology legacy specification (2PS01, Issue 2)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Specification%20and%20sample%20assessments/GCSE_Psychology_Spec-2012.pdf"
+    },
+    {
+      "label": "Psychology legacy sample assessments (2PS01)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Psychology/2009/Specification%20and%20sample%20assessments/Edexcel%20GCSE%20Psychology%20-%20SAM.pdf"
+    }
+  ],
+  "gcse/music/edexcel": [
+    {
+      "label": "Music legacy specification (2MU01, Issue 3)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Music/2009/Specification%20and%20sample%20assessments/GCSE_Music_Spec_2012.pdf"
+    }
+  ],
+  "gcse/astronomy/edexcel": [
+    {
+      "label": "Astronomy legacy specification (2AS01, 2009 edition)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Specification%20and%20sample%20assessments/Edexcel%20GCSE%20Astronomy%20-%20Spec.pdf"
+    },
+    {
+      "label": "Astronomy legacy specification (2AS01, Issue 2)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2009/Specification%20and%20sample%20assessments/GCSE_Astronomy_Spec_2012.pdf"
+    }
+  ],
+  "gcse/geography/edexcel-a": [
+    {
+      "label": "Geography A legacy specification (2GA01, Issue 5)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2009/Specification%20and%20sample%20assessments/9781446911907_GCSE_Lin_Geog_A_Issue_5.pdf"
+    }
+  ],
+  "gcse/geography/edexcel-b": [
+    {
+      "label": "Geography B legacy specification (2GB01, Issue 5)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2009/Specification%20and%20sample%20assessments/9781446911914_GCSE_Lin_Geog_B_Issue_5.pdf"
+    }
+  ],
+  "gcse/physical-education/edexcel": [
+    {
+      "label": "Physical Education legacy example questions (2PE01, not a full paper)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Physical%20Education/2009/Specification%20and%20sample%20assessments/Edexcel%20GCSE%20PE%20-%20Example%20questions.pdf"
+    }
+  ],
+  "gcse/english-language/edexcel": [
+    {
+      "label": "English Language legacy specification (2EN01, Issue 3)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Language/2010/Specification%20and%20sample%20assessments/9781446912515_GCSE_Lin_EngLang_Issue_3.pdf"
+    }
+  ],
+  "gcse/english-literature/edexcel": [
+    {
+      "label": "English Literature legacy specification (2ET01, Issue 3)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Literature/2010/Specification%20and%20sample%20assessments/UG033462_GCSE_Lin_English_Literature_spec_Issue_3_for_Web.pdf"
+    }
+  ],
+  "gcse/drama/edexcel": [
+    {
+      "label": "Drama legacy specification (2DR01, Issue 3)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Drama/2009/Specification%20and%20sample%20assessments/UG030946_GCSE_Drama_Spec_2012.pdf"
+    }
+  ],
+  "gcse/citizenship-studies/edexcel": [
+    {
+      "label": "Citizenship Studies legacy specification (2CS01, Issue 2)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Citizenship%20Studies/2009/Specification%20and%20sample%20assessments/GCSE_Citizenship_Spec_2012.pdf"
+    }
+  ],
+  "gcse/arabic/edexcel": [
+    {
+      "label": "Arabic legacy specification (2AR01, Issue 2)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Arabic/2009/Specification%20and%20sample%20assessments/GCSE%20Arabic%20spec%20060112.pdf"
+    }
+  ],
+  "gcse/russian/edexcel": [
+    {
+      "label": "Russian legacy specification (2RU01, Issue 2)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Russian/2009/Specification%20and%20sample%20assessments/GCSE_Russian_Spec_2012.pdf"
+    },
+    {
+      "label": "Russian legacy sample assessments (2RU01, Issue 2)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Russian/2009/Specification%20and%20sample%20assessments/GCSE2009-Russian-SAMs-v-2-June-2011.pdf"
+    }
+  ],
+  "gcse/japanese/edexcel": [
+    {
+      "label": "Japanese legacy sample assessments (2JA01)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Japanese/2009/Specification%20and%20sample%20assessments/Edexcel%20GCSE%20Japanese%20-%20SAM.pdf"
+    }
+  ],
+  "gcse/statistics/edexcel": [
+    {
+      "label": "Statistics legacy assessment route overview (2ST01)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2009/Exam-materials/Statistics%20Subject%20Overview.pdf"
+    }
+  ],
+  "gcse/religious-studies/edexcel-a": [
+    {
+      "label": "Pre-reform Religious Studies specification (2RS01, separate from current Route A)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Religious%20Studies/2009/Specification%20and%20sample%20assessments/GCSE_Religious_Studies_Spec_2012.pdf"
+    }
+  ],
+  "gcse/religious-studies/edexcel-b": [
+    {
+      "label": "Pre-reform Religious Studies specification (2RS01, separate from current Route B)",
+      "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Religious%20Studies/2009/Specification%20and%20sample%20assessments/GCSE_Religious_Studies_Spec_2012.pdf"
+    }
+  ]
+}
