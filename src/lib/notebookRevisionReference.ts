@@ -30,7 +30,7 @@ function choiceParams(reference: RevisionReference) {
   if (item) {
     query.set("item", item);
     const page = notebookRevisionPage(reference.page);
-    if (page && page > 1) query.set("notePage", String(page));
+    if (page) query.set("notePage", String(page));
   }
   return query;
 }

@@ -23,7 +23,7 @@ function inkPaths(mark:Extract<NotebookPaperResponse["marks"][number],{points:un
   return byWidth;
 }
 
-function PaperResponse({response,initialOpen}:{response:NotebookPaperResponse;initialOpen:boolean}) {
+export function PaperResponse({response,initialOpen}:{response:NotebookPaperResponse;initialOpen:boolean}) {
   const [open,setOpen]=useState(initialOpen);
   return <details open={open} onToggle={event=>setOpen(event.currentTarget.open)}>
     <summary>{response.label}{response.page ? <small> · Paper page {response.page}</small> : null}</summary>

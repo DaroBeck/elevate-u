@@ -15,7 +15,7 @@ import { FinishedPaperReview } from "@/components/study/FinishedPaperReview";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
 import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
-import { finishPlannedStudy, type PlannedResult } from "@/components/hub/plannedStudyStorage";
+import { dismissPlannedFinish, finishPlannedStudy, markFinishedBlockDone, type PlannedResult } from "@/components/hub/plannedStudyStorage";
 import { plannedRunPlanHref, type PlannedRun } from "@/lib/plannedStudy";
 import { examActiveSeconds } from "@/lib/hubActivity";
 
@@ -182,6 +182,7 @@ export function TimedPaperSession({
   const [confirmReset, setConfirmReset] = useState(false);
   const [customMinutes, setCustomMinutes] = useState(() => planned ? String(planned.run.block.duration) : "");
   const [planResult, setPlanResult] = useState<PlannedResult>();
+  const [planDecision,setPlanDecision] = useState("");
   const [extraPercent, setExtraPercent] = useState<number | null>(0);
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [mistake, setMistake] = useState<MistakeSource>();
@@ -239,7 +240,7 @@ export function TimedPaperSession({
   const savePlanResult = useCallback((endedAt: number, seconds: number) => {
     if (!planned) return;
     const result = finishPlannedStudy(planned.owner, planned.run.id, {endedAt, seconds});
-    if (result==="done" || result==="log-only") {
+    if (result==="ready" || result==="done" || result==="log-only") {
       storeAutomaticCompletions(storageKey,{[paperKey]:endedAt});
       notifyChecklistChanged();
     }
@@ -272,11 +273,11 @@ export function TimedPaperSession({
   useEffect(()=>{
     // Recovery after interruption between persisting a finished attempt and
     // writing the receipt. Successful retries cannot double-count the session.
-    if (!planned || attempt.finishedAt===null || planResult!==undefined) return;
+    if (!planned || attempt.finishedAt===null || planResult!==undefined || planDecision) return;
     const at=attempt.finishedAt;
     const frame=requestAnimationFrame(()=>commitPlannedFinish(at));
     return ()=>cancelAnimationFrame(frame);
-  },[planned,attempt.finishedAt,planResult,commitPlannedFinish]);
+  },[planned,attempt.finishedAt,planResult,planDecision,commitPlannedFinish]);
 
   function closePlannedPaper() {
     if(freshRetry) {
@@ -511,10 +512,22 @@ export function TimedPaperSession({
                     </div>
                   ) : planned ? (
                     <div className="flex flex-wrap gap-2 py-1 text-xs text-secondary" role="status">
-                      {planResult==="done" ? "Study saved. Your plan block is Done." :
+                      {planDecision || (planResult==="ready" ? "Study time saved. You can mark the plan block done or leave it planned." :
+                       planResult==="done" ? "Study saved. Your plan block is Done." :
                        planResult==="log-only" ? "Study time saved. Your plan block was removed or skipped." :
-                       planResult==="storage" ? "Couldn’t finish saving to this browser." : "Planned paper finished."}
+                       planResult==="storage" ? "Couldn’t finish saving to this browser." : "Planned paper finished.")}
                       {planResult==="storage" && <button type="button" className={secondaryButton} onClick={()=>commitPlannedFinish(attempt.finishedAt??attempt.endsAt??Date.now())}>Save again</button>}
+                      {planResult==="ready" && <>
+                        <button type="button" className={secondaryButton} onClick={()=>{
+                          const result=markFinishedBlockDone(planned.owner,planned.run.id);
+                          if(result==="done" || result==="log-only") {setPlanDecision("");setPlanResult(result);}
+                          else setPlanDecision(result==="storage" ? "Couldn’t update the plan yet. Try again." : "This plan choice is no longer available.");
+                        }}>Mark block done</button>
+                        <button type="button" className={secondaryButton} onClick={()=>{
+                          if(dismissPlannedFinish(planned.owner,planned.run.id)) {setPlanDecision("Study time saved. The block stays on your plan.");setPlanResult(undefined);}
+                          else setPlanDecision("Couldn’t save that choice yet. Try again.");
+                        }}>Leave planned</button>
+                      </>}
                       <Link href={plannedRunPlanHref(planned.run)} className={secondaryButton+" inline-flex items-center"}>Back to plan</Link>
                       <Link href="/hub?view=progress" className={secondaryButton+" inline-flex items-center"}>View Progress</Link>
                     </div>

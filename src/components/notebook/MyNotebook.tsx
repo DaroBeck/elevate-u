@@ -50,6 +50,8 @@ import { clearNotebookPaperCapture, readNotebookPaperCapture, type NotebookPaper
 import { clearNotebookStudyCapture, readNotebookStudyCapture, type NotebookStudyCapture } from "@/lib/notebookStudyCapture";
 import { notebookRevisionHref } from "@/lib/notebookRevisionReference";
 import { NotebookDeskShelves, NotebookLibrary } from "./NotebookDeskShelf";
+import { correctionPaperTarget } from "@/lib/notebookPaperCorrections";
+import { NotebookPaperReader } from "./NotebookPaperReader";
 import { NotebookPaperWork } from "./NotebookPaperWork";
 import { notebookSourceEvent } from "@/lib/notebookSourceEvent";
 import { NotebookSourceList, notebookReadBesideHref } from "./NotebookSourceList";
@@ -101,6 +103,9 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const [showLibrary,setShowLibrary]=useState(false);
   const [libraryCourse,setLibraryCourse]=useState("");
   const [hideReference,setHideReference]=useState(false);
+  const [referenceFocus,setReferenceFocus]=useState<"notes"|"resource">("resource");
+  const [paperReference,setPaperReference]=useState<{noteId:string;source:Source}>();
+  const [referenceKind,setReferenceKind]=useState<"revision"|"paper">("revision");
   const [pendingCapture,setPendingCapture]=useState<{paper:NotebookPaperCapture;study?:never}|{study:NotebookStudyCapture;paper?:never}>();
   const [captureShelf,setCaptureShelf]=useState<string>();
   const [recentOpened,setRecentOpened]=useState<string[]>(()=>typeof window==="undefined"?[]:readNotebookRecent(scope));
@@ -563,19 +568,31 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const sourceDisabled=Boolean(note?.resource);
   const currentTitle=note?.title??"";
   const selectedVersion=note?.versions?.find(v=>v.id===showVersion);
-  const referencePanel=revisionReader&&<section ref={revisionDock} tabIndex={-1} className={deskStyles.library+" "+deskStyles.reference} aria-label="Revision notes reference">
+  const activePaper=paperReference?.noteId===note?.id ? paperReference?.source : undefined;
+  const showPaper=Boolean(activePaper&&(!revisionReader||referenceKind==="paper"));
+  const hasCompanion=Boolean(activePaper||revisionReader);
+  const companionOpen=hasCompanion&&!hideReference&&pageSurface==="notes"&&!overview&&Boolean(note);
+  function showPaperBeside(next:Source){
+    if(!note||!correctionPaperTarget(next.href))return;
+    setPaperReference({noteId:note.id,source:next});setReferenceKind("paper");
+    setHideReference(false);setReferenceFocus("resource");setSurface({noteId:note.id,kind:"notes"});
+    requestAnimationFrame(()=>revisionDock.current?.focus({preventScroll:true}));
+  }
+  const referencePanel=hasCompanion&&<section ref={revisionDock} id="notebook-desk-resource" tabIndex={-1} data-companion-pane="resource" className={deskStyles.library+" "+deskStyles.reference} aria-label="Study resource">
     <div className={deskStyles.shelfButtons}>
-      <button type="button" aria-expanded={!hideReference} onClick={()=>setHideReference(!hideReference)}>{hideReference?"Show revision notes":"Hide revision notes"}</button>
-      {note&&pageSurface==="notes"&&<button type="button" onClick={()=>editorHost.current?.querySelector<HTMLElement>('[contenteditable="true"]')?.focus()}>Back to writing</button>}
+      <button type="button" aria-expanded={!hideReference} onClick={()=>setHideReference(!hideReference)}>{hideReference?"Show resource":"Hide resource"}</button>
+      {note&&pageSurface==="notes"&&<button type="button" onClick={()=>{setReferenceFocus("notes");requestAnimationFrame(()=>editorHost.current?.querySelector<HTMLElement>('[contenteditable="true"]')?.focus());}}>Back to writing</button>}
       {!note&&revisionCourse&&<button type="button" onClick={()=>newNote("Revision notes",undefined,{href:source?.href??revisionCourse+"/revision-notes",title:"Revision Notes"})}>Take a note</button>}
-      <Link href={notebookHref(note?.id)} prefetch={false} scroll={false}>Close reader</Link>
+      {activePaper&&revisionReader&&<button type="button" onClick={()=>setReferenceKind(showPaper?"revision":"paper")}>{showPaper?"Show revision notes":"Show question paper"}</button>}
+      {showPaper?<button type="button" onClick={()=>{setPaperReference(undefined);setReferenceKind("revision");setReferenceFocus("notes");}}>Close paper</button>:<Link href={notebookHref(note?.id)} prefetch={false} scroll={false}>Close reader</Link>}
     </div>
-    <div hidden={hideReference}>{revisionReader}</div>
+    {revisionReader&&<div hidden={hideReference||showPaper}>{revisionReader}</div>}
+    {activePaper&&<div hidden={hideReference||!showPaper}><NotebookPaperReader scope={scope} source={activePaper} onSave={addPageSource}/></div>}
   </section>;
-  return <section className={styles.workspace} aria-label="My Notebook" data-focus={focus}>
+  return <section className={styles.workspace} aria-label="My Notebook" data-focus={focus} data-companion={companionOpen}>
     <header className={styles.heading}>
       <div className={styles.emblem}><NotebookPen size={25} aria-hidden="true"/></div>
-      <div className={styles.headingCopy}><h2>My Notebook</h2><p>On My Desk · Private by default</p></div>
+      <div className={styles.headingCopy}><h2>My Notebook</h2><p>On My Desk · Saved on this device by default</p></div>
       <div className={styles.topActions}>
         <button type="button" className={styles.command} onClick={()=>newNote()}><Plus size={16} aria-hidden="true"/> New page</button>
         <button type="button" className={styles.smallButton} onClick={()=>setQuick(true)} title="Quick switcher (Ctrl or Command + K outside the editor)"><Search size={16} aria-hidden="true"/> Find a page</button>
@@ -595,6 +612,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         </details>
       </div>
     </header>
+    <div className={styles.backupCue}><p>Keep a copy of your own writing and work. Reading references are saved as links, not Library files.</p><button type="button" className={styles.smallButton} onClick={()=>setShowImport(true)}><Download size={16} aria-hidden="true"/> Back up my work</button></div>
     {scope!=="visitor"&&<NotebookPrivateSync scope={scope} flush={flush} refresh={refresh}/>}
     {pendingCapture&&<section className={deskStyles.capture} aria-label="Add this work to My Notebook">
       <h3>{pendingCapture.paper?"Save your paper work":pendingCapture.study.kind==="question"?"Save a question reference":"Save this Blurt"}</h3>
@@ -677,8 +695,9 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         </div>
         {readerMode?<div className={styles.sourceBanner}><Trash2 size={17} aria-hidden="true"/><div><strong>This page is in the trash</strong><p>Restore it to edit again.</p></div><button type="button" className={styles.smallButton} onClick={()=>{update(s=>restoreNotebookNote(s,note.id),true);setView("pages");}}>Restore</button><button type="button" className={styles.smallButton} onClick={()=>setDeleteConfirm(note.id)}>Delete permanently</button></div>:note.resource&&<div className={deskStyles.shelfButtons}><Link className={styles.resource} href={note.resource.href} prefetch={false}><Link2 size={15} aria-hidden="true"/> {note.resource.title}</Link>
           {besidePrimary&&!revisionReader&&<Link href={besidePrimary} prefetch={false}>Read beside this page</Link>}
+          {correctionPaperTarget(note.resource.href)&&<button type="button" onClick={()=>showPaperBeside(note.resource!)}>Read paper beside my notes</button>}
         </div>}
-        {!readerMode&&<NotebookSourceList key={note.id} noteId={note.id} sources={note.sources??[]} onAdd={addPageSource} onRemove={href=>edit({sources:(note.sources??[]).filter(item=>item.href!==href)},true)} onBrowse={()=>showLibraryPanel()}/>}
+        {!readerMode&&<NotebookSourceList key={note.id} noteId={note.id} sources={note.sources??[]} onAdd={addPageSource} onRemove={href=>edit({sources:(note.sources??[]).filter(item=>item.href!==href)},true)} onBrowse={()=>showLibraryPanel()} onReadPaper={showPaperBeside}/>}
         {!readerMode&&<label className={styles.surfacePicker}>On this page
           <select aria-label="Page surface" value={pageSurface} onChange={e=>setSurface({noteId:note.id,kind:e.target.value as Surface})}>
             {visibleSurfaces.map(([kind,label])=><option key={kind} value={kind}>{label}</option>)}
@@ -687,12 +706,17 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         {!readerMode&&<div className={styles.paperTabs} role="group" aria-label="Page surface">
           {visibleSurfaces.map(([kind,label])=><button key={kind} type="button" aria-pressed={pageSurface===kind} onClick={()=>setSurface({noteId:note.id,kind})}>{label}{kind==="ink"&&note.ink?.length?" · ink":""}</button>)}
         </div>}
-        {pageSurface==="notes"&&revisionReader&&<div className={deskStyles.referenceJump}><button className={styles.smallButton} type="button" onClick={()=>{setHideReference(false);requestAnimationFrame(()=>revisionDock.current?.focus());}}>Jump to revision notes</button></div>}
+        {pageSurface==="notes"&&hasCompanion&&hideReference&&<button className={styles.smallButton} type="button" onClick={()=>{setHideReference(false);setReferenceFocus("resource");requestAnimationFrame(()=>revisionDock.current?.focus());}}>Show resource</button>}
+        {companionOpen&&<div className={styles.companionSwitch} role="group" aria-label="Notebook reading layout">
+          <button type="button" className={styles.smallButton} aria-pressed={referenceFocus==="resource"} aria-controls="notebook-desk-resource" onClick={()=>setReferenceFocus("resource")}>Resource</button>
+          <button type="button" className={styles.smallButton} aria-pressed={referenceFocus==="notes"} aria-controls="notebook-desk-notes" onClick={()=>setReferenceFocus("notes")}>My notes</button>
+        </div>}
+        {pageSurface==="paper"&&note.paperWork&&correctionPaperTarget(note.paperWork.source.href)&&<button type="button" className={styles.smallButton} onClick={()=>showPaperBeside(note.paperWork!.source)}>Read paper beside my notes</button>}
         {pageSurface==="paper"&&note.paperWork&&<NotebookPaperWork key={note.id+":"+note.paperWork.id} scope={scope} work={note.paperWork} corrections={note.paperCorrections} onSaveCorrections={value=>commit(current=>updateNotebookNote(current,note.id,{paperCorrections:value}))}/>}
-        <div className={styles.pageWorkArea} data-split={Boolean((comparing||revisionReader&&!hideReference)&&pageSurface==="notes")}>
-          <div ref={editorHost} className={styles.editorArea} hidden={pageSurface!=="notes"}><NotebookEditor key={note.id} noteId={note.id} content={note.content} editable={!readerMode} contentVersion={editVersion+":"+externalVersion} onChange={content=>edit({content})} onWikiLink={(id,href)=>open(id,false,true,href)} onRecallSelection={text=>{setRecallDraft(prior=>({noteId:note.id,text,sequence:(prior?.sequence??0)+1}));setSurface({noteId:note.id,kind:"recall"});}} knownNotes={allActive.map(({id,title})=>({id,title}))}/></div>
+        <div className={styles.pageWorkArea} data-split={Boolean((comparing||companionOpen)&&pageSurface==="notes")} data-reading={companionOpen?referenceFocus:undefined}>
+          <div ref={editorHost} id="notebook-desk-notes" data-companion-pane="notes" className={styles.editorArea} hidden={pageSurface!=="notes"}><NotebookEditor key={note.id} noteId={note.id} content={note.content} editable={!readerMode} contentVersion={editVersion+":"+externalVersion} onChange={content=>edit({content})} onWikiLink={(id,href)=>open(id,false,true,href)} onRecallSelection={text=>{setRecallDraft(prior=>({noteId:note.id,text,sequence:(prior?.sequence??0)+1}));setSurface({noteId:note.id,kind:"recall"});}} knownNotes={allActive.map(({id,title})=>({id,title}))}/></div>
           {pageSurface==="notes"&&referencePanel}
-          {comparing&&!revisionReader&&pageSurface==="notes"&&<section className={styles.compare} aria-label="Reference page"><header><h3>{comparing.title}</h3><button type="button" className={styles.iconButton} aria-label="Close reference page" onClick={()=>setCompare(undefined)}><X size={15} aria-hidden="true"/></button></header><NotebookEditor key={"reference:"+comparing.id} noteId={comparing.id} content={comparing.content} contentVersion={comparing.updatedAt} editable={false} onChange={()=>{}} onWikiLink={(id,href)=>open(id,false,true,href)}/></section>}
+          {comparing&&!hasCompanion&&pageSurface==="notes"&&<section className={styles.compare} aria-label="Reference page"><header><h3>{comparing.title}</h3><button type="button" className={styles.iconButton} aria-label="Close reference page" onClick={()=>setCompare(undefined)}><X size={15} aria-hidden="true"/></button></header><NotebookEditor key={"reference:"+comparing.id} noteId={comparing.id} content={comparing.content} contentVersion={comparing.updatedAt} editable={false} onChange={()=>{}} onWikiLink={(id,href)=>open(id,false,true,href)}/></section>}
         </div>
         {pageSurface==="ink"&&<NotebookInk key={note.id+":"+externalVersion} strokes={note.ink??[]} disabled={readerMode} onChange={ink=>edit({ink},true)}/>}
         {pageSurface==="attachments"&&!readerMode&&<NotebookAttachments key={scope+":"+note.id+":"+citationVersion} scope={scope} noteId={note.id} onQuote={citePdfText}/>}
@@ -780,7 +804,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
       {deleteConfirm&&<><h2 id="notebook-dialog-title">Delete this page permanently?</h2><p>This removes the selected page and its attachments. Its subpages are not deleted. You can export a copy first.</p><div className={styles.topActions}><button type="button" className={styles.smallButton} onClick={closeDialog}>Cancel</button><button type="button" className={styles.command} onClick={()=>void deleteEntirePage(deleteConfirm)}>Delete page</button></div></>}
       {showVersion==="reload"&&<><h2 id="notebook-dialog-title">Reload saved notes?</h2><p>Unsaved edits in this tab will be discarded. Export a recovery copy first if you want to keep them.</p><div className={styles.topActions}><button type="button" className={styles.smallButton} onClick={closeDialog}>Cancel</button><button type="button" className={styles.command} onClick={()=>{refresh();closeDialog();}}>Reload saved notes</button></div></>}
       {showVersion&&showVersion!=="reload"&&note&&selectedVersion&&<><h2 id="notebook-dialog-title">Review this saved version</h2><NotebookVersionDiff current={note} saved={selectedVersion}/><p>We’ll save the current version before restoring the one you selected.</p><div className={styles.topActions}><button type="button" className={styles.smallButton} onClick={closeDialog}>Cancel</button><button type="button" className={styles.command} onClick={()=>{update(s=>restoreNotebookNoteVersion(s,note.id,showVersion),true);setEditVersion(x=>x+1);closeDialog();}}>Restore version</button></div></>}
-      {showImport&&<><h2 id="notebook-dialog-title">Import or export</h2><p>A workspace backup includes pages, sketches, study cards, attachments, canvases, databases, saved collections and trash, up to {notebookWorkspaceBundleLimit/1_000_000} MB. JSON and vault ZIP are smaller, notes-only options. Backups contain private content. Imports add a separate copy.</p>{bundleWorking&&<p role="status">Preparing the workspace file…</p>}<div className={styles.importActions}><button type="button" className={styles.command} disabled={bundleWorking} onClick={()=>void exportWorkspace()}>Export full workspace</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>makeFile(exportNotebookBackup(state,undefined,false),"elevateu-notebook-backup.json","application/json")}>Export notebook backup (JSON)</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>{try{const archive=exportNotebookZip(state);makeFile(archive,"elevateu-notebooks.zip","application/zip");}catch{setNotice("Couldn’t build the ZIP. Try exporting a JSON backup.");}}}>Export notebook vault (ZIP)</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>pickFile.current?.click()}>Import workspace, Markdown, JSON or ZIP</button><input ref={pickFile} type="file" accept=".md,.markdown,.json,.zip,.elevateu" multiple onChange={importFile} hidden/><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={closeDialog}>Close</button></div></>}
+      {showImport&&<><h2 id="notebook-dialog-title">Import or export</h2><p>Backups contain your private notes and work, not the original ElevateU Library files. Saved page references stay as links. A workspace backup also includes your attachments, canvases, databases and trash, up to {notebookWorkspaceBundleLimit/1_000_000} MB. Imports add a separate copy.</p>{bundleWorking&&<p role="status">Preparing the workspace file…</p>}<div className={styles.importActions}><button type="button" className={styles.command} disabled={bundleWorking} onClick={()=>void exportWorkspace()}>Export full workspace</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>makeFile(exportNotebookBackup(state,undefined,false),"elevateu-notebook-backup.json","application/json")}>Export notebook backup (JSON)</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>{try{const archive=exportNotebookZip(state);makeFile(archive,"elevateu-notebooks.zip","application/zip");}catch{setNotice("Couldn’t build the ZIP. Try exporting a JSON backup.");}}}>Export notebook vault (ZIP)</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>pickFile.current?.click()}>Import workspace, Markdown, JSON or ZIP</button><input ref={pickFile} type="file" accept=".md,.markdown,.json,.zip,.elevateu" multiple onChange={importFile} hidden/><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={closeDialog}>Close</button></div></>}
     </dialog>
   </section>;
 }

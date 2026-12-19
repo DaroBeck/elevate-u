@@ -1,3 +1,4 @@
+import { notebookPaperPage } from "./notebookReaderPosition";
 import { notebookSource } from "./notebookContext";
 import { notebookRevisionItemId, notebookRevisionPage } from "./notebookRevisionReference";
 import { planCoursePattern } from "./planResourceLinks";
@@ -107,7 +108,10 @@ export function notebookSourceReference(input: unknown, label?: unknown): Notebo
     append("period",publicId(get("period")));
     append("qualification",choice(get("qualification"),["as-level","a-level"]));
     // Attempt/retry URLs become a paper reference, never a link that starts a timed attempt.
-    append("focusPaper",publicValue(get("focusPaper") ?? get("attempt") ?? get("retryPaper"),1300));
+    const exactPaper=publicValue(get("focusPaper") ?? get("attempt") ?? get("retryPaper"),1300);
+    append("focusPaper",exactPaper);
+    const paperPage=exactPaper && notebookPaperPage(get("paperPage"));
+    if(paperPage)append("paperPage",String(paperPage));
     append("paper",publicValue(get("paper"),180));
     append("session",publicValue(get("session") ?? get("year"),180));
     if(get("modified")==="1")append("modified","1");

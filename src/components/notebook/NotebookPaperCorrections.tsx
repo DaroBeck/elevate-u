@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
-import { addStudyMistake } from "@/components/study/studyStorage";
+import { addStudyMistake, findStudyMistake } from "@/components/study/studyStorage";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { PaperPdfView } from "@/components/pastpapers/PaperPdfView";
 import { getStudyAccountScope } from "@/lib/accountStudyScope";
 import { cleanPaperHref } from "@/lib/cleanRetry";
+import { mistakeReviewHref } from "@/lib/paperQuestionRetry";
 import { officialPaperLink } from "@/lib/studyWorkspace";
 import { cleanPaperCorrections, correctionPaperTarget, paperCorrectionLength, paperCorrectionLimit, type NotebookPaperCorrection } from "@/lib/notebookPaperCorrections";
 import type { NotebookPaperCapture } from "@/lib/notebookPaperCapture";
@@ -24,6 +25,7 @@ export function NotebookPaperCorrections({scope,work,corrections=[],onSaveCorrec
   const [text,setText]=useState("");
   const [editing,setEditing]=useState<string>();
   const [status,setStatus]=useState("");
+  const [retryLink,setRetryLink]=useState<string>();
   const [loading,setLoading]=useState(false);
   const [paper,setPaper]=useState<{href:string;inline:boolean}>();
   async function loadPaper() {
@@ -48,14 +50,17 @@ export function NotebookPaperCorrections({scope,work,corrections=[],onSaveCorrec
     setEditing(undefined);setQuestion("");setText("");setOriginal("");setStatus("Correction saved separately from the original work.");
   }
   function retry(row:NotebookPaperCorrection) {
+    setRetryLink(undefined);
     const owner=getStudyAccountScope();
     if(accountOwner!==scope||owner&&owner!==scope){setStatus("Switch back to this notebook’s account to add a retry.");return;}
     if(!target){setStatus("This saved work has no exact paper link to retry.");return;}
     const href=cleanPaperHref(target.archive,target.key);
     if(!href){setStatus("This exact paper couldn't be added to the Mistake Bank.");return;}
-    const ok=addStudyMistake({title:"Retry "+row.question+" · "+work.source.title,subject:"Past-paper corrections",
-      question:row.question,notes:"",href,paperUrl:paper?.href,paperRetry:true});
-    setStatus(ok?"Added to your Mistake Bank. Your correction stays in this notebook.":"Couldn’t add this retry. The correction is still saved.");
+    const input={title:"Retry "+row.question+" · "+work.source.title,subject:"Past-paper corrections",
+      question:row.question,notes:"",href,paperUrl:paper?.href,paperRetry:true};
+    const ok=addStudyMistake(input);
+    if(ok)setRetryLink(mistakeReviewHref(findStudyMistake(input)?.id));
+    setStatus(ok?"Ready in your Mistake Bank. Your correction stays in this notebook.":"Couldn’t add this retry. The correction is still saved.");
   }
   return <div className="rounded-xl border border-[var(--surface-border)] p-3">
     <div className="grid min-w-0 gap-4 xl:grid-cols-2">
@@ -97,6 +102,6 @@ export function NotebookPaperCorrections({scope,work,corrections=[],onSaveCorrec
         </details>
       </section>
     </div>
-    {status&&<p className="mt-2 text-sm text-secondary" role="status">{status}</p>}
+    {status&&<p className="mt-2 text-sm text-secondary" role="status">{status}{retryLink&&<> <Link href={retryLink} className="font-semibold text-accent underline">Open this retry in Mistake Bank</Link></>}</p>}
   </div>;
 }

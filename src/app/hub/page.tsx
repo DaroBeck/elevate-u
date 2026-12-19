@@ -44,7 +44,7 @@ export default async function HubPage({searchParams}: {searchParams: Promise<Rec
       attachmentLink={isNotebookId(params.noteId)&&isNotebookId(params.attachment)}
       source={notebookSource(params.source,params.label)}
       captureMode={params.paperCapture==="1"?"paper":params.studyCapture==="1"?"study":undefined}
-      revisionCourse={referenceCourse} revisionReader={referenceCourse?<NotebookRevisionReader coursePath={referenceCourse}/>:undefined}
+      revisionCourse={referenceCourse} revisionReader={referenceCourse?<NotebookRevisionReader coursePath={referenceCourse} scope={user?.id??"visitor"}/>:undefined}
     />:undefined}
     view={typeof params.view === "string" ? params.view : undefined} initialDay={initialDay} initialCoursePlan={typeof params.coursePlan==="string"&&coursePlanIdPattern.test(params.coursePlan)?params.coursePlan:undefined} initialReview={typeof params.review==="string"&&/^[a-zA-Z0-9-]{1,80}$/.test(params.review)?params.review:undefined} serverTime={serverTime} accountChangeAt={status.locked ? status.nextChangeAt ?? undefined : undefined} />;
 }

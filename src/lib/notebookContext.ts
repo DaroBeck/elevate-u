@@ -1,3 +1,4 @@
+import { notebookPaperPage } from "./notebookReaderPosition";
 import { studyTiers, studyFormats } from "./studySubjectDefaults";
 import { studyLink } from "./studyWorkspace";
 
@@ -17,6 +18,10 @@ export function notebookSource(value: unknown, label: unknown) {
     const exact = new URL(value, "https://notebook.invalid").searchParams.get(name);
     if (exact && exact.length <= (name === "focusPaper" ? 1300 : 250) && !/[\u0000-\u001f\u007f]/.test(exact)) {
       cleaned.searchParams.set(name, exact);
+      if(name==="focusPaper"){
+        const page=notebookPaperPage(new URL(value,"https://notebook.invalid").searchParams.get("paperPage"));
+        if(page)cleaned.searchParams.set("paperPage",String(page));
+      }
       href = cleaned.pathname + cleaned.search;
     }
   }

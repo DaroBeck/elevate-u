@@ -565,7 +565,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
               <button className={control} type="button" onClick={()=>duplicateBlock(original)}><Copy size={14} aria-hidden/>Duplicate</button>
               <button className={control} type="button" onClick={()=>setRemove(original.id)}><Trash2 size={14} aria-hidden/>Delete</button>
             </div>}
-          {original.status!=="done"&&original.status!=="skipped"&&<p className="text-xs text-secondary">{plannedPaperKey(original)?"Opens the exact paper and its exam timer.":"Starts a focus timer for the length of this block."} Finishing logs your study and marks this block Done.</p>}
+          {original.status!=="done"&&original.status!=="skipped"&&<p className="text-xs text-secondary">{plannedPaperKey(original)?"Opens the exact paper and its exam timer.":"Starts a focus timer for the length of this block."} Finishing logs the time you studied. You can then mark this block done or leave it on your plan.</p>}
           {original.status!=="done"&&original.status!=="skipped"&&<details><summary className="cursor-pointer py-2 text-sm text-secondary">Export this block</summary>
             <div className="flex flex-wrap gap-2"><DocumentLink className={control} href={googleCalendarUrl(original,subjects.find(s=>s.key===original.subjectKey)?.label)}>Google Calendar <ExternalLink size={12} aria-hidden/></DocumentLink>
               <button className={control} onClick={()=>download([original],subjects,"elevateu-study-session.ics")} type="button">Apple / .ics <Download size={13} aria-hidden/></button></div>

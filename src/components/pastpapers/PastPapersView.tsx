@@ -3,6 +3,8 @@
 import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { readPlannedStudy } from "@/components/hub/plannedStudyStorage";
 import { matchPlannedPaper, planRunParam, type PlannedRun } from "@/lib/plannedStudy";
+import { notebookPaperPage } from "@/lib/notebookReaderPosition";
+import { pdfViewport } from "@/lib/pdfViewport";
 import { useSearchParams } from "next/navigation";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { defaultFsmqLegacyPeriod, fsmqLegacyPeriods, legacyPeriodForFsmqPaper, usesFsmqLegacyPeriods, type FsmqLegacyPeriod } from "@/lib/ocrFsmqPeriods";
@@ -111,6 +113,7 @@ export function PastPapersView({
   function clearSharedPaper() {
     const url = new URL(window.location.href);
     url.searchParams.delete(sharedPaperParam);
+    url.searchParams.delete("paperPage");
     window.history.replaceState(null, "", url);
     setSharedKey(null);
   }
@@ -504,6 +507,9 @@ export function PastPapersView({
     showQualifications: combinedLevel,
   };
 
+  const sharedPage=notebookPaperPage(routeParams.get("paperPage"));
+  const sharedQuestionPdf=sharedPage && sharedPaper?.questionPaper && /\.pdf(?:$|[?#])/i.test(sharedPaper.questionPaper)
+    ? pdfViewport(sharedPaper.questionPaper,sharedPage) : undefined;
   const sharedPaperNotice = sharedKey !== null && <section className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3" aria-label="Shared paper">
     <div>
       <h2 className="font-semibold">{sharedPaper ? "Shared paper" : "This shared paper couldn’t be found"}</h2>
@@ -511,7 +517,10 @@ export function PastPapersView({
         archiveSittingKey(sharedPaper), sharedPaper.title, sharedPaper.code, sharedPaper.variant, sharedPaper.legacy && "Legacy specification",
       ].filter(Boolean).join(" · ") : "It may have been moved or renamed. Find it in the full archive."}</p>
     </div>
-    <button type="button" className="inline-flex min-h-11 items-center rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-accent" onClick={clearSharedPaper}>Show full archive</button>
+    <div className="flex flex-wrap gap-2">
+      {sharedQuestionPdf&&<DocumentLink href={sharedQuestionPdf} className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-accent/10 px-3 text-sm font-semibold text-accent"><FileText size={16} aria-hidden="true"/>Open PDF at page {sharedPage}</DocumentLink>}
+      <button type="button" className="inline-flex min-h-11 items-center rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-accent" onClick={clearSharedPaper}>Show full archive</button>
+    </div>
   </section>;
 
   const search = (

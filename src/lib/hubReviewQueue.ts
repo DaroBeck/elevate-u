@@ -1,4 +1,5 @@
 import { paperRetryHref } from "./paperReview";
+import { paperQuestionTarget } from "./paperQuestionRetry";
 import { cleanQuestionHref, cleanRetryHref } from "./cleanRetry";
 import { exactMistakeKey } from "./savedRevision";
 import { openSpacedReviews } from "./spacedReview";
@@ -32,7 +33,7 @@ export function reviewQueue(entries: readonly PlannerEntry[], mistakes: readonly
     seen.add(key);
     if (!mistakeIsDue(m, now)) continue;
     retries.push({key,title:m.title,detail:[m.subject,m.question&&"Question "+m.question].filter(Boolean).join(" · ") || "Revisit the note you saved.",
-      href:cleanRetryHref(href,m.question) ?? paperRetryHref(m.id), minutes:10, source:"Saved retry"});
+      href:(paperQuestionTarget(m) ? paperRetryHref(m.id) : cleanRetryHref(href,m.question)) ?? paperRetryHref(m.id), minutes:10, source:"Saved retry"});
   }
   // Mix both sources when available. The queue is deliberately short; never show an overdue total.
   return [...retries.slice(0,1),...plans.slice(0,1),...retries.slice(1),...plans.slice(1)].slice(0,limit);

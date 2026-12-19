@@ -1,4 +1,5 @@
 import { coursePlanKey, coursePlanLink, parseCoursePlanRequest, type CoursePlanRequest, type CoursePlanUnit } from "./coursePlan";
+import { parseMistakeReviewHref } from "./paperQuestionRetry";
 import { parsePlanResource, planCoursePattern } from "./planResourceLinks";
 import { parseNotebookHref, type PlannerEntry, type PlannerResourceKind } from "./studyPlanner";
 
@@ -43,7 +44,7 @@ function parseTask(value: Record<string, unknown>): StudyInboxTask | undefined {
   const subjectKey = typeof value.subjectKey === "string" && value.subjectKey.length <= 210 && planCoursePattern.test(value.subjectKey) ? value.subjectKey : undefined;
   const linked = parsePlanResource({ kind: value.resourceKind, label: title, href: value.sourceHref }, subjectKey);
   const cards = value.resourceKind === "cards" && subjectKey && value.sourceHref === subjectKey + "/flashcards";
-  const note = value.resourceKind === undefined ? parseNotebookHref(value.sourceHref) : undefined;
+  const note = value.resourceKind === undefined ? (parseNotebookHref(value.sourceHref) ?? parseMistakeReviewHref(value.sourceHref)) : undefined;
   return {
     kind: "task",
     id,
@@ -101,6 +102,7 @@ function save(userId: string, items: StudyInboxItem[]) {
 }
 
 function matchesTask(a: StudyInboxTask, b: StudyInboxTask) {
+  if (parseMistakeReviewHref(a.sourceHref) && a.sourceHref === b.sourceHref) return true;
   const normalTitle = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/gu, " ");
   return a.subjectKey === b.subjectKey && a.sourceHref === b.sourceHref && normalTitle(a.title) === normalTitle(b.title);
 }

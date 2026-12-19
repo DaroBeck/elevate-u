@@ -5,7 +5,7 @@ import {
   plannedRemaining, plannedRunHref, resumePlannedClock, type PlannedRun,
 } from "../src/lib/plannedStudy";
 import type { PlannerEntry } from "../src/lib/studyPlanner";
-import { preparePlannedStudy, readPlannedStudy, discardPlannedStudy, finishPlannedStudy } from "../src/components/hub/plannedStudyStorage";
+import { preparePlannedStudy, readPlannedStudy, discardPlannedStudy, dismissPlannedFinish, finishPlannedStudy, markFinishedBlockDone } from "../src/components/hub/plannedStudyStorage";
 
 const start = +new Date("2026-12-19T12:00:00");
 const path = "/gcse/biology/aqa";
@@ -71,17 +71,23 @@ test("completion is idempotent and does not update a duplicate title or another 
   assert.ok(same.ok);
   assert.equal(same.run.id,choice.run.id);
   const receipt={endedAt:start+5*60_000,seconds:300};
-  browser.block(planKey);
+  browser.block("elevateu:planned-study:completions:v1:"+owner);
   assert.equal(finishPlannedStudy(owner,choice.run.id,receipt),"storage");
   assert.equal(browser.activities().length,1);
   browser.block("");
-  assert.equal(finishPlannedStudy(owner,choice.run.id,{...receipt,seconds:320}),"done");
+  assert.equal(finishPlannedStudy(owner,choice.run.id,{...receipt,seconds:320}),"ready");
   assert.equal(finishPlannedStudy(owner,choice.run.id,receipt),"obsolete");
   assert.equal(browser.activities().length,1);
   assert.equal(browser.activities()[0].seconds,300);
   assert.equal(browser.activities()[0].details.subjectKey,path);
   assert.equal(browser.plan(other).find(x=>x.id===entry.id)?.status,undefined);
   assert.equal(browser.plan(owner).find(x=>x.id==="copy")?.status,undefined);
+  assert.equal(browser.plan(owner).find(x=>x.id===entry.id)?.status,undefined);
+  assert.equal(browser.plan(owner).filter(x=>x.reviewStage!==undefined).length,0);
+  assert.equal(markFinishedBlockDone(other,choice.run.id),"obsolete");
+  assert.equal(markFinishedBlockDone(owner,choice.run.id),"done");
+  assert.equal(markFinishedBlockDone(owner,choice.run.id),"obsolete");
+  assert.equal(browser.activities().length,1);
   assert.equal(browser.plan(owner).find(x=>x.id===entry.id)?.status,"done");
   assert.equal(browser.plan(owner).filter(x=>x.reviewStage!==undefined).length,1);
 });
@@ -101,4 +107,30 @@ test("discarding contributes no time, and a manually skipped block is never mark
   assert.equal(finishPlannedStudy(owner,next.run.id,{endedAt:start+10_000,seconds:2}),"log-only");
   assert.equal(browser.plan(owner)[0].status,"skipped");
   assert.equal(browser.activities()[0].seconds,2);
+});
+
+test("leave planned preserves progress, frees the clock, and cannot later mark the old choice",()=>{
+  const owner="leave-planned", planKey=plannerStorageKey(owner);
+  const browser=fakeBrowser({[planKey]:JSON.stringify([entry])});
+  const session=preparePlannedStudy(owner,entry,"Biology",[],start);
+  assert.ok(session.ok);
+  assert.equal(finishPlannedStudy(owner,session.run.id,{endedAt:start+45_000,seconds:45}),"ready");
+  assert.equal(readPlannedStudy(owner),undefined);
+  assert.equal(dismissPlannedFinish(owner,session.run.id),true);
+  assert.equal(markFinishedBlockDone(owner,session.run.id),"obsolete");
+  assert.equal(browser.activities()[0].seconds,45);
+  assert.notEqual(browser.plan(owner)[0].status,"done");
+  assert.ok(preparePlannedStudy(owner,entry,"Biology",[],start+60_000).ok);
+});
+
+test("a block skipped after the timer finishes stays skipped",()=>{
+  const owner="skipped-after-timer", planKey=plannerStorageKey(owner);
+  const browser=fakeBrowser({[planKey]:JSON.stringify([entry])});
+  const session=preparePlannedStudy(owner,entry,"Biology",[],start);
+  assert.ok(session.ok);
+  assert.equal(finishPlannedStudy(owner,session.run.id,{endedAt:start+25_000,seconds:25}),"ready");
+  browser.write(planKey,JSON.stringify([{...entry,status:"skipped"}]));
+  assert.equal(markFinishedBlockDone(owner,session.run.id),"log-only");
+  assert.equal(browser.activities()[0].seconds,25);
+  assert.equal(browser.plan(owner)[0].status,"skipped");
 });

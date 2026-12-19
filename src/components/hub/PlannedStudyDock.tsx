@@ -5,11 +5,12 @@ import { CalendarCheck2, CircleCheck, Pause, Play, Square, Timer, X } from "luci
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { pausePlannedClock, plannedFocusReceipt, plannedPaperKey, plannedRemaining, plannedRunHref, plannedRunPlanHref, resumePlannedClock, type PlannedRun } from "@/lib/plannedStudy";
-import { changePlannedClock, discardPlannedStudy, finishPlannedStudy, readPlannedStudy, usePlannedStudy, type PlannedResult } from "./plannedStudyStorage";
+import { changePlannedClock, discardPlannedStudy, dismissPlannedFinish, finishPlannedStudy, markFinishedBlockDone, readPlannedStudy, usePlannedFinishes, usePlannedStudy, type PlannedResult } from "./plannedStudyStorage";
 
 const action = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold hover:border-accent focus-visible:outline-2 focus-visible:outline-accent";
 const button = action + " bg-[var(--surface-strong)]";
 const descriptions: Record<PlannedResult,string> = {
+  ready:"Study time saved. Mark the block done when you’re ready.",
   done:"Study saved to Progress and the block marked Done.",
   "log-only":"Study saved to Progress. The original block was skipped or removed.",
   storage:"Couldn’t finish saving yet. Try Save again.",
@@ -29,6 +30,7 @@ export function PlannedStudyDock() {
 
 function OwnedDock({owner}: {owner:string}) {
   const run = usePlannedStudy(owner);
+  const pending = usePlannedFinishes(owner)[0];
   const [outcome,setOutcome] = useState<{message:string;href?:string;id?:string}>();
   const [now,setNow] = useState(Date.now);
   const [ask,setAsk] = useState<{id:string;action:"finish"|"discard"}>();
@@ -64,7 +66,7 @@ function OwnedDock({owner}: {owner:string}) {
     setAsk(undefined);
   }
 
-  if (!run && !outcome) return null;
+  if (!run && !outcome && !pending) return null;
   const resource = run && plannedRunHref(run);
   const remaining = run ? plannedRemaining(run,Math.max(run.deadline ? run.deadline-run.remainingMs : 0, now)) : 0;
   const label = paper ? "Planned paper" : "Planned focus";
@@ -77,7 +79,7 @@ function OwnedDock({owner}: {owner:string}) {
         <button type="button" className={action} aria-expanded={!minimized} onClick={()=>setMinimized(!minimized)}>{minimized?"Show controls":"Minimize"}</button>
       </div>
       {!minimized && <>
-        <p className="mt-1 text-xs text-secondary">{run.receipt ? "This session is finished. Save again to update your plan and Progress." : paper ? "Your paper opens with its practice timer. Closing the paper pauses a running countdown." : run.deadline === null ? "Paused. This time doesn’t count toward Progress." : [run.details?.subject,"Finishing logs your study and marks the block Done."].filter(Boolean).join(" · ")}</p>
+        <p className="mt-1 text-xs text-secondary">{run.receipt ? "This session is finished. Save again to log time to Progress." : paper ? "Your paper opens with its practice timer. Closing the paper pauses a running countdown." : run.deadline === null ? "Paused. This time doesn’t count toward Progress." : [run.details?.subject,"Finishing logs the time studied. Marking the block done is optional."].filter(Boolean).join(" · ")}</p>
         {finish ? <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={finish==="discard"?"Confirm discard":"Confirm finish"}>
           <p className="w-full text-sm">{finish==="discard"?"Leave this block unfinished and don’t save the timer?":"Finish this block now and save only the time you’ve studied?"}</p>
           <button type="button" className={button} onClick={()=>finish==="discard"?discard(run):complete(run)}>{finish==="discard"?"Discard session":"Finish and log"}</button>
@@ -100,7 +102,20 @@ function OwnedDock({owner}: {owner:string}) {
         </div>}
         {outcome?.id===run.id && <p className="mt-1 text-xs text-secondary" role="status">{outcome.message}</p>}
       </>}
-    </> : outcome && <div className="flex flex-wrap items-center gap-2" role="status">
+    </> : pending ? <div className="flex flex-wrap items-center gap-2">
+      <CircleCheck size={18} aria-hidden className="shrink-0 text-accent"/>
+      <div className="min-w-0 flex-1 text-sm"><p className="font-semibold break-words">{pending.block.title}</p>
+        <p className="text-secondary" role="status">{outcome?.id===pending.id ? outcome.message : descriptions.ready}</p></div>
+      <button type="button" className={button} onClick={()=>{
+        const result=markFinishedBlockDone(owner,pending.id);
+        setOutcome({message:descriptions[result],href:plannedRunPlanHref(pending),id:pending.id});
+      }}>Mark block done</button>
+      <button type="button" className={action} onClick={()=>{
+        if(dismissPlannedFinish(owner,pending.id)) setOutcome(undefined);
+        else setOutcome({message:"Couldn’t dismiss this on this device.",id:pending.id});
+      }}>Leave planned</button>
+      <Link href={plannedRunPlanHref(pending)} className={action}>View block</Link>
+    </div> : outcome && <div className="flex flex-wrap items-center gap-2" role="status">
       <CircleCheck size={18} aria-hidden className="shrink-0 text-accent"/>
       <p className="min-w-0 flex-1 text-sm font-medium">{outcome.message}</p>
       {outcome.href && <Link href={outcome.href} className={action}>Back to plan</Link>}

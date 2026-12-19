@@ -1,5 +1,6 @@
 import {parsePlanResource} from "./planResourceLinks";
 import {isPlannerColor,type PlannerColor} from "./plannerColors";
+import {parseMistakeReviewHref} from "./paperQuestionRetry";
 export type PlannerResourceKind = "topic"|"paper"|"cards";
 export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string; originalDuration?:number; completedOn?:string; reviewStage?:number; reviewHandled?:true; noReview?:true; planKey?:string; sourceHref?:string; color?:PlannerColor; resourceKind?:PlannerResourceKind};
 export type PlannerSubject = { key: string; label: string };
@@ -22,7 +23,7 @@ export function parseNotebookHref(value: unknown): string | undefined {
 }
 function cleanPlannerSource(value:unknown,course?:string,kind?:PlannerResourceKind):string|undefined {
   if(typeof value!=="string"||value.length>1400)return;
-  const note=kind===undefined?parseNotebookHref(value):undefined;
+  const note=kind===undefined?(parseNotebookHref(value)??parseMistakeReviewHref(value)):undefined;
   if(note)return note;
   const exact=/^(\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+)\/(full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?|flashcards)$/.exec(value);
   if(!exact||(course&&exact[1]!==course))return;

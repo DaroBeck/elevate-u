@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BookOpenText, Link2, X } from "lucide-react";
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { correctionPaperTarget } from "@/lib/notebookPaperCorrections";
 import { notebookSourceKindLabels, type NotebookSourceReference } from "@/lib/notebookSources";
 import { notebookCourseFromResource } from "@/lib/notebookSubjectShelves";
 import { notebookRevisionHref, notebookRevisionItemId, notebookRevisionPage } from "@/lib/notebookRevisionReference";
@@ -21,12 +22,13 @@ export function notebookReadBesideHref(href:string,noteId:string) {
   },itemId:notebookRevisionItemId(q.get("item")),page:notebookRevisionPage(q.get("notePage"))});
 }
 
-export function NotebookSourceList({noteId,sources,onAdd,onRemove,onBrowse,readOnly}:{
+export function NotebookSourceList({noteId,sources,onAdd,onRemove,onBrowse,onReadPaper,readOnly}:{
   noteId:string;
   sources:readonly NotebookSourceReference[];
   onAdd:(href:string,title:string)=>boolean;
   onRemove:(href:string)=>void;
   onBrowse:()=>void;
+  onReadPaper?:(source:NotebookSourceReference)=>void;
   readOnly?:boolean;
 }){
   const [url,setUrl]=useState("");
@@ -42,6 +44,7 @@ export function NotebookSourceList({noteId,sources,onAdd,onRemove,onBrowse,readO
       const reader=source.kind==="notes"?notebookReadBesideHref(source.href,noteId):undefined;
       return <li key={source.href}>
         <Link href={source.href} prefetch={false}><strong>{source.title}</strong><small>{notebookSourceKindLabels[source.kind]}</small></Link>
+        {source.kind==="paper"&&onReadPaper&&correctionPaperTarget(source.href)&&<button type="button" className={styles.readHere} onClick={()=>onReadPaper(source)}><BookOpenText size={15} aria-hidden="true"/> Read here</button>}
         {reader&&<Link href={reader} prefetch={false} scroll={false} className={styles.readHere}><BookOpenText size={15} aria-hidden="true"/> Read here</Link>}
         {!readOnly&&<button type="button" aria-label={"Remove "+source.title+" from reading list"} title="Remove link" onClick={()=>onRemove(source.href)}><X size={16} aria-hidden="true"/></button>}
       </li>;

@@ -10,7 +10,7 @@ import { notebookRevisionReadingProps, resolveNotebookRevisionCourse } from "@/l
 import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
 
 /** Request-scoped reader only. None of these props enter the editable notebook store. */
-export async function NotebookRevisionReader({ coursePath }: { coursePath: unknown }) {
+export async function NotebookRevisionReader({ coursePath, scope }: { coursePath: unknown; scope: string }) {
   const resolved = resolveNotebookRevisionCourse(coursePath);
   if (!resolved) return <div className="rounded-xl border border-[var(--surface-border)] p-4 text-sm text-secondary print:hidden">
     That Revision Notes course isn’t available. Open a course from My Desk or its Revision Notes page.
@@ -39,7 +39,7 @@ export async function NotebookRevisionReader({ coursePath }: { coursePath: unkno
       <div className="flex flex-wrap gap-2">
         <NotesVariantControls coursePath={studySubject.path} options={options} />
       </div>
-      <RevisionNotesView {...props} tier={access.tier} downloadAccess={access.download} studySubject={studySubject} surface="notebook" />
+      <RevisionNotesView {...props} tier={access.tier} downloadAccess={access.download} studySubject={studySubject} surface="notebook" notebookScope={scope} />
     </Suspense>
   </section>;
 }

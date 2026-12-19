@@ -11,6 +11,7 @@ import { normaliseRichLinkTargets } from "@/lib/navigationTarget";
 import { noteAssetPath } from "@/lib/revisionNoteAssets";
 import type { revisionReaderData } from "@/lib/revisionNotes";
 import { activeResourceChapter, documentResourceChapters, type ResourceChapter, type ResourceChapterSection } from "@/lib/resourceChapters";
+import { readNotebookReaderPage, saveNotebookReaderPage } from "@/lib/notebookReaderPosition";
 import { useNotesVariant } from "./NotesVariantControls";
 import { noteVariantKey, type NoteVariant } from "@/lib/noteVariants";
 import { notebookSourceEvent } from "@/lib/notebookSourceEvent";
@@ -32,6 +33,7 @@ type ReaderProps = {
   downloadAccess: "allowed" | "plan" | "subject";
   studySubject: StudySubject;
   surface?: "course" | "notebook";
+  notebookScope?: string;
 };
 export function RevisionNotesView({options,views,...props}: ReaderProps) {
   const choice=useNotesVariant(props.studySubject.path,options);
@@ -39,7 +41,7 @@ export function RevisionNotesView({options,views,...props}: ReaderProps) {
   const view=views[key] ?? {indices:[],sections:[]};
   return <SelectedNotes key={key} {...props} choice={choice} sections={view.sections} indices={view.indices}/>;
 }
-function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubject,choice,surface="course"}: Omit<ReaderProps,"options"|"views"> & {
+function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubject,choice,surface="course",notebookScope}: Omit<ReaderProps,"options"|"views"> & {
   sections:ResourceChapterSection[]; indices:number[]; choice:NoteVariant;
 }) {
   const query=useSearchParams();
@@ -66,7 +68,9 @@ function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubj
   const title = selected?.title || active?.title || "Revision notes";
   const typed = Boolean(selected?.html.replace(/<[^>]*>/g, "").trim() || /<img/i.test(selected?.html ?? ""));
 
-  const initialPage = arrival.item === itemIds[index] && arrival.page && arrival.page <= (selected?.pages ?? 0) ? arrival.page : 1;
+  const arrivalPage = arrival.item === itemIds[index] && arrival.page && arrival.page <= (selected?.pages ?? 0) ? arrival.page : undefined;
+  const initialPage = arrivalPage ?? 1;
+  const positionKey = notebookScope ? "notes:"+studySubject.path+":"+noteVariantKey(choice)+":"+itemIds[index] : undefined;
   const page = readingPosition?.index === index ? readingPosition.page : initialPage;
   const reference = { coursePath: studySubject.path, variant: choice, itemId: unlocked ? itemIds[index] : undefined, page };
   const readerPane = <section className="order-2 min-w-0 rounded-2xl border border-white/10 bg-white/[0.025] md:order-none" aria-labelledby={titleId}>
@@ -84,8 +88,8 @@ function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubj
         </Link>}
         {surface==="notebook"&&<button type="button" onClick={()=>{
           const href=revisionNotesReferenceHref(reference);
-          if(href)window.dispatchEvent(new CustomEvent(notebookSourceEvent,{detail:{href,title:studySubject.name+" · "+title}}));
-        }} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2 text-sm text-accent"><NotebookPen className="size-4" aria-hidden="true"/>Link this reading</button>}
+          if(href)window.dispatchEvent(new CustomEvent(notebookSourceEvent,{detail:{href,title:studySubject.name+" · "+title+(selected?.pages ? " · PDF page "+page : "")}}));
+        }} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2 text-sm text-accent"><NotebookPen className="size-4" aria-hidden="true"/>{selected?.pages && unlocked ? "Save page reference" : "Save reading reference"}</button>}
         {downloadable && <a href={noteAssetPath(studySubject.path, index, "download")} download
           className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-primary">
           <Download className="size-4" aria-hidden="true"/>Download PDF</a>}
@@ -104,7 +108,16 @@ function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubj
       ) : unlocked && selected && (selected.pages > 0 || typed) ? (
         <>
           {selected.pages > 0 && <PageReader key={index + ":" + selected.pages} coursePath={studySubject.path} item={index} title={title} pages={selected.pages} navigation={selected.navigation} jump={jump?.index===index ? jump : undefined}
-            initialPage={initialPage} onPage={page=>setReadingPosition(previous=>previous?.index===index && previous.page===page ? previous : {index,page})}/>}
+            initialPage={initialPage} explicitPage={arrivalPage} scope={notebookScope} positionKey={positionKey} onPage={(page,activelyChanged)=>{
+              setReadingPosition(previous=>previous?.index===index && previous.page===page ? previous : {index,page});
+              if(surface==="notebook"&&activelyChanged){
+                const url=new URL(window.location.href);
+                if(url.searchParams.get("item")&&url.searchParams.get("item")!==itemIds[index])return;
+                url.searchParams.set("item",itemIds[index]);
+                url.searchParams.set("notePage",String(page));
+                if(url.search!==window.location.search)window.history.replaceState(null,"",url);
+              }
+            }}/>}
           {typed && (selected.pages > 0 ? <details className="px-4 py-4 sm:px-6">
             <summary className="cursor-pointer text-sm font-semibold text-foreground">Read text version</summary>
             <div className={`mt-3 ${prose}`} dangerouslySetInnerHTML={{__html:normaliseRichLinkTargets(selected.html)}}/>
@@ -142,9 +155,9 @@ function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubj
   return <div className={resourceChapterLayout}>{readerPane}{chapters}</div>;
 }
 
-function PageReader({ coursePath,item,title,pages,navigation,jump,initialPage,onPage }: {
+function PageReader({ coursePath,item,title,pages,navigation,jump,initialPage,explicitPage,scope,positionKey,onPage }: {
   coursePath:string; item:number; title:string; pages:number; navigation?:NoteNavigation; jump?:{page:number};
-  initialPage:number; onPage:(page:number)=>void;
+  initialPage:number; explicitPage?:number; scope?:string; positionKey?:string; onPage:(page:number,activelyChanged:boolean)=>void;
 }) {
   const [page,setPage]=useState(initialPage);
   const [size,setSize]=useState<"fit"|"large">("fit");
@@ -155,12 +168,19 @@ function PageReader({ coursePath,item,title,pages,navigation,jump,initialPage,on
   const tail=useRef<HTMLDivElement>(null);
   const action="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg border border-white/10 px-2 text-sm text-foreground disabled:opacity-40 hover:bg-white/5";
 
-  function go(to:number, reveal=false, moveFocus=false) {
+  function reportPage(to:number,activelyChanged:boolean) {
+    onPage(to,activelyChanged);
+    if (activelyChanged && scope && positionKey) {
+      try { saveNotebookReaderPage(window.localStorage,scope,positionKey,to); } catch { /* storage can be disabled */ }
+    }
+  }
+
+  function go(to:number, reveal=false, moveFocus=false, activelyChanged=true) {
     const box=viewport.current, target=layouts.current[to-1];
     if (!box || !target || to<1 || to>pages) return;
     box.scrollTo({top:box.scrollTop+target.getBoundingClientRect().top-box.getBoundingClientRect().top-10,behavior:"instant"});
     setPage(to);
-    onPage(to);
+    reportPage(to,activelyChanged);
     if (reveal) {
       const rect=box.getBoundingClientRect();
       if (rect.top>window.innerHeight-140 || rect.bottom<140) box.scrollIntoView({block:"start",behavior:"instant"});
@@ -169,7 +189,12 @@ function PageReader({ coursePath,item,title,pages,navigation,jump,initialPage,on
   }
 
   useLayoutEffect(()=>{
-    if (initialPage>1) go(initialPage);
+    let resume=explicitPage;
+    if (resume===undefined && scope && positionKey) {
+      try { resume=readNotebookReaderPage(window.localStorage,scope,positionKey); } catch { /* first page is always available */ }
+    }
+    if (resume && resume <= pages) go(resume,false,false,false);
+    else reportPage(initialPage,false);
     // The parent remounts per document; only an explicit jump should change an open reader.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
@@ -203,7 +228,7 @@ function PageReader({ coursePath,item,title,pages,navigation,jump,initialPage,on
     const current=layouts.current.findIndex(el=>el && el.getBoundingClientRect().bottom>edge);
     if (current>=0 && current+1!==page) {
       setPage(current+1);
-      onPage(current+1);
+      reportPage(current+1,true);
     }
   }
 

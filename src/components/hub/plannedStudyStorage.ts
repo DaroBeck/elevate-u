@@ -79,7 +79,42 @@ export function discardPlannedStudy(owner: string, id: string) {
   return writeRun(owner);
 }
 
-export type PlannedResult = "done" | "log-only" | "storage" | "obsolete";
+export type PlannedResult = "ready" | "done" | "log-only" | "storage" | "obsolete";
+export type PlannedFinish = PlannedRun & {receipt: PlannedReceipt};
+const completionKey = (owner: string) => "elevateu:planned-study:completions:v1:" + owner;
+const emptyFinishes: PlannedFinish[] = [];
+const finishCache = new Map<string, {raw: string | null; rows: PlannedFinish[]}>();
+
+function readFinishes(owner: string) {
+  try {
+    const key = completionKey(owner), raw = localStorage.getItem(key), old = finishCache.get(key);
+    if (old?.raw === raw) return old.rows;
+    const data: unknown = JSON.parse(raw ?? "[]");
+    const rows = Array.isArray(data) ? data.slice(0, 20).flatMap((row): PlannedFinish[] => {
+      const run = parsePlannedRun(JSON.stringify(row));
+      return run?.receipt ? [{...run,receipt:run.receipt}] : [];
+    }) : emptyFinishes;
+    finishCache.set(key,{raw, rows});
+    return rows;
+  } catch { return emptyFinishes; }
+}
+
+function writeFinishes(owner: string, rows: PlannedFinish[]) {
+  try {
+    localStorage.setItem(completionKey(owner), JSON.stringify(rows.slice(0, 20)));
+    window.dispatchEvent(new Event(plannedStudyChanged));
+    return true;
+  } catch { return false; }
+}
+
+export function usePlannedFinishes(owner: string) {
+  return useSyncExternalStore(subscribe, useCallback(() => readFinishes(owner), [owner]), () => emptyFinishes);
+}
+
+export function dismissPlannedFinish(owner: string, id: string) {
+  const rows = readFinishes(owner);
+  return !rows.some(row => row.id === id) || writeFinishes(owner,rows.filter(row => row.id !== id));
+}
 export function finishPlannedStudy(owner: string, id: string, receipt: PlannedReceipt): PlannedResult {
   const run = readPlannedStudy(owner);
   if (run?.id !== id) return "obsolete";
@@ -98,7 +133,23 @@ export function finishPlannedStudy(owner: string, id: string, receipt: PlannedRe
     const current = existing.find(entry => entry.id === run.block.id);
     if (current?.status === "done") return writeRun(owner) ? "done" : "storage";
     if (!current || current.status === "skipped") return writeRun(owner) ? "log-only" : "storage";
-    const completed = new Date(savedReceipt.endedAt), completedOn = dateKey(completed);
+    const finishes = readFinishes(owner);
+    const kept = finishes.find(row => row.id === id);
+    if (!kept && !writeFinishes(owner,[{...run,receipt:savedReceipt}, ...finishes.filter(row => row.block.id !== run.block.id)])) return "storage";
+    return writeRun(owner) ? "ready" : "storage";
+  } catch { return "storage"; }
+}
+
+/** A completion is optional. Only this explicit action updates the original block and schedules its review. */
+export function markFinishedBlockDone(owner: string, id: string): PlannedResult {
+  const run = readFinishes(owner).find(row => row.id === id);
+  if (!run) return "obsolete";
+  try {
+    const key = plannerStorageKey(owner), existing = parsePlanner(localStorage.getItem(key) ?? "[]");
+    const current = existing.find(entry => entry.id === run.block.id);
+    if (current?.status === "done") return dismissPlannedFinish(owner,id) ? "done" : "storage";
+    if (!current || current.status === "skipped") return dismissPlannedFinish(owner,id) ? "log-only" : "storage";
+    const completed = new Date(run.receipt.endedAt), completedOn = dateKey(completed);
     const preferences = readWeekPreferences(owner, weekStart(completedOn));
     const routine = projectUsualWeek(readUsualWeek(owner), seriesDays(completedOn, 46))
       .filter(slot => slot.kind !== "free").map(slot => ({...slot, time: slot.start}));
@@ -120,6 +171,6 @@ export function finishPlannedStudy(owner: string, id: string, receipt: PlannedRe
     }
     localStorage.setItem(key, JSON.stringify(updated));
     window.dispatchEvent(new Event(plannerChanged));
-    return writeRun(owner) ? "done" : "storage";
+    return dismissPlannedFinish(owner,id) ? "done" : "storage";
   } catch { return "storage"; }
 }

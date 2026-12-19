@@ -1,4 +1,5 @@
 import { cleanRetryHref } from "./cleanRetry";
+import { paperQuestionTarget, mistakeReviewHref } from "./paperQuestionRetry";
 import { examDaysLeft, type mergeRunway } from "./examRunway";
 import { leastRecent } from "./quickRevision";
 import { confidenceKey, nextTopic, type Ratings } from "./topicReadiness";
@@ -30,7 +31,7 @@ const archiveHref = (subjectPath:string) => studyLink(subjectPath+"/past-papers"
 function retry(item:Mistake,reason:string):TodayStudyAction {
     const what=item.question ? `Retry question ${item.question}` : item.title ? `Retry: ${item.title}` : "Retry a saved mistake";
     return {kind:"retry", title:what, reason, instruction:"Try it again without your notes, then compare your answer and record what changed.",
-      href:cleanRetryHref(item.href,item.question) ?? "/hub?view=mistakes&review="+item.id,button:"Start retry",minutes:15};
+      href:(paperQuestionTarget(item) ? mistakeReviewHref(item.id) : cleanRetryHref(item.href,item.question)) ?? "/hub?view=mistakes&review="+item.id,button:"Start retry",minutes:15};
   }
 
 export function dueStudyAlternatives(mistakes: readonly Mistake[], now: number) {

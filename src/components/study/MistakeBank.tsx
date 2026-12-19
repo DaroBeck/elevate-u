@@ -11,6 +11,8 @@ import { addStudyMistake, removeStudyMistakes, reviewStudyMistake, useStudy } fr
 import { pilotReviewHref } from "@/lib/mistakeReview";
 import { cleanRetryHref } from "@/lib/cleanRetry";
 import { buildSavedRevision } from "@/lib/savedRevision";
+import { mistakeReviewHref, paperQuestionTarget } from "@/lib/paperQuestionRetry";
+import { PaperQuestionRetry } from "./PaperQuestionRetry";
 import { useQuestionScores } from "@/components/topical/questionScores";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
 
@@ -101,8 +103,10 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
         </div>}
         <ul className="mt-3 space-y-3">
           {shown.map(row => {
-            const m = row.mistakes[0];
-            const clean = !isBookmarks && (m || row.state === "retry") && cleanRetryHref(row.href,m?.question);
+            const m = row.mistakes.find(item=>item.id===review) ?? row.mistakes[0];
+            const guidedPaper = !isBookmarks && m && paperQuestionTarget(m) ? m : undefined;
+            const openGuidedPaper = guidedPaper && review !== undefined && row.mistakes.some(entry => entry.id === review);
+            const clean = !isBookmarks && !guidedPaper && (m || row.state === "retry") && cleanRetryHref(row.href,m?.question);
             const next = m && row.state !== "mastered" && !mistakeIsDue(m, now) ? new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(m.dueAt) : undefined;
             function move(reviewed: boolean) {
               const ok = m ? reviewStudyMistake(m.id, reviewed) : row.href && addStudyMistake({
@@ -118,11 +122,11 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
               </div>
               {(row.subject || m?.question) && <p className="mt-1 text-sm text-secondary">{[row.subject, m?.question && "Question " + m.question].filter(Boolean).join(" · ")}</p>}
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
-                {isBookmarks ? (row.href && <Link href={row.href} className="hub-link min-h-11">Open saved question</Link>) : clean ? <a href={clean} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again</a> :
+                {isBookmarks ? (row.href && <Link href={row.href} className="hub-link min-h-11">Open saved question</Link>) : guidedPaper ? (!openGuidedPaper && <Link href={mistakeReviewHref(guidedPaper.id) ?? mistakeBankHref} scroll={false} className="hub-link min-h-11">Try again</Link>) : clean ? <a href={clean} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again</a> :
                   m?.paperUrl ? <DocumentLink href={m.paperUrl} className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again <ArrowUpRight aria-hidden="true" className="size-3.5" /></DocumentLink> :
                   row.href ? <Link href={row.href} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again</Link> :
                   <details className="max-w-full"><summary className="inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-accent/15 px-3 text-accent">Try again</summary><p className="mt-1 text-xs text-secondary">Explain this topic or redo the question from memory before revealing your notes.</p></details>}
-                {!isBookmarks && (m || row.href) && !m?.guidedReview && <>
+                {!isBookmarks && (m || row.href) && !m?.guidedReview && !guidedPaper && <>
                   <button type="button" className="min-h-11 px-1 text-secondary hover:underline" onClick={() => move(false)}>Not yet</button>
                   <button type="button" className="min-h-11 px-1 text-accent hover:underline" onClick={() => move(true)}>Got it</button>
                 </>}
@@ -136,7 +140,8 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
                       : "Retry removed.");
                   }}>{row.suggestedByScore ? "Remove retry record" : "Remove retry"}</button>}
               </div>
-              {!isBookmarks && (row.score || m?.guidedReview || row.notes.length>0) && <details className="mt-2 border-t border-[var(--surface-border)] text-sm">
+              {guidedPaper && openGuidedPaper && <PaperQuestionRetry mistake={guidedPaper} onRated={()=>setNow(Date.now())}/>}
+              {!isBookmarks && !guidedPaper && (row.score || m?.guidedReview || row.notes.length>0) && <details className="mt-2 border-t border-[var(--surface-border)] text-sm">
                 <summary className="flex min-h-11 cursor-pointer items-center text-secondary">Previous notes and marks</summary>
                 {m?.guidedReview?.original && <p className="text-secondary">First mark: {m.guidedReview.original.awarded}/{m.guidedReview.original.max}</p>}
                 {m?.guidedReview?.attempts.map(mark => <p key={mark.at} className="text-secondary">Retry: {mark.awarded}/{mark.max} · {new Date(mark.at).toLocaleDateString("en-GB")}</p>)}

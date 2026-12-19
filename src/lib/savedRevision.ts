@@ -1,4 +1,5 @@
 import { masteredReview } from "./mistakeReview";
+import { paperQuestionTarget } from "./paperQuestionRetry";
 import { allSubjectsForLevel, examBoardsFor, levelLabels, slugify, type Level } from "./subjects";
 import { studyLink, type Mistake } from "./studyWorkspace";
 
@@ -31,6 +32,8 @@ export function exactBankItem(href?: string) {
 export function exactMistakeKey(m: Pick<Mistake, "href" | "paperUrl" | "question">) {
   const item = exactBankItem(m.href);
   if (item) return "bank:" + item;
+  const archive = paperQuestionTarget(m);
+  if (archive) return archive.key;
   if (m.paperUrl && m.question) return "paper:" + m.paperUrl.split("#")[0] + "#" + m.question.toLowerCase().replace(/\s+/g, "");
 }
 

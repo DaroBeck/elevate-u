@@ -2,6 +2,7 @@
 import { gradeRetry, pilotCoursePath, pilotQuestionId } from "@/lib/mistakeReview";
 import type { BankQuestionScore } from "@/lib/questionBankMarks";
 import { exactMistakeKey } from "@/lib/savedRevision";
+import { paperQuestionTarget } from "@/lib/paperQuestionRetry";
 import { useSyncExternalStore } from "react";
 import { EMPTY_STUDY, nextReview, officialPaperLink, parseStudy, studyLink, type Mistake, type StudySubject, type StudyWorkspace } from "@/lib/studyWorkspace";
 
@@ -106,16 +107,22 @@ export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "ques
     id: crypto.randomUUID(), createdAt: now, reviewedAt: retried ? now : undefined, reviewOutcome, dueAt: retryAt !== undefined && Number.isFinite(retryAt) && retryAt >= 0 ? retryAt : now,
   };
   const key = exactMistakeKey(item);
+  const exactPaper = paperQuestionTarget(item);
   return change(s => {
     const existing = key && s.mistakes.find(m => exactMistakeKey(m) === key);
     // Keep the original storage ID and notes for compatibility with synced workspaces.
     if (existing) {
       const notes = [existing.notes, item.notes].filter((note, i, all) => note && all.indexOf(note) === i).join("\n").slice(0, 800);
       return { ...s, mistakes: s.mistakes.map(m => m.id === existing.id ?
-        { ...m, notes, reviewedAt: item.reviewedAt ?? m.reviewedAt, reviewOutcome: item.reviewOutcome, dueAt: item.dueAt, paperRetry: m.paperRetry || item.paperRetry } : m) };
+        { ...m, notes, reviewedAt: item.reviewedAt ?? m.reviewedAt, reviewOutcome: exactPaper && retryAt === undefined && !retried ? m.reviewOutcome : item.reviewOutcome, dueAt: exactPaper && retryAt === undefined && !retried ? m.dueAt : item.dueAt, paperRetry: m.paperRetry || item.paperRetry, paperUrl: m.paperUrl ?? item.paperUrl } : m) };
     }
     return s.mistakes.length < 250 ? { ...s, mistakes: [item, ...s.mistakes] } : s;
   }) && read().mistakes.some(x => x.id === item.id || Boolean(key && exactMistakeKey(x) === key));
+}
+
+export function findStudyMistake(input: Pick<Mistake, "href" | "paperUrl" | "question">) {
+  const key = exactMistakeKey(input);
+  return key ? read().mistakes.find(item => exactMistakeKey(item) === key) : undefined;
 }
 
 export function reviewStudyMistake(id: string, reviewed: boolean) {
