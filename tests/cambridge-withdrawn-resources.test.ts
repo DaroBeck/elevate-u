@@ -32,3 +32,9 @@ test("Cambridge IGCSE Physical Science has distinct cover-checked 2022 and 2023 
     assert.ok(questions.every(r => r.href.includes(`november-${year}`)));
   }
 });
+
+test("Russian archival inserts are not counted as standalone question papers", () => {
+  const { resources } = getArchiveResourceEntry("cambridge-international", "igcse-first-language-russian")!;
+  assert.equal(resources.filter(isArchiveQuestionPaper).length, 1);
+  assert.ok(resources.some(r => /paper insert \(specimen\)/.test(r.label) && !isArchiveQuestionPaper(r)));
+});
