@@ -63,7 +63,10 @@ test("clear selection without touching account scope, sync preference, checkmark
   for (const key of [scores, history, labels]) assert.equal(store.getItem(key), null);
   for (const [key, value] of before) if (![scores, history, labels].includes(key)) assert.equal(store.getItem(key), value);
   assert.equal(clearPortableProgress(store, new Set(["subjects","ratings"]), "fictional-test-user-1"), 3);
-  assert.deepEqual(JSON.parse(store.getItem(studyDataKey)!), {...subjectData, subjects: []});
+  const {subjectRemovals,...clearedDesk} = JSON.parse(store.getItem(studyDataKey)!);
+  assert.deepEqual(clearedDesk, {...subjectData, subjects: []});
+  assert.equal(subjectRemovals[0].path,subject.path);
+  assert.ok(subjectRemovals[0].at > 0);
   assert.equal(store.getItem(ratings), null);
   assert.equal(store.getItem(first + ratings), null);
   assert.equal(store.getItem(second + ratings), before.get(second + ratings));

@@ -56,7 +56,7 @@ import {
   getUserXp,
 } from "@/lib/masteryStore";
 import { toPublicMastery } from "@/lib/mastery";
-import { getMembershipStatus } from "@/lib/membership.server";
+import { getMembershipStatus, getRevisionNotesAccess } from "@/lib/membership.server";
 import { flattenSubtopics, noteIndicesForChoice, revisionReaderData } from "@/lib/revisionNotes";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
@@ -200,8 +200,8 @@ export default async function SubjectContentPage({
   const masteryXp = isSubjectMastery
     ? await getUserXp(masteryUser?.id ?? null)
     : { total: 0, weekly: 0 };
-  const membership =
-    isRevisionNotes || isSubjectMastery ? await getMembershipStatus() : { tier: "free" as const, onTrial: false };
+  const notesAccess = isRevisionNotes ? await getRevisionNotesAccess(studySubject.path) : undefined;
+  const membership = notesAccess ?? (isSubjectMastery ? await getMembershipStatus() : { tier: "free" as const, onTrial: false });
   const membershipTier = membership.tier;
   // Strip answers + tier-locked questions before anything reaches the browser.
   const masteryPublic =
@@ -303,7 +303,7 @@ export default async function SubjectContentPage({
             reader={revisionReaderData(revisionNotes, membershipTier)}
             itemIds={flattenSubtopics(revisionNotes).map(({topic, sub}) => topic.id + "/" + sub.id)}
             tier={membershipTier}
-            onTrial={membership.onTrial}
+            downloadAccess={notesAccess?.download ?? "plan"}
             studySubject={studySubject}
           /></Suspense>
         ) : isOutlineResource ? (

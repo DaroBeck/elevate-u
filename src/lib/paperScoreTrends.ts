@@ -47,7 +47,7 @@ export function attainedVerifiedBoundary(archive:string, score:SavedPaperScore) 
   const verified = exactVerifiedBoundary(archive,score);
   if (!verified) return;
   const {kind,source,ordered,mark} = verified;
-  return {kind,source,mark,grade:ordered.findLast(([,min])=>min<=mark)?.[0] ?? "U"} as const;
+  return {kind,source,mark,grades:ordered.map(([grade])=>grade),grade:ordered.findLast(([,min])=>min<=mark)?.[0] ?? "U"} as const;
 }
 
 export function nextVerifiedBoundary(archive:string, score:SavedPaperScore) {

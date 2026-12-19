@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ResourceChapterSidebar, resourceChapterLayout } from "@/components/resources/ResourceChapterSidebar";
 import { useStudyItem } from "@/components/study/useStudyItem";
-import { canDownloadNotes, type MembershipTier } from "@/lib/membership";
+import type { MembershipTier } from "@/lib/membership";
 import { normaliseRichLinkTargets } from "@/lib/navigationTarget";
 import { noteAssetPath } from "@/lib/revisionNoteAssets";
 import type { revisionReaderData } from "@/lib/revisionNotes";
@@ -26,7 +26,7 @@ type ReaderProps = {
   options: SubjectDefaultOptions;
   views: Record<string,{sections:ResourceChapterSection[];indices:number[]}>;
   tier: MembershipTier;
-  onTrial: boolean;
+  downloadAccess: "allowed" | "plan" | "subject";
   studySubject: StudySubject;
 };
 export function RevisionNotesView({options,views,...props}: ReaderProps) {
@@ -34,7 +34,7 @@ export function RevisionNotesView({options,views,...props}: ReaderProps) {
   const view=views[key] ?? {indices:[],sections:[]};
   return <SelectedNotes key={key} {...props} sections={view.sections} indices={view.indices}/>;
 }
-function SelectedNotes({reader,itemIds,sections,indices,tier,onTrial,studySubject}: Omit<ReaderProps,"options"|"views"> & {
+function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubject}: Omit<ReaderProps,"options"|"views"> & {
   sections:ResourceChapterSection[]; indices:number[];
 }) {
   const items = useMemo(() => reader.map((item, i) => ({
@@ -53,7 +53,7 @@ function SelectedNotes({reader,itemIds,sections,indices,tier,onTrial,studySubjec
   const active=selectedHeading ?? (selected?.courseReader
     ? activeResourceChapter(currentSections,jump?.index===index ? jump.chapter : undefined,undefined)
     : activeResourceChapter(currentSections,undefined,index));
-  const downloadable = Boolean(selected?.hasDownload && unlocked && canDownloadNotes(tier, onTrial));
+  const downloadable = Boolean(selected?.hasDownload && unlocked && downloadAccess === "allowed");
   const title = selected?.title || active?.title || "Revision notes";
   const typed = Boolean(selected?.html.replace(/<[^>]*>/g, "").trim() || /<img/i.test(selected?.html ?? ""));
 
@@ -67,7 +67,7 @@ function SelectedNotes({reader,itemIds,sections,indices,tier,onTrial,studySubjec
           className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-primary">
           <Download className="size-4" aria-hidden="true"/>Download PDF</a>}
         {!downloadable && unlocked && selected?.hasDownload && <span className="inline-flex items-center gap-2 text-xs text-secondary">
-          <Lock className="size-3.5" aria-hidden="true" />PDF download is for Gold members after payment
+          <Lock className="size-3.5" aria-hidden="true" />{downloadAccess === "subject" ? <Link className="inline-flex min-h-11 items-center text-accent underline" href="/onboarding">Add this course to your account subjects to download</Link> : "PDF download is for Gold members after payment"}
         </span>}
       </header>
       {selected && !unlocked ? (

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decodeDeskGrades, gradeFromCompleteSet, gradeFromPaper, gradeFromTotal, gradeRows } from "../src/lib/deskGrades";
+import { decodeDeskGrades, gradeFromCompleteSet, gradeFromPaper, gradeFromTotal, gradeRows, rollingPracticeGrade } from "../src/lib/deskGrades";
 import { getGradeBoundarySeries } from "../src/lib/gradeBoundarySeries";
 import type { SavedPaperScore } from "../src/lib/paperChecklist";
 
@@ -67,4 +67,38 @@ test("only safe grade fields and HTTPS official provenance survive local storage
  assert.equal(decodeDeskGrades(JSON.stringify({target:"<img>",current:{kind:"total",result:{...gradeFromTotal(June,"127"),source:"javascript:alert(1)"}}})).current,undefined);
  const result=gradeFromTotal(June,"127")!;
  assert.equal(decodeDeskGrades(JSON.stringify({current:{kind:"total",result}})).current?.kind,"total");
+});
+
+test("rolling mode saves with no score and migrates older one-paper settings",()=>{
+ assert.deepEqual(decodeDeskGrades('{"current":{"kind":"paper"},"target":"9"}'),{current:{kind:"paper"},target:"9"});
+ assert.deepEqual(decodeDeskGrades('{"current":{"kind":"paper","key":"old pinned score"}}').current,{kind:"paper"});
+ assert.equal(rollingPracticeGrade(biology,[],rows),undefined);
+});
+
+test("timed component indications use the latest three comparable distinct papers and the boundary for each sitting",()=>{
+ const maths={path:"/gcse/mathematics/edexcel",name:"Mathematics",level:"GCSE",board:"Edexcel",defaults:{tier:"Higher" as const}};
+ const bySitting=(sitting:string,i:number,value:string,at:number):SavedPaperScore=>({ ...score(i,value),at,max:80,
+   key:`${sitting.slice(-4)}|${sitting}|Paper ${i}|Paper ${i} · ${i===1?"Non-calculator":"Calculator"} · Higher|1MA1/${i}H|Higher|`,
+   label:`${sitting} · Paper ${i}` });
+ const first=bySitting("June 2025",1,"65",30), second=bySitting("November 2025",1,"40",20), third=bySitting("June 2024",1,"78",10);
+ const other=bySitting("June 2025",2,"75",25), old=bySitting("November 2024",1,"80",1);
+ for(const candidate of [first,second,third,other,old]) assert.ok(gradeFromPaper(maths,candidate),candidate.key);
+ const result=rollingPracticeGrade(maths,[first,second,third,other,old,
+   {...first,at:100,value:"100",mode:"open-book"},{...first,at:29,value:"100"}]);
+ assert.equal(result?.kind,"component");
+ assert.deepEqual(result?.entries.map(entry=>entry.label),[first.label,second.label,third.label]);
+ const expected=Math.floor([first,second,third].map(p=>Number(gradeFromPaper(maths,p)!.grade)).reduce((a,b)=>a+b)/3);
+ assert.equal(result?.grade,String(expected));
+});
+
+test("complete sets take priority and never use component cut-offs or raw marks pooled across sittings",()=>{
+ const set=(year:number,value:string,at:number)=>[1,2].map(i=>({...score(i,value),at,
+   key:score(i,value).key.replaceAll("2025",String(year)),label:`June ${year} · Paper ${i}`}));
+ const two=set(2025,"64",10), previous=set(2024,"53",20), newer=set(2023,"100",30).slice(0,1);
+ const result=rollingPracticeGrade(biology,[...two,...previous,...newer],rows);
+ assert.equal(result?.kind,"qualification");
+ assert.equal(result?.entries.length,2);
+ assert.deepEqual(result?.entries.map(entry=>entry.label.split(" · ")[0]),["June 2024","June 2025"]);
+ const achieved=result!.entries.map(entry=>Number(entry.grade));
+ assert.equal(result?.grade,String(Math.floor((achieved[0]+achieved[1])/2)));
 });

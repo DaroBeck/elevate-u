@@ -1,3 +1,5 @@
+import { accountSubjectPaths } from "./subjectLimits";
+
 // Client-safe membership helpers. A user's tier is stored on Clerk's public
 // metadata (publicMetadata.membership); the server lookup lives in
 // membership.server.ts.
@@ -69,4 +71,10 @@ export function seasonPassWindow(now = new Date()): { onSale: boolean; endsAt: n
   const opens = Date.UTC(year, 2, 1), closes = Date.UTC(year, 5, 16), endsAt = Date.UTC(year, 6, 1);
   const t = now.getTime();
   return { onSale: t >= opens && t < closes, endsAt };
+}
+
+
+export function revisionDownloadAccess(membership: MembershipStatus, accountSubjects: unknown, coursePath: string): "allowed" | "plan" | "subject" {
+  if (!canDownloadNotes(membership.tier,membership.onTrial)) return "plan";
+  return accountSubjectPaths(accountSubjects).includes(coursePath) ? "allowed" : "subject";
 }

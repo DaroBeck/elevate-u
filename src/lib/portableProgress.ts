@@ -70,8 +70,14 @@ export function clearPortableProgress(storage: BrowserProgressStore, selected: R
   if (selected.has("subjects")) {
     const previous = storage.getItem(studyDataKey);
     const workspace = object(previous);
-    if (previous && workspace && Array.isArray(workspace.subjects) && workspace.subjects.length)
-      changes.set(studyDataKey, { previous, next: JSON.stringify({...workspace, subjects: []}) });
+    const {subjects,subjectRemovals} = parseStudy(previous);
+    if (previous && workspace && subjects.length) {
+      const at = Date.now();
+      const removed = new Set(subjects.map(s=>s.path));
+      changes.set(studyDataKey, {previous,next:JSON.stringify({...workspace,subjects:[],subjectRemovals:[
+        ...subjects.map(s=>({path:s.path,at})), ...(subjectRemovals ?? []).filter(row=>!removed.has(row.path)),
+      ].slice(0,48)})});
+    }
   }
   for (const key of slots(storage)) {
     if (!(selected.has("bankScores") && key === bankScoreStorageKey) &&

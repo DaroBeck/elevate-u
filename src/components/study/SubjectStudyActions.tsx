@@ -1,5 +1,6 @@
 "use client";
 
+import { useAccountSubjectPaths } from "@/components/auth/AccountStatus";
 import Link from "next/link";
 import { addToDeskLabel, deskSubjectsHref } from "@/lib/deskNavigation";
 import { FolderPlus, FolderCheck, X } from "lucide-react";
@@ -8,13 +9,16 @@ import { emptySubjectDefaultOptions, type SetupSpecification, hasSubjectDefaultO
 import { SubjectDefaultsDialog } from "./SubjectDefaultFields";
 import { fetchSubjectDefaultOptions } from "./subjectDefaultOptions";
 import type { StudySubject } from "@/lib/studyWorkspace";
-import { addStudySubject, recordStudyVisit, useStudy } from "./studyStorage";
+import { SUBJECT_SUPPORT_HREF, subjectAddBlockText } from "@/lib/subjectLimits";
+import { addStudySubject, recordStudyVisit, studySubjectAddBlock, useStudy } from "./studyStorage";
 
 export function SubjectStudyActions({ subject, label, specs = [] }: { subject: StudySubject; label: string; specs?: SetupSpecification[] }) {
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
+  const [showSupport, setShowSupport] = useState(false);
   const [confirmedPath, setConfirmedPath] = useState("");
   const [pending, setPending] = useState(false);
   const [defaultsOptions, setDefaultsOptions] = useState<SubjectDefaultOptions>();
+  const accountPaths = useAccountSubjectPaths();
   const { path, name, level, board } = subject;
   const pinned = useStudy().subjects.some(s => s.path === path);
   useEffect(() => {
@@ -22,14 +26,17 @@ export function SubjectStudyActions({ subject, label, specs = [] }: { subject: S
     if (!params.has("attempt") && !params.has("item")) recordStudyVisit({ path, name, level, board }, window.location.pathname + window.location.search, label);
   }, [path, name, level, board, label]);
   function add(defaults?: StudySubjectDefaults) {
-    const ok = addStudySubject(defaults ? { ...subject, defaults } : subject);
-    setError(!ok);
+    const ok = addStudySubject(defaults ? { ...subject, defaults } : subject, accountPaths);
+    setError(ok ? "" : "This browser couldn’t save that change.");
     setConfirmedPath(ok ? path : "");
     return ok;
   }
   async function pin() {
     if (pending || pinned) return;
-    setError(false);
+    setError("");
+    setShowSupport(false);
+    const block = studySubjectAddBlock(path, accountPaths);
+    if (block) { setError(subjectAddBlockText(block)); setShowSupport(true); return; }
     setPending(true);
     try {
       const options = await fetchSubjectDefaultOptions(path);
@@ -55,7 +62,7 @@ export function SubjectStudyActions({ subject, label, specs = [] }: { subject: S
         </div>
       )}
       {defaultsOptions && <SubjectDefaultsDialog subject={subject} options={defaultsOptions} specs={specs} onSave={add} onClose={() => setDefaultsOptions(undefined)} />}
-      {error && <p role="status" className="mt-1 text-xs text-secondary">This browser couldn’t save that change.</p>}
+      {error && <p role="status" className="mt-1 text-xs text-secondary">{error} {showSupport && <Link href={SUBJECT_SUPPORT_HREF} className="inline-flex min-h-11 items-center font-semibold text-accent underline">Contact support</Link>}</p>}
     </div>
   );
 }

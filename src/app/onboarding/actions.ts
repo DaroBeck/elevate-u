@@ -11,7 +11,8 @@ import {
   trackForLevels,
   type SelectedSubject,
 } from "@/lib/onboarding";
-import { examBoardsFor, type Level } from "@/lib/subjects";
+import { SUBJECT_LIMIT } from "@/lib/subjectLimits";
+import { examBoardsFor, levelLabels, resolveSubjectForLevel, slugify, type Level } from "@/lib/subjects";
 
 export type SaveResult = { ok: boolean; message?: string };
 
@@ -27,7 +28,12 @@ export async function saveSubjectSelections(input: {
   const user = await currentUser();
   if (!user) return { ok: false, message: "Please sign in first." };
 
-  const selections = parseSelections(input.selections);
+  const selections = parseSelections(input.selections).flatMap(s => {
+    if (!Object.hasOwn(levelLabels,s.level)) return [];
+    const subjectName = resolveSubjectForLevel(s.level,slugify(s.subjectName));
+    const board = subjectName && examBoardsFor(s.level,subjectName).find(b=>b.code===s.board);
+    return subjectName && board ? [{...s,subject:slugify(subjectName),subjectName,boardName:board.name}] : [];
+  });
 
   // De-duplicate.
   const seen = new Set<string>();
@@ -37,6 +43,8 @@ export async function saveSubjectSelections(input: {
     seen.add(k);
     return true;
   });
+
+  if (unique.length > SUBJECT_LIMIT) return {ok:false,message:`You can select up to ${SUBJECT_LIMIT} subjects. Contact support if you need more.`};
 
   const core = unique.filter((s) => !isOtherLevel(s.level));
   const other = unique.filter((s) => isOtherLevel(s.level));
@@ -84,7 +92,7 @@ export async function saveSubjectSelections(input: {
   const existing = parseSelections(user.publicMetadata?.subjects);
   if (!selectionsChanged(existing, clean)) return { ok: true };
 
-  // Enforce the 4-week change cooldown server-side (the first pick is free).
+  // Enforce the seven-day change cooldown server-side (the first pick is free).
   const updatedAt = user.publicMetadata?.subjectsUpdatedAt;
   const status = subjectChangeStatus(
     typeof updatedAt === "number" ? updatedAt : undefined,

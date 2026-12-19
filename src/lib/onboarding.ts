@@ -11,6 +11,8 @@ import {
   type Level,
 } from "@/lib/subjects";
 
+import { SUBJECT_CHANGE_COOLDOWN_MS } from "./subjectLimits";
+
 export type TrackId = "gcse-igcse" | "as-a" | "ib" | "ap";
 
 export type Track = {
@@ -178,11 +180,7 @@ export function selectionKey(s: {
   return `${s.level}/${s.subject}/${s.board}`;
 }
 
-// Subjects can only be changed once every 4 weeks. This discourages people
-// cycling their picks to reach resources for courses they aren't studying;
-// anyone who genuinely needs to change sooner is pointed at support.
-export const SUBJECT_CHANGE_COOLDOWN_MS = 4 * 7 * 24 * 60 * 60 * 1000;
-
+// The account cooldown uses the same seven-day interval as My Desk.
 export function subjectChangeStatus(updatedAt?: number): {
   locked: boolean;
   nextChangeAt: number | null;
