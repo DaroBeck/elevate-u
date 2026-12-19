@@ -217,7 +217,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[]}:Props) {
         const saved=update(s=>{const result2=mergeNotebookBackup(s,result.state);count=result2.imported.notes;problem=result2.error;return result2.state;},true);
         setNotice(problem??(saved?`Imported ${count} ${count===1?"page":"pages"}. Existing notebooks are unchanged.`:"The imported pages aren’t saved yet. Check storage before closing."));
       }else{
-        const converted=[];
+        const converted: {title:string;content:JSONContent}[]=[];
         for(const file of files){
           if(!/\.(?:md|markdown)$/i.test(file.name)){setNotice("Choose Markdown (.md) files or a JSON notebook backup.");return;}
           const result=importNotebookMarkdown(await file.text());

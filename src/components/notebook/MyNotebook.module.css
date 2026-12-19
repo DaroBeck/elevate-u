@@ -119,3 +119,5 @@
 .paperTabs button {min-height:2.75rem;padding:.35rem .7rem;border-bottom:2px solid transparent;font-size:.78rem;font-weight:650}
 .paperTabs button[aria-pressed=true] {color:var(--notebook-accent);border-bottom-color:var(--notebook-accent)}
 @media print {.paperTabs{display:none!important}}
+:global(.desk-shell-layout):has(.workspace[data-focus=true]) {grid-template-columns:minmax(0,1fr)}
+:global(.desk-shell-layout):has(.workspace[data-focus=true]) > :global(.hub-sidebar) {display:none}
