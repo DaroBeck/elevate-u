@@ -60,6 +60,7 @@ import ocrGcseAdditions from "./paperArchives/addons/ocr-gcse.json";
 import edexcelGcseAdditions from "./paperArchives/addons/edexcel-gcse.json";
 import wjecGcseAdditions from "./paperArchives/addons/wjec-gcse.json";
 import wjecGcseLegacyReports from "./paperArchives/addons/wjec-gcse-legacy-reports.json";
+import { fillWjecGcseMathsLegacyReports } from "./paperArchives/wjecGcseMathsLegacyReports";
 import eduqasGcseAdditions from "./paperArchives/addons/eduqas-gcse.json";
 import aqaAccessibility from "./paperArchives/addons/aqa-accessibility.json";
 import aqaGcseCatalog from "./paperArchives/gcse/aqa.json";
@@ -212,7 +213,9 @@ export function getExactPastPapers(
   const officialLegacy = mergeVerifiedLegacyDocuments(base, verified);
   const fullKey = level === "as-level" && isPearsonModularMathArchive(key) ? `a-level/${subjectSlug}/${boardCode}` : undefined;
   const fullFallback = fullKey ? mergePaperArchives(pastPapers[fullKey], ...supplements.map((catalog) => catalog[fullKey])) : undefined;
-  const archive = fillVerifiedPaperAttachments(key, addVerifiedTimings(key, addPearsonModularMaths(key, officialLegacy, fullFallback)));
+  const enrichedArchive = fillVerifiedPaperAttachments(key, addVerifiedTimings(key, addPearsonModularMaths(key, officialLegacy, fullFallback)));
+  const archive = key === "gcse/mathematics/wjec" && enrichedArchive
+    ? fillWjecGcseMathsLegacyReports(enrichedArchive) : enrichedArchive;
   if (archive && level === "as-level" && boardCode === "aqa" && withdrawnAqaAS.has(subjectSlug)) {
     archive.archiveNote = "AQA withdrew this AS qualification in 2021. No public question-paper PDFs were verified for it. The separate A Level archive is linked below.";
   }

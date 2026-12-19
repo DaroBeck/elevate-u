@@ -17,5 +17,14 @@ test("the verified WJEC examiner reports attach to exact legacy courses without 
       reports.add(row.examinerReport);
     }
   }
-  assert.equal(reports.size,5);
+  assert.equal(reports.size,23);
+});
+
+test("Mathematics and Mathematics–Numeracy reports are resolved separately", () => {
+  const archive=getExactPastPapers("gcse","mathematics","wjec")!;
+  const maths=archive.papers.filter(p=>p.session==="November 2018"&&/-3300/i.test(p.questionPaper??"")&&!p.modified);
+  const numeracy=archive.papers.filter(p=>p.session==="November 2018"&&/-3310/i.test(p.questionPaper??"")&&!p.modified);
+  assert.equal(maths.length,6);
+  assert.ok(maths.every(p=>p.examinerReport?.includes("csxngdoo")));
+  assert.ok(numeracy.length>0&&numeracy.every(p=>!p.examinerReport?.includes("csxngdoo")));
 });
