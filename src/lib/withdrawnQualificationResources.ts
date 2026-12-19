@@ -1,5 +1,6 @@
 import apRetiredDocumentLinks from "./paperArchives/addons/ap-retired-document-links.json";
 import scottishStandardGradeBackfill from "./paperArchives/addons/scottish-standard-grade-backfill.json";
+import ukWithdrawnSpecimens from "./paperArchives/addons/verified-uk-withdrawn-specimens-20261219.json";
 import ukWithdrawnLegacyFollowup from "./paperArchives/addons/verified-uk-withdrawn-papers-followup-20261219.json";
 import ukWithdrawnLegacy from "./paperArchives/addons/verified-uk-withdrawn-papers-20261219.json";
 import hostedOfqualDocuments from "./paperArchives/addons/hosted-ofqual-archive.json";
@@ -83,7 +84,8 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(newlyVerifiedPublisherResources[key] ?? []),
     ...(scottishStandardGradeAdditions[key] ?? []),
     ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
-    ...((ukWithdrawnLegacyFollowup as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? [])];
+    ...((ukWithdrawnLegacyFollowup as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ukWithdrawnSpecimens as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? [])];
   const isRetiredApAsset = ({href}: ArchiveResource) => category === "ap" && withdrawnApAssetUrls.has(href);
   const hasRetiredApAssets = resources.some(isRetiredApAsset);
   const seen = new Set<string>();
@@ -135,7 +137,7 @@ export type ArchiveDirectory = ReturnType<typeof archiveDirectoryEntries>;
 export type ArchiveResourceEntry = NonNullable<ReturnType<typeof getArchiveResourceEntry>>;
 
 export function isExamMaterial(resource: ArchiveResource) {
-  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions|scoring guidelines|data and formulae booklet|moderator.?s? reports?|assessment materials|assessment instructions|paper insert)/i.test(resource.label)
+  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions|scoring guidelines|data and formulae booklet|moderator.?s? reports?|assessment materials|sample assessment booklet|assessment instructions|paper insert)/i.test(resource.label)
     && !/past-paper finder/i.test(resource.label);
 }
 
