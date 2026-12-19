@@ -1,6 +1,7 @@
 import { cleanMistakeReview, masteredReview, type MistakeReviewHistory } from "./mistakeReview";
 import { legacyFsmqPdfPath } from "./legacyFsmqPdf";
 import { cleanSubjectDefaults, type StudySubjectDefaults } from "./studySubjectDefaults";
+import { cleanRecentSubjectRemovals, type SubjectRemoval } from "./subjectLimits";
 import mirrorBase from "./paperArchives/mirror/base.json";
 
 export type StudySubject = { path: string; name: string; level: string; board: string; defaults?: StudySubjectDefaults };
@@ -9,7 +10,7 @@ export type Mistake = {
   id: string; title: string; subject: string; question: string; notes: string;
   href?: string; paperUrl?: string; createdAt: number; dueAt: number; reviewedAt?: number; reviewOutcome?: "not-yet" | "got-it"; paperRetry?: boolean; guidedReview?: MistakeReviewHistory;
 };
-export type StudyWorkspace = { subjects: StudySubject[]; recent: StudyVisit[]; mistakes: Mistake[] };
+export type StudyWorkspace = { subjects: StudySubject[]; recent: StudyVisit[]; mistakes: Mistake[]; subjectRemovals?: SubjectRemoval[] };
 export const EMPTY_STUDY: StudyWorkspace = { subjects: [], recent: [], mistakes: [] };
 export const DAY = 86_400_000;
 
@@ -72,6 +73,7 @@ export function parseStudy(raw: string | null): StudyWorkspace {
     const value = JSON.parse(raw);
     const subjects = (Array.isArray(value?.subjects) ? value.subjects.slice(0, 48) : [])
       .map(cleanSubject).filter((x: StudySubject | undefined): x is StudySubject => Boolean(x));
+    const distinctSubjects = [...new Map<string, StudySubject>(subjects.map((item: StudySubject) => [item.path,item])).values()];
     const recent: StudyVisit[] = [];
     for (const v of Array.isArray(value?.recent) ? value.recent.slice(0, 32) : []) {
       const subject = cleanSubject(v?.subject);
@@ -87,7 +89,8 @@ export function parseStudy(raw: string | null): StudyWorkspace {
         reviewedAt: positiveDate(x.reviewedAt) ? x.reviewedAt : undefined,
         reviewOutcome: x.reviewOutcome === "not-yet" || x.reviewOutcome === "got-it" ? x.reviewOutcome : undefined, paperRetry: x.paperRetry === true ? true : undefined, guidedReview: cleanMistakeReview(x.guidedReview) });
     }
-    return { subjects, recent, mistakes };
+    const subjectRemovals = cleanRecentSubjectRemovals(value?.subjectRemovals);
+    return { subjects:distinctSubjects, recent, mistakes, ...(subjectRemovals.length > 0 && {subjectRemovals}) };
   } catch { return EMPTY_STUDY; }
 }
 

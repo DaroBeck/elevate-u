@@ -5,6 +5,7 @@ import { exactMistakeKey } from "@/lib/savedRevision";
 import { useSyncExternalStore } from "react";
 import { EMPTY_STUDY, nextReview, officialPaperLink, parseStudy, studyLink, type Mistake, type StudySubject, type StudyWorkspace } from "@/lib/studyWorkspace";
 
+import { SUBJECT_CHANGE_COOLDOWN_MS, subjectAddBlock } from "@/lib/subjectLimits";
 import { cleanSubjectDefaults, type StudySubjectDefaults } from "@/lib/studySubjectDefaults";
 import { scopedStudyKey, studyDataKey, studyDataChanged } from "@/lib/accountStudyScope";
 const eventName = studyDataChanged;
@@ -45,12 +46,17 @@ function change(update: (current: StudyWorkspace) => StudyWorkspace): boolean {
   } catch { return false; }
 }
 
-export function addStudySubject(subject: StudySubject) {
+export function studySubjectAddBlock(path: string, extraPaths: readonly string[] = []) {
+  const current = read();
+  return subjectAddBlock([...current.subjects.map(item=>item.path), ...extraPaths], current.subjectRemovals ?? [], path, Date.now());
+}
+
+export function addStudySubject(subject: StudySubject, extraPaths: readonly string[] = []) {
   const current = read();
   if (current.subjects.some(item => item.path === subject.path)) {
     return subject.defaults ? updateStudySubjectDefaults(subject.path, subject.defaults) : true;
   }
-  if (current.subjects.length >= 48) return false;
+  if (studySubjectAddBlock(subject.path, extraPaths)) return false;
   return change(state => ({ ...state, subjects: [subject, ...state.subjects] }));
 }
 
@@ -65,13 +71,15 @@ export function updateStudySubjectDefaults(path: string, defaults?: StudySubject
 }
 
 export function removeStudySubject(path: string) {
-  return change(s => ({ ...s, subjects: s.subjects.filter(subject => subject.path !== path) }));
+  if (!read().subjects.some(subject => subject.path === path)) return true;
+  const at = Date.now();
+  return change(s => ({ ...s, subjects: s.subjects.filter(subject => subject.path !== path), subjectRemovals: [
+    {path,at}, ...(s.subjectRemovals ?? []).filter(row => row.path !== path && row.at <= at && row.at + SUBJECT_CHANGE_COOLDOWN_MS > at),
+  ].slice(0,48) }));
 }
 
 export function toggleStudySubject(subject: StudySubject) {
-  return change(s => s.subjects.some(x => x.path === subject.path)
-    ? { ...s, subjects: s.subjects.filter(x => x.path !== subject.path) }
-    : { ...s, subjects: [subject, ...s.subjects].slice(0, 48) });
+  return read().subjects.some(x => x.path === subject.path) ? removeStudySubject(subject.path) : addStudySubject(subject);
 }
 
 export function recordStudyVisit(subject: StudySubject, url: string, label: string, replaceAttempt = false) {

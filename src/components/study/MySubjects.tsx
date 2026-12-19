@@ -12,13 +12,15 @@ import { studyResumeHref, type StudySubject } from "@/lib/studyWorkspace";
 import { examRouteHref } from "@/lib/myExamRoute";
 import { resumeForCourse } from "@/lib/exactStudyResume";
 import { useExactStudyResume } from "./ExactResume";
+import { SUBJECT_LIMIT, SUBJECT_SUPPORT_HREF } from "@/lib/subjectLimits";
 import { libraryHref } from "@/lib/deskNavigation";
 import { DeskCoursePicker } from "./DeskCoursePicker";
 import { SubjectDefaultsDialog } from "./SubjectDefaultFields";
 import { removeStudySubject, updateStudySubjectDefaults, useStudy } from "./studyStorage";
 
-export function MySubjects({ userId, now, paused, onPause, paperProgress = {} }: { userId: string; now: number; paused: readonly string[]; onPause: (path:string,paused:boolean)=>boolean; paperProgress?: Record<string,SubjectPaperProgress> }) {
+export function MySubjects({ userId, now, paused, onPause, accountPaths = [], paperProgress = {} }: { userId: string; accountPaths?: readonly string[]; now: number; paused: readonly string[]; onPause: (path:string,paused:boolean)=>boolean; paperProgress?: Record<string,SubjectPaperProgress> }) {
   const { subjects, recent } = useStudy();
+  const count = new Set([...accountPaths, ...subjects.map(s=>s.path)]).size;
   const exactResume = useExactStudyResume(now);
   const [editing, setEditing] = useState<StudySubject>();
   const [removing, setRemoving] = useState<string>();
@@ -29,11 +31,11 @@ export function MySubjects({ userId, now, paused, onPause, paperProgress = {} }:
   return <section aria-labelledby="saved-subjects" className="hub-card p-4 sm:p-5">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><h3 id="saved-subjects" className="text-lg font-bold">Course folders</h3>
-        <p className="mt-1 text-sm text-secondary">{subjects.length ? `${subjects.length} ${subjects.length === 1 ? "subject" : "subjects"}` : "No subjects on your desk yet."}</p>
+        <p className="mt-1 text-sm text-secondary">{count ? `${count} / ${SUBJECT_LIMIT} subjects` : "No subjects on your desk yet."} {count >= SUBJECT_LIMIT && <Link href={SUBJECT_SUPPORT_HREF} className="ml-1 inline-flex min-h-11 items-center font-semibold text-accent underline">Need more? Contact support</Link>}</p>
       </div>
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
         <Link href={libraryHref} className="hub-link min-h-11">Browse the Library <ArrowRight className="size-4" aria-hidden="true" /></Link>
-        <DeskCoursePicker userId={userId} />
+        <DeskCoursePicker userId={userId} accountPaths={accountPaths} />
       </div>
     </div>
     {!subjects.length && <p className="mt-3 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-3 text-sm text-secondary">Add a course to keep its board and any tier or format choices handy.</p>}
@@ -65,7 +67,7 @@ export function MySubjects({ userId, now, paused, onPause, paperProgress = {} }:
             </button>
           </div>
           {removing===s.path&&<div className="rounded-lg border border-[var(--surface-border)] bg-primary-light p-2 text-sm">
-            <p>Remove {s.name} from your desk? Your study history stays.</p>
+            <p>Remove {s.name} from your desk? Your study history stays. You can put the same subject back, but you’ll need to wait 7 days before adding a different one.</p>
             <div className="flex flex-wrap gap-2"><button type="button" className="hub-soft" onClick={() => { const ok=removeStudySubject(s.path); setRemoving(undefined); setStatus(ok ? s.name + " removed from My Desk." : "This browser couldn’t save that change."); }}>Remove subject</button><button type="button" className="hub-soft" onClick={()=>setRemoving(undefined)}>Keep subject</button></div>
           </div>}
         </li>;

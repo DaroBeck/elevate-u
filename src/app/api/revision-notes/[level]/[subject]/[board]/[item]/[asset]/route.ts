@@ -1,5 +1,4 @@
-import { getMembershipStatus } from "@/lib/membership.server";
-import { canDownloadNotes } from "@/lib/membership";
+import { getRevisionNotesAccess } from "@/lib/membership.server";
 import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
 import { canReadNote, flattenSubtopics } from "@/lib/revisionNotes";
 import { legacyNotesLink, noteAssetAllowed, noteAssetNumber } from "@/lib/revisionNoteAssets";
@@ -15,11 +14,11 @@ export async function GET(_request: Request, {params}: {params: Promise<{level: 
   if (!Object.hasOwn(levelLabels, level) || !/^(0|[1-9]\d{0,4})$/.test(item)) return missing();
   const name = resolveSubjectForLevel(level as Level, subject);
   if (!name || slugify(name) !== subject || !examBoardsFor(level as Level, name).some(entry => entry.code === board)) return missing();
-  const membership = await getMembershipStatus();
+  const membership = await getRevisionNotesAccess(`/${level}/${subject}/${board}`);
   const index = Number(item);
   const {sub} = flattenSubtopics(await getDisplayRevisionNotes(level, subject, board))[index] ?? {};
   const view = canReadNote(sub,index,membership.tier);
-  const download = canDownloadNotes(membership.tier, membership.onTrial);
+  const download = membership.download === "allowed";
   if (!view || (asset === "download" && !download)) {
     return new Response(null, {status:403, headers});
   }

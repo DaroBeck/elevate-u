@@ -8,7 +8,7 @@ export type GradeRow = {
   max: number; scale: GradeBoundaryScale; source: string; thresholds: [string, number][];
 };
 export type GradeEvidence = { grade: string; kind: "component" | "qualification"; label: string; source: string; mark: number; max: number; scale: GradeBoundaryScale };
-export type DeskGrades = { target?: string; current?: { kind: "school"; grade: string } | { kind: "paper"; key: string } | { kind: "total"; result: GradeEvidence } };
+export type DeskGrades = { target?: string; current?: { kind: "school"; grade: string } | { kind: "paper" } | { kind: "total"; result: GradeEvidence } };
 export const gradeScales: Record<GradeBoundaryScale,string> = {raw:"raw marks",ums:"UMS",scaled:"scaled marks",points:"points"};
 
 export function gradeLabel(value: unknown) {
@@ -65,7 +65,7 @@ export function gradeFromTotal(row: GradeRow, raw: string): GradeEvidence | unde
 
 export function gradeFromPaper(subject: StudySubject, score: SavedPaperScore): GradeEvidence | undefined {
   if (score.mode !== "timed" || !score.max) return;
-  const [,, , ,code,tier] = score.key.split("|");
+  const [,,,,code,tier] = score.key.split("|");
   if (subject.defaults?.tier && subject.defaults.tier !== tier) return;
   if (subject.defaults?.format || (subject.defaults?.specCode && code?.split("/")[0] !== subject.defaults.specCode)) return;
   const found = attainedVerifiedBoundary(subject.path.slice(1),score);
@@ -74,7 +74,10 @@ export function gradeFromPaper(subject: StudySubject, score: SavedPaperScore): G
   return { grade:found.grade,kind:found.kind==="notional"?"component":"qualification",label:score.label,source,mark:found.mark,max:score.max,scale:"raw" };
 }
 
-export function gradeFromCompleteSet(subject: StudySubject, row: GradeRow, scores: readonly SavedPaperScore[]) {
+export const supportsCompletePracticeSets = (path: string) =>
+  path === "/gcse/biology/aqa" || path === "/gcse/mathematics/edexcel";
+
+function completeSetEvidence(subject: StudySubject, row: GradeRow, scores: readonly SavedPaperScore[]) {
   // These published qualifications use the unweighted sum of these exact raw papers.
   // Other subjects must provide a qualification total in the scale the board published.
   const syllabus = subject.path === "/gcse/biology/aqa" && row.code === "8461" ? ["8461",2,100] as const
@@ -85,7 +88,7 @@ export function gradeFromCompleteSet(subject: StudySubject, row: GradeRow, score
   const year = row.sitting.match(/\b(20\d{2})$/)?.[1];
   if (!year) return;
   const letter = row.tier === "Higher" ? "H" : "F";
-  let total = 0;
+  let total = 0, at = 0;
   for (let i=1;i<=syllabus[1];i++) {
     const candidates = scores.filter(score=>{
       const [y,sitting,group,title,code,variant,modified,...edition] = score.key.split("|");
@@ -97,8 +100,61 @@ export function gradeFromCompleteSet(subject: StudySubject, row: GradeRow, score
     const mark = Number(candidates[0].value);
     if (mark>syllabus[2]) return;
     total += mark;
+    at = Math.max(at,candidates[0].at ?? 0);
   }
-  return gradeFromTotal(row,String(total));
+  const result = gradeFromTotal(row,String(total));
+  if (result) return {result,at};
+}
+
+export function gradeFromCompleteSet(subject: StudySubject, row: GradeRow, scores: readonly SavedPaperScore[]) {
+  return completeSetEvidence(subject,row,scores)?.result;
+}
+
+type PracticeEntry = { result: GradeEvidence; at: number; comparable: string; grades: string[] };
+export type RollingPracticeGrade = { grade: string; kind: GradeEvidence["kind"]; entries: GradeEvidence[] };
+export const recentPracticeLimit = 3;
+
+export function rollingPracticeGrade(subject: StudySubject, scores: readonly SavedPaperScore[], rows: readonly GradeRow[] = []): RollingPracticeGrade | undefined {
+  const entries: PracticeEntry[] = [];
+  // Count a distinct paper only once, using its newest timed attempt. A later open-book attempt
+  // neither replaces a timed mark nor enters the calculation.
+  const latest = new Map<string, SavedPaperScore>();
+  for (const score of scores) {
+    if (score.mode !== "timed") continue;
+    const existing = latest.get(score.key);
+    if (!existing || (score.at ?? 0) > (existing.at ?? 0)) latest.set(score.key,score);
+  }
+  const timedScores = [...latest.values()];
+  for (const score of timedScores) {
+    const result = gradeFromPaper(subject,score);
+    const boundary = result && attainedVerifiedBoundary(subject.path.slice(1),score);
+    if (!result || !boundary) continue;
+    const [,,group,,code,tier,modified,...edition] = score.key.split("|");
+    const grades = ["U",...boundary.grades.filter(grade=>grade!=="U")];
+    entries.push({result,at:score.at??0,grades,comparable:JSON.stringify([result.kind,result.scale,group,code,tier,modified,edition,grades])});
+  }
+  for (const row of rows) {
+    const completed = completeSetEvidence(subject,row,timedScores);
+    if (!completed) continue;
+    const grades = ["U",...row.thresholds.map(([grade])=>grade).filter(grade=>grade!=="U").reverse()];
+    entries.push({...completed,grades,comparable:JSON.stringify(["complete",row.code,row.tier,row.option,row.entryCode,row.scale,grades])});
+  }
+  // Prefer whole-qualification results. Where a tier hasn't been chosen, the most
+  // recent qualifying result picks the comparison group without mixing tiers or components.
+  entries.sort((a,b)=>Number(b.result.kind==="qualification")-Number(a.result.kind==="qualification") ||
+    b.at-a.at || b.result.label.localeCompare(a.result.label));
+  const newest = entries[0];
+  if (!newest) return;
+  const recent = entries.filter(entry=>entry.comparable===newest.comparable).slice(0,recentPracticeLimit);
+  const isNumeric = newest.grades.every(grade=>grade==="U" || /^[1-9]$/.test(grade));
+  const valueForGrade = (grade: string) => isNumeric ? grade==="U" ? 0 : Number(grade) : newest.grades.indexOf(grade);
+  const levels = recent.map(entry=>valueForGrade(entry.result.grade));
+  if (levels.some(level=>!Number.isFinite(level) || level<0)) return;
+  // Normalise via each sitting's own official boundaries; averaging raw marks from
+  // different sittings would treat papers with different cut-offs as equivalent.
+  const average = levels.reduce((total,rank)=>total+rank,0)/levels.length;
+  const grade = newest.grades.findLast(value=>valueForGrade(value)<=average) ?? "U";
+  return {grade,kind:newest.result.kind,entries:recent.map(entry=>entry.result)};
 }
 
 export function suggestedGrades(path: string) {
@@ -114,10 +170,10 @@ export function decodeDeskGrades(raw: string | null): DeskGrades {
   try {
     const input=JSON.parse(raw);
     const target=gradeLabel(input?.target), school=gradeLabel(input?.current?.grade);
-    const key=input?.current?.key, result=input?.current?.result;
+    const result=input?.current?.result;
     let current: DeskGrades["current"];
     if (input?.current?.kind==="school" && school) current={kind:"school",grade:school};
-    if (input?.current?.kind==="paper" && typeof key==="string" && key.length<=400 && key.length>0) current={kind:"paper",key};
+    if (input?.current?.kind==="paper") current={kind:"paper"};
     if (input?.current?.kind==="total" && result?.kind==="qualification" && gradeLabel(result.grade) && typeof result.label==="string" &&
       result.label.length<=350 && officialGradeSource(result.source) && Object.hasOwn(gradeScales,result.scale) &&
       Number.isSafeInteger(result.mark) && Number.isSafeInteger(result.max) && result.mark>=0 && result.max>0 && result.mark<=result.max) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, BookOpen, FolderPlus, Check, ChevronDown, Search, X } from "lucide-react";
+import { useAccountSubjectPaths } from "@/components/auth/AccountStatus";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { addToDeskLabel, deskSubjectsHref } from "@/lib/deskNavigation";
@@ -17,7 +18,8 @@ import {
 import { inlineExamRouteVariant, InlineExamRouteFields, type InlineExamRouteVariant } from "./InlineExamRouteFields";
 import { meiCodes, meiRouteKind, type SavedExamRoute } from "@/lib/myExamRoute";
 import { saveExamRoute, useExamRoutes } from "@/lib/myExamRouteBrowser";
-import { addStudySubject } from "./studyStorage";
+import { subjectAddBlockText, SUBJECT_SUPPORT_HREF, type SubjectAddBlock } from "@/lib/subjectLimits";
+import { addStudySubject, studySubjectAddBlock } from "./studyStorage";
 
 const shelves: {label:string;levels:readonly Level[]}[] = [
   {label:"Secondary",levels:["gcse","igcse","o-level"]},
@@ -25,14 +27,16 @@ const shelves: {label:string;levels:readonly Level[]}[] = [
   {label:"Other qualifications",levels:["level-2","level-3"]},
 ];
 
-export function StudySubjectPicker({ inline = false, level, saved, onClose, onAdd, userId = "visitor" }: {
+export function StudySubjectPicker({ inline = false, level, saved, accountPaths, onClose, onAdd, userId = "visitor" }: {
   inline?: boolean;
   level?: Level;
   userId?: string;
   saved: readonly StudySubject[];
+  accountPaths?: readonly string[];
   onClose?: () => void;
   onAdd?: (subject: StudySubject) => void;
 }) {
+  const accountRoster = useAccountSubjectPaths();
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -55,6 +59,7 @@ export function StudySubjectPicker({ inline = false, level, saved, onClose, onAd
   const [chosen, setChosen] = useState("");
   const [boardCode, setBoardCode] = useState("");
   const [message, setMessage] = useState("");
+  const [blocked, setBlocked] = useState<SubjectAddBlock>();
   const [defaultsChoice, setDefaultsChoice] = useState<{ path: string; value?: StudySubjectDefaults }>();
   const [filterLevel, setFilterLevel] = useState<Level | "">(level ?? "");
   const [catalogue, setCatalogue] = useState<CoursePickerSubject[]>();
@@ -256,7 +261,7 @@ export function StudySubjectPicker({ inline = false, level, saved, onClose, onAd
                 ? <ul className="mt-1 space-y-0.5 text-xs text-secondary">{board.specifications.map(spec => <li key={spec.code}>{spec.code} · {spec.name}</li>)}</ul>
                 : <p className="mt-1 text-xs text-secondary">No specification code listed for this course.</p>}
             </>}
-            <p role="status" className="text-xs text-secondary">{message}</p>
+            <p role="status" className="text-xs text-secondary">{message} {blocked && <Link href={SUBJECT_SUPPORT_HREF} className="inline-flex min-h-11 items-center font-semibold text-accent underline">Contact support</Link>}</p>
             {inline && selection && <div className="mt-1 flex flex-wrap gap-x-4 text-xs font-semibold text-accent">
               <Link href={selection.path} className="inline-flex min-h-11 items-center gap-1 hover:underline">Visit course page <ArrowRight size={14} aria-hidden="true"/></Link>
               {alreadySaved && <Link href={deskSubjectsHref} className="inline-flex min-h-11 items-center gap-1 hover:underline">View my desk <ArrowRight size={14} aria-hidden="true"/></Link>}
@@ -266,6 +271,10 @@ export function StudySubjectPicker({ inline = false, level, saved, onClose, onAd
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent/40 bg-accent/15 px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
             onClick={() => {
               if (!selection || alreadySaved || defaultsPending || invalidRoute || routePending) return;
+              const extraPaths = [...saved.map(item => item.path), ...accountRoster, ...(accountPaths ?? [])];
+              const restriction = studySubjectAddBlock(selection.path, extraPaths);
+              setBlocked(restriction);
+              if (restriction) { setMessage(subjectAddBlockText(restriction)); return; }
               const defaults = cleanSubjectDefaults({
                 tier: defaultOptions?.tiers.find(t => t === chosenDefaults?.tier),
                 format: defaultOptions?.formats.find(f => f === chosenDefaults?.format),
@@ -276,11 +285,11 @@ export function StudySubjectPicker({ inline = false, level, saved, onClose, onAd
                 setMessage("Couldn’t save your exam route in this browser.");
                 return;
               }
-              if (addStudySubject(pinned)) {
+              if (addStudySubject(pinned, extraPaths)) {
                 setMessage(selection.name + " added to My Desk.");
                 onAdd?.(pinned);
               } else {
-                setMessage("Couldn’t add this subject. Check browser storage or remove a saved subject if you’ve reached the limit.");
+                setMessage("Couldn’t save your subject. Check that browser storage is available.");
               }
             }}>
             {alreadySaved ? <Check className="size-4" aria-hidden="true" /> : <FolderPlus className="size-4" aria-hidden="true" />}

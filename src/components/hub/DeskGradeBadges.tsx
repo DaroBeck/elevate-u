@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Pencil } from "lucide-react";
+import { Activity, Goal, GraduationCap, Pencil } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
-  decodeDeskGrades, gradeFromCompleteSet, gradeFromPaper, gradeFromTotal, gradeLabel, gradeRowLabel, gradeScales, suggestedGrades,
-  type DeskGrades, type GradeEvidence, type GradeRow,
+  decodeDeskGrades, gradeFromTotal, gradeLabel, gradeRowLabel, gradeScales, rollingPracticeGrade,
+  suggestedGrades, supportsCompletePracticeSets, type DeskGrades, type GradeRow, type RollingPracticeGrade,
 } from "@/lib/deskGrades";
 import type { SavedPaperScore } from "@/lib/paperChecklist";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -28,10 +28,25 @@ export function DeskGradeBadges({ subject, userId, scores }: { subject: StudySub
   const [open,setOpen]=useState(false);
   const [status,setStatus]=useState("");
   const current=values.current;
-  const paper=current?.kind==="paper" ? scores.find(score=>score.key===current.key&&score.mode==="timed") : undefined;
-  const evidence = current?.kind==="total" ? current.result : paper ? gradeFromPaper(subject,paper) : undefined;
+  const [loadedOptions,setLoadedOptions]=useState<{path:string; result?:OptionResponse; error?:boolean}>();
+  const options=loadedOptions?.path===subject.path ? loadedOptions.result : undefined;
+  const fetchError=loadedOptions?.path===subject.path && !!loadedOptions.error;
+  const shouldLoad=open || (current?.kind==="paper" && supportsCompletePracticeSets(subject.path) && scores.some(score=>score.mode==="timed"));
+  useEffect(()=>{
+    if (!shouldLoad || options) return;
+    const controller=new AbortController();
+    fetch("/api/hub/grade-options?"+new URLSearchParams({course:subject.path}),{signal:controller.signal})
+      .then(async response=>{if(!response.ok)throw Error("Unavailable");return await response.json() as OptionResponse;})
+      .then(result=>setLoadedOptions({path:subject.path,result}))
+      .catch(()=>{if(!controller.signal.aborted)setLoadedOptions({path:subject.path,error:true});});
+    return ()=>controller.abort();
+  },[subject.path,shouldLoad,options]);
+  const practice=(current?.kind==="paper" || open) ? rollingPracticeGrade(subject,scores,options?.rows) : undefined;
+  const evidence = current?.kind==="total" ? current.result : current?.kind==="paper" ? practice : undefined;
   const grade = current?.kind==="school" ? current.grade : evidence?.grade;
-  const basis = current?.kind==="school" ? "School prediction" : evidence?.kind==="component" ? "Paper indication" : evidence?.kind==="qualification" ? "Practice grade" : "Current";
+  const basis = current?.kind==="school" ? "School prediction" : evidence?.kind==="component" ? "Paper indication"
+    : current?.kind==="paper" || evidence?.kind==="qualification" ? "Practice grade" : "Current";
+  const CurrentIcon=current?.kind==="school" ? GraduationCap : Activity;
   function save(next: DeskGrades) {
     try {
       if (next.current || next.target) localStorage.setItem(key,JSON.stringify(next));
@@ -45,19 +60,23 @@ export function DeskGradeBadges({ subject, userId, scores }: { subject: StudySub
   return <div className="desk-grade-badges">
     <button type="button" className="desk-grade-edit" aria-haspopup="dialog" aria-label={`Edit current and target grades for ${subject.name}`}
       onClick={()=>{setStatus("");setOpen(true);}}>
-      <span className="desk-grade-chip"><strong>{grade ?? "—"}</strong><small>{basis}</small></span>
-      <span className="desk-grade-chip desk-grade-target"><strong>{values.target ?? "—"}</strong><small>Target</small></span>
+      <span className="desk-grade-chip desk-grade-current" data-empty={!grade}>
+        <span><CurrentIcon size={14} aria-hidden="true" /><strong>{grade ?? "—"}</strong></span><small>{basis}</small>
+      </span>
+      <span className="desk-grade-chip desk-grade-target" data-empty={!values.target}>
+        <span><Goal size={14} aria-hidden="true" /><strong>{values.target ?? "—"}</strong></span><small>Target</small>
+      </span>
       <Pencil size={14} aria-hidden="true" />
     </button>
     <span className="sr-only" role="status">{status}</span>
-    {open && <GradeEditor subject={subject} values={values} scores={scores} currentEvidence={evidence} onSave={save} onClose={()=>setOpen(false)} />}
+    {open && <GradeEditor subject={subject} values={values} practice={practice} options={options} fetchError={fetchError} onSave={save} onClose={()=>setOpen(false)} />}
   </div>;
 }
 
 type OptionResponse = { rows: GradeRow[]; grades: string[] };
 
-function GradeEditor({subject,values,scores,currentEvidence,onSave,onClose}:{
-  subject: StudySubject; values: DeskGrades; scores: readonly SavedPaperScore[]; currentEvidence?: GradeEvidence;
+function GradeEditor({subject,values,practice,options,fetchError,onSave,onClose}:{
+  subject: StudySubject; values: DeskGrades; practice?: RollingPracticeGrade; options?: OptionResponse; fetchError: boolean;
   onSave: (next: DeskGrades)=>boolean; onClose: ()=>void;
 }) {
   const id=useId();
@@ -65,37 +84,18 @@ function GradeEditor({subject,values,scores,currentEvidence,onSave,onClose}:{
   const [target,setTarget]=useState(values.target??"");
   const [mode,setMode]=useState<""|"school"|"paper"|"total">(values.current?.kind??"");
   const [school,setSchool]=useState(values.current?.kind==="school"?values.current.grade:"");
-  const [paperId,setPaperId]=useState(values.current?.kind==="paper"?values.current.key:"");
   const [rowId,setRowId]=useState("");
   const [mark,setMark]=useState("");
-  const [options,setOptions]=useState<OptionResponse>();
-  const [fetchError,setFetchError]=useState(false);
   const [error,setError]=useState("");
   useEffect(()=>{
     const dialog=ref.current,previous=document.activeElement;
     if(dialog&&!dialog.open) dialog.showModal();
     return ()=>{ dialog?.close(); if(previous instanceof HTMLElement) previous.focus(); };
   },[]);
-  useEffect(()=>{
-    const controller=new AbortController();
-    fetch("/api/hub/grade-options?"+new URLSearchParams({course:subject.path}),{signal:controller.signal})
-      .then(async response=>{if(!response.ok)throw Error("Unavailable");return await response.json() as OptionResponse;})
-      .then(setOptions).catch(()=>{if(!controller.signal.aborted)setFetchError(true);});
-    return ()=>controller.abort();
-  },[subject.path]);
-  const paperResults=scores.flatMap(score=>{
-    const result=gradeFromPaper(subject,score);
-    return result ? [{key:score.key,result}] : [];
-  });
   const rows=options?.rows??[];
-  const completedSets=rows.flatMap(row=>{
-    const result=gradeFromCompleteSet(subject,row,scores);
-    return result ? [{key:"set:"+row.id,result}] : [];
-  });
   const row=rows.find(item=>item.id===rowId);
-  const chosenPaper=[...completedSets,...paperResults].find(candidate=>candidate.key===paperId);
-  const shown=mode==="paper" ? chosenPaper?.result : mode==="total" ? row ? gradeFromTotal(row,mark)
-    : values.current?.kind==="total" ? currentEvidence : undefined : undefined;
+  const shown=mode==="total" ? row ? gradeFromTotal(row,mark)
+    : values.current?.kind==="total" ? values.current.result : undefined : undefined;
   return <dialog ref={ref} aria-labelledby={id} onCancel={event=>{event.preventDefault();onClose();}}
     className="fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-lg overflow-y-auto rounded-2xl border border-[var(--surface-border-strong)] bg-primary-light p-4 text-foreground shadow-xl backdrop:bg-black/65 sm:p-5">
     <form className="min-w-0 space-y-3" onSubmit={event=>{
@@ -108,10 +108,7 @@ function GradeEditor({subject,values,scores,currentEvidence,onSave,onClose}:{
         if(!grade){setError("Enter your school’s predicted grade.");return;}
         current={kind:"school",grade};
       }
-      if(mode==="paper"){
-        if(!chosenPaper){setError("Select a saved timed score with a verified boundary.");return;}
-        current=paperId.startsWith("set:") ? {kind:"total",result:chosenPaper.result} : {kind:"paper",key:paperId};
-      }
+      if(mode==="paper") current={kind:"paper"};
       if(mode==="total"){
         if(!shown){setError("Choose the exact sitting and enter a valid whole-qualification mark.");return;}
         current={kind:"total",result:shown};
@@ -130,17 +127,16 @@ function GradeEditor({subject,values,scores,currentEvidence,onSave,onClose}:{
       {mode==="school" && <label className={label}>School’s predicted grade
         <input className={control} maxLength={22} list={id+"-grades"} value={school} onChange={e=>setSchool(e.target.value)} /></label>}
       {mode==="paper" && <>
-        {completedSets.length||paperResults.length ? <label className={label}>Saved timed scores
-          <select className={control} value={paperId} onChange={e=>setPaperId(e.target.value)}>
-            <option value="">Choose a result</option>
-            {!!completedSets.length&&<optgroup label="Complete set of papers">
-              {completedSets.map(({key,result})=><option key={key} value={key}>{result.label} · {result.mark}/{result.max}</option>)}
-            </optgroup>}
-            {!!paperResults.length&&<optgroup label="Individual papers">
-              {paperResults.map(({key,result})=><option key={key} value={key}>{result.label} · {result.mark}/{result.max}{result.kind==="component"?" · paper only":""}</option>)}
-            </optgroup>}
-          </select>
-        </label> : <p className="text-sm text-secondary">No saved timed scores match a verified boundary yet. Mark a paper and <Link href={subject.path+"/past-papers"} className="font-semibold text-accent underline">save its score on Past Papers</Link>. If you have a full result, you can enter the total instead.</p>}
+        <p className="text-sm text-secondary">Updates automatically as you save timed scores. Uses up to three recent comparable results, checked against the official boundary for each sitting. Complete results take priority over individual papers.</p>
+        {practice ? <div className="rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-3 text-sm">
+          <strong>{practice.kind==="component" ? "Paper indication" : "Practice grade"}: {practice.grade}</strong>
+          <p className="mt-1 text-xs text-secondary">{practice.entries.length===1 ? "Based on one verified timed result." : `Average of ${practice.entries.length} grades, rounded down to the lower grade if between two.`} {practice.kind==="component" ? "This is for one component, not your overall grade." : "This is not a school prediction or an awarded grade."}</p>
+          <details className="mt-2"><summary className="min-h-11 cursor-pointer font-semibold">Results used</summary>
+            <ul className="space-y-2">{practice.entries.map((entry,index)=><li key={index} className="break-words">
+              {entry.label} · {entry.mark}/{entry.max} · {entry.grade} · <a href={entry.source} className="text-accent underline">Official boundaries</a>
+            </li>)}</ul>
+          </details>
+        </div> : <p className="text-sm text-secondary">{!options&&!fetchError&&supportsCompletePracticeSets(subject.path) ? "Checking official boundaries. You can save this setting now." : "No eligible scores yet. You can save this setting now."} <Link href={subject.path+"/past-papers"} className="font-semibold text-accent underline">Save a timed score on Past Papers</Link>.</p>}
       </>}
       {mode==="total" && <>
         {options && rows.length>0 ? <>

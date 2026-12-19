@@ -271,12 +271,22 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
 }
 
 .desk-book-tools { grid-column: 2; min-width: 0; max-width: 100%; align-self: start; }
-.desk-grade-edit { display: inline-flex; align-items: center; gap: .38rem; min-height: 2.75rem; max-width: 100%; border-radius: .48rem; color: var(--foreground); }
+.desk-grade-edit { display: inline-flex; align-items: center; gap: .38rem; min-height: 2.75rem; max-width: 100%; border-radius: .65rem; color: var(--foreground); }
 .desk-grade-edit:hover { color: var(--color-accent); }
-.desk-grade-chip { display: grid; align-content: center; min-width: 3.5rem; min-height: 2.75rem; padding: .2rem .45rem; border: 1px solid var(--surface-border-strong); border-radius: .44rem; background: var(--desk-panel); text-align: center; overflow-wrap: anywhere; }
-.desk-grade-chip strong { line-height: 1.12; }
-.desk-grade-chip small { font-size: .65rem; line-height: 1.15; color: var(--color-secondary); }
-.desk-grade-target { background: var(--desk-select); }
+.desk-grade-edit > svg { flex: none; }
+.desk-grade-chip {
+  --grade-ink: var(--hub-mint);
+  display: grid; align-content: center; gap: .18rem; min-width: 3.5rem; min-height: 2.75rem; padding: .32rem .55rem;
+  border: 1px solid color-mix(in srgb, var(--grade-ink) 54%, var(--surface-border-strong));
+  border-radius: .66rem; color: var(--foreground); text-align: center; overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--grade-ink) 24%, var(--desk-panel));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--grade-ink) 50%, transparent);
+}
+.desk-grade-chip > span { display: flex; justify-content: center; align-items: center; gap: .28rem; }
+.desk-grade-chip strong { font-size: .95rem; line-height: 1.15; }
+.desk-grade-chip small { font-size: .65rem; line-height: 1.15; }
+.desk-grade-target { --grade-ink: var(--hub-lavender); }
+.desk-grade-chip[data-empty="true"] { background: color-mix(in srgb, var(--grade-ink) 12%, var(--desk-panel)); }
 @media (width >= 640px) {
   .desk-book-tools { grid-column: 3; }
   .desk-book-tools:has(.desk-book-resources[open]) { grid-column: 2 / -1; }

@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { SUBJECT_SUPPORT_HREF } from "@/lib/subjectLimits";
 import { useAuth } from "@clerk/nextjs";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { recordKey } from "@/lib/accountProgress";
@@ -37,9 +39,11 @@ export function StudySyncBridge() {
         const initial=progressData(prefix), currentBaseline=accountBaseline(id);
         const remote=parseCloud((await authRequest()).rows);
         const {edits,conflicts}=buildSyncBatch(initial,currentBaseline,remote);
+        let rejectedSubject: string | undefined;
         for(let i=0;i<edits.length;i+=50){
           const batch=edits.slice(i,i+50);
           const data=await authRequest({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(batch)});
+          if(Array.isArray(data.subjectBlocks)&&typeof data.subjectBlocks[0]==="string")rejectedSubject=data.subjectBlocks[0];
           for(const ok of parseCloud(data.rows).values()) remote.set(recordKey(ok),ok);
           if(Array.isArray(data.conflicts)&&data.conflicts.length){
             const got=new Set(data.conflicts);
@@ -57,7 +61,8 @@ export function StudySyncBridge() {
         window.dispatchEvent(new Event(studyDataChanged));
         window.dispatchEvent(new Event(paperDataChanged));
         applying=false;
-        setSyncUi(studyConflicts(id).length?{state:"conflict",message:"Another device changed an item too. Your version was kept for review."}:{state:"saved"});
+        if(rejectedSubject)setSyncUi({state:"saved",message:rejectedSubject,subjectBlocked:true});
+        else setSyncUi(studyConflicts(id).length?{state:"conflict",message:"Another device changed an item too. Your version was kept for review."}:{state:"saved"});
       }catch(err){
         applying=false;
         if(alive&&getStudyAccountScope()===id)setSyncUi({state:"waiting",message:err instanceof Error?err.message:"Couldn’t sync right now. Your changes were kept on this device."});
@@ -151,6 +156,6 @@ function SyncControls({ui,copy,setCopy,message,setMessage}:{
     {!on?<><label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1" checked={copy} onChange={e=>setCopy(e.target.checked)} />Copy existing browser progress into this account. The original browser copy stays untouched.</label><button type="button" className={btn+" mt-3"} onClick={enable}>Enable sync on this device</button></>:
     <div className="mt-3 flex flex-wrap items-center gap-2"><button type="button" className={btn} disabled={ui.state==="working"} onClick={()=>window.dispatchEvent(new Event(syncNowEvent))}>Sync now</button><button type="button" className="hub-link min-h-10 px-2 text-sm" onClick={turnOff}>Pause sync on this device</button></div>}
     {ui.state==="conflict"&&on&&<div className="mt-2 flex flex-wrap gap-2"><button className={btn} type="button" onClick={()=>resolve(false)}>Keep account version</button><button className={btn} type="button" onClick={()=>resolve(true)}>Use this device’s version</button></div>}
-    <p className="mt-2 text-xs text-secondary" role="status">{ui.message??(ui.state==="working"?"Syncing…":ui.state==="saved"?"Up to date on this device.":message)}</p>
+    <p className="mt-2 text-xs text-secondary" role="status">{ui.message??(ui.state==="working"?"Syncing…":ui.state==="saved"?"Up to date on this device.":message)} {ui.subjectBlocked && <Link href={SUBJECT_SUPPORT_HREF} className="inline-flex min-h-11 items-center font-semibold text-accent underline">Contact support</Link>}</p>
   </section>;
 }

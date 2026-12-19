@@ -1,5 +1,6 @@
 "use client";
 
+import { SUBJECT_LIMIT } from "@/lib/subjectLimits";
 import { ArrowLeft, Check, Lock, Plus, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -41,7 +42,7 @@ export function OnboardingFlow({
   locked?: boolean;
   nextChangeAt?: number | null;
 }) {
-  // Locked: within the 4-week cooldown after a previous change. Show the
+  // Locked: within the seven-day cooldown after a previous change. Show the
   // current picks read-only and route changes through support.
   if (locked) {
     return <LockedView initial={initial} nextChangeAt={nextChangeAt} />;
@@ -138,8 +139,8 @@ function LockedView({
             Subjects are locked for now
           </p>
           <p className="mt-1">
-            To keep resources fair, subjects can only be changed once every 4
-            weeks.
+            To keep resources fair, subjects can only be changed once every 7
+            days.
             {nextChangeAt
               ? ` You will be able to change them again on ${formatDate(nextChangeAt)}.`
               : ""}{" "}
@@ -241,8 +242,9 @@ function SubjectPicker({
   const otherOptions = useMemo(() => otherSubjectOptions(), []);
   const coreCount = selections.filter((s) => !isOtherLevel(s.level)).length;
   const otherCount = selections.filter((s) => isOtherLevel(s.level)).length;
-  const coreAtLimit = coreCount >= track.limit;
-  const otherAtLimit = otherCount >= OTHER_SUBJECT_LIMIT;
+  const overallLimit = selections.length >= SUBJECT_LIMIT;
+  const coreAtLimit = coreCount >= track.limit || overallLimit;
+  const otherAtLimit = otherCount >= OTHER_SUBJECT_LIMIT || overallLimit;
 
   function has(s: { level: string; subject: string; board: string }) {
     return selections.some(
@@ -254,7 +256,7 @@ function SubjectPicker({
     if (has(sel)) return;
     const cap = isOtherLevel(sel.level) ? OTHER_SUBJECT_LIMIT : track.limit;
     const current = isOtherLevel(sel.level) ? otherCount : coreCount;
-    if (current >= cap) return;
+    if (current >= cap || selections.length >= SUBJECT_LIMIT) return;
     setSelections((prev) => [...prev, sel]);
     setOpenName(null);
   }
@@ -356,7 +358,7 @@ function SubjectPicker({
 
       {coreAtLimit && (
         <p className="mt-4 rounded-xl border border-gold/30 bg-gold/5 px-4 py-3 text-sm text-secondary">
-          You&apos;ve reached the {track.limit}-subject limit for {track.label}.
+          You&apos;ve reached the {overallLimit ? SUBJECT_LIMIT : track.limit}-subject limit{overallLimit ? "." : ` for ${track.label}.`}
           Need more, or studying across stages?{" "}
           <Link href="/contact" className="font-semibold text-accent hover:underline">
             Contact support

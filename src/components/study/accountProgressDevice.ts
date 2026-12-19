@@ -15,7 +15,7 @@ export function setSyncOptIn(user:string,value:boolean){if(value)localStorage.se
 export const syncPreferenceEvent="elevateu:study-sync-preference";
 export const syncUiEvent="elevateu:study-sync-ui";
 export const syncNowEvent="elevateu:study-sync-now";
-export type SyncUi={state:"hidden"|"available"|"working"|"saved"|"waiting"|"conflict"; message?:string};
+export type SyncUi={state:"hidden"|"available"|"working"|"saved"|"waiting"|"conflict"; message?:string; subjectBlocked?:boolean};
 export const initialSyncUi:SyncUi={state:"hidden"};
 let ui:SyncUi=initialSyncUi;
 export const getSyncUi=()=>ui;
