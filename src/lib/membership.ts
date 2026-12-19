@@ -74,7 +74,7 @@ export function seasonPassWindow(now = new Date()): { onSale: boolean; endsAt: n
 }
 
 
-export function revisionDownloadAccess(membership: MembershipStatus, accountSubjects: unknown, coursePath: string) {
+export function revisionDownloadAccess(membership: MembershipStatus, accountSubjects: unknown, coursePath: string): "allowed" | "plan" | "subject" {
   if (!canDownloadNotes(membership.tier,membership.onTrial)) return "plan";
   return accountSubjectPaths(accountSubjects).includes(coursePath) ? "allowed" : "subject";
 }
