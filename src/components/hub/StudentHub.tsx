@@ -51,7 +51,6 @@ import { dayAt, type PlannerEntry } from "@/lib/studyPlanner";
 import { useDeskSidebar } from "./useDeskSidebar";
 import "./desk-sidebar.css";
 
-const MyNotebook=dynamic(()=>import("@/components/notebook/MyNotebook").then(m=>m.MyNotebook), { loading: () => <p className="hub-card p-4" role="status">Opening My Notebook…</p> });
 const DailyChallenge=dynamic(()=>import("./DailyChallenge").then(m=>m.DailyChallenge));
 
 const sections = [
@@ -211,7 +210,7 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
   </section>;
 }
 
-export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyDemo, canopyRoom, initialNoteId, notebookSource, notebookAttachmentLink, notebookRevisionCourse, notebookRevisionReader, notebookCaptureMode }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyDemo?:boolean; canopyRoom?: string; initialNoteId?: string; notebookSource?: { href: string; title: string }; notebookAttachmentLink?: boolean; notebookRevisionCourse?:string; notebookRevisionReader?:ReactNode; notebookCaptureMode?:string }) {
+export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyDemo, canopyRoom, notebookView }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyDemo?:boolean; canopyRoom?: string; notebookView?:ReactNode }) {
   const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
   const workspace = useStudy();
   const { collapsed: sidebarCollapsed, toggle: toggleSidebar } = useDeskSidebar(userId);
@@ -324,7 +323,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
       </aside>
       <div className="min-w-0">
         {current !== "today" && current !== "notebook" && <FocusTimer key={userId} userId={userId} compact />}
-        {current === "notebook" ? <MyNotebook key={userId} scope={userId} initialNoteId={initialNoteId} source={notebookSource} subjects={subjects} attachmentLink={notebookAttachmentLink} captureMode={notebookCaptureMode} revisionCourse={notebookRevisionCourse} revisionReader={notebookRevisionReader} /> : current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} demo={Boolean(canopyDemo)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
+        {current === "notebook" ? notebookView : current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} demo={Boolean(canopyDemo)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
           <section className="hub-hero" aria-labelledby="today-action-title">
             <HeroIllustration />
             <div className="desk-hero-copy relative z-10 max-w-[36rem]">

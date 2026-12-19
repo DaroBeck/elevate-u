@@ -1,3 +1,4 @@
+import { notebookSourceReference, sanitizeNotebookSources } from "./notebookSources";
 import { notebookPdfNoteHref, readNotebookPdfNoteHref } from "./notebookPdfMarks";
 import type { JSONContent } from "@tiptap/core";
 import {
@@ -156,6 +157,9 @@ export function exportNotebookMarkdown(note: NotebookNote, state?: NotebookState
   }
   if (note.tags.length) out.push("", note.tags.map(tag => "#" + tag.replace(/\s+/g, "-")).join(" "));
   if (note.resource) out.push("", "Source: [" + escapeInline(note.resource.title) + "](" + note.resource.href.replace(/\(/g, "%28").replace(/\)/g, "%29") + ")");
+  const primary = note.resource ? notebookSourceReference(note.resource.href)?.href : undefined;
+  const references = sanitizeNotebookSources(note.sources).filter(source=>source.href!==primary);
+  if (references.length) out.push("", "## Sources", "", ...references.map(source=>"- [" + escapeInline(source.title) + "](" + source.href.replace(/\(/g, "%28").replace(/\)/g, "%29") + ")"));
   const links = note.links.map(id => titles.get(id)).filter((title): title is string => Boolean(title));
   if (links.length) out.push("", "## Linked pages", "", ...links.map(title => "- [[" + title.replace(/[\[\]|]/g, "") + "]]"));
   return out.join("\n").trim() + "\n";

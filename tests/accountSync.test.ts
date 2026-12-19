@@ -63,6 +63,11 @@ test("private Notebook keys are not pushed, restored or adopted into account syn
     "elevateu:notebook-reader:v1:user_a",
     "elevateu:notebook-recent:v1:user_a",
     "elevateu:notebook-study-capture:v1:user_a",
+    "elevateu:paper-private-answers:v1:user_a:test",
+    "elevateu:paper-working:v1:user_a:test",
+    "elevateu:fresh-paper:v1:user_a:test",
+    "elevateu:paper-attempt:gcse/biology/aqa:example",
+    "elevateu:planned-paper:v1:user_a:id",
   ]){
     assert.equal(isSyncedKey(key,owner),false,key);
     assert.equal(parsePush({items:[{key,value:"private note",base:0}]},owner),undefined,key);

@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import { BookOpenText, LibraryBig, CalendarDays, ChevronDown, ChevronRight, CircleHelp, Download, FilePlus2, Files, FolderPlus, History, Link2, Maximize2, Minimize2, Network, NotebookPen, Plus, Search, Star, Trash2, X } from "lucide-react";
-import { useDeferredValue, useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useDeferredValue, useEffect, useEffectEvent, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import type { JSONContent } from "@tiptap/react";
 import {
   checkpointNotebookNote, createNotebook, createNotebookNote, createNotebookSection, createNotebookSubpage, deleteNotebookNote, duplicateNotebookNote,
@@ -44,10 +44,12 @@ import { orderedNotebookPages } from "@/lib/notebookOrganization";
 import { ensureNotebookSubjectShelf, notebookCourseFromResource, notebookShelfSubject, notebookSubjectShelves, type NotebookSubjectShelf } from "@/lib/notebookSubjectShelves";
 import { clearNotebookPaperCapture, readNotebookPaperCapture, type NotebookPaperCapture } from "@/lib/notebookPaperCapture";
 import { clearNotebookStudyCapture, readNotebookStudyCapture, type NotebookStudyCapture } from "@/lib/notebookStudyCapture";
-import { studyTiers, studyFormats } from "@/lib/studySubjectDefaults";
-import { notebookRevisionHref, notebookRevisionItemId, notebookRevisionPage } from "@/lib/notebookRevisionReference";
+import { notebookRevisionHref } from "@/lib/notebookRevisionReference";
 import { NotebookDeskShelves, NotebookLibrary } from "./NotebookDeskShelf";
 import { NotebookPaperWork } from "./NotebookPaperWork";
+import { notebookSourceEvent } from "@/lib/notebookSourceEvent";
+import { NotebookSourceList, notebookReadBesideHref } from "./NotebookSourceList";
+import { notebookSourceReference, withNotebookSource, NOTEBOOK_SOURCE_LIMIT } from "@/lib/notebookSources";
 import styles from "./MyNotebook.module.css";
 import deskStyles from "./NotebookDeskShelf.module.css";
 
@@ -98,7 +100,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const [captureShelf,setCaptureShelf]=useState<string>();
   const [recentOpened,setRecentOpened]=useState<string[]>(()=>typeof window==="undefined"?[]:readNotebookRecent(scope));
   const [compare,setCompare]=useState<string>();
-  const [overview,setOverview]=useState(false);
+  const [overview,setOverview]=useState(!initialNoteId&&!source&&!revisionCourse&&!captureMode);
   const [overviewAt,setOverviewAt]=useState<number>(0);
   const [subPageParent,setSubPageParent]=useState<string>();
   const [notice,setNotice]=useState("");
@@ -118,7 +120,9 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const [showVersion,setShowVersion]=useState<string>();
   const search=useRef<HTMLInputElement>(null);
   const shelfNav=useRef<HTMLElement>(null);
+  const libraryPanel=useRef<HTMLDivElement>(null);
   const editorHost=useRef<HTMLDivElement>(null);
+  const revisionDock=useRef<HTMLElement>(null);
   const titleInput=useRef<HTMLInputElement>(null);
   const pickFile=useRef<HTMLInputElement>(null);
   const drawer=useRef<HTMLDialogElement>(null);
@@ -157,11 +161,14 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const recentNotes=[...new Set([...recentOpened,...recentByDate.map(n=>n.id)])].slice(0,30);
 
   useEffect(()=>{
-    if(!captureMode)return;
+    const frame=requestAnimationFrame(()=>setOverviewAt(Date.now()));
+    return ()=>cancelAnimationFrame(frame);
+  },[]);
+  useEffect(()=>{
     const frame=requestAnimationFrame(()=>{
-      const paper=captureMode==="paper"?readNotebookPaperCapture(scope):undefined;
-      const study=captureMode==="study"?readNotebookStudyCapture(scope):null;
-      setPendingCapture(paper?{paper}:study?{study}:undefined);
+      const paper=readNotebookPaperCapture(scope);
+      const study=readNotebookStudyCapture(scope);
+      setPendingCapture(captureMode==="study"&&study?{study}:paper?{paper}:study?{study}:undefined);
       setCaptureShelf(undefined);
     });
     return ()=>cancelAnimationFrame(frame);
@@ -185,7 +192,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     const onBack=()=>{
       const params=new URLSearchParams(location.search),id=params.get("noteId");
       if(isNotebookId(id)){
-        setSelected(id);
+        setSelected(id);setOverview(false);
         if(isNotebookId(params.get("attachment")))setSurface({noteId:id,kind:"attachments"});
       }
       else setSelected(undefined);
@@ -238,6 +245,10 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   function switchSection(id:string) {
     flush();setOverview(false);setSectionId(id);setView("pages");setTagFilter("");setQuery("");navigate(undefined,true);
   }
+  function showLibraryPanel(open=true){
+    setShowLibrary(open);setShowNav(false);
+    if(open)requestAnimationFrame(()=>libraryPanel.current?.focus());
+  }
   function chooseShelf(shelf:NotebookSubjectShelf){
     let book:string|undefined, target:string|undefined;
     const saved=commit(current=>{
@@ -271,11 +282,54 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     setView("pages");setTagFilter("");setQuery("");setShowLibrary(false);
     open(noteId,true);setTemplate(false);
   }
+  function addPageSource(raw:string,title:string) {
+    if(!note||readerMode)return false;
+    let href=raw.trim();
+    if(/^https?:/i.test(href)){
+      try{
+        const input=new URL(href);
+        if((input.origin!==location.origin&&input.origin!=="https://elevate-u-one.vercel.app")||input.username||input.password)throw Error("other site");
+        href=input.pathname+input.search;
+      }catch{setNotice("Paste a course or resource page from ElevateU.");return false;}
+    }
+    const reference=notebookSourceReference(href,title);
+    if(!reference){setNotice("Use an ElevateU course or resource page, not a download or file link.");return false;}
+    const result:{kind:"saved"|"exists"|"full"|"missing"}={kind:"missing"};
+    const saved=commit(state=>{
+      const current=state.notes.find(item=>item.id===note.id&&!item.archivedAt);
+      if(!current)return state;
+      if(current.sources?.some(item=>item.href===reference.href)||notebookSourceReference(current.resource?.href)?.href===reference.href){result.kind="exists";return state;}
+      if((current.sources?.length??0)>=NOTEBOOK_SOURCE_LIMIT){result.kind="full";return state;}
+      result.kind="saved";
+      return updateNotebookNote(state,current.id,{sources:withNotebookSource(current.sources,reference.href,reference.title)});
+    });
+    if(!saved||result.kind==="missing"){setNotice("Couldn’t save the resource link.");return false;}
+    if(result.kind==="full"){setNotice("The reading list is full. Remove a link before adding another.");return false;}
+    setNotice(result.kind==="exists"?"This resource is already linked.":"Added to this page’s reading list.");
+    if(result.kind==="saved")requestAnimationFrame(()=>document.getElementById("notebook-reading-list")?.setAttribute("open",""));
+    return true;
+  }
+  const handleReaderCitation=useEffectEvent((event:Event)=>{
+    if(!(event instanceof CustomEvent)||typeof event.detail?.href!=="string"||typeof event.detail?.title!=="string")return;
+    if(note&&!readerMode)addPageSource(event.detail.href,event.detail.title);
+    else if(!note){
+      const reference=notebookSourceReference(event.detail.href,event.detail.title);
+      if(reference)newNote(reference.title,undefined,reference);
+    }
+  });
+  useEffect(()=>{
+    if(!revisionReader)return;
+    window.addEventListener(notebookSourceEvent,handleReaderCitation);
+    return ()=>window.removeEventListener(notebookSourceEvent,handleReaderCitation);
+  },[revisionReader]);
   function finishCapture(){
     if(!pendingCapture)return;
     if(pendingCapture.paper)clearNotebookPaperCapture(pendingCapture.paper.id,scope);
     else clearNotebookStudyCapture(scope,pendingCapture.study.id);
-    setPendingCapture(undefined);
+    const waitingPaper=pendingCapture.paper?undefined:readNotebookPaperCapture(scope);
+    const waitingStudy=pendingCapture.study?null:readNotebookStudyCapture(scope);
+    setPendingCapture(waitingPaper?{paper:waitingPaper}:waitingStudy?{study:waitingStudy}:undefined);
+    setCaptureShelf(undefined);
     const current=new URL(location.href);
     current.searchParams.delete("paperCapture");current.searchParams.delete("studyCapture");
     window.history.replaceState(null,"",current.pathname+current.search);
@@ -479,10 +533,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   }
   const captureCourse=pendingCapture?.study?.subjectPath??notebookCourseFromResource(pendingCapture?.paper?.source.href);
   const captureTarget=captureShelf??captureCourse??"general";
-  const revisionSourceHref=note?.resource?.href.split("?")[0].endsWith("/revision-notes")?note.resource.href:undefined;
-  const revisionSourceCourse=notebookCourseFromResource(revisionSourceHref);
-  const revisionParams=revisionSourceHref?new URL(revisionSourceHref,"https://notebook.invalid").searchParams:undefined;
-  const sourceTier=revisionParams?.get("tier"),sourceFormat=revisionParams?.get("format");
+  const besidePrimary=note?.resource?notebookReadBesideHref(note.resource.href,note.id):undefined;
   const knownCaptureSubject=shelfList.some(s=>s.key===captureCourse);
   const visibleSurfaces=note?.paperWork?[["paper","Paper work"] as const,...surfaces]:surfaces;
   const linked=note?notebookNoteLinks(state,note.id):[];
@@ -490,6 +541,15 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const sourceDisabled=Boolean(note?.resource);
   const currentTitle=note?.title??"";
   const selectedVersion=note?.versions?.find(v=>v.id===showVersion);
+  const referencePanel=revisionReader&&<section ref={revisionDock} tabIndex={-1} className={deskStyles.library+" "+deskStyles.reference} aria-label="Revision notes reference">
+    <div className={deskStyles.shelfButtons}>
+      <button type="button" aria-expanded={!hideReference} onClick={()=>setHideReference(!hideReference)}>{hideReference?"Show revision notes":"Hide revision notes"}</button>
+      {note&&pageSurface==="notes"&&<button type="button" onClick={()=>editorHost.current?.querySelector<HTMLElement>('[contenteditable="true"]')?.focus()}>Back to writing</button>}
+      {!note&&revisionCourse&&<button type="button" onClick={()=>newNote("Revision notes",undefined,{href:source?.href??revisionCourse+"/revision-notes",title:"Revision Notes"})}>Take a note</button>}
+      <Link href={notebookHref(note?.id)} prefetch={false} scroll={false}>Close reader</Link>
+    </div>
+    <div hidden={hideReference}>{revisionReader}</div>
+  </section>;
   return <section className={styles.workspace} aria-label="My Notebook" data-focus={focus}>
     <header className={styles.heading}>
       <div className={styles.emblem}><NotebookPen size={25} aria-hidden="true"/></div>
@@ -536,15 +596,15 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
       {!focus&&<aside ref={shelfNav} className={styles.shelf} aria-label="Notebooks and pages" data-open={showNav}>
         <button type="button" className={styles.overviewLink} aria-current={overview?"page":undefined} onClick={()=>{flush();setOverviewAt(Date.now());setOverview(true);setShowNav(false);}}><NotebookPen size={16} aria-hidden="true"/> Notebook overview</button>
         <NotebookDeskShelves shelves={shelfList} current={section?.id} onChoose={chooseShelf}/>
-        <button type="button" className={styles.overviewLink} aria-expanded={showLibrary} onClick={()=>{setShowLibrary(!showLibrary);setShowNav(false);}}><LibraryBig size={16} aria-hidden="true"/> Library links</button>
+        <button type="button" className={styles.overviewLink} aria-expanded={showLibrary} onClick={()=>showLibraryPanel(!showLibrary)}><LibraryBig size={16} aria-hidden="true"/> Library links</button>
         <button type="button" className={styles.overviewLink} onClick={()=>setCollections(true)}><Files size={16} aria-hidden="true"/> Collections</button>
         <form className={styles.search} onSubmit={e=>e.preventDefault()}><Search size={17} aria-hidden="true"/><input ref={search} type="search" aria-label="Search all notes" placeholder="Find a note…" value={query} onChange={e=>setQuery(e.target.value)}/></form>
         <div className={deskStyles.shelfButtons}><button type="button" onClick={()=>setFindFiles(true)}>Find files</button><button type="button" onClick={()=>setOrganize(true)}>Organise</button></div>
         {query&&<small className={styles.searchHint}>Try #tags, “quoted phrases”, has:cards or is:daily.</small>}
-        <div role="group" aria-label="Notebook views" className={styles.tabs}>{(["pages","starred","trash"] as const).map(v=><button key={v} type="button" aria-pressed={view===v} onClick={()=>{setView(v);setQuery("");setTagFilter("");navigate(undefined,true);}}>{v==="pages"?"Pages":v==="starred"?"Starred":"Trash"}</button>)}</div>
+        <div role="group" aria-label="Notebook views" className={styles.tabs}>{(["pages","starred","trash"] as const).map(v=><button key={v} type="button" aria-pressed={view===v} onClick={()=>{setOverview(false);setView(v);setQuery("");setTagFilter("");navigate(undefined,true);}}>{v==="pages"?"Pages":v==="starred"?"Starred":"Trash"}</button>)}</div>
         {view==="pages"&&<div className={styles.selectShelf}>
           <div className={styles.labelRow}><label htmlFor="notebook-book">Notebook</label><button type="button" className={styles.iconButton} aria-label="New notebook" title="New notebook" onClick={()=>setDialog("notebook")}><Plus size={16} aria-hidden="true"/></button></div>
-          <select id="notebook-book" value={activeBook?.id??""} onChange={e=>{setBookId(e.target.value);setSectionId(undefined);navigate(undefined,true);}}>
+          <select id="notebook-book" value={activeBook?.id??""} onChange={e=>{flush();setOverview(false);setBookId(e.target.value);setSectionId(undefined);navigate(undefined,true);}}>
             {state.notebooks.map(b=><option key={b.id} value={b.id}>{b.title}</option>)}
           </select>
           <div className={styles.labelRow}><label htmlFor="notebook-section">Section</label><button type="button" className={styles.iconButton} aria-label="New section" title="New section" onClick={()=>setDialog("section")}><FolderPlus size={16} aria-hidden="true"/></button></div>
@@ -562,16 +622,19 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         <div className={styles.shelfFooter}><button type="button" className={styles.smallButton} onClick={()=>setShowImport(true)}>Import or export</button></div>
       </aside>}
       <article className={styles.page} aria-label="Open notebook page">
-        {showLibrary&&<NotebookLibrary shelves={shelfList} course={libraryCourse||assignedCourse} onChoose={setLibraryCourse} onWrite={(title,resource)=>newNote(title,undefined,resource)} revisionLink={path=><Link href={notebookRevisionHref({coursePath:path,noteId:note?.id,sourceLabel:"Revision Notes"})} prefetch={false}>Read beside notes</Link>}/>}
-        {(!note||pageSurface!=="notes"||overview)&&revisionReader&&<section className={deskStyles.library+" "+deskStyles.reference} aria-label="Revision notes reference">
-          <div className={deskStyles.shelfButtons}><button type="button" aria-expanded={!hideReference} onClick={()=>setHideReference(!hideReference)}>{hideReference?"Show revision notes":"Hide revision notes"}</button>
-          {!note&&revisionCourse&&<button type="button" onClick={()=>newNote("Revision notes",undefined,{href:source?.href??revisionCourse+"/revision-notes",title:"Revision Notes"})}>Take a note</button>}</div>
-          {!hideReference&&revisionReader}
-        </section>}
+        {showLibrary&&<div ref={libraryPanel} tabIndex={-1} className={deskStyles.libraryDock}><NotebookLibrary shelves={shelfList} course={libraryCourse||assignedCourse} onChoose={setLibraryCourse} onWrite={(title,resource)=>newNote(title,undefined,resource)} onAddSource={note&&!readerMode?addPageSource:undefined} onClose={()=>showLibraryPanel(false)} revisionLink={path=><Link href={notebookRevisionHref({coursePath:path,noteId:note?.id,sourceLabel:"Revision Notes"})} prefetch={false}>Read beside notes</Link>}/></div>}
+        {(!note||pageSurface!=="notes"||overview)&&referencePanel}
         {overview?<div className={styles.overview}>
-          <h3>Notebook overview</h3><p>Pick up a page, open today’s note, or review something you’ve already learned.</p>
+          <h3>{allActive.length?"Back at your desk":"Open your notebook"}</h3><p>{allActive.length?"Pick up where you left off or open a shelf.":"Start with a blank page or try an example. Your writing stays in this browser."}</p>
           <div className={styles.overviewStats}><span><strong>{state.notebooks.length}</strong> notebooks</span><span><strong>{allActive.length}</strong> active pages</span><span><strong>{allActive.filter(p=>p.favorite).length}</strong> starred</span></div>
           <div className={styles.topActions}><button type="button" className={styles.command} onClick={openToday}><CalendarDays size={16} aria-hidden="true"/> Today’s note</button><button type="button" className={styles.smallButton} onClick={()=>newNote()}>New page</button><button type="button" className={styles.smallButton} onClick={()=>setCollections(true)}>Open collections</button></div>
+          <div className={deskStyles.quickShelves} aria-label="Jump to a shelf">
+            {shelfList.slice(0,7).map(shelf=><button type="button" key={shelf.key} onClick={()=>chooseShelf(shelf)}>
+              <BookOpenText size={18} aria-hidden="true"/><span>{shelf.kind==="general"?"General":shelf.subject?.name}<small>{shelf.kind==="general"?"Notes without a subject":shelf.subject?.board+" · "+shelf.subject?.level}</small></span><strong aria-label={shelf.noteCount+" pages"}>{shelf.noteCount}</strong>
+            </button>)}
+            {shelfList.length>7&&<button type="button" onClick={()=>{setShowNav(true);requestAnimationFrame(()=>shelfNav.current?.querySelector<HTMLSelectElement>("nav select")?.focus());}}><Files size={18} aria-hidden="true"/> All shelves</button>}
+          </div>
+          {!allActive.length&&<button type="button" className={styles.smallButton} onClick={openExample}>Try an example notebook</button>}
           <h4>Continue writing</h4>{recentNotes.length?<ul className={styles.referenceList}>{recentNotes.slice(0,6).map(id=>allActive.find(p=>p.id===id)).map(p=>p&&<li key={p.id}><button type="button" onClick={()=>open(p.id,false,true)}>{p.title}</button></li>)}</ul>:<p>No active pages yet.</p>}
           <h4>Review due</h4>{allActive.some(n=>n.recall?.some(c=>c.dueAt<=overviewAt))?<ul className={styles.referenceList}>{allActive.filter(n=>n.recall?.some(c=>c.dueAt<=overviewAt)).slice(0,8).map(p=><li key={p.id}><button type="button" onClick={()=>{open(p.id,false,true);setSurface({noteId:p.id,kind:"recall"});}}>{p.title} · {p.recall?.filter(c=>c.dueAt<=overviewAt).length} due</button></li>)}</ul>:<p>No study cards due. Add a few cards from any page to get started.</p>}
         </div>:note?<><div className={styles.pageMeta}>
@@ -586,10 +649,9 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
           <span className={styles.saveStatus} role="status">{readerMode?"In trash":unsavedContent?.id===note.id?"Some edits aren’t saved":status.kind==="dirty"?"Saving…":status.kind==="error"?"Not saved":"Saved on this browser"}</span>
         </div>
         {readerMode?<div className={styles.sourceBanner}><Trash2 size={17} aria-hidden="true"/><div><strong>This page is in the trash</strong><p>Restore it to edit again.</p></div><button type="button" className={styles.smallButton} onClick={()=>{update(s=>restoreNotebookNote(s,note.id),true);setView("pages");}}>Restore</button><button type="button" className={styles.smallButton} onClick={()=>setDeleteConfirm(note.id)}>Delete permanently</button></div>:note.resource&&<div className={deskStyles.shelfButtons}><Link className={styles.resource} href={note.resource.href} prefetch={false}><Link2 size={15} aria-hidden="true"/> {note.resource.title}</Link>
-          {revisionSourceCourse&&!revisionReader&&<Link href={notebookRevisionHref({coursePath:revisionSourceCourse,noteId:note.id,
-            variant:{tier:studyTiers.find(value=>value.toLowerCase()===sourceTier?.toLowerCase()),format:studyFormats.find(value=>value===sourceFormat)},
-            itemId:notebookRevisionItemId(revisionParams?.get("item")),page:notebookRevisionPage(revisionParams?.get("notePage"))})} prefetch={false}>Read beside this page</Link>}
+          {besidePrimary&&!revisionReader&&<Link href={besidePrimary} prefetch={false}>Read beside this page</Link>}
         </div>}
+        {!readerMode&&<NotebookSourceList key={note.id} noteId={note.id} sources={note.sources??[]} onAdd={addPageSource} onRemove={href=>edit({sources:(note.sources??[]).filter(item=>item.href!==href)},true)} onBrowse={()=>showLibraryPanel()}/>}
         {!readerMode&&<label className={styles.surfacePicker}>On this page
           <select aria-label="Page surface" value={pageSurface} onChange={e=>setSurface({noteId:note.id,kind:e.target.value as Surface})}>
             {visibleSurfaces.map(([kind,label])=><option key={kind} value={kind}>{label}</option>)}
@@ -598,14 +660,11 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         {!readerMode&&<div className={styles.paperTabs} role="group" aria-label="Page surface">
           {visibleSurfaces.map(([kind,label])=><button key={kind} type="button" aria-pressed={pageSurface===kind} onClick={()=>setSurface({noteId:note.id,kind})}>{label}{kind==="ink"&&note.ink?.length?" · ink":""}</button>)}
         </div>}
+        {pageSurface==="notes"&&revisionReader&&<div className={deskStyles.referenceJump}><button className={styles.smallButton} type="button" onClick={()=>{setHideReference(false);requestAnimationFrame(()=>revisionDock.current?.focus());}}>Jump to revision notes</button></div>}
         {pageSurface==="paper"&&note.paperWork&&<NotebookPaperWork work={note.paperWork}/>}
         <div className={styles.pageWorkArea} data-split={Boolean((comparing||revisionReader&&!hideReference)&&pageSurface==="notes")}>
           <div ref={editorHost} className={styles.editorArea} hidden={pageSurface!=="notes"}><NotebookEditor key={note.id} noteId={note.id} content={note.content} editable={!readerMode} contentVersion={editVersion+":"+externalVersion} onChange={content=>edit({content})} onWikiLink={(id,href)=>open(id,false,true,href)} onRecallSelection={text=>{setRecallDraft(prior=>({noteId:note.id,text,sequence:(prior?.sequence??0)+1}));setSurface({noteId:note.id,kind:"recall"});}} knownNotes={allActive.map(({id,title})=>({id,title}))}/></div>
-          {pageSurface==="notes"&&revisionReader&&<section className={deskStyles.library+" "+deskStyles.reference} aria-label="Revision notes reference">
-          <div className={deskStyles.shelfButtons}><button type="button" aria-expanded={!hideReference} onClick={()=>setHideReference(!hideReference)}>{hideReference?"Show revision notes":"Hide revision notes"}</button>
-          {!note&&revisionCourse&&<button type="button" onClick={()=>newNote("Revision notes",undefined,{href:source?.href??revisionCourse+"/revision-notes",title:"Revision Notes"})}>Take a note</button>}</div>
-          {!hideReference&&revisionReader}
-        </section>}
+          {pageSurface==="notes"&&referencePanel}
           {comparing&&!revisionReader&&pageSurface==="notes"&&<section className={styles.compare} aria-label="Reference page"><header><h3>{comparing.title}</h3><button type="button" className={styles.iconButton} aria-label="Close reference page" onClick={()=>setCompare(undefined)}><X size={15} aria-hidden="true"/></button></header><NotebookEditor key={"reference:"+comparing.id} noteId={comparing.id} content={comparing.content} contentVersion={comparing.updatedAt} editable={false} onChange={()=>{}} onWikiLink={(id,href)=>open(id,false,true,href)}/></section>}
         </div>
         {pageSurface==="ink"&&<NotebookInk key={note.id+":"+externalVersion} strokes={note.ink??[]} disabled={readerMode} onChange={ink=>edit({ink},true)}/>}

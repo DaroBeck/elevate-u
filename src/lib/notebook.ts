@@ -3,6 +3,7 @@ import type { JSONContent } from "@tiptap/core";
 import { sanitizeNotebookInk, type NotebookInkStroke } from "./notebookInk";
 
 import { validateNotebookPaperWork, type NotebookPaperCapture } from "./notebookPaperCapture";
+import { sanitizeNotebookSources, type NotebookSourceReference } from "./notebookSources";
 
 export const NOTEBOOK_VERSION = 1 as const;
 export const NOTEBOOK_LIMITS = {
@@ -40,6 +41,7 @@ export interface NotebookNote extends Notebook {
   dailyDate?: string;
   captureId?: string;
   paperWork?: NotebookPaperCapture;
+  sources?: NotebookSourceReference[];
 }
 export interface NotebookState {
   version: typeof NOTEBOOK_VERSION;
@@ -200,7 +202,7 @@ function normalizeTags(tags: readonly string[]): string[] {
   }
   return result;
 }
-export type NotebookNotePatch = Partial<Pick<NotebookNote, "sectionId" | "title" | "content" | "favorite" | "links" | "tags" | "ink" | "recall" | "dailyDate" | "captureId" | "paperWork">> & { resource?: NotebookResource | null };
+export type NotebookNotePatch = Partial<Pick<NotebookNote, "sectionId" | "title" | "content" | "favorite" | "links" | "tags" | "ink" | "recall" | "dailyDate" | "captureId" | "paperWork" | "sources">> & { resource?: NotebookResource | null };
 export function updateNotebookNote(state: NotebookState, id: string, patch: NotebookNotePatch, now = Date.now()) {
   if (patch.sectionId && state.notes.some(note => note.id === id && note.sectionId !== patch.sectionId)) {
     state = relocateNotebookNote(state, id, patch.sectionId, undefined, now);
@@ -215,6 +217,7 @@ export function updateNotebookNote(state: NotebookState, id: string, patch: Note
   if (patch.tags) next.tags = normalizeTags(patch.tags);
   if (patch.ink !== undefined) next.ink = sanitizeNotebookInk(patch.ink);
   if (patch.recall !== undefined) next.recall = sanitizeNotebookRecall(patch.recall);
+  if (patch.sources !== undefined) next.sources = sanitizeNotebookSources(patch.sources);
   if (isNotebookDay(patch.dailyDate)) next.dailyDate = patch.dailyDate;
   if (isNotebookId(patch.captureId)) next.captureId = patch.captureId;
   if (patch.paperWork) {
@@ -241,7 +244,7 @@ export function duplicateNotebookNote(state: NotebookState, id: string, now = Da
   if (!source) return addResult(state);
   const next = createNotebookNote(state, source.sectionId, `${source.title.slice(0, NOTEBOOK_LIMITS.title - 7)} (copy)`, source.resource, now);
   if (!next.id) return next;
-  const copied = updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink, paperWork: source.paperWork, recall: source.recall?.map(card=>({id:notebookNewId(),prompt:card.prompt,answer:card.answer,createdAt:now,dueAt:now,step:0,attempts:0})) }, now);
+  const copied = updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink, paperWork: source.paperWork, sources: source.sources, recall: source.recall?.map(card=>({id:notebookNewId(),prompt:card.prompt,answer:card.answer,createdAt:now,dueAt:now,step:0,attempts:0})) }, now);
   return addResult(source.parentId ? reparentNotebookNote(copied, next.id, source.parentId, now) : copied, next.id);
 }
 export function trashNotebookNote(state: NotebookState, id: string, now = Date.now()) {
@@ -327,7 +330,7 @@ export function searchNotebookNotes(state: NotebookState, query: string, options
   for (const note of state.notes) {
     if (options.onlyTrash || operators.has("in:trash") ? note.archivedAt === null : !options.includeTrash && note.archivedAt !== null) continue;
     if ((operators.has("is:favorite") || operators.has("is:favourite")) && !note.favorite) continue;
-    if (operators.has("has:resource") && !note.resource) continue;
+    if (operators.has("has:resource") && !note.resource && !note.sources?.length) continue;
     if (operators.has("has:ink") && !note.ink?.length) continue;
     if (activeParents && !activeParents.has(note.id)) continue;
     if (operators.has("has:cards") && !note.recall?.length) continue;
@@ -341,7 +344,7 @@ export function searchNotebookNotes(state: NotebookState, query: string, options
     const tags = note.tags.map(normalizeSearch);
     if (tag && !tags.includes(tag)) continue;
     const title = normalizeSearch(note.title);
-    const context = terms.length?[note.resource?.title,section?.title,section&&notebooks.get(section.notebookId)?.title].filter(Boolean).join(" "):"";
+    const context = terms.length?[note.resource?.title,...note.sources?.map(source=>source.title)??[],section?.title,section&&notebooks.get(section.notebookId)?.title].filter(Boolean).join(" "):"";
     let content:string|undefined;
     const readContent=()=>content??=(indexNotebookText(note.content)+" "+normalizeSearch(context));
     if (!terms.every(term => term.startsWith("#") ? tags.includes(term.slice(1)) : title.includes(term) || tags.some(item => item.includes(term)) || readContent().includes(term))) continue;
@@ -562,6 +565,7 @@ export function validateNotebookState(input: unknown): NotebookState | null {
       ...base, sectionId: raw.sectionId, favorite: raw.favorite, archivedAt: raw.archivedAt, tags: normalizeTags(raw.tags), links: [...new Set(raw.links.filter(id => id !== base.id))], content,
     };
     if (raw.ink !== undefined) item.ink = sanitizeNotebookInk(raw.ink);
+    if (raw.sources !== undefined) item.sources = sanitizeNotebookSources(raw.sources);
     if (raw.recall !== undefined) item.recall = sanitizeNotebookRecall(raw.recall);
     if (isNotebookDay(raw.dailyDate)) item.dailyDate = raw.dailyDate;
     if (isNotebookId(raw.captureId)) item.captureId = raw.captureId;

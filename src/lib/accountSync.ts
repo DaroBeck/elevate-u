@@ -9,8 +9,8 @@ export const SYNC_PREFIX = "elevateu:";
  *  Study Sync (src/components/study/StudySync.tsx) owns: the study workspace
  *  (subjects, mistakes) and past-paper completions, plain and account-scoped.
  *  Two systems writing the same keys would undo each other's merges.
- *  Private Notebook content and metadata stay on this browser by design. */
-const LOCAL_ONLY = ["elevateu:staff", "elevateu:focus", "elevateu:study-account:", "elevateu:study-workspace:", "elevateu:paper-checklist:", "elevateu:my-notebook:", "elevateu:my-notebook-", "elevateu:notebook-"];
+ *  Notebook content and in-progress written paper work stay on this browser. */
+const LOCAL_ONLY = ["elevateu:staff", "elevateu:focus", "elevateu:study-account:", "elevateu:study-workspace:", "elevateu:paper-checklist:", "elevateu:my-notebook:", "elevateu:my-notebook-", "elevateu:notebook-", "elevateu:paper-working:", "elevateu:fresh-paper:", "elevateu:paper-private-answers:", "elevateu:paper-attempt:", "elevateu:planned-paper:"];
 export const MAX_VALUE_LENGTH = 200_000;
 export const MAX_KEYS = 300;
 export const MAX_BATCH = 40;

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenText, LibraryBig } from "lucide-react";
+import { BookOpenText, LibraryBig, X } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { libraryHref } from "@/lib/deskNavigation";
@@ -32,22 +32,25 @@ const resources=[
   {name:"Learning Checklist",suffix:"learning-checklist",caption:"Keep a note beside your syllabus checklist."},
 ] as const;
 
-export function NotebookLibrary({ shelves, course, onChoose, onWrite, revisionLink }: {
+export function NotebookLibrary({ shelves, course, onChoose, onWrite, onAddSource, onClose, revisionLink }: {
   shelves:readonly NotebookSubjectShelf[];
   course?:string;
   onChoose:(path:string)=>void;
   onWrite:(title:string,source:{href:string;title:string})=>void;
+  onAddSource?:(href:string,title:string)=>void;
+  onClose:()=>void;
   revisionLink?:(path:string)=>ReactNode;
 }) {
   const subject=shelves.find(s=>s.key===course);
   const choices=shelves.filter(s=>s.kind==="subject");
   return <section aria-label="Library on your Desk" className={styles.library}>
-    <header><div><LibraryBig size={20} aria-hidden="true"/></div><div><h3>Library on your Desk</h3><p>Find a resource or give it a page in your notebook.</p></div></header>
+    <header><div><LibraryBig size={20} aria-hidden="true"/></div><div><h3>Library on your Desk</h3><p>Find a resource or give it a page in your notebook.</p></div><button type="button" className={styles.closeLibrary} aria-label="Close Library links" onClick={onClose}><X size={18} aria-hidden="true"/></button></header>
     {choices.length>0&&<label className={styles.stack}><small>Subject resources</small><select className={styles.shelfChoice} value={subject?.key??""} onChange={e=>onChoose(e.target.value)}><option value="" disabled>Choose a subject</option>{choices.map(s=><option key={s.key} value={s.key}>{s.title}</option>)}</select></label>}
     {subject&&<div className={styles.libraryGrid}>
       {resources.map(item=><article className={styles.linkCard} key={item.suffix}><strong>{item.name}</strong><small>{item.caption}</small><div>
         {item.suffix==="revision-notes"&&revisionLink ? revisionLink(subject.key) : <Link href={subject.key+"/"+item.suffix} prefetch={false}><BookOpenText size={14} aria-hidden="true"/> Open</Link>}
         <button type="button" onClick={()=>onWrite(item.name,{href:subject.key+"/"+item.suffix,title:item.name})}>New linked page</button>
+        {onAddSource&&<button type="button" onClick={()=>onAddSource(subject.key+"/"+item.suffix,item.name)}>Link to this page</button>}
       </div></article>)}
     </div>}
     <div className={styles.shelfButtons}><Link href={libraryHref}>Browse the full Library</Link></div>

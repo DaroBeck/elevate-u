@@ -13,6 +13,7 @@ import type { revisionReaderData } from "@/lib/revisionNotes";
 import { activeResourceChapter, documentResourceChapters, type ResourceChapter, type ResourceChapterSection } from "@/lib/resourceChapters";
 import { useNotesVariant } from "./NotesVariantControls";
 import { noteVariantKey, type NoteVariant } from "@/lib/noteVariants";
+import { notebookSourceEvent } from "@/lib/notebookSourceEvent";
 import { notebookRevisionHref, notebookRevisionPage, revisionNotesReferenceHref } from "@/lib/notebookRevisionReference";
 import type { SubjectDefaultOptions } from "@/lib/studySubjectDefaults";
 import type { NoteNavigation } from "@/lib/revisionNoteNavigation";
@@ -81,6 +82,10 @@ function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubj
           prefetch={false} className="inline-flex min-h-11 items-center gap-1.5 px-1 text-sm font-semibold text-accent hover:underline">
           <ArrowLeft className="size-4" aria-hidden="true"/>Open full reader
         </Link>}
+        {surface==="notebook"&&<button type="button" onClick={()=>{
+          const href=revisionNotesReferenceHref(reference);
+          if(href)window.dispatchEvent(new CustomEvent(notebookSourceEvent,{detail:{href,title:studySubject.name+" · "+title}}));
+        }} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2 text-sm text-accent"><NotebookPen className="size-4" aria-hidden="true"/>Link this reading</button>}
         {downloadable && <a href={noteAssetPath(studySubject.path, index, "download")} download
           className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-primary">
           <Download className="size-4" aria-hidden="true"/>Download PDF</a>}

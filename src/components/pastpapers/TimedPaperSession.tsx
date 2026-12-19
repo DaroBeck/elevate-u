@@ -2,6 +2,7 @@
 
 import { legacyFsmqPdfPath } from "@/lib/legacyFsmqPdf";
 
+import { legacyPaperAnswers, readPrivatePaperAnswers, writePrivatePaperAnswers } from "@/lib/privatePaperAnswers";
 import { PaperWorkingSheets } from "./PaperWorkingSheets";
 import { freshPaperAttemptKey, paperWorkingKey, readPaperWorking, workingFits, type PaperWorking } from "@/lib/paperWorking";
 import { SavePaperToNotebook } from "./SavePaperToNotebook";
@@ -138,7 +139,22 @@ export function TimedPaperSession({
     window.history.replaceState({...window.history.state,elevateFreshPaper:retryKey},"");
     retryInitialized.current=true;
   }
-  const [attempt, setAttempt] = useState(() => freshRetry ? reloadRetry ? loadAttempt(retryKey,sessionStorage) : empty : loadAttempt(key));
+  const [attempt, setAttempt] = useState(()=>{
+    if(freshRetry)return reloadRetry ? loadAttempt(retryKey,sessionStorage) : empty;
+    const loaded=loadAttempt(key);
+    try {
+      const owned=readPrivatePaperAnswers(localStorage,notebookScope,key);
+      return {...loaded,answers:owned??(planned?.owner===notebookScope?loaded.answers:"")};
+    }catch{return {...loaded,answers:""};}
+  });
+  // Existing ordinary drafts had no account owner. A visitor can still read and
+  // download them, but Notebook capture requires owned text or a fresh edit.
+  const [ownsAnswers,setOwnsAnswers]=useState(()=>{
+    if(freshRetry||planned?.owner===notebookScope)return true;
+    try{return readPrivatePaperAnswers(localStorage,notebookScope,key)!==undefined;}catch{return false;}
+  });
+  const captureAnswers=ownsAnswers?attempt.answers:"";
+  const [legacyGuestAnswers,setLegacyGuestAnswers]=useState(()=>!freshRetry&&!planned&&notebookScope==="visitor"&&typeof window!=="undefined" ? legacyPaperAnswers(localStorage,key) : "");
   const [working,setWorking]=useState<PaperWorking[]>(()=>{
     try {
       if(freshRetry&&!reloadRetry)return [];
@@ -278,14 +294,18 @@ export function TimedPaperSession({
     onClose();
   }
 
-  function saveAttempt(next: Attempt) {
+  function saveAttempt(next: Attempt, answersEdited=false) {
     setAttempt(next);
-    if(next===empty){setWorking([]);setWorkingStatus("");}
+    if(next===empty){setWorking([]);setWorkingStatus("");setOwnsAnswers(freshRetry||planned?.owner===notebookScope);if(notebookScope==="visitor")setLegacyGuestAnswers("");}
     try {
       if(next===empty)(freshRetry?sessionStorage:localStorage).removeItem(workingKey);
+      if(!freshRetry && (answersEdited||next===empty)){
+        writePrivatePaperAnswers(localStorage,notebookScope,key,next===empty?undefined:next.answers);
+        if(answersEdited)setOwnsAnswers(true);
+      }
       if (planned) {
         if (next === empty) localStorage.removeItem(key);
-        else localStorage.setItem(key, JSON.stringify(next));
+        else localStorage.setItem(key, JSON.stringify({...next,answers:legacyPaperAnswers(localStorage,key)}));
       } else if (freshRetry) {
         // A reload can restore this tab’s clean run without overwriting the ordinary attempt.
         retainRetryForReload();
@@ -295,9 +315,11 @@ export function TimedPaperSession({
       } else if (next === empty) {
         const finishedAt = attempt.finishedAt ?? (expired ? attempt.endsAt : null);
         if (finishedAt !== null) storeAutomaticCompletions(storageKey, { [paperKey]: finishedAt });
-        localStorage.removeItem(key);
+        const unclaimed=legacyPaperAnswers(localStorage,key);
+        if(unclaimed && notebookScope!=="visitor")localStorage.setItem(key,JSON.stringify({...empty,answers:unclaimed}));
+        else localStorage.removeItem(key);
       } else {
-        localStorage.setItem(key, JSON.stringify(next));
+        localStorage.setItem(key, JSON.stringify({...next,answers:legacyPaperAnswers(localStorage,key)}));
       }
       if (!planned && next.finishedAt && !attempt.finishedAt && attempt.endsAt !== null && attempt.totalSeconds) {
         const endedAt = Math.min(next.finishedAt, attempt.pausedMs === undefined ? attempt.endsAt : next.finishedAt);
@@ -357,9 +379,9 @@ export function TimedPaperSession({
   ] : [{ label: "Main document", docs: documents }];
   if (panes.length === 2 && layout.swapped) panes.reverse();
 
-  function download() {
+  function download(answers=attempt.answers) {
     const blob = new Blob(
-      [`${paper.title}\n${paper.session} · ${paper.code ?? paper.group}\n\n${attempt.answers}`],
+      [`${paper.title}\n${paper.session} · ${paper.code ?? paper.group}\n\n${answers}`],
       { type: "text/plain;charset=utf-8" },
     );
     const url = URL.createObjectURL(blob);
@@ -526,9 +548,9 @@ export function TimedPaperSession({
               {deskLink && !sessionNoSpoilers && <Link href={deskLink} className={resourceClass + " border-accent/45 text-accent"} onClick={() => dialog.current?.close()}><BookOpen className="size-4" aria-hidden="true" />Open Interactive Exam Desk</Link>}
               {complete ? <section className={card + " grid gap-2 p-3"} aria-label="After the paper">
                 <h3 className="text-sm font-semibold">What next?</h3>
-                {(attempt.answers.trim() || working.some(sheet=>sheet.marks.length)) && <SavePaperToNotebook scope={notebookScope} className={resourceClass} label={working.some(sheet=>sheet.marks.length) ? "Save answers and working to My Notebook" : "Save answers to My Notebook"} capture={()=>{
+                {(captureAnswers.trim() || working.some(sheet=>sheet.marks.length)) && <SavePaperToNotebook scope={notebookScope} className={resourceClass} label={working.some(sheet=>sheet.marks.length) ? "Save answers and working to My Notebook" : "Save answers to My Notebook"} capture={()=>{
                   const title=[paper.title,paper.session,paper.code].filter(Boolean).join(" · ");
-                  return {title,source:notebookPaperSource(storageKey,paperKey,title),responses:[{label:"My answers",answer:attempt.answers,marks:[]},...working.filter(sheet=>sheet.marks.length).map(({label,marks})=>({label,marks,answer:""}))]};
+                  return {title,source:notebookPaperSource(storageKey,paperKey,title),responses:[{label:"My answers",answer:captureAnswers,marks:[]},...working.filter(sheet=>sheet.marks.length).map(({label,marks})=>({label,marks,answer:""}))]};
                 }}/>}
                 <FinishedPaperReview archive={storageKey} paper={paper} scheme={markScheme || undefined} source={reviewSource} mode={activeMode} attemptId={`session:${attempt.startedAt ?? attempt.endsAt ?? attempt.finishedAt}`} onScoreSaved={onScoreSaved} />
                 {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
@@ -551,10 +573,16 @@ export function TimedPaperSession({
             <details className={card + " p-4"}>
               <summary className="cursor-pointer text-sm font-semibold">Your answers <span className="ml-1 text-xs font-normal text-secondary">Optional</span></summary>
               <textarea id={notesId} aria-label="Your answers" rows={7} spellCheck={false} value={attempt.answers}
-                readOnly={complete} onChange={(event) => saveAttempt({ ...attempt, answers: event.target.value })}
+                readOnly={complete} onChange={(event) => saveAttempt({ ...attempt, answers: event.target.value },true)}
                 placeholder="1(a) …" className="mt-3 w-full rounded-lg border border-[var(--surface-border)] bg-primary p-2.5 text-base leading-relaxed outline-none focus:border-accent" />
               <p className="mt-2 text-xs text-secondary">{storageFailed ? "This browser couldn’t save your answers. Download a copy before closing." : "Saved in this browser only. Answers aren’t marked automatically."}</p>
-              <button type="button" onClick={download} disabled={!attempt.answers.trim()} className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent disabled:text-secondary/60"><Download className="size-4" aria-hidden="true" />Download answers</button>
+              {legacyGuestAnswers && <details className="mt-3 rounded border border-[var(--surface-border)] p-2 text-sm">
+                <summary className="cursor-pointer font-semibold">Earlier answers on this browser</summary>
+                <p className="mt-2 text-xs text-secondary">These older answers are not linked to any account and aren’t added to My Notebook.</p>
+                <pre className="mt-2 whitespace-pre-wrap break-words text-xs">{legacyGuestAnswers}</pre>
+                <button type="button" onClick={()=>download(legacyGuestAnswers)} className="min-h-11 text-accent">Download earlier answers</button>
+              </details>}
+              <button type="button" onClick={()=>download()} disabled={!attempt.answers.trim()} className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent disabled:text-secondary/60"><Download className="size-4" aria-hidden="true" />Download answers</button>
             </details>
             <PaperWorkingSheets sheets={working} onChange={setWorkingSheets} locked={complete} status={workingStatus}/>
           </aside>
