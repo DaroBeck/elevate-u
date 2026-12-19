@@ -63,3 +63,30 @@ test("the earliest Scottish Leaving Certificate opens the unaltered 1888 volume 
   assert.equal(historic?.attribution?.licenceLabel,"Public Domain Mark 1.0");
   assert.equal(Object.keys(data.volumes).length,69);
 });
+
+test("publisher evidence distinguishes the missing 1917 volume from the wartime suspension", () => {
+  const english = getArchiveResourceEntry("scottish-leaving-certificate", "english");
+  assert.match(english?.record.detail ?? "", /1917 papers were published, but we haven’t located a scan/);
+  assert.match(english?.record.detail ?? "", /suspended in 1940–1945 and resumed in 1946/);
+  assert.ok(english?.group.sources.some(({href}) => href.endsWith("168603496.23.pdf#page=18")));
+  assert.equal(english?.group.sources.filter(({href}) => /parliament\.uk/.test(href)).length, 2);
+  const sce = getArchiveResourceEntry("scottish-certificate-of-education-historical", "mathematics");
+  assert.ok(sce?.group.sources.every(({href}) => !/parliament\.uk/.test(href)));
+});
+
+test("1936–1949 originals use local URLs with the correct rights on either side of 1949", () => {
+  const maths = getArchiveResourceEntry("scottish-leaving-certificate", "mathematics");
+  const examples = [
+    [1936, "129599968", 61],
+    [1938, "129599970", 57],
+    [1939, "129599971", 63],
+    [1948, "129599974", 35],
+    [1949, "129599975", 31],
+  ] as const;
+  for (const [year, id, page] of examples) {
+    const ref = maths?.resources.find(({href}) => href === `/archive-documents/nls/${id}.pdf#page=${page}`);
+    assert.match(ref?.label ?? "", new RegExp(`^${year} question paper · Mathematics`));
+    assert.equal(ref?.attribution?.licenceLabel, year < 1949 ? "Public Domain Mark 1.0" : "CC BY 4.0");
+    assert.ok(ref?.attribution?.source.endsWith(`#page=${page}`));
+  }
+});

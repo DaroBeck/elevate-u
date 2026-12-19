@@ -11,7 +11,15 @@ const index = examIndex as unknown as ExamIndex;
 const nlsDataset = "https://data.nls.uk/data/digitised-collections/scottish-exams/";
 const publicDomain = "https://creativecommons.org/publicdomain/mark/1.0/";
 const ccBy = "https://creativecommons.org/licenses/by/4.0/";
-const hostedVolumes = new Set(["143841024", "129599930", "129599931", "129599932"]);
+const scottishLeavingSources = [
+  { label: "1917 examination papers · contemporary publication record (scan not yet located)", href: "https://deriv.nls.uk/dcn23/1686/0349/168603496.23.pdf#page=18" },
+  { label: "1940 · national written examinations suspended (Hansard)", href: "https://hansard.parliament.uk/Commons/1940-12-17/debates/33ec5ea0-318d-43da-8c12-767d0e497ade/School-LeavingCertificates" },
+  { label: "1946 · national written examinations resumed (Hansard)", href: "https://api.parliament.uk/historic-hansard/commons/1946/jun/06/public-education-scotland" },
+];
+const hostedVolumes = new Set([
+  "143841024", "129599930", "129599931", "129599932",
+  "129599968", "129599970", "129599971", "129599974", "129599975",
+]);
 
 const categories: Record<string, { title: string; summary: string }> = {
   "scottish-leaving-certificate": {
@@ -36,11 +44,14 @@ export const scottishHistoricalExamPapers: readonly WithdrawalCollection[] =
       id, scope: "Scotland · Historical examinations", ...category,
       sources: [
         { label: "National Library of Scotland · Scottish School Exam Papers", href: nlsDataset },
+        ...(id === "scottish-leaving-certificate" ? scottishLeavingSources : []),
         { label: "Rights: up to 1948, no known copyright restrictions", href: publicDomain },
         { label: "Rights: from 1949, Creative Commons Attribution 4.0", href: ccBy },
       ],
       records: Object.entries(subjects).map(([title, references]) => ({
-        title, detail: "Scans supplied by the National Library of Scotland. Paper links open the relevant page in a complete exam volume.",
+        title, detail: id === "scottish-leaving-certificate"
+          ? "Scans supplied by the National Library of Scotland. The 1917 papers were published, but we haven’t located a scan. The national written examination was suspended in 1940–1945 and resumed in 1946."
+          : "Scans supplied by the National Library of Scotland. Paper links open the relevant page in a complete exam volume.",
         resources: references.flatMap<ArchiveResource>(([id, page, heading, companion]) => {
           const volume = index.volumes[id];
           if (!volume) return [];
