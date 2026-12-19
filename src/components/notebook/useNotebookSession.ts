@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { initialNotebookState, type NotebookState } from "@/lib/notebook";
 import { loadNotebook, notebookStorageKeys, saveNotebook } from "@/lib/notebookStorage";
+import { registerNotebookQuickWriter } from "@/lib/notebookQuickCapture";
 
 export type NotebookSaveStatus =
   | { kind:"loading"|"saved"|"dirty"|"recovered" }
@@ -93,7 +94,7 @@ export function useNotebookSession(scope:string) {
   }
   // Used by portable restores: apply to the visible workspace only after the
   // browser accepted the complete note snapshot. Existing draft edits flush first.
-  function commit(next:(latest:NotebookState)=>NotebookState,options?:{forgetPrevious?:boolean}) {
+  const commit=useCallback((next:(latest:NotebookState)=>NotebookState,options?:{forgetPrevious?:boolean})=>{
     if(!stateRef.current||!flush())return false;
     const candidate=next(stateRef.current);
     if(candidate===stateRef.current)return true;
@@ -104,6 +105,7 @@ export function useNotebookSession(scope:string) {
     setState(candidate);
     setStatus({kind:"saved"});
     return true;
-  }
+  },[flush,scope]);
+  useEffect(()=>registerNotebookQuickWriter(scope,commit),[scope,commit]);
   return {state,status,update,commit,flush,refresh,externalVersion};
 }

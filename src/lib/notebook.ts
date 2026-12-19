@@ -1,3 +1,4 @@
+import { cleanPaperCorrections, type NotebookPaperCorrection } from "./notebookPaperCorrections";
 import { sanitizeNotebookRecall, type NotebookRecallCard } from "./notebookRecall";
 import type { JSONContent } from "@tiptap/core";
 import { sanitizeNotebookInk, type NotebookInkStroke } from "./notebookInk";
@@ -41,6 +42,7 @@ export interface NotebookNote extends Notebook {
   dailyDate?: string;
   captureId?: string;
   paperWork?: NotebookPaperCapture;
+  paperCorrections?: NotebookPaperCorrection[];
   sources?: NotebookSourceReference[];
 }
 export interface NotebookState {
@@ -202,7 +204,7 @@ function normalizeTags(tags: readonly string[]): string[] {
   }
   return result;
 }
-export type NotebookNotePatch = Partial<Pick<NotebookNote, "sectionId" | "title" | "content" | "favorite" | "links" | "tags" | "ink" | "recall" | "dailyDate" | "captureId" | "paperWork" | "sources">> & { resource?: NotebookResource | null };
+export type NotebookNotePatch = Partial<Pick<NotebookNote, "sectionId" | "title" | "content" | "favorite" | "links" | "tags" | "ink" | "recall" | "dailyDate" | "captureId" | "paperWork" | "paperCorrections" | "sources">> & { resource?: NotebookResource | null };
 export function updateNotebookNote(state: NotebookState, id: string, patch: NotebookNotePatch, now = Date.now()) {
   if (patch.sectionId && state.notes.some(note => note.id === id && note.sectionId !== patch.sectionId)) {
     state = relocateNotebookNote(state, id, patch.sectionId, undefined, now);
@@ -220,6 +222,10 @@ export function updateNotebookNote(state: NotebookState, id: string, patch: Note
   if (patch.sources !== undefined) next.sources = sanitizeNotebookSources(patch.sources);
   if (isNotebookDay(patch.dailyDate)) next.dailyDate = patch.dailyDate;
   if (isNotebookId(patch.captureId)) next.captureId = patch.captureId;
+  if(patch.paperCorrections!==undefined){
+    const corrections=cleanPaperCorrections(patch.paperCorrections);
+    if(corrections)next.paperCorrections=corrections;
+  }
   if (patch.paperWork) {
     const work = validateNotebookPaperWork(patch.paperWork);
     if (work) next.paperWork = work;
@@ -244,7 +250,7 @@ export function duplicateNotebookNote(state: NotebookState, id: string, now = Da
   if (!source) return addResult(state);
   const next = createNotebookNote(state, source.sectionId, `${source.title.slice(0, NOTEBOOK_LIMITS.title - 7)} (copy)`, source.resource, now);
   if (!next.id) return next;
-  const copied = updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink, paperWork: source.paperWork, sources: source.sources, recall: source.recall?.map(card=>({id:notebookNewId(),prompt:card.prompt,answer:card.answer,createdAt:now,dueAt:now,step:0,attempts:0})) }, now);
+  const copied = updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink, paperWork: source.paperWork, paperCorrections:source.paperCorrections, sources: source.sources, recall: source.recall?.map(card=>({id:notebookNewId(),prompt:card.prompt,answer:card.answer,createdAt:now,dueAt:now,step:0,attempts:0})) }, now);
   return addResult(source.parentId ? reparentNotebookNote(copied, next.id, source.parentId, now) : copied, next.id);
 }
 export function trashNotebookNote(state: NotebookState, id: string, now = Date.now()) {
@@ -569,6 +575,11 @@ export function validateNotebookState(input: unknown): NotebookState | null {
     if (raw.recall !== undefined) item.recall = sanitizeNotebookRecall(raw.recall);
     if (isNotebookDay(raw.dailyDate)) item.dailyDate = raw.dailyDate;
     if (isNotebookId(raw.captureId)) item.captureId = raw.captureId;
+    if(raw.paperCorrections!==undefined){
+      const corrections=cleanPaperCorrections(raw.paperCorrections);
+      if(!corrections)return null;
+      item.paperCorrections=corrections;
+    }
     if (raw.paperWork !== undefined) {
       const work = validateNotebookPaperWork(raw.paperWork);
       if (!work) return null;

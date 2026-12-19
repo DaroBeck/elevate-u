@@ -15,6 +15,7 @@ import { exportNotebookBackup, exportNotebookMarkdown, importNotebookMarkdown, m
 import { exportNotebookZip, importNotebookZip } from "@/lib/notebookArchive";
 import { notebookPdfNoteHref, readNotebookPdfNoteHref } from "@/lib/notebookPdfMarks";
 import { isNotebookId, notebookHref } from "@/lib/notebookContext";
+import { NotebookPrivateSync } from "./NotebookPrivateSync";
 import { NotebookPlanReview } from "./NotebookPlanReview";
 import { appendNotebookPdfQuote, retargetCopiedPdfLinks, type NotebookPdfQuote } from "@/lib/notebookCitations";
 import { collectNotebookWorkspaceBundle, duplicateNotebookWorkspaceParts, notebookWorkspaceBundleLimit, notebookWorkspaceCanvasKey, readNotebookWorkspaceBundle, restoreNotebookWorkspaceParts } from "@/lib/notebookWorkspaceBundle";
@@ -574,7 +575,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   return <section className={styles.workspace} aria-label="My Notebook" data-focus={focus}>
     <header className={styles.heading}>
       <div className={styles.emblem}><NotebookPen size={25} aria-hidden="true"/></div>
-      <div className={styles.headingCopy}><h2>My Notebook</h2><p>On My Desk · Private to this browser</p></div>
+      <div className={styles.headingCopy}><h2>My Notebook</h2><p>On My Desk · Private by default</p></div>
       <div className={styles.topActions}>
         <button type="button" className={styles.command} onClick={()=>newNote()}><Plus size={16} aria-hidden="true"/> New page</button>
         <button type="button" className={styles.smallButton} onClick={()=>setQuick(true)} title="Quick switcher (Ctrl or Command + K outside the editor)"><Search size={16} aria-hidden="true"/> Find a page</button>
@@ -594,6 +595,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         </details>
       </div>
     </header>
+    {scope!=="visitor"&&<NotebookPrivateSync scope={scope} flush={flush} refresh={refresh}/>}
     {pendingCapture&&<section className={deskStyles.capture} aria-label="Add this work to My Notebook">
       <h3>{pendingCapture.paper?"Save your paper work":pendingCapture.study.kind==="question"?"Save a question reference":"Save this Blurt"}</h3>
       <p>{pendingCapture.paper?.title??pendingCapture.study?.title}</p>
@@ -686,7 +688,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
           {visibleSurfaces.map(([kind,label])=><button key={kind} type="button" aria-pressed={pageSurface===kind} onClick={()=>setSurface({noteId:note.id,kind})}>{label}{kind==="ink"&&note.ink?.length?" · ink":""}</button>)}
         </div>}
         {pageSurface==="notes"&&revisionReader&&<div className={deskStyles.referenceJump}><button className={styles.smallButton} type="button" onClick={()=>{setHideReference(false);requestAnimationFrame(()=>revisionDock.current?.focus());}}>Jump to revision notes</button></div>}
-        {pageSurface==="paper"&&note.paperWork&&<NotebookPaperWork work={note.paperWork}/>}
+        {pageSurface==="paper"&&note.paperWork&&<NotebookPaperWork key={note.id+":"+note.paperWork.id} scope={scope} work={note.paperWork} corrections={note.paperCorrections} onSaveCorrections={value=>commit(current=>updateNotebookNote(current,note.id,{paperCorrections:value}))}/>}
         <div className={styles.pageWorkArea} data-split={Boolean((comparing||revisionReader&&!hideReference)&&pageSurface==="notes")}>
           <div ref={editorHost} className={styles.editorArea} hidden={pageSurface!=="notes"}><NotebookEditor key={note.id} noteId={note.id} content={note.content} editable={!readerMode} contentVersion={editVersion+":"+externalVersion} onChange={content=>edit({content})} onWikiLink={(id,href)=>open(id,false,true,href)} onRecallSelection={text=>{setRecallDraft(prior=>({noteId:note.id,text,sequence:(prior?.sequence??0)+1}));setSurface({noteId:note.id,kind:"recall"});}} knownNotes={allActive.map(({id,title})=>({id,title}))}/></div>
           {pageSurface==="notes"&&referencePanel}

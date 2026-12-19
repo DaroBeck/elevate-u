@@ -4,6 +4,8 @@ import { NotebookPen } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import type { NotebookPaperCapture, NotebookPaperResponse } from "@/lib/notebookPaperCapture";
+import { NotebookPaperCorrections } from "./NotebookPaperCorrections";
+import type { NotebookPaperCorrection } from "@/lib/notebookPaperCorrections";
 import styles from "./NotebookDeskShelf.module.css";
 
 /** Group same-width runs into SVG paths, so a long stroke stays light to render. */
@@ -45,11 +47,15 @@ function PaperResponse({response,initialOpen}:{response:NotebookPaperResponse;in
   </details>;
 }
 
-export function NotebookPaperWork({ work }: { work: NotebookPaperCapture }) {
+export function NotebookPaperWork({ work,scope,corrections,onSaveCorrections }: {
+  work: NotebookPaperCapture;scope?:string;corrections?:NotebookPaperCorrection[];
+  onSaveCorrections?:(value:NotebookPaperCorrection[])=>boolean|void;
+}) {
+  const saved=work.responses.map((response,index) => <PaperResponse key={work.id+":"+index} response={response} initialOpen={work.responses.length===1}/>);
   return <section className={styles.paperWork} aria-label="Saved paper work">
     <header><NotebookPen size={18} aria-hidden="true"/><div><h3>My paper work</h3><p>{new Date(work.createdAt).toLocaleDateString("en-GB")} · {work.responses.length} {work.responses.length === 1 ? "response" : "responses"}</p></div></header>
     <p>These are your original answers and working. Edit your reflections in Notes.</p>
     <Link href={work.source.href} prefetch={false}>Open the source paper</Link>
-    {work.responses.map((response,index) => <PaperResponse key={work.id+":"+index} response={response} initialOpen={work.responses.length===1}/>)}
+    {scope&&onSaveCorrections?<NotebookPaperCorrections scope={scope} work={work} corrections={corrections} onSaveCorrections={onSaveCorrections} originalWork={saved}/>:saved}
   </section>;
 }

@@ -49,6 +49,7 @@ import { DeskGradeBadges } from "./DeskGradeBadges";
 import { useHubActivity } from "./hubActivityStorage";
 import { dayAt, type PlannerEntry } from "@/lib/studyPlanner";
 import { useDeskSidebar } from "./useDeskSidebar";
+import { QuickNoteCapture } from "@/components/notebook/QuickNoteCapture";
 import "./desk-sidebar.css";
 
 const DailyChallenge=dynamic(()=>import("./DailyChallenge").then(m=>m.DailyChallenge));
@@ -322,6 +323,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
         </div>
       </aside>
       <div className="min-w-0">
+        <QuickNoteCapture key={"quick-note:"+userId} scope={userId} subjects={subjects}/>
         {current !== "today" && current !== "notebook" && <FocusTimer key={userId} userId={userId} compact />}
         {current === "notebook" ? notebookView : current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} demo={Boolean(canopyDemo)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
           <section className="hub-hero" aria-labelledby="today-action-title">

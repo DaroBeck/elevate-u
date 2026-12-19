@@ -88,8 +88,8 @@ export function NotebookHelp({onClose,onGeneral,onSubjects,onTemplates,onQuickSw
     </details>
     <aside className={styles.privacy} aria-label="Notebook privacy">
       <ShieldCheck size={18} aria-hidden="true"/>
-      <div><h3>Private to this browser</h3>
-        <p>Notes are saved here, not synced to other devices. A copied local link doesn’t share the note. Use <strong>Import or export</strong> to save a private backup before clearing site data or switching browsers.</p>
+      <div><h3>Private by default</h3>
+        <p>Notes are saved here unless you choose Private sync for your own account. A copied local link doesn’t share the note. Use <strong>Import or export</strong> to save a private backup before clearing site data or switching browsers.</p>
         <p>Linking to a paper or resource in the Library doesn’t copy the original PDF into your notebook. Files you attach yourself are separate.</p>
       </div>
     </aside>
