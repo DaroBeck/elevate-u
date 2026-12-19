@@ -305,8 +305,8 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
                 <p className="text-sm text-secondary">{timer.status==="running"?"Join the countdown, or track your own study time.":"No countdown or scheduled start. Your own stopwatch tracks your time."}</p></div>
               <div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>setGroupView("log")}>Track my study</button><button type="button" className={button} onClick={()=>setGroupView("timer")}><Clock3 className="size-4" aria-hidden="true"/> {timer.status==="running"?"Join shared timer":"Shared timer"}</button></div>
             </div>}
-            {groupView==="board" && !room.publicGroup && <CanopyPlan key={room.id} room={room} busy={busy} mutate={mutate} />}
-            {(groupView==="board"||groupView==="log")&&<CanopyStudy key={room.id} room={room.id} view={groupView} subjects={subjects} request={request} openGroup={openRoom} />}
+            {groupView==="board" && !room.publicGroup && <CanopyPlan key={"plan:"+room.id} room={room} busy={busy} mutate={mutate} />}
+            {(groupView==="board"||groupView==="log")&&<CanopyStudy key={"study:"+room.id} room={room.id} view={groupView} subjects={subjects} request={request} openGroup={openRoom} />}
             {groupView==="timer"&&
             <section className="hub-card min-w-0 p-5 text-center sm:p-7">
               <h4 className="text-xl font-bold">Focus together</h4><p className="mt-1 text-sm text-secondary">The countdown is shared. Log your own session if you want it to count towards your study time.</p><button type="button" className="hub-link mt-1 min-h-11 text-sm" onClick={()=>setGroupView("log")}>Open my study log</button>
@@ -329,7 +329,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
               {timer.status==="finished" && <><p className="flex items-center justify-center gap-2 text-sm font-semibold"><Check className="size-4" aria-hidden="true"/> Focus session ended</p>{room.host&&<button type="button" className={button+" mt-3"} onClick={()=>run("reset")} disabled={busy}>Set up another session</button>}</>}
               <div className="mt-5 flex items-center justify-center gap-2 text-sm text-secondary"><Sprout className="size-5 text-emerald-500" aria-hidden="true"/>{demo?"In a real group, finishing the full countdown with a friend can grow a tree in your Garden.":planted?"You grew a tree together! It’s been planted in your Garden’s grove.":"Finish the full countdown with a friend to grow a tree for your Garden."}</div>
             </section>}
-            {groupView==="safety"&&<CanopySafety key={room.id} room={room} busy={busy} mutate={mutate} />}
+            {groupView==="safety"&&<CanopySafety key={"safety:"+room.id} room={room} busy={busy} mutate={mutate} />}
             {groupView==="members"&&<section className="hub-card min-w-0 p-5" aria-label="Group members">
               <h3 className="flex items-center gap-2 font-bold"><Users className="size-4" aria-hidden="true"/>Group members <span className="text-xs text-secondary">{room.members.length}/8</span></h3>
               <ul className="mt-3 space-y-2">{room.members.map(m=><li className="text-sm" key={m.seat}>{m.seat===1?"Host":`Study buddy ${m.seat-1}`}{m.you?" (you)":""}</li>)}</ul>
