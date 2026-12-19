@@ -242,7 +242,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     const routine=projectUsualWeek(timetable,[moveDay(from,-1),...days]);
     setSlots(findOpenStudySlots({from,duration:entry.duration,now,availability:readPlanPreferences(userId).availability,
       busy:[...snapshot(storageKey(userId)).filter(e=>e.id!==entry.id&&e.status!=="skipped"),...routine.filter(e=>e.kind!=="free").map(e=>({...e,time:e.start}))],
-      free:routine.filter(e=>e.kind==="free").map(e=>({...e,time:e.start})),examDays}));
+      free:routine.filter(e=>e.kind==="free").map(e=>({...e,time:e.start})),examDays:examDates}));
   }
   function save(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
