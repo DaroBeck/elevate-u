@@ -1,0 +1,94 @@
+.workspace {
+  --db-line: var(--surface-border);
+  --db-surface: var(--surface);
+  --db-raised: var(--surface-strong);
+  --db-tint: color-mix(in srgb,var(--color-accent) 12%,var(--db-surface));
+  display:grid;gap:1rem;min-width:0;max-width:100%;padding:clamp(.8rem,2vw,1.4rem);
+  border:1px solid var(--db-line);border-radius:1.2rem;background:var(--db-surface);
+}
+.header,.toolbar,.actions,.footer,.viewTools,.dialog>header,.dialogActions,.fileActions {
+  display:flex;min-width:0;align-items:center;flex-wrap:wrap;gap:.55rem;
+}
+.header,.toolbar,.footer,.dialog>header {justify-content:space-between}
+.titleBlock {min-width:0;flex:1 1 13.5rem}
+.titleBlock h2,.workspace>h2 {margin:.15rem 0;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.2;font-weight:680;overflow-wrap:anywhere}
+.titleBlock p,.viewTools p,.footer,.schemaHint {font-size:.8rem;color:var(--color-secondary)}
+.eyebrow {display:flex;align-items:center;gap:.3rem;font-weight:640;color:var(--color-accent);font-size:.8rem}
+.button,.primary,.danger,.laneAdd,.views button {
+  display:inline-flex;align-items:center;justify-content:center;gap:.36rem;max-width:100%;
+  min-height:44px;padding:.45rem .75rem;border:1px solid var(--surface-border);border-radius:.62rem;
+  color:var(--foreground);font-size:.8rem;font-weight:610;background:var(--surface);text-align:center;overflow-wrap:anywhere;
+}
+.button:hover,.laneAdd:hover,.views button:hover {background:var(--surface-strong)}
+.primary {background:color-mix(in srgb,var(--color-accent) 24%,var(--surface));border-color:var(--color-accent)}
+.danger {border-color:#bd4f60}
+.button:disabled,.primary:disabled,.laneAdd:disabled {opacity:.5;cursor:not-allowed}
+.workspace :is(button,input,select,a):focus-visible,.dialog :is(button,input,select,a):focus-visible,.tableScroll:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+.views {display:flex;flex-wrap:wrap;align-items:center;gap:.2rem;border:1px solid var(--db-line);border-radius:.8rem;padding:.12rem}
+.views button {border-color:transparent}
+.views button[aria-pressed="true"] {background:var(--db-tint);border-color:var(--db-line)}
+.search {display:flex;min-width:0;align-items:center;gap:.4rem;border:1px solid var(--db-line);border-radius:.7rem;padding-inline:.6rem}
+.search input {width:min(10rem,100%);min-width:0;min-height:44px;background:transparent;font-size:.85rem}
+.filterPanel {display:flex;flex-wrap:wrap;align-items:flex-end;gap:.5rem;padding:.6rem;border:1px solid var(--db-line);border-radius:.75rem;background:var(--db-raised)}
+.filterPanel label,.viewTools label,.dialogForm label {display:grid;gap:.25rem;min-width:0;font-size:.8rem;font-weight:590}
+.filterPanel label input,.filterPanel label select,.viewTools select,.dialogForm input:not([type="checkbox"]),.dialogForm select {
+  display:block;width:100%;min-width:0;max-width:100%;min-height:44px;padding:.38rem .5rem;box-sizing:border-box;
+  border:1px solid var(--surface-border);border-radius:.5rem;background:var(--surface);color:var(--foreground);font-family:inherit;
+}
+.empty {display:grid;justify-items:center;gap:.55rem;padding:1.5rem .65rem;text-align:center;border:1px dashed var(--db-line);border-radius:.85rem}
+.empty svg {color:var(--color-accent)}
+.empty h3 {font-weight:670}
+.empty p {max-width:35ch;color:var(--color-secondary);font-size:.84rem}
+.tableScroll {max-width:100%;min-width:0;overflow:auto;max-height:min(32rem,65dvh);scrollbar-gutter:stable;border:1px solid var(--db-line);border-radius:.7rem}
+.table {width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;text-align:left;color:var(--foreground);font-size:.82rem}
+.table thead th {position:sticky;top:0;z-index:2;background:var(--db-raised)}
+.table thead th button {display:block;min-height:43px;width:100%;text-align:left;padding:.4rem .35rem;font:inherit;color:inherit;overflow-wrap:anywhere}
+.table :is(th,td) {border-block-end:1px solid var(--db-line);border-inline-end:1px solid var(--db-line);padding:.15rem .35rem;min-width:7rem;max-width:14rem}
+.table tbody tr:last-child :is(th,td) {border-block-end:0}
+.table :is(th,td):last-child {border-inline-end:0}
+.table th:first-child {min-width:11rem}
+.table tbody th:first-child {background:var(--db-surface)}
+.rowName {display:block;min-height:44px;width:100%;text-align:left;text-decoration:underline;text-underline-offset:.22em;color:var(--foreground);font-weight:650;overflow-wrap:anywhere}
+.fieldInput {width:100%;min-width:0;max-width:100%;min-height:44px;padding:.24rem .3rem;border-radius:.38rem;border:1px solid transparent;font:inherit;color:inherit;background:var(--surface)}
+.fieldInput:hover {border-color:var(--surface-border)}
+.checkbox,.confirm input {display:inline-block;width:1.1rem;height:1.1rem;margin:.6rem;accent-color:var(--color-accent)}
+.board {display:flex;align-items:stretch;gap:.6rem;max-width:100%;min-width:0;overflow-x:auto;padding:.15rem .12rem .5rem}
+.board>section {flex:1 0 12.5rem;min-width:0;max-width:19rem;padding:.55rem;border:1px solid var(--db-line);border-radius:.75rem;background:var(--db-raised)}
+.board>section[data-drag-target="true"] {outline:2px dashed var(--color-accent);outline-offset:-3px;background:var(--db-tint)}
+.board header,.dateList header {display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-block-end:.4rem}
+.board h3,.dateList h3 {font-size:.9rem;font-weight:650;overflow-wrap:anywhere}
+.board header span,.dateList header span {padding:.13rem .42rem;border-radius:1rem;background:var(--db-tint);font-size:.72rem}
+.card {border:1px solid var(--db-line);border-radius:.62rem;background:var(--db-surface);padding:.36rem;margin-block:.38rem}
+.card .fieldInput {border-color:var(--db-line)}
+.card[draggable] {cursor:grab}
+.laneAdd {width:100%;background:none;border-style:dashed;justify-content:flex-start;margin-block-start:.33rem}
+.viewTools {margin-block-end:.55rem}
+.viewTools label {grid-template-columns:auto minmax(5.2rem,1fr);align-items:center;max-width:100%}
+.badges {display:flex;flex-wrap:wrap;gap:.28rem;margin-block:.28rem;font-size:.7rem;color:var(--color-secondary)}
+.badges li {border-radius:1rem;border:1px solid var(--db-line);padding:.15rem .32rem;overflow-wrap:anywhere;max-width:100%}
+.dateList {display:grid;gap:.5rem}
+.dateList section {padding:.6rem;border:1px solid var(--db-line);border-radius:.7rem}
+.dateList li {border-top:1px solid var(--db-line)}
+.footer {padding-top:.7rem;border-top:1px solid var(--db-line);font-size:.76rem}
+.dialog {
+  max-height:min(90dvh,49rem);width:min(96vw,38rem);max-width:96vw;position:fixed;inset:0;margin:auto;overflow:auto;
+  background:var(--surface);color:var(--foreground);border:1px solid var(--surface-border);border-radius:1rem;padding:1rem;
+  box-shadow:0 16px 48px #0005;
+}
+.dialog::backdrop {background:#10132372}
+.dialog>header {margin-bottom:.7rem}
+.dialog>header h2 {font-size:1.1rem;font-weight:680}
+.dialog>p,.dialogForm>p {font-size:.82rem;color:var(--color-secondary);margin-block:.5rem}
+.dialogForm,.columns,.fileActions {display:grid;gap:.5rem}
+.rowFormFields,.columnInputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.columns>li,.confirm {display:grid;gap:.45rem;border:1px solid var(--surface-border);border-radius:.7rem;padding:.5rem}
+.dialogActions {justify-content:flex-end}
+.confirm {padding:.65rem;border-color:var(--color-accent);font-size:.8rem;margin-block:.4rem}
+@media(max-width:580px) {
+  .workspace{gap:.7rem}
+  .header,.toolbar{align-items:flex-start}
+  .header .actions,.toolbar .actions{flex:1 1 100%}
+  .header .actions button,.toolbar .search{flex:1}
+  .board>section{flex-basis:13.5rem}
+  .dialog input:not([type="checkbox"]),.dialog select,.search input{font-size:1rem}
+}

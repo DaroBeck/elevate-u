@@ -81,5 +81,19 @@ export function useNotebookSession(scope:string) {
     tick.current=setTimeout(()=>flush(),650);
     return true;
   }
-  return {state,status,update,flush,refresh,externalVersion};
+  // Used by portable restores: apply to the visible workspace only after the
+  // browser accepted the complete note snapshot. Existing draft edits flush first.
+  function commit(next:(latest:NotebookState)=>NotebookState,options?:{forgetPrevious?:boolean}) {
+    if(!stateRef.current||!flush())return false;
+    const candidate=next(stateRef.current);
+    if(candidate===stateRef.current)return true;
+    const result=saveNotebook(candidate,scope,revision.current,undefined,options);
+    if(!result.ok){setStatus({kind:"error",message:result.error});return false;}
+    revision.current=result.revision;
+    stateRef.current=candidate;
+    setState(candidate);
+    setStatus({kind:"saved"});
+    return true;
+  }
+  return {state,status,update,commit,flush,refresh,externalVersion};
 }

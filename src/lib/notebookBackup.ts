@@ -9,8 +9,8 @@ const backupLimit = 5_000_000;
 const markdownLimit = 300_000;
 export type NotebookBackupResult = {ok:true;state:NotebookState} | {ok:false;error:string};
 export type NotebookMarkdownImport = {ok:true;title:string;content:JSONContent} | {ok:false;error:string};
-export const exportNotebookBackup = (state: NotebookState, now = Date.now()): string =>
-  JSON.stringify({ kind: backupKind, exportedAt: now, state }, null, 2);
+export const exportNotebookBackup = (state: NotebookState, now = Date.now(), pretty = true): string =>
+  JSON.stringify({ kind: backupKind, exportedAt: now, state }, null, pretty ? 2 : 0);
 
 export function parseNotebookBackup(text: string): NotebookBackupResult {
   if (!text.trim()) return { ok: false, error: "Choose a non-empty Notebook backup." };
@@ -38,7 +38,7 @@ function remapContent(content: JSONContent, ids: Map<string, string>): JSONConte
 export function mergeNotebookBackup(state: NotebookState, incoming: NotebookState) {
   const imported = { notebooks: 0, sections: 0, notes: 0 };
   const fits = (["notebooks", "sections", "notes"] as const).every(group => state[group].length + incoming[group].length <= NOTEBOOK_LIMITS[group]);
-  if (!fits) return { state, imported, error: "This would exceed Notebook’s limits. No pages were added." };
+  if (!fits) return { state, imported, noteIds: new Map<string,string>(), bookIds: new Map<string,string>(), error: "This would exceed Notebook’s limits. No pages were added." };
   const ids = new Map(incoming.notes.map(note => [note.id, notebookNewId()]));
   const sections = new Map(incoming.sections.map(section => [section.id, notebookNewId()]));
   const notebooks = new Map(incoming.notebooks.map(notebook => [notebook.id, notebookNewId()]));
@@ -46,6 +46,8 @@ export function mergeNotebookBackup(state: NotebookState, incoming: NotebookStat
   const copiedSections = incoming.sections.map(section => ({ ...section, id: sections.get(section.id)!, notebookId: notebooks.get(section.notebookId)! }));
   const copiedNotes = incoming.notes.map(note => ({
     ...note, id: ids.get(note.id)!, sectionId: sections.get(note.sectionId)!,
+    ...(note.parentId ? { parentId: ids.get(note.parentId) } : {}),
+    ...(note.archivedWith ? { archivedWith: ids.get(note.archivedWith) } : {}),
     links: note.links.map(id => ids.get(id)).filter((id): id is string => Boolean(id)),
     content: remapContent(note.content, ids),
     ...(note.versions ? { versions: note.versions.map(v => ({ ...v, id: notebookNewId(), content: remapContent(v.content, ids) })) } : {}),
@@ -53,6 +55,8 @@ export function mergeNotebookBackup(state: NotebookState, incoming: NotebookStat
   return {
     state: { ...state, notebooks: [...state.notebooks, ...copiedNotebooks], sections: [...state.sections, ...copiedSections], notes: [...state.notes, ...copiedNotes] },
     imported: { notebooks: copiedNotebooks.length, sections: copiedSections.length, notes: copiedNotes.length },
+    noteIds: ids,
+    bookIds: notebooks,
   };
 }
 
@@ -98,8 +102,9 @@ function asBlock(node: JSONContent, titleById: Map<string, string>): string {
     return fence + String(node.attrs?.language ?? "") + "\n" + raw + "\n" + fence;
   }
   if (node.type === "blockMath") return "$$\n" + String(node.attrs?.latex ?? "") + "\n$$";
-  if (node.type === "blockquote" || node.type === "notebookCallout") {
-    const tone = node.type === "notebookCallout" ? "[!" + String(node.attrs?.tone ?? "info").toUpperCase() + "]\n" : "";
+  if (node.type === "blockquote" || node.type === "notebookCallout" || node.type === "notebookToggle") {
+    const tone = node.type === "notebookCallout" ? "[!" + String(node.attrs?.tone ?? "info").toUpperCase() + "]\n"
+      : node.type === "notebookToggle" ? "[!TOGGLE] " + String(node.attrs?.title ?? "Details").replace(/[\r\n]/g, " ") + "\n" : "";
     return (tone + children.map(child => asBlock(child, titleById)).join("\n\n")).split("\n").map(line => "> " + line).join("\n");
   }
   if (node.type === "orderedList" || node.type === "bulletList" || node.type === "taskList") {
@@ -185,7 +190,7 @@ function blocks(lines: string[], depth = 0): JSONContent[] {
     }
     const heading = headingLine.exec(line);
     if (heading) {
-      result.push({ type: "heading", attrs: { level: Math.min(3, heading[1].length) }, content: inline(heading[2]) });
+      result.push({ type: "heading", attrs: { level: Math.min(6, heading[1].length) }, content: inline(heading[2]) });
       i++;
       continue;
     }
@@ -210,9 +215,14 @@ function blocks(lines: string[], depth = 0): JSONContent[] {
         quoted.push(match[1]); i++;
       }
       const callout = /^\[!(INFO|TIP|QUESTION)\]$/i.exec(quoted[0]);
-      if (callout) quoted.shift();
+      const toggle = /^\[!TOGGLE\](?: (.*))?$/i.exec(quoted[0]);
+      if (callout || toggle) quoted.shift();
       const children = blocks(quoted, depth + 1);
-      result.push({ type: callout ? "notebookCallout" : "blockquote", ...(callout ? { attrs: { tone: callout[1].toLowerCase() } } : {}), content: children.length ? children : [paragraph("")] });
+      result.push({
+        type: toggle ? "notebookToggle" : callout ? "notebookCallout" : "blockquote",
+        ...(toggle ? { attrs: { title: toggle[1] || "Details" } } : callout ? { attrs: { tone: callout[1].toLowerCase() } } : {}),
+        content: children.length ? children : [paragraph("")],
+      });
       continue;
     }
     const list = listLine.exec(line);

@@ -7,19 +7,24 @@ import {
 import { StarterKit } from "@tiptap/starter-kit";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { Link } from "@tiptap/extension-link";
+import { NodeSelection, TextSelection } from "@tiptap/pm/state";
 import { TableKit } from "@tiptap/extension-table";
 import {
-  Bold, Code2, Highlighter, Italic, Link2, List, ListChecks, ListOrdered, MoreHorizontal,
-  Plus, Quote, Redo2, Strikethrough, Table2, Underline, Undo2, X,
+  ArrowDown, ArrowUp, Bold, Code2, Copy, Highlighter, Italic, Layers, Link2, List, ListChecks, ListOrdered, MoreHorizontal,
+  Plus, Quote, Redo2, Search, Strikethrough, Table2, Trash2, Underline, Undo2, X,
 } from "lucide-react";
 import {
   useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode,
 } from "react";
 import { MathText } from "@/components/shared/MathText";
 import {
-  notebookCalloutTones, notebookFormula, notebookHighlights, notebookHref, notebookNoteHref, notebookNoteId,
+  notebookFontFamilies, notebookFontFamily, notebookFontSize, notebookFontSizes, notebookFormula, notebookHighlights, notebookHref, notebookNoteHref, notebookNoteId,
   notebookSuggestion, type NotebookSuggestion,
 } from "./notebookEditing";
+import { NotebookFindPanel } from "./NotebookFindPanel";
+import { notebookCallout, notebookToggle } from "./NotebookFoldBlocks";
+import { notebookFindHighlight } from "./notebookFindHighlight";
+import { notebookBlockDetails, notebookBlockTransaction, type NotebookBlockAction } from "./notebookBlockActions";
 import styles from "./NotebookEditor.module.css";
 
 const emptyDocument = { type: "doc", content: [{ type: "paragraph" }] };
@@ -45,16 +50,37 @@ const safeInk = (value: unknown) => typeof value === "string" && /^(?:#[\da-f]{3
 const inkMark = Mark.create({
   name: "textStyle",
   addAttributes() {
-    return { color: {
-      default: null,
-      parseHTML: element => safeInk(element.getAttribute("data-notebook-color") ?? element.style.color),
-      renderHTML: attributes => {
-        const color = safeInk(attributes.color);
-        return color ? { "data-notebook-color": color, style: "color: " + color } : {};
+    return {
+      color: {
+        default: null,
+        parseHTML: element => safeInk(element.getAttribute("data-notebook-color") ?? element.style.color),
+        renderHTML: attributes => {
+          const color = safeInk(attributes.color);
+          return color ? { "data-notebook-color": color, style: "color: " + color } : {};
+        },
       },
-    } };
+      fontSize: {
+        default: null,
+        parseHTML: element => notebookFontSize(element.getAttribute("data-notebook-size") ?? element.style.fontSize),
+        renderHTML: attributes => {
+          const size = notebookFontSize(attributes.fontSize);
+          return size ? { "data-notebook-size": size, style: "font-size: " + size } : {};
+        },
+      },
+      fontFamily: {
+        default: null,
+        parseHTML: element => notebookFontFamily(element.getAttribute("data-notebook-family")),
+        renderHTML: attributes => {
+          const family = notebookFontFamily(attributes.fontFamily);
+          return family ? { "data-notebook-family": family } : {};
+        },
+      },
+    };
   },
-  parseHTML: () => [{ tag: "span[data-notebook-color]" }, { tag: "span[style*='color']" }],
+  parseHTML: () => [
+    { tag: "span[data-notebook-color],span[data-notebook-size],span[data-notebook-family]" },
+    { tag: "span[style*='color'],span[style*='font-size']" },
+  ],
   renderHTML: ({ HTMLAttributes }) => ["span", HTMLAttributes, 0],
 });
 const alignment = Extension.create({
@@ -82,20 +108,6 @@ const highlight = Mark.create({
   parseHTML: () => [{ tag: "mark" }],
   renderHTML: ({ HTMLAttributes }) => ["mark", HTMLAttributes, 0],
 });
-const callout = Node.create({
-  name: "notebookCallout", group: "block", content: "block+", defining: true,
-  addAttributes() {
-    const tone = (value: unknown) => notebookCalloutTones.find(option => option === value) ?? "info";
-    return { tone: {
-      default: "info",
-      parseHTML: element => tone(element.getAttribute("data-notebook-callout")),
-      renderHTML: attributes => ({ "data-notebook-callout": tone(attributes.tone) }),
-    } };
-  },
-  parseHTML: () => [{ tag: "aside[data-notebook-callout]" }],
-  renderHTML: ({ HTMLAttributes }) => ["aside", HTMLAttributes, 0],
-});
-
 function MathChip({ node, selected }: NodeViewProps) {
   const formula = notebookFormula(typeof node.attrs.formula === "string" ? node.attrs.formula : "") ?? "";
   return <NodeViewWrapper as="span" className={styles.mathChip} data-selected={selected ? "true" : undefined}
@@ -139,7 +151,7 @@ const extensions = [
   TaskList, TaskItem.configure({ nested: true }),
   TableKit.configure({ table: { resizable: false, renderWrapper: true } }),
   alignment, inkMark, highlight, scriptMark("superscript", "sup", "subscript"), scriptMark("subscript", "sub", "superscript"),
-  callout, formulaNode,
+  notebookCallout, notebookToggle, formulaNode, notebookFindHighlight,
 ];
 
 type FormKind = "link" | "note" | "math";
@@ -162,6 +174,9 @@ const blocks: { label: string; description: string; run: BlockAction }[] = [
   { label: "Callout", description: "Highlight a key idea or reminder", run: e => {
     e.chain().focus().toggleWrap("notebookCallout", { tone: "info" }).run();
   } },
+  { label: "Toggle", description: "A collapsible group with a title", run: e => {
+    e.chain().focus().wrapIn("notebookToggle", { title: "Details" }).run();
+  } },
   { label: "Divider", description: "Separate two parts of a note", run: e => { e.chain().focus().setHorizontalRule().run(); } },
 ];
 
@@ -178,6 +193,23 @@ function noteMatches(choices: readonly NoteChoice[], noteId: string, value: stri
   return choices.filter(note => note.id !== noteId && words.every(word => note.title.toLocaleLowerCase().includes(word))).slice(0, 8);
 }
 
+function stateWithLiveCaret(editor: Editor) {
+  const { view, state } = editor;
+  const selection = view.dom.ownerDocument.getSelection();
+  if (!selection?.anchorNode || !selection.focusNode || !view.dom.contains(selection.anchorNode) || !view.dom.contains(selection.focusNode))
+    return state;
+  if (state.selection instanceof NodeSelection && selection.anchorNode.nodeType !== 3) return state;
+  try {
+    // Browser selection can be ahead of ProseMirror's scheduled selectionchange read.
+    const anchor = state.doc.resolve(view.posAtDOM(selection.anchorNode, selection.anchorOffset));
+    const head = state.doc.resolve(view.posAtDOM(selection.focusNode, selection.focusOffset));
+    const current = TextSelection.between(anchor, head);
+    return current.eq(state.selection) ? state : state.apply(state.tr.setSelection(current));
+  } catch {
+    return state;
+  }
+}
+
 function describeEditor(instance: Editor | null, editable: boolean) {
   if (!instance) return null;
   const { selection } = instance.state;
@@ -191,6 +223,9 @@ function describeEditor(instance: Editor | null, editable: boolean) {
     heading: Number(instance.getAttributes("heading").level || 0),
     highlight: String(instance.getAttributes("highlight").color ?? ""),
     ink: String(instance.getAttributes("textStyle").color ?? ""),
+    fontSize: String(instance.getAttributes("textStyle").fontSize ?? ""),
+    fontFamily: String(instance.getAttributes("textStyle").fontFamily ?? ""),
+    block: notebookBlockDetails(instance.state),
     alignment: String(instance.getAttributes("heading").textAlign ?? instance.getAttributes("paragraph").textAlign ?? ""),
     bold: instance.isActive("bold"), italic: instance.isActive("italic"), underline: instance.isActive("underline"),
     strike: instance.isActive("strike"), code: instance.isActive("code"), link: instance.isActive("link"),
@@ -216,6 +251,10 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
   const [selectionIndex, setSelectionIndex] = useState({ queryKey: "", index: 0 });
   const [dismissed, setDismissed] = useState<string>();
   const [insertOpen, setInsertOpen] = useState(false);
+  const [findOpen, setFindOpen] = useState(false);
+  const [blocksOpen, setBlocksOpen] = useState(false);
+  const [blockFeedback, setBlockFeedback] = useState("");
+  const [documentRevision, setDocumentRevision] = useState(0);
   const [form, setForm] = useState<{ kind: FormKind; value: string; error?: string }>();
   const editor = useEditor({
     extensions, content: content?.type === "doc" ? content : emptyDocument, editable, immediatelyRender: false,
@@ -227,6 +266,7 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
       const { $from, from } = instance.state.selection;
       if (!$from.parent.isTextblock || !notebookSuggestion($from.parent.textBetween(0, $from.parentOffset, "\n", "\uFFFC"), from))
         setDismissed(undefined);
+      setDocumentRevision(value => value + 1);
       onChange(instance.getJSON());
     },
   });
@@ -242,7 +282,7 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
   const state = subscribedState ?? describeEditor(editor, editable);
   const suggestion = state?.suggestion;
   const queryKey = suggestion ? [suggestion.kind, suggestion.from, suggestion.to, suggestion.query].join(":") : "";
-  const showPalette = !!suggestion && queryKey !== dismissed && !form && !insertOpen;
+  const showPalette = !!suggestion && queryKey !== dismissed && !form && !insertOpen && !findOpen && !blocksOpen;
   const paletteRef = showPalette ? suggestion : null;
   useLayoutEffect(() => {
     const origin = wrapper.current;
@@ -273,6 +313,8 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
     if (!editor || !editable) return;
     const stored = kind === "link" ? editor.getAttributes("link").href : kind === "math" ? editor.getAttributes("notebookMath").formula : "";
     setInsertOpen(false);
+    setFindOpen(false);
+    setBlocksOpen(false);
     setForm({ kind, value: value ?? (typeof stored === "string" ? stored : "") });
   }
   function finishForm() {
@@ -353,18 +395,51 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
     }
   }, [editor, showPalette, entries.length, activeIndex, paletteId]);
 
+  function changeFind(open: boolean) {
+    setFindOpen(open);
+    if (open) {
+      setForm(undefined);
+      setBlocksOpen(false);
+      setInsertOpen(false);
+      if (moreFormatting.current) moreFormatting.current.open = false;
+    } else editor?.commands.focus();
+  }
+
+  function actOnBlock(action: NotebookBlockAction, fromKeyboard = false) {
+    if (!editor || !editable) return false;
+    const tr = notebookBlockTransaction(fromKeyboard ? stateWithLiveCaret(editor) : editor.state, action);
+    if (!tr) return false;
+    editor.view.dispatch(tr);
+    setBlockFeedback(action === "duplicate" ? "Block duplicated." : action === "remove" ? "Block removed."
+      : action === "move-up" ? "Block moved up." : "Block moved down.");
+    return true;
+  }
+
   function handleKeyboard(event: KeyboardEvent<HTMLDivElement>) {
     if (event.nativeEvent.isComposing) return;
-    if (event.key === "Escape" && (form || showPalette || insertOpen || moreFormatting.current?.open)) {
+    if (event.key === "Escape" && (form || showPalette || insertOpen || findOpen || blocksOpen || moreFormatting.current?.open)) {
       event.preventDefault();
       event.stopPropagation();
       if (form) finishForm();
+      else if (findOpen) changeFind(false);
+      else if (blocksOpen) setBlocksOpen(false);
       else if (insertOpen) setInsertOpen(false);
       else if (showPalette) setDismissed(queryKey);
       else if (moreFormatting.current) moreFormatting.current.open = false;
       return;
     }
-    if (!(event.target instanceof Element) || !event.target.closest('[contenteditable="true"]')) return;
+    if (!(event.target instanceof Element) || !event.target.closest('[contenteditable="true"]')
+      || event.target.closest('input,select,textarea,button,[contenteditable="false"]')) return;
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "f") {
+      event.preventDefault(); event.stopPropagation(); changeFind(true); return;
+    }
+    if (editable && event.altKey && event.shiftKey && !event.metaKey && !event.ctrlKey
+      && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+      if (actOnBlock(event.key === "ArrowUp" ? "move-up" : "move-down", true)) {
+        event.preventDefault(); event.stopPropagation();
+      }
+      return;
+    }
     if (editable && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault(); event.stopPropagation(); openForm("link"); return;
     }
@@ -426,10 +501,21 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
         <Tool label="Checklist" pressed={state?.tasks} onClick={() => editor.chain().focus().toggleTaskList().run()}><ListChecks aria-hidden size={17} /></Tool>
       </div>
       <button className={styles.insertButton} type="button" aria-expanded={insertOpen} onClick={() => {
-        setForm(undefined); setInsertOpen(current => !current);
+        setForm(undefined); setFindOpen(false); setBlocksOpen(false); setInsertOpen(current => !current);
       }}>
         <Plus aria-hidden size={17} /> Insert
       </button>
+      <div className={styles.toolGroup}>
+        <button className={styles.tool} type="button" aria-label="Block actions" aria-expanded={blocksOpen}
+          title="Block actions" onMouseDown={event => event.preventDefault()} onClick={() => {
+            setForm(undefined); setFindOpen(false); setInsertOpen(false); setBlockFeedback("");
+            setBlocksOpen(current => !current);
+          }}><Layers aria-hidden size={17} /></button>
+        <button className={styles.tool} type="button" aria-label="Find in note" aria-keyshortcuts="Control+f Meta+f"
+          aria-expanded={findOpen} title="Find in note (Ctrl/⌘ + F)" onClick={() => changeFind(!findOpen)}>
+          <Search aria-hidden size={17} />
+        </button>
+      </div>
       <details className={styles.more} ref={moreFormatting}>
         <summary title="More formatting" aria-label="More formatting"><MoreHorizontal aria-hidden size={18} /></summary>
         <div className={styles.morePanel} role="group" aria-label="Additional formatting">
@@ -451,11 +537,22 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
           <select className={styles.select} aria-label="Text colour" value={state?.ink || ""} onChange={event => {
             const color = event.target.value;
             const chain = editor.chain().focus();
-            if (ink.some(([, value]) => value === color)) chain.setMark("textStyle", { color }).run();
-            else chain.unsetMark("textStyle").run();
+            chain.setMark("textStyle", { color: ink.some(([, value]) => value === color) ? color : null }).run();
           }}>
             <option value="">Default text colour</option>
             {ink.map(([name, color]) => <option key={name} value={color}>{name}</option>)}
+          </select>
+          <select className={styles.select} aria-label="Font size" value={state?.fontSize || ""} onChange={event => {
+            editor.chain().focus().setMark("textStyle", { fontSize: notebookFontSize(event.target.value) }).run();
+          }}>
+            <option value="">Default font size</option>
+            {notebookFontSizes.map(size => <option key={size} value={size}>{size.replace("px", " px")}</option>)}
+          </select>
+          <select className={styles.select} aria-label="Font family" value={state?.fontFamily || ""} onChange={event => {
+            editor.chain().focus().setMark("textStyle", { fontFamily: notebookFontFamily(event.target.value) }).run();
+          }}>
+            <option value="">Default font family</option>
+            {notebookFontFamilies.map(family => <option key={family} value={family}>{family}</option>)}
           </select>
           <select className={styles.select} aria-label="Alignment" value={state?.alignment || ""} onChange={event => {
             const value = event.target.value;
@@ -473,6 +570,29 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
           </select>
         </div>
       </details>
+    </div>}
+    {!editable && <div className={styles.toolbar}>
+      <button className={styles.insertButton} type="button" aria-expanded={findOpen} onClick={() => changeFind(!findOpen)}>
+        <Search aria-hidden size={16} /> Find in note
+      </button>
+    </div>}
+    {findOpen && <NotebookFindPanel editor={editor} revision={documentRevision} editable={editable} onClose={() => changeFind(false)} />}
+    {editable && blocksOpen && <div className={styles.blockPanel} role="group" aria-label="Current block actions">
+      <div>
+        <strong>{state?.block ? state.block.label + " · " + (state.block.index + 1) + " of " + state.block.count : "Place the cursor in one block"}</strong>
+        {state?.block?.excerpt && <p>{state.block.excerpt}</p>}
+      </div>
+      <div>
+        <button className={styles.small} type="button" disabled={!state?.block?.canMoveUp} title="Move block up (Alt+Shift+↑)"
+          aria-keyshortcuts="Alt+Shift+ArrowUp" onClick={() => actOnBlock("move-up")}><ArrowUp aria-hidden size={15} />Move up</button>
+        <button className={styles.small} type="button" disabled={!state?.block?.canMoveDown} title="Move block down (Alt+Shift+↓)"
+          aria-keyshortcuts="Alt+Shift+ArrowDown" onClick={() => actOnBlock("move-down")}><ArrowDown aria-hidden size={15} />Move down</button>
+        <button className={styles.small} type="button" disabled={!state?.block} onClick={() => actOnBlock("duplicate")}>
+          <Copy aria-hidden size={15} />Duplicate</button>
+        <button className={styles.small} type="button" disabled={!state?.block} onClick={() => actOnBlock("remove")}>
+          <Trash2 aria-hidden size={15} />Remove block</button>
+      </div>
+      {blockFeedback && <p className={styles.blockFeedback} role="status">{blockFeedback} Use Undo to revert.</p>}
     </div>}
     <p id={hintId} className={styles.hint}>{editable ? <>Type <kbd>/</kbd> at the start of a line to insert a block, or <kbd>[[</kbd> to link another note.</> : "Read-only note body."}</p>
     {editable && insertOpen && <div className={styles.insertPanel} role="group" aria-label="Insert in note">
@@ -524,7 +644,7 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
         onMouseDown={event => event.preventDefault()} onClick={() => { if (typeof action === "function") action(); }}>{String(label)}</button>)}
     </div>}
     {editable && state?.callout && <div className={styles.contextbar}>
-      <label>Callout type <select className={styles.select} value={state.callout} onChange={event => {
+      <label>Callout type <select className={styles.select} aria-label="Callout type" value={state.callout} onChange={event => {
         editor.chain().focus().updateAttributes("notebookCallout", { tone: event.target.value }).run();
       }}>
         <option value="info">Key point</option><option value="tip">Remember</option><option value="question">Question</option>

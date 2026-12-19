@@ -47,7 +47,7 @@ export function loadNotebook(scope?: string, override?: WebStorage): NotebookLoa
   }
 }
 
-export function saveNotebook(state: NotebookState, scope?: string, expectedRevision?: number, override?: WebStorage): NotebookSaveResult {
+export function saveNotebook(state: NotebookState, scope?: string, expectedRevision?: number, override?: WebStorage, options?:{forgetPrevious?:boolean}): NotebookSaveResult {
   try {
     const storage = browserStorage(override);
     const { key, recovery } = notebookStorageKeys(scope);
@@ -74,7 +74,12 @@ export function saveNotebook(state: NotebookState, scope?: string, expectedRevis
       storage.removeItem(recovery);
       storage.setItem(key, serialized);
     }
-    if (primary && raw !== null) {
+    if (options?.forgetPrevious) {
+      // A deliberate permanent deletion must not retain the earlier private
+      // contents as a valid recovery snapshot. The new primary is already saved.
+      try { storage.setItem(recovery, serialized); }
+      catch { storage.removeItem(recovery); }
+    } else if (primary && raw !== null) {
       try { storage.setItem(recovery, raw); } catch { /* The current copy was saved successfully. */ }
     }
     return { ok: true, revision: revision + 1 };

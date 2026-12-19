@@ -49,3 +49,23 @@ export function notebookFormula(input: string): string | null {
   const value = input.trim().replace(/^\\\((.+)\\\)$/, "$1");
   return value && value.length <= 300 && !/[\n\r\x00-\x08]/.test(value) ? value : null;
 }
+
+export const notebookFontSizes = ["12px", "14px", "16px", "18px", "20px", "24px", "28px", "32px"] as const;
+export const notebookFontFamilies = ["Sans serif", "Serif", "Monospace"] as const;
+export function notebookFontSize(input: unknown) {
+  return notebookFontSizes.find(value => value === input) ?? null;
+}
+export function notebookFontFamily(input: unknown) {
+  return notebookFontFamilies.find(value => value === input) ?? null;
+}
+export function notebookToggleTitle(input: unknown) {
+  return typeof input === "string" ? input.replace(/\s+/g, " ").trim().slice(0, 120) || "Details" : "Details";
+}
+
+/** Reopen any collapsed ancestors before an outside control jumps to a heading. */
+export function revealNotebookToggleAncestors(target: Element) {
+  for (let ancestor = target.parentElement; ancestor; ancestor = ancestor.parentElement) {
+    if (!ancestor.hasAttribute("data-notebook-toggle")) continue;
+    ancestor.querySelector<HTMLButtonElement>(':scope > [contenteditable="false"] > button[aria-expanded="false"]')?.click();
+  }
+}

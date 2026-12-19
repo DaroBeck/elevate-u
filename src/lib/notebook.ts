@@ -1,10 +1,11 @@
+import { sanitizeNotebookRecall, type NotebookRecallCard } from "./notebookRecall";
 import type { JSONContent } from "@tiptap/core";
 import { sanitizeNotebookInk, type NotebookInkStroke } from "./notebookInk";
 
 export const NOTEBOOK_VERSION = 1 as const;
 export const NOTEBOOK_LIMITS = {
   notebooks: 80, sections: 500, notes: 1200, title: 160, tags: 16,
-  tagLength: 40, links: 100, noteText: 100_000, noteNodes: 12_000, depth: 32, versions: 8,
+  tagLength: 40, links: 100, noteText: 100_000, noteNodes: 12_000, depth: 32, versions: 8, pageDepth: 12,
 } as const;
 
 export interface Notebook {
@@ -21,6 +22,8 @@ export interface NotebookNoteVersion {
 }
 export interface NotebookNote extends Notebook {
   sectionId: string;
+  parentId?: string;
+  archivedWith?: string;
   content: JSONContent;
   tags: string[];
   favorite: boolean;
@@ -29,6 +32,8 @@ export interface NotebookNote extends Notebook {
   resource?: NotebookResource;
   versions?: NotebookNoteVersion[];
   ink?: NotebookInkStroke[];
+  recall?: NotebookRecallCard[];
+  dailyDate?: string;
 }
 export interface NotebookState {
   version: typeof NOTEBOOK_VERSION;
@@ -38,7 +43,7 @@ export interface NotebookState {
 }
 export interface NotebookSearchOptions {
   notebookId?: string; sectionId?: string; includeTrash?: boolean;
-  onlyTrash?: boolean; favorite?: boolean; tag?: string;
+  onlyTrash?: boolean; favorite?: boolean; tag?: string; parentId?: string | null;
 }
 
 const idPattern = /^[a-zA-Z0-9_-]{1,100}$/;
@@ -46,6 +51,11 @@ export const isNotebookId = (input: unknown): input is string => typeof input ==
 export const notebookNewId = (): string => globalThis.crypto.randomUUID();
 const cleanTitle = (title: string, fallback: string) => title.trim().replace(/\s+/g, " ").slice(0, NOTEBOOK_LIMITS.title) || fallback;
 const date = (now: number) => Number.isSafeInteger(now) && now >= 0 ? now : Date.now();
+export function isNotebookDay(value:unknown):value is string {
+  if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const day=new Date(value+"T12:00:00Z");
+  return Number.isFinite(day.getTime())&&day.toISOString().slice(0,10)===value;
+}
 export const notebookBlankContent = (): JSONContent => ({ type: "doc", content: [{ type: "paragraph" }] });
 export const emptyNotebookState = (): NotebookState => ({ version: NOTEBOOK_VERSION, notebooks: [], sections: [], notes: [] });
 export function initialNotebookState(): NotebookState {
@@ -85,6 +95,77 @@ export function createNotebookNote(state: NotebookState, sectionId: string, titl
   return addResult({ ...state, notes: [...state.notes, record] }, id);
 }
 
+export function notebookParentChain(state: NotebookState, id: string): NotebookNote[] {
+  const byId = new Map(state.notes.map(note => [note.id, note]));
+  const chain: NotebookNote[] = [];
+  const seen = new Set([id]);
+  let parent = byId.get(id)?.parentId;
+  while (parent && !seen.has(parent)) {
+    seen.add(parent);
+    const note = byId.get(parent);
+    if (!note) break;
+    chain.unshift(note);
+    parent = note.parentId;
+  }
+  return chain;
+}
+export function notebookSubpages(state: NotebookState, parentId: string, includeTrash = false) {
+  return state.notes.filter(note => note.parentId === parentId && (includeTrash || note.archivedAt === null));
+}
+export function createNotebookSubpage(state: NotebookState, parentId: string, title: string, resource?: NotebookResource, now = Date.now()) {
+  const parent = state.notes.find(note => note.id === parentId && note.archivedAt === null);
+  if (!parent || notebookParentChain(state, parent.id).length + 1 > NOTEBOOK_LIMITS.pageDepth) return addResult(state);
+  const result = createNotebookNote(state, parent.sectionId, title, resource, now);
+  if (!result.id) return result;
+  return addResult(reparentNotebookNote(result.state, result.id, parentId, now), result.id);
+}
+
+// Includes individually trashed descendants so section changes never orphan their saved parent links.
+function pageSubtree(state: NotebookState, id: string) {
+  const children = new Map<string, NotebookNote[]>();
+  for (const note of state.notes) {
+    if (!note.parentId) continue;
+    const set = children.get(note.parentId) ?? [];
+    set.push(note);
+    children.set(note.parentId, set);
+  }
+  const ids = new Set([id]);
+  const queue: Array<[string, number]> = [[id, 0]];
+  let height = 0;
+  for (let i = 0; i < queue.length; i++) {
+    const [parentId, depth] = queue[i];
+    height = Math.max(height, depth);
+    for (const child of children.get(parentId) ?? []) {
+      if (ids.has(child.id)) continue;
+      ids.add(child.id); queue.push([child.id, depth + 1]);
+    }
+  }
+  return { ids, height };
+}
+function relocateNotebookNote(state: NotebookState, id: string, sectionId: string, parentId: string | undefined, now: number) {
+  const current = state.notes.find(note => note.id === id && note.archivedAt === null);
+  if (!current || !state.sections.some(section => section.id === sectionId) ||
+      (current.parentId === parentId && current.sectionId === sectionId)) return state;
+  const { ids, height } = pageSubtree(state, id);
+  if (parentId) {
+    if (ids.has(parentId)) return state;
+    const parent = state.notes.find(note => note.id === parentId && note.sectionId === sectionId && note.archivedAt === null);
+    if (!parent || notebookParentChain(state, parentId).length + 1 + height > NOTEBOOK_LIMITS.pageDepth) return state;
+  }
+  return { ...state, notes: state.notes.map(note => {
+    if (!ids.has(note.id)) return note;
+    const updated = { ...note, sectionId, updatedAt: date(now) };
+    if (note.id === id) {
+      if (parentId) updated.parentId = parentId;
+      else delete updated.parentId;
+    }
+    return updated;
+  }) };
+}
+export function reparentNotebookNote(state: NotebookState, id: string, parentId?: string, now = Date.now()) {
+  const target = state.notes.find(note => note.id === (parentId ?? id));
+  return target ? relocateNotebookNote(state, id, target.sectionId, parentId, now) : state;
+}
 export function renameNotebook(state: NotebookState, id: string, title: string, now = Date.now()) {
   return { ...state, notebooks: state.notebooks.map(item => item.id === id ? { ...item, title: cleanTitle(title, "Untitled notebook"), updatedAt: date(now) } : item) };
 }
@@ -106,8 +187,11 @@ function normalizeTags(tags: readonly string[]): string[] {
   }
   return result;
 }
-export type NotebookNotePatch = Partial<Pick<NotebookNote, "sectionId" | "title" | "content" | "favorite" | "links" | "tags" | "ink">> & { resource?: NotebookResource | null };
+export type NotebookNotePatch = Partial<Pick<NotebookNote, "sectionId" | "title" | "content" | "favorite" | "links" | "tags" | "ink" | "recall" | "dailyDate">> & { resource?: NotebookResource | null };
 export function updateNotebookNote(state: NotebookState, id: string, patch: NotebookNotePatch, now = Date.now()) {
+  if (patch.sectionId && state.notes.some(note => note.id === id && note.sectionId !== patch.sectionId)) {
+    state = relocateNotebookNote(state, id, patch.sectionId, undefined, now);
+  }
   const index = state.notes.findIndex(item => item.id === id);
   if (index < 0) return state;
   const current = state.notes[index];
@@ -115,9 +199,10 @@ export function updateNotebookNote(state: NotebookState, id: string, patch: Note
   const next = { ...current, updatedAt: date(now) };
   if (typeof patch.title === "string") next.title = cleanTitle(patch.title, "Untitled page");
   if (typeof patch.favorite === "boolean") next.favorite = patch.favorite;
-  if (patch.sectionId && state.sections.some(item => item.id === patch.sectionId)) next.sectionId = patch.sectionId;
   if (patch.tags) next.tags = normalizeTags(patch.tags);
   if (patch.ink !== undefined) next.ink = sanitizeNotebookInk(patch.ink);
+  if (patch.recall !== undefined) next.recall = sanitizeNotebookRecall(patch.recall);
+  if (isNotebookDay(patch.dailyDate)) next.dailyDate = patch.dailyDate;
   if (patch.links) next.links = [...new Set(patch.links.filter(link => link !== id && state.notes.some(x => x.id === link && x.archivedAt === null)))].slice(0, NOTEBOOK_LIMITS.links);
   if (patch.content) {
     const safe = sanitizeNotebookContent(patch.content);
@@ -131,23 +216,53 @@ export function updateNotebookNote(state: NotebookState, id: string, patch: Note
   return { ...state, notes: state.notes.map((item, i) => i === index ? next : item) };
 }
 export function moveNotebookNote(state: NotebookState, id: string, sectionId: string, now = Date.now()) {
-  return updateNotebookNote(state, id, { sectionId }, now);
+  return relocateNotebookNote(state, id, sectionId, undefined, now);
 }
 export function duplicateNotebookNote(state: NotebookState, id: string, now = Date.now()) {
   const source = state.notes.find(item => item.id === id && item.archivedAt === null);
   if (!source) return addResult(state);
   const next = createNotebookNote(state, source.sectionId, `${source.title.slice(0, NOTEBOOK_LIMITS.title - 7)} (copy)`, source.resource, now);
-  return next.id ? addResult(updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink }, now), next.id) : next;
+  if (!next.id) return next;
+  const copied = updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink, recall: source.recall?.map(card=>({id:notebookNewId(),prompt:card.prompt,answer:card.answer,createdAt:now,dueAt:now,step:0,attempts:0})) }, now);
+  return addResult(source.parentId ? reparentNotebookNote(copied, next.id, source.parentId, now) : copied, next.id);
 }
 export function trashNotebookNote(state: NotebookState, id: string, now = Date.now()) {
-  return { ...state, notes: state.notes.map(item => item.id === id && item.archivedAt === null ? { ...item, archivedAt: date(now), updatedAt: date(now) } : item) };
+  const current = state.notes.find(note => note.id === id && note.archivedAt === null);
+  if (!current) return state;
+  const { ids } = pageSubtree(state, id);
+  return { ...state, notes: state.notes.map(item => item.archivedAt === null && ids.has(item.id)
+    ? { ...item, archivedAt: date(now), updatedAt: date(now), ...(item.id !== id && { archivedWith: id }) } : item) };
 }
 export function restoreNotebookNote(state: NotebookState, id: string, now = Date.now()) {
-  return { ...state, notes: state.notes.map(item => item.id === id && item.archivedAt !== null ? { ...item, archivedAt: null, updatedAt: date(now) } : item) };
+  const current = state.notes.find(note => note.id === id && note.archivedAt !== null);
+  if (!current) return state;
+  const { ids } = pageSubtree(state, id);
+  const marker = current.archivedWith ?? current.id;
+  const activeParent = notebookParentChain(state, id).filter(note => note.archivedAt === null).at(-1)?.id;
+  return { ...state, notes: state.notes.map(item => {
+    if (item.id !== id && (!ids.has(item.id) || item.archivedWith !== marker)) return item;
+    const restored = { ...item, archivedAt: null, updatedAt: date(now) };
+    delete restored.archivedWith;
+    if (item.id === id) {
+      if (activeParent) restored.parentId = activeParent;
+      else delete restored.parentId;
+    }
+    return restored;
+  }) };
 }
 export function deleteNotebookNote(state: NotebookState, id: string) {
-  if (!state.notes.some(item => item.id === id && item.archivedAt !== null)) return state;
-  return { ...state, notes: state.notes.filter(item => item.id !== id).map(item => item.links.includes(id) ? { ...item, links: item.links.filter(link => link !== id) } : item) };
+  const current = state.notes.find(note => note.id === id && note.archivedAt !== null);
+  if (!current) return state;
+  return { ...state, notes: state.notes.filter(item => item.id !== id).map(item => {
+    if (!item.links.includes(id) && item.parentId !== id && item.archivedWith !== id) return item;
+    const updated = { ...item, links: item.links.filter(link => link !== id) };
+    if (item.parentId === id) {
+      if (current.parentId) updated.parentId = current.parentId;
+      else delete updated.parentId;
+    }
+    if (item.archivedWith === id) delete updated.archivedWith;
+    return updated;
+  }) };
 }
 export function checkpointNotebookNote(state: NotebookState, id: string, now = Date.now()) {
   return { ...state, notes: state.notes.map(item => {
@@ -168,6 +283,8 @@ const normalizeSearch = (input: string) => input.normalize("NFD").replace(/\p{Di
 export function notebookContentText(content: JSONContent): string {
   if (content.type === "text") return content.text ?? "";
   if (content.type === "notebookMath") return String(content.attrs?.formula ?? "");
+  if (content.type === "hardBreak") return " ";
+  if (content.type === "notebookToggle") return String(content.attrs?.title ?? "") + " " + (content.content ?? []).map(notebookContentText).join(" ");
   const separator = ["paragraph", "heading", "codeBlock"].includes(content.type ?? "") ? "" : " ";
   return (content.content ?? []).map(notebookContentText).join(separator);
 }
@@ -175,11 +292,19 @@ export function searchNotebookNotes(state: NotebookState, query: string, options
   const sections = new Map(state.sections.map(section => [section.id, section]));
   const notebooks = new Map(state.notebooks.map(notebook => [notebook.id, notebook]));
   const needle = normalizeSearch(query).trim().slice(0, 300);
-  const terms = needle.split(/\s+/).filter(Boolean).slice(0, 20);
+  const tokens = needle.match(/"[^"]+"|\S+/g)?.slice(0, 20) ?? [];
+  const operators = new Set(tokens.filter(term => ["is:favorite", "is:favourite", "has:resource", "has:ink", "has:subpages", "in:trash"].includes(term)));
+  const terms = tokens.filter(term => !operators.has(term)).map(term => term.replace(/^"|"$/g, ""));
+  const activeParents = operators.has("has:subpages") ? new Set(state.notes.filter(note => note.archivedAt === null && note.parentId).map(note => note.parentId)) : undefined;
   const tag = options.tag ? normalizeSearch(options.tag.replace(/^#/, "").trim()) : "";
   const result: { note: NotebookNote; score: number }[] = [];
   for (const note of state.notes) {
-    if (options.onlyTrash ? note.archivedAt === null : !options.includeTrash && note.archivedAt !== null) continue;
+    if (options.onlyTrash || operators.has("in:trash") ? note.archivedAt === null : !options.includeTrash && note.archivedAt !== null) continue;
+    if ((operators.has("is:favorite") || operators.has("is:favourite")) && !note.favorite) continue;
+    if (operators.has("has:resource") && !note.resource) continue;
+    if (operators.has("has:ink") && !note.ink?.length) continue;
+    if (activeParents && !activeParents.has(note.id)) continue;
+    if (options.parentId !== undefined && (note.parentId ?? null) !== options.parentId) continue;
     if (options.favorite !== undefined && note.favorite !== options.favorite) continue;
     const section = sections.get(note.sectionId);
     if (options.sectionId && note.sectionId !== options.sectionId) continue;
@@ -236,14 +361,20 @@ function isRecord(input: unknown): input is Record<string, unknown> {
   return typeof input === "object" && input !== null && !Array.isArray(input);
 }
 export function safeNotebookHref(input: unknown): string | undefined {
-  if (typeof input !== "string" || input.length > 4096 || /[\u0000-\u0020\u007f\\]/.test(input)) return;
-  if (!input.startsWith("/") && !input.startsWith("https://") && !input.startsWith("http://")) return;
-  if (input.startsWith("//")) return;
+  if (typeof input !== "string") return;
+  const value = input.trim();
+  if (!value || value.length > 4096 || /[\u0000-\u0020\u007f\\]/.test(value) ||
+    /%(?:0[0-9a-f]|1[0-9a-f]|7f)/i.test(value) || value.startsWith("//")) return;
+  if (value.startsWith("/")) return value;
   try {
-    const parsed = new URL(input, "https://example.invalid");
-    if (parsed.username || parsed.password || !["https:", "http:"].includes(parsed.protocol)) return;
-    return input;
+    const parsed = new URL(value);
+    if (parsed.protocol === "mailto:" && /^[^@?/#]+@[^@?/#]+$/.test(parsed.pathname) && !parsed.search && !parsed.hash) return parsed.href;
+    if (!/^https?:\/\//i.test(value) || parsed.username || parsed.password) return;
+    return parsed.href;
   } catch { return; }
+}
+function isNotebookPdf(href: string) {
+  return /\.pdf$/i.test(new URL(href, "https://example.invalid").pathname);
 }
 export function validNotebookResource(input: unknown): NotebookResource | undefined {
   if (!isRecord(input) || typeof input.title !== "string") return;
@@ -253,13 +384,13 @@ export function validNotebookResource(input: unknown): NotebookResource | undefi
 const nodeTypes = new Set([
   "doc", "paragraph", "heading", "blockquote", "bulletList", "orderedList", "listItem", "codeBlock",
   "horizontalRule", "hardBreak", "text", "taskList", "taskItem", "table", "tableRow", "tableCell", "tableHeader",
-  "inlineMath", "blockMath", "notebookCallout", "notebookMath",
+  "inlineMath", "blockMath", "notebookCallout", "notebookMath", "notebookToggle",
 ]);
 const blockTypes = new Set([
   "paragraph", "heading", "blockquote", "bulletList", "orderedList", "codeBlock",
-  "horizontalRule", "taskList", "table", "notebookCallout", "blockMath",
+  "horizontalRule", "taskList", "table", "notebookCallout", "notebookToggle", "blockMath",
 ]);
-const inlineTypes = new Set(["text", "hardBreak", "notebookMath", "inlineMath"]);
+const inlineTypes = new Set(["text", "hardBreak", "notebookMath"]);
 function validNotebookChildren(type: string, children: JSONContent[]) {
   const only = (types: ReadonlySet<string>) => children.every(node => node.type && types.has(node.type));
   if (type === "paragraph" || type === "heading") return only(inlineTypes);
@@ -269,7 +400,7 @@ function validNotebookChildren(type: string, children: JSONContent[]) {
   if (type === "listItem" || type === "taskItem") return children[0]?.type === "paragraph" && only(blockTypes);
   if (type === "table") return children.length > 0 && children.every(node => node.type === "tableRow");
   if (type === "tableRow") return children.length > 0 && children.every(node => node.type === "tableCell" || node.type === "tableHeader");
-  if (type === "doc" || type === "blockquote" || type === "notebookCallout" || type === "tableCell" || type === "tableHeader") {
+  if (type === "doc" || type === "blockquote" || type === "notebookCallout" || type === "notebookToggle" || type === "tableCell" || type === "tableHeader") {
     return (type === "doc" || children.length > 0) && only(blockTypes);
   }
   return children.length === 0;
@@ -292,6 +423,7 @@ function nodeAttrs(type: string, attrs: Record<string, unknown>): Record<string,
   if ((type === "heading" || type === "paragraph") && typeof attrs.textAlign === "string" && ["left", "center", "right", "justify"].includes(attrs.textAlign)) normalized.textAlign = attrs.textAlign;
   if (type === "inlineMath" || type === "blockMath") normalized.latex = shortString(attrs.latex, 2000) ?? "";
   if (type === "notebookCallout") normalized.tone = ["info", "tip", "question"].includes(String(attrs.tone)) ? attrs.tone : "info";
+  if (type === "notebookToggle") normalized.title = cleanTitle(shortString(attrs.title, 120) ?? "", "Details");
   if (type === "notebookMath") normalized.formula = shortString(attrs.formula, 300) ?? "";
   return normalized;
 }
@@ -303,10 +435,16 @@ function sanitizeMarks(input: unknown): JSONContent["marks"] {
     const attrs = isRecord(item.attrs) ? item.attrs : {};
     if (item.type === "link") {
       const href = safeNotebookHref(attrs.href);
-      if (href) result.push({ type: item.type, attrs: { href, target: /\.pdf(?:[?#]|$)/i.test(href) ? "_blank" : null, rel: "noopener noreferrer", title: shortString(attrs.title, 200) ?? null } });
+      if (href) result.push({ type: item.type, attrs: { href, target: isNotebookPdf(href) ? "_blank" : null, rel: "noopener noreferrer", title: shortString(attrs.title, 200) ?? null } });
     } else if (item.type === "highlight" || item.type === "textStyle") {
       const safeColor = color(attrs.color);
-      result.push({ type: item.type, ...(safeColor ? { attrs: { color: safeColor } } : {}) });
+      const style: Record<string, string> = {};
+      if (safeColor) style.color = safeColor;
+      if (item.type === "textStyle") {
+        if (typeof attrs.fontFamily === "string" && ["Sans serif", "Serif", "Monospace"].includes(attrs.fontFamily)) style.fontFamily = attrs.fontFamily;
+        if (typeof attrs.fontSize === "string" && ["12px", "14px", "16px", "18px", "20px", "24px", "28px", "32px"].includes(attrs.fontSize)) style.fontSize = attrs.fontSize;
+      }
+      result.push({ type: item.type, ...(Object.keys(style).length ? { attrs: style } : {}) });
     } else result.push({ type: item.type });
   }
   return result.length ? result : undefined;
@@ -316,7 +454,13 @@ export function sanitizeNotebookContent(input: unknown): JSONContent | null {
   let usedNodes = 0, usedText = 0;
   const convert = (item: unknown, depth: number): JSONContent | null => {
     if (++usedNodes > NOTEBOOK_LIMITS.noteNodes || depth > NOTEBOOK_LIMITS.depth || !isRecord(item) || typeof item.type !== "string" || !nodeTypes.has(item.type) || depth > 0 && item.type === "doc") return null;
+    if (item.type === "inlineMath" || item.type === "blockMath") {
+      const attrs = isRecord(item.attrs) ? item.attrs : {};
+      const atom = { type: "notebookMath", attrs: { formula: shortString(attrs.latex, 300) ?? "" } };
+      return item.type === "blockMath" ? { type: "paragraph", content: [atom] } : atom;
+    }
     const result: JSONContent = { type: item.type };
+
     if (item.type === "text") {
       if (typeof item.text !== "string" || !item.text || (usedText += item.text.length) > NOTEBOOK_LIMITS.noteText) return null;
       result.text = item.text;
@@ -373,12 +517,17 @@ export function validateNotebookState(input: unknown): NotebookState | null {
       typeof raw.favorite !== "boolean" || (raw.archivedAt !== null && (typeof raw.archivedAt !== "number" || !validTime(raw.archivedAt))) ||
       !Array.isArray(raw.links) || raw.links.length > NOTEBOOK_LIMITS.links || !raw.links.every(isNotebookId) || !Array.isArray(raw.tags) ||
       raw.tags.length > NOTEBOOK_LIMITS.tags || !raw.tags.every(tag => typeof tag === "string" && tag.length <= NOTEBOOK_LIMITS.tagLength)) return null;
+    if ((raw.parentId !== undefined && !isNotebookId(raw.parentId)) || (raw.archivedWith !== undefined && !isNotebookId(raw.archivedWith))) return null;
     const content = sanitizeNotebookContent(raw.content);
     if (!content) return null;
     const item: NotebookNote = {
       ...base, sectionId: raw.sectionId, favorite: raw.favorite, archivedAt: raw.archivedAt, tags: normalizeTags(raw.tags), links: [...new Set(raw.links.filter(id => id !== base.id))], content,
     };
     if (raw.ink !== undefined) item.ink = sanitizeNotebookInk(raw.ink);
+    if (raw.recall !== undefined) item.recall = sanitizeNotebookRecall(raw.recall);
+    if (isNotebookDay(raw.dailyDate)) item.dailyDate = raw.dailyDate;
+    if (isNotebookId(raw.parentId)) item.parentId = raw.parentId;
+    if (isNotebookId(raw.archivedWith)) item.archivedWith = raw.archivedWith;
     noteIds.add(base.id);
     const resource = validNotebookResource(raw.resource);
     if (resource) item.resource = resource;
@@ -396,6 +545,22 @@ export function validateNotebookState(input: unknown): NotebookState | null {
       }
     }
     state.notes.push(item);
+  }
+  const byId = new Map(state.notes.map(note => [note.id, note]));
+  for (const item of state.notes) {
+    const visited = new Set([item.id]);
+    let cursor = item;
+    while (cursor.parentId) {
+      const parent = byId.get(cursor.parentId);
+      if (!parent || visited.has(parent.id) || visited.size > NOTEBOOK_LIMITS.pageDepth || parent.sectionId !== item.sectionId ||
+        (cursor.archivedAt === null && parent.archivedAt !== null)) return null;
+      visited.add(parent.id);
+      cursor = parent;
+    }
+    if (item.archivedWith) {
+      const root = byId.get(item.archivedWith);
+      if (item.archivedAt === null || !root || root.archivedAt === null || root.id === item.id || !visited.has(root.id)) return null;
+    }
   }
   return state;
 }

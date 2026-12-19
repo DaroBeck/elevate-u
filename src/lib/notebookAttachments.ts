@@ -1,0 +1,339 @@
+import { isNotebookPdfId, notebookPdfMarkLimits, readNotebookPdfMarkInput, readNotebookPdfMarks, type NotebookPdfMark, type NotebookPdfMarkInput } from "./notebookPdfMarks";
+
+export const notebookAttachmentTypes = {
+  "image/png": { extension: "png", name: "PNG" },
+  "image/jpeg": { extension: "jpg", name: "JPEG" },
+  "image/gif": { extension: "gif", name: "GIF" },
+  "image/webp": { extension: "webp", name: "WebP" },
+  "application/pdf": { extension: "pdf", name: "PDF" },
+} as const;
+export type NotebookAttachmentType = keyof typeof notebookAttachmentTypes;
+export const attachmentLimits = {
+  countPerPage: 12, bytesPerFile: 8 * 1024 * 1024, bytesPerPage: 24 * 1024 * 1024,
+  countPerScope: 300, bytesPerScope: 120 * 1024 * 1024,
+  maxRasterPixels: 24_000_000, maxRasterSide: 8192,
+  bundleBytes: 34 * 1024 * 1024,
+} as const;
+export type NotebookAttachmentFile = { name: string; caption: string; type: NotebookAttachmentType; size: number; blob: Blob; pdfMarks?: NotebookPdfMark[] };
+export type NotebookAttachment = NotebookAttachmentFile & { id: string; createdAt: number; updatedAt: number };
+
+const knownExtensions = /\.(?:png|jpe?g|gif|webp|pdf)$/i;
+const encode = (text: string) => new TextEncoder().encode(text);
+const asciiAt = (bytes: Uint8Array, text: string, offset = 0) => encode(text).every((n,index)=>bytes[offset+index]===n);
+const recognized = (mime: unknown): mime is NotebookAttachmentType =>
+  typeof mime === "string" && Object.prototype.hasOwnProperty.call(notebookAttachmentTypes, mime);
+
+export function safeAttachmentName(input: unknown, type: NotebookAttachmentType) {
+  const raw=typeof input==="string"?input.normalize("NFKC"):"";
+  const stem=raw.trim().replace(knownExtensions,"").replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,"")
+    .replace(/[<>:"/\\|?*]/g," ").replace(/\s+/g," ").replace(/^[. ]+|[. ]+$/g,"").slice(0,92).replace(/\.+$/g,"");
+  return (stem || "Attachment") + "." + notebookAttachmentTypes[type].extension;
+}
+export function safeAttachmentCaption(input: unknown) {
+  return typeof input==="string" ? input.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g," ").replace(/\s+/g," ").trim().slice(0,220) : "";
+}
+export function displayAttachmentSize(size:number) {
+  if(size>=1024*1024)return (size/(1024*1024)).toFixed(1)+" MB";
+  if(size>=1024)return Math.ceil(size/1024)+" KB";
+  return size+" B";
+}
+
+function validRaster(width:number, height:number) {
+  return Number.isInteger(width) && Number.isInteger(height) && width>0 && height>0 &&
+    width<=attachmentLimits.maxRasterSide && height<=attachmentLimits.maxRasterSide && width*height<=attachmentLimits.maxRasterPixels;
+}
+
+function jpegDimensions(b:Uint8Array) {
+  let i=2;
+  for(let segments=0;segments<4000&&i+3<b.length;segments+=1) {
+    if(b[i]!==255)return null;
+    while(b[i]===255)i+=1;
+    const marker=b[i++];
+    if(marker===0xda||marker===0xd9)return null;
+    if(marker===0xd8||marker===1||(marker>=0xd0&&marker<=0xd7))continue;
+    const length=b[i]*256+b[i+1];
+    if(!Number.isFinite(length)||length<2||i+length>b.length)return null;
+    if(marker>=0xc0&&marker<=0xcf&&marker!==0xc4&&marker!==0xc8&&marker!==0xcc) {
+      if(length<8)return null;
+      return [b[i+5]*256+b[i+6],b[i+3]*256+b[i+4]] as const;
+    }
+    i+=length;
+  }
+  return null;
+}
+function webpDimensions(b:Uint8Array) {
+  if(b.length<30)return null;
+  if(asciiAt(b,"VP8X",12))return [1+b[24]+b[25]*256+b[26]*65536,1+b[27]+b[28]*256+b[29]*65536] as const;
+  if(asciiAt(b,"VP8L",12)&&b[20]===0x2f)return [1+b[21]+(b[22]&0x3f)*256,1+(b[22]>>6)+(b[23]<<2)+((b[24]&0x0f)<<10)] as const;
+  if(asciiAt(b,"VP8 ",12)&&b[23]===0x9d&&b[24]===1&&b[25]===0x2a)return [(b[26]+b[27]*256)&0x3fff,(b[28]+b[29]*256)&0x3fff] as const;
+  return null;
+}
+
+export function inspectNotebookAttachment(bytes:Uint8Array):{type:NotebookAttachmentType; dimensions?:readonly[number,number]}|null {
+  const b=bytes;
+  if(b.length>=8&&asciiAt(b,"%PDF-")&&b[5]>=0x31&&b[5]<=0x32&&b[6]===0x2e&&b[7]>=0x30&&b[7]<=0x39)
+    return {type:"application/pdf"};
+  let dimensions:readonly[number,number]|null=null, type:NotebookAttachmentType|undefined;
+  if(b.length>=24&&[137,80,78,71,13,10,26,10].every((n,i)=>b[i]===n)&&asciiAt(b,"IHDR",12)) {
+    type="image/png";
+    const d=new DataView(b.buffer,b.byteOffset,b.byteLength);
+    dimensions=[d.getUint32(16),d.getUint32(20)];
+  }else if((asciiAt(b,"GIF87a")||asciiAt(b,"GIF89a"))&&b.length>=13) {
+    type="image/gif";dimensions=[b[6]+256*b[7],b[8]+256*b[9]];
+  }else if(asciiAt(b,"RIFF")&&asciiAt(b,"WEBP",8)) {
+    type="image/webp";dimensions=webpDimensions(b);
+  }else if(b[0]===255&&b[1]===216&&b[2]===255){
+    type="image/jpeg";dimensions=jpegDimensions(b);
+  }
+  if(type&&dimensions){
+    if(!validRaster(...dimensions))throw new Error("This image is too large to preview. Use an image under 24 megapixels.");
+    return {type,dimensions};
+  }
+  return null;
+}
+
+export async function prepareNotebookAttachment(blob:Blob,name:unknown,caption:unknown=""):Promise<NotebookAttachmentFile> {
+  if(!(blob instanceof Blob)||blob.size<1||blob.size>attachmentLimits.bytesPerFile)throw new Error("Each attachment must be between 1 byte and 8 MB.");
+  const isJpeg = blob.type==="image/jpeg" || blob.type==="image/jpg" || (typeof name==="string" && /\.jpe?g$/i.test(name));
+  // Most formats need only the fixed header; allow a full capped scan for JPEG
+  // EXIF and per-marker data that can place start-of-frame farther into the file.
+  let examined = new Uint8Array(await blob.slice(0,isJpeg?blob.size:64).arrayBuffer());
+  if(!isJpeg&&examined[0]===255&&examined[1]===216&&blob.size>64)examined=new Uint8Array(await blob.arrayBuffer());
+  const format=inspectNotebookAttachment(examined);
+  if(!format)throw new Error("Use a recognisable PNG, JPEG, GIF, WebP or PDF file.");
+  const mime=blob.type==="image/jpg"?"image/jpeg":blob.type;
+  if(mime&&mime!=="application/octet-stream"&&mime!==format.type)throw new Error("This file’s content doesn’t match its format.");
+  return {name:safeAttachmentName(name,format.type),caption:safeAttachmentCaption(caption),type:format.type,size:blob.size,blob:blob.slice(0,blob.size,format.type)};
+}
+
+type StoredRecord=NotebookAttachment&{scope:string; noteId:string};
+const databaseName="elevateu:my-notebook:attachments:v1", storeName="attachments";
+let opening:Promise<IDBDatabase>|undefined;
+
+function db() {
+  if(opening)return opening;
+  opening=new Promise<IDBDatabase>((resolve,reject)=>{
+    if(typeof indexedDB==="undefined"){reject(new Error("This browser doesn’t provide local attachment storage."));return;}
+    const req=indexedDB.open(databaseName,1);
+    req.onupgradeneeded=()=>{
+      const os=req.result.createObjectStore(storeName,{keyPath:["scope","noteId","id"]});
+      os.createIndex("page",["scope","noteId"]);
+      os.createIndex("scope","scope");
+    };
+    req.onsuccess=()=>{
+      const connection=req.result;
+      connection.onversionchange=()=>{connection.close();opening=undefined;};
+      resolve(connection);
+    };
+    req.onerror=()=>reject(new Error("Local attachment storage couldn’t open."));
+    req.onblocked=()=>reject(new Error("Close other ElevateU tabs and try opening attachments again."));
+  }).catch(error=>{opening=undefined;throw error;});
+  return opening;
+}
+function req<T>(request:IDBRequest<T>) {
+  return new Promise<T>((resolve,reject)=>{
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error??new Error("Attachment storage couldn’t finish."));
+  });
+}
+function done(transaction:IDBTransaction) {
+  const result=new Promise<void>((resolve,reject)=>{
+    transaction.oncomplete=()=>resolve();
+    transaction.onabort=()=>reject(transaction.error??new Error("The attachment change wasn’t saved."));
+    transaction.onerror=()=>reject(transaction.error??new Error("The attachment change wasn’t saved."));
+  });
+  // A request can reject before the transaction; attach a handler synchronously.
+  void result.catch(()=>undefined);
+  return result;
+}
+function scopePage(scope:string,noteId:string) {
+  if(typeof scope!=="string"||!scope||scope.length>200||typeof noteId!=="string"||!/^[a-zA-Z0-9_-]{1,128}$/.test(noteId))
+    throw new Error("This notebook page cannot store attachments.");
+  return [scope,noteId] as [string,string];
+}
+function getRows(os:IDBObjectStore,index:string,key:IDBValidKey) {
+  return req(os.index(index).getAll(IDBKeyRange.only(key))) as Promise<StoredRecord[]>;
+}
+function publicRecord(row:StoredRecord):NotebookAttachment {
+  const marks=row.type==="application/pdf"?readNotebookPdfMarks(row.pdfMarks):null;
+  return {id:row.id,name:row.name,caption:row.caption,type:row.type,size:row.size,blob:row.blob,createdAt:row.createdAt,updatedAt:row.updatedAt,...marks?.length&&{pdfMarks:marks}};
+}
+function handleDbError(error:unknown):never {
+  if(error instanceof DOMException && (error.name==="QuotaExceededError" || error.name==="NS_ERROR_DOM_QUOTA_REACHED"))
+    throw new Error("Your browser’s storage is full. Export or remove attachments to make space.");
+  throw error;
+}
+
+export async function listNotebookAttachments(scope:string,noteId:string) {
+  const key=scopePage(scope,noteId);
+  const connection=await db(), tx=connection.transaction(storeName,"readonly"), completed=done(tx);
+  const rows=await getRows(tx.objectStore(storeName),"page",key);
+  await completed;
+  return rows.sort((a,b)=>a.createdAt-b.createdAt).map(publicRecord);
+}
+
+export async function listNotebookAttachmentGroups(scope:string,noteIds:ReadonlySet<string>) {
+  scopePage(scope,"backup");
+  const connection=await db(), tx=connection.transaction(storeName,"readonly"), completed=done(tx);
+  const rows=await getRows(tx.objectStore(storeName),"scope",scope);
+  await completed;
+  const grouped=new Map<string,NotebookAttachment[]>();
+  for(const row of rows) {
+    if(!noteIds.has(row.noteId))continue;
+    const pages=grouped.get(row.noteId)??[];
+    pages.push(publicRecord(row));grouped.set(row.noteId,pages);
+  }
+  return grouped;
+}
+
+export async function addNotebookAttachments(scope:string,noteId:string,files:readonly NotebookAttachmentFile[]) {
+  scopePage(scope,noteId);
+  if(!files.length||files.length>attachmentLimits.countPerPage)throw new Error("Choose up to 12 attachments at a time.");
+  // The writer owns validation too: callers cannot bypass the byte policy by forging metadata.
+  const checked:NotebookAttachmentFile[]=[];
+  let total=0;
+  for(const file of files){
+    const prepared=await prepareNotebookAttachment(file.blob,file.name,file.caption);
+    total+=prepared.size;
+    if(total>attachmentLimits.bytesPerPage)throw new Error("Attachments can use at most 24 MB per page.");
+    const marks=readNotebookPdfMarks(file.pdfMarks);
+    if(marks===null||(marks.length&&prepared.type!=="application/pdf"))throw new Error("This file contains invalid PDF page marks.");
+    checked.push({...prepared,...marks.length&&{pdfMarks:marks}});
+  }
+  const connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
+  const os=tx.objectStore(storeName);
+  try {
+    const all=await getRows(os,"scope",scope), existing=all.filter(row=>row.noteId===noteId);
+    if(existing.length+checked.length>attachmentLimits.countPerPage)throw new Error("This page already has too many attachments (12 max).");
+    if(existing.reduce((n,x)=>n+x.size,0)+total>attachmentLimits.bytesPerPage)throw new Error("Attachments can use at most 24 MB per page.");
+    if(all.length+checked.length>attachmentLimits.countPerScope ||
+       all.reduce((n,x)=>n+x.size,0)+total>attachmentLimits.bytesPerScope)
+      throw new Error("Your notebook attachment storage is full. Export or remove attachments to make space.");
+    const now=Date.now();
+    const added:StoredRecord[]=checked.map(file=>({...file,scope,noteId,id:crypto.randomUUID(),createdAt:now,updatedAt:now}));
+    for(const row of added)os.add(row);
+    await completed;
+    return added.map(publicRecord);
+  }catch(error) {
+    try{tx.abort();}catch{/* already complete */}
+    handleDbError(error);
+  }
+}
+export async function updateNotebookAttachment(scope:string,noteId:string,id:string,name:unknown,caption:unknown) {
+  const prefix=scopePage(scope,noteId), connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
+  const os=tx.objectStore(storeName), row=await req(os.get([...prefix,id])) as StoredRecord|undefined;
+  if(!row){await completed;throw new Error("This attachment is no longer on the page.");}
+  row.name=safeAttachmentName(name,row.type);
+  row.caption=safeAttachmentCaption(caption);
+  row.updatedAt=Date.now();
+  os.put(row);
+  try{await completed;}catch(error){handleDbError(error);}
+  return publicRecord(row);
+}
+/** Update a local PDF's sidecar marks in the same scoped, atomic IndexedDB row. */
+async function changeNotebookAttachmentMarks(scope:string,noteId:string,attachmentId:string,mutate:(items:NotebookPdfMark[])=>NotebookPdfMark[]) {
+  const prefix=scopePage(scope,noteId);
+  if(!isNotebookPdfId(attachmentId))throw new Error("Invalid notebook attachment.");
+  const connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
+  const os=tx.objectStore(storeName);
+  try{
+    const row=await req(os.get([...prefix,attachmentId])) as StoredRecord|undefined;
+    if(!row||row.type!=="application/pdf")throw new Error("This PDF is no longer attached to the page.");
+    const previous=readNotebookPdfMarks(row.pdfMarks);
+    if(previous===null)throw new Error("The saved PDF marks couldn’t be read. They haven’t been overwritten.");
+    const next=readNotebookPdfMarks(mutate(previous));
+    if(next===null)throw new Error("This attachment has too many marks or contains an invalid mark.");
+    row.pdfMarks=next;
+    row.updatedAt=Date.now();
+    os.put(row);
+    await completed;
+    return next;
+  }catch(error){
+    try{tx.abort();}catch{/* Already finished */}
+    handleDbError(error);
+  }
+}
+
+export function saveNotebookAttachmentPdfMark(scope:string,noteId:string,attachmentId:string,input:NotebookPdfMarkInput,id?:string) {
+  const data=readNotebookPdfMarkInput(input);
+  if(!data||id!==undefined&&!isNotebookPdfId(id))throw new Error("Enter a valid PDF page mark.");
+  return changeNotebookAttachmentMarks(scope,noteId,attachmentId,items=>{
+    const now=Date.now();
+    if(id){
+      const current=items.find(item=>item.id===id);
+      if(!current)throw new Error("This PDF mark no longer exists.");
+      return items.map(item=>item.id===id?{...current,...data,region:data.region,updatedAt:Math.max(current.createdAt,now)}:item);
+    }
+    if(items.length===notebookPdfMarkLimits.count)throw new Error("This PDF already has 50 page marks. Remove one before adding another.");
+    return [...items,{...data,id:crypto.randomUUID(),createdAt:now,updatedAt:now}];
+  });
+}
+export function deleteNotebookAttachmentPdfMark(scope:string,noteId:string,attachmentId:string,id:string) {
+  if(!isNotebookPdfId(id))throw new Error("Invalid PDF page mark.");
+  return changeNotebookAttachmentMarks(scope,noteId,attachmentId,items=>items.filter(item=>item.id!==id));
+}
+
+export async function deleteNotebookAttachment(scope:string,noteId:string,id:string) {
+  const prefix=scopePage(scope,noteId), connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
+  tx.objectStore(storeName).delete([...prefix,id]);
+  await completed;
+}
+export async function deleteNotebookAttachments(scope:string,noteId:string) {
+  const prefix=scopePage(scope,noteId), connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
+  const os=tx.objectStore(storeName);
+  const keys=await req(os.index("page").getAllKeys(IDBKeyRange.only(prefix)));
+  for(const key of keys)os.delete(key);
+  await completed;
+}
+
+const bundleKind="elevateu.notebook.attachments";
+const b64=/^[A-Za-z0-9+/]*={0,2}$/;
+function encodeBase64(bytes:Uint8Array) {
+  let raw="";
+  for(let i=0;i<bytes.length;i+=0x6000)raw+=String.fromCharCode(...bytes.subarray(i,i+0x6000));
+  return btoa(raw);
+}
+export async function exportNotebookAttachmentPack(files:readonly NotebookAttachment[]) {
+  if(files.length>attachmentLimits.countPerPage||files.reduce((n,x)=>n+x.size,0)>attachmentLimits.bytesPerPage)throw new Error("Attachments exceed the export limit.");
+  const items=[];
+  for(const file of files)items.push({
+    name:file.name,caption:file.caption,type:file.type,size:file.size,
+    data:encodeBase64(new Uint8Array(await file.blob.arrayBuffer())),
+    ...file.type==="application/pdf"&&file.pdfMarks?.length&&{pdfMarks:file.pdfMarks},
+  });
+  return new Blob([JSON.stringify({kind:bundleKind,version:1,items})],{type:"application/json"});
+}
+export async function importNotebookAttachmentPack(file:Blob) {
+  if(file.size<1||file.size>attachmentLimits.bundleBytes)throw new Error("Choose an attachment pack under 34 MB.");
+  let raw: {kind?:unknown; version?:unknown; items?:unknown};
+  try{raw=JSON.parse(await file.text());}catch{throw new Error("This file is not an ElevateU attachment pack.");}
+  if(!raw||typeof raw!=="object"||raw.kind!==bundleKind||raw.version!==1||!Array.isArray(raw.items)||
+      !raw.items.length||raw.items.length>attachmentLimits.countPerPage)throw new Error("This file is not an ElevateU attachment pack.");
+  let size=0;
+  const files:NotebookAttachmentFile[]=[];
+  for(const entry of raw.items) {
+    if(!entry||typeof entry!=="object"||!recognized(entry.type)||!Number.isInteger(entry.size)||
+       entry.size<1||entry.size>attachmentLimits.bytesPerFile||typeof entry.data!=="string"||
+       entry.data.length!==Math.ceil(entry.size/3)*4||!b64.test(entry.data))throw new Error("This attachment pack contains an invalid file.");
+    size+=entry.size;
+    if(size>attachmentLimits.bytesPerPage)throw new Error("An attachment pack can contain at most 24 MB of files.");
+    const decoded=atob(entry.data);
+    if(decoded.length!==entry.size)throw new Error("This attachment pack contains an invalid file.");
+    const bytes=Uint8Array.from(decoded,c=>c.charCodeAt(0));
+    const prepared=await prepareNotebookAttachment(new Blob([bytes],{type:entry.type}),entry.name,entry.caption);
+    const marks=readNotebookPdfMarks(entry.pdfMarks);
+    if(marks===null||(marks.length&&prepared.type!=="application/pdf"))throw new Error("This attachment pack contains invalid PDF page marks.");
+    files.push({...prepared,...marks.length&&{pdfMarks:marks}});
+  }
+  return files;
+}
+
+/** Portable, whole-page file backup; intentionally excludes note text and account identifiers. */
+export async function exportNotebookAttachmentPackForPage(scope:string,noteId:string) {
+  return exportNotebookAttachmentPack(await listNotebookAttachments(scope,noteId));
+}
+
+/** Copy a pack to a page after validation. Existing attachments are left intact. */
+export async function importNotebookAttachmentPackForPage(scope:string,noteId:string,bundle:Blob) {
+  return addNotebookAttachments(scope,noteId,await importNotebookAttachmentPack(bundle));
+}
