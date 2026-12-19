@@ -35,3 +35,23 @@ test("the 1951 and 1953 originals retain 169 exact page anchors and attribution"
   }
   assert.deepEqual([papers,companions],[161,8]);
 });
+
+test("verified 1952 and 1954 scans host 159 paper anchors and eight companion anchors", () => {
+  let papers = 0, companions = 0;
+  for (const group of archiveDirectoryEntries().filter(g => g.id.startsWith("scottish-"))) {
+    for (const record of group.records) {
+      for (const item of getArchiveResourceEntry(group.id, record.subject)?.resources ?? []) {
+        const match = /^\/archive-documents\/nls\/(129599978|129599980)\.pdf#page=(\d+)$/.exec(item.href);
+        if (!match) continue;
+        assert.equal(item.attribution?.licenceLabel, "CC BY 4.0");
+        assert.ok(item.attribution?.source.endsWith("#page=" + match[2]));
+        assert.ok(Number(match[2]) >= 1 && Number(match[2]) <= (match[1] === "129599978" ? 203 : 235));
+        if (isArchiveQuestionPaper(item)) papers++; else companions++;
+      }
+    }
+  }
+  assert.deepEqual([papers,companions],[159,8]);
+  const maths = getArchiveResourceEntry("scottish-leaving-certificate", "mathematics");
+  assert.ok(maths?.resources.some(r => r.href === "/archive-documents/nls/129599978.pdf#page=28"));
+  assert.ok(maths?.resources.some(r => r.href === "/archive-documents/nls/129599980.pdf#page=31"));
+});
