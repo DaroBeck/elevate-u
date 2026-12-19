@@ -14,7 +14,7 @@ import { exportNotebookBackup, exportNotebookMarkdown, importNotebookMarkdown, m
 import { exportNotebookZip, importNotebookZip } from "@/lib/notebookArchive";
 import { notebookPdfNoteHref, readNotebookPdfNoteHref } from "@/lib/notebookPdfMarks";
 import { isNotebookId, notebookHref } from "@/lib/notebookContext";
-import { addStudyInboxTask } from "@/lib/studyInboxStorage";
+import { NotebookPlanReview } from "./NotebookPlanReview";
 import { appendNotebookPdfQuote, retargetCopiedPdfLinks, type NotebookPdfQuote } from "@/lib/notebookCitations";
 import { collectNotebookWorkspaceBundle, duplicateNotebookWorkspaceParts, notebookWorkspaceBundleLimit, notebookWorkspaceCanvasKey, readNotebookWorkspaceBundle, restoreNotebookWorkspaceParts } from "@/lib/notebookWorkspaceBundle";
 import { useNotebookSession } from "./useNotebookSession";
@@ -696,7 +696,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         {pageSurface==="database"&&!readerMode&&<NotebookDatabase key={scope+":"+note.id} scope={scope} noteId={note.id} subjects={subjects.map(s=>s.name)} notes={allActive} onOpenNote={id=>open(id,false,true)}/>}
         {pageSurface==="reader"&&<NotebookReader key={note.id+":"+scope} scope={scope} title={note.title} content={note.content}/>}
         {pageSurface==="recall"&&!readerMode&&<NotebookRecall key={note.id+":"+(recallDraft?.noteId===note.id?recallDraft.sequence:0)} cards={note.recall??[]} onChange={recall=>edit({recall},true)} sourceText={JSONContentToLines(note.content)} draftAnswer={recallDraft?.noteId===note.id?recallDraft.text:undefined} onClearDraft={()=>setRecallDraft(undefined)}/>}
-        {!readerMode&&<footer className={styles.pageFooter}><span>Edited {headingDate(note.updatedAt)}</span></footer>}
+        {!readerMode&&<footer className={styles.pageFooter}><NotebookPlanReview key={note.id} scope={scope} noteId={note.id}/><span>Edited {headingDate(note.updatedAt)}</span></footer>}
         </>:<div className={styles.emptyPage}><div className={styles.emblem}><NotebookPen size={28} aria-hidden="true"/></div><h3>{selected?"This page isn’t available":view==="trash"?"Nothing to restore":"A page for whatever you’re studying"}</h3><p>{selected?"It may be in a different browser or account. Choose a page from your notebooks.":view==="trash"?"Deleted pages will appear here.":"Start blank or use a template for a lesson, past paper or worked example."}</p>{view!=="trash"&&<div className={styles.topActions}><button type="button" className={styles.command} onClick={()=>newNote()}>New blank page</button><button type="button" className={styles.smallButton} onClick={()=>setTemplate(true)}>Browse templates</button><button type="button" className={styles.smallButton} onClick={openExample}>Try an example notebook</button></div>}</div>}
       </article>
       {!focus&&note&&!readerMode&&<aside className={styles.inspector} aria-label="Notebook page tools" data-open={showDetails}>
@@ -736,11 +736,6 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
           {!sourceDisabled&&source&&<button type="button" className={styles.smallButton} onClick={()=>edit({resource:source},true)}>Attach current resource</button>}
           <button type="button" className={styles.smallButton} onClick={async()=>{try{await navigator.clipboard.writeText(location.origin+notebookHref(note.id));setNotice("Copied a link for this browser. It doesn’t share the note.");}catch{setNotice("Select this page’s address in your browser to copy it.");}}}><Link2 size={14} aria-hidden="true"/> Copy local link</button>
           <button type="button" className={styles.smallButton} disabled={copyingPage} onClick={()=>void duplicateFullPage()}><Files size={14} aria-hidden="true"/> {copyingPage?"Copying page…":"Duplicate page and files"}</button>
-          <button type="button" className={styles.smallButton} onClick={()=>{
-            const subjectKey=note.resource?.href.split("?")[0].split("/").slice(0,4).join("/");
-            const result=addStudyInboxTask(scope,{title:"Review: "+note.title,sourceHref:notebookHref(note.id),...(subjectKey&&{subjectKey})});
-            setNotice(result.ok?"Added a review task to your Study Inbox.":result.message);
-          }}><FilePlus2 size={14} aria-hidden="true"/> Add review to Study Inbox</button>
           <button type="button" className={styles.smallButton} onClick={()=>makeFile(exportNotebookMarkdown(note,state),filename(note.title),"text/markdown;charset=utf-8")}><Download size={14} aria-hidden="true"/> Export Markdown</button>
           <button type="button" className={styles.smallButton} onClick={()=>window.print()}>Print this page</button>
           <button type="button" className={styles.smallButton} onClick={()=>{update(s=>trashNotebookNote(s,note.id),true);setView("trash");setNotice("Moved to the trash. You can restore it any time.");}}><Trash2 size={14} aria-hidden="true"/> Move to trash</button>

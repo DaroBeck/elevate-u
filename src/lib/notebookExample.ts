@@ -1,6 +1,7 @@
 import type { JSONContent } from "@tiptap/core";
 import { createNotebook, createNotebookNote, createNotebookSection, createNotebookSubpage, notebookWikiHref, updateNotebookNote, type NotebookState } from "./notebook";
 import { addNotebookRecall } from "./notebookRecall";
+import { withNotebookSource } from "./notebookSources";
 
 const paragraph=(...content:JSONContent[]):JSONContent=>({type:"paragraph",content});
 const text=(value:string):JSONContent=>({type:"text",text:value});
@@ -25,7 +26,11 @@ export function addNotebookExample(state:NotebookState,now=Date.now()){
   const review=createNotebookNote(diffusion.state,section.id,"Review before the test",undefined,now);
   if(!review.id)return {state};
   const recall=addNotebookRecall([],"How do you work out magnification?","Divide image size by actual size, using the same units.",now).cards;
-  let next=updateNotebookNote(review.state,start.id,{tags:["cells","example"],favorite:true,content:doc(
+  const sources=withNotebookSource(
+    withNotebookSource([],"/gcse/biology/aqa/question-bank","AQA Biology Question Bank"),
+    "/gcse/biology/aqa/past-papers","AQA Biology Past Papers",
+  );
+  let next=updateNotebookNote(review.state,start.id,{tags:["cells","example"],favorite:true,sources,content:doc(
     paragraph(text("This is an example you can edit. The links open real pages in this notebook.")),
     title("What I want to remember"),
     paragraph(text("Use "),noteLink(microscopes.id,"Microscopy"),text(" to practise magnification and "),noteLink(diffusion.id,"Diffusion"),text(" to explain movement down a concentration gradient.")),

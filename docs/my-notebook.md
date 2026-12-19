@@ -11,7 +11,7 @@ My Notebook lives at **My Desk → My Notebook**. Use a General shelf for anythi
 
 ## Using Notebook on its own
 
-Write rich notes and create subpages, tables and tasks. A page can have a Sketchpad, an Idea Canvas, a small database, attachments, and Study Cards. Use **Find a page**, **Find files**, or the **Note map** to get back to your work. **Review due cards** runs short rounds across pages or a particular shelf. The Help button lists the keyboard shortcuts.
+Write rich notes and create subpages, tables and tasks. A page can have a Sketchpad, an Idea Canvas, a small database, attachments, and Study Cards. Use **Find a page**, **Find files**, or the **Note map** to get back to your work. **Review due cards** runs short rounds across pages or a particular shelf. The Help button lists the keyboard shortcuts. Use **Plan a review** on a page to put a reminder in the Study Inbox or in a free slot on your ElevateU calendar. The plan stores a link, not the note text.
 
 ## Storage and downloads
 
