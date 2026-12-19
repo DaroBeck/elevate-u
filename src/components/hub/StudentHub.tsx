@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { ThemePicker } from "@/components/layout/ThemePicker";
 import dynamic from "next/dynamic";
-import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, FolderClosed, GraduationCap, LibraryBig, Layers, NotebookPen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, FolderClosed, GraduationCap, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
+import { useEffect, useId, useState } from "react";
 import { resumeForCourse } from "@/lib/exactStudyResume";
 import { addToDeskLabel, libraryHref, bookmarksHref } from "@/lib/deskNavigation";
 import { useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
@@ -46,6 +46,8 @@ import { useSubjectPaperProgress } from "./paperProgressStorage";
 import { DeskGradeBadges } from "./DeskGradeBadges";
 import { useHubActivity } from "./hubActivityStorage";
 import { dayAt, type PlannerEntry } from "@/lib/studyPlanner";
+import { useDeskSidebar } from "./useDeskSidebar";
+import "./desk-sidebar.css";
 
 const DailyChallenge=dynamic(()=>import("./DailyChallenge").then(m=>m.DailyChallenge));
 
@@ -209,6 +211,8 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
 export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyRoom }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyRoom?: string }) {
   const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
   const workspace = useStudy();
+  const { collapsed: sidebarCollapsed, toggle: toggleSidebar } = useDeskSidebar(userId);
+  const sidebarContentId = useId();
   const bookmarkCount = useSavedQuestionRefs().length;
   const syncStatus = useSyncStatus();
   const { display } = useHubDisplay(userId);
@@ -269,9 +273,18 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const max = Math.max(1800, ...stats.days.map(x => x.seconds));
   return <div className="student-hub elevate-desk mx-auto max-w-[88rem] px-3 py-4 sm:px-6 sm:py-7">
     <h1 className="sr-only">My Desk</h1>
-    <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)]">
-      <aside className="hub-card hub-sidebar min-w-0 px-2 py-3 lg:sticky lg:top-34 lg:p-3">
-        <p className="desk-sidebar-label px-2 pb-2 text-[11px] font-bold uppercase tracking-[.2em] text-secondary">My Desk</p>
+    <div className="desk-shell-layout grid min-w-0 items-start gap-4" data-sidebar-collapsed={sidebarCollapsed}>
+      <aside className="hub-card hub-sidebar min-w-0 px-2 py-3 lg:sticky lg:top-34 lg:p-3" aria-label="My Desk sidebar">
+        <div className="desk-sidebar-label desk-sidebar-heading text-[11px] font-bold uppercase tracking-[.2em] text-secondary">
+          {!sidebarCollapsed && <span>My Desk</span>}
+          <button type="button" className="desk-sidebar-toggle" onClick={toggleSidebar} aria-controls={sidebarContentId}
+            aria-expanded={!sidebarCollapsed} aria-label={sidebarCollapsed ? "Show My Desk sidebar" : "Hide My Desk sidebar"}
+            title={sidebarCollapsed ? "Show My Desk sidebar" : "Hide My Desk sidebar"}>
+            {sidebarCollapsed ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
+            {sidebarCollapsed && <span aria-hidden="true" className="lg:hidden">Show sidebar</span>}
+          </button>
+        </div>
+        <div id={sidebarContentId} hidden={sidebarCollapsed}>
         <div className="desk-mobile-rail">
           <nav aria-label="My Desk" className="desk-compact-nav">
             {sections.filter(([id])=>id==="today"||id==="plan"||id==="progress").map(([id,label,Icon])=>
@@ -305,6 +318,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
             </div>
           : <p className="mt-4 hidden border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary lg:block">{syncStatusText(syncStatus)}</p>
           : (syncStatus === "offline" || syncStatus === "unavailable") && <p className="mt-4 border-t border-[var(--surface-border)] px-2 pt-3 text-[11px] leading-relaxed text-secondary">{syncStatus === "offline" ? syncStatusText(syncStatus) : "Your account couldn’t be reached, so changes are saved on this browser for now."}</p>}
+        </div>
       </aside>
       <div className="min-w-0">
         {current !== "today" && <FocusTimer key={userId} userId={userId} compact />}

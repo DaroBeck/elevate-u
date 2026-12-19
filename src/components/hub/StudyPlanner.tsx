@@ -2,7 +2,8 @@
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
-import { Check, ChevronLeft, ChevronRight, Clock3, Download, ExternalLink, Plus, RefreshCw, Sparkles, Trash2 } from "lucide-react";
+import {useRouter} from "next/navigation";
+import { Check, ChevronLeft, ChevronRight, Clock3, Copy, Download, ExternalLink, Plus, RefreshCw, Sparkles, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import { busyWeekSlots } from "@/lib/hubWeek";
 import { slotsOverlap } from "@/lib/revisionGuide";
@@ -22,6 +23,10 @@ import {PlannerDialog,StudyCalendarGrid} from "./StudyCalendarGrid";
 import {PlanResourcePicker,type PlanStudyResource} from "./PlanResourcePicker";
 import {StudySubjectPicker} from "@/components/study/StudySubjectPicker";
 import type {StudySubject} from "@/lib/studyWorkspace";
+import {calendarClash,findOpenStudySlots,type CalendarStatus,type FreeSlot} from "@/lib/calendarEnhancements";
+import {useCalendarPreferences} from "./calendarPreferences";
+import {PlannerFind} from "./PlannerFind";
+import {PlanTemplatesPanel,SavePlanTemplate,usePlanTemplates} from "./PlanTemplates";
 
 const changed="elevateu:study-planner";
 const storageKey=(id:string)=>"elevateu:study-planner:v1:"+id;
@@ -99,7 +104,16 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   const autoReview=useSyncExternalStore(subscribe,readReview,()=>true);
   const entries=usePlannerEntries(userId);
   const [selected,setSelected]=useState(()=>initialDay ?? todayIso ?? dateKey(new Date()));
-  const [view,setView]=useState<CalendarView>(initialDay?"day":"week");
+  const router=useRouter();
+  const {preferences,save:savePreferences}=useCalendarPreferences(userId);
+  const [viewOverride,setViewOverride]=useState<CalendarView|undefined>(initialDay?"day":undefined);
+  const view=viewOverride??preferences.view;
+  const [statusFilter,setStatusFilter]=useState<CalendarStatus>("all");
+  const [findOpen,setFindOpen]=useState(false);
+  const [templatesOpen,setTemplatesOpen]=useState(false);
+  const templates=usePlanTemplates(userId);
+  const [slots,setSlots]=useState<FreeSlot[]>();
+  const [undo,setUndo]=useState<{before:PlannerEntry[];after:string;label:string}>();
   const [copyOpen,setCopyOpen]=useState(false);
   const [copyTarget,setCopyTarget]=useState("");
   const [settings,setSettings]=useState(false);
@@ -135,7 +149,11 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     catch{setNotice("Could not save that colour on this device.");}
   }
   function editSession(entry:PlannerEntry){
-    setDraft(entry);setError("");setRemove(null);setSubjectPicker(false);
+    setDraft(entry);setError("");setRemove(null);setSubjectPicker(false);setSlots(undefined);
+  }
+  function setView(next:CalendarView){
+    setViewOverride(next);
+    savePreferences({view:next});
   }
   const { due, next:nextReview }=openSpacedReviews(entries,today);
   useEffect(()=>{
@@ -146,7 +164,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     return ()=>cancelAnimationFrame(frame);
   },[entries,initialDay,selected]);
   function jumpToReview(entry:PlannerEntry) {
-    setView("day");setSelected(entry.date);editSession(entry);
+    setViewOverride("day");setSelected(entry.date);editSession(entry);
   }
   function changeAutoReview(enabled:boolean) {
     try {
@@ -166,11 +184,16 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
       ...(value?{title:value.label.slice(0,100)}:{})});
   }
   function update(patch:Partial<PlannerEntry>) {
+    if(patch.date!==undefined||patch.time!==undefined||patch.duration!==undefined)setSlots(undefined);
     setDraft(value=>value?{...value,...patch}:value);
   }
-  function persist(next:PlannerEntry[],message:string) {
+  function persist(next:PlannerEntry[],message:string,undoLabel?:string) {
     try {
-      localStorage.setItem(storageKey(userId),JSON.stringify(next));
+      const key=storageKey(userId);
+      const before=snapshot(key);
+      const after=JSON.stringify(next);
+      localStorage.setItem(key,after);
+      setUndo(undoLabel?{before,after,label:undoLabel}:undefined);
       window.dispatchEvent(new Event(changed));
       setNotice(message);
       setError("");
@@ -179,6 +202,47 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
       setError("Couldn’t save to this browser. Check that browser storage is allowed.");
       return false;
     }
+  }
+  function undoLast() {
+    if(!undo)return;
+    let raw:string|null;
+    try{raw=localStorage.getItem(storageKey(userId));}catch{setNotice("Could not read the calendar on this device.");return;}
+    if(raw!==undo.after){
+      setUndo(undefined);setNotice("The plan changed elsewhere. No changes were undone.");return;
+    }
+    persist(undo.before,"Undid "+undo.label+".");
+  }
+  function adjustOnGrid(entry:PlannerEntry,delta:Pick<PlannerEntry,"date"|"time"|"duration">) {
+    const existing=snapshot(storageKey(userId));
+    const current=existing.find(e=>e.id===entry.id);
+    if(!current||current.status==="done"||current.status==="skipped"){setNotice("Reopen the block before moving it on the grid.");return;}
+    if(current.date!==entry.date||current.time!==entry.time||current.duration!==entry.duration){setNotice("That block changed. Try again from the latest calendar.");return;}
+    const moved=current.date!==delta.date||current.time!==delta.time;
+    if(!moved&&current.duration===delta.duration)return;
+    const [change]=parsePlanner(JSON.stringify([{...current,...delta,originalDuration:current.originalDuration??current.duration,
+      ...(moved?{status:"moved",movedFrom:current.movedFrom??current.date}:{})}]));
+    if(!change||asMinutes(change.time)+change.duration>1440)return;
+    if(change.date!==current.date&&examDates.includes(change.date)){
+      setNotice("That’s an exam day. Choose a different day or use Edit block to schedule it intentionally.");return;
+    }
+    const days=[moveDay(change.date,-1),change.date];
+    const collision=calendarClash(change,[...usualConflicts(days),...existing.filter(e=>e.id!==change.id&&e.status!=="skipped")]);
+    if(collision){setNotice("That change would overlap "+collision.title+". Your block stayed where it was.");return;}
+    persist(existing.map(e=>e.id===change.id?change:e),moved?"Block moved.":"Block resized.",moved?"moving the block":"resizing the block");
+  }
+  function duplicateBlock(entry:PlannerEntry) {
+    const {title,time,duration,subjectKey,color,sourceHref,resourceKind,noReview}=entry;
+    editSession({id:crypto.randomUUID(),title,date:entry.date,time,duration,subjectKey,color,sourceHref,resourceKind,noReview});
+    setNotice("Duplicate ready to edit. The original is unchanged.");
+  }
+  function suggestTimes(entry:PlannerEntry){
+    const now=Date.now(), day=dateKey(new Date(now));
+    const from=entry.date<day?day:entry.date;
+    const days=seriesDays(from,7);
+    const routine=projectUsualWeek(timetable,[moveDay(from,-1),...days]);
+    setSlots(findOpenStudySlots({from,duration:entry.duration,now,availability:readPlanPreferences(userId).availability,
+      busy:[...snapshot(storageKey(userId)).filter(e=>e.id!==entry.id&&e.status!=="skipped"),...routine.filter(e=>e.kind!=="free").map(e=>({...e,time:e.start}))],
+      free:routine.filter(e=>e.kind==="free").map(e=>({...e,time:e.start})),examDays}));
   }
   function save(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -194,7 +258,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     }
     if(valid.planKey&&!previous&&(existing.some(entry=>entry.planKey===valid.planKey&&entry.status!=="skipped") || existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(entry,valid)))) {setError("This topic is already scheduled, or this slot overlaps another session.");return;}
     if(valid.planKey&&!previous&&(+new Date(valid.date+"T"+valid.time)<=Date.now()||coursePlanningRunway.some(exam=>exam.exam.date===valid.date))) {setError("Choose an upcoming day without a scheduled exam.");return;}
-    if(persist([...existing.filter(e=>e.id!==valid.id),valid],"Study session saved.")) {
+    if(persist([...existing.filter(e=>e.id!==valid.id),valid],"Study session saved.",!previous&&!valid.planKey?"adding the block":undefined)) {
       if(valid.planKey)clearUndatedTopic(userId,valid.planKey);
       setSelected(valid.date);
       closeDraft();
@@ -281,7 +345,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     const result=copyWeekPlan(selected,copyDate,snapshot(storageKey(userId)),usualConflicts(seriesDays(target,7)),examDates);
     if(!result.copied.length)return;
     const blocks=result.copied.map(block=>({...block,id:crypto.randomUUID()}));
-    if(persist([...snapshot(storageKey(userId)),...blocks],`${blocks.length} ${blocks.length===1?"block":"blocks"} copied to the week of ${format(target,{day:"numeric",month:"long"})}.`)){
+    if(persist([...snapshot(storageKey(userId)),...blocks],`${blocks.length} ${blocks.length===1?"block":"blocks"} copied to the week of ${format(target,{day:"numeric",month:"long"})}.`,"copying the week")){
       setCopyOpen(false);setSelected(target);setView("week");
     }
   }
@@ -295,7 +359,8 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     <StudyCalendarGrid date={selected} view={view} today={today} setDate={setSelected} setView={setView} entries={entries} subjects={savedSubjects}
       usual={routine} exams={runway} onCreate={(date,time,duration)=>{if(calendarTopic){editSession({id:crypto.randomUUID(),title:calendarTopic.unit.title.slice(0,100),date,time:time??"17:00",duration:duration??25,subjectKey:calendarTopic.request.course.path,planKey:coursePlanKey(calendarTopic.request,calendarTopic.unit),sourceHref:coursePlanLink(calendarTopic.request,calendarTopic.unit)});setCalendarTopic(undefined);}
         else newSession(date,time,duration);}}
-      onEdit={editSession} onUsual={eventId=>setUsualOpen({eventId})} onSettings={()=>setSettings(true)} onCopy={()=>{setCopyTarget(moveDay(monday(selected),7));setCopyOpen(true);}}
+      onEdit={editSession} onAdjust={adjustOnGrid} onFind={()=>setFindOpen(true)} onTemplates={()=>setTemplatesOpen(true)} onUndo={undo?undoLast:undefined}
+      preferences={preferences} statusFilter={statusFilter} onStatusFilter={setStatusFilter} onUsualVisibility={usual=>savePreferences({usual})} onUsual={eventId=>setUsualOpen({eventId})} onSettings={()=>setSettings(true)} onCopy={()=>{setCopyTarget(moveDay(monday(selected),7));setCopyOpen(true);}}
       subjectColors={colors} onSubjectColor={subjectColor} notice={notice} rotation={timetable.mode==="alternating"?usualWeekLetter(selected,timetable.anchor):undefined}
       headerExtra={calendarTopic?<div className="planner-notice flex flex-wrap items-center gap-2"><p>Pick a time for <strong>{calendarTopic.unit.title}</strong>.</p>
         <button type="button" className="planner-button" onClick={()=>scheduleTopic(calendarTopic.request,calendarTopic.unit)}>Choose time on {dateName}</button>
@@ -350,9 +415,29 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
       </div>
     </details>
 
+    {findOpen&&<PlannerDialog title="Find in your calendar" onClose={()=>setFindOpen(false)}>
+      <PlannerFind entries={entries} exams={runway} subjects={subjects} selected={selected} today={today}
+        onJump={day=>{setFindOpen(false);setSelected(day);setViewOverride("day");}}
+        onEdit={entry=>{setFindOpen(false);setSelected(entry.date);setViewOverride("day");editSession(entry);}}
+        onExam={()=>{setFindOpen(false);router.push("/hub?view=exams",{scroll:false});}}/>
+    </PlannerDialog>}
+    {templatesOpen&&<PlannerDialog title="Block templates" onClose={()=>setTemplatesOpen(false)}>
+      <PlanTemplatesPanel templates={templates.items} onUse={template=>{setTemplatesOpen(false);editSession({...template.block,id:crypto.randomUUID(),date:selected,time:template.block.time});}} onRemove={templates.remove}/>
+    </PlannerDialog>}
     {settings&&<PlannerDialog title="Planner settings" onClose={()=>{setSettings(false);setError("");}}>
       <div className="space-y-3">
         {onToggleBusy&&<button type="button" className={control} aria-pressed={busy} onClick={onToggleBusy}>Busy week {busy?"on":"off"}</button>}
+        <div className={frame+" grid gap-2 p-3"}>
+          <h4 className="font-semibold">Calendar display</h4>
+          <label className="flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" checked={preferences.compact} onChange={e=>savePreferences({compact:e.target.checked})}/>Compact hours</label>
+          <label className="flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" checked={preferences.weekdays} onChange={e=>savePreferences({weekdays:e.target.checked})}/>Weekdays only in Week view</label>
+          <label className="flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" checked={preferences.exams} onChange={e=>savePreferences({exams:e.target.checked})}/>Show exam dates</label>
+          <label className="flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" checked={preferences.usual} onChange={e=>savePreferences({usual:e.target.checked})}/>Show usual-week blocks</label>
+          <label className="block text-sm">Initially scroll to<select className={input+" mt-1"} value={preferences.startHour} onChange={e=>savePreferences({startHour:Number(e.target.value)})}>
+            {Array.from({length:21},(_,h)=><option key={h} value={h}>{String(h).padStart(2,"0")}:00</option>)}
+          </select></label>
+          <p className="text-xs text-secondary">While focused on the calendar: C to create, T for today, / to find. Display settings stay in this browser.</p>
+        </div>
         <div className={frame+" p-3"}>
           <h4 className="flex items-center gap-2 font-semibold"><RefreshCw size={15} aria-hidden/>Spaced review</h4>
           <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={autoReview} onChange={e=>changeAutoReview(e.target.checked)}/> Add reviews automatically</label>
@@ -389,6 +474,11 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
           <label className="min-w-0 space-y-1 text-sm font-medium">Start<input type="time" required className={input} value={draft.time} onChange={e=>update({time:e.target.value})}/></label>
           <label className="min-w-0 space-y-1 text-sm font-medium">Length (minutes)<input type="number" min={5} max={480} required className={input} value={draft.duration||""} onChange={e=>update({duration:e.target.valueAsNumber||0})}/></label>
         </div>
+        <div className="space-y-1">
+          <button type="button" className={control} onClick={()=>suggestTimes(draft)}><Sparkles size={15} aria-hidden/> Find a free time</button>
+          {slots&&<div aria-label="Available times" className="planner-slot-list">{slots.length?slots.map(slot=><button key={slot.date+slot.time} type="button" className="planner-button"
+            onClick={()=>{update({date:slot.date,time:slot.time});setSlots(undefined);}}>{format(slot.date,{weekday:"short",day:"numeric",month:"short"})} · {slot.time}{slot.preferred?" · Free period":""}</button>):<p className="text-xs text-secondary" role="status">No matching time in the next seven days. Try a shorter block or check your availability.</p>}</div>}
+        </div>
         <PlanResourcePicker coursePath={draft.subjectKey} value={selectedResource} onChange={chooseResource}/>
         {draft.sourceHref&&<Link href={draft.sourceHref} className="hub-link min-h-9 text-xs">Open {draft.resourceKind==="paper"?"past paper":draft.resourceKind==="cards"?"flashcards":"course topic"} <ExternalLink size={13} aria-hidden/></Link>}
         <label className="block space-y-1 text-sm font-medium">Block name<input required maxLength={100} className={input} value={draft.title} placeholder="e.g. Chemistry homework" onChange={e=>update({title:e.target.value})}/></label>
@@ -399,12 +489,13 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
         <label className="flex min-h-10 items-center gap-2 text-sm font-medium"><input type="checkbox" className="size-4 accent-accent" checked={!draft.noReview} onChange={e=>update({noReview:e.target.checked?undefined:true})}/> Add a follow-up review when I finish</label>
         {original&&<div className="space-y-2 border-t border-[var(--surface-border)] pt-2">
           <p className="text-xs text-secondary"><Clock3 className="mr-1 inline size-3" aria-hidden/>{original.status==="done"?"Done":original.status==="skipped"?"Skipped":original.status==="moved"?"Moved":"Planned"}{original.movedFrom&&" · moved from "+format(original.movedFrom,{day:"numeric",month:"short"})}</p>
-          {remove===original.id?<div className="flex flex-wrap gap-2"><p className="w-full text-sm">Delete this block?</p><button className={control} type="button" onClick={()=>{if(persist(snapshot(storageKey(userId)).filter(e=>e.id!==original.id),"Study block deleted."))closeDraft();}}>Delete block</button><button className={control} type="button" onClick={()=>setRemove(null)}>Keep block</button></div>:
+          {remove===original.id?<div className="flex flex-wrap gap-2"><p className="w-full text-sm">Delete this block?</p><button className={control} type="button" onClick={()=>{if(persist(snapshot(storageKey(userId)).filter(e=>e.id!==original.id),"Study block deleted.","deleting the block"))closeDraft();}}>Delete block</button><button className={control} type="button" onClick={()=>setRemove(null)}>Keep block</button></div>:
             <div className="flex flex-wrap gap-2">
               {original.status==="done"||original.status==="skipped"?<button className={control} type="button" onClick={()=>mark(original,original.movedFrom?"moved":"planned")}>Reopen</button>:<>
                 <button className={control} type="button" onClick={()=>mark(original,"done")}>Mark done</button>
                 {original.reviewStage!==undefined&&autoReview&&!original.noReview&&!original.reviewHandled&&<button className={control} type="button" onClick={()=>mark(original,"done",true)}>Needs practice</button>}
                 <button className={control} type="button" onClick={()=>mark(original,"skipped")}>Skip</button></>}
+              <button className={control} type="button" onClick={()=>duplicateBlock(original)}><Copy size={14} aria-hidden/>Duplicate</button>
               <button className={control} type="button" onClick={()=>setRemove(original.id)}><Trash2 size={14} aria-hidden/>Delete</button>
             </div>}
           {original.status!=="done"&&original.status!=="skipped"&&<details><summary className="cursor-pointer py-2 text-sm text-secondary">Export this block</summary>
@@ -413,6 +504,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
           </details>}
         </div>}
         {error&&<p role="alert" className="text-sm text-red-400">{error}</p>}
+        <SavePlanTemplate entry={draft} onSave={templates.save}/>
         <div className="flex flex-wrap justify-end gap-2 border-t border-[var(--surface-border)] pt-3">
           <button type="button" className="planner-button" onClick={closeDraft}>Cancel</button>
           <button type="submit" className={primary}>Save block</button>

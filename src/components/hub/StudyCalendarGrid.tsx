@@ -1,19 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import {CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock3, Copy, Plus, Settings, X} from "lucide-react";
+import {Bookmark, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock3, Copy, ListFilter, Plus, Search, Settings, Undo2, X} from "lucide-react";
 import {useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode} from "react";
 import type {PlanExam} from "@/lib/realisticPlan";
 import {timetableStart} from "@/lib/examTimetable";
 import {calendarDays,dayAt,type PlannerEntry,type PlannerSubject} from "@/lib/studyPlanner";
 import {asMinutes,atMinute,calendarViews,displayDays,layoutCalendarBlocks,moveCalendar,subjectCalendarColor,type CalendarBlock,type CalendarView,type PlannerColor} from "@/lib/plannerCalendar";
+import {matchesCalendarStatus,type CalendarStatus,type StudyCalendarPreferences} from "@/lib/calendarEnhancements";
+import {InteractiveStudyBlock} from "./InteractiveStudyBlock";
 import type {UsualWeekEvent} from "@/lib/usualWeek";
 import "./study-calendar.css";
 
 const weekdays=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const standard="planner-button";
-const HOUR=54;
-const CLOCK_HEIGHT=HOUR*24;
+type AdjustBlock=(entry:PlannerEntry,slot:Pick<PlannerEntry,"date"|"time"|"duration">)=>void;
 const hourTicks=Array.from({length:24},(_,i)=>i);
 function label(date:string,opts:Intl.DateTimeFormatOptions) {return new Intl.DateTimeFormat("en-GB",opts).format(dayAt(date));}
 const longDay=(date:string)=>label(date,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
@@ -27,7 +28,7 @@ function atPoint(e:PointerEvent<HTMLElement>) {
   return Math.min(1435,Math.max(0,Math.floor((e.clientY-bounds.top)*1440/bounds.height/5)*5));
 }
 
-function DayLane({day,blocks,nowMinute,onCreate,onEdit,onUsual}:{day:string;blocks:DisplayBlock[];nowMinute?:number;onCreate:(date:string,time?:string,duration?:number)=>void;onEdit:(entry:PlannerEntry)=>void;onUsual:(id:string)=>void}) {
+function DayLane({day,blocks,nowMinute,onCreate,onEdit,onUsual,onAdjust}:{day:string;blocks:DisplayBlock[];nowMinute?:number;onCreate:(date:string,time?:string,duration?:number)=>void;onEdit:(entry:PlannerEntry)=>void;onUsual:(id:string)=>void;onAdjust:AdjustBlock}) {
   const start=useRef<number|null>(null);
   const touched=useRef(false);
   const [selection,setSelection]=useState<{from:number;to:number}>();
@@ -51,33 +52,38 @@ function DayLane({day,blocks,nowMinute,onCreate,onEdit,onUsual}:{day:string;bloc
     const duration=Math.abs(first-last);
     onCreate(day,atMinute(earlier),Math.min(1440-earlier,duration>=10?duration:30));
   }
-  return <div className="planner-day-lane" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={()=>{start.current=null;setSelection(undefined);}}>
+  return <div className="planner-day-lane" data-planner-date={day} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={()=>{start.current=null;setSelection(undefined);}}>
     {selection&&<div className="planner-selection" aria-hidden="true" style={{top:selection.from/1440*100+"%",height:(selection.to-selection.from)/1440*100+"%"}}/>}
     {nowMinute!==undefined&&<div className="planner-now" aria-hidden="true" style={{top:nowMinute/1440*100+"%"}}/>}
     {layoutCalendarBlocks(blocks).map(({entry:b,lane,columns})=>{
       const clipped=Math.min(1440-asMinutes(b.time),b.duration);
       const name=(b.usual?b.usual.kind==="free"?"Free period: ":"Usual week: ":"")+b.title;
-      return <button type="button" key={b.id} id={b.entry?"plan-entry-"+b.entry.id:undefined} aria-label={name+", "+longDay(day)+", "+b.time+" to "+endTime(b.time,b.duration)}
-        title={name+" · "+b.time+"–"+endTime(b.time,b.duration)} data-color={b.color} data-state={b.entry?.status} data-usual={b.usual?.kind}
-        className="planner-block" style={{top:asMinutes(b.time)/1440*100+"%",height:clipped/1440*100+"%",left:`calc(${lane/columns*100}% + 2px)`,width:`calc(${100/columns}% - 4px)`}}
-        onClick={()=>{if(b.entry)onEdit(b.entry);else if(b.usual)onUsual(b.usual.templateId);}}>
-        <span className="planner-block-title">{b.title}</span>{clipped>=35&&<small>{b.time}–{endTime(b.time,b.duration)}</small>}{b.entry?.status==="done"&&clipped>=50&&<small>Done</small>}
-      </button>;
+      const blockLabel=name+", "+longDay(day)+", "+b.time+" to "+endTime(b.time,b.duration);
+      const title=name+" · "+b.time+"–"+endTime(b.time,b.duration);
+      const style={top:asMinutes(b.time)/1440*100+"%",height:clipped/1440*100+"%",left:`calc(${lane/columns*100}% + 2px)`,width:`calc(${100/columns}% - 4px)`};
+      const content=<><span className="planner-block-title">{b.title}</span>{clipped>=35&&<small>{b.time}–{endTime(b.time,b.duration)}</small>}{b.entry?.status==="done"&&clipped>=50&&<small>Done</small>}</>;
+      if(b.entry) return <InteractiveStudyBlock key={b.id} entry={b.entry} label={blockLabel} title={title} color={b.color} style={style}
+        onEdit={()=>onEdit(b.entry!)} onAdjust={onAdjust}>{content}</InteractiveStudyBlock>;
+      return <button type="button" key={b.id} aria-label={blockLabel} title={title} data-color={b.color} data-usual={b.usual?.kind}
+        className="planner-block" style={style} onClick={()=>{if(b.usual)onUsual(b.usual.templateId);}}>{content}</button>;
     })}
   </div>;
 }
 
-export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subjects,usual,exams,onCreate,onEdit,onUsual,onCopy,onSettings,settings,notice,subjectColors,onSubjectColor,headerExtra,rotation}:{
+export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subjects,usual,exams,onCreate,onEdit,onAdjust,onFind,onTemplates,onUndo,onUsual,onCopy,onSettings,settings,notice,subjectColors,onSubjectColor,headerExtra,rotation,preferences,statusFilter,onStatusFilter,onUsualVisibility}:{
   date:string;view:CalendarView;setDate:(date:string)=>void;setView:(view:CalendarView)=>void;today:string;
   entries:PlannerEntry[];subjects:PlannerSubject[];usual:UsualWeekEvent[];exams:readonly PlanExam[];
   onCreate:(date:string,time?:string,duration?:number)=>void;onEdit:(entry:PlannerEntry)=>void;
   onUsual:(id?:string)=>void;onCopy:()=>void;onSettings:()=>void;settings?:ReactNode;notice?:string;
+  onAdjust:AdjustBlock;onFind:()=>void;onTemplates:()=>void;onUndo?:()=>void;
+  preferences:StudyCalendarPreferences;statusFilter:CalendarStatus;onStatusFilter:(value:CalendarStatus)=>void;onUsualVisibility:(value:boolean)=>void;
   subjectColors:Record<string,PlannerColor>;onSubjectColor:(key:string,color:PlannerColor)=>void;headerExtra?:ReactNode;rotation?:"A"|"B";
 }) {
   const [hidden,setHidden]=useState<string[]>([]);
-  const [showUsual,setShowUsual]=useState(true);
+  const showUsual=preferences.usual;
+  const hourHeight=preferences.compact?38:54;
   const [clock,setClock]=useState<number>();
-  const dates=displayDays(view,date);
+  const dates=displayDays(view,date).slice(0,view==="week"&&preferences.weekdays?5:undefined);
   const month=date.slice(0,7);
   const monthDates=calendarDays(month);
   const dateSet=new Set(dates);
@@ -88,8 +94,11 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
   const range=view==="week"||view==="three";
   const title=range&&dates[0].slice(0,7)!==dates.at(-1)?.slice(0,7)?shortDay(dates[0])+" – "+shortDay(dates.at(-1)!)+" "+dates.at(-1)!.slice(0,4):
     label(date,view==="day"?{weekday:"short",day:"numeric",month:"long",year:"numeric"}:{month:"long",year:"numeric"});
-  const currentEntries=useMemo(()=>entries.filter(e=>!e.subjectKey||!hidden.includes(e.subjectKey)),[entries,hidden]);
-  const activeExams=exams.filter(entry=>dateSet.has(entry.exam.date));
+  const currentEntries=useMemo(()=>entries.filter(e=>(!e.subjectKey||!hidden.includes(e.subjectKey))&&matchesCalendarStatus(e,statusFilter)),[entries,hidden,statusFilter]);
+  const activeExams=preferences.exams?exams.filter(entry=>dateSet.has(entry.exam.date)):[];
+  const openBlocks=entries.filter(e=>week.includes(e.date)&&e.status!=="skipped");
+  const minutes=openBlocks.reduce((n,e)=>n+e.duration,0);
+  const done=openBlocks.filter(e=>e.status==="done").length;
   const examStart=(entry:PlanExam)=>timetableStart(entry);
   const shown=(day:string):DisplayBlock[]=>[
     ...currentEntries.filter(e=>e.date===day).map(entry=>({...entry,entry,color:entry.color??subjectColors[entry.subjectKey??""]??subjectCalendarColor(entry.subjectKey??"")})),
@@ -104,20 +113,26 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
   useEffect(()=>{
     const scroll=viewport.current;if(!scroll)return;
     // Open on the morning, but keep the early/late hours available by scrolling.
-    scroll.scrollTop=HOUR*6;
-  },[view]);
+    scroll.scrollTop=hourHeight*preferences.startHour;
+  },[view,hourHeight,preferences.startHour]);
   useEffect(()=>{
     const el=viewport.current;
     if(!el||el.scrollWidth<=el.clientWidth||view!=="week")return;
     const index=displayDays("week",date).indexOf(date);
-    if(index>=0)el.scrollLeft=Math.max(0,index*(el.scrollWidth-52)/7-el.clientWidth/2+88);
-  },[date,view]);
+    if(index>=0)el.scrollLeft=Math.max(0,Math.min(index,dates.length-1)*(el.scrollWidth-52)/dates.length-el.clientWidth/2+88);
+  },[date,view,dates.length]);
   function openDay(day:string){setDate(day);setView("day");}
   const displayTimes=(blocks:DisplayBlock[])=>blocks.sort((a,b)=>a.time.localeCompare(b.time));
-  return <section className="study-calendar" id="study-plan-calendar" tabIndex={-1} aria-label="Study calendar">
+  return <section className="study-calendar" id="study-plan-calendar" tabIndex={-1} aria-label="Study calendar" onKeyDown={e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||!(e.target instanceof HTMLElement)||e.target.closest("input,select,textarea,[contenteditable=true]"))return;
+    if(e.key.toLowerCase()==="c"){e.preventDefault();onCreate(date);}
+    if(e.key.toLowerCase()==="t"){e.preventDefault();setDate(today);}
+    if(e.key==="/"){e.preventDefault();onFind();}
+  }}>
     <aside className="planner-rail" aria-label="Calendar sidebar">
       <div className="planner-quick">
-        <button type="button" className="planner-create" onClick={()=>onCreate(date)}><Plus size={19} aria-hidden />Create</button>
+        <button type="button" className="planner-create" aria-keyshortcuts="C" onClick={()=>onCreate(date)}><Plus size={19} aria-hidden />Create</button>
+        <button type="button" className="planner-button planner-templates-button" onClick={onTemplates}><Bookmark size={16} aria-hidden/>Templates</button>
         <button type="button" className="planner-usual-button" onClick={()=>onUsual()}><Clock3 size={17} aria-hidden/><span><strong>My usual week</strong><small>Lessons, clubs and free periods</small></span></button>
       </div>
       <details ref={mini} className="planner-mini" open>
@@ -146,16 +161,19 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
           </div>;
         })}{!subjects.length&&<small>Save subjects to colour and filter your plan.</small>}</div>
       </details>
+      <p className="planner-grid-hint">Drag a block to move it. Pull its lower edge to change the length.</p>
     </aside>
     <div className="planner-main">
       <header className="planner-toolbar">
         <div className="planner-toolbar-day">
-          <button className={standard} type="button" onClick={()=>setDate(today)}>Today</button>
+          <button className={standard} type="button" aria-keyshortcuts="T" onClick={()=>setDate(today)}>Today</button>
           <button className="planner-icon" type="button" aria-label={"Previous "+calendarViews[view].toLowerCase()} onClick={()=>setDate(moveCalendar(view,date,-1))}><ChevronLeft size={18} aria-hidden/></button>
           <button className="planner-icon" type="button" aria-label={"Next "+calendarViews[view].toLowerCase()} onClick={()=>setDate(moveCalendar(view,date,1))}><ChevronRight size={18} aria-hidden/></button>
           <h2 aria-live="polite">{title}</h2>{rotation&&<small className="text-xs text-secondary">Week {rotation}</small>}
         </div>
         <div className="planner-toolbar-controls">
+          <button type="button" className="planner-icon" title="Find a block or jump to a date" aria-label="Find in your calendar" aria-keyshortcuts="/" onClick={onFind}><Search size={19} aria-hidden/></button>
+          {onUndo&&<button type="button" className="planner-icon" title="Undo last calendar change" aria-label="Undo last calendar change" onClick={onUndo}><Undo2 size={19} aria-hidden/></button>}
           <button type="button" className="planner-icon" aria-label="Planner settings" onClick={onSettings}><Settings size={18} aria-hidden/></button>
           <button type="button" className={standard} onClick={onCopy}><Copy size={15} aria-hidden/> Copy week</button>
           <select className="planner-button" value={view} aria-label="Calendar view" onChange={e=>setView(e.target.value as CalendarView)}>
@@ -165,9 +183,15 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
       </header>
       {settings}
       {headerExtra}
+      <div className="planner-context-bar">
+        <p><strong>{openBlocks.length}</strong> {openBlocks.length===1?"block":"blocks"} this week{minutes>0&&<> · {Math.floor(minutes/60)>0?`${Math.floor(minutes/60)}h `:""}{minutes%60>0?`${minutes%60}m`:""}</>}{done>0&&<> · {done} done</>}</p>
+        <label><ListFilter size={15} aria-hidden/><select aria-label="Filter blocks by status" value={statusFilter} onChange={e=>onStatusFilter(e.target.value as CalendarStatus)}>
+          <option value="all">All blocks</option><option value="open">Not finished</option><option value="done">Done</option><option value="skipped">Skipped</option>
+        </select></label>
+      </div>
       <p role="status" className={notice?"planner-notice":"sr-only"}>{notice}</p>
-      {!currentEntries.some(e=>dateSet.has(e.date))&&!headerExtra&&!notice&&<p className="planner-empty">No study blocks in this view. Click a time or use <strong>Create</strong> to get started.</p>}
-      {usual.some(e=>dateSet.has(e.date))&&<label className="planner-overlay-toggle"><input type="checkbox" checked={showUsual} onChange={e=>setShowUsual(e.target.checked)}/> Show my usual week</label>}
+      {!currentEntries.some(e=>dateSet.has(e.date))&&!headerExtra&&!notice&&<p className="planner-empty">No matching study blocks in this view. Click a time or use <strong>Create</strong> to get started.</p>}
+      {usual.some(e=>dateSet.has(e.date))&&<label className="planner-overlay-toggle"><input type="checkbox" checked={showUsual} onChange={e=>onUsualVisibility(e.target.checked)}/> Show my usual week</label>}
       {view==="month"?<div className="planner-month" role="group" aria-label="Month calendar">
         {weekdays.map(d=><span key={d} className="planner-month-name">{d}</span>)}
         {dates.map(day=><div key={day} data-other={!day.startsWith(month)} className="planner-month-day">
@@ -183,7 +207,7 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
           {activeExams.filter(e=>e.exam.date===day).map(e=><Link href="/hub?view=exams" key={e.exam.id} className="planner-agenda-item" data-color="rose"><span>{examStart(e).time??"Exam"}</span><strong>{e.exam.title}</strong><span>Exam</span></Link>)}
         </section>)}
       </div>:<div ref={viewport} className="planner-timed-scroll" tabIndex={0} aria-label={calendarViews[view]+" hourly calendar, scroll for earlier and later times"}>
-        <div className="planner-timed" style={{"--planner-days":dates.length,"--planner-hour":HOUR+"px"} as React.CSSProperties}>
+        <div className="planner-timed" style={{"--planner-days":dates.length,"--planner-hour":hourHeight+"px"} as React.CSSProperties}>
           <div className="planner-date-header">
             <span className="planner-time-gutter" aria-hidden/>
             {dates.map(day=><div key={day} data-today={day===today} className="planner-date-cell">
@@ -192,9 +216,9 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
               {activeExams.filter(e=>e.exam.date===day).map(e=><Link className="planner-exam-tag" key={e.exam.id} href="/hub?view=exams" title={e.exam.title}>{examStart(e).time??"Exam"} · {e.exam.title}</Link>)}
             </div>)}
           </div>
-          <div className="planner-day-body" style={{height:CLOCK_HEIGHT}}>
+          <div className="planner-day-body" style={{height:hourHeight*24}}>
             <div className="planner-time-gutter" aria-hidden="true">{hourTicks.map(h=><span key={h} style={{top:h/24*100+"%"}}>{atMinute(h*60)}</span>)}</div>
-            {dates.map(day=><DayLane key={day} day={day} blocks={shown(day)} nowMinute={day===today?clock:undefined} onCreate={onCreate} onEdit={onEdit} onUsual={onUsual}/>)}
+            {dates.map(day=><DayLane key={day} day={day} blocks={shown(day)} nowMinute={day===today?clock:undefined} onCreate={onCreate} onEdit={onEdit} onUsual={onUsual} onAdjust={onAdjust}/>)}
           </div>
         </div>
       </div>}
