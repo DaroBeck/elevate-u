@@ -54,3 +54,12 @@ test("historic French and Mathematics are not mapped to current or mixed qualifi
     /1963 question paper · Mathematics, Ordinary Grade/.test(resource.label) && resource.href.endsWith("#page=75")));
   assert.ok(maths?.resources.every((resource) => /^196[23] /.test(resource.label)));
 });
+
+test("the earliest Scottish Leaving Certificate opens the unaltered 1888 volume at the exact English page", () => {
+  const english = getArchiveResourceEntry("scottish-leaving-certificate","english");
+  const historic = english?.resources.find(row=>row.label==="1888 question paper · English, Lower Grade");
+  assert.equal(historic?.href, "/archive-documents/nls/143841024.pdf#page=3");
+  assert.equal(historic?.attribution?.source,"https://deriv.nls.uk/dcn23/1441/3394/144133947.23.pdf#page=3");
+  assert.equal(historic?.attribution?.licenceLabel,"Public Domain Mark 1.0");
+  assert.equal(Object.keys(data.volumes).length,69);
+});

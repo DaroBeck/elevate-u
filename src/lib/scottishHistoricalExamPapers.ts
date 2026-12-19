@@ -11,7 +11,7 @@ const index = examIndex as unknown as ExamIndex;
 const nlsDataset = "https://data.nls.uk/data/digitised-collections/scottish-exams/";
 const publicDomain = "https://creativecommons.org/publicdomain/mark/1.0/";
 const ccBy = "https://creativecommons.org/licenses/by/4.0/";
-const hostedVolumes = new Set(["129599930", "129599931", "129599932"]);
+const hostedVolumes = new Set(["143841024", "129599930", "129599931", "129599932"]);
 
 const categories: Record<string, { title: string; summary: string }> = {
   "scottish-leaving-certificate": {
