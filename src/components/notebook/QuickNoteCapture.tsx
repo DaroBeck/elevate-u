@@ -78,8 +78,8 @@ export function QuickNoteCapture({scope,subjects}:{scope:string;subjects:readonl
           <h2 id={id+"-title"} className="text-lg font-bold">Quick note</h2>
           <button type="button" className="hub-soft size-11 justify-center" aria-label="Close quick note" onClick={()=>setOpen(false)}><X size={17} aria-hidden="true"/></button>
         </div>
-        <label className="block space-y-1 text-sm font-semibold">Note<textarea ref={writing} value={draft.body} onChange={event=>edit({body:event.target.value})} required maxLength={quickNoteLength} rows={5}
-          className={field+" resize-y font-normal"} placeholder="Write something to remember…"/></label>
+        <div className="space-y-1"><label htmlFor={id+"-note"} className="block text-sm font-semibold">Note</label><textarea id={id+"-note"} ref={writing} value={draft.body} onChange={event=>edit({body:event.target.value})} required maxLength={quickNoteLength} rows={5}
+          className={field+" resize-y font-normal"} placeholder="Write something to remember…"/></div>
         <label className="block space-y-1 text-sm font-semibold">Title <span className="font-normal text-secondary">(optional)</span>
           <input type="text" maxLength={NOTEBOOK_LIMITS.title} value={draft.title} onChange={event=>edit({title:event.target.value})} className={field+" font-normal"} placeholder="Uses the first line if you leave it blank"/>
         </label>
