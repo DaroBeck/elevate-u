@@ -60,9 +60,10 @@ function PaperReader({scope,canonical,source,onSave}:{scope:string;canonical:str
     },6000);
     void (async()=>{
       try{
-        const pdf=await import("pdfjs-dist");
+        // Older Chromium and Safari lack newer collection APIs required by the modern PDF.js build.
+        const pdf=await import("pdfjs-dist/legacy/build/pdf.mjs");
         if(stopped)return;
-        pdf.GlobalWorkerOptions.workerSrc="/api/topic-practice/renderer?v="+encodeURIComponent(pdf.version);
+        pdf.GlobalWorkerOptions.workerSrc="/api/topic-practice/renderer?variant=legacy&v="+encodeURIComponent(pdf.version);
         const task=pdf.getDocument({url:resource.href.split("#")[0],withCredentials:false,stopAtErrors:true,useSystemFonts:true,
           enableXfa:false,useWasm:false,useWorkerFetch:false,maxImageSize:12_000_000,canvasMaxAreaInBytes:24_000_000});
         cleanup=()=>task.destroy();
@@ -130,7 +131,7 @@ function PaperReader({scope,canonical,source,onSave}:{scope:string;canonical:str
           </div>
           {mode==="pages"?<div className="max-h-[70dvh] overflow-auto rounded-lg bg-[var(--surface-strong)] p-1">
             {painted!==number&&<p role="status" className="p-2 text-sm text-secondary">Rendering page {number}…</p>}
-            <canvas ref={canvas} role="img" aria-label={"Question paper, page "+number} style={{ visibility:painted===number?"visible":"hidden" }} className="mx-auto block h-auto w-full"/>
+            <canvas key={number} ref={canvas} role="img" aria-label={"Question paper, page "+number} style={{ visibility:painted===number?"visible":"hidden" }} className="mx-auto block h-auto w-full"/>
           </div>:<><p className="text-xs text-secondary">Use these page buttons to remember or save a page. Scrolling inside your browser’s PDF viewer won’t change the saved page.</p>
             <iframe key={number} src={pdfViewport(resource.href,number)} title="Official question paper PDF" referrerPolicy="no-referrer" className="block h-[min(65dvh,42rem)] w-full min-w-0 rounded-lg border border-[var(--surface-border)] bg-white"/>
           </>}
