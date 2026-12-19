@@ -23,3 +23,12 @@ test("Pre-U mathematics separates the actual sitting from specimen materials", (
   assert.ok(maths.resources.some(r => /specimen question paper.*9794\/02/.test(r.label) && isArchiveQuestionPaper(r)));
   assert.ok(maths.resources.some(r => /specimen mark scheme.*9794\/02/.test(r.label) && !isArchiveQuestionPaper(r)));
 });
+
+test("Cambridge IGCSE Physical Science has distinct cover-checked 2022 and 2023 sittings", () => {
+  const { resources } = getArchiveResourceEntry("cambridge-international", "igcse-physical-science")!;
+  for (const year of [2022, 2023]) {
+    const questions = resources.filter(r => r.label.includes(`November ${year} question paper`) && isArchiveQuestionPaper(r));
+    assert.equal(questions.length, 6);
+    assert.ok(questions.every(r => r.href.includes(`november-${year}`)));
+  }
+});
