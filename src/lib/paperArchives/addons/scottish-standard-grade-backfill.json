@@ -435,6 +435,16 @@
       "label": "2009 · Foundation · SQA question paper (archived copy)"
     }
   ],
+  "scottish-standard-grade/gaidhlig": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/SQA/Gaidhlig/SF_Gaidhlig_All_2012.pdf",
+      "label": "2012 · Foundation · SQA question paper (archived copy)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/SQA/Gaidhlig/SG_Gaidhlig_all_2012.pdf",
+      "label": "2012 · General · SQA question paper (archived copy)"
+    }
+  ],
   "scottish-standard-grade/geography": [
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Geography/SF_Geography_all_2013.pdf",
@@ -455,6 +465,10 @@
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Geography/SF_Geography_all_2010.pdf",
       "label": "2010 · Foundation · SQA question paper (archived copy)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/SQA/Geography/mi_SG_Geography_all_2010.pdf",
+      "label": "2010 · General · SQA marking instructions (archived copy)"
     },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Geography/SG_Geography_all_2010.pdf",
@@ -549,6 +563,10 @@
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/History/SF_History_all_2013.pdf",
       "label": "2013 · Foundation · SQA question paper (archived copy)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/SQA/History/mi_SC_History_all_2012.pdf",
+      "label": "2012 · Credit · SQA marking instructions (archived copy)"
     },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/History/SC_History_All_2012.pdf",
@@ -689,8 +707,20 @@
       "label": "2011 · General · SQA marking instructions (archived copy)"
     },
     {
+      "href": "https://www.freeexampapers.com/exam-papers/SQA/Modern-Studies/mi_SC_Modern-Studies_all_2010.pdf",
+      "label": "2010 · Credit · SQA marking instructions (archived copy)"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Modern-Studies/SC_Modern-Studies_all_2010.pdf",
       "label": "2010 · Credit · SQA question paper (archived copy)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/SQA/Modern-Studies/mi_SF_Modern-Studies_all_2010.pdf",
+      "label": "2010 · Foundation · SQA marking instructions (archived copy)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/SQA/Modern-Studies/mi_SG_Modern-Studies_all_2010.pdf",
+      "label": "2010 · General · SQA marking instructions (archived copy)"
     },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Modern-Studies/SG_Modern-Studies_all_2010.pdf",
