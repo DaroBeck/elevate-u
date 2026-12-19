@@ -11,7 +11,8 @@ export function NotebookPageTree({pages,active,openPage,flat=false,snippet}:{pag
   const known=new Set(pages.map(p=>p.id));
   for(const page of pages){
     const id=!flat&&page.parentId&&known.has(page.parentId)?page.parentId:"";
-    byParent.set(id,[...byParent.get(id)??[],page]);
+    const siblings=byParent.get(id);
+    if(siblings)siblings.push(page);else byParent.set(id,[page]);
   }
   function branch(parent:string,depth=0){
     if(depth>12)return null;

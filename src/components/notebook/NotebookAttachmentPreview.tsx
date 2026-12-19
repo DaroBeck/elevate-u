@@ -5,6 +5,7 @@ import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
 import type { NotebookAttachment } from "../../lib/notebookAttachments";
 import { maxNotebookPdfPreviewPages, notebookPdfNoteHref, type NotebookPdfMarkInput } from "../../lib/notebookPdfMarks";
 import { NotebookPdfAnnotationControls, NotebookPdfHighlights } from "./NotebookPdfAnnotations";
+import { NotebookPdfTextTools } from "./NotebookPdfTextTools";
 import styles from "./NotebookAttachments.module.css";
 
 function ImagePreview({file}:{file:NotebookAttachment}) {
@@ -47,6 +48,7 @@ function PdfPreview({file,noteId,initialPage=1,disabled,onSaveMark,onDeleteMark}
   const [error,setError]=useState("");
   const [drawn,setDrawn]=useState(0);
   const canvas=useRef<HTMLCanvasElement>(null);
+  const controls=useRef<HTMLElement>(null);
 
   useEffect(()=>{
     let stopped=false;
@@ -103,7 +105,7 @@ function PdfPreview({file,noteId,initialPage=1,disabled,onSaveMark,onDeleteMark}
   const href=noteId?notebookPdfNoteHref(noteId,file.id,number):null;
   const reference=href&&typeof location!=="undefined"?`${file.name}, p. ${number}\n${location.origin+href}`:"";
   return <>
-    {previewPages>0&&<nav className={styles.pdfControls} aria-label="PDF attachment pages">
+    {previewPages>0&&<nav ref={controls} className={styles.pdfControls} aria-label="PDF attachment pages">
       <button type="button" className={styles.button} disabled={number<=1} onClick={()=>go(number-1)}>Previous page</button>
       <span aria-live="polite">Page {number} of {doc?.numPages}</span>
       <button type="button" className={styles.button} disabled={number>=previewPages} onClick={()=>go(number+1)}>Next page</button>
@@ -118,9 +120,10 @@ function PdfPreview({file,noteId,initialPage=1,disabled,onSaveMark,onDeleteMark}
     </nav>}
     {doc&&doc.numPages>maxNotebookPdfPreviewPages&&<p className={styles.muted}>Preview shows the first {maxNotebookPdfPreviewPages} pages. Download for the rest.</p>}
     {error ? <p role="status">{error}</p>:!ready&&<p role="status">Loading PDF page…</p>}
+    {doc&&<NotebookPdfTextTools doc={doc} page={number} onJump={next=>{go(next);controls.current?.scrollIntoView({block:"nearest"});}}/>}
     <NotebookPdfAnnotationControls page={number} pages={previewPages} marks={marks} ready={ready} disabled={disabled||!onSaveMark||!onDeleteMark}
       pageReference={reference} drawing={drawing} onDrawing={active=>{setDrawing(active);setDrawNotice("");}} draft={draft}
-      onDraft={next=>{setDraft(next);if(next)setDrawNotice("");}} onJump={next=>go(next,true)} onSave={addMark} onDelete={removeMark}>
+      onDraft={next=>{setDraft(next);if(next)setDrawNotice("");}} onJump={(next,scroll)=>{go(next,true);if(scroll)controls.current?.scrollIntoView({block:"nearest"});}} onSave={addMark} onDelete={removeMark}>
       {drawNotice&&<p role="status" className={styles.muted}>{drawNotice}</p>}
       <div className={styles.pdfSheet} hidden={!ready}>
         <canvas className={styles.pdf} ref={canvas} role="img" aria-label={`${file.name}, page ${number}`}/>

@@ -46,3 +46,13 @@
 .reference {display:grid;gap:.25rem}
 .pageJump {display:inline-flex;align-items:center;gap:.2rem}
 .pageJump input {width:3.4rem;min-height:2.75rem;padding:.28rem;border:1px solid var(--surface-border);background:var(--surface);color:inherit;border-radius:.5rem}
+.pdfTextTools {display:grid;min-width:0;gap:.42rem;padding:.55rem;border:1px solid var(--surface-border);border-radius:.55rem}
+.findPdf {display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}
+.findPdf input {flex:1 1 10rem;min-width:0;min-height:2.75rem;padding:.38rem;border:1px solid var(--surface-border);background:var(--surface);color:inherit;border-radius:.5rem}
+.findPdf input:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.pdfFindList {display:grid;gap:.34rem;min-width:0;max-height:20rem;overflow:auto;margin:0;padding:0;list-style:none}
+.pdfFindList li {display:grid;gap:.28rem;padding:.4rem;border:1px solid var(--surface-border);border-radius:.55rem}
+.pdfFindList button {justify-self:start}
+.pdfFindList p {overflow-wrap:anywhere}
+.pdfFindList mark {padding-inline:.08rem;border-radius:.15rem;background:#ffe28f;color:#33240e}
+.readPdf {white-space:pre-wrap;overflow-wrap:anywhere}

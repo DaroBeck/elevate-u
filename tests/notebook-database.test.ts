@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   databaseBoard, databaseDate, databaseDateGroups, databaseStorageKey, databaseToCsv, defaultNotebookDatabase,
-  deleteNotebookDatabase, exportDatabaseBackup, importDatabaseBackup, loadNotebookDatabase, normalizeDatabaseCell,
+  databaseViewMatches, deleteNotebookDatabase, exportDatabaseBackup, importDatabaseBackup, loadNotebookDatabase, normalizeDatabaseCell, openDatabaseView, readDatabaseView, remapDatabaseNoteRelations,
   parseNotebookDatabase, sanitizeNotebookDatabase, saveNotebookDatabase, serializeNotebookDatabase, visibleDatabaseRows,
   type NotebookDatabaseState,
 } from "../src/lib/notebookDatabase";
@@ -77,4 +77,45 @@ test("per-page saves and deletion are scoped, emit changes and refuse stale revi
     if(originalStore)Object.defineProperty(globalThis,"localStorage",originalStore);else Reflect.deleteProperty(globalThis,"localStorage");
     if(originalWindow)Object.defineProperty(globalThis,"window",originalWindow);else Reflect.deleteProperty(globalThis,"window");
   }
+});
+
+test("named views restore independent sorting, filters and group fields without copying rows",()=>{
+  const state=fixture();
+  const saved={id:"first",title:"Priority board",view:"board" as const,boardColumn:"priority",
+    filter:{column:"subject",op:"equals" as const,value:"Biology"}, sort:{column:"marks",descending:true}};
+  const dated={id:"second",title:"Due dates",view:"dates" as const,dateColumn:"due",boardColumn:"status"};
+  const open=openDatabaseView({...state,savedViews:[saved,dated]},"first");
+  assert.equal(open.rows,state.rows);
+  assert.equal(open.view,"board");
+  assert.equal(open.boardColumn,"priority");
+  assert.deepEqual(visibleDatabaseRows(open).map(row=>row.id),["a","c"]);
+  assert.equal(databaseViewMatches(open,{...saved,dateColumn:"due"}),true);
+  assert.equal(databaseViewMatches({...open,view:"table"},open),false);
+  assert.equal(openDatabaseView(open,"second").view,"dates");
+  assert.deepEqual(readDatabaseView(openDatabaseView(open,"second")).filter,undefined);
+  assert.equal(openDatabaseView(open).activeView,undefined);
+  const imported=importDatabaseBackup(exportDatabaseBackup(open));
+  assert.deepEqual(imported?.savedViews?.map(row=>row.title),["Priority board","Due dates"]);
+  assert.equal(imported?.rows.length,3);
+  const filtered=sanitizeNotebookDatabase({...open,columns:state.columns.filter(column=>column.id!=="subject"&&column.id!=="priority")});
+  assert.equal(filtered?.savedViews?.[0].filter,undefined);
+  assert.equal(filtered?.savedViews?.[0].boardColumn,"status");
+});
+
+test("relation field validates local IDs, resolves note titles, and remaps only relation cells",()=>{
+  const state=fixture();
+  state.columns.push({id:"related",title:"Source notes",kind:"relation"});
+  state.rows[0].values.related="note-old";
+  state.rows[1].values.related="note-other";
+  state.rows[2].values.related="javascript:ignore";
+  const validated=sanitizeNotebookDatabase(state)!;
+  assert.equal(validated.rows[2].values.related,undefined);
+  const remapped=remapDatabaseNoteRelations(validated,new Map([["note-old","note-new"]]),true);
+  assert.equal(remapped.rows[0].values.related,"note-new");
+  assert.equal(remapped.rows[1].values.related,undefined);
+  assert.equal(validated.rows[0].values.related,"note-old");
+  assert.equal(remapped.rows[0].values.subject,"Biology");
+  assert.equal(remapDatabaseNoteRelations(validated,new Map()).rows[1].values.related,"note-other");
+  assert.deepEqual(visibleDatabaseRows(remapped,"chapter notes",new Map([["note-new","Chapter notes"]])).map(row=>row.id),["a"]);
+  assert.match(databaseToCsv(remapped,remapped.rows,new Map([["note-new","Chapter notes"]])),/"Chapter notes"/);
 });

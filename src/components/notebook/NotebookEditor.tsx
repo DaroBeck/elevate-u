@@ -37,6 +37,7 @@ export type NotebookEditorProps = {
   onChange: (content: JSONContent) => void;
   knownNotes?: readonly NoteChoice[];
   onWikiLink?: (noteId: string) => void;
+  onRecallSelection?: (text: string) => void;
   editable?: boolean;
 };
 
@@ -218,6 +219,7 @@ function describeEditor(instance: Editor | null, editable: boolean) {
   const prefix = active ? $from.parent.textBetween(0, $from.parentOffset, "\n", "\uFFFC") : "";
   return {
     empty: instance.isEmpty,
+    selectedText: !selection.empty,
     wordCount: instance.getText().trim().split(/\s+/).filter(Boolean).length,
     suggestion: active ? notebookSuggestion(prefix, selection.from) : null,
     heading: Number(instance.getAttributes("heading").level || 0),
@@ -241,7 +243,7 @@ export function NotebookEditor(props: NotebookEditorProps) {
   return <NotebookEditorSession key={JSON.stringify([props.noteId, props.contentVersion])} {...props} />;
 }
 
-function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onWikiLink, editable = true }: NotebookEditorProps) {
+function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onWikiLink, onRecallSelection, editable = true }: NotebookEditorProps) {
   const hintId = useId();
   const paletteId = useId();
   const wrapper = useRef<HTMLDivElement>(null);
@@ -474,6 +476,11 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
     if (queryKey && !event.currentTarget.contains(event.relatedTarget as globalThis.Node | null)) setDismissed(queryKey);
   }}>
     {editable && <div className={styles.toolbar} role="group" aria-label="Note formatting">
+      {state?.selectedText&&onRecallSelection&&<button type="button" className={styles.small} onMouseDown={event=>event.preventDefault()} onClick={()=>{
+        const { from,to }=editor.state.selection;
+        const selected=editor.state.doc.textBetween(from,to,"\n").trim();
+        if(selected)onRecallSelection(selected.slice(0,2800));
+      }}>Make study card</button>}
       <div className={styles.toolGroup}>
         <Tool label="Undo" disabled={!state?.undo} onClick={() => editor.chain().focus().undo().run()}><Undo2 aria-hidden size={17} /></Tool>
         <Tool label="Redo" disabled={!state?.redo} onClick={() => editor.chain().focus().redo().run()}><Redo2 aria-hidden size={17} /></Tool>

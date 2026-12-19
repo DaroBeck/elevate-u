@@ -1,7 +1,7 @@
-export const notebookDatabaseKinds = ["text", "status", "subject", "priority", "date", "number", "checkbox", "tags"] as const;
+export const notebookDatabaseKinds = ["text", "status", "subject", "priority", "date", "number", "checkbox", "tags", "relation"] as const;
 export type NotebookDatabaseKind = typeof notebookDatabaseKinds[number];
 export const databaseKindLabel: Record<NotebookDatabaseKind, string> = {
-  text: "Text", status: "Status", subject: "Subject", priority: "Priority", date: "Date", number: "Number", checkbox: "Checkbox", tags: "Tags",
+  text: "Text", status: "Status", subject: "Subject", priority: "Priority", date: "Date", number: "Number", checkbox: "Checkbox", tags: "Tags", relation: "Notebook page",
 };
 export type DatabaseView = "table" | "board" | "dates";
 export type DatabaseValue = string | number | boolean | string[];
@@ -9,19 +9,25 @@ export interface DatabaseColumn { id: string; title: string; kind: NotebookDatab
 export interface DatabaseRow { id: string; title: string; values: Record<string, DatabaseValue> }
 export interface DatabaseFilter { column: string; op: "equals" | "contains" | "blank" | "filled"; value?: string }
 export interface DatabaseSort { column: string; descending: boolean }
-export interface NotebookDatabaseState {
-  version: 1;
-  title: string;
-  columns: DatabaseColumn[];
-  rows: DatabaseRow[];
+export interface DatabaseViewPreferences {
   view: DatabaseView;
   boardColumn?: string;
   dateColumn?: string;
   filter?: DatabaseFilter;
   sort?: DatabaseSort;
 }
+export interface DatabaseSavedView extends DatabaseViewPreferences { id: string; title: string }
+export type DatabaseNotebookPage = { id: string; title: string };
+export interface NotebookDatabaseState extends DatabaseViewPreferences {
+  version: 1;
+  title: string;
+  columns: DatabaseColumn[];
+  rows: DatabaseRow[];
+  savedViews?: DatabaseSavedView[];
+  activeView?: string;
+}
 
-export const databaseLimits = { fields: 16, rows: 240, options: 16, tags: 12, characters: 360, importSize: 1_200_000 } as const;
+export const databaseLimits = { fields: 16, rows: 240, savedViews: 12, options: 16, tags: 12, characters: 360, importSize: 1_200_000 } as const;
 const validId = (value: unknown): value is string => typeof value === "string" && /^(?!__proto__$|constructor$|prototype$)[\w-]{1,128}$/.test(value);
 export const newDatabaseId = () => typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
 export const isDatabaseId = validId;
@@ -58,6 +64,7 @@ export function normalizeDatabaseCell(column: DatabaseColumn, value: unknown): D
     return Number.isFinite(parsed) && Math.abs(parsed) <= 1e12 ? parsed : undefined;
   }
   if (column.kind === "date") return databaseDate(value) ? value : undefined;
+  if (column.kind === "relation") return validId(value) ? value : undefined;
   if (column.kind === "status" || column.kind === "priority") return typeof value === "string" ? column.options?.find(option => normalized(option) === normalized(value)) : undefined;
   if (column.kind === "tags") {
     const tags = uniqueDatabaseLabels(typeof value === "string" ? value.split(",") : value, databaseLimits.tags, 40);
@@ -118,6 +125,23 @@ export function sanitizeNotebookDatabase(value: unknown): NotebookDatabaseState 
     ids.add(row.id);
     rows.push(row);
   }
+  const seenViews = new Set<string>(), titles = new Set<string>();
+  const savedViews: DatabaseSavedView[] = [];
+  if (Array.isArray(value.savedViews)) for (const row of value.savedViews.slice(0,databaseLimits.savedViews)) {
+    if (!plain(row) || !validId(row.id) || seenViews.has(row.id)) continue;
+    const title = databaseText(row.title, 50), normalizedTitle = normalized(title);
+    if (!title || titles.has(normalizedTitle)) continue;
+    seenViews.add(row.id); titles.add(normalizedTitle);
+    savedViews.push({ id:row.id,title,...sanitizeDatabaseView(row,columns) });
+  }
+  return { version: 1, title, columns, rows, ...sanitizeDatabaseView(value,columns),
+    ...(savedViews.length ? { savedViews } : {}),
+    ...(typeof value.activeView==="string"&&seenViews.has(value.activeView) ? { activeView:value.activeView } : {}),
+  };
+}
+
+export function sanitizeDatabaseView(value: Record<string,unknown>, columns: readonly DatabaseColumn[]): DatabaseViewPreferences {
+  const fields = new Set(columns.map(column=>column.id));
   const view: DatabaseView = value.view === "board" || value.view === "dates" ? value.view : "table";
   const board = columns.filter(column => column.kind === "status" || column.kind === "priority");
   const dates = columns.filter(column => column.kind === "date");
@@ -130,31 +154,61 @@ export function sanitizeNotebookDatabase(value: unknown): NotebookDatabaseState 
   const filter = rawFilter && typeof rawFilter.column === "string" && (rawFilter.column === "name" || fields.has(rawFilter.column)) &&
     (rawFilter.op === "equals" || rawFilter.op === "contains" || rawFilter.op === "blank" || rawFilter.op === "filled")
     ? { column: rawFilter.column, op: rawFilter.op, value: typeof rawFilter.value === "string" ? rawFilter.value.replace(/[\u0000-\u001f\u007f]/gu," ").slice(0,databaseLimits.characters) : "" } as DatabaseFilter : undefined;
-  return { version: 1, title, columns, rows, view, boardColumn, dateColumn, sort, filter };
+  return { view, boardColumn, dateColumn, sort, filter };
+}
+
+export function readDatabaseView(state: NotebookDatabaseState): DatabaseViewPreferences {
+  return { view:state.view, boardColumn:state.boardColumn,dateColumn:state.dateColumn,sort:state.sort,filter:state.filter };
+}
+export function databaseViewMatches(state: NotebookDatabaseState, saved: DatabaseViewPreferences) {
+  const current=readDatabaseView(state);
+  return (Object.keys(current) as (keyof DatabaseViewPreferences)[]).every(key=>JSON.stringify(current[key])===JSON.stringify(saved[key]));
+}
+export function openDatabaseView(state: NotebookDatabaseState, id?: string): NotebookDatabaseState {
+  const found=state.savedViews?.find(item=>item.id===id);
+  if(!found)return {...state,activeView:undefined};
+  return {...state,...sanitizeDatabaseView(found as unknown as Record<string,unknown>,state.columns),activeView:found.id};
+}
+
+export function remapDatabaseNoteRelations(state: NotebookDatabaseState, noteIds: ReadonlyMap<string,string>, removeUnmapped = false): NotebookDatabaseState {
+  const columns=state.columns.filter(column=>column.kind==="relation");
+  if(!columns.length)return state;
+  return {...state,rows:state.rows.map(row=>{
+    const values={...row.values};
+    for(const column of columns){
+      const from=values[column.id];
+      if(typeof from!=="string")continue;
+      const mapped=noteIds.get(from);
+      if(validId(mapped))values[column.id]=mapped;
+      else if(removeUnmapped)delete values[column.id];
+    }
+    return {...row,values};
+  })};
 }
 
 export function rowValue(row: DatabaseRow, column: string) {
   return column === "name" ? row.title : row.values[column];
 }
-export function displayDatabaseCell(value: DatabaseValue | undefined, column?: DatabaseColumn): string {
+export function displayDatabaseCell(value: DatabaseValue | undefined, column?: DatabaseColumn, titles?: ReadonlyMap<string,string>): string {
+  if (column?.kind === "relation" && typeof value === "string") return titles?.get(value) ?? "Missing page";
   if (column?.kind === "checkbox") return value === true ? "Checked" : "Unchecked";
   if (Array.isArray(value)) return value.join(", ");
   return value === undefined ? "" : String(value);
 }
 
-export function visibleDatabaseRows(state: NotebookDatabaseState, query = "") {
+export function visibleDatabaseRows(state: NotebookDatabaseState, query = "", relationTitles?: ReadonlyMap<string,string>) {
   const search = normalized(query);
   const filter = state.filter;
   const filterColumn = state.columns.find(column => column.id === filter?.column);
   const rows = state.rows.filter(row => {
-    if (search && ![row.title, ...state.columns.map(column => displayDatabaseCell(row.values[column.id], column))].some(text => normalized(text).includes(search))) return false;
+    if (search && ![row.title, ...state.columns.map(column => displayDatabaseCell(row.values[column.id], column, relationTitles))].some(text => normalized(text).includes(search))) return false;
     if (!filter) return true;
     const cell = rowValue(row, filter.column);
     const empty = cell === undefined || cell === "" || Array.isArray(cell) && !cell.length;
     if (filter.op === "blank") return empty;
     if (filter.op === "filled") return !empty;
     const compare = normalized(filter.value ?? "");
-    const values = Array.isArray(cell) ? cell.map(normalized) : [normalized(displayDatabaseCell(cell, filterColumn))];
+    const values = Array.isArray(cell) ? cell.map(normalized) : [normalized(displayDatabaseCell(cell, filterColumn, relationTitles))];
     return !compare || values.some(value => filter.op === "equals" ? value === compare : value.includes(compare));
   });
   if (!state.sort) return rows;
@@ -171,7 +225,7 @@ export function visibleDatabaseRows(state: NotebookDatabaseState, query = "") {
     if (metadata?.kind === "checkbox") comparison = Number(x === true) - Number(y === true);
     else if (typeof x === "number" && typeof y === "number") comparison = x - y;
     else if (metadata?.options && typeof x === "string" && typeof y === "string") comparison = metadata.options.indexOf(x) - metadata.options.indexOf(y);
-    else comparison = collator.compare(displayDatabaseCell(x), displayDatabaseCell(y));
+    else comparison = collator.compare(displayDatabaseCell(x,metadata,relationTitles), displayDatabaseCell(y,metadata,relationTitles));
     return comparison ? (descending ? -comparison : comparison) : a.index - b.index;
   }).map(item => item.row);
 }
@@ -200,7 +254,7 @@ export function databaseDateGroups(state: NotebookDatabaseState, rows: readonly 
 }
 
 /** Prevent text entered in a note from becoming a spreadsheet formula at export. */
-export function databaseToCsv(state: NotebookDatabaseState, rows: readonly DatabaseRow[] = state.rows) {
+export function databaseToCsv(state: NotebookDatabaseState, rows: readonly DatabaseRow[] = state.rows, relationTitles?: ReadonlyMap<string,string>) {
   const quote = (value: string) => "\"" + value.replaceAll("\"", "\"\"") + "\"";
   const safeText = (value: string) => /^[=+\-@\t\r\n]/u.test(value.trimStart()) ? "'" + value : value;
   const header = ["Name", ...state.columns.map(column => column.title)].map(value => quote(safeText(value)));
@@ -208,7 +262,7 @@ export function databaseToCsv(state: NotebookDatabaseState, rows: readonly Datab
     const raw = row.values[column.id];
     if (column.kind === "number" && typeof raw === "number") return String(raw);
     if (column.kind === "checkbox") return raw === true ? "TRUE" : "FALSE";
-    return quote(safeText(displayDatabaseCell(raw)));
+    return quote(safeText(column.kind==="relation"&&relationTitles===undefined ? String(raw??"") : displayDatabaseCell(raw,column,relationTitles)));
   })]);
   return [header, ...body].map(values => values.join(",")).join("\r\n") + "\r\n";
 }

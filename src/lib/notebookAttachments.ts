@@ -106,19 +106,25 @@ export async function prepareNotebookAttachment(blob:Blob,name:unknown,caption:u
   return {name:safeAttachmentName(name,format.type),caption:safeAttachmentCaption(caption),type:format.type,size:blob.size,blob:blob.slice(0,blob.size,format.type)};
 }
 
-type StoredRecord=NotebookAttachment&{scope:string; noteId:string};
-const databaseName="elevateu:my-notebook:attachments:v1", storeName="attachments";
+type StoredKey={scope:string; noteId:string; id:string};
+type StoredRecord=Omit<NotebookAttachment,"blob">&StoredKey&{blob?:Blob};
+type StoredPayload=StoredKey&{bytes:ArrayBuffer};
+const databaseName="elevateu:my-notebook:attachments:v1", storeName="attachments", payloadName="attachment-bytes";
+const storageKey=(record:StoredKey)=>[record.scope,record.noteId,record.id];
 let opening:Promise<IDBDatabase>|undefined;
 
 function db() {
   if(opening)return opening;
   opening=new Promise<IDBDatabase>((resolve,reject)=>{
     if(typeof indexedDB==="undefined"){reject(new Error("This browser doesn’t provide local attachment storage."));return;}
-    const req=indexedDB.open(databaseName,1);
-    req.onupgradeneeded=()=>{
-      const os=req.result.createObjectStore(storeName,{keyPath:["scope","noteId","id"]});
-      os.createIndex("page",["scope","noteId"]);
-      os.createIndex("scope","scope");
+    const req=indexedDB.open(databaseName,2);
+    req.onupgradeneeded=event=>{
+      if(event.oldVersion<1){
+        const os=req.result.createObjectStore(storeName,{keyPath:["scope","noteId","id"]});
+        os.createIndex("page",["scope","noteId"]);
+        os.createIndex("scope","scope");
+      }
+      if(event.oldVersion<2)req.result.createObjectStore(payloadName,{keyPath:["scope","noteId","id"]});
     };
     req.onsuccess=()=>{
       const connection=req.result;
@@ -140,7 +146,7 @@ function done(transaction:IDBTransaction) {
   const result=new Promise<void>((resolve,reject)=>{
     transaction.oncomplete=()=>resolve();
     transaction.onabort=()=>reject(transaction.error??new Error("The attachment change wasn’t saved."));
-    transaction.onerror=()=>reject(transaction.error??new Error("The attachment change wasn’t saved."));
+    transaction.onerror=event=>reject((event.target as IDBRequest | null)?.error??transaction.error??new Error("The attachment change wasn’t saved."));
   });
   // A request can reject before the transaction; attach a handler synchronously.
   void result.catch(()=>undefined);
@@ -151,13 +157,48 @@ function scopePage(scope:string,noteId:string) {
     throw new Error("This notebook page cannot store attachments.");
   return [scope,noteId] as [string,string];
 }
-function getRows(os:IDBObjectStore,index:string,key:IDBValidKey) {
-  return req(os.index(index).getAll(IDBKeyRange.only(key))) as Promise<StoredRecord[]>;
-}
-function publicRecord(row:StoredRecord):NotebookAttachment {
+function publicRecord(row:StoredRecord,blob:Blob):NotebookAttachment {
   const marks=row.type==="application/pdf"?readNotebookPdfMarks(row.pdfMarks):null;
-  return {id:row.id,name:row.name,caption:row.caption,type:row.type,size:row.size,blob:row.blob,createdAt:row.createdAt,updatedAt:row.updatedAt,...marks?.length&&{pdfMarks:marks}};
+  return {id:row.id,name:row.name,caption:row.caption,type:row.type,size:row.size,blob,createdAt:row.createdAt,updatedAt:row.updatedAt,...marks?.length&&{pdfMarks:marks}};
 }
+function readAttachment(row:StoredRecord,payload:IDBObjectStore):Promise<NotebookAttachment> {
+  // v1 stored Files/Blobs inline. Continue to read them without migration.
+  if(row.blob instanceof Blob)return Promise.resolve(publicRecord(row,row.blob));
+  return req(payload.get(storageKey(row)) as IDBRequest<StoredPayload|undefined>).then(data=>{
+    if(!data||!(data.bytes instanceof ArrayBuffer)||data.bytes.byteLength!==row.size)
+      throw new Error("An attachment’s local file could not be read. Its record hasn’t been deleted.");
+    return publicRecord(row,new Blob([data.bytes],{type:row.type}));
+  });
+}
+
+/**
+ * Queue dependent requests inside the native read event. WebKit can deactivate
+ * transactions before an awaited continuation gets a chance to add requests.
+ */
+function useAttachmentRows<R,T>(
+  connection:IDBDatabase, mode:IDBTransactionMode,
+  read:(store:IDBObjectStore)=>IDBRequest<R>,
+  use:(store:IDBObjectStore,payload:IDBObjectStore,result:R)=>T|Promise<T>,
+) {
+  const transaction=connection.transaction([storeName,payloadName],mode),completed=done(transaction);
+  const value=new Promise<T>((resolve,reject)=>{
+    const store=transaction.objectStore(storeName),payload=transaction.objectStore(payloadName);
+    function fail(error:unknown){
+      try{transaction.abort();}catch{/* A failed request can already have aborted. */}
+      reject(error);
+    }
+    try{
+      const reading=read(store);
+      reading.onsuccess=()=>{
+        try{resolve(use(store,payload,reading.result));}
+        catch(error){fail(error);}
+      };
+      reading.onerror=()=>fail(reading.error??new Error("Attachment storage couldn’t finish."));
+    }catch(error){fail(error);}
+  });
+  return value.then(async result=>{await completed;return result;}).catch(handleDbError);
+}
+
 function handleDbError(error:unknown):never {
   if(error instanceof DOMException && (error.name==="QuotaExceededError" || error.name==="NS_ERROR_DOM_QUOTA_REACHED"))
     throw new Error("Your browser’s storage is full. Export or remove attachments to make space.");
@@ -165,32 +206,31 @@ function handleDbError(error:unknown):never {
 }
 
 export async function listNotebookAttachments(scope:string,noteId:string) {
-  const key=scopePage(scope,noteId);
-  const connection=await db(), tx=connection.transaction(storeName,"readonly"), completed=done(tx);
-  const rows=await getRows(tx.objectStore(storeName),"page",key);
-  await completed;
-  return rows.sort((a,b)=>a.createdAt-b.createdAt).map(publicRecord);
+  const key=scopePage(scope,noteId), connection=await db();
+  return useAttachmentRows(connection,"readonly",os=>os.index("page").getAll(IDBKeyRange.only(key)) as IDBRequest<StoredRecord[]>,
+    (_,data,rows)=>Promise.all(rows.sort((a,b)=>a.createdAt-b.createdAt).map(row=>readAttachment(row,data))));
 }
 
 export async function listNotebookAttachmentGroups(scope:string,noteIds:ReadonlySet<string>) {
   scopePage(scope,"backup");
-  const connection=await db(), tx=connection.transaction(storeName,"readonly"), completed=done(tx);
-  const rows=await getRows(tx.objectStore(storeName),"scope",scope);
-  await completed;
-  const grouped=new Map<string,NotebookAttachment[]>();
-  for(const row of rows) {
-    if(!noteIds.has(row.noteId))continue;
-    const pages=grouped.get(row.noteId)??[];
-    pages.push(publicRecord(row));grouped.set(row.noteId,pages);
-  }
-  return grouped;
+  const connection=await db();
+  return useAttachmentRows(connection,"readonly",os=>os.index("scope").getAll(IDBKeyRange.only(scope)) as IDBRequest<StoredRecord[]>,async (_,data,rows)=>{
+    // All payload reads are queued by the synchronous map, before the first await.
+    const selected=await Promise.all(rows.filter(row=>noteIds.has(row.noteId)).map(async row=>[row.noteId,await readAttachment(row,data)] as const));
+    const grouped=new Map<string,NotebookAttachment[]>();
+    for(const [noteId,entry] of selected){
+      const pages=grouped.get(noteId)??[];
+      pages.push(entry);grouped.set(noteId,pages);
+    }
+    return grouped;
+  });
 }
 
 export async function addNotebookAttachments(scope:string,noteId:string,files:readonly NotebookAttachmentFile[]) {
   scopePage(scope,noteId);
   if(!files.length||files.length>attachmentLimits.countPerPage)throw new Error("Choose up to 12 attachments at a time.");
   // The writer owns validation too: callers cannot bypass the byte policy by forging metadata.
-  const checked:NotebookAttachmentFile[]=[];
+  const checked:Array<{file:NotebookAttachmentFile;bytes:ArrayBuffer}>=[];
   let total=0;
   for(const file of files){
     const prepared=await prepareNotebookAttachment(file.blob,file.name,file.caption);
@@ -198,46 +238,47 @@ export async function addNotebookAttachments(scope:string,noteId:string,files:re
     if(total>attachmentLimits.bytesPerPage)throw new Error("Attachments can use at most 24 MB per page.");
     const marks=readNotebookPdfMarks(file.pdfMarks);
     if(marks===null||(marks.length&&prepared.type!=="application/pdf"))throw new Error("This file contains invalid PDF page marks.");
-    checked.push({...prepared,...marks.length&&{pdfMarks:marks}});
+    // Blob/File serialization can fail in WebKit or in an embedded browser.
+    // Store a byte buffer in a separate object store, leaving metadata reads cheap.
+    checked.push({file:{...prepared,...marks.length&&{pdfMarks:marks}},bytes:await prepared.blob.arrayBuffer()});
   }
-  const connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
-  const os=tx.objectStore(storeName);
-  try {
-    const all=await getRows(os,"scope",scope), existing=all.filter(row=>row.noteId===noteId);
+  const connection=await db();
+  const added=await useAttachmentRows(connection,"readwrite",os=>os.index("scope").getAll(IDBKeyRange.only(scope)) as IDBRequest<StoredRecord[]>,(os,data,all)=>{
+    const existing=all.filter(row=>row.noteId===noteId);
     if(existing.length+checked.length>attachmentLimits.countPerPage)throw new Error("This page already has too many attachments (12 max).");
     if(existing.reduce((n,x)=>n+x.size,0)+total>attachmentLimits.bytesPerPage)throw new Error("Attachments can use at most 24 MB per page.");
     if(all.length+checked.length>attachmentLimits.countPerScope ||
        all.reduce((n,x)=>n+x.size,0)+total>attachmentLimits.bytesPerScope)
       throw new Error("Your notebook attachment storage is full. Export or remove attachments to make space.");
     const now=Date.now();
-    const added:StoredRecord[]=checked.map(file=>({...file,scope,noteId,id:crypto.randomUUID(),createdAt:now,updatedAt:now}));
-    for(const row of added)os.add(row);
-    await completed;
-    return added.map(publicRecord);
-  }catch(error) {
-    try{tx.abort();}catch{/* already complete */}
-    handleDbError(error);
-  }
+    return checked.map(({file,bytes})=>{
+      const {blob,...fields}=file;
+      const key={scope,noteId,id:crypto.randomUUID()};
+      const row:StoredRecord={...fields,...key,createdAt:now,updatedAt:now};
+      os.add(row);
+      data.add({...key,bytes} satisfies StoredPayload);
+      return publicRecord(row,blob);
+    });
+  });
+  return added;
 }
 export async function updateNotebookAttachment(scope:string,noteId:string,id:string,name:unknown,caption:unknown) {
-  const prefix=scopePage(scope,noteId), connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
-  const os=tx.objectStore(storeName), row=await req(os.get([...prefix,id])) as StoredRecord|undefined;
-  if(!row){await completed;throw new Error("This attachment is no longer on the page.");}
-  row.name=safeAttachmentName(name,row.type);
-  row.caption=safeAttachmentCaption(caption);
-  row.updatedAt=Date.now();
-  os.put(row);
-  try{await completed;}catch(error){handleDbError(error);}
-  return publicRecord(row);
+  const prefix=scopePage(scope,noteId), connection=await db();
+  return useAttachmentRows(connection,"readwrite",os=>os.get([...prefix,id]) as IDBRequest<StoredRecord|undefined>,(os,data,value)=>{
+    if(!value)throw new Error("This attachment is no longer on the page.");
+    value.name=safeAttachmentName(name,value.type);
+    value.caption=safeAttachmentCaption(caption);
+    value.updatedAt=Date.now();
+    os.put(value);
+    return readAttachment(value,data);
+  });
 }
 /** Update a local PDF's sidecar marks in the same scoped, atomic IndexedDB row. */
 async function changeNotebookAttachmentMarks(scope:string,noteId:string,attachmentId:string,mutate:(items:NotebookPdfMark[])=>NotebookPdfMark[]) {
   const prefix=scopePage(scope,noteId);
   if(!isNotebookPdfId(attachmentId))throw new Error("Invalid notebook attachment.");
-  const connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
-  const os=tx.objectStore(storeName);
-  try{
-    const row=await req(os.get([...prefix,attachmentId])) as StoredRecord|undefined;
+  const connection=await db();
+  return useAttachmentRows(connection,"readwrite",os=>os.get([...prefix,attachmentId]) as IDBRequest<StoredRecord|undefined>,(os,_,row)=>{
     if(!row||row.type!=="application/pdf")throw new Error("This PDF is no longer attached to the page.");
     const previous=readNotebookPdfMarks(row.pdfMarks);
     if(previous===null)throw new Error("The saved PDF marks couldn’t be read. They haven’t been overwritten.");
@@ -246,12 +287,8 @@ async function changeNotebookAttachmentMarks(scope:string,noteId:string,attachme
     row.pdfMarks=next;
     row.updatedAt=Date.now();
     os.put(row);
-    await completed;
     return next;
-  }catch(error){
-    try{tx.abort();}catch{/* Already finished */}
-    handleDbError(error);
-  }
+  });
 }
 
 export function saveNotebookAttachmentPdfMark(scope:string,noteId:string,attachmentId:string,input:NotebookPdfMarkInput,id?:string) {
@@ -274,16 +311,16 @@ export function deleteNotebookAttachmentPdfMark(scope:string,noteId:string,attac
 }
 
 export async function deleteNotebookAttachment(scope:string,noteId:string,id:string) {
-  const prefix=scopePage(scope,noteId), connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
+  const prefix=scopePage(scope,noteId), connection=await db(), tx=connection.transaction([storeName,payloadName],"readwrite"), completed=done(tx);
   tx.objectStore(storeName).delete([...prefix,id]);
-  await completed;
+  tx.objectStore(payloadName).delete([...prefix,id]);
+  try{await completed;}catch(error){handleDbError(error);}
 }
 export async function deleteNotebookAttachments(scope:string,noteId:string) {
-  const prefix=scopePage(scope,noteId), connection=await db(), tx=connection.transaction(storeName,"readwrite"), completed=done(tx);
-  const os=tx.objectStore(storeName);
-  const keys=await req(os.index("page").getAllKeys(IDBKeyRange.only(prefix)));
-  for(const key of keys)os.delete(key);
-  await completed;
+  const prefix=scopePage(scope,noteId), connection=await db();
+  await useAttachmentRows(connection,"readwrite",os=>os.index("page").getAllKeys(IDBKeyRange.only(prefix)),(os,data,keys)=>{
+    for(const key of keys){os.delete(key);data.delete(key);}
+  });
 }
 
 const bundleKind="elevateu.notebook.attachments";

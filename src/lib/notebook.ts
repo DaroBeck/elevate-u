@@ -43,7 +43,7 @@ export interface NotebookState {
 }
 export interface NotebookSearchOptions {
   notebookId?: string; sectionId?: string; includeTrash?: boolean;
-  onlyTrash?: boolean; favorite?: boolean; tag?: string; parentId?: string | null;
+  onlyTrash?: boolean; favorite?: boolean; tag?: string; parentId?: string | null; now?:number;
 }
 
 const idPattern = /^[a-zA-Z0-9_-]{1,100}$/;
@@ -288,14 +288,22 @@ export function notebookContentText(content: JSONContent): string {
   const separator = ["paragraph", "heading", "codeBlock"].includes(content.type ?? "") ? "" : " ";
   return (content.content ?? []).map(notebookContentText).join(separator);
 }
+// Editing one page reuses the indexed text of every other page in this browser session.
+const notebookTextIndex=new WeakMap<JSONContent,string>();
+const indexNotebookText=(body:JSONContent)=>{
+  const indexed=notebookTextIndex.get(body);if(indexed!==undefined)return indexed;
+  const content=normalizeSearch(notebookContentText(body));
+  notebookTextIndex.set(body,content);return content;
+};
 export function searchNotebookNotes(state: NotebookState, query: string, options: NotebookSearchOptions = {}) {
   const sections = new Map(state.sections.map(section => [section.id, section]));
   const notebooks = new Map(state.notebooks.map(notebook => [notebook.id, notebook]));
   const needle = normalizeSearch(query).trim().slice(0, 300);
   const tokens = needle.match(/"[^"]+"|\S+/g)?.slice(0, 20) ?? [];
-  const operators = new Set(tokens.filter(term => ["is:favorite", "is:favourite", "has:resource", "has:ink", "has:subpages", "in:trash"].includes(term)));
+  const operators = new Set(tokens.filter(term => ["is:favorite", "is:favourite", "has:resource", "has:ink", "has:subpages", "has:cards", "is:daily", "is:due", "in:trash"].includes(term)));
   const terms = tokens.filter(term => !operators.has(term)).map(term => term.replace(/^"|"$/g, ""));
   const activeParents = operators.has("has:subpages") ? new Set(state.notes.filter(note => note.archivedAt === null && note.parentId).map(note => note.parentId)) : undefined;
+  const now=operators.has("is:due")?(options.now??Date.now()):0;
   const tag = options.tag ? normalizeSearch(options.tag.replace(/^#/, "").trim()) : "";
   const result: { note: NotebookNote; score: number }[] = [];
   for (const note of state.notes) {
@@ -304,6 +312,9 @@ export function searchNotebookNotes(state: NotebookState, query: string, options
     if (operators.has("has:resource") && !note.resource) continue;
     if (operators.has("has:ink") && !note.ink?.length) continue;
     if (activeParents && !activeParents.has(note.id)) continue;
+    if (operators.has("has:cards") && !note.recall?.length) continue;
+    if (operators.has("is:due") && !note.recall?.some(card=>card.dueAt<=now)) continue;
+    if (operators.has("is:daily") && !note.dailyDate) continue;
     if (options.parentId !== undefined && (note.parentId ?? null) !== options.parentId) continue;
     if (options.favorite !== undefined && note.favorite !== options.favorite) continue;
     const section = sections.get(note.sectionId);
@@ -312,9 +323,10 @@ export function searchNotebookNotes(state: NotebookState, query: string, options
     const tags = note.tags.map(normalizeSearch);
     if (tag && !tags.includes(tag)) continue;
     const title = normalizeSearch(note.title);
-    const context = [note.resource?.title, section?.title, section && notebooks.get(section.notebookId)?.title].filter(Boolean).join(" ");
-    const text = terms.length > 0 ? normalizeSearch(notebookContentText(note.content) + " " + context) : "";
-    if (!terms.every(term => term.startsWith("#") ? tags.includes(term.slice(1)) : title.includes(term) || tags.some(item => item.includes(term)) || text.includes(term))) continue;
+    const context = terms.length?[note.resource?.title,section?.title,section&&notebooks.get(section.notebookId)?.title].filter(Boolean).join(" "):"";
+    let content:string|undefined;
+    const readContent=()=>content??=(indexNotebookText(note.content)+" "+normalizeSearch(context));
+    if (!terms.every(term => term.startsWith("#") ? tags.includes(term.slice(1)) : title.includes(term) || tags.some(item => item.includes(term)) || readContent().includes(term))) continue;
     const score = !needle ? 0 : (title === needle ? 100 : title.includes(needle) ? 45 : 0) +
       terms.reduce((total, term) => total + (title.includes(term) ? 10 : 0) + (tags.includes(term.replace(/^#/, "")) ? 20 : 0), 0);
     result.push({ note, score });

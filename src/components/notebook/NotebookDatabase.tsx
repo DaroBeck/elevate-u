@@ -1,13 +1,14 @@
 "use client";
 
-import { Archive, CalendarDays, ChevronDown, ClipboardCopy, Columns3, Download, Filter, LayoutGrid, ListPlus, MoreHorizontal, Plus, Search, Table2, Trash2, Undo2, X } from "lucide-react";
+import { Archive, CalendarDays, ChevronDown, ClipboardCopy, Columns3, Download, Filter, LayoutGrid, Link2, ListPlus, MoreHorizontal, Plus, Search, Table2, Trash2, Undo2, X } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { addStudyInboxTask } from "@/lib/studyInboxStorage";
 import {
-  databaseBackupLimit, databaseBoard, databaseDateGroups, databaseKindLabel, databaseLimits, databaseStorageKey, databaseToCsv,
+  databaseBackupLimit, databaseBoard, databaseDateGroups, databaseKindLabel, databaseLimits, databaseStorageKey, databaseText, databaseToCsv, databaseViewMatches,
   defaultDatabaseOptions, displayDatabaseCell, exportDatabaseBackup, importDatabaseBackup, newDatabaseId, normalizeDatabaseCell,
-  normalized, notebookDatabaseChangeEvent, notebookDatabaseKinds, parseDatabaseSnapshot, sanitizeDatabaseColumn, sanitizeDatabaseRow, sanitizeNotebookDatabase, visibleDatabaseRows,
-  type DatabaseColumn, type DatabaseFilter, type DatabaseRow, type DatabaseValue, type DatabaseView, type NotebookDatabaseKind, type NotebookDatabaseState,
+  normalized, notebookDatabaseChangeEvent, notebookDatabaseKinds, openDatabaseView, parseDatabaseSnapshot, readDatabaseView, isDatabaseId, sanitizeDatabaseColumn, sanitizeDatabaseRow, sanitizeNotebookDatabase, visibleDatabaseRows,
+  type DatabaseColumn, type DatabaseFilter, type DatabaseNotebookPage, type DatabaseRow, type DatabaseSavedView, type DatabaseValue, type DatabaseView, type NotebookDatabaseKind, type NotebookDatabaseState,
 } from "@/lib/notebookDatabase";
 import styles from "./NotebookDatabase.module.css";
 
@@ -31,7 +32,13 @@ type Transform = (state: NotebookDatabaseState) => NotebookDatabaseState | undef
 type Feedback = { text: string; error?: boolean };
 type UndoDatabase = { label: string; revision: number; before: NotebookDatabaseState };
 
-export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: string; scope: string; subjects?: readonly string[] }) {
+export function NotebookDatabase({ noteId, scope, subjects = [], notes = [], onOpenNote }: {
+  noteId: string;
+  scope: string;
+  subjects?: readonly string[];
+  notes?: readonly DatabaseNotebookPage[];
+  onOpenNote?: (noteId:string) => void;
+}) {
   const key = databaseStorageKey(scope, noteId), titleId = useId();
   const raw = useSyncExternalStore(subscribe, useCallback(() => {
     try { return localStorage.getItem(key); } catch { return unavailable; }
@@ -39,7 +46,7 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
   const envelope = raw === unavailable ? undefined : parseDatabaseSnapshot(raw);
   const [query, setQuery] = useState("");
   const [showFilter, setShowFilter] = useState(false);
-  const [modal, setModal] = useState<"fields" | "files">();
+  const [modal, setModal] = useState<"fields" | "files" | "views">();
   const [rowEditor, setRowEditor] = useState<{ row: DatabaseRow; original?: string }>();
   const [feedback, setFeedback] = useState<Feedback>();
   const [undo, setUndo] = useState<UndoDatabase>();
@@ -47,6 +54,8 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
   const [confirmation, setConfirmation] = useState<NotebookDatabaseState>();
   const uploadRef = useRef<HTMLInputElement>(null);
   const state = envelope?.state;
+  const pages = notes.filter(note => isDatabaseId(note.id) && note.id !== noteId);
+  const relationTitles = new Map(pages.map(({id,title})=>[id,title]));
 
   function announce(text: string, error = false) { setFeedback({ text, error }); }
   function apply(transform: Transform, message?: string, undoLabel?: string, expected?: number) {
@@ -77,11 +86,45 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
     {raw && raw !== unavailable && <button type="button" className={styles.button} onClick={() => download(raw, "notebook-database-recovery.json", "application/json")}>Save recovery copy</button>}
   </section>;
 
-  const rows = visibleDatabaseRows(state, query), optionColumns = state.columns.filter(column => column.options);
+  const rows = visibleDatabaseRows(state, query, relationTitles), optionColumns = state.columns.filter(column => column.options);
   const dateColumns = state.columns.filter(column => column.kind === "date");
   const board = databaseBoard(state, rows);
   const groups = databaseDateGroups(state, rows);
   const boardField = state.columns.find(column => column.id === state.boardColumn);
+  const savedView=state.savedViews?.find(item=>item.id===state.activeView);
+  const viewChanged=Boolean(savedView&&!databaseViewMatches(state,savedView));
+  function chooseSavedView(id:string, close=false){
+    if(apply(latest=>openDatabaseView(latest,id||undefined),id?"Saved view opened.":"Working view selected.")){
+      setQuery(""); if(close)setModal(undefined);
+    }
+  }
+  function upsertView(title:string, original?:DatabaseSavedView, fromCurrent=true){
+    return apply(latest=>{
+      const clean=databaseText(title,50);
+      if(!clean){announce("Name the view before saving.",true);return;}
+      const items=latest.savedViews??[];
+      if(items.some(item=>item.id!==original?.id&&normalized(item.title)===normalized(clean))){
+        announce("A view with that name already exists.",true);return;
+      }
+      if(!original&&items.length>=databaseLimits.savedViews){announce("This database has reached the saved view limit.",true);return;}
+      const existing=original&&items.find(item=>item.id===original.id);
+      if(original&&(!existing||JSON.stringify(existing)!==JSON.stringify(original))){
+        announce("This saved view changed in another tab. Reopen the latest copy.",true);return;
+      }
+      const id=existing?.id??newDatabaseId();
+      const snapshot:DatabaseSavedView={...(fromCurrent||!existing?readDatabaseView(latest):existing),id,title:clean};
+      return {...latest,savedViews:existing?items.map(item=>item.id===id?snapshot:item):[...items,snapshot],
+        activeView:fromCurrent?id:latest.activeView};
+    },original?fromCurrent?"Saved view updated.":"Saved view renamed.":"Current layout saved as a view.");
+  }
+  function removeView(item:DatabaseSavedView){
+    apply(latest=>{
+      if(JSON.stringify(latest.savedViews?.find(entry=>entry.id===item.id))!==JSON.stringify(item)){
+        announce("This view changed in another tab. Nothing was deleted.",true);return;
+      }
+      return {...latest,savedViews:latest.savedViews?.filter(view=>view.id!==item.id),activeView:latest.activeView===item.id?undefined:latest.activeView};
+    },"Saved view removed. Your rows were kept.","Restore view");
+  }
 
   function addRow(values: Record<string, DatabaseValue> = {}) {
     setFeedback(undefined); setRowEditor({ row: { id: newDatabaseId(), title: "", values } });
@@ -158,6 +201,14 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
         <button type="button" className={styles.button} aria-expanded={showFilter} onClick={() => setShowFilter(!showFilter)}><Filter size={15} aria-hidden /> Filter{state.filter ? " · 1" : ""}</button>
       </div>
     </div>
+    <div className={styles.savedBar}>
+      <label>Saved view<select aria-label="Saved view" value={state.activeView??""} onChange={e=>chooseSavedView(e.target.value)}>
+        <option value="">Working view</option>{state.savedViews?.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
+      </select></label>
+      <button type="button" className={styles.button} onClick={()=>{setFeedback(undefined);setModal("views");}}>Manage views</button>
+      {savedView&&viewChanged&&<><span className={styles.savedChange}>Unsaved view changes</span>
+        <button type="button" className={styles.button} onClick={()=>upsertView(savedView.title,savedView)}>Save view changes</button></>}
+    </div>
     {showFilter && <div className={styles.filterPanel} aria-label="Database filters">
       <label>Filter by<select aria-label="Filter by" value={state.filter?.column ?? ""} onChange={e => setFilter(e.target.value ? { column: e.target.value, op: "contains", value: "" } : undefined)}>
         <option value="">No filter</option><option value="name">Name</option>{choices}
@@ -192,7 +243,7 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
         </th>)}</tr></thead>
         <tbody>{rows.map(row => <tr key={row.id}>
           <th scope="row"><button type="button" className={styles.rowName} onClick={() => editRow(row)} aria-label={"Edit row: " + row.title}>{row.title}</button></th>
-          {state.columns.map(column => <td key={column.id}><InlineField field={column} value={row.values[column.id]} row={row} subjects={subjectValues} onChange={value => updateCell(row.id, column.id, value)} /></td>)}
+          {state.columns.map(column => <td key={column.id}><InlineField field={column} value={row.values[column.id]} row={row} subjects={subjectValues} pages={pages} onOpenNote={onOpenNote} onChange={value => updateCell(row.id, column.id, value)} /></td>)}
         </tr>)}</tbody>
       </table>
     </div>}
@@ -213,7 +264,7 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
           <header><h3>{lane.option || "Unassigned"}</h3><span aria-label={lane.rows.length + " rows"}>{lane.rows.length}</span></header>
           {lane.rows.map(row => <article className={styles.card} key={row.id} draggable onDragStart={e => { e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData(rowTransfer,row.id); }} onDragEnd={() => setFocusLane(undefined)}>
             <button type="button" className={styles.rowName} onClick={() => editRow(row)} aria-label={"Edit row: " + row.title}>{row.title}</button>
-            <RowMetadata row={row} fields={state.columns} exclude={boardField.id}/>
+            <RowMetadata row={row} fields={state.columns} exclude={boardField.id} pages={pages} onOpenNote={onOpenNote}/>
             <InlineField field={boardField} row={row} value={row.values[boardField.id]} subjects={subjectValues} onChange={value => updateCell(row.id, boardField.id, value)}/>
           </article>)}
           <button type="button" className={styles.laneAdd} disabled={state.rows.length >= databaseLimits.rows} onClick={() => addRow(lane.option ? {[boardField.id]:lane.option} : {})}><Plus size={14} aria-hidden /> Add to {lane.option || "Unassigned"}</button>
@@ -229,7 +280,7 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
           <header><h3>{date ? formatDate(date) : "No date"}</h3>{date===localToday()&&<span>Today</span>}</header>
           <ul>{group.map(row => <li key={row.id}>
             <button type="button" className={styles.rowName} onClick={() => editRow(row)} aria-label={"Edit row: "+row.title}>{row.title}</button>
-            <RowMetadata row={row} fields={state.columns} exclude={state.dateColumn}/>
+            <RowMetadata row={row} fields={state.columns} exclude={state.dateColumn} pages={pages} onOpenNote={onOpenNote}/>
           </li>)}</ul>
         </section>)}</div>
       </> : <div className={styles.empty}><h3>Add a Date field</h3><p>Use it for deadlines, lessons or review dates.</p><button className={styles.button} type="button" onClick={() => setModal("fields")}>Edit fields</button></div>}
@@ -240,7 +291,7 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
       {undo && <button type="button" className={styles.button} onClick={() => apply(() => undo.before, "Change undone.", undefined, undo.revision)}><Undo2 size={14} aria-hidden /> {undo.label}</button>}
     </footer>
     {rowEditor && <DatabaseDialog title={rowEditor.original?"Edit row":"New row"} onClose={() => setRowEditor(undefined)}>
-      <RowForm row={rowEditor.row} fields={state.columns} subjects={subjectValues} existing={Boolean(rowEditor.original)} feedback={feedback}
+      <RowForm row={rowEditor.row} fields={state.columns} subjects={subjectValues} pages={pages} existing={Boolean(rowEditor.original)} feedback={feedback}
         onSave={saveRow} onDelete={deleteRow} onClose={() => setRowEditor(undefined)}
         onInbox={rowEditor.original?row => {
           const result=addStudyInboxTask(scope,{title:row.title.slice(0,100),sourceHref:"/hub?view=notebook&noteId="+encodeURIComponent(noteId)});
@@ -256,12 +307,17 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
         },"Database fields updated.","Undo field changes",expected);
       }} />
     </DatabaseDialog>}
+    {modal === "views" && <DatabaseDialog title="Manage saved views" onClose={()=>setModal(undefined)}>
+      <SavedViewForm items={state.savedViews??[]} active={state.activeView} feedback={feedback} onSave={name=>upsertView(name)}
+        onRename={(item,name)=>upsertView(name,item,false)} onOpen={item=>chooseSavedView(item.id,true)}
+        onUpdate={item=>upsertView(item.title,item)} onRemove={removeView}/>
+    </DatabaseDialog>}
     {modal === "files" && <DatabaseDialog title="Database backup and export" onClose={() => {setModal(undefined);setConfirmation(undefined);}}>
       <p>Database backups are separate from your Notebook page backup. Keep a JSON copy if you want to restore your fields, rows and view settings later.</p>
       <div className={styles.fileActions}>
-        <button type="button" className={styles.button} onClick={() => download("\ufeff"+databaseToCsv(state,rows),"study-database.csv","text/csv;charset=utf-8")}><Download size={16} aria-hidden /> Download visible rows as CSV</button>
+        <button type="button" className={styles.button} onClick={() => download("\ufeff"+databaseToCsv(state,rows,relationTitles),"study-database.csv","text/csv;charset=utf-8")}><Download size={16} aria-hidden /> Download visible rows as CSV</button>
         <button type="button" className={styles.button} onClick={() => {
-          void navigator.clipboard?.writeText(databaseToCsv(state,rows)).then(() => announce("Visible rows copied."), () => announce("Clipboard isn’t available. Download the CSV instead.",true));
+          void navigator.clipboard?.writeText(databaseToCsv(state,rows,relationTitles)).then(() => announce("Visible rows copied."), () => announce("Clipboard isn’t available. Download the CSV instead.",true));
           if(!navigator.clipboard)announce("Clipboard isn’t available. Download the CSV instead.",true);
         }}><ClipboardCopy size={16} aria-hidden /> Copy visible rows</button>
         <button type="button" className={styles.button} onClick={() => download(exportDatabaseBackup(state),"study-database.json","application/json")}><Archive size={16} aria-hidden /> Download JSON backup</button>
@@ -280,10 +336,14 @@ export function NotebookDatabase({ noteId, scope, subjects = [] }: { noteId: str
   </section>;
 }
 
-function InlineField({ field, value, row, subjects, onChange }: {
-  field: DatabaseColumn; value: DatabaseValue | undefined; row: DatabaseRow; subjects: readonly string[]; onChange: (value: unknown) => void;
+function InlineField({ field, value, row, subjects, pages=[], onOpenNote, onChange }: {
+  field: DatabaseColumn; value: DatabaseValue | undefined; row: DatabaseRow; subjects: readonly string[]; pages?: readonly DatabaseNotebookPage[]; onOpenNote?: (id:string)=>void; onChange: (value: unknown) => void;
 }) {
   const label = field.title + " for " + row.title;
+  if (field.kind === "relation") return <div className={styles.relation}>
+    <FieldInput field={field} value={value} label={label} subjects={subjects} pages={pages} onChange={onChange}/>
+    <RelationLink id={value} pages={pages} onOpenNote={onOpenNote}/>
+  </div>;
   if (field.kind === "checkbox" || field.options) return <FieldInput field={field} value={value} label={label} subjects={subjects} onChange={onChange} />;
   return <InlineTextField key={JSON.stringify(value ?? null)} field={field} value={value} label={label} subjects={subjects} onChange={onChange}/>;
 }
@@ -305,10 +365,16 @@ function InlineTextField({ field, value, label, subjects, onChange }: {
   </div>;
 }
 
-function FieldInput({ field, value, label, subjects, onChange }: {
-  field: DatabaseColumn; value: DatabaseValue | undefined; label: string; subjects: readonly string[]; onChange: (value: unknown) => void;
+function FieldInput({ field, value, label, subjects, pages=[], onChange }: {
+  field: DatabaseColumn; value: DatabaseValue | undefined; label: string; subjects: readonly string[]; pages?: readonly DatabaseNotebookPage[]; onChange: (value: unknown) => void;
 }) {
   const suggestion = useId();
+  if(field.kind==="relation")return <select className={styles.fieldInput} aria-label={label}
+    value={typeof value==="string"?value:""} onChange={e=>onChange(e.target.value)}>
+    <option value="">None</option>
+    {typeof value==="string"&&value&&!pages.some(page=>page.id===value)&&<option value={value}>Missing page</option>}
+    {pages.map(page=><option key={page.id} value={page.id}>{page.title}</option>)}
+  </select>;
   if (field.kind === "checkbox") return <input className={styles.checkbox} type="checkbox" checked={value === true} aria-label={label} onChange={e => onChange(e.target.checked)}/>;
   if (field.options) return <select className={styles.fieldInput} aria-label={label} value={typeof value === "string" ? value : ""} onChange={e => onChange(e.target.value)}>
     <option value="">Not set</option>{field.options.map(option => <option key={option} value={option}>{option}</option>)}
@@ -323,15 +389,24 @@ function FieldInput({ field, value, label, subjects, onChange }: {
   </>;
 }
 
-function RowMetadata({ row, fields, exclude }: { row: DatabaseRow; fields: DatabaseColumn[]; exclude?: string }) {
+function RelationLink({ id, pages, onOpenNote }: { id: DatabaseValue|undefined; pages: readonly DatabaseNotebookPage[]; onOpenNote?: (id:string)=>void }) {
+  if(!isDatabaseId(id))return null;
+  const page=pages.find(item=>item.id===id);
+  if(!page)return null;
+  return onOpenNote?<button type="button" className={styles.relationLink} aria-label={"Open notebook page: "+page.title} onClick={()=>onOpenNote(id)}><Link2 size={14} aria-hidden /> {page.title}</button>
+    : <Link className={styles.relationLink} aria-label={"Open notebook page: "+page.title} href={"/hub?view=notebook&noteId="+encodeURIComponent(id)}><Link2 size={14} aria-hidden /> {page.title}</Link>;
+}
+function RowMetadata({ row, fields, exclude, pages, onOpenNote }: { row: DatabaseRow; fields: DatabaseColumn[]; exclude?: string; pages:readonly DatabaseNotebookPage[]; onOpenNote?: (id:string)=>void }) {
   const shown = fields.filter(field => field.id!==exclude && row.values[field.id]!==undefined).slice(0,4);
   return shown.length ? <ul className={styles.badges} aria-label="Row details">{shown.map(field => <li key={field.id}>
-    <span className="sr-only">{field.title}: </span>{field.kind==="date" ? formatDate(row.values[field.id] as string) : displayDatabaseCell(row.values[field.id],field)}
+    <span className="sr-only">{field.title}: </span>{field.kind==="date" ? formatDate(row.values[field.id] as string) : field.kind==="relation"?
+      (pages.some(page=>page.id===row.values[field.id])?<RelationLink id={row.values[field.id]} pages={pages} onOpenNote={onOpenNote}/>:"Missing page") :
+      displayDatabaseCell(row.values[field.id],field)}
   </li>)}</ul> : null;
 }
 
-function RowForm({ row, fields, subjects, existing, feedback, onSave, onDelete, onClose, onInbox }: {
-  row: DatabaseRow; fields: DatabaseColumn[]; subjects: readonly string[]; existing: boolean;
+function RowForm({ row, fields, subjects, pages, existing, feedback, onSave, onDelete, onClose, onInbox }: {
+  row: DatabaseRow; fields: DatabaseColumn[]; subjects: readonly string[]; pages: readonly DatabaseNotebookPage[]; existing: boolean;
   onSave: (row: DatabaseRow) => void; onDelete: (row: DatabaseRow) => void; onClose: () => void; onInbox?: (row: DatabaseRow) => void; feedback?: Feedback;
 }) {
   const [title, setTitle] = useState(row.title);
@@ -344,7 +419,7 @@ function RowForm({ row, fields, subjects, existing, feedback, onSave, onDelete, 
   return <form className={styles.dialogForm} onSubmit={submit}>
     <label>Row name<input required maxLength={140} value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Redo cell structure questions" autoFocus /></label>
     <div className={styles.rowFormFields}>{fields.map(field => <label key={field.id}>{field.title}
-      <FieldInput label={field.title} field={field} value={values[field.id]} subjects={subjects} onChange={value => setValues(previous => ({ ...previous, [field.id]: value as DatabaseValue }))} />
+      <FieldInput label={field.title} field={field} value={values[field.id]} subjects={subjects} pages={pages} onChange={value => setValues(previous => ({ ...previous, [field.id]: value as DatabaseValue }))} />
     </label>)}</div>
     {feedback && <p role={feedback.error?"alert":"status"}>{feedback.text}</p>}
     {remove && <div className={styles.confirm}>
@@ -438,4 +513,37 @@ function DatabaseDialog({ title, onClose, children }: { title:string; onClose:()
 function download(text: string, name: string, type: string) {
   const url=URL.createObjectURL(new Blob([text],{type})), link=document.createElement("a");
   link.href=url; link.download=name;document.body.append(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function SavedViewForm({items,active,feedback,onSave,onOpen,onRename,onUpdate,onRemove}:{
+  items:readonly DatabaseSavedView[];active?:string;feedback?:Feedback;
+  onSave:(title:string)=>boolean;onOpen:(item:DatabaseSavedView)=>void;onRename:(item:DatabaseSavedView,title:string)=>boolean;
+  onUpdate:(item:DatabaseSavedView)=>boolean;onRemove:(item:DatabaseSavedView)=>void;
+}) {
+  const [title,setTitle]=useState("");
+  const [rename,setRename]=useState<{id:string;title:string}>();
+  return <div className={styles.savedManager}>
+    <p>Save a layout, filters, sort and grouping together. All views share the same rows and fields.</p>
+    <form className={styles.savedForm} onSubmit={e=>{e.preventDefault();if(onSave(title))setTitle("");}}>
+      <label>New view name<input aria-label="New view name" value={title} required maxLength={50} placeholder="e.g. Biology deadlines" onChange={e=>setTitle(e.target.value)}/></label>
+      <button type="submit" className={styles.primary} disabled={items.length>=databaseLimits.savedViews}>Save new view</button>
+    </form>
+    {items.length?<ul>{items.map(item=><li key={item.id}>
+      {rename?.id===item.id?<form className={styles.savedForm} onSubmit={e=>{e.preventDefault();if(onRename(item,rename.title))setRename(undefined);}}>
+        <label>Rename view<input aria-label="Rename view" value={rename.title} required maxLength={50} onChange={e=>setRename({...rename,title:e.target.value})}/></label>
+        <button className={styles.button} type="submit">Save name</button>
+        <button className={styles.button} type="button" onClick={()=>setRename(undefined)}>Cancel</button>
+      </form>:<>
+        <p><strong>{item.title}</strong>{item.id===active&&<span> · Open</span>}</p>
+        <p>{item.view==="board"?"Board":item.view==="dates"?"By date":"Table"}{item.filter?" · Filtered":""}{item.sort?" · Sorted":""}</p>
+        <div className={styles.actions}>
+          <button type="button" className={styles.button} aria-label={"Open view: "+item.title} onClick={()=>onOpen(item)}>Open</button>
+          <button type="button" className={styles.button} aria-label={"Rename view: "+item.title} onClick={()=>setRename({id:item.id,title:item.title})}>Rename</button>
+          {item.id===active&&<button className={styles.button} type="button" onClick={()=>onUpdate(item)}>Update from current layout</button>}
+          <button type="button" className={styles.button} aria-label={"Remove view: "+item.title} onClick={()=>onRemove(item)}><Trash2 size={15} aria-hidden /></button>
+        </div>
+      </>}
+    </li>)}</ul>:<p>No saved views yet.</p>}
+    {feedback&&<p role={feedback.error?"alert":"status"}>{feedback.text}</p>}
+  </div>;
 }

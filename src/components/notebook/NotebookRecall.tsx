@@ -5,7 +5,7 @@ import { BookOpenCheck, Download, Eye, Layers, Plus, RotateCcw, Trash2 } from "l
 import { addNotebookRecall, editNotebookRecall, notebookAnswerLimit, notebookPromptLimit, notebookRecallTsv, orderNotebookRecall, parseRecallPairs, rateNotebookRecall, type NotebookRecallCard, type NotebookRecallRating } from "@/lib/notebookRecall";
 import styles from "./NotebookRecall.module.css";
 
-type Props={cards:NotebookRecallCard[];onChange:(cards:NotebookRecallCard[])=>void;sourceText?:string;disabled?:boolean};
+type Props={cards:NotebookRecallCard[];onChange:(cards:NotebookRecallCard[])=>void;sourceText?:string;draftAnswer?:string;onClearDraft?:()=>void;disabled?:boolean};
 const timing=new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"short"});
 const dueLabel=(card:NotebookRecallCard,now:number)=>card.dueAt<=now?"Ready to review":timing.format(card.dueAt);
 function exportCards(cards:NotebookRecallCard[]){
@@ -13,13 +13,13 @@ function exportCards(cards:NotebookRecallCard[]){
   link.href=url;link.download="notebook-study-cards.tsv";link.click();setTimeout(()=>URL.revokeObjectURL(url),500);
 }
 
-export function NotebookRecall({cards,onChange,sourceText,disabled}:Props){
+export function NotebookRecall({cards,onChange,sourceText,draftAnswer,onClearDraft,disabled}:Props){
   const [view,setView]=useState<"cards"|"review">("cards");
   const [now,setNow]=useState(()=>Date.now());
   const [queue,setQueue]=useState<string[]>([]);
   const [revealed,setRevealed]=useState(false);
   const [answer,setAnswer]=useState("");
-  const [editing,setEditing]=useState<string|undefined>();
+  const [editing,setEditing]=useState<string|undefined>(draftAnswer?"new":undefined);
   const [confirm,setConfirm]=useState<string>();
   const [notice,setNotice]=useState("");
   const [bulk,setBulk]=useState(false);
@@ -45,7 +45,7 @@ export function NotebookRecall({cards,onChange,sourceText,disabled}:Props){
     }else{
       const next=addNotebookRecall(cards,question,solution);
       if(next.error){setNotice(next.error);return;}
-      onChange(next.cards);setEditing(undefined);setNotice("Study card added.");
+      onChange(next.cards);setEditing(undefined);onClearDraft?.();setNotice("Study card added.");
     }
   }
   function start(all:boolean){
@@ -99,9 +99,9 @@ export function NotebookRecall({cards,onChange,sourceText,disabled}:Props){
         <button type="button" className={styles.action} onClick={()=>exportCards(cards)} disabled={!cards.length}><Download size={16} aria-hidden="true"/> Export cards</button>
       </div>
       {editing&&<form className={styles.form} onSubmit={onSave} key={editing}>
-        <label className={styles.label}>Question<input name="prompt" required maxLength={notebookPromptLimit} defaultValue={active?.prompt}/></label>
-        <label className={styles.label}>Answer<textarea name="answer" required maxLength={notebookAnswerLimit} rows={3} defaultValue={active?.answer}/></label>
-        <div className={styles.actions}><button type="submit" className={styles.primary}>Save card</button><button type="button" className={styles.action} onClick={()=>setEditing(undefined)}>Cancel</button></div>
+        <label className={styles.label}>Question<input name="prompt" autoFocus={Boolean(draftAnswer&&!active)} required maxLength={notebookPromptLimit} defaultValue={active?.prompt}/></label>
+        <label className={styles.label}>Answer<textarea name="answer" required maxLength={notebookAnswerLimit} rows={3} defaultValue={active?.answer??draftAnswer}/></label>
+        <div className={styles.actions}><button type="submit" className={styles.primary}>Save card</button><button type="button" className={styles.action} onClick={()=>{setEditing(undefined);onClearDraft?.();}}>Cancel</button></div>
       </form>}
       {bulk&&<form className={styles.form} onSubmit={importPairs}>
         <label className={styles.label}>Question and answer pairs<textarea rows={5} value={pairs} placeholder="What is osmosis? :: The net movement of water across a partially permeable membrane." maxLength={80_000} onChange={e=>setPairs(e.target.value)}/></label>

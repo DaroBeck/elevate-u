@@ -1,0 +1,26 @@
+.reader{display:grid;gap:.7rem;min-width:0}
+.reader h3{display:flex;align-items:center;gap:.4rem;font-weight:720}
+.reader header p,.message{font-size:.8rem;color:var(--color-secondary)}
+.controls,.actions{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;min-width:0}
+.controls label{display:grid;gap:.18rem;min-width:6rem;font-size:.76rem;font-weight:620}
+.controls select,.actions button{min-height:2.75rem;padding:.3rem .55rem;border-radius:.55rem;border:1px solid var(--surface-border);background:var(--color-primary-light);color:var(--foreground);font-size:.81rem}
+.controls .check{display:flex;min-height:2.75rem;gap:.35rem;align-items:center}
+.controls .check input{accent-color:var(--color-accent)}
+.actions button{display:inline-flex;align-items:center;gap:.35rem}
+.actions button:disabled{opacity:.5}
+.actions>span{font-size:.75rem;color:var(--color-secondary)}
+.paper{padding:clamp(.6rem,2vw,1.4rem);background:var(--color-primary-light);border-radius:.75rem;border:1px solid var(--surface-border);min-width:0;color:var(--foreground);font:inherit}
+.paper[data-mode=paper]{background:#fbf3e5;color:#291d17}
+.paper[data-mode=dark]{background:#11141a;color:#f5f1e7}
+.paper[data-font=serif]{font-family:Georgia,"Times New Roman",serif}
+.paper[data-size=large]{font-size:1.2rem}
+.paper[data-size=largest]{font-size:1.43rem}
+.paper[data-space=true]{letter-spacing:.025em;line-height:1.85;word-spacing:.07em}
+.paper h4{font-weight:730;font-size:clamp(1.1rem,3vw,1.75rem);margin:0 0 .5rem}
+.paper h5{font-size:1.12em;font-weight:700}
+.block{max-width:64ch;margin:.35rem 0;padding:.32rem .44rem;border-left:3px solid transparent;border-radius:.25rem;overflow-wrap:anywhere;line-height:inherit;scroll-margin-top:8rem}
+.block[data-active=true]{border-left-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 13%,transparent)}
+.paper[data-space=true] .block{margin:.72rem 0}
+.block pre{white-space:pre-wrap}
+.paper :is(p,pre){margin:0;white-space:pre-wrap}
+@media print{.reader header,.controls,.actions,.message{display:none!important}.paper{background:white!important;color:black!important;padding:0;border:none}}

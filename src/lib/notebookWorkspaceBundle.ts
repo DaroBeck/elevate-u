@@ -1,7 +1,7 @@
 import { addNotebookAttachments, exportNotebookAttachmentPack, importNotebookAttachmentPack, listNotebookAttachmentGroups, type NotebookAttachmentFile } from "./notebookAttachments";
 import { exportNotebookBackup, parseNotebookBackup } from "./notebookBackup";
 import { parseNotebookCanvas, type NotebookCanvasData } from "./notebookCanvas";
-import { loadNotebookDatabase, parseNotebookDatabase, saveNotebookDatabase, serializeNotebookDatabase, type NotebookDatabaseState } from "./notebookDatabase";
+import { loadNotebookDatabase, parseNotebookDatabase, remapDatabaseNoteRelations, saveNotebookDatabase, serializeNotebookDatabase, type NotebookDatabaseState } from "./notebookDatabase";
 import { loadNotebookCollections, mergeNotebookCollections, readNotebookCollections, serializeNotebookCollections, updateNotebookCollections, type NotebookCollection } from "./notebookCollections";
 import { NOTEBOOK_LIMITS, isNotebookId, type NotebookState } from "./notebook";
 
@@ -110,7 +110,7 @@ export async function restoreNotebookWorkspaceParts(scope:string,parts:readonly 
       catch{failures++;}
     }
     if(part.database){
-      if(saveNotebookDatabase(scope,noteId,part.database))databases++;else failures++;
+      if(saveNotebookDatabase(scope,noteId,remapDatabaseNoteRelations(part.database,noteIds,true)))databases++;else failures++;
     }
     if(part.attachments?.length){
       try{attachments+=(await addNotebookAttachments(scope,noteId,part.attachments)).length;}
