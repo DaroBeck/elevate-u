@@ -22,12 +22,12 @@ export function allowedSlot(slot: Pick<PlannerEntry,"date"|"time"|"duration">, a
     && +new Date(slot.date+"T"+slot.time)>now && !exams.some(x=>x.exam.date===slot.date)
     && !existing.some(e=>e.status!=="skipped"&&slotsOverlap({...slot,title:"Revision"},e));
 }
-export function realisticPlan({subjects,existing,exams,now,availability,duration,limit,before,adjustment,exclude=[],keep=[]}:{
+export function realisticPlan({subjects,existing,exams,now,availability,duration,limit,before,adjustment,exclude=[],keep=[],blocked=[]}:{
   subjects:readonly PlannerSubject[]; existing:readonly PlannerEntry[]; exams:readonly PlanExam[]; now:number;
   availability:Availability;duration:number;limit:number;before?:string;adjustment?:PreviewAdjustment;
-  exclude?:readonly string[];keep?:readonly Suggestion[];
+  exclude?:readonly string[];keep?:readonly Suggestion[];blocked?:readonly PlannerEntry[];
 }):Suggestion[] {
-  const start=new Date(now), today=dateKey(start);
+  const start=new Date(now), today=dateKey(start), occupied=[...existing,...blocked];
   const counts=new Map(subjects.map(s=>[s.key,existing.filter(e=>e.subjectKey===s.key&&e.status!=="skipped"&&e.date>=today&&e.date<=dateKey(new Date(start.getFullYear(),start.getMonth(),start.getDate()+6))).length+keep.filter(e=>e.subjectKey===s.key).length]));
   const upcoming=exams.filter(x=>x.official&&!x.exam.detailsEdited&&x.exam.subjectPath&&x.exam.date>=today)
     .sort((a,b)=>a.exam.date.localeCompare(b.exam.date));
@@ -45,7 +45,7 @@ export function realisticPlan({subjects,existing,exams,now,availability,duration
     for(const t of times){
       const time=clock(t), size=oneSlot?Math.min(15,duration):duration;
       const slot={date,time,duration:size};
-      if(exclude.includes(date+time)||!allowedSlot(slot,availability,exams,existing,now))continue;
+      if(exclude.includes(date+time)||!allowedSlot(slot,availability,exams,occupied,now))continue;
       const nextFor=(key:string)=>upcoming.find(x=>x.exam.subjectPath===key&&x.exam.date>date);
       const subject=[...subjects].sort((a,b)=>{
         const aa=nextFor(a.key)?.exam.date??"9999", bb=nextFor(b.key)?.exam.date??"9999";

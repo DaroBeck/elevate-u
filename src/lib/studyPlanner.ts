@@ -1,4 +1,7 @@
-export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string; originalDuration?:number; completedOn?:string; reviewStage?:number; reviewHandled?:true; noReview?:true; planKey?:string; sourceHref?:string};
+import {parsePlanResource} from "./planResourceLinks";
+import {isPlannerColor,type PlannerColor} from "./plannerColors";
+export type PlannerResourceKind = "topic"|"paper"|"cards";
+export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string; originalDuration?:number; completedOn?:string; reviewStage?:number; reviewHandled?:true; noReview?:true; planKey?:string; sourceHref?:string; color?:PlannerColor; resourceKind?:PlannerResourceKind};
 export type PlannerSubject = { key: string; label: string };
 
 const pad = (n:number) => String(n).padStart(2,"0");
@@ -11,6 +14,13 @@ export function calendarDays(month:string) {
   const offset=(first.getDay()+6)%7;
   const count=Math.ceil((offset+new Date(first.getFullYear(),first.getMonth()+1,0).getDate())/7)*7;
   return Array.from({length:count},(_,i)=>dateKey(new Date(first.getFullYear(),first.getMonth(),i+1-offset)));
+}
+function cleanPlannerSource(value:unknown,course?:string,kind?:PlannerResourceKind):string|undefined {
+  if(typeof value!=="string"||value.length>1400)return;
+  const exact=/^(\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+)\/(full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?|flashcards)$/.exec(value);
+  if(!exact||(course&&exact[1]!==course))return;
+  if(exact[2]==="flashcards")return kind==="cards"&&course?value:undefined;
+  return kind===undefined?value:undefined;
 }
 export function parsePlanner(raw:string):PlannerEntry[] {
   try {
@@ -31,8 +41,13 @@ export function parsePlanner(raw:string):PlannerEntry[] {
       if (v.noReview===true) item.noReview=true;
       if (Number.isInteger(v.originalDuration) && v.originalDuration >= 5 && v.originalDuration <= 480) item.originalDuration = v.originalDuration;
       if (typeof v.planKey === "string" && v.planKey.length<=691 && !/[\u0000-\u001f]/.test(v.planKey))item.planKey=v.planKey;
-      if (typeof v.sourceHref === "string" && v.sourceHref.length<=1400 &&
-          /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+\/full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?$/.test(v.sourceHref))item.sourceHref=v.sourceHref;
+      if(isPlannerColor(v.color))item.color=v.color;
+      const linked=parsePlanResource({kind:v.resourceKind,label:v.title,href:v.sourceHref},item.subjectKey);
+      const href=linked?.href ?? (v.resourceKind!=="topic"&&v.resourceKind!=="paper" ? cleanPlannerSource(v.sourceHref,item.subjectKey,v.resourceKind) : undefined);
+      if(href) {
+        item.sourceHref=href;
+        if(v.resourceKind==="topic"||v.resourceKind==="paper"||v.resourceKind==="cards")item.resourceKind=v.resourceKind;
+      }
       if (item.status === "done" && typeof v.completedOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.completedOn)
         && Number.isFinite(+dayAt(v.completedOn)) && dateKey(dayAt(v.completedOn)) === v.completedOn) item.completedOn = v.completedOn;
       return [item];
