@@ -1,5 +1,6 @@
 "use client";
 
+import { notebookJsonBackupFileLimit } from "@/lib/notebookBackup";
 import Link from "next/link";
 
 import { BookOpenText, LibraryBig, CalendarDays, ChevronDown, ChevronRight, CircleHelp, Download, FilePlus2, Files, FolderPlus, History, Link2, Maximize2, Minimize2, Network, RotateCcw, NotebookPen, Plus, Search, Star, Trash2, X } from "lucide-react";
@@ -232,7 +233,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   function open(id:string,focusTitle=false,switchShelf=false,href?:string) {
     const target=state?.notes.find(n=>n.id===id);
     if(switchShelf&&!target){setNotice("That note isn’t available in this browser.");return;}
-    flush();
+    if(!flush())return;
     if(target&&switchShelf){
       const shelf=state?.sections.find(x=>x.id===target.sectionId);
       setBookId(shelf?.notebookId);setSectionId(shelf?.id);setView(target.archivedAt?"trash":"pages");setTagFilter("");setQuery("");
@@ -249,7 +250,8 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     if(focusTitle)requestAnimationFrame(()=>{titleInput.current?.focus();titleInput.current?.select();});
   }
   function switchSection(id:string) {
-    flush();setOverview(false);setSectionId(id);setView("pages");setTagFilter("");setQuery("");navigate(undefined,true);
+    if(!flush())return;
+    setOverview(false);setSectionId(id);setView("pages");setTagFilter("");setQuery("");navigate(undefined,true);
   }
   function showLibraryPanel(open=true){
     setShowLibrary(open);setShowNav(false);
@@ -499,7 +501,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
       }catch{setNotice("The restore was interrupted. Existing pages were not overwritten. Keep this file so you can recover any missing items.");}finally{setBundleWorking(false);setShowImport(false);}
       return;
     }
-    const sizeLimit=files.length===1&&/\.zip$/i.test(files[0].name)?16_000_000:files.length===1&&/\.json$/i.test(files[0].name)?10_000_000:4_000_000;
+    const sizeLimit=files.length===1&&/\.zip$/i.test(files[0].name)?16_000_000:files.length===1&&/\.json$/i.test(files[0].name)?notebookJsonBackupFileLimit:4_000_000;
     if(files.length>24||files.reduce((bytes,f)=>bytes+f.size,0)>sizeLimit){setNotice(`Choose up to 24 files, under ${sizeLimit/1_000_000} MB total.`);return;}
     try {
       const archives=files.filter(file=>/\.(?:json|zip)$/i.test(file.name));
@@ -603,7 +605,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
       <div className={deskStyles.shelfButtons}><button className={deskStyles.save} type="button" onClick={saveCapture}>Save to My Notebook</button><button type="button" onClick={finishCapture}>Don’t add to Notebook</button></div>
     </section>}
     {source&&<div className={styles.sourceBanner}><BookOpenText size={18} aria-hidden="true"/><div><strong>Notes for {source.title}</strong><p>{sourceMatch?"You already have a page linked to this resource.":"Start a page with a link back to this resource."}</p></div><button type="button" className={styles.smallButton} onClick={()=>sourceMatch?open(sourceMatch.id,false,true):newNote(source.title,undefined,source)}>{sourceMatch?"Open existing note":"Create linked note"}</button></div>}
-    {status.kind==="error"&&<div role="alert" className={styles.alert}>{status.message} <button className={styles.smallButton} type="button" onClick={()=>flush()}>Retry save</button><button className={styles.smallButton} type="button" onClick={()=>makeFile(exportNotebookBackup(state),"elevateu-notebook-recovery.json","application/json")}>Save a recovery copy</button><button className={styles.smallButton} type="button" onClick={()=>{setShowVersion("reload");}}>Resolve save issue</button></div>}
+    {status.kind==="error"&&<div role="alert" className={styles.alert}>{status.message} <button className={styles.smallButton} type="button" onClick={()=>flush()}>Retry save</button><button className={styles.smallButton} type="button" onClick={()=>makeFile(exportNotebookBackup(state,undefined,false),"elevateu-notebook-recovery.json","application/json")}>Save a recovery copy</button><button className={styles.smallButton} type="button" onClick={()=>{setShowVersion("reload");}}>Resolve save issue</button></div>}
     {unsavedContent&&<div role="alert" className={styles.alert}>An edit was too large or included unsupported content. The previous copy is unchanged. <button className={styles.smallButton} type="button" onClick={()=>makeFile(unsavedContent.text,"elevateu-unsaved-note.txt","text/plain;charset=utf-8")}>Save unsaved text</button></div>}
     {status.kind==="recovered"&&<div role="status" className={styles.alert}>Restored the most recent readable local copy. Export a backup before making more changes.</div>}
     {notice&&<p role="status" className={styles.notice}><span>{notice}</span><button className={styles.iconButton} type="button" aria-label="Dismiss notice" onClick={()=>setNotice("")}><X size={15} aria-hidden="true"/></button></p>}
@@ -613,17 +615,17 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     </div>}
     <div className={styles.panes}>
       {!focus&&<aside ref={shelfNav} className={styles.shelf} aria-label="Notebooks and pages" data-open={showNav}>
-        <button type="button" className={styles.overviewLink} aria-current={overview?"page":undefined} onClick={()=>{flush();setOverviewAt(Date.now());setOverview(true);setShowNav(false);}}><NotebookPen size={16} aria-hidden="true"/> Notebook overview</button>
+        <button type="button" className={styles.overviewLink} aria-current={overview?"page":undefined} onClick={()=>{if(!flush())return;setOverviewAt(Date.now());setOverview(true);setShowNav(false);}}><NotebookPen size={16} aria-hidden="true"/> Notebook overview</button>
         <NotebookDeskShelves shelves={shelfList} current={section?.id} onChoose={chooseShelf}/>
         <button type="button" className={styles.overviewLink} aria-expanded={showLibrary} onClick={()=>showLibraryPanel(!showLibrary)}><LibraryBig size={16} aria-hidden="true"/> Library links</button>
         <button type="button" className={styles.overviewLink} onClick={()=>setCollections(true)}><Files size={16} aria-hidden="true"/> Collections</button>
         <form className={styles.search} onSubmit={e=>e.preventDefault()}><Search size={17} aria-hidden="true"/><input ref={search} type="search" aria-label="Search all notes" placeholder="Find a note…" value={query} onChange={e=>setQuery(e.target.value)}/></form>
         <div className={deskStyles.shelfButtons}><button type="button" onClick={()=>setFindFiles(true)}>Find files</button><button type="button" onClick={()=>setOrganize(true)}>Organise</button></div>
         {query&&<small className={styles.searchHint}>Try #tags, “quoted phrases”, has:cards or is:daily.</small>}
-        <div role="group" aria-label="Notebook views" className={styles.tabs}>{(["pages","starred","trash"] as const).map(v=><button key={v} type="button" aria-pressed={view===v} onClick={()=>{setOverview(false);setView(v);setQuery("");setTagFilter("");navigate(undefined,true);}}>{v==="pages"?"Pages":v==="starred"?"Starred":"Trash"}</button>)}</div>
+        <div role="group" aria-label="Notebook views" className={styles.tabs}>{(["pages","starred","trash"] as const).map(v=><button key={v} type="button" aria-pressed={view===v} onClick={()=>{if(!flush())return;setOverview(false);setView(v);setQuery("");setTagFilter("");navigate(undefined,true);}}>{v==="pages"?"Pages":v==="starred"?"Starred":"Trash"}</button>)}</div>
         {view==="pages"&&<div className={styles.selectShelf}>
           <div className={styles.labelRow}><label htmlFor="notebook-book">Notebook</label><button type="button" className={styles.iconButton} aria-label="New notebook" title="New notebook" onClick={()=>setDialog("notebook")}><Plus size={16} aria-hidden="true"/></button></div>
-          <select id="notebook-book" value={activeBook?.id??""} onChange={e=>{flush();setOverview(false);setBookId(e.target.value);setSectionId(undefined);navigate(undefined,true);}}>
+          <select id="notebook-book" value={activeBook?.id??""} onChange={e=>{if(!flush())return;setOverview(false);setBookId(e.target.value);setSectionId(undefined);navigate(undefined,true);}}>
             {state.notebooks.map(b=><option key={b.id} value={b.id}>{b.title}</option>)}
           </select>
           <div className={styles.labelRow}><label htmlFor="notebook-section">Section</label><button type="button" className={styles.iconButton} aria-label="New section" title="New section" onClick={()=>setDialog("section")}><FolderPlus size={16} aria-hidden="true"/></button></div>
@@ -635,7 +637,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         {query.trim()&&view==="pages"&&<label className={styles.inlineChoice}><input type="checkbox" checked={searchAll} onChange={e=>setSearchAll(e.target.checked)}/> Search all notebooks</label>}
         {tags.length>0&&view!=="trash"&&<label className={styles.tagFilter}>Tag<select value={tagFilter} onChange={e=>setTagFilter(e.target.value)}><option value="">All tags</option>{tags.map(tag=><option key={tag}>{tag}</option>)}</select></label>}
         <div className={styles.listCaption}>{query||tagFilter?`${listing.length} ${listing.length===1?"result":"results"}`:view==="trash"?"Recently deleted":view==="starred"?"Starred pages":"Pages in this section"}</div>
-        <NotebookPageTree pages={listing} active={note?.id} openPage={id=>open(id,false,Boolean(query||tagFilter))} flat={Boolean(query||tagFilter||view!=="pages")}
+        <NotebookPageTree pages={listing} active={note?.id} openPage={id=>open(id,false,Boolean(query||tagFilter))} flat={Boolean(query||tagFilter||view!=="pages")} context={JSON.stringify([section?.id,view,query,tagFilter,searchAll])}
           snippet={n=>query?textOnly(n.content).trim().slice(0,75)||headingDate(n.updatedAt):headingDate(n.updatedAt)}/>
         {listing.length===0&&<p className={styles.emptyList}>{query?"No matching pages. Try a shorter search.":view==="starred"?"Star a page to keep it here.":view==="trash"?"Your trash is empty.":"No pages in this section yet."}</p>}
         {linkedElsewhere.length>0&&<details className={deskStyles.linkedElsewhere}><summary>{linkedElsewhere.length} linked {linkedElsewhere.length===1?"page":"pages"} filed elsewhere</summary>
@@ -650,7 +652,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         {overview?<div className={styles.overview}>
           <h3>{allActive.length?"Back at your desk":"Open your notebook"}</h3><p>{allActive.length?"Pick up where you left off or open a shelf.":"Start with a blank page or try an example. Your writing stays in this browser."}</p>
           <div className={styles.overviewStats}><span><strong>{state.notebooks.length}</strong> notebooks</span><span><strong>{allActive.length}</strong> active pages</span><span><strong>{allActive.filter(p=>p.favorite).length}</strong> starred</span></div>
-          <div className={styles.topActions}><button type="button" className={styles.command} onClick={openToday}><CalendarDays size={16} aria-hidden="true"/> Today’s note</button><button type="button" className={styles.smallButton} onClick={()=>newNote()}>New page</button><button type="button" className={styles.smallButton} onClick={()=>setCollections(true)}>Open collections</button></div>
+          <div className={styles.topActions}><button type="button" className={styles.command} onClick={openToday}><CalendarDays size={16} aria-hidden="true"/> Today’s note</button><button type="button" className={styles.smallButton} onClick={()=>setCollections(true)}>Open collections</button></div>
           <div className={deskStyles.quickShelves} aria-label="Jump to a shelf">
             {shelfList.slice(0,7).map(shelf=><button type="button" key={shelf.key} onClick={()=>chooseShelf(shelf)}>
               <BookOpenText size={18} aria-hidden="true"/><span>{shelf.kind==="general"?"General":shelf.subject?.name}<small>{shelf.kind==="general"?"Notes without a subject":shelf.subject?.board+" · "+shelf.subject?.level}</small></span><strong aria-label={shelf.noteCount+" pages"}>{shelf.noteCount}</strong>
@@ -776,7 +778,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
       {deleteConfirm&&<><h2 id="notebook-dialog-title">Delete this page permanently?</h2><p>This removes the selected page and its attachments. Its subpages are not deleted. You can export a copy first.</p><div className={styles.topActions}><button type="button" className={styles.smallButton} onClick={closeDialog}>Cancel</button><button type="button" className={styles.command} onClick={()=>void deleteEntirePage(deleteConfirm)}>Delete page</button></div></>}
       {showVersion==="reload"&&<><h2 id="notebook-dialog-title">Reload saved notes?</h2><p>Unsaved edits in this tab will be discarded. Export a recovery copy first if you want to keep them.</p><div className={styles.topActions}><button type="button" className={styles.smallButton} onClick={closeDialog}>Cancel</button><button type="button" className={styles.command} onClick={()=>{refresh();closeDialog();}}>Reload saved notes</button></div></>}
       {showVersion&&showVersion!=="reload"&&note&&selectedVersion&&<><h2 id="notebook-dialog-title">Review this saved version</h2><NotebookVersionDiff current={note} saved={selectedVersion}/><p>We’ll save the current version before restoring the one you selected.</p><div className={styles.topActions}><button type="button" className={styles.smallButton} onClick={closeDialog}>Cancel</button><button type="button" className={styles.command} onClick={()=>{update(s=>restoreNotebookNoteVersion(s,note.id,showVersion),true);setEditVersion(x=>x+1);closeDialog();}}>Restore version</button></div></>}
-      {showImport&&<><h2 id="notebook-dialog-title">Import or export</h2><p>A workspace backup includes pages, sketches, study cards, attachments, canvases, databases, saved collections and trash, up to {notebookWorkspaceBundleLimit/1_000_000} MB. JSON and vault ZIP are smaller, notes-only options. Backups contain private content. Imports add a separate copy.</p>{bundleWorking&&<p role="status">Preparing the workspace file…</p>}<div className={styles.importActions}><button type="button" className={styles.command} disabled={bundleWorking} onClick={()=>void exportWorkspace()}>Export full workspace</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>makeFile(exportNotebookBackup(state),"elevateu-notebook-backup.json","application/json")}>Export notebook backup (JSON)</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>{try{const archive=exportNotebookZip(state);makeFile(archive,"elevateu-notebooks.zip","application/zip");}catch{setNotice("Couldn’t build the ZIP. Try exporting a JSON backup.");}}}>Export notebook vault (ZIP)</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>pickFile.current?.click()}>Import workspace, Markdown, JSON or ZIP</button><input ref={pickFile} type="file" accept=".md,.markdown,.json,.zip,.elevateu" multiple onChange={importFile} hidden/><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={closeDialog}>Close</button></div></>}
+      {showImport&&<><h2 id="notebook-dialog-title">Import or export</h2><p>A workspace backup includes pages, sketches, study cards, attachments, canvases, databases, saved collections and trash, up to {notebookWorkspaceBundleLimit/1_000_000} MB. JSON and vault ZIP are smaller, notes-only options. Backups contain private content. Imports add a separate copy.</p>{bundleWorking&&<p role="status">Preparing the workspace file…</p>}<div className={styles.importActions}><button type="button" className={styles.command} disabled={bundleWorking} onClick={()=>void exportWorkspace()}>Export full workspace</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>makeFile(exportNotebookBackup(state,undefined,false),"elevateu-notebook-backup.json","application/json")}>Export notebook backup (JSON)</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>{try{const archive=exportNotebookZip(state);makeFile(archive,"elevateu-notebooks.zip","application/zip");}catch{setNotice("Couldn’t build the ZIP. Try exporting a JSON backup.");}}}>Export notebook vault (ZIP)</button><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={()=>pickFile.current?.click()}>Import workspace, Markdown, JSON or ZIP</button><input ref={pickFile} type="file" accept=".md,.markdown,.json,.zip,.elevateu" multiple onChange={importFile} hidden/><button type="button" className={styles.smallButton} disabled={bundleWorking} onClick={closeDialog}>Close</button></div></>}
     </dialog>
   </section>;
 }

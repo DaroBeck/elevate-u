@@ -53,6 +53,15 @@ export function useNotebookSession(scope:string) {
     const hide=()=>{flush(true);};
     const show=()=>{if(!pending.current)refresh();};
     const warn=(e:BeforeUnloadEvent)=>{if(!flush(true)){e.preventDefault();e.returnValue="";}};
+    // Next's same-tab links do not trigger beforeunload. Block the leaving click
+    // when a conflict or storage refusal would otherwise strand the open draft.
+    const guardLink=(e:MouseEvent)=>{
+      if(!pending.current||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!(e.target instanceof Element))return;
+      const anchor=e.target.closest<HTMLAnchorElement>("a[href]");
+      if(!anchor||anchor.hasAttribute("download")||(anchor.target&&anchor.target!=="_self")||anchor.getAttribute("href")?.startsWith("#"))return;
+      if(!flush()){e.preventDefault();e.stopPropagation();}
+    };
+    document.addEventListener("click",guardLink,true);
     window.addEventListener("pagehide",hide);
     window.addEventListener("beforeunload",warn);
     window.addEventListener("focus",show);
@@ -60,6 +69,7 @@ export function useNotebookSession(scope:string) {
     window.addEventListener("storage",storage);
     return ()=>{
       cancelAnimationFrame(frame);
+      document.removeEventListener("click",guardLink,true);
       window.removeEventListener("pagehide",hide);
       window.removeEventListener("beforeunload",warn);
       window.removeEventListener("focus",show);

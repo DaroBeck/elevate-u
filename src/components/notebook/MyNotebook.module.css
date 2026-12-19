@@ -178,3 +178,5 @@
 @container(max-width:42rem) {
   .pageWorkArea[data-split="true"] {grid-template-columns:minmax(0,1fr)}
 }
+.pageList .moreShelfPages,.subpages .moreShelfPages{display:flex;align-items:center;gap:.35rem;color:var(--color-accent);min-height:2.75rem;font-weight:650;border-top:1px solid var(--surface-border);border-radius:.45rem;margin-top:.25rem}
+.pageList .moreShelfPages small,.subpages .moreShelfPages small{color:var(--color-secondary);margin:0;font-weight:500}

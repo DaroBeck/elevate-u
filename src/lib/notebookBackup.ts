@@ -8,6 +8,8 @@ import {
 
 const backupKind = "elevateu.notebook.backup";
 const backupLimit = 5_000_000;
+// UTF-8 may take three bytes per stored UTF-16 code unit (e.g. CJK text).
+export const notebookJsonBackupFileLimit = 16_000_000;
 const markdownLimit = 300_000;
 export type NotebookBackupResult = {ok:true;state:NotebookState} | {ok:false;error:string};
 export type NotebookMarkdownImport = {ok:true;title:string;content:JSONContent} | {ok:false;error:string};

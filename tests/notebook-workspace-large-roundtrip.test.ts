@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { initialNotebookState, createNotebookNote, updateNotebookNote } from "../src/lib/notebook";
-import { exportNotebookBackup } from "../src/lib/notebookBackup";
+import { exportNotebookBackup, notebookJsonBackupFileLimit, parseNotebookBackup } from "../src/lib/notebookBackup";
 import { inkBounds, type NotebookInkStroke, type NotebookInkPoint } from "../src/lib/notebookInk";
 import { readNotebookWorkspaceBundle, writeNotebookWorkspaceBundle } from "../src/lib/notebookWorkspaceBundle";
 
@@ -22,4 +22,20 @@ test("a stored workspace with many private sketches can always restore its own f
   assert.ok(restored.ok,restored.ok?undefined:restored.error);
   assert.equal(restored.state.notes.length,20);
   assert.deepEqual(restored.state.notes.at(-1)?.ink,ink);
+});
+
+
+test("compact JSON accommodates multilingual notes within the stored character budget", () => {
+  let state=initialNotebookState();
+  const words="生物學習".repeat(22_000);
+  for(let n=0;n<42;n++){
+    const created=createNotebookNote(state,"general-notes","Lesson "+n);
+    state=updateNotebookNote(created.state,created.id,{content:{type:"doc",content:[{type:"paragraph",content:[{type:"text",text:words}]}]}});
+  }
+  const json=exportNotebookBackup(state,0,false), bytes=Buffer.byteLength(json);
+  assert.ok(json.length<5_000_000);
+  assert.ok(bytes>10_000_000&&bytes<notebookJsonBackupFileLimit);
+  const restored=parseNotebookBackup(json);
+  assert.ok(restored.ok);
+  assert.equal(restored.state.notes.length,42);
 });
