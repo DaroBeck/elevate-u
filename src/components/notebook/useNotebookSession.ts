@@ -1,0 +1,85 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { initialNotebookState, type NotebookState } from "@/lib/notebook";
+import { loadNotebook, notebookStorageKeys, saveNotebook } from "@/lib/notebookStorage";
+
+export type NotebookSaveStatus =
+  | { kind:"loading"|"saved"|"dirty"|"recovered" }
+  | { kind:"error"; message:string; cannotLoad?:boolean };
+
+export function useNotebookSession(scope:string) {
+  const [state,setState]=useState<NotebookState>();
+  const [externalVersion,setExternalVersion]=useState(0);
+  const [status,setStatus]=useState<NotebookSaveStatus>({kind:"loading"});
+  const stateRef=useRef<NotebookState|undefined>(undefined);
+  const revision=useRef(0);
+  const pending=useRef(false);
+  const tick=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
+
+  const refresh=useCallback(()=>{
+    const result=loadNotebook(scope);
+    if(!result.ok){
+      setStatus({kind:"error",message:result.error,cannotLoad:!stateRef.current});
+      return;
+    }
+    clearTimeout(tick.current);
+    if(stateRef.current&&revision.current===result.revision&&!pending.current)return;
+    pending.current=false;
+    revision.current=result.revision;
+    stateRef.current=result.state ?? initialNotebookState();
+    setExternalVersion(v=>v+1);
+    setState(stateRef.current);
+    setStatus({kind:result.recovered?"recovered":"saved"});
+  },[scope]);
+
+  const flush=useCallback((quiet=false)=>{
+    clearTimeout(tick.current);
+    const active=stateRef.current;
+    if(!pending.current || !active)return true;
+    const result=saveNotebook(active,scope,revision.current);
+    if(!result.ok){
+      if(!quiet)setStatus({kind:"error",message:result.error});
+      return false;
+    }
+    pending.current=false;
+    revision.current=result.revision;
+    if(!quiet)setStatus({kind:"saved"});
+    return true;
+  },[scope]);
+
+  useEffect(()=>{
+    const frame=requestAnimationFrame(refresh);
+    const hide=()=>{flush(true);};
+    const show=()=>{if(!pending.current)refresh();};
+    const warn=(e:BeforeUnloadEvent)=>{if(!flush(true)){e.preventDefault();e.returnValue="";}};
+    window.addEventListener("pagehide",hide);
+    window.addEventListener("beforeunload",warn);
+    window.addEventListener("focus",show);
+    const storage=(e:StorageEvent)=>{if(e.key===notebookStorageKeys(scope).key&&!pending.current)refresh();};
+    window.addEventListener("storage",storage);
+    return ()=>{
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pagehide",hide);
+      window.removeEventListener("beforeunload",warn);
+      window.removeEventListener("focus",show);
+      window.removeEventListener("storage",storage);
+      flush(true);
+    };
+  },[refresh,flush,scope]);
+
+  function update(next:(latest:NotebookState)=>NotebookState, immediate=false) {
+    if(!stateRef.current)return false;
+    const changed=next(stateRef.current);
+    if(changed===stateRef.current)return true;
+    stateRef.current=changed;
+    setState(changed);
+    pending.current=true;
+    setStatus(s=>s.kind==="error"?s:{kind:"dirty"});
+    clearTimeout(tick.current);
+    if(immediate)return flush();
+    tick.current=setTimeout(()=>flush(),650);
+    return true;
+  }
+  return {state,status,update,flush,refresh,externalVersion};
+}

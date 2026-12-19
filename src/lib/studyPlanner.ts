@@ -15,8 +15,15 @@ export function calendarDays(month:string) {
   const count=Math.ceil((offset+new Date(first.getFullYear(),first.getMonth()+1,0).getDate())/7)*7;
   return Array.from({length:count},(_,i)=>dateKey(new Date(first.getFullYear(),first.getMonth(),i+1-offset)));
 }
+/** Only an exact, same-site note target; never accept a generic redirect or external URL. */
+export function parseNotebookHref(value: unknown): string | undefined {
+  if (typeof value !== "string" || value.length > 180) return;
+  return /^\/hub\?view=notebook&noteId=[a-zA-Z0-9_-]{1,128}$/.test(value) ? value : undefined;
+}
 function cleanPlannerSource(value:unknown,course?:string,kind?:PlannerResourceKind):string|undefined {
   if(typeof value!=="string"||value.length>1400)return;
+  const note=kind===undefined?parseNotebookHref(value):undefined;
+  if(note)return note;
   const exact=/^(\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+)\/(full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?|flashcards)$/.exec(value);
   if(!exact||(course&&exact[1]!==course))return;
   if(exact[2]==="flashcards")return kind==="cards"&&course?value:undefined;

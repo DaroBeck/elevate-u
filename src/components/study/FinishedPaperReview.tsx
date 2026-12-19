@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { notebookCaptureHref } from "@/lib/notebookContext";
 import { useState, type FormEvent } from "react";
 import { PaperReviewActions, PaperReviewDialog } from "./PaperReviewDialog";
 import type { MistakeSource } from "./MistakeBank";
@@ -37,6 +39,7 @@ export function FinishedPaperReview({ archive, paper, scheme, source, onScoreSav
   }
   return <div className="space-y-3">
     <PaperReviewActions scheme={scheme} />
+    {paper && <Link prefetch={false} className="hub-link min-h-11" href={notebookCaptureHref("/"+archive+"/past-papers?"+new URLSearchParams({focusPaper:pastPaperKey(paper)}), [paper.title,paper.session,paper.code].filter(Boolean).join(" · "))}>Take a note on this paper</Link>}
     {paper ? <>
       <form onSubmit={save} className="flex flex-wrap items-end gap-2">
         <label className="text-sm">Your marked score

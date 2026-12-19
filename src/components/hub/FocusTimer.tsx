@@ -9,6 +9,7 @@ import { formatStudyTime, weeklyFocusBreakdown } from "@/lib/hubActivity";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { useStudy } from "@/components/study/studyStorage";
 import { saveHubActivity, useHubActivity } from "./hubActivityStorage";
+import { readPlannedStudy } from "./plannedStudyStorage";
 
 const storageKey=(id:string)=>"elevateu:focus:v2:"+id;
 const legacyKey=(id:string)=>"elevateu:focus:v1:"+id;
@@ -42,6 +43,7 @@ function write(id:string, clock:FocusClock) {
 
 export function quickFocus(userId:string,minutes:10|25|45,start=false) {
   const saved=read(userId);
+  if(readPlannedStudy(userId)) return "busy";
   if(saved.run && (saved.run.deadline===null || timeLeft(saved.run,Date.now())>0)) return "busy";
   if(!start)return "ready";
   const now=Date.now();
@@ -111,6 +113,7 @@ export function FocusTimer({ userId, compact = false, savedSubjects }: { userId:
     if(next!==current){write(userId,next);setNote("");setWatered("");}
   }
   function startOrResume() {
+    if(!read(userId).run && readPlannedStudy(userId)){setNote("Use the planned study controls to finish or discard your current session first.");return;}
     const t=Date.now();
     setNow(t);
     change(state=>state.run?resumeFocus(state,t):startFocus(state,"focus:"+crypto.randomUUID(),t,details));

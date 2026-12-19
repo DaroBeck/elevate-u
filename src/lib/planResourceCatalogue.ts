@@ -1,5 +1,5 @@
 import type { BankOutline, BankTopic } from "./questionBank";
-import { archiveSittingKey, compareArchiveSittings } from "./paperPractice";
+import { archiveSittingKey, canTimeArchivePaper, compareArchiveSittings } from "./paperPractice";
 import { pastPaperKey, type PastPaper } from "./pastPapers";
 import { parsePlanResource, type PlanResourceOption } from "./planResourceLinks";
 
@@ -48,7 +48,7 @@ export function searchablePlanPapers(path:string,papers:readonly PastPaper[],que
   // link is ignored by the archive page when two entries have the same key.
   const counts=new Map<string,number>();
   for(const paper of papers) { const key=pastPaperKey(paper); counts.set(key,(counts.get(key)??0)+1); }
-  const publicPapers=matches.filter(paper=>paper.questionPaper&&paper.assessmentType!=="coursework"&&counts.get(pastPaperKey(paper))===1);
+  const publicPapers=matches.filter(paper=>canTimeArchivePaper(paper)&&counts.get(pastPaperKey(paper))===1);
   const sorted=publicPapers.sort((a,b)=>compareArchiveSittings(archiveSittingKey(a),archiveSittingKey(b),"newest")||a.group.localeCompare(b.group,"en",{numeric:true}));
   return narrow(sorted.flatMap(paper=>{
     const href=path+"/past-papers?"+new URLSearchParams({focusPaper:pastPaperKey(paper)});

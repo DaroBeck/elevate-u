@@ -3,6 +3,13 @@ import type { PastPaper } from "./pastPapers";
 import { defaultFsmqLegacyPeriod, fsmqPeriodForSelection, legacyPeriodForFsmqPaper, usesFsmqLegacyPeriods, type FsmqLegacyPeriod } from "./ocrFsmqPeriods";
 import { findSharedPaper, sharedPaperParam } from "./sharedPaper";
 
+/** Only sources that can run in the practice desk belong in a timed plan. */
+export function canTimeArchivePaper(paper: PastPaper): boolean {
+  return Boolean(paper.questionPaper && paper.assessmentType !== "coursework" &&
+    !/\.(?:zip|docx?)(?:$|[?#])/i.test(paper.questionPaper) &&
+    !/externally set|non.exam assessment|coursework/i.test(paper.title));
+}
+
 export type ArchiveFilters = {
   group: string;
   year: string;

@@ -16,6 +16,7 @@ import { ExamEssentials } from "@/components/subjects/ExamEssentials";
 import { examEssentials } from "@/lib/examEssentials";
 import { checklistExtras } from "@/lib/checklistOutlines";
 import { LearningChecklist } from "@/components/subjects/LearningChecklist";
+import { NotebookResourceLink } from "@/components/notebook/NotebookResourceLink";
 import { SubjectResourceNavigation } from "@/components/subjects/SubjectResourceNavigation";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
@@ -253,6 +254,7 @@ export default async function SubjectContentPage({
           context={isRevisionNotes && hasSubjectDefaultOptions(notesOptions) ? undefined : <Suspense fallback={null}><CourseContext coursePath={studySubject.path} specs={setupSpecs} /></Suspense>}>
           <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
           <SubjectStudyActions subject={studySubject} label={displayLabel} specs={setupSpecs} />
+          <Suspense fallback={null}><NotebookResourceLink path={studySubject.path + "/" + contentType.slug} label={`${subjectName} · ${displayLabel}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-foreground hover:bg-[var(--surface-strong)]" /></Suspense>
           {isRevisionNotes && <Suspense fallback={null}><NotesVariantControls coursePath={studySubject.path} options={notesOptions}/></Suspense>}
         </SubjectPageHeading>
         {!isPastPapers && <ReportResource target={{ level, subject, board, section: contentType.slug }} />}

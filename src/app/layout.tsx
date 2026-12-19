@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PlannedStudyDock } from "@/components/hub/PlannedStudyDock";
 import { Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import { Header } from "@/components/header/Header";
@@ -55,6 +57,7 @@ export default async function RootLayout({
           <SiteHistoryControls />
           <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-32 focus:outline-none">{children}</main>
           <Footer />
+          <Suspense fallback={null}><PlannedStudyDock /></Suspense>
           </AccountStatusProvider>
         </ClerkProviderGate>
         </SiteThemeProvider>

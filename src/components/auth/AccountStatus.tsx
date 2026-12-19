@@ -10,6 +10,7 @@ export type AccountStatus = "off" | "loading" | "visitor" | "signed-in";
 
 const AccountSubjectsContext = createContext<readonly string[]>([]);
 const AccountStatusContext = createContext<AccountStatus>("off");
+const AccountOwnerContext = createContext<string | null>("visitor");
 
 export function AccountStatusProvider({ enabled, children }: { enabled: boolean; children: ReactNode }) {
   return enabled ? <WithClerk>{children}</WithClerk>
@@ -22,11 +23,13 @@ function WithClerk({ children }: { children: ReactNode }) {
   const {user} = useUser();
   const metadata = user?.publicMetadata?.subjects;
   const paths = useMemo(()=>accountSubjectPaths(metadata),[metadata]);
-  return <AccountStatusContext.Provider value={!isLoaded ? "loading" : userId ? "signed-in" : "visitor"}><AccountSubjectsContext.Provider value={paths}>{children}</AccountSubjectsContext.Provider></AccountStatusContext.Provider>;
+  return <AccountStatusContext.Provider value={!isLoaded ? "loading" : userId ? "signed-in" : "visitor"}><AccountSubjectsContext.Provider value={paths}><AccountOwnerContext.Provider value={isLoaded ? userId ?? "visitor" : null}>{children}</AccountOwnerContext.Provider></AccountSubjectsContext.Provider></AccountStatusContext.Provider>;
 }
 
 export function useAccountStatus() {
   return useContext(AccountStatusContext);
 }
+
+export function useAccountOwner() { return useContext(AccountOwnerContext); }
 
 export function useAccountSubjectPaths() { return useContext(AccountSubjectsContext); }

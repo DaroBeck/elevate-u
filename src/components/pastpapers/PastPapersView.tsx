@@ -1,5 +1,9 @@
 "use client";
 
+import { useAccountOwner } from "@/components/auth/AccountStatus";
+import { readPlannedStudy } from "@/components/hub/plannedStudyStorage";
+import { matchPlannedPaper, planRunParam, type PlannedRun } from "@/lib/plannedStudy";
+import { useSearchParams } from "next/navigation";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { defaultFsmqLegacyPeriod, fsmqLegacyPeriods, legacyPeriodForFsmqPaper, usesFsmqLegacyPeriods, type FsmqLegacyPeriod } from "@/lib/ocrFsmqPeriods";
 import { examRouteHref, examRoutePaperCodes, paperMatchesExamRoute } from "@/lib/myExamRoute";
@@ -24,7 +28,7 @@ import { LegacyMeiPacks } from "./LegacyMeiPacks";
 import { forgetExactPaper, rememberExactStudy } from "@/components/study/ExactResume";
 import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
 import { comparablePaperScores, paperModes, isPaperMode, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore, type PaperMode, type PaperScoreAttempt, type PaperScoreHistory } from "@/lib/paperScoreHistory";
-import { isSpoilerDocument } from "@/lib/paperPractice";
+import { canTimeArchivePaper as writtenPaper, isSpoilerDocument } from "@/lib/paperPractice";
 import { archiveDocumentStatuses, archiveDocumentStatusLabel } from "@/lib/paperDocumentAvailability";
 import { findSharedPaper, sharedPaperParam, sharedPaperUrl } from "@/lib/sharedPaper";
 import { cleanPaperHref, cleanPaperTarget, cleanQuestionRef } from "@/lib/cleanRetry";
@@ -38,11 +42,6 @@ import {
 
 type GroupBy = "year" | "group";
 type Scores = Record<string, string>;
-function writtenPaper(paper: PastPaper): boolean {
-  return Boolean(paper.questionPaper && paper.assessmentType !== "coursework" &&
-    !/\.(?:zip|docx?)(?:$|[?#])/i.test(paper.questionPaper) &&
-    !/externally set|non.exam assessment|coursework/i.test(paper.title));
-}
 const quietToggleGroup = "inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-[var(--surface)] p-1 text-sm";
 
 
@@ -79,6 +78,20 @@ export function PastPapersView({
   const [routeOnly, setRouteOnly] = useState(initialExamRoute);
   const savedRoutes = useExamRoutes(examRouteOwner);
   const routePath = "/" + storageKey;
+  const owner = useAccountOwner();
+  const routeParams = useSearchParams();
+  const requestedPlanRun = routeParams.get(planRunParam);
+  const requestedPlanPaper = routeParams.get(sharedPaperParam);
+  const [mountedPlan, setMountedPlan] = useState<{paper:PastPaper; run:PlannedRun; owner:string}>();
+  useEffect(()=>{
+    if (!owner || !requestedPlanRun || !requestedPlanPaper || !data) return;
+    const run = readPlannedStudy(owner);
+    const key = matchPlannedPaper(run, new URLSearchParams([[planRunParam,requestedPlanRun],[sharedPaperParam,requestedPlanPaper]]), routePath);
+    const matched = key ? data.papers.filter(row => writtenPaper(row) && pastPaperKey(row)===key) : [];
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- validate the exact route against this browser's account-scoped plan
+    if (run && matched.length===1) setMountedPlan({paper:matched[0],run,owner});
+  },[owner,requestedPlanRun,requestedPlanPaper,routePath,data]);
+  const activePlan = mountedPlan?.owner===owner && mountedPlan.run.id===requestedPlanRun ? mountedPlan : undefined;
   const routeCodes = examRoutePaperCodes(routePath, savedRoutes[routePath]);
   const defaultLegacy = pilot && defaultLegacyArchive(data?.papers ?? []);
   const [legacy, setLegacy] = useState(defaultLegacy);
@@ -276,6 +289,19 @@ export function PastPapersView({
       url.searchParams.delete("attempt");
       window.history.replaceState(null,"",url);
       setRetryPaper(undefined);
+    }} />;
+  const plannedSession = activePlan && <TimedPaperSession key={"planned:"+activePlan.run.id} paper={activePlan.paper}
+    storageKey={storageKey} subject={studySubject} noSpoilers={noSpoilers} planned={activePlan}
+    onScoreSaved={(key,value)=>{
+      setSaved(prev=>({...prev,[key]:value}));
+      setScores(prev=>({...prev,[key]:value}));
+      setScoreHistory(readPaperScoreHistory(localStorage,storageKey));
+    }}
+    onClose={()=>{
+      const url=new URL(window.location.href);
+      url.searchParams.delete(planRunParam);
+      window.history.replaceState(null,"",url);
+      setMountedPlan(undefined);
     }} />;
   function rememberAttempt(paper: PastPaper, started: boolean) {
     if (!studySubject) return;
@@ -725,8 +751,9 @@ export function PastPapersView({
         ))}
         {!sharedPaper && <div className="mt-8"><PaperPackDownloads course={storageKey} papers={data.papers} noSpoilers={noSpoilers} /></div>}
         {sourceLinks}
-        {cleanRetrySession}
-        {!retryPaper && activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
+        {plannedSession}
+        {!activePlan && cleanRetrySession}
+        {!activePlan && !retryPaper && activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }
@@ -737,7 +764,8 @@ export function PastPapersView({
       {sharedPaperNotice}
       {sharedPaper && <PaperTable {...groupProps} papers={[sharedPaper]} groupBy="group" />}
       {!sharedPaper && <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 focus-visible:outline-accent">{search}{hideCompletedControl}</div>}
-      {cleanRetrySession}
+      {plannedSession}
+      {!activePlan && cleanRetrySession}
       {checklistStatus}
       {paperReport}
       {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks, mode: scoreHistory[pastPaperKey(reviewPaper)]?.at(-1)?.mode } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{

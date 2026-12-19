@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import {Bookmark, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock3, Copy, ListFilter, Plus, Search, Settings, Undo2, X} from "lucide-react";
-import {useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode} from "react";
+import {useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent, type ReactNode} from "react";
 import type {PlanExam} from "@/lib/realisticPlan";
 import {calendarDays,dayAt,type PlannerEntry,type PlannerSubject} from "@/lib/studyPlanner";
 import {asMinutes,atMinute,calendarViews,displayDays,layoutCalendarBlocks,moveCalendar,subjectCalendarColor,type CalendarBlock,type CalendarView,type PlannerColor} from "@/lib/plannerCalendar";
 import {matchesCalendarStatus,type CalendarStatus,type StudyCalendarPreferences} from "@/lib/calendarEnhancements";
 import {InteractiveStudyBlock} from "./InteractiveStudyBlock";
+import {readStudyInboxDrop, STUDY_INBOX_DRAG_TYPE} from "@/lib/studyInboxStorage";
 import type {UsualWeekEvent} from "@/lib/usualWeek";
 import "./study-calendar.css";
 
 const weekdays=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const standard="planner-button";
+type OnInboxDrop=(id:string,date:string,time?:string)=>void;
 type AdjustBlock=(entry:PlannerEntry,slot:Pick<PlannerEntry,"date"|"time"|"duration">)=>void;
 const hourTicks=Array.from({length:24},(_,i)=>i);
 function label(date:string,opts:Intl.DateTimeFormatOptions) {return new Intl.DateTimeFormat("en-GB",opts).format(dayAt(date));}
@@ -27,7 +29,32 @@ function atPoint(e:PointerEvent<HTMLElement>) {
   return Math.min(1435,Math.max(0,Math.floor((e.clientY-bounds.top)*1440/bounds.height/5)*5));
 }
 
-function DayLane({day,blocks,nowMinute,onCreate,onEdit,onUsual,onAdjust}:{day:string;blocks:DisplayBlock[];nowMinute?:number;onCreate:(date:string,time?:string,duration?:number)=>void;onEdit:(entry:PlannerEntry)=>void;onUsual:(id:string)=>void;onAdjust:AdjustBlock}) {
+function inboxDropTarget({ onInboxDrop, day, hourly = false }: { onInboxDrop?: OnInboxDrop; day: string; hourly?: boolean }) {
+  if (!onInboxDrop) return {};
+  const clear = (e: DragEvent<HTMLDivElement>) => { delete e.currentTarget.dataset.inboxDrop; };
+  return {
+    onDragOver(e: DragEvent<HTMLDivElement>) {
+      if (!e.dataTransfer.types.includes(STUDY_INBOX_DRAG_TYPE)) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      e.currentTarget.dataset.inboxDrop = "true";
+    },
+    onDragLeave(e: DragEvent<HTMLDivElement>) {
+      if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)) clear(e);
+    },
+    onDrop(e: DragEvent<HTMLDivElement>) {
+      clear(e);
+      const id = readStudyInboxDrop(e.dataTransfer);
+      if (!id) return;
+      e.preventDefault();
+      const bounds = e.currentTarget.getBoundingClientRect();
+      const time = hourly && bounds.height ? atMinute(Math.min(1435, Math.max(0, Math.floor((e.clientY - bounds.top) * 1440 / bounds.height / 5) * 5))) : undefined;
+      onInboxDrop(id, day, time);
+    },
+  };
+}
+
+function DayLane({day,blocks,nowMinute,onCreate,onEdit,onUsual,onAdjust,onInboxDrop}:{day:string;blocks:DisplayBlock[];nowMinute?:number;onCreate:(date:string,time?:string,duration?:number)=>void;onEdit:(entry:PlannerEntry)=>void;onUsual:(id:string)=>void;onAdjust:AdjustBlock;onInboxDrop?:OnInboxDrop}) {
   const start=useRef<number|null>(null);
   const touched=useRef(false);
   const [selection,setSelection]=useState<{from:number;to:number}>();
@@ -51,7 +78,7 @@ function DayLane({day,blocks,nowMinute,onCreate,onEdit,onUsual,onAdjust}:{day:st
     const duration=Math.abs(first-last);
     onCreate(day,atMinute(earlier),Math.min(1440-earlier,duration>=10?duration:30));
   }
-  return <div className="planner-day-lane" data-planner-date={day} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={()=>{start.current=null;setSelection(undefined);}}>
+  return <div className="planner-day-lane" data-planner-date={day} {...inboxDropTarget({onInboxDrop,day,hourly:true})} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={()=>{start.current=null;setSelection(undefined);}}>
     {selection&&<div className="planner-selection" aria-hidden="true" style={{top:selection.from/1440*100+"%",height:(selection.to-selection.from)/1440*100+"%"}}/>}
     {nowMinute!==undefined&&<div className="planner-now" aria-hidden="true" style={{top:nowMinute/1440*100+"%"}}/>}
     {layoutCalendarBlocks(blocks).map(({entry:b,lane,columns})=>{
@@ -69,14 +96,14 @@ function DayLane({day,blocks,nowMinute,onCreate,onEdit,onUsual,onAdjust}:{day:st
   </div>;
 }
 
-export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subjects,usual,exams,onCreate,onEdit,onAdjust,onFind,onTemplates,onUndo,onUsual,onCopy,onSettings,settings,notice,subjectColors,onSubjectColor,headerExtra,rotation,preferences,statusFilter,onStatusFilter,onUsualVisibility}:{
+export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subjects,usual,exams,onCreate,onEdit,onAdjust,onFind,onTemplates,onUndo,onUsual,onCopy,onSettings,settings,notice,subjectColors,onSubjectColor,headerExtra,rotation,preferences,statusFilter,onStatusFilter,onUsualVisibility,inbox,onInboxDrop}:{
   date:string;view:CalendarView;setDate:(date:string)=>void;setView:(view:CalendarView)=>void;today:string;
   entries:PlannerEntry[];subjects:PlannerSubject[];usual:UsualWeekEvent[];exams:readonly PlanExam[];
   onCreate:(date:string,time?:string,duration?:number)=>void;onEdit:(entry:PlannerEntry)=>void;
   onUsual:(id?:string)=>void;onCopy:()=>void;onSettings:()=>void;settings?:ReactNode;notice?:string;
   onAdjust:AdjustBlock;onFind:()=>void;onTemplates:()=>void;onUndo?:()=>void;
   preferences:StudyCalendarPreferences;statusFilter:CalendarStatus;onStatusFilter:(value:CalendarStatus)=>void;onUsualVisibility:(value:boolean)=>void;
-  subjectColors:Record<string,PlannerColor>;onSubjectColor:(key:string,color:PlannerColor)=>void;headerExtra?:ReactNode;rotation?:"A"|"B";
+  subjectColors:Record<string,PlannerColor>;onSubjectColor:(key:string,color:PlannerColor)=>void;headerExtra?:ReactNode;rotation?:"A"|"B";inbox?:ReactNode;onInboxDrop?:OnInboxDrop;
 }) {
   const [hidden,setHidden]=useState<string[]>([]);
   const showUsual=preferences.usual;
@@ -128,6 +155,7 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
     if(e.key==="/"){e.preventDefault();onFind();}
   }}>
     <aside className="planner-rail" aria-label="Calendar sidebar">
+      {inbox}
       <div className="planner-quick">
         <button type="button" className="planner-create" aria-keyshortcuts="C" onClick={()=>onCreate(date)}><Plus size={19} aria-hidden />Create</button>
         <button type="button" className="planner-button planner-templates-button" onClick={onTemplates}><Bookmark size={16} aria-hidden/>Templates</button>
@@ -192,7 +220,7 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
       {usual.some(e=>dateSet.has(e.date))&&<label className="planner-overlay-toggle"><input type="checkbox" checked={showUsual} onChange={e=>onUsualVisibility(e.target.checked)}/> Show my usual week</label>}
       {view==="month"?<div className="planner-month" role="group" aria-label="Month calendar">
         {weekdays.map(d=><span key={d} className="planner-month-name">{d}</span>)}
-        {dates.map(day=><div key={day} data-other={!day.startsWith(month)} className="planner-month-day">
+        {dates.map(day=><div key={day} data-other={!day.startsWith(month)} data-planner-date={day} className="planner-month-day" {...inboxDropTarget({onInboxDrop,day})}>
           <button type="button" title={longDay(day)} aria-label={"Open "+longDay(day)} aria-current={day===today?"date":undefined} onClick={()=>openDay(day)} className="planner-date-number">{Number(day.slice(-2))}</button>
           {displayTimes(shown(day)).slice(0,3).map(b=><button type="button" id={b.entry?"plan-entry-"+b.entry.id:undefined} key={b.id} className="planner-month-item" data-color={b.color}
             onClick={()=>b.entry?onEdit(b.entry):onUsual(b.usual?.templateId)} title={b.title}><span>{b.title}</span></button>)}
@@ -208,7 +236,7 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
         <div className="planner-timed" style={{"--planner-days":dates.length,"--planner-hour":hourHeight+"px"} as React.CSSProperties}>
           <div className="planner-date-header">
             <span className="planner-time-gutter" aria-hidden/>
-            {dates.map(day=><div key={day} data-today={day===today} className="planner-date-cell">
+            {dates.map(day=><div key={day} data-today={day===today} className="planner-date-cell" {...inboxDropTarget({onInboxDrop,day})}>
               <button type="button" onClick={()=>openDay(day)} aria-label={"Open "+longDay(day)} aria-current={day===today?"date":undefined}><small>{label(day,{weekday:"short"})}</small><span>{Number(day.slice(-2))}</span></button>
               <button type="button" onClick={()=>onCreate(day)} className="planner-day-add" aria-label={"Add a block on "+longDay(day)}><Plus size={15} aria-hidden/></button>
               {activeExams.filter(e=>e.exam.date===day).map(e=><Link className="planner-exam-tag" key={e.exam.id} href="/hub?view=exams" title={e.exam.title}>{e.official?.session??"Exam"} · {e.exam.title}</Link>)}
@@ -216,7 +244,7 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
           </div>
           <div className="planner-day-body" style={{height:hourHeight*24}}>
             <div className="planner-time-gutter" aria-hidden="true">{hourTicks.map(h=><span key={h} style={{top:h/24*100+"%"}}>{atMinute(h*60)}</span>)}</div>
-            {dates.map(day=><DayLane key={day} day={day} blocks={shown(day)} nowMinute={day===today?clock:undefined} onCreate={onCreate} onEdit={onEdit} onUsual={onUsual} onAdjust={onAdjust}/>)}
+            {dates.map(day=><DayLane key={day} day={day} blocks={shown(day)} nowMinute={day===today?clock:undefined} onCreate={onCreate} onEdit={onEdit} onUsual={onUsual} onAdjust={onAdjust} onInboxDrop={onInboxDrop}/>)}
           </div>
         </div>
       </div>}
