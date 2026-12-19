@@ -47,3 +47,16 @@ test("Edexcel History A and B are both present in the live catalogue shape with 
   assert.ok(verifiedLegacySupport("gcse/history/edexcel").some(link => /History/i.test(link.label)));
   assert.ok(verifiedLegacySupport("gcse/history/aqa").every(link => !link.href.includes("qualifications.pearson.com")));
 });
+
+test("OCR Critical Thinking keeps real June 2016 questions and schemes separate from paper inserts", () => {
+  const resource = getArchiveResourceEntry("gce-england", "critical-thinking");
+  assert.ok(resource);
+  for (const code of ["F501", "F502", "F503", "F504"]) {
+    const rows = resource.resources.filter(({label}) => label.includes(code) && label.includes("June 2016"));
+    assert.ok(rows.some(item => isArchiveQuestionPaper(item)), code + " question paper");
+    assert.ok(rows.some(item => item.label.includes("mark scheme") && !isArchiveQuestionPaper(item)), code + " mark scheme");
+    assert.ok(rows.filter(item => item.label.includes("paper insert")).every(item => !isArchiveQuestionPaper(item)));
+  }
+  const world = getArchiveResourceEntry("gce-england", "world-development");
+  assert.ok(world?.resources.some(item => item.label.includes("January 2013") && item.label.includes("1393/01") && isArchiveQuestionPaper(item)));
+});
