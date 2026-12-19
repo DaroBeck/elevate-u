@@ -33,12 +33,30 @@ test("browser MIME and extension never authorize mismatched, invalid or unbounde
 
 test("attachment pack round trip preserves private bytes and caption without source account or page IDs",async()=>{
   const clean=await prepareNotebookAttachment(new Blob([png]),"diagram.png","Labelled diagram");
-  const pack=await exportNotebookAttachmentPack([{...clean,id:"private-id",createdAt:1,updatedAt:1}]);
-  assert.equal((await pack.text()).includes("private-id"),false);
+  const row={...clean,id:"portable-id",scope:"private-account",noteId:"private-note",createdAt:1,updatedAt:1};
+  const pack=await exportNotebookAttachmentPack([row]);
+  const packed=JSON.parse(await pack.text());
+  assert.equal(packed.items[0].portableId,"portable-id");
+  assert.equal((await pack.text()).includes("private-account"),false);
+  assert.equal((await pack.text()).includes("private-note"),false);
   const [imported]=await importNotebookAttachmentPack(pack);
-  assert.equal(imported.name,"diagram.png");assert.equal(imported.caption,"Labelled diagram");
+  assert.equal(imported.name,"diagram.png");assert.equal(imported.caption,"Labelled diagram");assert.equal(imported.portableId,"portable-id");
   assert.deepEqual(new Uint8Array(await imported.blob.arrayBuffer()),png);
   const forged=JSON.parse(await pack.text());forged.items[0].type="application/pdf";
   await assert.rejects(()=>importNotebookAttachmentPack(new Blob([JSON.stringify(forged)])),/doesn’t match/);
   forged.items[0].data="a===-";await assert.rejects(()=>importNotebookAttachmentPack(new Blob([JSON.stringify(forged)])),/invalid file/);
+});
+
+test("portable IDs reject unsafe and duplicate values; old attachment bundles still import",async()=>{
+  const file=await prepareNotebookAttachment(new Blob([png]),"diagram.png");
+  const row={...file,id:"stable-id",createdAt:1,updatedAt:1};
+  await assert.rejects(()=>exportNotebookAttachmentPack([row,row]),/duplicate portable ID/);
+  const raw=JSON.parse(await (await exportNotebookAttachmentPack([row])).text());
+  const item=raw.items[0];
+  const legacy={...raw,items:[{...item,portableId:undefined}]};
+  const [old]=await importNotebookAttachmentPack(new Blob([JSON.stringify(legacy)]));
+  assert.equal(old.portableId,undefined);
+  await assert.rejects(()=>importNotebookAttachmentPack(new Blob([JSON.stringify({...raw,items:[item,item]})])),/duplicate portable ID/);
+  for(const invalid of ["","https://unsafe.example","a".repeat(129),null,9])
+    await assert.rejects(()=>importNotebookAttachmentPack(new Blob([JSON.stringify({...raw,items:[{...item,portableId:invalid}]})])),/invalid or duplicate portable ID/);
 });

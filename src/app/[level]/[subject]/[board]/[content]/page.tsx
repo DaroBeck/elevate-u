@@ -125,7 +125,7 @@ export default async function SubjectContentPage({
   const shareTarget = isPastPapers ? (await searchParams).focusPaper : undefined;
   const initialSharedPaper = typeof shareTarget === "string" && shareTarget.length <= 1300 ? shareTarget : null;
   const examRouteAvailable = isPastPapers && supportsExamRouteArchive(studySubject.path);
-  const examRouteOwner = examRouteAvailable && isClerkConfigured ? (await auth()).userId ?? "visitor" : "visitor";
+  const examRouteOwner = isPastPapers && isClerkConfigured ? (await auth()).userId ?? "visitor" : "visitor";
   const initialExamRoute = examRouteAvailable && (await searchParams).myRoute === "1";
   const displayLabel = isPastPapers && level === "ap" ? "Released assessment materials"
     : seededArchive && seededArchive.papers.length === 0 ? "Assessment resources"
@@ -274,7 +274,7 @@ export default async function SubjectContentPage({
           <LearningChecklist coursePath={studySubject.path} title={subjectName+" · Learning Checklist"} eyebrow={[levelLabel, examBoard.name].join(" · ")} extras={extras} indexedTopicCodes={[...new Set(currentRefs.flatMap(question=>question.codes))]}
             outlines={checklistOutlines} />
         ) : isBlurt ? (
-          <BlurtMode topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
+          <BlurtMode subjectPath={studySubject.path} topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
             outline.groups.flatMap(group=> group.topics.map(topic=>topic.title))))], studySubject.path)} />
         ) : isFrequency ? (
           <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, bankRefs, frequencyArchive, {asOutlines:bankAlternateOutlines})} coursePath={studySubject.path} />

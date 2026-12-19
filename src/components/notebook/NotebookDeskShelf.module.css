@@ -1,0 +1,27 @@
+.shelves,.library,.paperWork,.capture{display:grid;gap:.65rem;min-width:0}
+.shelves{padding:.65rem 0 .8rem;border-bottom:1px solid var(--surface-border)}
+.shelfHeading,.library h3,.paperWork h3{font-weight:700;margin:0}
+.shelfChoice,.capture select{background:var(--surface);border:1px solid var(--surface-border);border-radius:.65rem;font:inherit;color:inherit;padding:.55rem .7rem;min-height:44px;min-width:0;width:100%}
+.shelfButtons{display:flex;flex-wrap:wrap;gap:.4rem}
+.shelfButtons button,.shelfButtons a,.linkCard a,.linkCard button,.capture button{font:inherit;font-size:.88rem;color:inherit;border-radius:.7rem;border:1px solid var(--surface-border);padding:.5rem .65rem;min-height:44px;display:inline-flex;align-items:center;gap:.4rem;background:var(--surface);text-align:left}
+.shelfButtons button[aria-pressed=true],.capture .save{background:var(--highlight-soft,var(--surface));border-color:var(--color-accent);font-weight:700}
+.stack{display:grid;gap:.35rem;min-width:0}
+.shelves small,.library small,.paperWork small,.capture small{color:var(--color-secondary)}
+.capture,.library,.paperWork{border:1px solid var(--surface-border);border-radius:1rem;background:var(--surface);padding:clamp(.8rem,2vw,1.35rem)}
+.capture{margin:.2rem 0 .65rem}
+.capture h3,.library h3,.paperWork h3{font-size:1.05rem;font-weight:700}
+.capture p,.library p,.paperWork p{margin:0}
+.capture label{display:grid;gap:.2rem;font-size:.88rem;max-width:29rem}
+.library header,.paperWork header{display:flex;align-items:center;gap:.7rem}
+.libraryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}
+.linkCard{border:1px solid var(--surface-border);border-radius:.9rem;padding:.7rem;display:grid;align-content:start;gap:.5rem;min-width:0}
+.linkCard strong{overflow-wrap:anywhere}
+.linkCard div{display:flex;gap:.4rem;flex-wrap:wrap}
+.paperWork a{text-decoration:underline;width:fit-content;padding:.45rem 0}
+.paperWork details{border:1px solid var(--surface-border);border-radius:.8rem;padding:.45rem .7rem}
+.paperWork summary{cursor:pointer;font-weight:600;min-height:40px;align-content:center}
+.paperWork svg{width:100%;max-height:28rem;border-radius:.35rem;border:1px solid var(--surface-border)}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere;margin:.6rem 0!important}
+.reference{margin-block:.55rem;min-width:0}
+@media(min-width:851px){.reference{max-height:80vh;overflow:auto}}
+@media print{.reference,.capture,.library,.shelves{display:none!important}}

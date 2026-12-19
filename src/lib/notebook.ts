@@ -2,6 +2,8 @@ import { sanitizeNotebookRecall, type NotebookRecallCard } from "./notebookRecal
 import type { JSONContent } from "@tiptap/core";
 import { sanitizeNotebookInk, type NotebookInkStroke } from "./notebookInk";
 
+import { validateNotebookPaperWork, type NotebookPaperCapture } from "./notebookPaperCapture";
+
 export const NOTEBOOK_VERSION = 1 as const;
 export const NOTEBOOK_LIMITS = {
   notebooks: 80, sections: 500, notes: 1200, title: 160, tags: 16,
@@ -13,6 +15,8 @@ export interface Notebook {
 }
 export interface NotebookSection extends Notebook {
   notebookId: string;
+  coursePath?: string;
+  purpose?: "general";
 }
 export interface NotebookResource {
   href: string; title: string;
@@ -34,6 +38,8 @@ export interface NotebookNote extends Notebook {
   ink?: NotebookInkStroke[];
   recall?: NotebookRecallCard[];
   dailyDate?: string;
+  captureId?: string;
+  paperWork?: NotebookPaperCapture;
 }
 export interface NotebookState {
   version: typeof NOTEBOOK_VERSION;
@@ -45,6 +51,13 @@ export interface NotebookSearchOptions {
   notebookId?: string; sectionId?: string; includeTrash?: boolean;
   onlyTrash?: boolean; favorite?: boolean; tag?: string; parentId?: string | null; now?:number;
 }
+
+const notebookCoursePattern = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+export function notebookCoursePath(value: unknown): string | undefined {
+  return typeof value === "string" && value.length <= 210 && notebookCoursePattern.exec(value)?.[0] === value ? value : undefined;
+}
+export const defaultNotebookHomeId = "study-notebook";
+export const defaultGeneralNotebookSectionId = "general-notes";
 
 const idPattern = /^[a-zA-Z0-9_-]{1,100}$/;
 export const isNotebookId = (input: unknown): input is string => typeof input === "string" && idPattern.test(input);
@@ -62,8 +75,8 @@ export function initialNotebookState(): NotebookState {
   const now = Date.now();
   return {
     version: NOTEBOOK_VERSION,
-    notebooks: [{ id: "study-notebook", title: "Study notebook", createdAt: now, updatedAt: now }],
-    sections: [{ id: "general-notes", notebookId: "study-notebook", title: "General", createdAt: now, updatedAt: now }],
+    notebooks: [{ id: defaultNotebookHomeId, title: "Study notebook", createdAt: now, updatedAt: now }],
+    sections: [{ id: defaultGeneralNotebookSectionId, notebookId: defaultNotebookHomeId, title: "General", purpose: "general", createdAt: now, updatedAt: now }],
     notes: [],
   };
 }
@@ -187,7 +200,7 @@ function normalizeTags(tags: readonly string[]): string[] {
   }
   return result;
 }
-export type NotebookNotePatch = Partial<Pick<NotebookNote, "sectionId" | "title" | "content" | "favorite" | "links" | "tags" | "ink" | "recall" | "dailyDate">> & { resource?: NotebookResource | null };
+export type NotebookNotePatch = Partial<Pick<NotebookNote, "sectionId" | "title" | "content" | "favorite" | "links" | "tags" | "ink" | "recall" | "dailyDate" | "captureId" | "paperWork">> & { resource?: NotebookResource | null };
 export function updateNotebookNote(state: NotebookState, id: string, patch: NotebookNotePatch, now = Date.now()) {
   if (patch.sectionId && state.notes.some(note => note.id === id && note.sectionId !== patch.sectionId)) {
     state = relocateNotebookNote(state, id, patch.sectionId, undefined, now);
@@ -203,6 +216,11 @@ export function updateNotebookNote(state: NotebookState, id: string, patch: Note
   if (patch.ink !== undefined) next.ink = sanitizeNotebookInk(patch.ink);
   if (patch.recall !== undefined) next.recall = sanitizeNotebookRecall(patch.recall);
   if (isNotebookDay(patch.dailyDate)) next.dailyDate = patch.dailyDate;
+  if (isNotebookId(patch.captureId)) next.captureId = patch.captureId;
+  if (patch.paperWork) {
+    const work = validateNotebookPaperWork(patch.paperWork);
+    if (work) next.paperWork = work;
+  }
   if (patch.links) next.links = [...new Set(patch.links.filter(link => link !== id && state.notes.some(x => x.id === link && x.archivedAt === null)))].slice(0, NOTEBOOK_LIMITS.links);
   if (patch.content) {
     const safe = sanitizeNotebookContent(patch.content);
@@ -223,7 +241,7 @@ export function duplicateNotebookNote(state: NotebookState, id: string, now = Da
   if (!source) return addResult(state);
   const next = createNotebookNote(state, source.sectionId, `${source.title.slice(0, NOTEBOOK_LIMITS.title - 7)} (copy)`, source.resource, now);
   if (!next.id) return next;
-  const copied = updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink, recall: source.recall?.map(card=>({id:notebookNewId(),prompt:card.prompt,answer:card.answer,createdAt:now,dueAt:now,step:0,attempts:0})) }, now);
+  const copied = updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink, paperWork: source.paperWork, recall: source.recall?.map(card=>({id:notebookNewId(),prompt:card.prompt,answer:card.answer,createdAt:now,dueAt:now,step:0,attempts:0})) }, now);
   return addResult(source.parentId ? reparentNotebookNote(copied, next.id, source.parentId, now) : copied, next.id);
 }
 export function trashNotebookNote(state: NotebookState, id: string, now = Date.now()) {
@@ -517,11 +535,19 @@ export function validateNotebookState(input: unknown): NotebookState | null {
     notebookIds.add(base.id);
     state.notebooks.push(base);
   }
+  const courses = new Set<string>();
+  let hasGeneral = false;
   for (const raw of input.sections) {
     const base = baseItem(raw);
     if (!base || !isRecord(raw) || !isNotebookId(raw.notebookId) || !notebookIds.has(raw.notebookId) || sectionIds.has(base.id)) return null;
+    const coursePath = notebookCoursePath(raw.coursePath);
+    const purpose = raw.purpose === "general" ? "general" : undefined;
+    if ((raw.coursePath !== undefined && !coursePath) || (raw.purpose !== undefined && !purpose) ||
+        (purpose && (hasGeneral || coursePath)) || (coursePath && (courses.has(coursePath) || base.id === defaultGeneralNotebookSectionId))) return null;
+    if (coursePath) courses.add(coursePath);
+    if (purpose) hasGeneral = true;
     sectionIds.add(base.id);
-    state.sections.push({ ...base, notebookId: raw.notebookId });
+    state.sections.push({ ...base, notebookId: raw.notebookId, ...(coursePath && {coursePath}), ...(purpose && {purpose}) });
   }
   for (const raw of input.notes) {
     const base = baseItem(raw);
@@ -538,6 +564,12 @@ export function validateNotebookState(input: unknown): NotebookState | null {
     if (raw.ink !== undefined) item.ink = sanitizeNotebookInk(raw.ink);
     if (raw.recall !== undefined) item.recall = sanitizeNotebookRecall(raw.recall);
     if (isNotebookDay(raw.dailyDate)) item.dailyDate = raw.dailyDate;
+    if (isNotebookId(raw.captureId)) item.captureId = raw.captureId;
+    if (raw.paperWork !== undefined) {
+      const work = validateNotebookPaperWork(raw.paperWork);
+      if (!work) return null;
+      item.paperWork = work;
+    }
     if (isNotebookId(raw.parentId)) item.parentId = raw.parentId;
     if (isNotebookId(raw.archivedWith)) item.archivedWith = raw.archivedWith;
     noteIds.add(base.id);

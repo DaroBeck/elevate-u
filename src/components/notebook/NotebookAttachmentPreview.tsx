@@ -27,12 +27,14 @@ type PreviewProps={
   file:NotebookAttachment; noteId?:string; initialPage?:number; disabled?:boolean;
   onSaveMark?:(draft:NotebookPdfMarkInput,id?:string)=>Promise<void>;
   onDeleteMark?:(id:string)=>Promise<void>;
+  onQuote?:(page:number,text:string)=>void;
 };
-function PdfPreview({file,noteId,initialPage=1,disabled,onSaveMark,onDeleteMark}:PreviewProps) {
+function PdfPreview({file,noteId,initialPage=1,disabled,onSaveMark,onDeleteMark,onQuote}:PreviewProps) {
   const [doc,setDoc]=useState<PDFDocumentProxy>();
   const [requested,setNumber]=useState(initialPage);
   const [bytes]=useState(file.blob);
   const [drawing,setDrawing]=useState(false);
+  const [zoom,setZoom]=useState(100);
   const [drawNotice,setDrawNotice]=useState("");
   const [draft,setDraft]=useState<(NotebookPdfMarkInput&{id?:string})>();
   const previewPages=Math.min(doc?.numPages??0,maxNotebookPdfPreviewPages);
@@ -109,6 +111,11 @@ function PdfPreview({file,noteId,initialPage=1,disabled,onSaveMark,onDeleteMark}
       <button type="button" className={styles.button} disabled={number<=1} onClick={()=>go(number-1)}>Previous page</button>
       <span aria-live="polite">Page {number} of {doc?.numPages}</span>
       <button type="button" className={styles.button} disabled={number>=previewPages} onClick={()=>go(number+1)}>Next page</button>
+      <div className={styles.zoomControls} role="group" aria-label="PDF zoom">
+        <button type="button" className={styles.button} aria-label="Zoom PDF out" disabled={zoom<=75} onClick={()=>setZoom(v=>Math.max(75,v-25))}>−</button>
+        <button type="button" className={styles.button} aria-label="Fit PDF to width" onClick={()=>setZoom(100)}>{zoom}%</button>
+        <button type="button" className={styles.button} aria-label="Zoom PDF in" disabled={zoom>=200} onClick={()=>setZoom(v=>Math.min(200,v+25))}>+</button>
+      </div>
       <form className={styles.pageJump} onSubmit={event=>{
         event.preventDefault();
         const field=event.currentTarget.elements.namedItem("page") as HTMLInputElement;
@@ -120,18 +127,19 @@ function PdfPreview({file,noteId,initialPage=1,disabled,onSaveMark,onDeleteMark}
     </nav>}
     {doc&&doc.numPages>maxNotebookPdfPreviewPages&&<p className={styles.muted}>Preview shows the first {maxNotebookPdfPreviewPages} pages. Download for the rest.</p>}
     {error ? <p role="status">{error}</p>:!ready&&<p role="status">Loading PDF page…</p>}
-    {doc&&<NotebookPdfTextTools doc={doc} page={number} onJump={next=>{go(next);controls.current?.scrollIntoView({block:"nearest"});}}/>}
+    {doc&&<NotebookPdfTextTools doc={doc} page={number} onQuote={onQuote?text=>onQuote(number,text):undefined} onJump={next=>{go(next);controls.current?.scrollIntoView({block:"nearest"});}}/>}
     <NotebookPdfAnnotationControls page={number} pages={previewPages} marks={marks} ready={ready} disabled={disabled||!onSaveMark||!onDeleteMark}
       pageReference={reference} drawing={drawing} onDrawing={active=>{setDrawing(active);setDrawNotice("");}} draft={draft}
       onDraft={next=>{setDraft(next);if(next)setDrawNotice("");}} onJump={next=>{go(next,true);controls.current?.scrollIntoView({block:"nearest"});}} onSave={addMark} onDelete={removeMark}>
       {drawNotice&&<p role="status" className={styles.muted}>{drawNotice}</p>}
-      <div className={styles.pdfSheet} hidden={!ready}>
+      <div className={styles.pdfViewport} tabIndex={zoom>100?0:undefined} aria-label={zoom>100?"Scrollable PDF preview":undefined}>
+      <div className={styles.pdfSheet} hidden={!ready} style={{width:zoom+"%",maxWidth:42*zoom/100+"rem"}}>
         <canvas className={styles.pdf} ref={canvas} role="img" aria-label={`${file.name}, page ${number}`}/>
         {ready&&<NotebookPdfHighlights key={number+":"+drawing} active={drawing} existing={onPage}
           proposed={draft?.page===number?draft.region:undefined} proposedColor={draft?.color}
           onRegion={region=>{setDrawing(false);setDrawNotice("");setDraft({page:number,title:"",text:"",color:"amber",region});}}
           onShort={()=>setDrawNotice("Drag a slightly larger area to highlight it.")}/>}
-      </div>
+      </div></div>
     </NotebookPdfAnnotationControls>
   </>;
 }

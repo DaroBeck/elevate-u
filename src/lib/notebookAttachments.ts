@@ -14,7 +14,7 @@ export const attachmentLimits = {
   maxRasterPixels: 24_000_000, maxRasterSide: 8192,
   bundleBytes: 34 * 1024 * 1024,
 } as const;
-export type NotebookAttachmentFile = { name: string; caption: string; type: NotebookAttachmentType; size: number; blob: Blob; pdfMarks?: NotebookPdfMark[] };
+export type NotebookAttachmentFile = { name: string; caption: string; type: NotebookAttachmentType; size: number; blob: Blob; pdfMarks?: NotebookPdfMark[]; portableId?: string };
 export type NotebookAttachment = NotebookAttachmentFile & { id: string; createdAt: number; updatedAt: number };
 
 const knownExtensions = /\.(?:png|jpe?g|gif|webp|pdf)$/i;
@@ -107,7 +107,7 @@ export async function prepareNotebookAttachment(blob:Blob,name:unknown,caption:u
 }
 
 type StoredKey={scope:string; noteId:string; id:string};
-type StoredRecord=Omit<NotebookAttachment,"blob">&StoredKey&{blob?:Blob};
+type StoredRecord=Omit<NotebookAttachment,"blob"|"portableId">&StoredKey&{blob?:Blob};
 type StoredPayload=StoredKey&{bytes:ArrayBuffer};
 const databaseName="elevateu:my-notebook:attachments:v1", storeName="attachments", payloadName="attachment-bytes";
 const storageKey=(record:StoredKey)=>[record.scope,record.noteId,record.id];
@@ -175,10 +175,10 @@ function readAttachment(row:StoredRecord,payload:IDBObjectStore):Promise<Noteboo
  * Queue dependent requests inside the native read event. WebKit can deactivate
  * transactions before an awaited continuation gets a chance to add requests.
  */
-function useAttachmentRows<R,T>(
+function withAttachmentRows<R,T>(
   connection:IDBDatabase, mode:IDBTransactionMode,
   read:(store:IDBObjectStore)=>IDBRequest<R>,
-  use:(store:IDBObjectStore,payload:IDBObjectStore,result:R)=>T|Promise<T>,
+  apply:(store:IDBObjectStore,payload:IDBObjectStore,result:R)=>T|Promise<T>,
 ) {
   const transaction=connection.transaction([storeName,payloadName],mode),completed=done(transaction);
   const value=new Promise<T>((resolve,reject)=>{
@@ -190,7 +190,7 @@ function useAttachmentRows<R,T>(
     try{
       const reading=read(store);
       reading.onsuccess=()=>{
-        try{resolve(use(store,payload,reading.result));}
+        try{resolve(apply(store,payload,reading.result));}
         catch(error){fail(error);}
       };
       reading.onerror=()=>fail(reading.error??new Error("Attachment storage couldn’t finish."));
@@ -207,14 +207,14 @@ function handleDbError(error:unknown):never {
 
 export async function listNotebookAttachments(scope:string,noteId:string) {
   const key=scopePage(scope,noteId), connection=await db();
-  return useAttachmentRows(connection,"readonly",os=>os.index("page").getAll(IDBKeyRange.only(key)) as IDBRequest<StoredRecord[]>,
+  return withAttachmentRows(connection,"readonly",os=>os.index("page").getAll(IDBKeyRange.only(key)) as IDBRequest<StoredRecord[]>,
     (_,data,rows)=>Promise.all(rows.sort((a,b)=>a.createdAt-b.createdAt).map(row=>readAttachment(row,data))));
 }
 
 export async function listNotebookAttachmentGroups(scope:string,noteIds:ReadonlySet<string>) {
   scopePage(scope,"backup");
   const connection=await db();
-  return useAttachmentRows(connection,"readonly",os=>os.index("scope").getAll(IDBKeyRange.only(scope)) as IDBRequest<StoredRecord[]>,async (_,data,rows)=>{
+  return withAttachmentRows(connection,"readonly",os=>os.index("scope").getAll(IDBKeyRange.only(scope)) as IDBRequest<StoredRecord[]>,async (_,data,rows)=>{
     // All payload reads are queued by the synchronous map, before the first await.
     const selected=await Promise.all(rows.filter(row=>noteIds.has(row.noteId)).map(async row=>[row.noteId,await readAttachment(row,data)] as const));
     const grouped=new Map<string,NotebookAttachment[]>();
@@ -226,13 +226,30 @@ export async function listNotebookAttachmentGroups(scope:string,noteIds:Readonly
   });
 }
 
-export async function addNotebookAttachments(scope:string,noteId:string,files:readonly NotebookAttachmentFile[]) {
+export type NotebookAttachmentMetadata=Pick<NotebookAttachment,"id"|"name"|"caption"|"size"|"type"|"createdAt"|"pdfMarks">&{noteId:string};
+export async function listNotebookAttachmentMetadata(scope:string,noteIds:ReadonlySet<string>):Promise<NotebookAttachmentMetadata[]> {
+  scopePage(scope,"asset-index");
+  const connection=await db();
+  // Search only indexes metadata. No attachment bodies are opened or transferred.
+  return withAttachmentRows(connection,"readonly",os=>os.index("scope").getAll(IDBKeyRange.only(scope)) as IDBRequest<StoredRecord[]>,
+    (_,data,rows)=>rows.filter(row=>noteIds.has(row.noteId)).map(row=>({id:row.id,noteId:row.noteId,name:row.name,caption:row.caption,
+      size:row.size,type:row.type,createdAt:row.createdAt,pdfMarks:readNotebookPdfMarks(row.pdfMarks)??[]})));
+}
+
+export type AddNotebookAttachmentsOptions={preservePortableIds?:boolean};
+export async function addNotebookAttachments(scope:string,noteId:string,files:readonly NotebookAttachmentFile[],options:AddNotebookAttachmentsOptions={}) {
   scopePage(scope,noteId);
   if(!files.length||files.length>attachmentLimits.countPerPage)throw new Error("Choose up to 12 attachments at a time.");
   // The writer owns validation too: callers cannot bypass the byte policy by forging metadata.
-  const checked:Array<{file:NotebookAttachmentFile;bytes:ArrayBuffer}>=[];
+  const checked:Array<{file:NotebookAttachmentFile;bytes:ArrayBuffer;portableId?:string}>=[];
+  const supplied=new Set<string>();
   let total=0;
   for(const file of files){
+    const portableId=file.portableId;
+    if(portableId!==undefined){
+      if(!isNotebookPdfId(portableId)||supplied.has(portableId))throw new Error("Attachments contain an invalid or duplicate portable ID.");
+      supplied.add(portableId);
+    }
     const prepared=await prepareNotebookAttachment(file.blob,file.name,file.caption);
     total+=prepared.size;
     if(total>attachmentLimits.bytesPerPage)throw new Error("Attachments can use at most 24 MB per page.");
@@ -240,20 +257,36 @@ export async function addNotebookAttachments(scope:string,noteId:string,files:re
     if(marks===null||(marks.length&&prepared.type!=="application/pdf"))throw new Error("This file contains invalid PDF page marks.");
     // Blob/File serialization can fail in WebKit or in an embedded browser.
     // Store a byte buffer in a separate object store, leaving metadata reads cheap.
-    checked.push({file:{...prepared,...marks.length&&{pdfMarks:marks}},bytes:await prepared.blob.arrayBuffer()});
+    checked.push({file:{...prepared,...marks.length&&{pdfMarks:marks}},bytes:await prepared.blob.arrayBuffer(),portableId});
   }
   const connection=await db();
-  const added=await useAttachmentRows(connection,"readwrite",os=>os.index("scope").getAll(IDBKeyRange.only(scope)) as IDBRequest<StoredRecord[]>,(os,data,all)=>{
+  const added=await withAttachmentRows(connection,"readwrite",os=>os.index("scope").getAll(IDBKeyRange.only(scope)) as IDBRequest<StoredRecord[]>,(os,data,all)=>{
     const existing=all.filter(row=>row.noteId===noteId);
     if(existing.length+checked.length>attachmentLimits.countPerPage)throw new Error("This page already has too many attachments (12 max).");
     if(existing.reduce((n,x)=>n+x.size,0)+total>attachmentLimits.bytesPerPage)throw new Error("Attachments can use at most 24 MB per page.");
     if(all.length+checked.length>attachmentLimits.countPerScope ||
        all.reduce((n,x)=>n+x.size,0)+total>attachmentLimits.bytesPerScope)
       throw new Error("Your notebook attachment storage is full. Export or remove attachments to make space.");
+    const inPage=new Set(existing.map(row=>row.id));
+    if(options.preservePortableIds&&[...supplied].some(id=>inPage.has(id)))
+      throw new Error("An attachment ID already exists on this page. Nothing was overwritten.");
+    // Reserve requested IDs before generating new IDs, even when the normal
+    // import mode intentionally gives every incoming attachment a fresh ID.
+    const unavailable=new Set([...inPage,...supplied]);
+    function freshId(){
+      for(let attempt=0;attempt<8;attempt++){
+        const candidate=crypto.randomUUID();
+        if(!unavailable.has(candidate)){unavailable.add(candidate);return candidate;}
+      }
+      throw new Error("Couldn’t allocate a new attachment ID. Nothing was overwritten.");
+    }
+    const rows=checked.map(({file,bytes,portableId})=>({
+      file,bytes,id:options.preservePortableIds&&portableId?portableId:freshId(),
+    }));
     const now=Date.now();
-    return checked.map(({file,bytes})=>{
+    return rows.map(({file,bytes,id})=>{
       const {blob,...fields}=file;
-      const key={scope,noteId,id:crypto.randomUUID()};
+      const key={scope,noteId,id};
       const row:StoredRecord={...fields,...key,createdAt:now,updatedAt:now};
       os.add(row);
       data.add({...key,bytes} satisfies StoredPayload);
@@ -264,7 +297,7 @@ export async function addNotebookAttachments(scope:string,noteId:string,files:re
 }
 export async function updateNotebookAttachment(scope:string,noteId:string,id:string,name:unknown,caption:unknown) {
   const prefix=scopePage(scope,noteId), connection=await db();
-  return useAttachmentRows(connection,"readwrite",os=>os.get([...prefix,id]) as IDBRequest<StoredRecord|undefined>,(os,data,value)=>{
+  return withAttachmentRows(connection,"readwrite",os=>os.get([...prefix,id]) as IDBRequest<StoredRecord|undefined>,(os,data,value)=>{
     if(!value)throw new Error("This attachment is no longer on the page.");
     value.name=safeAttachmentName(name,value.type);
     value.caption=safeAttachmentCaption(caption);
@@ -278,7 +311,7 @@ async function changeNotebookAttachmentMarks(scope:string,noteId:string,attachme
   const prefix=scopePage(scope,noteId);
   if(!isNotebookPdfId(attachmentId))throw new Error("Invalid notebook attachment.");
   const connection=await db();
-  return useAttachmentRows(connection,"readwrite",os=>os.get([...prefix,attachmentId]) as IDBRequest<StoredRecord|undefined>,(os,_,row)=>{
+  return withAttachmentRows(connection,"readwrite",os=>os.get([...prefix,attachmentId]) as IDBRequest<StoredRecord|undefined>,(os,_,row)=>{
     if(!row||row.type!=="application/pdf")throw new Error("This PDF is no longer attached to the page.");
     const previous=readNotebookPdfMarks(row.pdfMarks);
     if(previous===null)throw new Error("The saved PDF marks couldn’t be read. They haven’t been overwritten.");
@@ -318,7 +351,7 @@ export async function deleteNotebookAttachment(scope:string,noteId:string,id:str
 }
 export async function deleteNotebookAttachments(scope:string,noteId:string) {
   const prefix=scopePage(scope,noteId), connection=await db();
-  await useAttachmentRows(connection,"readwrite",os=>os.index("page").getAllKeys(IDBKeyRange.only(prefix)),(os,data,keys)=>{
+  await withAttachmentRows(connection,"readwrite",os=>os.index("page").getAllKeys(IDBKeyRange.only(prefix)),(os,data,keys)=>{
     for(const key of keys){os.delete(key);data.delete(key);}
   });
 }
@@ -332,12 +365,16 @@ function encodeBase64(bytes:Uint8Array) {
 }
 export async function exportNotebookAttachmentPack(files:readonly NotebookAttachment[]) {
   if(files.length>attachmentLimits.countPerPage||files.reduce((n,x)=>n+x.size,0)>attachmentLimits.bytesPerPage)throw new Error("Attachments exceed the export limit.");
-  const items=[];
-  for(const file of files)items.push({
-    name:file.name,caption:file.caption,type:file.type,size:file.size,
-    data:encodeBase64(new Uint8Array(await file.blob.arrayBuffer())),
-    ...file.type==="application/pdf"&&file.pdfMarks?.length&&{pdfMarks:file.pdfMarks},
-  });
+  const items=[],portableIds=new Set<string>();
+  for(const file of files){
+    if(!isNotebookPdfId(file.id)||portableIds.has(file.id))throw new Error("Attachments contain an invalid or duplicate portable ID.");
+    portableIds.add(file.id);
+    items.push({
+      name:file.name,caption:file.caption,type:file.type,size:file.size,portableId:file.id,
+      data:encodeBase64(new Uint8Array(await file.blob.arrayBuffer())),
+      ...file.type==="application/pdf"&&file.pdfMarks?.length&&{pdfMarks:file.pdfMarks},
+    });
+  }
   return new Blob([JSON.stringify({kind:bundleKind,version:1,items})],{type:"application/json"});
 }
 export async function importNotebookAttachmentPack(file:Blob) {
@@ -347,11 +384,16 @@ export async function importNotebookAttachmentPack(file:Blob) {
   if(!raw||typeof raw!=="object"||raw.kind!==bundleKind||raw.version!==1||!Array.isArray(raw.items)||
       !raw.items.length||raw.items.length>attachmentLimits.countPerPage)throw new Error("This file is not an ElevateU attachment pack.");
   let size=0;
-  const files:NotebookAttachmentFile[]=[];
+  const files:NotebookAttachmentFile[]=[],portableIds=new Set<string>();
   for(const entry of raw.items) {
     if(!entry||typeof entry!=="object"||!recognized(entry.type)||!Number.isInteger(entry.size)||
        entry.size<1||entry.size>attachmentLimits.bytesPerFile||typeof entry.data!=="string"||
        entry.data.length!==Math.ceil(entry.size/3)*4||!b64.test(entry.data))throw new Error("This attachment pack contains an invalid file.");
+    const portableId:unknown=entry.portableId;
+    if(portableId!==undefined){
+      if(!isNotebookPdfId(portableId)||portableIds.has(portableId))throw new Error("This attachment pack contains an invalid or duplicate portable ID.");
+      portableIds.add(portableId);
+    }
     size+=entry.size;
     if(size>attachmentLimits.bytesPerPage)throw new Error("An attachment pack can contain at most 24 MB of files.");
     const decoded=atob(entry.data);
@@ -360,7 +402,7 @@ export async function importNotebookAttachmentPack(file:Blob) {
     const prepared=await prepareNotebookAttachment(new Blob([bytes],{type:entry.type}),entry.name,entry.caption);
     const marks=readNotebookPdfMarks(entry.pdfMarks);
     if(marks===null||(marks.length&&prepared.type!=="application/pdf"))throw new Error("This attachment pack contains invalid PDF page marks.");
-    files.push({...prepared,...marks.length&&{pdfMarks:marks}});
+    files.push({...prepared,...marks.length&&{pdfMarks:marks},...typeof portableId==="string"&&{portableId}});
   }
   return files;
 }

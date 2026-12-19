@@ -1,3 +1,4 @@
+import { studyTiers, studyFormats } from "./studySubjectDefaults";
 import { studyLink } from "./studyWorkspace";
 
 const noteIdPattern = /^[a-zA-Z0-9_-]{1,128}$/;
@@ -18,6 +19,20 @@ export function notebookSource(value: unknown, label: unknown) {
       cleaned.searchParams.set(name, exact);
       href = cleaned.pathname + cleaned.search;
     }
+  }
+  if (cleaned.pathname.endsWith("/revision-notes")) {
+    const original = new URL(value, "https://notebook.invalid");
+    cleaned.search="";
+    const tier=original.searchParams.get("tier"),format=original.searchParams.get("format"),item=original.searchParams.get("item"),page=original.searchParams.get("notePage");
+    const validTier=studyTiers.find(value=>value.toLowerCase()===tier?.toLowerCase());
+    const validFormat=studyFormats.find(value=>value===format);
+    if(validTier)cleaned.searchParams.set("tier",validTier);
+    if(validFormat)cleaned.searchParams.set("format",validFormat);
+    if(item&&/^[\w-]{1,88}\/[\w-]{1,88}$/.test(item)){
+      cleaned.searchParams.set("item",item);
+      if(page&&/^[1-9]\d?$/.test(page))cleaned.searchParams.set("notePage",page);
+    }
+    href=cleaned.pathname+cleaned.search;
   }
   const title = typeof label === "string" ? label.trim().slice(0, 160) : "";
   return { href, title: title || "Subject resource" };

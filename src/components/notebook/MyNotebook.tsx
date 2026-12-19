@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 
-import { BookOpenText, CalendarDays, ChevronDown, ChevronRight, CircleHelp, Download, FilePlus2, Files, FolderPlus, History, Link2, Maximize2, Minimize2, Network, NotebookPen, Plus, Search, Star, Trash2, X } from "lucide-react";
-import { useDeferredValue, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { BookOpenText, LibraryBig, CalendarDays, ChevronDown, ChevronRight, CircleHelp, Download, FilePlus2, Files, FolderPlus, History, Link2, Maximize2, Minimize2, Network, NotebookPen, Plus, Search, Star, Trash2, X } from "lucide-react";
+import { useDeferredValue, useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import type { JSONContent } from "@tiptap/react";
 import {
   checkpointNotebookNote, createNotebook, createNotebookNote, createNotebookSection, createNotebookSubpage, deleteNotebookNote, duplicateNotebookNote,
@@ -12,9 +12,11 @@ import {
 } from "@/lib/notebook";
 import { exportNotebookBackup, exportNotebookMarkdown, importNotebookMarkdown, mergeNotebookBackup, parseNotebookBackup } from "@/lib/notebookStorage";
 import { exportNotebookZip, importNotebookZip } from "@/lib/notebookArchive";
+import { notebookPdfNoteHref, readNotebookPdfNoteHref } from "@/lib/notebookPdfMarks";
 import { isNotebookId, notebookHref } from "@/lib/notebookContext";
 import { addStudyInboxTask } from "@/lib/studyInboxStorage";
-import { collectNotebookWorkspaceBundle, notebookWorkspaceBundleLimit, notebookWorkspaceCanvasKey, readNotebookWorkspaceBundle, restoreNotebookWorkspaceParts } from "@/lib/notebookWorkspaceBundle";
+import { appendNotebookPdfQuote, retargetCopiedPdfLinks, type NotebookPdfQuote } from "@/lib/notebookCitations";
+import { collectNotebookWorkspaceBundle, duplicateNotebookWorkspaceParts, notebookWorkspaceBundleLimit, notebookWorkspaceCanvasKey, readNotebookWorkspaceBundle, restoreNotebookWorkspaceParts } from "@/lib/notebookWorkspaceBundle";
 import { useNotebookSession } from "./useNotebookSession";
 import { revealNotebookToggleAncestors } from "./notebookEditing";
 import { NotebookEditor } from "./NotebookEditor";
@@ -35,15 +37,27 @@ import { deleteNotebookDatabase } from "@/lib/notebookDatabase";
 import { deleteNotebookAttachments } from "@/lib/notebookAttachments";
 import { NotebookInk } from "./NotebookInk";
 import { NotebookOutline, NotebookTemplateChooser } from "./NotebookStudyTools";
+import { NotebookHelp } from "./NotebookHelp";
+import { NotebookAssetFinder } from "./NotebookAssetFinder";
+import { NotebookOrganization } from "./NotebookOrganization";
+import { orderedNotebookPages } from "@/lib/notebookOrganization";
+import { ensureNotebookSubjectShelf, notebookCourseFromResource, notebookShelfSubject, notebookSubjectShelves, type NotebookSubjectShelf } from "@/lib/notebookSubjectShelves";
+import { clearNotebookPaperCapture, readNotebookPaperCapture, type NotebookPaperCapture } from "@/lib/notebookPaperCapture";
+import { clearNotebookStudyCapture, readNotebookStudyCapture, type NotebookStudyCapture } from "@/lib/notebookStudyCapture";
+import { studyTiers, studyFormats } from "@/lib/studySubjectDefaults";
+import { notebookRevisionHref, notebookRevisionItemId, notebookRevisionPage } from "@/lib/notebookRevisionReference";
+import { NotebookDeskShelves, NotebookLibrary } from "./NotebookDeskShelf";
+import { NotebookPaperWork } from "./NotebookPaperWork";
 import styles from "./MyNotebook.module.css";
+import deskStyles from "./NotebookDeskShelf.module.css";
 
 type Source = {href:string;title:string};
 type View = "pages"|"starred"|"trash";
 type DialogMode = "notebook"|"section"|"renameNotebook"|"renameSection";
-type Surface="notes"|"ink"|"attachments"|"canvas"|"database"|"recall"|"reader";
+type Surface="notes"|"ink"|"attachments"|"canvas"|"database"|"recall"|"reader"|"paper";
 const surfaces:readonly [Surface,string][]=[["notes","Notes"],["ink","Sketchpad"],["canvas","Idea Canvas"],["database","Database"],["attachments","Attachments"],["recall","Study cards"],["reader","Read"]];
 type Detail = "outline"|"links"|"details"|"history";
-type Props={scope:string; initialNoteId?:string; source?:Source; subjects?:readonly {path:string;name:string;board:string;level:string}[];attachmentLink?:boolean};
+type Props={scope:string; initialNoteId?:string; source?:Source; subjects?:readonly {path:string;name:string;board:string;level:string}[];attachmentLink?:boolean;revisionReader?:ReactNode;revisionCourse?:string;captureMode?:string};
 const textOnly=(node:JSONContent):string=>node.text??(node.content??[]).map(textOnly).join(" ");
 const JSONContentToLines=(node:JSONContent):string=>(node.type==="doc"?node.content??[]:[node]).map(part=>textOnly(part).trim()).filter(Boolean).join("\n");
 const headingDate=(time:number)=>new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(time);
@@ -56,7 +70,7 @@ const makeFile=(data:BlobPart,title:string,mime:string)=>{
 };
 const filename=(title:string)=>(title.toLowerCase().replace(/[^a-z0-9]+/gi,"-").replace(/^-+|-+$/g,"").slice(0,70)||"note")+".md";
 
-export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmentLink}:Props) {
+export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmentLink, revisionReader, revisionCourse, captureMode}:Props) {
   const {state,status,update,commit,flush,refresh,externalVersion}=useNotebookSession(scope);
   const [selected,setSelected]=useState(initialNoteId);
   const [bookId,setBookId]=useState<string>();
@@ -74,6 +88,14 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const [graph,setGraph]=useState(false);
   const [collections,setCollections]=useState(false);
   const [quick,setQuick]=useState(false);
+  const [showHelp,setShowHelp]=useState(false);
+  const [findFiles,setFindFiles]=useState(false);
+  const [organize,setOrganize]=useState(false);
+  const [showLibrary,setShowLibrary]=useState(false);
+  const [libraryCourse,setLibraryCourse]=useState("");
+  const [hideReference,setHideReference]=useState(false);
+  const [pendingCapture,setPendingCapture]=useState<{paper:NotebookPaperCapture;study?:never}|{study:NotebookStudyCapture;paper?:never}>();
+  const [captureShelf,setCaptureShelf]=useState<string>();
   const [recentOpened,setRecentOpened]=useState<string[]>(()=>typeof window==="undefined"?[]:readNotebookRecent(scope));
   const [compare,setCompare]=useState<string>();
   const [overview,setOverview]=useState(false);
@@ -86,6 +108,8 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const [personalTemplates,setPersonalTemplates]=useState(false);
   const [saveTemplate,setSaveTemplate]=useState<string>();
   const [recallDraft,setRecallDraft]=useState<{noteId:string;text:string;sequence:number}>();
+  const [citationVersion,setCitationVersion]=useState(0);
+  const [copyingPage,setCopyingPage]=useState(false);
   const [attach,setAttach]=useState(false);
   const [deleteConfirm,setDeleteConfirm]=useState<string>();
   const [showImport,setShowImport]=useState(false);
@@ -93,12 +117,13 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const [editVersion,setEditVersion]=useState(0);
   const [showVersion,setShowVersion]=useState<string>();
   const search=useRef<HTMLInputElement>(null);
+  const shelfNav=useRef<HTMLElement>(null);
   const editorHost=useRef<HTMLDivElement>(null);
   const titleInput=useRef<HTMLInputElement>(null);
   const pickFile=useRef<HTMLInputElement>(null);
   const drawer=useRef<HTMLDialogElement>(null);
   const moreTools=useRef<HTMLDetailsElement>(null);
-  const workspaceDialog=Boolean(dialog||template||deleteConfirm||showImport||showVersion||graph||collections||subPageParent||saveTemplate);
+  const workspaceDialog=Boolean(dialog||template||deleteConfirm||showImport||showVersion||graph||collections||subPageParent||saveTemplate||findFiles||organize);
   const activeById=state?.notes.find(p=>p.id===selected);
   const noteSection=state?.sections.find(s=>s.id===activeById?.sectionId);
   const activeBook=state?.notebooks.find(n=>n.id===(bookId??noteSection?.notebookId))??state?.notebooks[0];
@@ -107,7 +132,14 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const allActive=state?.notes.filter(n=>!n.archivedAt)??[];
   const templateNotes=allActive.filter(n=>isPersonalNotebookTemplate(n.tags));
   const sectionKey=section?.id, activeBookKey=activeBook?.id;
-  const listing=state ? searchNotebookNotes(state,deferredQuery,{
+  const remainingCourses=state?.sections.flatMap(section=>{
+    if(!section.coursePath||subjects.some(subject=>subject.path===section.coursePath))return [];
+    const subject=notebookShelfSubject(section.coursePath);
+    return subject?[subject]:[];
+  })??[];
+  const shelfList=state?notebookSubjectShelves(state,[...subjects,...remainingCourses]):[];
+  const assignedCourse=section?.coursePath;
+  const listing=state && view==="pages"&&!deferredQuery.trim()&&!tagFilter ? orderedNotebookPages(state,sectionKey) : state ? searchNotebookNotes(state,deferredQuery,{
     ...(view==="trash"?{onlyTrash:true}:view==="starred"?{favorite:true}:deferredQuery.trim()||tagFilter
       ? (searchAll?{}:{notebookId:activeBookKey})
       : {sectionId:sectionKey}),
@@ -119,13 +151,25 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const tags=Array.from(new Set(allActive.flatMap(n=>n.tags))).sort();
   const sourceMatch=source&&recentByDate.find(n=>n.resource?.href===source.href);
   const readerMode=Boolean(note?.archivedAt);
-  const pageSurface=surface&&surface.noteId===note?.id?surface.kind:"notes";
+  const pageSurface=surface&&surface.noteId===note?.id?surface.kind:note?.paperWork?"paper":"notes";
   const ancestors=note&&state?notebookParentChain(state,note.id):[];
   const comparing=allActive.find(n=>n.id===compare&&n.id!==note?.id);
   const recentNotes=[...new Set([...recentOpened,...recentByDate.map(n=>n.id)])].slice(0,30);
 
   useEffect(()=>{
+    if(!captureMode)return;
+    const frame=requestAnimationFrame(()=>{
+      const paper=captureMode==="paper"?readNotebookPaperCapture(scope):undefined;
+      const study=captureMode==="study"?readNotebookStudyCapture(scope):null;
+      setPendingCapture(paper?{paper}:study?{study}:undefined);
+      setCaptureShelf(undefined);
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[captureMode,scope]);
+
+  useEffect(()=>{
     const openSearch=(e:KeyboardEvent)=>{
+      if(e.defaultPrevented || document.querySelector("dialog:modal"))return;
       if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==="f"){
         e.preventDefault();setShowNav(true);setFocus(false);
         requestAnimationFrame(()=>search.current?.focus());
@@ -157,19 +201,22 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     if(!workspaceDialog&&el.open)el.close();
   },[workspaceDialog]);
 
-  function navigate(id?:string,replace=false) {
+  function navigate(id?:string,replace=false,citation?:{attachmentId:string;page:number}) {
     setSelected(id);
     const current=new URL(location.href);
     if(id!==current.searchParams.get("noteId")){
       current.searchParams.delete("attachment");current.searchParams.delete("pdfPage");
     }
     if(id)current.searchParams.set("noteId",id);else current.searchParams.delete("noteId");
+    if(citation&&id){
+      current.searchParams.set("attachment",citation.attachmentId);current.searchParams.set("pdfPage",String(citation.page));
+    }
     const url=current.pathname+current.search;
     if(url!==location.pathname+location.search) {
       if(replace)window.history.replaceState(null,"",url);else window.history.pushState(null,"",url);
     }
   }
-  function open(id:string,focusTitle=false,switchShelf=false) {
+  function open(id:string,focusTitle=false,switchShelf=false,href?:string) {
     const target=state?.notes.find(n=>n.id===id);
     if(switchShelf&&!target){setNotice("That note isn’t available in this browser.");return;}
     flush();
@@ -177,53 +224,89 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
       const shelf=state?.sections.find(x=>x.id===target.sectionId);
       setBookId(shelf?.notebookId);setSectionId(shelf?.id);setView(target.archivedAt?"trash":"pages");setTagFilter("");setQuery("");
     }
-    navigate(id);
+    const citation=href?.startsWith("/hub?")?readNotebookPdfNoteHref(new URLSearchParams(href.slice(5)),id):undefined;
+    navigate(id,false,citation??undefined);
+    if(citation){
+      setSurface({noteId:id,kind:"attachments"});
+      setCitationVersion(v=>v+1);
+    }
     setOverview(false);
     setRecentOpened(rememberNotebookRecent(scope,id));
     setShowNav(false);
     if(focusTitle)requestAnimationFrame(()=>{titleInput.current?.focus();titleInput.current?.select();});
   }
   function switchSection(id:string) {
-    setSectionId(id);setView("pages");setTagFilter("");setQuery("");navigate(undefined,true);
+    flush();setOverview(false);setSectionId(id);setView("pages");setTagFilter("");setQuery("");navigate(undefined,true);
+  }
+  function chooseShelf(shelf:NotebookSubjectShelf){
+    let book:string|undefined, target:string|undefined;
+    const saved=commit(current=>{
+      const next=ensureNotebookSubjectShelf(current,shelf.subject);
+      book=next.notebookId;target=next.sectionId;return next.state;
+    });
+    if(!saved||!target){setNotice("Couldn’t open that shelf. Check there is room for another section.");return;}
+    setBookId(book);switchSection(target);setShowNav(false);
+    setLibraryCourse(shelf.subject?shelf.key:"");
   }
   function newNote(title="Untitled note",body?:JSONContent,resource?:Source) {
-    let noteId="";
-    update(current=>{
+    let noteId="",targetShelf:string|undefined,targetBook:string|undefined;
+    const saved=commit(current=>{
       let working=current;
-      let target=section?.id;
-      if(resource){
-        const prefix=resource.href.split("?")[0].split("/").slice(0,4).join("/");
-        const matching=current.notes.find(n=>n.resource?.href.split("?")[0].split("/").slice(0,4).join("/")===prefix);
-        if(matching)target=matching.sectionId;
-        else {
-          const saved=subjects.find(s=>s.path===prefix);
-          const [,level,slug,board]=prefix.split("/");
-          const label=saved?[saved.name,saved.board,saved.level].filter(Boolean).join(" · ")
-            : [slug?.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase()),board?.toUpperCase(),level?.toUpperCase()].filter(Boolean).join(" · ");
-          const owner=current.notebooks[0];
-          if(owner&&label) {
-            const already=current.sections.find(s=>s.notebookId===owner.id&&s.title===label);
-            if(already)target=already.id;
-            else {const linked=createNotebookSection(working,owner.id,label);if(linked.id){working=linked.state;target=linked.id;}}
-          }
-        }
+      let target:string|undefined=section?.id;
+      const course=notebookCourseFromResource(resource?.href);
+      if(course||!target){
+        const resolved=ensureNotebookSubjectShelf(current,subjects.find(s=>s.path===course)??course);
+        working=resolved.state;target=resolved.sectionId;
       }
-      if(!target){
-        const firstBook=current.notebooks[0]??null;
-        let ensuredBook=firstBook?.id;
-        if(!ensuredBook){const book=createNotebook(working,"Study notes");working=book.state;ensuredBook=book.id;}
-        const added=createNotebookSection(working,ensuredBook,"General");
-        working=added.state;target=added.id;
-      }
+      if(!target)return current;
       const result=createNotebookNote(working,target,title,resource);
       noteId=result.id;
-      const targetShelf=working.sections.find(s=>s.id===target);
-      if(targetShelf){setBookId(targetShelf.notebookId);setSectionId(targetShelf.id);}
+      if(!noteId)return current;
+      targetShelf=target;
+      targetBook=working.sections.find(s=>s.id===target)?.notebookId;
       return body?updateNotebookNote(result.state,noteId,{content:body}):result.state;
-    },true);
-    if(!noteId){setNotice("This notebook is at its page limit. Export a backup or make room in the trash.");return;}
-    setView("pages");setTagFilter("");setQuery("");
+    });
+    if(!saved||!noteId){setNotice("Couldn’t save the page. Check storage and available space, then try again.");return;}
+    setBookId(targetBook);setSectionId(targetShelf);
+    setView("pages");setTagFilter("");setQuery("");setShowLibrary(false);
     open(noteId,true);setTemplate(false);
+  }
+  function finishCapture(){
+    if(!pendingCapture)return;
+    if(pendingCapture.paper)clearNotebookPaperCapture(pendingCapture.paper.id,scope);
+    else clearNotebookStudyCapture(scope,pendingCapture.study.id);
+    setPendingCapture(undefined);
+    const current=new URL(location.href);
+    current.searchParams.delete("paperCapture");current.searchParams.delete("studyCapture");
+    window.history.replaceState(null,"",current.pathname+current.search);
+  }
+  function saveCapture(){
+    if(!pendingCapture)return;
+    const paper=pendingCapture.paper,study=pendingCapture.study;
+    const draft=paper??study!;
+    const resource=paper?.source??study!.resource;
+    const course=study?.subjectPath??notebookCourseFromResource(resource.href);
+    const target=captureShelf??course;
+    let id="",book:string|undefined,shelf:string|undefined,wasArchived=false;
+    const saved=commit(current=>{
+      const existing=current.notes.find(n=>n.captureId===draft.id);
+      if(existing){wasArchived=existing.archivedAt!==null;id=existing.id;shelf=existing.sectionId;book=current.sections.find(s=>s.id===shelf)?.notebookId;return current;}
+      const resolved=ensureNotebookSubjectShelf(current,target==="general"?undefined:subjects.find(s=>s.path===target)??target);
+      if(!resolved.sectionId)return current;
+      const added=createNotebookNote(resolved.state,resolved.sectionId,draft.title,resource);
+      if(!added.id)return current;
+      id=added.id;book=resolved.notebookId;shelf=resolved.sectionId;
+      const content=study?.content??{type:"doc",content:[
+        {type:"heading",attrs:{level:2},content:[{type:"text",text:"What I’ll work on next"}]},
+        {type:"paragraph"},
+      ]};
+      return updateNotebookNote(added.state,id,{content,captureId:draft.id,...(paper?{paperWork:paper,tags:["paper attempt"]}:{tags:[study?.kind==="question"?"saved question":"blurt"]})});
+    });
+    if(!saved||!id){setNotice("Couldn’t save this page. Your work is still waiting to be added.");return;}
+    setBookId(book);setSectionId(shelf);setShowLibrary(false);setView(wasArchived?"trash":"pages");setQuery("");setTagFilter("");
+    finishCapture();open(id);
+    if(paper)setSurface({noteId:id,kind:"paper"});
+    setNotice(wasArchived?"This copy is already in the trash. Restore it to keep editing.":"Saved to My Notebook.");
   }
   function openToday(){
     let id:string|undefined, sectionKey:string|undefined, notebookKey:string|undefined, created=false;
@@ -251,7 +334,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     if(patch.content&&unsavedContent?.id===note.id)setUnsavedContent(undefined);
     update(s=>updateNotebookNote(s,note.id,patch),immediate);
   }
-  function closeDialog(){setDialog(undefined);setTemplate(false);setDeleteConfirm(undefined);setShowImport(false);setShowVersion(undefined);setGraph(false);setCollections(false);setSubPageParent(undefined);setSaveTemplate(undefined);}
+  function closeDialog(){setDialog(undefined);setTemplate(false);setDeleteConfirm(undefined);setShowImport(false);setShowVersion(undefined);setGraph(false);setCollections(false);setSubPageParent(undefined);setSaveTemplate(undefined);setFindFiles(false);setOrganize(false);}
   function createSubPage(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
     if(!subPageParent)return;
@@ -272,6 +355,37 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     try{localStorage.removeItem(notebookWorkspaceCanvasKey(scope,id));}catch{purged=false;}
     closeDialog();navigate(undefined,true);
     setNotice(purged?"Page permanently deleted. Its subpages were not deleted.":"Page deleted, but some browser-only files or tools couldn’t be cleared.");
+  }
+  async function duplicateFullPage(){
+    if(!note||readerMode||copyingPage)return;
+    setCopyingPage(true);
+    try{
+      let id="";
+      const saved=commit(current=>{
+        const duplicated=duplicateNotebookNote(current,note.id);
+        id=duplicated.id;
+        if(!id)return current;
+        const copy=duplicated.state.notes.find(n=>n.id===id);
+        return copy?updateNotebookNote(duplicated.state,id,{content:retargetCopiedPdfLinks(copy.content,note.id,id)}):duplicated.state;
+      });
+      if(!saved||!id){setNotice("Couldn’t duplicate that page. The original is unchanged.");return;}
+      const copies=await duplicateNotebookWorkspaceParts(scope,note.id,id);
+      open(id);
+      setNotice(copies.failures?"Page copied, but some files or tools could not be copied. The original is unchanged.":"Page copied with its local files and tools.");
+    }finally{setCopyingPage(false);}
+  }
+  function citePdfText(quote:NotebookPdfQuote){
+    if(!note||readerMode)return;
+    let added=false;
+    const saved=commit(current=>{
+      const active=current.notes.find(page=>page.id===note.id);
+      const body=active&&appendNotebookPdfQuote(active.content,note.id,quote);
+      if(!body||!sanitizeNotebookContent(body))return current;
+      added=true;
+      return updateNotebookNote(current,note.id,{content:body});
+    });
+    if(saved&&added){setEditVersion(v=>v+1);setSurface({noteId:note.id,kind:"notes"});setNotice(`Quote added with a link back to PDF page ${quote.page}.`);}
+    else setNotice("Couldn’t add that quote. The existing note is unchanged.");
   }
   function saveName(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
@@ -363,6 +477,14 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     }catch(error){setNotice(error instanceof Error?error.message:"Couldn’t export this workspace.");}
     finally{setBundleWorking(false);setShowImport(false);}
   }
+  const captureCourse=pendingCapture?.study?.subjectPath??notebookCourseFromResource(pendingCapture?.paper?.source.href);
+  const captureTarget=captureShelf??captureCourse??"general";
+  const revisionSourceHref=note?.resource?.href.split("?")[0].endsWith("/revision-notes")?note.resource.href:undefined;
+  const revisionSourceCourse=notebookCourseFromResource(revisionSourceHref);
+  const revisionParams=revisionSourceHref?new URL(revisionSourceHref,"https://notebook.invalid").searchParams:undefined;
+  const sourceTier=revisionParams?.get("tier"),sourceFormat=revisionParams?.get("format");
+  const knownCaptureSubject=shelfList.some(s=>s.key===captureCourse);
+  const visibleSurfaces=note?.paperWork?[["paper","Paper work"] as const,...surfaces]:surfaces;
   const linked=note?notebookNoteLinks(state,note.id):[];
   const backlinks=note?notebookBacklinks(state,note.id):[];
   const sourceDisabled=Boolean(note?.resource);
@@ -371,10 +493,11 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   return <section className={styles.workspace} aria-label="My Notebook" data-focus={focus}>
     <header className={styles.heading}>
       <div className={styles.emblem}><NotebookPen size={25} aria-hidden="true"/></div>
-      <div className={styles.headingCopy}><h2>My Notebook</h2><p>Private notes, saved on this browser.</p></div>
+      <div className={styles.headingCopy}><h2>My Notebook</h2><p>On My Desk · Private to this browser</p></div>
       <div className={styles.topActions}>
         <button type="button" className={styles.command} onClick={()=>newNote()}><Plus size={16} aria-hidden="true"/> New page</button>
         <button type="button" className={styles.smallButton} onClick={()=>setQuick(true)} title="Quick switcher (Ctrl or Command + K outside the editor)"><Search size={16} aria-hidden="true"/> Find a page</button>
+        <button type="button" className={styles.iconButton} onClick={()=>setShowHelp(true)} aria-label="Notebook help" title="Notebook help"><CircleHelp size={18} aria-hidden="true"/></button>
         <div className={styles.desktopActions}>
           <button type="button" className={styles.smallButton} onClick={()=>setTemplate(true)}><FilePlus2 size={16} aria-hidden="true"/> Templates</button>
           <button type="button" className={styles.smallButton} onClick={()=>setGraph(true)}><Network size={16} aria-hidden="true"/> Note map</button>
@@ -390,6 +513,16 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         </details>
       </div>
     </header>
+    {pendingCapture&&<section className={deskStyles.capture} aria-label="Add this work to My Notebook">
+      <h3>{pendingCapture.paper?"Save your paper work":pendingCapture.study.kind==="question"?"Save a question reference":"Save this Blurt"}</h3>
+      <p>{pendingCapture.paper?.title??pendingCapture.study?.title}</p>
+      <small>{pendingCapture.paper?"Your answers and any annotations are included. The original paper stays in the Library.":pendingCapture.study.kind==="question"?"The page links to the exact question. No exam content is copied.":"Only what you wrote and your session details are included."}</small>
+      <label>Save to<select aria-label="Save to shelf" value={captureTarget} onChange={e=>setCaptureShelf(e.target.value)}>
+        {shelfList.map(s=><option key={s.key} value={s.key}>{s.title}</option>)}
+        {captureCourse&&!knownCaptureSubject&&<option value={captureCourse}>This resource’s subject</option>}
+      </select></label>
+      <div className={deskStyles.shelfButtons}><button className={deskStyles.save} type="button" onClick={saveCapture}>Save to My Notebook</button><button type="button" onClick={finishCapture}>Don’t add to Notebook</button></div>
+    </section>}
     {source&&<div className={styles.sourceBanner}><BookOpenText size={18} aria-hidden="true"/><div><strong>Notes for {source.title}</strong><p>{sourceMatch?"You already have a page linked to this resource.":"Start a page with a link back to this resource."}</p></div><button type="button" className={styles.smallButton} onClick={()=>sourceMatch?open(sourceMatch.id,false,true):newNote(source.title,undefined,source)}>{sourceMatch?"Open existing note":"Create linked note"}</button></div>}
     {status.kind==="error"&&<div role="alert" className={styles.alert}>{status.message} <button className={styles.smallButton} type="button" onClick={()=>flush()}>Retry save</button><button className={styles.smallButton} type="button" onClick={()=>makeFile(exportNotebookBackup(state),"elevateu-notebook-recovery.json","application/json")}>Save a recovery copy</button><button className={styles.smallButton} type="button" onClick={()=>{setShowVersion("reload");}}>Resolve save issue</button></div>}
     {unsavedContent&&<div role="alert" className={styles.alert}>An edit was too large or included unsupported content. The previous copy is unchanged. <button className={styles.smallButton} type="button" onClick={()=>makeFile(unsavedContent.text,"elevateu-unsaved-note.txt","text/plain;charset=utf-8")}>Save unsaved text</button></div>}
@@ -400,10 +533,13 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
       {note&&<button type="button" className={styles.smallButton} onClick={()=>setShowDetails(!showDetails)} aria-expanded={showDetails}><CircleHelp size={16} aria-hidden="true"/>{showDetails?"Close page tools":"Page tools"}</button>}
     </div>}
     <div className={styles.panes}>
-      {!focus&&<aside className={styles.shelf} aria-label="Notebooks and pages" data-open={showNav}>
+      {!focus&&<aside ref={shelfNav} className={styles.shelf} aria-label="Notebooks and pages" data-open={showNav}>
         <button type="button" className={styles.overviewLink} aria-current={overview?"page":undefined} onClick={()=>{flush();setOverviewAt(Date.now());setOverview(true);setShowNav(false);}}><NotebookPen size={16} aria-hidden="true"/> Notebook overview</button>
+        <NotebookDeskShelves shelves={shelfList} current={section?.id} onChoose={chooseShelf}/>
+        <button type="button" className={styles.overviewLink} aria-expanded={showLibrary} onClick={()=>{setShowLibrary(!showLibrary);setShowNav(false);}}><LibraryBig size={16} aria-hidden="true"/> Library links</button>
         <button type="button" className={styles.overviewLink} onClick={()=>setCollections(true)}><Files size={16} aria-hidden="true"/> Collections</button>
         <form className={styles.search} onSubmit={e=>e.preventDefault()}><Search size={17} aria-hidden="true"/><input ref={search} type="search" aria-label="Search all notes" placeholder="Find a note…" value={query} onChange={e=>setQuery(e.target.value)}/></form>
+        <div className={deskStyles.shelfButtons}><button type="button" onClick={()=>setFindFiles(true)}>Find files</button><button type="button" onClick={()=>setOrganize(true)}>Organise</button></div>
         {query&&<small className={styles.searchHint}>Try #tags, “quoted phrases”, has:cards or is:daily.</small>}
         <div role="group" aria-label="Notebook views" className={styles.tabs}>{(["pages","starred","trash"] as const).map(v=><button key={v} type="button" aria-pressed={view===v} onClick={()=>{setView(v);setQuery("");setTagFilter("");navigate(undefined,true);}}>{v==="pages"?"Pages":v==="starred"?"Starred":"Trash"}</button>)}</div>
         {view==="pages"&&<div className={styles.selectShelf}>
@@ -426,6 +562,12 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         <div className={styles.shelfFooter}><button type="button" className={styles.smallButton} onClick={()=>setShowImport(true)}>Import or export</button></div>
       </aside>}
       <article className={styles.page} aria-label="Open notebook page">
+        {showLibrary&&<NotebookLibrary shelves={shelfList} course={libraryCourse||assignedCourse} onChoose={setLibraryCourse} onWrite={(title,resource)=>newNote(title,undefined,resource)} revisionLink={path=><Link href={notebookRevisionHref({coursePath:path,noteId:note?.id,sourceLabel:"Revision Notes"})} prefetch={false}>Read beside notes</Link>}/>}
+        {(!note||pageSurface!=="notes"||overview)&&revisionReader&&<section className={deskStyles.library+" "+deskStyles.reference} aria-label="Revision notes reference">
+          <div className={deskStyles.shelfButtons}><button type="button" aria-expanded={!hideReference} onClick={()=>setHideReference(!hideReference)}>{hideReference?"Show revision notes":"Hide revision notes"}</button>
+          {!note&&revisionCourse&&<button type="button" onClick={()=>newNote("Revision notes",undefined,{href:source?.href??revisionCourse+"/revision-notes",title:"Revision Notes"})}>Take a note</button>}</div>
+          {!hideReference&&revisionReader}
+        </section>}
         {overview?<div className={styles.overview}>
           <h3>Notebook overview</h3><p>Pick up a page, open today’s note, or review something you’ve already learned.</p>
           <div className={styles.overviewStats}><span><strong>{state.notebooks.length}</strong> notebooks</span><span><strong>{allActive.length}</strong> active pages</span><span><strong>{allActive.filter(p=>p.favorite).length}</strong> starred</span></div>
@@ -443,21 +585,31 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
           <input key={note.id+":"+currentTitle} ref={titleInput} className={styles.title} aria-label="Page title" maxLength={140} defaultValue={currentTitle} readOnly={readerMode} onBlur={e=>{const title=e.currentTarget.value.trim()||"Untitled note";if(title!==currentTitle)edit({title},true);else e.currentTarget.value=currentTitle;}} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();e.currentTarget.blur();editorHost.current?.querySelector<HTMLElement>('[contenteditable="true"]')?.focus();}}}/>
           <span className={styles.saveStatus} role="status">{readerMode?"In trash":unsavedContent?.id===note.id?"Some edits aren’t saved":status.kind==="dirty"?"Saving…":status.kind==="error"?"Not saved":"Saved on this browser"}</span>
         </div>
-        {readerMode?<div className={styles.sourceBanner}><Trash2 size={17} aria-hidden="true"/><div><strong>This page is in the trash</strong><p>Restore it to edit again.</p></div><button type="button" className={styles.smallButton} onClick={()=>{update(s=>restoreNotebookNote(s,note.id),true);setView("pages");}}>Restore</button><button type="button" className={styles.smallButton} onClick={()=>setDeleteConfirm(note.id)}>Delete permanently</button></div>:note.resource&&<Link className={styles.resource} href={note.resource.href} prefetch={false}><Link2 size={15} aria-hidden="true"/> {note.resource.title}</Link>}
+        {readerMode?<div className={styles.sourceBanner}><Trash2 size={17} aria-hidden="true"/><div><strong>This page is in the trash</strong><p>Restore it to edit again.</p></div><button type="button" className={styles.smallButton} onClick={()=>{update(s=>restoreNotebookNote(s,note.id),true);setView("pages");}}>Restore</button><button type="button" className={styles.smallButton} onClick={()=>setDeleteConfirm(note.id)}>Delete permanently</button></div>:note.resource&&<div className={deskStyles.shelfButtons}><Link className={styles.resource} href={note.resource.href} prefetch={false}><Link2 size={15} aria-hidden="true"/> {note.resource.title}</Link>
+          {revisionSourceCourse&&!revisionReader&&<Link href={notebookRevisionHref({coursePath:revisionSourceCourse,noteId:note.id,
+            variant:{tier:studyTiers.find(value=>value.toLowerCase()===sourceTier?.toLowerCase()),format:studyFormats.find(value=>value===sourceFormat)},
+            itemId:notebookRevisionItemId(revisionParams?.get("item")),page:notebookRevisionPage(revisionParams?.get("notePage"))})} prefetch={false}>Read beside this page</Link>}
+        </div>}
         {!readerMode&&<label className={styles.surfacePicker}>On this page
           <select aria-label="Page surface" value={pageSurface} onChange={e=>setSurface({noteId:note.id,kind:e.target.value as Surface})}>
-            {surfaces.map(([kind,label])=><option key={kind} value={kind}>{label}</option>)}
+            {visibleSurfaces.map(([kind,label])=><option key={kind} value={kind}>{label}</option>)}
           </select>
         </label>}
         {!readerMode&&<div className={styles.paperTabs} role="group" aria-label="Page surface">
-          {surfaces.map(([kind,label])=><button key={kind} type="button" aria-pressed={pageSurface===kind} onClick={()=>setSurface({noteId:note.id,kind})}>{label}{kind==="ink"&&note.ink?.length?" · ink":""}</button>)}
+          {visibleSurfaces.map(([kind,label])=><button key={kind} type="button" aria-pressed={pageSurface===kind} onClick={()=>setSurface({noteId:note.id,kind})}>{label}{kind==="ink"&&note.ink?.length?" · ink":""}</button>)}
         </div>}
-        <div className={styles.pageWorkArea} data-split={Boolean(comparing&&pageSurface==="notes")}>
-          <div ref={editorHost} className={styles.editorArea} hidden={pageSurface!=="notes"}><NotebookEditor key={note.id} noteId={note.id} content={note.content} editable={!readerMode} contentVersion={editVersion+":"+externalVersion} onChange={content=>edit({content})} onWikiLink={id=>open(id,false,true)} onRecallSelection={text=>{setRecallDraft(prior=>({noteId:note.id,text,sequence:(prior?.sequence??0)+1}));setSurface({noteId:note.id,kind:"recall"});}} knownNotes={allActive.map(({id,title})=>({id,title}))}/></div>
-          {comparing&&pageSurface==="notes"&&<section className={styles.compare} aria-label="Reference page"><header><h3>{comparing.title}</h3><button type="button" className={styles.iconButton} aria-label="Close reference page" onClick={()=>setCompare(undefined)}><X size={15} aria-hidden="true"/></button></header><NotebookEditor key={"reference:"+comparing.id} noteId={comparing.id} content={comparing.content} contentVersion={comparing.updatedAt} editable={false} onChange={()=>{}} onWikiLink={id=>open(id,false,true)}/></section>}
+        {pageSurface==="paper"&&note.paperWork&&<NotebookPaperWork work={note.paperWork}/>}
+        <div className={styles.pageWorkArea} data-split={Boolean((comparing||revisionReader&&!hideReference)&&pageSurface==="notes")}>
+          <div ref={editorHost} className={styles.editorArea} hidden={pageSurface!=="notes"}><NotebookEditor key={note.id} noteId={note.id} content={note.content} editable={!readerMode} contentVersion={editVersion+":"+externalVersion} onChange={content=>edit({content})} onWikiLink={(id,href)=>open(id,false,true,href)} onRecallSelection={text=>{setRecallDraft(prior=>({noteId:note.id,text,sequence:(prior?.sequence??0)+1}));setSurface({noteId:note.id,kind:"recall"});}} knownNotes={allActive.map(({id,title})=>({id,title}))}/></div>
+          {pageSurface==="notes"&&revisionReader&&<section className={deskStyles.library+" "+deskStyles.reference} aria-label="Revision notes reference">
+          <div className={deskStyles.shelfButtons}><button type="button" aria-expanded={!hideReference} onClick={()=>setHideReference(!hideReference)}>{hideReference?"Show revision notes":"Hide revision notes"}</button>
+          {!note&&revisionCourse&&<button type="button" onClick={()=>newNote("Revision notes",undefined,{href:source?.href??revisionCourse+"/revision-notes",title:"Revision Notes"})}>Take a note</button>}</div>
+          {!hideReference&&revisionReader}
+        </section>}
+          {comparing&&!revisionReader&&pageSurface==="notes"&&<section className={styles.compare} aria-label="Reference page"><header><h3>{comparing.title}</h3><button type="button" className={styles.iconButton} aria-label="Close reference page" onClick={()=>setCompare(undefined)}><X size={15} aria-hidden="true"/></button></header><NotebookEditor key={"reference:"+comparing.id} noteId={comparing.id} content={comparing.content} contentVersion={comparing.updatedAt} editable={false} onChange={()=>{}} onWikiLink={(id,href)=>open(id,false,true,href)}/></section>}
         </div>
         {pageSurface==="ink"&&<NotebookInk key={note.id+":"+externalVersion} strokes={note.ink??[]} disabled={readerMode} onChange={ink=>edit({ink},true)}/>}
-        {pageSurface==="attachments"&&!readerMode&&<NotebookAttachments key={scope+":"+note.id} scope={scope} noteId={note.id}/>}
+        {pageSurface==="attachments"&&!readerMode&&<NotebookAttachments key={scope+":"+note.id+":"+citationVersion} scope={scope} noteId={note.id} onQuote={citePdfText}/>}
         {pageSurface==="canvas"&&!readerMode&&<NotebookCanvas key={scope+":"+note.id} storageKey={notebookWorkspaceCanvasKey(scope,note.id)} notes={allActive} onOpenNote={id=>open(id,false,true)}/>}
         {pageSurface==="database"&&!readerMode&&<NotebookDatabase key={scope+":"+note.id} scope={scope} noteId={note.id} subjects={subjects.map(s=>s.name)} notes={allActive} onOpenNote={id=>open(id,false,true)}/>}
         {pageSurface==="reader"&&<NotebookReader key={note.id+":"+scope} scope={scope} title={note.title} content={note.content}/>}
@@ -501,7 +653,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
           <label className={styles.move}>Move to section<select value={note.sectionId} onChange={e=>{const id=e.target.value;update(s=>moveNotebookNote(s,note.id,id),true);setBookId(state.sections.find(x=>x.id===id)?.notebookId);setSectionId(id);}}>{state.notebooks.map(b=><optgroup key={b.id} label={b.title}>{state.sections.filter(s=>s.notebookId===b.id).map(s=><option key={s.id} value={s.id}>{s.title}</option>)}</optgroup>)}</select></label>
           {!sourceDisabled&&source&&<button type="button" className={styles.smallButton} onClick={()=>edit({resource:source},true)}>Attach current resource</button>}
           <button type="button" className={styles.smallButton} onClick={async()=>{try{await navigator.clipboard.writeText(location.origin+notebookHref(note.id));setNotice("Copied a link for this browser. It doesn’t share the note.");}catch{setNotice("Select this page’s address in your browser to copy it.");}}}><Link2 size={14} aria-hidden="true"/> Copy local link</button>
-          <button type="button" className={styles.smallButton} onClick={()=>{let id="";update(s=>{const result=duplicateNotebookNote(s,note.id);id=result.id;return result.state;},true);if(id)open(id);}}><Files size={14} aria-hidden="true"/> Duplicate page</button>
+          <button type="button" className={styles.smallButton} disabled={copyingPage} onClick={()=>void duplicateFullPage()}><Files size={14} aria-hidden="true"/> {copyingPage?"Copying page…":"Duplicate page and files"}</button>
           <button type="button" className={styles.smallButton} onClick={()=>{
             const subjectKey=note.resource?.href.split("?")[0].split("/").slice(0,4).join("/");
             const result=addStudyInboxTask(scope,{title:"Review: "+note.title,sourceHref:notebookHref(note.id),...(subjectKey&&{subjectKey})});
@@ -514,8 +666,14 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
       </aside>}
     </div>
     {quick&&<NotebookQuickSwitcher state={state} recentNoteIds={recentNotes} onOpenNote={id=>open(id,false,true)} onClose={()=>setQuick(false)}/>}
-    <dialog ref={drawer} data-wide={graph||collections} className={styles.dialog} onCancel={event=>{if(bundleWorking)event.preventDefault();else closeDialog();}} aria-labelledby="notebook-dialog-title">
+    {showHelp&&<NotebookHelp onClose={()=>setShowHelp(false)}
+      onGeneral={()=>{chooseShelf(shelfList[0]);requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('button[aria-label="Notebook help"]')?.focus());}}
+      onSubjects={()=>{setFocus(false);setShowNav(true);requestAnimationFrame(()=>(shelfNav.current?.querySelector<HTMLSelectElement>('nav select')??search.current)?.focus());}}
+      onTemplates={()=>setTemplate(true)} onQuickSwitch={()=>setQuick(true)}/>}
+    <dialog ref={drawer} data-wide={graph||collections||organize||findFiles} className={styles.dialog} onCancel={event=>{if(bundleWorking)event.preventDefault();else closeDialog();}} aria-labelledby="notebook-dialog-title">
       {notice&&(showImport||deleteConfirm||saveTemplate)&&<p role="status" className={styles.notice}>{notice}</p>}
+      {findFiles&&<><header className={styles.dialogHeading}><h2 id="notebook-dialog-title">Find files</h2><button type="button" className={styles.iconButton} aria-label="Close file finder" onClick={closeDialog}><X size={16} aria-hidden="true"/></button></header><NotebookAssetFinder scope={scope} notes={allActive} onOpen={(id,file,page)=>{closeDialog();open(id,false,true,notebookPdfNoteHref(id,file,page??1)??undefined);}}/></>}
+      {organize&&<><header className={styles.dialogHeading}><h2 id="notebook-dialog-title">Organise notebooks</h2><button type="button" className={styles.iconButton} aria-label="Close organiser" onClick={closeDialog}><X size={16} aria-hidden="true"/></button></header><NotebookOrganization state={state} onChange={commit} initialNotebookId={activeBook?.id} initialSectionId={section?.id} initialNoteId={note?.id} onOpenNote={id=>{closeDialog();open(id,false,true);}}/></>}
       {collections&&<><header className={styles.dialogHeading}><h2 id="notebook-dialog-title">Collections</h2><button type="button" className={styles.iconButton} aria-label="Close collections" onClick={closeDialog}><X size={16} aria-hidden="true"/></button></header><NotebookCollections state={state} scope={scope} subjects={subjects} onOpenNote={id=>{closeDialog();open(id,false,true);}}/></>}
       {graph&&<><header className={styles.dialogHeading}><h2 id="notebook-dialog-title">Note map</h2><button type="button" className={styles.iconButton} aria-label="Close note map" onClick={closeDialog}><X size={16} aria-hidden="true"/></button></header><NotebookGraph state={state} noteId={note?.id} onOpenNote={id=>{closeDialog();open(id,false,true);}}/></>}
       {subPageParent&&<form onSubmit={createSubPage}><h2 id="notebook-dialog-title">New subpage</h2><label>Page title<input name="title" autoFocus required maxLength={140}/></label><div className={styles.topActions}><button type="button" className={styles.smallButton} onClick={closeDialog}>Cancel</button><button type="submit" className={styles.command}>Create subpage</button></div></form>}

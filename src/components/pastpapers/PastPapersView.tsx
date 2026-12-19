@@ -277,7 +277,7 @@ export function PastPapersView({
     if (paper) setRetryPaper({paper, question:cleanQuestionRef(params.get("retryQuestion"))});
   }, [archivePapers]);
 
-  const cleanRetrySession = retryPaper && <TimedPaperSession key={"retry:"+pastPaperKey(retryPaper.paper)} paper={retryPaper.paper}
+  const cleanRetrySession = retryPaper && <TimedPaperSession notebookScope={examRouteOwner} key={"retry:"+pastPaperKey(retryPaper.paper)} paper={retryPaper.paper}
     storageKey={storageKey} subject={studySubject} freshRetry retryQuestion={retryPaper.question} onScoreSaved={(key,value) => {
       setSaved(prev => ({ ...prev, [key]: value }));
       setScores(prev => ({ ...prev, [key]: value }));
@@ -290,7 +290,7 @@ export function PastPapersView({
       window.history.replaceState(null,"",url);
       setRetryPaper(undefined);
     }} />;
-  const plannedSession = activePlan && <TimedPaperSession key={"planned:"+activePlan.run.id} paper={activePlan.paper}
+  const plannedSession = activePlan && <TimedPaperSession notebookScope={examRouteOwner} key={"planned:"+activePlan.run.id} paper={activePlan.paper}
     storageKey={storageKey} subject={studySubject} noSpoilers={noSpoilers} planned={activePlan}
     onScoreSaved={(key,value)=>{
       setSaved(prev=>({...prev,[key]:value}));
@@ -753,7 +753,7 @@ export function PastPapersView({
         {sourceLinks}
         {plannedSession}
         {!activePlan && cleanRetrySession}
-        {!activePlan && !retryPaper && activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
+        {!activePlan && !retryPaper && activePaper && <TimedPaperSession notebookScope={examRouteOwner} key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }

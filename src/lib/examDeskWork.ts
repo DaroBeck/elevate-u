@@ -20,6 +20,22 @@ function isNumberWithin(x: unknown, bound: number): x is number {
   return typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= bound;
 }
 
+export function cleanExamMarks(input:unknown):ExamMark[] {
+  if(!Array.isArray(input))return [];
+  return input.slice(0,1600).flatMap((m:ExamMark):ExamMark[]=>{
+    if (!m || typeof m !== "object" || typeof m.id !== "string" || m.id.length > 70 || !/^#[0-9a-f]{6}$/i.test(m.color)) return [];
+    const common={id:m.id,color:m.color};
+    if ("points" in m) {
+      if (!(m.kind==="ink"||m.kind==="line") || !isNumberWithin(m.width,120) || !isNumberWithin(m.opacity,1) ||
+          !Array.isArray(m.points) || m.points.length>1000 || !m.points.every(p=>p&&isNumberWithin(p.x,1000)&&isNumberWithin(p.y,680)&&isNumberWithin(p.p,1)))return [];
+      return [{...common,kind:m.kind,width:m.width,opacity:m.opacity,points:m.points.map(({x,y,p})=>({x,y,p}))}];
+    }
+    if (!(m.kind==="math"||m.kind==="text") || !isNumberWithin(m.x,1000)||!isNumberWithin(m.y,680) ||
+        typeof m.text!=="string"||m.text.length>1000)return [];
+    return [{...common,kind:m.kind,x:m.x,y:m.y,text:m.text}];
+  });
+}
+
 export function parseExamWork(raw: string | null, exam: ExamEdition): ExamWork {
   const fresh = newExamWork(exam);
   if (!raw || raw.length > 4_000_000) return fresh;
@@ -36,14 +52,7 @@ export function parseExamWork(raw: string | null, exam: ExamEdition): ExamWork {
       const row = value?.responses?.[q.number];
       if (!row || typeof row.answer !== "string" || !Array.isArray(row.marks)) continue;
       const answer = q.kind === "choice" ? choices.find(x=>x===row.answer) ?? "" : row.answer.slice(0,9000);
-      const marks = row.marks.slice(0,1600).filter((m: ExamMark) => {
-        if (!m || typeof m.id !== "string" || m.id.length > 70 || !/^#[0-9a-f]{6}$/i.test(m.color)) return false;
-        if ("points" in m) return ["ink","line"].includes(m.kind) && isNumberWithin(m.width,120) &&
-          isNumberWithin(m.opacity,1) && Array.isArray(m.points) && m.points.length <= 1000 && m.points.every(p=>p &&
-            isNumberWithin(p.x,1000) && isNumberWithin(p.y,680) && isNumberWithin(p.p,1));
-        return ["text","math"].includes(m.kind) && isNumberWithin(m.x,1000) && isNumberWithin(m.y,680) &&
-          typeof m.text === "string" && m.text.length <= 1000;
-      });
+      const marks = cleanExamMarks(row.marks);
       fresh.responses[q.number] = {answer,marks};
     }
   } catch { return fresh; }

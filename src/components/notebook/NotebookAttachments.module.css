@@ -56,3 +56,7 @@
 .pdfFindList p {overflow-wrap:anywhere}
 .pdfFindList mark {padding-inline:.08rem;border-radius:.15rem;background:#ffe28f;color:#33240e}
 .readPdf {white-space:pre-wrap;overflow-wrap:anywhere}
+.zoomControls{display:flex;align-items:center;gap:.16rem}
+.zoomControls .button{min-width:2.75rem}
+.pdfViewport{max-width:100%;min-width:0;overflow:auto;overscroll-behavior:contain}
+.pdfViewport:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}

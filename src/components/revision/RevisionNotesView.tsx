@@ -1,8 +1,9 @@
 "use client";
 
-import { BookOpen, ChevronLeft, ChevronRight, Download, Lock } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Download, Lock, NotebookPen } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ResourceChapterSidebar, resourceChapterLayout } from "@/components/resources/ResourceChapterSidebar";
 import { useStudyItem } from "@/components/study/useStudyItem";
 import type { MembershipTier } from "@/lib/membership";
@@ -11,7 +12,8 @@ import { noteAssetPath } from "@/lib/revisionNoteAssets";
 import type { revisionReaderData } from "@/lib/revisionNotes";
 import { activeResourceChapter, documentResourceChapters, type ResourceChapter, type ResourceChapterSection } from "@/lib/resourceChapters";
 import { useNotesVariant } from "./NotesVariantControls";
-import { noteVariantKey } from "@/lib/noteVariants";
+import { noteVariantKey, type NoteVariant } from "@/lib/noteVariants";
+import { notebookRevisionHref, notebookRevisionPage, revisionNotesReferenceHref } from "@/lib/notebookRevisionReference";
 import type { SubjectDefaultOptions } from "@/lib/studySubjectDefaults";
 import type { NoteNavigation } from "@/lib/revisionNoteNavigation";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -28,15 +30,21 @@ type ReaderProps = {
   tier: MembershipTier;
   downloadAccess: "allowed" | "plan" | "subject";
   studySubject: StudySubject;
+  surface?: "course" | "notebook";
 };
 export function RevisionNotesView({options,views,...props}: ReaderProps) {
-  const key=noteVariantKey(useNotesVariant(props.studySubject.path,options));
+  const choice=useNotesVariant(props.studySubject.path,options);
+  const key=noteVariantKey(choice);
   const view=views[key] ?? {indices:[],sections:[]};
-  return <SelectedNotes key={key} {...props} sections={view.sections} indices={view.indices}/>;
+  return <SelectedNotes key={key} {...props} choice={choice} sections={view.sections} indices={view.indices}/>;
 }
-function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubject}: Omit<ReaderProps,"options"|"views"> & {
-  sections:ResourceChapterSection[]; indices:number[];
+function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubject,choice,surface="course"}: Omit<ReaderProps,"options"|"views"> & {
+  sections:ResourceChapterSection[]; indices:number[]; choice:NoteVariant;
 }) {
+  const query=useSearchParams();
+  const titleId=useId();
+  const [arrival]=useState(()=>({ item:query.get("item"), page:notebookRevisionPage(query.get("notePage")) }));
+  const [readingPosition,setReadingPosition]=useState<{index:number;page:number}>();
   const items = useMemo(() => reader.map((item, i) => ({
     id:itemIds[i], title:item.title, available:item.available && indices.includes(i),
   })), [itemIds,reader,indices]);
@@ -57,18 +65,29 @@ function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubj
   const title = selected?.title || active?.title || "Revision notes";
   const typed = Boolean(selected?.html.replace(/<[^>]*>/g, "").trim() || /<img/i.test(selected?.html ?? ""));
 
-  return <div className={resourceChapterLayout}>
-    <section className="order-2 min-w-0 rounded-2xl border border-white/10 bg-white/[0.025] md:order-none" aria-labelledby="note-title">
+  const initialPage = arrival.item === itemIds[index] && arrival.page && arrival.page <= (selected?.pages ?? 0) ? arrival.page : 1;
+  const page = readingPosition?.index === index ? readingPosition.page : initialPage;
+  const reference = { coursePath: studySubject.path, variant: choice, itemId: unlocked ? itemIds[index] : undefined, page };
+  const readerPane = <section className="order-2 min-w-0 rounded-2xl border border-white/10 bg-white/[0.025] md:order-none" aria-labelledby={titleId}>
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-4 sm:px-6">
         <div><p className="mb-1 text-xs text-secondary">Revision notes reader</p>
-          <h2 id="note-title" className="text-lg font-bold text-foreground">{title}</h2>
+          <h2 id={titleId} className="text-lg font-bold text-foreground">{title}</h2>
         </div>
+        <div className="flex flex-wrap items-center gap-2">
+        {surface==="course" ? <Link href={notebookRevisionHref({...reference,sourceLabel:studySubject.name+" · "+studySubject.board+" revision notes"})}
+          prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:bg-[var(--surface-strong)]">
+          <NotebookPen className="size-4" aria-hidden="true"/>Open in My Notebook
+        </Link> : <Link href={revisionNotesReferenceHref(reference) ?? studySubject.path + "/revision-notes"}
+          prefetch={false} className="inline-flex min-h-11 items-center gap-1.5 px-1 text-sm font-semibold text-accent hover:underline">
+          <ArrowLeft className="size-4" aria-hidden="true"/>Open full reader
+        </Link>}
         {downloadable && <a href={noteAssetPath(studySubject.path, index, "download")} download
           className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-primary">
           <Download className="size-4" aria-hidden="true"/>Download PDF</a>}
         {!downloadable && unlocked && selected?.hasDownload && <span className="inline-flex items-center gap-2 text-xs text-secondary">
           <Lock className="size-3.5" aria-hidden="true" />{downloadAccess === "subject" ? <Link className="inline-flex min-h-11 items-center text-accent underline" href="/onboarding">Add this course to your account subjects to download</Link> : "PDF download is for Gold members after payment"}
         </span>}
+        </div>
       </header>
       {selected && !unlocked ? (
         <div className="px-6 py-10 text-center">
@@ -79,7 +98,8 @@ function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubj
         </div>
       ) : unlocked && selected && (selected.pages > 0 || typed) ? (
         <>
-          {selected.pages > 0 && <PageReader key={index + ":" + selected.pages} coursePath={studySubject.path} item={index} title={title} pages={selected.pages} navigation={selected.navigation} jump={jump?.index===index ? jump : undefined}/>}
+          {selected.pages > 0 && <PageReader key={index + ":" + selected.pages} coursePath={studySubject.path} item={index} title={title} pages={selected.pages} navigation={selected.navigation} jump={jump?.index===index ? jump : undefined}
+            initialPage={initialPage} onPage={page=>setReadingPosition(previous=>previous?.index===index && previous.page===page ? previous : {index,page})}/>}
           {typed && (selected.pages > 0 ? <details className="px-4 py-4 sm:px-6">
             <summary className="cursor-pointer text-sm font-semibold text-foreground">Read text version</summary>
             <div className={`mt-3 ${prose}`} dangerouslySetInnerHTML={{__html:normaliseRichLinkTargets(selected.html)}}/>
@@ -88,10 +108,10 @@ function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubj
       ) : <div className="px-6 py-12 text-center">
         <BookOpen className="mx-auto mb-3 size-6 text-accent" aria-hidden="true"/>
         <h3 className="font-semibold text-foreground">No online notes here yet</h3>
-        <p className="mt-2 text-sm text-secondary">{active?.children?.length ? "Choose a subtopic to see what’s available." : "This topic is listed so you can browse the course outline."}</p>
+        <p className="mt-2 text-sm text-secondary">{active?.children?.length ? "Choose a subtopic to see what’s available." : surface==="notebook" ? "Published notes will appear here when they’re available." : "This topic is listed so you can browse the course outline."}</p>
       </div>}
-    </section>
-    <ResourceChapterSidebar sections={currentSections} selected={active?.id} isLocked={i=>!reader[i]?.available} onSelect={chapter => {
+    </section>;
+  const chapters=<ResourceChapterSidebar sections={currentSections} selected={active?.id} isLocked={i=>!reader[i]?.available} onSelect={chapter => {
       if (chapter.notesIndex === undefined) setSelectedHeading(chapter);
       else {
         setSelectedHeading(undefined);
@@ -103,14 +123,25 @@ function SelectedNotes({reader,itemIds,sections,indices,downloadAccess,studySubj
           selectIndex(chapter.notesIndex);
         }
       }
-    }}/>
+    }}/>;
+  if (surface==="notebook") return <div className="grid min-w-0 gap-2">
+    {currentSections.length>0 && <details className="group min-w-0 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)]">
+      <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-3 text-sm font-semibold text-foreground">
+        <BookOpen className="size-4 text-accent" aria-hidden="true"/>Chapters and topics
+        <ChevronDown className="ml-auto size-4 group-open:rotate-180" aria-hidden="true"/>
+      </summary>
+      <div className="p-2 pt-0">{chapters}</div>
+    </details>}
+    {readerPane}
   </div>;
+  return <div className={resourceChapterLayout}>{readerPane}{chapters}</div>;
 }
 
-function PageReader({ coursePath,item,title,pages,navigation,jump }: {
+function PageReader({ coursePath,item,title,pages,navigation,jump,initialPage,onPage }: {
   coursePath:string; item:number; title:string; pages:number; navigation?:NoteNavigation; jump?:{page:number};
+  initialPage:number; onPage:(page:number)=>void;
 }) {
-  const [page,setPage]=useState(1);
+  const [page,setPage]=useState(initialPage);
   const [size,setSize]=useState<"fit"|"large">("fit");
   const [failed,setFailed]=useState<Set<number>>(()=>new Set());
   const viewport=useRef<HTMLDivElement>(null);
@@ -124,6 +155,7 @@ function PageReader({ coursePath,item,title,pages,navigation,jump }: {
     if (!box || !target || to<1 || to>pages) return;
     box.scrollTo({top:box.scrollTop+target.getBoundingClientRect().top-box.getBoundingClientRect().top-10,behavior:"instant"});
     setPage(to);
+    onPage(to);
     if (reveal) {
       const rect=box.getBoundingClientRect();
       if (rect.top>window.innerHeight-140 || rect.bottom<140) box.scrollIntoView({block:"start",behavior:"instant"});
@@ -131,6 +163,11 @@ function PageReader({ coursePath,item,title,pages,navigation,jump }: {
     if (moveFocus) target.focus({preventScroll:true});
   }
 
+  useLayoutEffect(()=>{
+    if (initialPage>1) go(initialPage);
+    // The parent remounts per document; only an explicit jump should change an open reader.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[]);
   useLayoutEffect(()=>{
     if (jump) go(jump.page,true);
     // Only an explicit chapter selection requests a new jump.
@@ -159,7 +196,10 @@ function PageReader({ coursePath,item,title,pages,navigation,jump }: {
     if (!box) return;
     const edge=box.getBoundingClientRect().top+20;
     const current=layouts.current.findIndex(el=>el && el.getBoundingClientRect().bottom>edge);
-    if (current>=0) setPage(current+1);
+    if (current>=0 && current+1!==page) {
+      setPage(current+1);
+      onPage(current+1);
+    }
   }
 
   return <div className="print:hidden">

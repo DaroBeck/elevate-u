@@ -2,7 +2,9 @@
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
-import type { PastPaper } from "@/lib/pastPapers";
+import { SavePaperToNotebook } from "./SavePaperToNotebook";
+import { notebookPaperSource } from "@/lib/notebookPaperCapture";
+import { pastPaperKey, type PastPaper } from "@/lib/pastPapers";
 import { FinishedPaperReview } from "@/components/study/FinishedPaperReview";
 import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
@@ -216,6 +218,14 @@ export function InteractiveExamDesk({exam,accountKey, archivePaper}:{ archivePap
 
           {finished ? <section className={surface+" space-y-2 p-3"} aria-label="After the paper">
             <h2 className="text-sm font-semibold">What next?</h2>
+            {hasWork && <SavePaperToNotebook className={button} label="Save annotated work to My Notebook" scope={accountKey} capture={()=>{
+              const title=[exam.title,exam.code].filter(Boolean).join(" · ");
+              return {title,source:notebookPaperSource("igcse/biology/cambridge",archivePaper?pastPaperKey(archivePaper):undefined,title),
+                responses:exam.questions.flatMap(q=>{
+                  const response=live.current?.responses[q.number];
+                  return response&&hasExamResponse(response)?[{label:`Question ${q.number}`,page:q.page,...response}]:[];
+                })};
+            }}/>}
             <FinishedPaperReview archive="igcse/biology/cambridge" paper={archivePaper} scheme={{url:exam.markScheme}} source={()=>({
               title: `June 2024 · ${exam.code} · ${exam.title}`,
               subject: "Cambridge IGCSE Biology",

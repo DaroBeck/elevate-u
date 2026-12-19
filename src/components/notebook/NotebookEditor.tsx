@@ -36,7 +36,7 @@ export type NotebookEditorProps = {
   contentVersion?: string | number;
   onChange: (content: JSONContent) => void;
   knownNotes?: readonly NoteChoice[];
-  onWikiLink?: (noteId: string) => void;
+  onWikiLink?: (noteId: string, href?:string) => void;
   onRecallSelection?: (text: string) => void;
   editable?: boolean;
 };
@@ -625,8 +625,9 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
       {form.kind === "link" && form.value && notebookHref(form.value) && <a className={styles.small}
         href={notebookHref(form.value)!}
         onClick={event => {
-          const id = notebookNoteId(form.value);
-          if (id && onWikiLink) { event.preventDefault(); onWikiLink(id); finishForm(); }
+          const href=notebookHref(form.value);
+          const id = href&&notebookNoteId(href);
+          if (id && onWikiLink) { event.preventDefault(); onWikiLink(id,href??undefined); finishForm(); }
         }}>Open link</a>}
       <button className={styles.tool} type="button" aria-label="Close insert form" onClick={finishForm}><X aria-hidden size={17} /></button>
       {form.error && <p className={styles.error} role="alert">{form.error}</p>}
@@ -665,7 +666,7 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
       if (!href) { event.preventDefault(); return; }
       const id = notebookNoteId(href);
       if (id) {
-        if (onWikiLink) { event.preventDefault(); onWikiLink(id); }
+        if (onWikiLink) { event.preventDefault(); onWikiLink(id,href); }
         return;
       }
       if (editable && !event.metaKey && !event.ctrlKey) { event.preventDefault(); openForm("link", href); }

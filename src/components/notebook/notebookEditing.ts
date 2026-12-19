@@ -19,14 +19,16 @@ export function notebookSuggestion(prefix: string, position: number): NotebookSu
   return null;
 }
 
-export function notebookHref(input: string): string | null {
+export function notebookHref(input: string, origin=typeof location!=="undefined"?location.origin:undefined): string | null {
   const value = input.trim();
   if (!value || value.length > 1500 || /[\x00-\x20\x7f\\]/.test(value) || /%(?:0[0-9a-f]|1[0-9a-f]|7f)/i.test(value) || /^\/\//.test(value)) return null;
   if (/^\/(?!\/)/.test(value)) return value;
   try {
     const url = new URL(value);
     if (url.protocol === "http:" || url.protocol === "https:") {
-      return url.username || url.password ? null : url.href;
+      if (url.username || url.password) return null;
+      if (origin&&url.origin===origin&&url.pathname==="/hub"&&url.searchParams.get("view")==="notebook"&&/^[a-zA-Z0-9_-]{1,100}$/.test(url.searchParams.get("noteId")??"")) return url.pathname+url.search;
+      return url.href;
     }
     if (url.protocol === "mailto:" && /^[^@?/#]+@[^@?/#]+$/.test(url.pathname) && !url.search && !url.hash) return url.href;
   } catch {

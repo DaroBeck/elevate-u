@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ThemePicker } from "@/components/layout/ThemePicker";
 import dynamic from "next/dynamic";
 import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, FolderClosed, GraduationCap, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { resumeForCourse } from "@/lib/exactStudyResume";
 import { addToDeskLabel, libraryHref, bookmarksHref } from "@/lib/deskNavigation";
 import { useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
@@ -211,7 +211,7 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
   </section>;
 }
 
-export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyDemo, canopyRoom, initialNoteId, notebookSource, notebookAttachmentLink }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyDemo?:boolean; canopyRoom?: string; initialNoteId?: string; notebookSource?: { href: string; title: string }; notebookAttachmentLink?: boolean }) {
+export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyDemo, canopyRoom, initialNoteId, notebookSource, notebookAttachmentLink, notebookRevisionCourse, notebookRevisionReader, notebookCaptureMode }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyDemo?:boolean; canopyRoom?: string; initialNoteId?: string; notebookSource?: { href: string; title: string }; notebookAttachmentLink?: boolean; notebookRevisionCourse?:string; notebookRevisionReader?:ReactNode; notebookCaptureMode?:string }) {
   const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
   const workspace = useStudy();
   const { collapsed: sidebarCollapsed, toggle: toggleSidebar } = useDeskSidebar(userId);
@@ -324,7 +324,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
       </aside>
       <div className="min-w-0">
         {current !== "today" && current !== "notebook" && <FocusTimer key={userId} userId={userId} compact />}
-        {current === "notebook" ? <MyNotebook key={userId} scope={userId} initialNoteId={initialNoteId} source={notebookSource} subjects={subjects} attachmentLink={notebookAttachmentLink} /> : current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} demo={Boolean(canopyDemo)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
+        {current === "notebook" ? <MyNotebook key={userId} scope={userId} initialNoteId={initialNoteId} source={notebookSource} subjects={subjects} attachmentLink={notebookAttachmentLink} captureMode={notebookCaptureMode} revisionCourse={notebookRevisionCourse} revisionReader={notebookRevisionReader} /> : current === "canopy" ? <Canopy subjects={subjects} available={Boolean(canopyAvailable)} demo={Boolean(canopyDemo)} initialRoom={canopyRoom} /> : current === "today" ? <div className="space-y-4">
           <section className="hub-hero" aria-labelledby="today-action-title">
             <HeroIllustration />
             <div className="desk-hero-copy relative z-10 max-w-[36rem]">

@@ -1,6 +1,7 @@
+import { notebookPdfNoteHref, readNotebookPdfNoteHref } from "./notebookPdfMarks";
 import type { JSONContent } from "@tiptap/core";
 import {
-  NOTEBOOK_LIMITS, notebookBlankContent, notebookNewId, notebookWikiHref, notebookWikiId, safeNotebookHref,
+  NOTEBOOK_LIMITS, defaultGeneralNotebookSectionId, notebookBlankContent, notebookNewId, notebookWikiHref, notebookWikiId, safeNotebookHref,
   sanitizeNotebookContent, validateNotebookState, type NotebookNote, type NotebookState,
 } from "./notebook";
 
@@ -31,7 +32,11 @@ function remapContent(content: JSONContent, ids: Map<string, string>): JSONConte
     const old = notebookWikiId(mark.attrs?.href);
     if (!old) return [mark];
     const id = ids.get(old);
-    return id ? [{ ...mark, attrs: { ...mark.attrs, href: notebookWikiHref(id) } }] : [];
+    if (!id) return [];
+    const rawHref=String(mark.attrs?.href??"");
+    const target=readNotebookPdfNoteHref(new URLSearchParams(rawHref.slice(rawHref.indexOf("?")+1)),old);
+    const href=target?notebookPdfNoteHref(id,target.attachmentId,target.page):null;
+    return [{ ...mark, attrs: { ...mark.attrs, href: href??notebookWikiHref(id) } }];
   });
   return mapped;
 }
@@ -43,7 +48,20 @@ export function mergeNotebookBackup(state: NotebookState, incoming: NotebookStat
   const sections = new Map(incoming.sections.map(section => [section.id, notebookNewId()]));
   const notebooks = new Map(incoming.notebooks.map(notebook => [notebook.id, notebookNewId()]));
   const copiedNotebooks = incoming.notebooks.map(notebook => ({ ...notebook, id: notebooks.get(notebook.id)! }));
-  const copiedSections = incoming.sections.map(section => ({ ...section, id: sections.get(section.id)!, notebookId: notebooks.get(section.notebookId)! }));
+  const boundCourses = new Set(state.sections.map(section => section.coursePath).filter(Boolean));
+  let hasGeneral = state.sections.some(section => section.purpose === "general" || section.id === defaultGeneralNotebookSectionId);
+  const copiedSections = incoming.sections.map(section => {
+    const copy = { ...section, id: sections.get(section.id)!, notebookId: notebooks.get(section.notebookId)! };
+    if (copy.coursePath) {
+      if (boundCourses.has(copy.coursePath)) delete copy.coursePath;
+      else boundCourses.add(copy.coursePath);
+    }
+    if (copy.purpose === "general" || section.id === defaultGeneralNotebookSectionId) {
+      if (hasGeneral) delete copy.purpose;
+      else { copy.purpose = "general"; hasGeneral = true; }
+    }
+    return copy;
+  });
   const copiedNotes = incoming.notes.map(note => ({
     ...note, id: ids.get(note.id)!, sectionId: sections.get(note.sectionId)!,
     ...(note.parentId ? { parentId: ids.get(note.parentId) } : {}),
@@ -128,6 +146,14 @@ export function exportNotebookMarkdown(note: NotebookNote, state?: NotebookState
   const titles = new Map(state?.notes.map(item => [item.id, item.title]));
   const body = (note.content.content ?? []).map(node => asBlock(node, titles)).join("\n\n");
   const out = ["# " + escapeInline(note.title), "", body];
+  if(note.paperWork){
+    out.push("", "## Saved paper work", "", "Digital ink is kept in the full workspace and Notebook backup, not in Markdown.");
+    for(const response of note.paperWork.responses){
+      out.push("", "### "+escapeInline(response.label)+(response.page?" (paper page "+response.page+")":""));
+      if(response.answer.trim())out.push("", ...response.answer.trim().split("\n").map(line=>"> "+escapeInline(line)));
+      if(response.marks.length)out.push("", "Includes "+response.marks.length+(response.marks.length===1?" annotation.":" annotations."));
+    }
+  }
   if (note.tags.length) out.push("", note.tags.map(tag => "#" + tag.replace(/\s+/g, "-")).join(" "));
   if (note.resource) out.push("", "Source: [" + escapeInline(note.resource.title) + "](" + note.resource.href.replace(/\(/g, "%28").replace(/\)/g, "%29") + ")");
   const links = note.links.map(id => titles.get(id)).filter((title): title is string => Boolean(title));

@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardCopy, FileText, Search, X } from "lucide-react";
+import { ClipboardCopy, FilePlus2, FileText, Search, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import {
@@ -18,7 +18,7 @@ const limitExplanation={
   results:"Stopped at the result limit.",
 } as const;
 
-export function NotebookPdfTextTools({doc,page,onJump}:{doc:PDFDocumentProxy;page:number;onJump:(page:number)=>void}) {
+export function NotebookPdfTextTools({doc,page,onJump,onQuote}:{doc:PDFDocumentProxy;page:number;onJump:(page:number)=>void;onQuote?:(text:string)=>void}) {
   const [panel,setPanel]=useState<Panel>();
   const [query,setQuery]=useState("");
   const [sentQuery,setSentQuery]=useState("");
@@ -74,11 +74,16 @@ export function NotebookPdfTextTools({doc,page,onJump}:{doc:PDFDocumentProxy;pag
     search?.abort();
     setScan(undefined);setMessage("Search cancelled.");
   }
-  async function copy(){
+  function selectedText(){
     const raw=current?.value?.text, field=textarea.current;
     if(!raw||!field)return;
     const from=field.selectionStart,to=field.selectionEnd;
-    const selected=from!==to?raw.slice(from,to):raw;
+    return {field,from,to,selected:from!==to?raw.slice(from,to):raw};
+  }
+  async function copy(){
+    const picked=selectedText();
+    if(!picked)return;
+    const {field,from,to,selected}=picked;
     try{
       await navigator.clipboard.writeText(selected);
       setMessage(from!==to?"Selected text copied.":"Page text copied.");
@@ -125,11 +130,12 @@ export function NotebookPdfTextTools({doc,page,onJump}:{doc:PDFDocumentProxy;pag
       {current?.value&&!current.value.text&&<p role="status" className={styles.muted}>No readable text on page {page}. It may be scanned or image-only. ElevateU hasn’t run OCR.</p>}
       {current?.value?.text&&<>
         <label className={styles.reference}>Text from page {page}
-          <textarea className={styles.readPdf} ref={textarea} rows={7} readOnly value={current.value.text}/>
+          <textarea aria-label={`Text from page ${page}`} className={styles.readPdf} ref={textarea} rows={7} readOnly value={current.value.text}/>
         </label>
         <div className={styles.actions}>
           <button type="button" className={styles.button} onClick={()=>void copy()}><ClipboardCopy size={16} aria-hidden="true"/> Copy text</button>
-          <p className={styles.muted}>{current.value.limited?"Only the first part of this page could be shown. ":""}Select text first to copy only that section.</p>
+          {onQuote&&<button type="button" className={styles.button} onClick={()=>{const picked=selectedText();if(picked?.selected.trim())onQuote(picked.selected.trim().slice(0,1800));}}><FilePlus2 size={16} aria-hidden="true"/> Quote in this note</button>}
+          <p className={styles.muted}>{current.value.limited?"Only the first part of this page could be shown. ":""}Select text first to copy or quote only that section. Quotes include a link back to the PDF page.</p>
         </div>
       </>}
     </>}

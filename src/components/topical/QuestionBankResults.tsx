@@ -1,5 +1,6 @@
 "use client";
 
+import { NotebookStudyCaptureButton } from "@/components/notebook/NotebookStudyCaptureButton";
 import { MathText } from "@/components/shared/MathText";
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
@@ -437,6 +438,16 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);}}>
                 {open ? "Hide mark scheme" : freshRetry ? "Reveal mark scheme" : "Mark scheme"}</button>
               <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>
+              {parts.length===1
+                ? <NotebookStudyCaptureButton className={control} ariaLabel={`Take a note on question ${q.ref}`}
+                    capture={{kind:"question",subjectPath,questionId:q.id,ref:q.ref,sitting:q.sitting,paperCode:q.paperCode}}>Take a note on this question</NotebookStudyCaptureButton>
+                : <details className="relative">
+                  <summary className={control+" cursor-pointer list-none"}>Take a note on a part <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
+                  <ul className="absolute left-0 z-10 mt-1 grid max-h-60 min-w-52 gap-1 overflow-y-auto rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
+                    {parts.map(part=><li key={part.id}><NotebookStudyCaptureButton className={control+" justify-start"} ariaLabel={`Take a note on question ${part.ref}`}
+                      capture={{kind:"question",subjectPath,questionId:part.id,ref:part.ref,sitting:part.sitting,paperCode:part.paperCode}}>{`Take a note on Q${part.ref}`}</NotebookStudyCaptureButton></li>)}
+                  </ul>
+                </details>}
               <details className="relative">
                 <summary className={control+" cursor-pointer list-none"}>More <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
                 <div className="absolute left-0 z-10 mt-1 grid min-w-56 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">

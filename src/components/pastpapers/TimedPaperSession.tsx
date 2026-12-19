@@ -2,6 +2,10 @@
 
 import { legacyFsmqPdfPath } from "@/lib/legacyFsmqPdf";
 
+import { PaperWorkingSheets } from "./PaperWorkingSheets";
+import { freshPaperAttemptKey, paperWorkingKey, readPaperWorking, workingFits, type PaperWorking } from "@/lib/paperWorking";
+import { SavePaperToNotebook } from "./SavePaperToNotebook";
+import { notebookPaperSource } from "@/lib/notebookPaperCapture";
 import { cleanPaperHref } from "@/lib/cleanRetry";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
@@ -46,9 +50,9 @@ function loadLayout(key: string): DocumentLayout {
 type Attempt = { endsAt: number | null; finishedAt: number | null; answers: string; extraPercent?: number; totalSeconds?: number; pausedMs?: number; mode?: PaperMode; startedAt?: number; noSpoilers?: boolean };
 const empty: Attempt = { endsAt: null, finishedAt: null, answers: "" };
 
-function loadAttempt(key: string): Attempt {
+function loadAttempt(key: string, store?: Storage): Attempt {
   try {
-    const saved = JSON.parse(localStorage.getItem(key) ?? "null");
+    const saved = JSON.parse((store??localStorage).getItem(key) ?? "null");
     if (saved && typeof saved.answers === "string" &&
         (saved.endsAt === null || Number.isFinite(saved.endsAt)) &&
         (saved.finishedAt === null || Number.isFinite(saved.finishedAt))) {
@@ -94,7 +98,7 @@ function ResourceLink({ url, children }: { url: string; children: React.ReactNod
 }
 
 export function TimedPaperSession({
-  paper, storageKey, subject, examDeskEnabled, onClose, onRemember, onScoreSaved, noSpoilers = false, freshRetry = false, retryQuestion, planned,
+  paper, storageKey, subject, examDeskEnabled, onClose, onRemember, onScoreSaved, noSpoilers = false, freshRetry = false, retryQuestion, notebookScope="visitor", planned,
 }: {
   paper: PastPaper;
   storageKey: string;
@@ -104,6 +108,7 @@ export function TimedPaperSession({
   noSpoilers?: boolean;
   freshRetry?: boolean;
   retryQuestion?: string;
+  notebookScope?: string;
   planned?: {run:PlannedRun;owner:string};
   onClose: () => void;
   onRemember?: (started: boolean) => void;
@@ -120,7 +125,38 @@ export function TimedPaperSession({
   const notesId = useId();
   const timerId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [attempt, setAttempt] = useState(() => freshRetry ? empty : loadAttempt(key));
+  const retryKey=freshPaperAttemptKey(notebookScope,standardKey);
+  const workingKey=paperWorkingKey(notebookScope,freshRetry ? retryKey : key);
+  const [reloadRetry]=useState(()=>freshRetry && typeof window!=="undefined" &&
+    window.history.state?.elevateFreshPaper===retryKey &&
+    (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming|undefined)?.type==="reload");
+  const retryInitialized=useRef(reloadRetry);
+  function retainRetryForReload() {
+    if(!freshRetry||retryInitialized.current)return;
+    sessionStorage.removeItem(retryKey);
+    sessionStorage.removeItem(workingKey);
+    window.history.replaceState({...window.history.state,elevateFreshPaper:retryKey},"");
+    retryInitialized.current=true;
+  }
+  const [attempt, setAttempt] = useState(() => freshRetry ? reloadRetry ? loadAttempt(retryKey,sessionStorage) : empty : loadAttempt(key));
+  const [working,setWorking]=useState<PaperWorking[]>(()=>{
+    try {
+      if(freshRetry&&!reloadRetry)return [];
+      return readPaperWorking((freshRetry?sessionStorage:localStorage).getItem(workingKey));
+    }catch{return [];}
+  });
+  const [workingStatus,setWorkingStatus]=useState("");
+  function setWorkingSheets(next:PaperWorking[]){
+    if (complete) return false;
+    if(!workingFits(next)){setWorkingStatus("This attempt’s drawing limit is reached. Your previous work is unchanged; erase some marks before adding more.");return false;}
+    try {
+      retainRetryForReload();
+      (freshRetry?sessionStorage:localStorage).setItem(workingKey,JSON.stringify(next));
+      setWorking(next);
+      setWorkingStatus("Working saved in this browser.");
+      return true;
+    }catch{setWorkingStatus("This browser couldn’t save this change. Your previous working is unchanged.");return false;}
+  }
   const [now, setNow] = useState(Date.now);
   const [mode, setMode] = useState<PaperMode>("timed");
   const [sessionNoSpoilers, setSessionNoSpoilers] = useState(freshRetry || (attempt.noSpoilers ?? noSpoilers));
@@ -227,6 +263,12 @@ export function TimedPaperSession({
   },[planned,attempt.finishedAt,planResult,commitPlannedFinish]);
 
   function closePlannedPaper() {
+    if(freshRetry) {
+      try {
+        sessionStorage.removeItem(retryKey);sessionStorage.removeItem(workingKey);
+        window.history.replaceState({...window.history.state,elevateFreshPaper:null},"");
+      }catch{ /* Private mode may prevent saving or clearing storage. */ }
+    }
     if (planned && running) {
       const at = Date.now();
       const left = Math.max(0, (attempt.endsAt ?? at) - at);
@@ -238,12 +280,17 @@ export function TimedPaperSession({
 
   function saveAttempt(next: Attempt) {
     setAttempt(next);
+    if(next===empty){setWorking([]);setWorkingStatus("");}
     try {
+      if(next===empty)(freshRetry?sessionStorage:localStorage).removeItem(workingKey);
       if (planned) {
         if (next === empty) localStorage.removeItem(key);
         else localStorage.setItem(key, JSON.stringify(next));
       } else if (freshRetry) {
-        // Keep this clean run separate; never overwrite the regular active attempt.
+        // A reload can restore this tab’s clean run without overwriting the ordinary attempt.
+        retainRetryForReload();
+        if(next===empty)sessionStorage.removeItem(retryKey);
+        else sessionStorage.setItem(retryKey,JSON.stringify(next));
         if (next.finishedAt !== null) storeAutomaticCompletions(storageKey, { [paperKey]: next.finishedAt });
       } else if (next === empty) {
         const finishedAt = attempt.finishedAt ?? (expired ? attempt.endsAt : null);
@@ -394,7 +441,7 @@ export function TimedPaperSession({
               </div>)}
             </section>}
             <section id={timerId} tabIndex={-1} aria-label="Practice timer" className={card + " space-y-3 p-4 focus-visible:outline-accent"}>
-              {freshRetry && !started && <p className="text-xs text-secondary">Fresh retry. Your previous work stays saved. This timer and your new draft stay on this page until you close it.</p>}
+              {freshRetry && !started && <p className="text-xs text-secondary">Fresh retry. Your previous work stays saved. This timer and draft are separate from your original attempt.</p>}
               {planned && !started && <p className="text-xs text-secondary">Timed practice from your plan.</p>}
               {!planned && !started && <label className="grid gap-1 text-xs text-secondary">Practice mode
                 <select className={selectClass} value={activeMode} onChange={e => { if (isPaperMode(e.target.value)) setMode(e.target.value); }}>
@@ -428,8 +475,8 @@ export function TimedPaperSession({
                   {Boolean(attempt.extraPercent) && <p className="text-xs font-medium text-accent">+{attempt.extraPercent}% extra time applied</p>}
                   <p className="text-xs leading-relaxed text-secondary" role="status">
                     {expired ? (freshRetry ? "Time is up. Your answers are available below." : "Time is up. Your saved answers are available below.") :
-                      complete ? "Attempt finished. Download or mark your answers below." : paused ? (freshRetry ? "Paused for this visit. Resume when you’re ready." : "Pause is saved. Pick up here whenever you’re ready.") :
-                      activeMode === "timed" ? (planned ? "Closing this practice session pauses the timer." : freshRetry ? "Closing ends this practice timer." : "The clock keeps running if you close without pausing.") : "No countdown is running. Finish when you’re ready."}
+                      complete ? "Attempt finished. Download or mark your answers below." : paused ? (freshRetry ? "Paused in this retry. Resume when you’re ready." : "Pause is saved. Pick up here whenever you’re ready.") :
+                      activeMode === "timed" ? (planned ? "Closing this practice session pauses the timer." : freshRetry ? "Refreshing this tab keeps this practice timer. A new retry starts fresh." : "The clock keeps running if you close without pausing.") : "No countdown is running. Finish when you’re ready."}
                   </p>
                   {!complete ? (
                     <div className="flex flex-wrap gap-2">
@@ -464,7 +511,7 @@ export function TimedPaperSession({
               )}
               {confirmReset && (
                 <div className="flex flex-wrap gap-2 text-sm" role="alert">
-                  <p className="basis-full">Clear the saved answers and timer for this paper?</p>
+                  <p className="basis-full">Clear the saved answers, working sheets and timer for this paper?</p>
                   <button type="button" className={secondaryButton + " text-accent"} onClick={() => { saveAttempt(empty); setConfirmReset(false); }}>Clear and start over</button>
                   <button type="button" className={secondaryButton + " text-secondary"} onClick={() => setConfirmReset(false)}>Cancel</button>
                 </div>
@@ -479,6 +526,10 @@ export function TimedPaperSession({
               {deskLink && !sessionNoSpoilers && <Link href={deskLink} className={resourceClass + " border-accent/45 text-accent"} onClick={() => dialog.current?.close()}><BookOpen className="size-4" aria-hidden="true" />Open Interactive Exam Desk</Link>}
               {complete ? <section className={card + " grid gap-2 p-3"} aria-label="After the paper">
                 <h3 className="text-sm font-semibold">What next?</h3>
+                {(attempt.answers.trim() || working.some(sheet=>sheet.marks.length)) && <SavePaperToNotebook scope={notebookScope} className={resourceClass} label={working.some(sheet=>sheet.marks.length) ? "Save answers and working to My Notebook" : "Save answers to My Notebook"} capture={()=>{
+                  const title=[paper.title,paper.session,paper.code].filter(Boolean).join(" · ");
+                  return {title,source:notebookPaperSource(storageKey,paperKey,title),responses:[{label:"My answers",answer:attempt.answers,marks:[]},...working.filter(sheet=>sheet.marks.length).map(({label,marks})=>({label,marks,answer:""}))]};
+                }}/>}
                 <FinishedPaperReview archive={storageKey} paper={paper} scheme={markScheme || undefined} source={reviewSource} mode={activeMode} attemptId={`session:${attempt.startedAt ?? attempt.endsAt ?? attempt.finishedAt}`} onScoreSaved={onScoreSaved} />
                 {examinerReport && <ResourceLink url={examinerReport.url}>{examinerReport.label}</ResourceLink>}
               </section> : (markScheme || examinerReport) && (started && activeMode === "open-book" && !sessionNoSpoilers
@@ -505,6 +556,7 @@ export function TimedPaperSession({
               <p className="mt-2 text-xs text-secondary">{storageFailed ? "This browser couldn’t save your answers. Download a copy before closing." : "Saved in this browser only. Answers aren’t marked automatically."}</p>
               <button type="button" onClick={download} disabled={!attempt.answers.trim()} className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent disabled:text-secondary/60"><Download className="size-4" aria-hidden="true" />Download answers</button>
             </details>
+            <PaperWorkingSheets sheets={working} onChange={setWorkingSheets} locked={complete} status={workingStatus}/>
           </aside>
         </div>
       </div>

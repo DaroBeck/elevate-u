@@ -1,4 +1,4 @@
-import { addNotebookAttachments, exportNotebookAttachmentPack, importNotebookAttachmentPack, listNotebookAttachmentGroups, type NotebookAttachmentFile } from "./notebookAttachments";
+import { addNotebookAttachments, exportNotebookAttachmentPack, importNotebookAttachmentPack, listNotebookAttachmentGroups, listNotebookAttachments, type NotebookAttachmentFile } from "./notebookAttachments";
 import { exportNotebookBackup, parseNotebookBackup } from "./notebookBackup";
 import { parseNotebookCanvas, type NotebookCanvasData } from "./notebookCanvas";
 import { loadNotebookDatabase, parseNotebookDatabase, remapDatabaseNoteRelations, saveNotebookDatabase, serializeNotebookDatabase, type NotebookDatabaseState } from "./notebookDatabase";
@@ -113,7 +113,7 @@ export async function restoreNotebookWorkspaceParts(scope:string,parts:readonly 
       if(saveNotebookDatabase(scope,noteId,remapDatabaseNoteRelations(part.database,noteIds,true)))databases++;else failures++;
     }
     if(part.attachments?.length){
-      try{attachments+=(await addNotebookAttachments(scope,noteId,part.attachments)).length;}
+      try{attachments+=(await addNotebookAttachments(scope,noteId,part.attachments,{preservePortableIds:true})).length;}
       catch{failures++;}
     }
   }
@@ -130,4 +130,23 @@ export async function restoreNotebookWorkspaceParts(scope:string,parts:readonly 
     if(!saved.ok){failures++;collections=0;}
   }
   return {attachments,boards,databases,collections,failures};
+}
+
+// The copied note has already been persisted under a fresh ID. Copy each tool
+// independently, never mutating the source note or the source attachment.
+export async function duplicateNotebookWorkspaceParts(scope:string,from:string,to:string){
+  let failures=0;
+  try{
+    const files=await listNotebookAttachments(scope,from);
+    if(files.length)await addNotebookAttachments(scope,to,files.map(file=>({...file,portableId:file.id})),{preservePortableIds:true});
+  }catch{failures++;}
+  try{
+    const canvas=parseNotebookCanvas(localStorage.getItem(notebookWorkspaceCanvasKey(scope,from)));
+    if(canvas)localStorage.setItem(notebookWorkspaceCanvasKey(scope,to),JSON.stringify({...canvas,cards:canvas.cards.map(card=>card.noteId===from?{...card,noteId:to}:card)}));
+  }catch{failures++;}
+  try{
+    const db=loadNotebookDatabase(scope,from);
+    if(db?.revision&&!saveNotebookDatabase(scope,to,remapDatabaseNoteRelations(db.state,new Map([[from,to]]))))failures++;
+  }catch{failures++;}
+  return {failures};
 }

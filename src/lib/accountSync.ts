@@ -8,8 +8,9 @@ export const SYNC_PREFIX = "elevateu:";
 /** Not mirrored here: staff tools, the focus timer's running clock, and what
  *  Study Sync (src/components/study/StudySync.tsx) owns: the study workspace
  *  (subjects, mistakes) and past-paper completions, plain and account-scoped.
- *  Two systems writing the same keys would undo each other's merges. */
-const LOCAL_ONLY = ["elevateu:staff", "elevateu:focus", "elevateu:study-account:", "elevateu:study-workspace:", "elevateu:paper-checklist:"];
+ *  Two systems writing the same keys would undo each other's merges.
+ *  Private Notebook content and metadata stay on this browser by design. */
+const LOCAL_ONLY = ["elevateu:staff", "elevateu:focus", "elevateu:study-account:", "elevateu:study-workspace:", "elevateu:paper-checklist:", "elevateu:my-notebook:", "elevateu:my-notebook-", "elevateu:notebook-"];
 export const MAX_VALUE_LENGTH = 200_000;
 export const MAX_KEYS = 300;
 export const MAX_BATCH = 40;
@@ -27,6 +28,7 @@ export function isSyncedKey(key: string, userId?: string) {
 
 /** The key a guest's data ("…:visitor…") has once it belongs to `userId`. */
 export function adoptedKey(key: string, userId: string) {
+  if(LOCAL_ONLY.some(prefix=>key.startsWith(prefix)))return key;
   return key.replace(/:visitor(?=:|$)/, `:${userId}`);
 }
 

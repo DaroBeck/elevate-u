@@ -7,11 +7,12 @@ import {
   importNotebookAttachmentPack, listNotebookAttachments, notebookAttachmentTypes, prepareNotebookAttachment,
   saveNotebookAttachmentPdfMark, updateNotebookAttachment, type NotebookAttachment, type NotebookAttachmentFile,
 } from "../../lib/notebookAttachments";
+import type {NotebookPdfQuote} from "@/lib/notebookCitations";
 import { readNotebookPdfNoteHref, type NotebookPdfMark, type NotebookPdfMarkInput } from "../../lib/notebookPdfMarks";
 import { NotebookAttachmentPreview } from "./NotebookAttachmentPreview";
 import styles from "./NotebookAttachments.module.css";
 
-type Props={scope:string; noteId:string; disabled?:boolean};
+type Props={scope:string; noteId:string; disabled?:boolean;onQuote?:(quote:NotebookPdfQuote)=>void};
 const channelName="elevateu:my-notebook:attachment-change";
 const formatError=(error:unknown)=>error instanceof Error?error.message:"Couldn’t open notebook attachments.";
 
@@ -23,7 +24,7 @@ function download(blob:Blob,name:string) {
   window.setTimeout(()=>URL.revokeObjectURL(objectUrl),4000);
 }
 
-function AttachmentPanel({scope,noteId,disabled=false}:Props) {
+function AttachmentPanel({scope,noteId,disabled=false,onQuote}:Props) {
   const [files,setFiles]=useState<NotebookAttachment[]>([]);
   const [pending,setPending]=useState(true);
   const [busy,setBusy]=useState(false);
@@ -189,7 +190,8 @@ function AttachmentPanel({scope,noteId,disabled=false}:Props) {
             <div className={styles.previewHeader}><strong>{file.name}</strong><button type="button" className={styles.button} aria-label="Close attachment preview" onClick={()=>setPreview(undefined)}><X size={16} aria-hidden="true"/></button></div>
             <NotebookAttachmentPreview key={file.id} file={file} noteId={noteId} initialPage={previewPage} disabled={disabled}
               onSaveMark={(value:NotebookPdfMarkInput,id?:string)=>applyMarks(file.id,saveNotebookAttachmentPdfMark(scope,noteId,file.id,value,id))}
-              onDeleteMark={id=>applyMarks(file.id,deleteNotebookAttachmentPdfMark(scope,noteId,file.id,id))}/>
+              onDeleteMark={id=>applyMarks(file.id,deleteNotebookAttachmentPdfMark(scope,noteId,file.id,id))}
+              onQuote={onQuote?(page,text)=>onQuote({page,text,attachmentId:file.id,filename:file.name}):undefined}/>
           </div>}
         </li>;
       })}

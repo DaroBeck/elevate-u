@@ -22,7 +22,12 @@ export function createSync({ storage, request, announce, status }: SyncDeps) {
   function load(): Meta {
     try {
       const raw = JSON.parse(storage.getItem(META_KEY) ?? "{}");
-      return { account: typeof raw.account === "string" ? raw.account : undefined, synced: raw.synced && typeof raw.synced === "object" ? raw.synced : {} };
+      const account=typeof raw.account === "string" ? raw.account : undefined;
+      // Older clients may still have metadata for keys no longer handled by sync.
+      // Drop the bookkeeping, never the device’s private data.
+      const synced=raw.synced && typeof raw.synced === "object"
+        ? Object.fromEntries(Object.entries(raw.synced).filter(([key])=>isSyncedKey(key,account))) as Meta["synced"] : {};
+      return { account, synced };
     } catch { return { synced: {} }; }
   }
   const save = () => { try { storage.setItem(META_KEY, JSON.stringify(meta)); } catch { /* full: sync again next visit */ } };
@@ -60,7 +65,7 @@ export function createSync({ storage, request, announce, status }: SyncDeps) {
       // A guest's data on this browser becomes the student's own.
       for (const k of keys()) {
         const to = adoptedKey(k, userId);
-        if (to !== k && storage.getItem(to) === null) write(to, storage.getItem(k));
+        if (to !== k && isSyncedKey(to,userId) && storage.getItem(to) === null) write(to, storage.getItem(k));
       }
     }
     meta.account = userId;
@@ -81,7 +86,7 @@ export function createSync({ storage, request, announce, status }: SyncDeps) {
       if (!data?.enabled || !data.results) { status("unavailable"); return; }
       const sent = new Map(items.map(i => [i.key, i.value]));
       for (const r of data.results) {
-        if (r.full) continue;
+        if (r.full || !sent.has(r.key) || !isSyncedKey(r.key,userId)) continue;
         if (r.conflict) {
           // The account changed meanwhile: merge here; the next round sends the result.
           const local = storage.getItem(r.key);

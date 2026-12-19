@@ -20,7 +20,9 @@ export function NotesVariantControls({coursePath,options}:{coursePath:string;opt
       {values.map(value=>{
         const current=selected[key]===value;
         const label=key==="format" ? studyFormatLabels[value as keyof typeof studyFormatLabels] : value;
-        return <Link key={value} href={path+"?"+noteChoiceParams(new URLSearchParams(query.toString()),key,value)}
+        const next=noteChoiceParams(new URLSearchParams(query.toString()),key,value);
+        next.delete("notePage");
+        return <Link key={value} href={path+"?"+next}
           scroll={false} prefetch={false} aria-current={current?"true":undefined}
           className={"inline-flex min-h-11 items-center rounded-lg px-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent "+(current?"bg-accent/15 text-accent":"text-secondary hover:bg-white/5 hover:text-foreground")}>{label}</Link>;
       })}

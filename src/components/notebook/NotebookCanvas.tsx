@@ -73,6 +73,7 @@ function CanvasWorkspace({storageKey,notes,onOpenNote}:NotebookCanvasProps) {
   const [notePicker,setNotePicker]=useState(false);
   const [noteQuery,setNoteQuery]=useState("");
   const [message,setMessage]=useState("");
+  const [exporting,setExporting]=useState(false);
   const [pending,setPending]=useState<NotebookCanvasData>();
   const [history,setHistory]=useState<{past:NotebookCanvasData[];future:NotebookCanvasData[]}>({past:[],future:[]});
   const [dragCard,setDragCard]=useState<{id:string;point:CanvasPoint}>();
@@ -252,13 +253,27 @@ function CanvasWorkspace({storageKey,notes,onOpenNote}:NotebookCanvasProps) {
     return ()=>el.removeEventListener("wheel",wheel);
   },[storageKey]);
 
-  function download(){
-    const url=URL.createObjectURL(new Blob([JSON.stringify(readCanvas(storageKey),null,2)],{type:"application/json"}));
+  function saveDownload(blob:Blob,name:string){
+    const url=URL.createObjectURL(blob);
     const element=document.createElement("a");
-    element.href=url;element.download="elevateu-idea-canvas.json";
+    element.href=url;element.download=name;
     document.body.append(element);element.click();element.remove();
     window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function download(){
+    saveDownload(new Blob([JSON.stringify(readCanvas(storageKey),null,2)],{type:"application/json"}),"elevateu-idea-canvas.json");
     setMessage("Canvas backup downloaded.");
+  }
+  async function downloadPng(){
+    if(exporting)return;
+    setExporting(true);setMessage("Preparing the whole canvas image…");
+    try{
+      const {exportNotebookCanvasPng}=await import("@/lib/notebookCanvasImage");
+      const png=await exportNotebookCanvasPng(readCanvas(storageKey),noteTitles);
+      saveDownload(png,"elevateu-idea-canvas.png");
+      setMessage("Canvas PNG downloaded.");
+    }catch(error){setMessage(error instanceof Error?error.message:"Couldn’t export a canvas image.");}
+    finally{setExporting(false);}
   }
   async function upload(input:File|undefined){
     if(!input)return;
@@ -390,11 +405,13 @@ function CanvasWorkspace({storageKey,notes,onOpenNote}:NotebookCanvasProps) {
         <Action label="Cancel canvas import" onClick={()=>setPending(undefined)}><X size={16} aria-hidden/> Cancel</Action>
       </div>}
       <div className={styles.actions}>
+        <Action label="Download canvas PNG" onClick={()=>void downloadPng()} disabled={!data.cards.length||exporting}><Download size={16} aria-hidden/> {exporting?"Preparing PNG…":"Download PNG"}</Action>
         <Action label="Export canvas as JSON" onClick={download}><Download size={16} aria-hidden/> Export board</Action>
         <Action label="Import canvas JSON" onClick={()=>file.current?.click()}><Upload size={16} aria-hidden/> Import board</Action>
         <input ref={file} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-label="Choose canvas backup"
           onChange={event=>{void upload(event.currentTarget.files?.[0]);event.currentTarget.value="";}}/>
       </div>
+      {data.cards.length>0&&<p>PNG includes the whole board, even cards outside this view. Long card text may be shortened in the image; the JSON backup keeps it all.</p>}
     </footer>
   </section>;
 }
