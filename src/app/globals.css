@@ -384,6 +384,12 @@ body {
 html[data-theme="light"] { --nb-paper: #fffefa; --nb-text: #1d2333; --nb-muted: #7a8194; --nb-rule: #d6dce8; --nb-ink: #1d2333; --nb-margin: #f2b3b3; --nb-desk: #e9ecf3; }
 html[data-theme="cozy"] { --nb-paper: #fdf6e8; --nb-text: #3a2e21; --nb-muted: #8a7a63; --nb-rule: #e4d5b8; --nb-ink: #2c241a; --nb-margin: #e7b0a0; --nb-desk: #efe3cc; }
 .nb-desk { background: var(--nb-desk); }
+@media print {
+  html.nb-printing body * { visibility: hidden !important; }
+  html.nb-printing .nb-paper, html.nb-printing .nb-paper * { visibility: visible !important; }
+  html.nb-printing .nb-paper { position: absolute; inset: 0 0 auto 0; max-width: none; box-shadow: none !important; --nb-paper: #fff; --nb-text: #111; --nb-muted: #555; --nb-ink: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html.nb-printing .nb-paper header button { display: none !important; }
+}
 .nb-paper { background-color: var(--nb-paper); color: var(--nb-text); --nb-offset: 0px; }
 .nb-paper-lined {
   background-image:
