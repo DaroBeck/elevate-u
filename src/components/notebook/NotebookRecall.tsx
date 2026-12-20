@@ -2,14 +2,14 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { BookOpenCheck, Download, Eye, Layers, Plus, RotateCcw, Trash2 } from "lucide-react";
-import { addNotebookRecall, editNotebookRecall, notebookAnswerLimit, notebookPromptLimit, notebookRecallTsv, orderNotebookRecall, parseRecallPairs, rateNotebookRecall, type NotebookRecallCard, type NotebookRecallRating } from "@/lib/notebookRecall";
+import { addNotebookRecall, editNotebookRecall, notebookAnswerLimit, notebookPromptLimit, personalFlashcardTsv, orderNotebookRecall, parseRecallPairs, rateNotebookRecall, type NotebookRecallCard, type NotebookRecallRating } from "@/lib/notebookRecall";
 import styles from "./NotebookRecall.module.css";
 
 type Props={cards:NotebookRecallCard[];onChange:(cards:NotebookRecallCard[])=>void;sourceText?:string;draftAnswer?:string;onClearDraft?:()=>void;disabled?:boolean};
 const timing=new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"short"});
 const dueLabel=(card:NotebookRecallCard,now:number)=>card.dueAt<=now?"Ready to review":timing.format(card.dueAt);
 function exportCards(cards:NotebookRecallCard[]){
-  const link=document.createElement("a"), url=URL.createObjectURL(new Blob([notebookRecallTsv(cards)],{type:"text/tab-separated-values;charset=utf-8"}));
+  const link=document.createElement("a"), url=URL.createObjectURL(new Blob([personalFlashcardTsv(cards)],{type:"text/tab-separated-values;charset=utf-8"}));
   link.href=url;link.download="notebook-study-cards.tsv";link.click();setTimeout(()=>URL.revokeObjectURL(url),500);
 }
 
@@ -41,11 +41,11 @@ export function NotebookRecall({cards,onChange,sourceText,draftAnswer,onClearDra
     if(active){
       const next=editNotebookRecall(active,question,solution);
       if(!next){setNotice("Enter both a question and an answer.");return;}
-      onChange(cards.map(card=>card.id===next.id?next:card));setEditing(undefined);setNotice("Study card updated.");
+      onChange(cards.map(card=>card.id===next.id?{...next,personal:fields.has("personal")?true:undefined}:card));setEditing(undefined);setNotice("Study card updated.");
     }else{
       const next=addNotebookRecall(cards,question,solution);
       if(next.error){setNotice(next.error);return;}
-      onChange(next.cards);setEditing(undefined);onClearDraft?.();setNotice("Study card added.");
+      onChange(next.cards.map(card=>card.id===next.card?.id&&fields.has("personal")?{...card,personal:true}:card));setEditing(undefined);onClearDraft?.();setNotice("Study card added.");
     }
   }
   function start(all:boolean){
@@ -96,11 +96,12 @@ export function NotebookRecall({cards,onChange,sourceText,draftAnswer,onClearDra
         <button type="button" className={styles.action} onClick={()=>start(true)} disabled={!cards.length}>Practice all</button>
         <button type="button" className={styles.action} onClick={()=>{setEditing("new");setBulk(false);}}><Plus size={16} aria-hidden="true"/> New card</button>
         <button type="button" className={styles.action} aria-expanded={bulk} onClick={()=>{setBulk(!bulk);setEditing(undefined);}}><Layers size={16} aria-hidden="true"/> Import pairs</button></>}
-        <button type="button" className={styles.action} onClick={()=>exportCards(cards)} disabled={!cards.length}><Download size={16} aria-hidden="true"/> Export cards</button>
+        <button type="button" className={styles.action} onClick={()=>exportCards(cards)} disabled={!cards.some(card=>card.personal)}><Download size={16} aria-hidden="true"/> Export original cards</button>
       </div>
       {editing&&<form className={styles.form} onSubmit={onSave} key={editing}>
         <label className={styles.label}>Question<input name="prompt" autoFocus={Boolean(draftAnswer&&!active)} required maxLength={notebookPromptLimit} defaultValue={active?.prompt}/></label>
         <label className={styles.label}>Answer<textarea name="answer" required maxLength={notebookAnswerLimit} rows={3} defaultValue={active?.answer??draftAnswer}/></label>
+        <label><input name="personal" type="checkbox"/> These are my own words, not copied material. Allow export of this card.</label>
         <div className={styles.actions}><button type="submit" className={styles.primary}>Save card</button><button type="button" className={styles.action} onClick={()=>{setEditing(undefined);onClearDraft?.();}}>Cancel</button></div>
       </form>}
       {bulk&&<form className={styles.form} onSubmit={importPairs}>

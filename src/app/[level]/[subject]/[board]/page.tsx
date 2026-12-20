@@ -275,13 +275,15 @@ export default async function SubjectBoardPage({
             const labelText = assessmentOnly ? "Assessment resources" : slug === "past-papers" && level === "ap" ? "Released assessment materials" : label;
             const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline."
               : fsmqLessonOutline && slug === "full-course" ? "Lesson outlines, learning objectives and practice resources."
+              : slug === "flashcards" ? "Make and review your own cards for this course."
               : description;
             const tierNote = slug === "revision-notes"
               ? resources[slug] && revisionNotes.topics.flatMap(topic => topic.subtopics).slice(0, 1).some(subtopic => Boolean(subtopic.bundle?.pages) || hasRichContent(subtopic.html))
                 ? "Free sample · all notes with Silver"
                 : "Full collection planned for Silver"
+              : slug === "flashcards" ? "Personal cards are free. The lock applies to planned published decks."
               : accessNote;
-            const availableTool = ["question-bank","learning-checklist","blurt-mode"].includes(slug) || (slug === "topic-frequency" && hasFrequency);
+            const availableTool = ["question-bank","learning-checklist","blurt-mode","flashcards"].includes(slug) || (slug === "topic-frequency" && hasFrequency);
             if (!resources[slug] && !assessmentOnly && !availableTool) {
               return (
                 <CourseResourceLink

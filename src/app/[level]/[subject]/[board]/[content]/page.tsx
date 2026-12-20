@@ -309,7 +309,10 @@ export default async function SubjectContentPage({
             studySubject={studySubject}
           /></Suspense>
         ) : isOutlineResource ? (
-          <ResourceOutlineView sections={chapterSections} label={contentType.label} />
+          <>
+            {contentType.slug==="flashcards"&&<Link className="mb-4 inline-flex min-h-11 items-center rounded-xl border border-[var(--surface-border)] px-4 font-semibold text-accent" href={"/flashcards?course="+encodeURIComponent(studySubject.path)}>Open my flashcards for this course</Link>}
+            <ResourceOutlineView sections={chapterSections} label={contentType.label} />
+          </>
         ) : isPastPapers ? (
           <>
             {isClerkConfigured && (
