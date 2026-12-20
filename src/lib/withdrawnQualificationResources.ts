@@ -1,3 +1,4 @@
+import cambridgeOfficialLegacyDec21 from "./paperArchives/addons/cambridge-official-legacy-dec21.json";
 import tLevelLegacyArchive from "./paperArchives/addons/t-levels-legacy-archive-20261220.json";
 import cambridgeArchiveDec20 from "./paperArchives/addons/verified-cambridge-withdrawn-0610-20261220.json";
 import cambridgeDomesticLegacy from "./paperArchives/addons/verified-cambridge-domestic-historical-20261220.json";
@@ -100,6 +101,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeDomesticLegacy as Readonly<Record<string, {resources: readonly ArchiveResource[]}>>)[key]?.resources ?? []),
     ...((preUJune2012 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((cambridgeOfficialLegacyDec21 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((withdrawnPearsonBusiness as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(scottishStandardGradeAdditions[key] ?? []),
     ...(scottishModernAdditions[key] ?? []),
