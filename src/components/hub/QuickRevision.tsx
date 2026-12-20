@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -90,8 +91,8 @@ export function QuickRevision({userId,subjects,visits,mistakes,now,today}:{
             <Link className="hub-link" href={pick.href}>Open without timer</Link>}
           {!fitting&&pick.source&&<DocumentLink className="hub-link" href={pick.source}>Topic outline</DocumentLink>}
         </div>
-        {notice&&<p role="status" className="mt-2 text-xs text-secondary">{notice} <a className="font-semibold underline" href="#focus-sprint">Go to focus timer</a></p>}
+        {notice&&<p role="status" className="mt-2 text-xs text-secondary">{notice} <OpenTimerButton className="font-semibold underline">Open the timer</OpenTimerButton></p>}
       </div>:
-      <p className="text-sm text-secondary"><Link href="/hub?view=subjects" className="font-semibold text-accent underline">Add a subject</Link> to get a timed suggestion, or <a href="#focus-sprint" className="font-semibold text-accent underline">start a focus timer</a> on your own.</p>}
+      <p className="text-sm text-secondary"><Link href="/hub?view=subjects" className="font-semibold text-accent underline">Add a subject</Link> to get a timed suggestion, or <OpenTimerButton className="font-semibold text-accent underline">start a focus timer</OpenTimerButton> on your own.</p>}
   </section>;
 }

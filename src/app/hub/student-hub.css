@@ -294,3 +294,4 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
   .desk-book-tools:has(.desk-book-resources[open]) { grid-column: 2 / -1; }
 }
 .progress-anchor,#weekly-review,#year-activity{scroll-margin-top:6rem}
+.forest-plot{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--academia-brass) 16%,transparent),transparent 65%),color-mix(in srgb,var(--surface-strong) 55%,transparent);padding:.75rem .5rem}
