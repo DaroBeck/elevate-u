@@ -7,3 +7,7 @@ Production baseline: `c89ee3e55460742ccddd051478a1d7d07c68a9f5`. Preview branch:
 Hosted 17 unaltered [National Library of Scotland Scottish School Exam Papers](https://data.nls.uk/data/digitised-collections/scottish-exams/) volumes, all Public Domain Mark 1.0. This makes 591 existing question-paper links and 4 companion links open directly on ElevateU, across 23 archive subject pages. These are not newly indexed question papers. Each PDF matched the edition year, source page count and original bytes. Each paper retains its exact page and source attribution. See [verified originals](scottish-archive-originals.md) for source URLs and SHA-256 digests.
 
 1950 and other not-yet-hosted volumes remain linked to the NLS. No verified 1917 scan; distinct from the 1940–45 suspension.
+
+## AQA GCSE French, German and Spanish (legacy 8658, 8668, 8698)
+
+Added 79 individual official AQA PDFs across the June 2022 and June 2023 sittings: 55 modified question-paper PDFs in their applicable print formats, plus 12 mark schemes and 12 examiner reports for Foundation/Higher Speaking. The 12 Speaking entries intentionally have no question-paper link. The URLs are public links to AQA, not hosted copies. Original covers and sittings were checked against the named qualification and the existing exact archive. French/German 2023 speaking reports have a header discrepancy but the printed Speaking component codes and the corresponding official mark scheme identify the correct component.
