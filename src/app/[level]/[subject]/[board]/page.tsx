@@ -1,5 +1,4 @@
-import { OcrFsmqArchiveLinks } from "@/components/subjects/OcrFsmqArchiveLinks";
-import { ocrAdditionalMaths } from "@/lib/paperArchives/ocrFsmqRoutes";
+import { ocrAdditionalMaths, ocrFoundations } from "@/lib/paperArchives/ocrFsmqRoutes";
 import { fsmqFullCourseKey, getPublishedFsmqCourse } from "@/lib/fsmqFullCoursePreview";
 import { formulaSheetFor } from "@/lib/studySheets/data";
 import { CourseResourceLink } from "@/components/subjects/CourseResourceLink";
@@ -65,6 +64,7 @@ function buildHeading(
   subjectName: string,
 ) {
   if (level === "ap") return subjectName;
+  if (level === "level-3" && subjectName === "Additional Maths" && examBoard.code === "ocr") return "OCR Level 3 FSMQ Additional Maths";
   // IB: the "board" is the SL/HL/Core option — show it in parentheses.
   if (level === "ib") {
     return examBoard.code === "core"
@@ -233,7 +233,13 @@ export default async function SubjectBoardPage({
         <SubjectStudyActions subject={studySubject} label="Subject overview" specs={setupSpecs} />
       </SubjectPageHeading>
       <ReportResource target={{ level, subject, board }} />
-      {studySubject.path === ocrAdditionalMaths && <OcrFsmqArchiveLinks />}
+      {studySubject.path === ocrAdditionalMaths && (
+        <p className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
+          Related in the archive:{" "}
+          <Link href={ocrFoundations + "/past-papers"} className="font-semibold text-accent hover:underline">Foundations of Advanced Mathematics</Link>
+          {" "}(OCR 6989, Level 2 FSMQ, withdrawn).
+        </p>
+      )}
 
       {qualificationNote && (
         <p className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
@@ -264,7 +270,7 @@ export default async function SubjectBoardPage({
 
       <section id="subject-resources" className="mt-8 scroll-mt-24" aria-label="Subject content">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <p className="text-xs text-secondary">Locks show the planned access level. Coming soon means the resource isn’t published yet.</p>
+          <p className="text-xs text-secondary">Coloured locks show which membership includes each resource.</p>
           <Link href="/memberships" className="text-xs font-semibold text-accent hover:underline">Compare memberships</Link>
         </div>
         <Suspense fallback={<p className="text-sm text-secondary">Loading resources…</p>}><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -280,8 +286,8 @@ export default async function SubjectBoardPage({
             const tierNote = slug === "revision-notes"
               ? resources[slug] && revisionNotes.topics.flatMap(topic => topic.subtopics).slice(0, 1).some(subtopic => Boolean(subtopic.bundle?.pages) || hasRichContent(subtopic.html))
                 ? "Free sample · all notes with Silver"
-                : "Full collection planned for Silver"
-              : slug === "flashcards" ? "Personal cards are free. The lock applies to planned published decks."
+                : "Full collection with Silver"
+              : slug === "flashcards" ? "Personal cards are free. The lock applies to published decks."
               : accessNote;
             const availableTool = ["question-bank","learning-checklist","blurt-mode","flashcards"].includes(slug) || (slug === "topic-frequency" && hasFrequency);
             if (!resources[slug] && !assessmentOnly && !availableTool) {
@@ -318,7 +324,6 @@ export default async function SubjectBoardPage({
                   <AccessBadge access={access} />
                 </div>
                 <p className="mt-4 font-bold text-foreground">{labelText}</p>
-                {slug === "question-bank" && <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent">Past paper questions</span>}
                 <p className="mt-1 text-sm text-secondary">{detail}</p>
                 {tierNote && <p className="mt-2 text-xs text-secondary">{tierNote}</p>}
               </CourseResourceLink>

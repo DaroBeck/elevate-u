@@ -19,8 +19,7 @@ export default function MembershipsPage() {
           Free helps you find and practise. Bronze saves and tracks your work. Silver helps you learn the content. Gold guides you to a grade. The coloured locks on subject pages show which plan a feature is for.
         </p>
         <p className="mt-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
-          {paymentsLive() ? "Resources roll out by subject and exam board, and a lock does not mean the resource is ready yet."
-            : "Silver and Gold are planned tiers. Resources roll out by subject and exam board, and a lock does not mean the resource is ready yet."}
+          Start free, upgrade when you need more, and cancel any time. New subjects and exam boards are added every week.
         </p>
       </header>
 

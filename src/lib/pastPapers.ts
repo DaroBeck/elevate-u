@@ -117,6 +117,33 @@ export function placeLegacyPapers(archive: SubjectPastPapers): SubjectPastPapers
   };
 }
 
+export type LegacyEra = { id: string; label: string; matches: (paper: PastPaper) => boolean };
+
+// Groups legacy papers into eras, newest first: one per span of years named by
+// the archive's old specifications, or a single era spanning the papers' years.
+export function legacyErasFor(specs: LegacySpec[], papers: PastPaper[]): LegacyEra[] {
+  if (!papers.length) return [];
+  const range = (list: PastPaper[]) => {
+    const years = list.filter(p => p.kind !== "specimen").map(p => p.year);
+    const from = Math.min(...(years.length ? years : list.map(p => p.year))), to = Math.max(...(years.length ? years : list.map(p => p.year)));
+    return from === to ? String(from) : `${from}–${to}`;
+  };
+  const spans = new Map<string, Set<string>>();
+  for (const spec of specs) {
+    if (!spec.years || !papers.some(p => p.legacySpec === spec.id)) continue;
+    const span = spec.years.replace(/-/g, "–");
+    spans.set(span, (spans.get(span) ?? new Set()).add(spec.id));
+  }
+  const placed = new Set([...spans.values()].flatMap(ids => [...ids]));
+  const loose = papers.filter(p => !p.legacySpec || !placed.has(p.legacySpec));
+  if (spans.size < 2) return [{ id: "legacy", label: `Legacy · ${range(papers)}`, matches: () => true }];
+  const eras: LegacyEra[] = [...spans.entries()]
+    .sort(([a], [b]) => Number(b.slice(-4)) - Number(a.slice(-4)) || Number(b.slice(0, 4)) - Number(a.slice(0, 4)))
+    .map(([span, ids]) => ({ id: span, label: `Legacy · ${span}`, matches: (p: PastPaper) => Boolean(p.legacySpec && ids.has(p.legacySpec)) }));
+  if (loose.length) eras.push({ id: "other", label: `Legacy · other (${range(loose)})`, matches: p => !p.legacySpec || !placed.has(p.legacySpec) });
+  return eras;
+}
+
 export const legacyRelationText: Record<LegacyRelation, string> = {
   direct: "The specification this course replaced",
   split: "One of the specifications this course replaced",

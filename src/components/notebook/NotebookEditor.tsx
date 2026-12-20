@@ -39,6 +39,8 @@ export type NotebookEditorProps = {
   onWikiLink?: (noteId: string, href?:string) => void;
   onRecallSelection?: (text: string) => void;
   editable?: boolean;
+  /** "page" drops the card frame so the note sits on notebook paper. */
+  variant?: "card" | "page";
 };
 
 const scriptMark = (name: string, tag: string, excludes: string) => Mark.create({
@@ -243,7 +245,7 @@ export function NotebookEditor(props: NotebookEditorProps) {
   return <NotebookEditorSession key={JSON.stringify([props.noteId, props.contentVersion])} {...props} />;
 }
 
-function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onWikiLink, onRecallSelection, editable = true }: NotebookEditorProps) {
+function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onWikiLink, onRecallSelection, editable = true, variant = "card" }: NotebookEditorProps) {
   const hintId = useId();
   const paletteId = useId();
   const wrapper = useRef<HTMLDivElement>(null);
@@ -472,7 +474,7 @@ function NotebookEditorSession({ noteId, content, onChange, knownNotes = [], onW
   }
 
   if (!editor) return <div className={styles.loading} role="status">Opening editor…</div>;
-  return <div className={styles.editor} ref={wrapper} onKeyDownCapture={handleKeyboard} onBlur={event => {
+  return <div className={styles.editor} data-variant={variant} ref={wrapper} onKeyDownCapture={handleKeyboard} onBlur={event => {
     if (queryKey && !event.currentTarget.contains(event.relatedTarget as globalThis.Node | null)) setDismissed(queryKey);
   }}>
     {editable && <div className={styles.toolbar} role="group" aria-label="Note formatting">

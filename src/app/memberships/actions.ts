@@ -16,7 +16,7 @@ async function origin() {
 // Starts a Stripe Checkout session and returns its URL. The plan is granted by
 // the webhook (/api/stripe/webhook), never here.
 export async function createCheckoutSession(input: { plan: CheckoutPlan; yearly: boolean }): Promise<CheckoutResult> {
-  if (!paymentsLive()) return { ok: false, message: "Memberships aren't on sale yet. Check back soon." };
+  if (!paymentsLive()) return { ok: false, message: "Checkout couldn't start just now. Please try again in a moment." };
   const user = await currentUser();
   if (!user) return { ok: false, message: "Please sign in first." };
   // Same lookup as Settings' billing (getBillingInfo / the portal), so it finds the same customer.
@@ -39,7 +39,7 @@ export async function createCheckoutSession(input: { plan: CheckoutPlan; yearly:
     if (input.plan === "season-pass") {
       const price = seasonPassPriceId();
       const window = seasonPassWindow();
-      if (!price) return { ok: false, message: "The Exam Season Pass isn't available yet." };
+      if (!price) return { ok: false, message: "Checkout couldn't start just now. Please try again in a moment." };
       if (!window.onSale) return { ok: false, message: "The Exam Season Pass is on sale from 1 March to 15 June." };
       if (status.seasonPass) return { ok: false, message: "You already have this season’s pass." };
       const session = await stripe.checkout.sessions.create({
@@ -53,7 +53,7 @@ export async function createCheckoutSession(input: { plan: CheckoutPlan; yearly:
     }
 
     const price = priceIdFor(input.plan, input.yearly);
-    if (!price) return { ok: false, message: "This plan isn't available yet." };
+    if (!price) return { ok: false, message: "Checkout couldn't start just now. Please try again in a moment." };
     const subs = (await stripe.subscriptions.list({ customer, status: "all", limit: 10 })).data;
     if (subs.some(s => ["active", "trialing", "past_due"].includes(s.status))) {
       return { ok: false, message: "You already have a plan. Use “Manage plan” in Settings to change it." };

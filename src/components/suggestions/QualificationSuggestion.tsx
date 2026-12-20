@@ -28,7 +28,6 @@ export function QualificationSuggestion({ acceptingSubmissions }: { acceptingSub
   return <section id="suggest-qualification" className="mt-10 w-full scroll-mt-36 rounded-2xl border border-[var(--surface-border)] p-5 text-left">
     <h2 className="text-lg font-bold">Suggest a qualification</h2>
     <p className="mt-1 text-sm text-secondary">Tell us the qualification and exam board, if you know it, and why it would help. Staff review requests together to decide what to prioritise. Nothing is added automatically. BTECs are out of scope. Please leave out contact details.</p>
-    {!acceptingSubmissions && <p className="mt-3 text-sm text-secondary">Submissions aren’t open here yet. You can still write and copy a draft.</p>}
     <form action={action} className="mt-4 space-y-3 text-sm">
       <label className="block">Qualification or course<input name="qualification" className={field} maxLength={120} minLength={2} placeholder="e.g. Higher Mathematics · SQA" required value={qualification} onChange={e=>{setQualification(e.target.value);setCopyStatus("");}} /></label>
       <label className="block">Why would it help?<textarea name="rationale" className={field} rows={3} maxLength={500} minLength={3} required value={rationale} onChange={e=>{setRationale(e.target.value);setCopyStatus("");}} /></label>

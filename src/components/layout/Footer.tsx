@@ -2,8 +2,12 @@ import Link from "next/link";
 import { BrandMark } from "@/components/header/Logo";
 import { levelNav, secondaryMenu } from "@/lib/navigation";
 
+// Nav labels are upper case for the header; the footer reads better in title case.
+const footerLabel = (label: string) =>
+  label.replace(/\b(LEVEL|NATIONAL|HIGHER|ADVANCED)\b/g, (w) => w[0] + w.slice(1).toLowerCase());
+
 const companyLinks = secondaryMenu.filter((item) =>
-  ["/about", "/contact", "/faq", "/support", "/suggestions", "/news"].includes(
+  ["/about", "/contact", "/faq", "/support", "/suggestions", "/updates"].includes(
     item.href,
   ),
 );
@@ -16,7 +20,8 @@ export function Footer() {
           <p className="flex items-center gap-2 text-lg font-bold text-foreground"><BrandMark compact /><span>Elevate<span className="text-[var(--site-brand-end)]">U</span></span></p>
           <p className="mt-2 max-w-xs text-secondary">
             Exam prep, courses and tuition for students working towards
-            GCSE, IGCSE, O Level, AS, A Level and IB.
+            GCSE, IGCSE, O Level, AS and A Level, IB, AP and the Scottish
+            qualifications.
           </p>
         </div>
 
@@ -30,7 +35,7 @@ export function Footer() {
                   href={item.href}
                   className="text-secondary hover:text-foreground"
                 >
-                  {item.label}
+                  {footerLabel(item.label)}
                 </Link>
               </li>
             ))}

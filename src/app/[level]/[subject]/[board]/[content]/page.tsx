@@ -1,5 +1,5 @@
 import { ocrAdditionalMaths, ocrFoundations } from "@/lib/paperArchives/ocrFsmqRoutes";
-import { ocrFsmqFormulaChange } from "@/lib/ocrFsmqPeriods";
+import { fsmqLegacyPeriods, ocrFsmqFormulaChange, usesFsmqLegacyPeriods } from "@/lib/ocrFsmqPeriods";
 import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { NotesVariantControls } from "@/components/revision/NotesVariantControls";
@@ -35,6 +35,7 @@ import { supportsExamRouteArchive } from "@/lib/myExamRoute";
 import { isClerkConfigured } from "@/lib/clerk";
 import { findContentType } from "@/lib/subjectContent";
 import { getPastPapers } from "@/lib/paperCatalog";
+import { legacyErasFor } from "@/lib/pastPapers";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
 import { getGradeBoundarySeries } from "@/lib/gradeBoundarySeries";
@@ -188,7 +189,11 @@ export default async function SubjectContentPage({
     ? (await getDisplayPastPapers(level, subject, board))?.papers ?? []
     : [];
   const bankCourses = isQuestionBank ? getCourseOverview(level, subject, board) : undefined;
-  const bankArchive = isQuestionBank ? getPastPapers(level, subject, board)?.papers ?? [] : [];
+  const bankFullArchive = isQuestionBank ? getPastPapers(level, subject, board) : undefined;
+  const bankArchive = bankFullArchive?.papers ?? [];
+  const bankLegacyEras = !bankFullArchive ? [] : usesFsmqLegacyPeriods(`${level}/${subject}/${board}`)
+    ? fsmqLegacyPeriods.map(({ id, label }) => ({ id, label }))
+    : legacyErasFor(bankFullArchive.legacySpecs ?? [], bankArchive.filter(paper => paper.legacy)).map(({ id, label }) => ({ id, label }));
 
   const mastery = isSubjectMastery
     ? await getDisplayMastery(level, subject, board)
@@ -280,6 +285,7 @@ export default async function SubjectContentPage({
           <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, bankRefs, frequencyArchive, {asOutlines:bankAlternateOutlines})} coursePath={studySubject.path} />
         ) : isQuestionBank ? (
           <QuestionBankFoundation
+            legacyEras={bankLegacyEras}
             outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}
             alternateOutlines={bankAlternateOutlines}
             level={level}

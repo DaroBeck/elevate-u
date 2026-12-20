@@ -48,7 +48,7 @@ export function NavDropdown({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        className="flex items-center gap-1 rounded-md px-1.5 xl:px-2 py-2 text-sm font-semibold tracking-wide text-foreground/90 hover:text-accent transition-colors whitespace-nowrap"
+        className="flex items-center gap-1 rounded-md px-1.5 xl:px-2 py-2 text-[0.8rem] xl:text-sm font-semibold tracking-wide text-foreground/90 hover:text-accent transition-colors whitespace-nowrap"
       >
         {label}
         <ChevronDown
