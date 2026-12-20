@@ -2,7 +2,7 @@ import { currentQualificationSpecifications, isRetiredQualification } from "./cu
 import archivedAsSpecificationDownloads from "./paperArchives/archived-as-spec-downloads.json";
 import { findIbNamedLanguage, officialIbSubjectList } from "./ibLanguageRoutes";
 import verifiedSpecificationDownloads from "./paperArchives/direct-specification-downloads.json";
-import { addedQualifications } from "./qualificationAdditions";
+import { allQualificationAdditions } from "./qualificationAdditions";
 import { slugify } from "./subjects";
 import auditedSpecRepairs from "./paperArchives/spec-link-repairs.json";
 import sixthFormSpecifications from "./paperArchives/asa-specifications.json";
@@ -2007,7 +2007,7 @@ export function getSpecificationDocs(
     if (["tigrinya-a-literature", "information-technology-in-a-global-society-itgs"].includes(subjectSlug) ||
         subjectSlug === "food-science-and-technology" && boardCode === "hl") return [];
   }
-  const additions = addedQualifications.find(row =>
+  const additions = allQualificationAdditions.find(row =>
     row.level === level && slugify(row.subject) === subjectSlug && row.board.code === boardCode)?.docs
     ?? (auditedSpecRepairs as Readonly<Record<string, SpecDoc[]>>)[route]
     ?? (publicSpecificationAdditions as Readonly<Record<string, SpecDoc[]>>)[route]

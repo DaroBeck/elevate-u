@@ -16,7 +16,7 @@ type AddedQualification = {
   note?: string;
 };
 
-const allAdditions: ReadonlyArray<AddedQualification> = [...currentQualificationAdditions, ...btecCurrentSuites, ...btecContinuingNationals, ...data, aeaMathematicsQualification];
+export const allQualificationAdditions: ReadonlyArray<AddedQualification> = [...currentQualificationAdditions, ...btecCurrentSuites, ...btecContinuingNationals, ...data, aeaMathematicsQualification];
 
-export const deferredQualifications = allAdditions.filter(row => isPausedQualification(row.level, row.subject, row.board.code));
-export const addedQualifications = allAdditions.filter(row => !isPausedQualification(row.level, row.subject, row.board.code));
+export const deferredQualifications = allQualificationAdditions.filter(row => isPausedQualification(row.level, row.subject, row.board.code));
+export const addedQualifications = allQualificationAdditions.filter(row => !isPausedQualification(row.level, row.subject, row.board.code));
