@@ -49,6 +49,98 @@
       }
     ]
   },
+  "advanced-higher/physics/sqa": {
+    "legacySource": {
+      "label": "Calderglen High School · original SQA papers and marking instructions",
+      "url": "https://calderglenhs.greenhousecms.co.uk/Physics-Advanced-Higher/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Question paper (Revised)",
+        "title": "Question paper (Revised)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_2014_Rev.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_mi_2014_Rev.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "code": "X272/13/01",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Question paper (Revised)",
+        "title": "Question paper (Revised)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_2015_Rev.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_mi_2015_Rev.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "code": "X272/13/01",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2016,
+        "session": "2016 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_2016_CfE.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_mi_2016_Cfe.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "code": "X757/77/01",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "2017 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_2017_CfE.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_mi_2017_Cfe.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "code": "X757/77/01",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "2018 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_2018_CfE.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_mi_2018_CfE.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "code": "X757/77/01",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2019,
+        "session": "2019 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_2019_CfE.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/AH_Physics/AH_Past_Papers/AH_QP_mi_2019_CfE.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "code": "X757/77/01",
+        "legacy": true
+      }
+    ]
+  },
   "higher/mathematics/sqa": {
     "legacySource": {
       "label": "Madras College · original SQA documents",
@@ -176,6 +268,120 @@
         "questionPaperOutboundOnly": true,
         "questionPaperLabel": "Question paper (SQA original)",
         "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/higher_2019_ans.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      }
+    ]
+  },
+  "higher/physics/sqa": {
+    "legacySource": {
+      "label": "Calderglen High School · original SQA papers and marking instructions",
+      "url": "https://calderglenhs.greenhousecms.co.uk/Physics-Higher-Page-16052022111803/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Question paper (Revised)",
+        "title": "Question paper (Revised)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_Revised_2014.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_Rev_mi_2014.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "code": "X272/12/02",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Question paper (Traditional)",
+        "title": "Question paper (Traditional)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_old_Past_Papers/H_Physics_All_2014.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_old_Past_Papers/mi_H_Physics_all_2014.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "code": "X069/12/02",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Sections 1 & 2 (combined)",
+        "title": "Sections 1 & 2 (combined)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_2015.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_mi_2015.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Question paper (Traditional)",
+        "title": "Question paper (Traditional)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_old_Past_Papers/H_Physics_All_2015.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_old_Past_Papers/mi_H_Physics_mi_2015.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "code": "X069/12/02",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2016,
+        "session": "2016 exam diet",
+        "group": "Sections 1 & 2 (combined)",
+        "title": "Sections 1 & 2 (combined)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_2016.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_mi_2016.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "2017 exam diet",
+        "group": "Sections 1 & 2 (combined)",
+        "title": "Sections 1 & 2 (combined)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_2017.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_mi_2017.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "2018 exam diet",
+        "group": "Sections 1 & 2 (combined)",
+        "title": "Sections 1 & 2 (combined)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_2018.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_mi_2018.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2019,
+        "session": "2019 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_2019.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://calderglenhs.greenhousecms.co.uk/docs/Physics/Higher_Physics/H_PastPapers/H_QP_mi_2019.pdf",
         "markSchemeLabel": "Marking instructions (SQA original)"
       }
     ]
