@@ -4,7 +4,7 @@ import business from "../src/lib/paperArchives/addons/verified-pearson-withdrawn
 import preU from "../src/lib/paperArchives/addons/verified-cambridge-pre-u-2012-20261220.json";
 import { getArchiveResourceEntry, isArchiveQuestionPaper } from "../src/lib/withdrawnQualificationResources";
 
-test("Pearson withdrawn Business pathways keep their own 43 unique documents and 15 complete papers", () => {
+test("Pearson withdrawn Business pathways keep their own 45 unique documents and 15 complete papers", () => {
   const urls = new Set<string>();
   let papers = 0;
   for (const [key, documents] of Object.entries(business)) {
@@ -19,7 +19,7 @@ test("Pearson withdrawn Business pathways keep their own 43 unique documents and
       urls.add(item.href);
     }
   }
-  assert.deepEqual([urls.size, papers], [43, 15]);
+  assert.deepEqual([urls.size, papers], [45, 15]);
 });
 
 test("Cambridge 2012 papers and candidate inserts use exact subject routes without counting aliases", () => {

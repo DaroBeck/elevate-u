@@ -14,7 +14,7 @@ Added 79 individual official AQA PDFs across the June 2022 and June 2023 sitting
 
 ## Pearson withdrawn GCSE Business pathways
 
-Added 43 direct publisher PDF links on the two distinct archived pathways: 15 question papers, 15 mark schemes and 13 examiner reports. Business Communications uses code 5BS04; Business Studies and Economics uses 5BS05. Not added to the ordinary Business Studies route. No files rehosted.
+Added 45 direct publisher PDF links on the two distinct archived pathways: 15 question papers, 15 mark schemes and 15 examiner reports. Business Communications uses code 5BS04; Business Studies and Economics uses 5BS05. Not added to the ordinary Business Studies route. No files rehosted.
 
 ## Cambridge Pre-U June 2012 and Art & Design
 
@@ -27,3 +27,7 @@ Added 197 verified placements (196 distinct PDFs) on 60 exact withdrawn subject 
 ## OCR Intermediate FSMQ: Foundations of Advanced Mathematics (6989)
 
 Added 25 direct awarding-body documents: eight question papers, nine mark schemes, seven examiner reports and the June 2018 erratum as a companion (not a paper). The archive now has 20 identifiable sittings and 15 question papers, separate from OCR Advanced Additional Mathematics (6993). The June 2012 assessment has an exam date of 31 May, but the OCR companion documents and printed series identify it as June. The June 2008 **6993** report remains unverified; the [MEI listing](https://mei.org.uk/resource/ocr-fsmq-advanced-level-6993-01-additional-mathematics-2008/) does not establish its presence because the actual file omits it. No restricted or watermarked items were added here.
+
+## Pearson pre-reform GCSEs on active qualification routes
+
+Added 1,858 public Pearson PDFs to Legacy Past Papers on 26 existing GCSE course pages: 608 question papers, 629 mark schemes, and 621 examiner reports across 648 exact component rows (603 new rows and 45 existing rows filled in). Sittings span 2010–2018. Candidates came from [Pearson's public GCSE assessment index](https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html.html?Qualification-Family=GCSE); all retained links returned PDF bytes and each course had cover checks, with OCR text extraction when older covers were image-based. The final manifest checked publisher series/component identity against the existing exact route; ambiguous, duplicate, moved or non-PDF links were excluded. Student progress keys and current-spec records are unchanged. Distinct withdrawn Business pathways are counted separately above, not attributed to the main Business qualification.
