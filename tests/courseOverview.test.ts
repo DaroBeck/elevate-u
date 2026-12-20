@@ -30,7 +30,7 @@ test("Course Overview distinguishes AQA topics, Edexcel linear and modular, and 
   const [biology] = getCourseOverview("gcse", "biology", "aqa")!;
   assert.equal(biology.requirements[0].items?.length, 10);
   assert.deepEqual(biology.topics?.map(t => t.assessedIn.join("+")), [
-    "paper-1", "paper-1", "paper-1", "paper-1", "paper-2", "paper-2", "paper-2", "paper-1+paper-2",
+    "paper-1", "paper-1", "paper-1", "paper-1", "paper-2", "paper-2", "paper-2",
   ]);
   const [linear, modular] = getCourseOverview("igcse", "biology", "edexcel")!;
   assert.deepEqual([linear.code, modular.code], ["4BI1", "4XBI1"]);

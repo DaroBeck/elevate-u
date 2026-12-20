@@ -38,6 +38,7 @@ import cceaClearedExams from "./paperArchives/addons/ccea-cleared-exams.json";
 import ocrLegacyBiologyComputerScience from "./paperArchives/addons/ocr-legacy-biocs-official.json";
 import ocrLegacyConfirmedAttachments from "./paperArchives/addons/ocr-legacy-biology-enrichments.json";
 import aqaAppliedPublicExams from "./paperArchives/addons/aqa-applied-general-public.json";
+import legacyAqaArchive from "./paperArchives/addons/legacy-aqa-fep.json";
 // Exam-board PDFs gathered from tryplumi.app that the board archives above lack.
 import plumiAdditions from "./paperArchives/addons/plumi-additions.json";
 // Listening recordings: board files, Pearson ZIPs joined into one track, and
@@ -81,7 +82,7 @@ import pearsonGcseLegacyMaths from "./paperArchives/addons/pearson-gcse-legacy-m
 import { mergeVerifiedLegacyDocuments } from "./paperArchives/mergeLegacyDocuments";
 import { addPearsonLegacySubject, hasPearsonLegacySubject } from "./paperArchives/pearsonLegacySubject";
 import { addPearsonModularMaths, isPearsonModularMathArchive } from "./paperArchives/pearsonModularMaths";
-import { pastPaperKey, type PastPaper, type SubjectPastPapers } from "./pastPapers";
+import { pastPaperKey, placeLegacyPapers, type PastPaper, type SubjectPastPapers } from "./pastPapers";
 import { aqaGcseBiology } from "./paperArchives/aqaGcseBiology";
 import { ocrFsmq } from "./paperArchives/ocrFsmq";
 import { ocrFoundations, ocrFoundationsArchive } from "./paperArchives/ocrFsmqRoutes";
@@ -108,7 +109,7 @@ const pastPapers: Record<string, SubjectPastPapers> = {
 // A smaller enrichment manifest can add newly verified material without having to
 // replace a board's existing archive. Existing score keys remain stable.
 type Catalog = Readonly<Record<string, SubjectPastPapers>>;
-const supplements: Catalog[] = [newCourses0 as Catalog, newCourses1 as Catalog, newCourses2 as Catalog, newCourses3 as Catalog, newCourses4 as Catalog, newCourses5 as Catalog, newCourses6 as Catalog, newCourses7 as Catalog, newCourses8 as Catalog, newCourses9 as Catalog, newCourses10 as Catalog, newCourses11 as Catalog, newCourses12 as Catalog, asa0 as Catalog, asa1 as Catalog, asa2 as Catalog, asa3 as Catalog, asa4 as Catalog, asa5 as Catalog, asa6 as Catalog, asa7 as Catalog, asa8 as Catalog, asa9 as Catalog, asa10 as Catalog, asa11 as Catalog, asa12 as Catalog, aqaAccessibility as Catalog, aqaBiologyLegacySpecial as Catalog, aqaLegacySpeaking as Catalog, aqaLegacyModernLanguageModified as Catalog, aqaPhysicsLegacySpecimens as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, wjecGcseLegacyReports as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, cataloguePaperEnrichments, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog, ibSamples as Catalog, apPublic as Catalog, driveAuditAdditions as Catalog, ocrMei2013 as Catalog, cambridgeLegacyVerified as Catalog, historicalCambridgeExams as Catalog, cceaClearedExams as Catalog, ocrLegacyBiologyComputerScience as Catalog, ocrLegacyConfirmedAttachments as Catalog, aqaAppliedPublicExams as Catalog, recoveredOriginals as Catalog, plumiAdditions as Catalog, listeningAudio as Catalog];
+const supplements: Catalog[] = [newCourses0 as Catalog, newCourses1 as Catalog, newCourses2 as Catalog, newCourses3 as Catalog, newCourses4 as Catalog, newCourses5 as Catalog, newCourses6 as Catalog, newCourses7 as Catalog, newCourses8 as Catalog, newCourses9 as Catalog, newCourses10 as Catalog, newCourses11 as Catalog, newCourses12 as Catalog, asa0 as Catalog, asa1 as Catalog, asa2 as Catalog, asa3 as Catalog, asa4 as Catalog, asa5 as Catalog, asa6 as Catalog, asa7 as Catalog, asa8 as Catalog, asa9 as Catalog, asa10 as Catalog, asa11 as Catalog, asa12 as Catalog, aqaAccessibility as Catalog, aqaBiologyLegacySpecial as Catalog, aqaLegacySpeaking as Catalog, aqaLegacyModernLanguageModified as Catalog, aqaPhysicsLegacySpecimens as Catalog, ocrGcseAdditions as Catalog, edexcelGcseAdditions as Catalog, wjecGcseAdditions as Catalog, wjecGcseLegacyReports as Catalog, eduqasGcseAdditions as Catalog, cambridgeIgcse as Catalog, cambridgeOLevel as Catalog, cataloguePaperEnrichments, edexcelIgcse1 as Catalog, edexcelIgcse2 as Catalog, edexcelIgcse3 as Catalog, oxfordAqaIgcse as Catalog, ibSamples as Catalog, apPublic as Catalog, driveAuditAdditions as Catalog, ocrMei2013 as Catalog, cambridgeLegacyVerified as Catalog, historicalCambridgeExams as Catalog, cceaClearedExams as Catalog, ocrLegacyBiologyComputerScience as Catalog, ocrLegacyConfirmedAttachments as Catalog, aqaAppliedPublicExams as Catalog, recoveredOriginals as Catalog, plumiAdditions as Catalog, listeningAudio as Catalog, legacyAqaArchive as Catalog];
 
 // Question-paper links whose file is byte-for-byte the same as another
 // listed paper's (one paper reached through two links, e.g. a board's link and
@@ -128,6 +129,9 @@ export function mergePaperArchives(...archives: Array<SubjectPastPapers | undefi
     combined.source ??= archive.source;
     combined.legacySource ??= archive.legacySource;
     combined.archiveNote ??= archive.archiveNote;
+    if (archive.legacySpecs?.length) {
+      combined.legacySpecs = [...new Map([...(combined.legacySpecs ?? []), ...archive.legacySpecs].map(spec => [spec.id, spec])).values()];
+    }
     if (archive.collections?.length) {
       combined.collections = [...new Map([...(combined.collections ?? []), ...archive.collections].map(link => [link.url, link])).values()];
     }
@@ -192,6 +196,7 @@ export function combineALevelArchives(full: SubjectPastPapers | undefined, as: S
     ...result,
     source: full?.source ?? as.source,
     legacySource: full?.legacySource ?? as.legacySource,
+    legacySpecs: result.legacySpecs,
     archiveNote: full?.archiveNote && full.papers.length
       ? full.archiveNote
       : full?.papers.length
@@ -221,14 +226,16 @@ export function getExactPastPapers(
   const officialLegacy = mergeVerifiedLegacyDocuments(base, [...(verified ?? []), ...(preReform ?? []), ...(preReformBackfill ?? []), ...(preReformGce ?? [])]);
   const fullKey = level === "as-level" && isPearsonModularMathArchive(key) ? `a-level/${subjectSlug}/${boardCode}` : undefined;
   const fullFallback = fullKey ? mergePaperArchives(pastPapers[fullKey], ...supplements.map((catalog) => catalog[fullKey])) : undefined;
-  const enrichedArchive = fillVerifiedPaperAttachments(key, addVerifiedTimings(key, addPearsonModularMaths(key, officialLegacy, fullFallback)));
+  const enrichedArchive = fillVerifiedPaperAttachments(key, addVerifiedTimings(key, addPearsonModularMaths(key, officialLegacy && placeLegacyPapers(officialLegacy), fullFallback)));
   const archive = key === "gcse/mathematics/wjec" && enrichedArchive
     ? fillWjecGcseMathsLegacyReports(enrichedArchive) : enrichedArchive;
   if (archive && level === "as-level" && boardCode === "aqa" && withdrawnAqaAS.has(subjectSlug)) {
     archive.archiveNote = "AQA withdrew this AS qualification in 2021. No public question-paper PDFs were verified for it. The separate A Level archive is linked below.";
   }
   if (archive && level === "gcse" && boardCode === "aqa" && ["french", "german", "spanish"].includes(subjectSlug)) {
-    archive.archiveNote = "AQA removed public legacy question papers on 1 December 2026. The current specimen resources remain available.";
+    archive.archiveNote = archive.papers.some(paper => paper.legacy)
+      ? "AQA removed its public legacy question papers on 1 December 2026. The older papers listed here are archived copies of AQA's original files."
+      : "AQA removed public legacy question papers on 1 December 2026. The current specimen resources remain available.";
   }
   const added = addedQualifications.find(row =>
     row.level === level && slugify(row.subject) === subjectSlug && row.board.code === boardCode);

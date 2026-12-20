@@ -11,6 +11,10 @@ import aqaGcseFrench from "./questionBankData/aqa-gcse-french.json";
 import aqaGcseChemistry from "./questionBankData/aqa-gcse-chemistry.json";
 import aqaGcsePhysics from "./questionBankData/aqa-gcse-physics.json";
 import edexcelChemistry from "./questionBankData/edexcel-chemistry.json";
+import edexcelGcseBiology from "./questionBankData/edexcel-gcse-biology.json";
+import ocrGcseBiologyA from "./questionBankData/ocr-gcse-biology-a.json";
+import ocrGcseBiologyB from "./questionBankData/ocr-gcse-biology-b.json";
+import wjecGcseBiology from "./questionBankData/wjec-gcse-biology.json";
 import edexcelMaths from "./questionBankData/edexcel-maths.json";
 import ocrBiologyA from "./questionBankData/ocr-biology-a.json";
 import ocrMeiFurtherMaths from "./questionBankData/ocr-mei-further-maths.json";
@@ -29,6 +33,10 @@ type IndexedRoute = { prefix: string; papers: Paper[]; parts: Part[] };
 const indexed: Record<string, IndexedRoute> = {
   ...(ocrBiologyA as unknown as Record<string, IndexedRoute>),
   ...(edexcelChemistry as unknown as Record<string, IndexedRoute>),
+  ...(edexcelGcseBiology as unknown as Record<string, IndexedRoute>),
+  ...(ocrGcseBiologyA as unknown as Record<string, IndexedRoute>),
+  ...(ocrGcseBiologyB as unknown as Record<string, IndexedRoute>),
+  ...(wjecGcseBiology as unknown as Record<string, IndexedRoute>),
   ...(edexcelMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiFurtherMaths as unknown as Record<string, IndexedRoute>),
@@ -46,7 +54,10 @@ const base = (mirrorBase as { base: string }).base.replace(/\/+$/, "");
 // Keyed by subject and board slug.
 const boards: Record<string, { board: string; subject: string }> = {
   "biology/ocr-a": { board: "OCR", subject: "Biology A" },
+  "biology/ocr-b": { board: "OCR", subject: "Biology B" },
+  "biology/wjec": { board: "WJEC", subject: "Biology" },
   "chemistry/edexcel": { board: "Pearson Edexcel", subject: "Chemistry" },
+  "biology/edexcel": { board: "Pearson Edexcel", subject: "Biology" },
   "mathematics/edexcel": { board: "Pearson Edexcel", subject: "Mathematics" },
   "mathematics/ocr-b": { board: "OCR", subject: "Mathematics B (MEI)" },
   "further-mathematics/ocr-b": { board: "OCR", subject: "Further Mathematics B (MEI)" },

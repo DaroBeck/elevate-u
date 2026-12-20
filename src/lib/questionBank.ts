@@ -185,7 +185,7 @@ export function buildBankOutline(
   const edexcelSixth = edexcelMaths && ["as-level", "a-level"].includes(level);
 
   // Foundation and Higher share a topic hierarchy; tier is a paper filter, not a second syllabus.
-  const sharedTier = rows.length > 1 && rows.every(v => /^(Foundation|Higher)( tier)?$/i.test(v.name) &&
+  const sharedTier = rows.length > 1 && rows.every(v => /(^|· )(Foundation|Higher)( tier)?$/i.test(v.name) &&
     v.code === rows[0].code && JSON.stringify(v.topics?.map(({ title, subtopics }) => [title, subtopics])) ===
     JSON.stringify(rows[0].topics?.map(({ title, subtopics }) => [title, subtopics])));
   return (sharedTier ? [rows[0]] : rows).map(variant => {

@@ -52,7 +52,7 @@ export function ExaminerComments({ parts, id }: { parts: BankQuestionRef[]; id: 
   const pdf = q.examinerPdf && <DocumentLink className="inline-flex items-center gap-1 text-accent hover:underline" href={q.examinerPdf}>
     Full examiners’ report <ExternalLink aria-hidden="true" className="size-3" /></DocumentLink>;
   return <aside id={id} aria-label="Examiners’ comments" className="space-y-3 rounded-2xl border border-diploma/40 bg-plum p-4 text-sm leading-relaxed">
-    {!source ? <p>The examiners did not publish comments on each question for this series.</p>
+    {!source ? <p>{pdf ? "The examiners’ comments for this series are in their full report." : "The examiners did not publish comments on each question for this series."}</p>
       : loaded.failed ? <p>The examiners’ comments could not be loaded.</p>
       : !loaded.comments ? <p className="text-secondary">Loading the examiners’ comments…</p>
       : !found.length ? <p>The examiners’ report has no comment on this question. Reports often leave out questions that were answered well.</p>

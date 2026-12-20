@@ -38,13 +38,14 @@ def _glued_marks(spans):
     return out
 
 
-def split_paper(path):
+def split_paper(path, extra=()):
     doc = pymupdf.open(path)
     events = []                     # (page, y0, y1, kind, value)
     total = None
     last_q = 0
     last_a = ""                     # the current question's last part letter
     last_i = 0                      # ...and the current part's last numeral, by its place in NUMERALS
+    q_x = None                      # where the question numbers sit in the margin
     for pno in range(doc.page_count):
         page = doc[pno]
         text = page.get_text()
@@ -56,7 +57,9 @@ def split_paper(path):
             if re.search(r"ADDITIONAL ANSWER SPACE|BLANK PAGE|END OF QUESTION PAPER", text) and not re.search(r"\[\d+\]", text):
                 continue
         H, W = page.rect.height, page.rect.width
-        for t, (x0, y0, x1, y1), bold in _glued_marks(list(_spans(page))):
+        spans = _glued_marks(list(_spans(page)))
+        numbers = [(b[0], b[1]) for t, b, bold in spans if bold and re.fullmatch(r"\d{1,2}", t.strip())]
+        for t, (x0, y0, x1, y1), bold in spans:
             if y0 < 0.06 * H or y0 > 0.95 * H:
                 continue
             if y0 > 0.915 * H and not (re.fullmatch(r"[.…\s]*\[\d{1,2}\]", t) or (bold and re.fullmatch(r"\([a-h]\)\*?", t))):
@@ -74,6 +77,9 @@ def split_paper(path):
                     continue
                 if qn and x0 >= 0.11 * W and int(qn) != last_q + 1:
                     continue                 # a numbered list just inside the margin, not a question
+                if (qn and not (al or rn) and q_x is not None and x0 > q_x + 0.025 * W
+                        and any(abs(nx - x0) < 4 and 0 < y0 - ny < 40 for nx, ny in numbers)):
+                    continue                 # ...or a list indented from the margin's question numbers
                 if qn and int(qn) <= last_q:
                     if not (al or rn):
                         continue             # questions only count up: a bold number in a figure
@@ -90,6 +96,7 @@ def split_paper(path):
                 if rn and not qn and not al and rn in NUMERALS and NUMERALS.index(rn) + 1 <= last_i:
                     continue                 # "parts (iii) and (iv)": numerals only count up too
                 if qn:
+                    q_x = x0 if q_x is None else min(q_x, x0)
                     events.append((pno, y0, y1, "q", qn))
                     last_q = max(last_q, int(qn))
                     last_a = ""
@@ -101,11 +108,11 @@ def split_paper(path):
                 if rn:
                     events.append((pno, y0, y1, "i", rn))
                     last_i = NUMERALS.index(rn) + 1 if rn in NUMERALS else last_i
-            elif x1 > 0.8 * W and (mk := re.fullmatch(r"[.…\s]*\[(\d{1,2})\]", t)) and (x0 > 0.8 * W or t[0] != "["
+            elif x1 > 0.8 * W and (mk := re.fullmatch(r"(?:Answer\b[^\[\]]*?\.{4,}[^\[\].]{0,20}?|[A-Za-z0-9]{1,3}\s*[:=]?\s+(?=[.…]{4}))?[.…\s]*\[(\d{1,2})\]", t)) and (x0 > 0.8 * W or t[0] != "["
                                                                                      or x1 - x0 < 0.75 * W):
                 # the marks token, on its own or at the end of an answer line's dots
                 events.append((pno, y0, y1, "m", int(mk.group(1))))
-    return doc, assemble(events), total
+    return doc, assemble(with_marks(events, extra)), total
 
 
 def _ink_blobs(page, x0, x1, zoom=3):
@@ -147,7 +154,7 @@ def _read_marks(page, x0, y0, x1, y1):
     return int(m.group(1)) if m else None
 
 
-def split_scanned(path):
+def split_scanned(path, extra=()):
     """Split a scanned paper that has been given an OCR text layer.
 
     OCR misses the lone bold question numbers and garbles some marks tokens,
@@ -190,7 +197,15 @@ def split_scanned(path):
                     events.append((pno, y0, y1, "a", al))
                 if rn and rn in ROMAN:
                     events.append((pno, y0, y1, "i", rn))
-    return doc, assemble(events), None
+    return doc, assemble(with_marks(events, extra)), None
+
+
+def with_marks(events, extra):
+    """Add marks tokens the print does not give as text ((page, y, marks), e.g. a "[1]"
+    lost from a scan), in page order; events at one place keep their order."""
+    if not extra:
+        return events
+    return sorted(events + [(pno, y, y + 12, "m", n) for pno, y, n in extra], key=lambda e: (e[0], e[1]))
 
 
 def assemble(events):
@@ -331,7 +346,7 @@ def split_scheme(path, centred_labels=False):
     rows = []                         # (page, y0, ref)
     table_pages = []
     def is_table(p):
-        return re.search(r"^\s*Question\s*$", doc[p].get_text(), re.M)
+        return re.search(r"^\s*Questio(?:n)?\s*$", doc[p].get_text(), re.M)   # Pearson sometimes wraps it: "Questio" / "n"
     first = next((p for p in range(doc.page_count) if is_table(p)), doc.page_count)
     for pno in range(doc.page_count):
         if pno < first or (pno > first and not is_table(pno) and is_instructions(doc[pno])):
@@ -344,7 +359,7 @@ def split_scheme(path, centred_labels=False):
         M = page.rotation_matrix
         qcol = 0.12 * W
         for t, bbox, bold in _spans(page):
-            if t == "Question":
+            if t in ("Question", "Questio"):
                 qcol = max(qcol, (pymupdf.Rect(bbox) * M).x0 + 30)
         for t, bbox, bold in _spans(page):
             r = pymupdf.Rect(bbox) * M
@@ -367,6 +382,8 @@ def split_scheme(path, centred_labels=False):
         for k, (y0, x0, t) in enumerate(line_items):
             if re.fullmatch(r"(?:\d{1,2})?(?:\([a-h]\))?\([a-hivx]+", t):
                 tail = next((j for j, (y, x, u) in enumerate(line_items) if abs(y - y0) <= 2 and 0 < x - x0 < 30 and u == ")"), None)
+                if tail is None:      # "10(a)(iii" wrapped in a narrow cell, ")" on the line below
+                    tail = next((j for j, (y, x, u) in enumerate(line_items) if 0 < y - y0 <= 18 and abs(x - x0) < 4 and u == ")"), None)
                 if tail is not None:
                     line_items[k] = (y0, x0, t + ")")
                     line_items[tail] = (line_items[tail][0], line_items[tail][1], "")
@@ -392,6 +409,10 @@ def split_scheme(path, centred_labels=False):
             t = re.sub(r"^\*\s*|(?<=\))\s*\*$", "", t)                      # "* (b)", "(iii)*": extended-response marker
             t = re.sub(r"(?<=\))\s*DR$", "", t)                              # "(b)(ii) DR": detailed reasoning
             t = re.sub(r"^(\d{1,2})([a-h])(?=\()", r"\1(\2)", t)              # "1b(iii)"
+            t = re.sub(r"^(\d{1,2})\s*(\([a-h]\))\s*([ivx]+)$", r"\1\2(\3)", t)   # "2(c)ii", "3 (d) ii"
+            t = re.sub(r"^Q?(\d{1,2})([a-h])$", r"\1(\2)", t)                     # "Q8c", "6c"
+            t = re.sub(r"^(\d{1,2})\s*\(([a-h])([ivx]+)\)$", r"\1(\2)(\3)", t)    # "1(ci)", "10 (ai)"
+            t = re.sub(r"^(\d{1,2})\s*\*\s*(\([a-h]\))", r"\1\2", t)               # "7 *(d)": extended-response marker
             t = re.sub(r"^(\d{1,2})\s+([a-h])$", r"\1 (\2)", t)          # "1 a" in some years
             t = re.sub(r"^(\([ivx]+\))\s+\d{1,2}$", r"\1", t)           # "(iii) 1": a numbered marking point follows
             t = re.sub(r"^(\d{1,2}\s*\([a-h]\)\s*\([ivx]+\))\*?\s+([A-Za-z]|\d).*$", r"\1", t)  # "20 (a) (iii) any two from:"
