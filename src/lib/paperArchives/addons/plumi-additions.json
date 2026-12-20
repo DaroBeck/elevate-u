@@ -31020,7 +31020,6 @@
     "kind": "specimen",
     "code": "3400U10",
     "variant": "Foundation",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3400U10-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3400U10-1-MS-SPEC.pdf"
    },
@@ -31032,7 +31031,6 @@
     "kind": "specimen",
     "code": "3400UA0",
     "variant": "Higher",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3400UA0-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3400UA0-1-MS-SPEC.pdf"
    },
@@ -31044,7 +31042,6 @@
     "kind": "specimen",
     "code": "3400U20",
     "variant": "Foundation",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3400U20-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3400U20-1-MS-SPEC.pdf"
    },
@@ -31056,7 +31053,6 @@
     "kind": "specimen",
     "code": "3400UB0",
     "variant": "Higher",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3400UB0-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3400UB0-1-MS-SPEC.pdf"
    }
@@ -31679,7 +31675,6 @@
     "kind": "specimen",
     "code": "3410U10",
     "variant": "Foundation",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3410U10-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3410U10-1-MS-SPEC.pdf"
    },
@@ -31691,7 +31686,6 @@
     "kind": "specimen",
     "code": "3410UA0",
     "variant": "Higher",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3410UA0-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3410UA0-1-MS-SPEC.pdf"
    },
@@ -31703,7 +31697,6 @@
     "kind": "specimen",
     "code": "3410U20",
     "variant": "Foundation",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3410U20-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3410U20-1-MS-SPEC.pdf"
    },
@@ -31715,7 +31708,6 @@
     "kind": "specimen",
     "code": "3410UB0",
     "variant": "Higher",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3410UB0-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3410UB0-1-MS-SPEC.pdf"
    }
@@ -40130,7 +40122,6 @@
     "kind": "specimen",
     "code": "3420U10",
     "variant": "Foundation",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3420U10-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3420U10-1-MS-SPEC.pdf"
    },
@@ -40142,7 +40133,6 @@
     "kind": "specimen",
     "code": "3420UA0",
     "variant": "Higher",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3420UA0-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3420UA0-1-MS-SPEC.pdf"
    },
@@ -40154,7 +40144,6 @@
     "kind": "specimen",
     "code": "3420U20",
     "variant": "Foundation",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3420U20-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3420U20-1-MS-SPEC.pdf"
    },
@@ -40166,7 +40155,6 @@
     "kind": "specimen",
     "code": "3420UB0",
     "variant": "Higher",
-    "legacy": true,
     "questionPaper": "https://papers.tryplumi.app/wjec/WJEC-3420UB0-1-QP-SPEC.pdf",
     "markScheme": "https://papers.tryplumi.app/wjec/WJEC-3420UB0-1-MS-SPEC.pdf"
    }
