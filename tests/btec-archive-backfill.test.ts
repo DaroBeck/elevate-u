@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { canTimeArchivePaper } from "../src/lib/paperPractice";
 import { getExactPastPapers } from "../src/lib/paperCatalog";
 import { getSpecificationDocs } from "../src/lib/specifications";
 import { archiveResourceCollections } from "../src/lib/withdrawnQualificationResources";
@@ -13,7 +14,7 @@ test("released BTEC papers and direct editions appear on the exact current route
     const [level, subject, board] = route.split("/");
     const archive = getExactPastPapers(level, subject, board)!;
     assert.ok(archive.papers.length || archive.collections?.length, route);
-    for (const p of archive.papers.filter(p => p.questionPaper)) {
+    for (const p of archive.papers.filter(p => p.questionPaper && !p.modified)) {
       assert.equal(new URL(p.questionPaper!).hostname, "qualifications.pearson.com");
       assert.equal(p.questionPaperOutboundOnly, true);
       assert.notEqual(p.year, 2026, route);
@@ -42,4 +43,19 @@ test("the January 2022 Applied Science components have their own marking documen
   assert.equal(new Set(parts.map(p => p.questionPaper)).size, 6);
   assert.equal(new Set(parts.map(p => p.markScheme)).size, 6);
   assert.ok(parts.every(p => p.questionPaper && p.markScheme));
+});
+
+test("accessibility packs are modified ZIPs, not timed exam PDFs", () => {
+  const sport = getExactPastPapers("level-3", "btec-sport-national-2016", "edexcel")!;
+  const packs = sport.papers.filter(p => p.modified && p.questionPaper?.endsWith(".zip"));
+  assert.ok(packs.length > 0);
+  assert.ok(packs.every(p => p.questionPaperLabel === "Accessibility pack (ZIP)" && !canTimeArchivePaper(p)));
+});
+
+test("legacy Sport is distinct and awards still open or certifying are excluded from closed QCF", () => {
+  const tech = archiveResourceCollections.find(a => a.id === "pearson-btec-first-generation-tech-awards")!;
+  const sport = tech.records.find(r => r.code === "603/0473/X");
+  assert.ok(sport?.resources?.length);
+  const qcf = archiveResourceCollections.find(a => a.id === "pearson-btec-nationals-qcf-2010")!;
+  assert.ok(!qcf.records.some(r => ["Aviation Operations","Creative Media Production","Hospitality","Music"].includes(r.title)));
 });

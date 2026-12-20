@@ -415,6 +415,51 @@
             "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/travel-and-tourism/2017/specification-and-sample-assessments/SAM-Tech-Award-T%26T.pdf"
           }
         ]
+      },
+      {
+        "title": "Sport, Activity and Fitness",
+        "code": "603/0473/X",
+        "date": "August 2023 final certification",
+        "detail": "Last registration 31 December 2022; final external assessment summer 2023. This award is distinct from the 2022 Tech Award in Sport and from BTEC Firsts.",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/sport-2022.news.html?article=%2Fcontent%2Fdemo%2Fen%2Fnews-policy%2Fqualifications%2Fbtec-tech-awards%2Fmarch-update-on-btec-tech-awards&pageTypes=",
+        "resources": [
+          {
+            "label": "Specification - BTEC Level 1/Level 2 Tech Award in Sport, Activity and Fitness",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport-activity-and-fitness/2017/specification-and-sample-assessments/PSPEC-Tech-Award-in-Sport-Activity-Fitness.pdf"
+          },
+          {
+            "label": "Sample Assessment Material - BTEC Level 1/Level 2 Tech Award in Sport, Activity and Fitness",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport-activity-and-fitness/2017/specification-and-sample-assessments/SAM-Component-2-Sport-Activity-Fitness.pdf"
+          },
+          {
+            "label": "Sample assessment · Additional Sample Assessment Material - BTEC Tech Award - Sport, Activity and Fitness 21217L Component 2",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport-activity-and-fitness/2017/specification-and-sample-assessments/BTEC-Tech-Award-Sport-Activity-Fitness-21217L-Component-2-AddSAM.pdf"
+          },
+          {
+            "label": "Sample assessment · Additional Sample Assessment Material - BTEC Tech Award - Sport, Activity and Fitness 21217L Component 2 Mark Scheme",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport-activity-and-fitness/2017/specification-and-sample-assessments/BTEC-Tech-Award-Sport-Activity-Fitness-21217L-Component-2-AddSAM-mark-scheme.pdf"
+          },
+          {
+            "label": "Examiner Report - Component 2 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport-Activity-and-Fitness/2017/External-assessments/21217l-comp2-pef-20230405.pdf"
+          },
+          {
+            "label": "Mark Scheme - Component 2 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport-Activity-and-Fitness/2017/External-assessments/21217l-comp2-rms-20230405.pdf"
+          },
+          {
+            "label": "Question Paper - Component 2 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport-Activity-and-Fitness/2017/External-assessments/p71541-btec-l1l2-tech-award-sport-activity-fitness-21217l-unit-2.pdf"
+          },
+          {
+            "label": "Examiner Report - Component 2 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport-Activity-and-Fitness/2017/External-assessments/21217l-comp2-pef-20230823.pdf"
+          },
+          {
+            "label": "Mark Scheme - Component 2 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport-Activity-and-Fitness/2017/External-assessments/21217l-comp2-rms-20230823.pdf"
+          }
+        ]
       }
     ]
   },
@@ -422,7 +467,7 @@
     "id": "pearson-btec-nationals-qcf-2010",
     "title": "Pearson BTEC Nationals (2010 QCF)",
     "scope": "Level 3 · Pearson",
-    "summary": "Former QCF specifications, separate from the 2016/2017 Nationals and newer AAQs. Certification dates vary by award and region. Pearson confirms these awards did not contain external assessment.",
+    "summary": "Closed QCF specifications, separate from the 2016/2017 Nationals and newer AAQs. Pearson confirms these older awards did not contain external assessment.",
     "classification": "superseded-specification",
     "sources": [
       {
@@ -452,16 +497,6 @@
         ]
       },
       {
-        "title": "Aviation Operations",
-        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
-        "resources": [
-          {
-            "label": "Pearson · Specification - Pearson BTEC Level 3 in Aviation Operations (QCF)",
-            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Aviation-Operations/2010/Specification/9781446935262-btec-90c-l3-aviationops-iss2.pdf"
-          }
-        ]
-      },
-      {
         "title": "Business",
         "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
         "resources": [
@@ -478,16 +513,6 @@
           {
             "label": "Pearson · Specification - BTEC Level 3 in Construction and the Built Environment (QCF)",
             "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Construction-and-the-Built-Environment/2010/Specification/9781446934449_BTEC_90C_CBE_Issue_8.pdf"
-          }
-        ]
-      },
-      {
-        "title": "Creative Media Production",
-        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
-        "resources": [
-          {
-            "label": "Pearson · Specification - BTEC Level 3 in Creative Media Production (QCF)",
-            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Creative-Media-Production/2010/Specification/9781446934593_BTEC_90c_L3_CMediaProd_Iss3.pdf"
           }
         ]
       },
@@ -522,40 +547,12 @@
         ]
       },
       {
-        "title": "Hospitality",
-        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
-        "resources": [
-          {
-            "label": "Pearson · Specification - BTEC in Hospitality (QCF)",
-            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Hospitality/2010/Specification/9781446934616-btec-90c-l3-hospitality-iss3.pdf"
-          }
-        ]
-      },
-      {
         "title": "Information Technology",
         "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
         "resources": [
           {
             "label": "Pearson · Level 3 in Information Technology (QCF)",
             "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Information-Technology/2010/Specification/9781446934203-btec-90c-l3-it-iss3.pdf"
-          }
-        ]
-      },
-      {
-        "title": "Music",
-        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
-        "resources": [
-          {
-            "label": "Pearson · BTEC Level 3 in Music and Music Technology",
-            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Music/2010/Specification/btec-level-3-in-music-and-music-technology.pdf"
-          },
-          {
-            "label": "Pearson · BTEC Specification update",
-            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Music/2010/teaching-and-learning-materials/BTEC-Spec-Update-L3-Ext-Dips-Music-Music-Tech-Dec2010%20(1).pdf"
-          },
-          {
-            "label": "Pearson · BTEC unit update",
-            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Music/2010/teaching-and-learning-materials/BTEC-Unit-Update-L3-Music-Tech-Events-Support-Dec2010.pdf"
           }
         ]
       },
