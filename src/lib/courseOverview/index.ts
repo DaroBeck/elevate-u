@@ -10,6 +10,7 @@ import pearsonFinal1602 from "./pearsonFinal1602.json";
 import ualArts1602 from "./ualArts1602.json";
 import eduqasFinal1602 from "./eduqasFinal1602.json";
 import ncfeL21602 from "./ncfeL21602.json";
+import sqaCourses from "./sqa.json";
 import cceaFinal1602 from "./cceaFinal1602.json";
 import cityGuilds1602 from "./cityGuilds1602.json";
 import wjecVocational1602 from "./wjecVocational1602.json";
@@ -116,6 +117,7 @@ const overviews: Readonly<Record<string, CourseOverviewVariant[]>> = {
   ...ualArts1602,
   ...eduqasFinal1602,
   ...ncfeL21602,
+  ...sqaCourses,
   ...cceaFinal1602,
   ...cityGuilds1602,
   ...wjecVocational1602,

@@ -24,6 +24,7 @@ import { addStudySubject, studySubjectAddBlock } from "./studyStorage";
 const shelves: {label:string;levels:readonly Level[]}[] = [
   {label:"Secondary",levels:["gcse","igcse","o-level"]},
   {label:"Sixth form and international",levels:["as-level","a-level","ib","ap"]},
+  {label:"Scotland",levels:["national-5","higher","advanced-higher"]},
   {label:"Other qualifications",levels:["level-2","level-3"]},
 ];
 

@@ -24,13 +24,14 @@ export type NotebookShelfResolution = {
 const levels: Record<string,string> = {
   gcse:"GCSE", igcse:"IGCSE", "o-level":"O Level", "as-level":"AS Level", "a-level":"A Level",
   ib:"IB", ap:"AP", "level-2":"Level 2", "level-3":"Level 3",
+  "national-5":"National 5", higher:"Higher", "advanced-higher":"Advanced Higher",
 };
 const boards: Record<string,string> = {
   aqa:"AQA", ocr:"OCR", "ocr-a":"OCR A", "ocr-b":"OCR B", "ocr-mei":"OCR B (MEI)",
   pearson:"Pearson", edexcel:"Edexcel", "pearson-edexcel":"Edexcel", ccea:"CCEA", wjec:"WJEC",
   eduqas:"Eduqas", "oxford-aqa":"OxfordAQA", oxfordaqa:"OxfordAQA",
   cie:"Cambridge", cambridge:"Cambridge", "college-board":"College Board", collegeboard:"College Board",
-  hl:"HL", sl:"SL", core:"Core",
+  hl:"HL", sl:"SL", core:"Core", sqa:"SQA",
 };
 const tidy = (text: unknown, limit: number) => typeof text === "string" ? text.trim().replace(/\s+/gu, " ").slice(0, limit).trim() : "";
 const normalizeTitle = (value: string) => value.normalize("NFKC").replace(/\s+/gu, " ").trim().toLowerCase();

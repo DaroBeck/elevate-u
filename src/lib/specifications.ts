@@ -8,6 +8,7 @@ import auditedSpecRepairs from "./paperArchives/spec-link-repairs.json";
 import sixthFormSpecifications from "./paperArchives/asa-specifications.json";
 import catalogueSpecEnrichments from "./paperArchives/catalogue-spec-enrichments.json";
 import publicSpecificationAdditions from "./paperArchives/public-specifications.json";
+import sqaSpecifications from "./paperArchives/sqa-specifications.json";
 // Links out to exam boards' own official specification / content overview
 // PDFs — we never download or rehost these ourselves (copyright), we just
 // link straight to the board's hosted copy. Keyed by "level/subject-slug/board-code".
@@ -2010,6 +2011,7 @@ export function getSpecificationDocs(
     row.level === level && slugify(row.subject) === subjectSlug && row.board.code === boardCode)?.docs
     ?? (auditedSpecRepairs as Readonly<Record<string, SpecDoc[]>>)[route]
     ?? (publicSpecificationAdditions as Readonly<Record<string, SpecDoc[]>>)[route]
+    ?? (sqaSpecifications as Readonly<Record<string, SpecDoc[]>>)[route]
     ?? (sixthFormSpecifications as Readonly<Record<string, SpecDoc[]>>)[route];
   const entry = specificationLinks[route];
   const relatedOnly = level === "as-level" && boardCode === "aqa" && relatedAqaALevelOnly.has(subjectSlug);

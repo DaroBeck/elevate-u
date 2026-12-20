@@ -1,6 +1,7 @@
 import { isRetiredQualification } from "./currentQualifications";
 import { addedQualifications } from "./qualificationAdditions";
 import { findIbNamedLanguage, ibNamedLanguageGroups } from "./ibLanguageRoutes";
+import { isScottishLevel, sqaBoard, sqaSubjectsFor } from "./sqaCourses";
 
 export type Level =
   | "gcse"
@@ -11,7 +12,10 @@ export type Level =
   | "ib"
   | "ap"
   | "level-2"
-  | "level-3";
+  | "level-3"
+  | "national-5"
+  | "higher"
+  | "advanced-higher";
 
 export type ExamBoard = {
   code: string;
@@ -28,6 +32,9 @@ export const levelLabels: Record<Level, string> = {
   ap: "AP",
   "level-2": "Level 2",
   "level-3": "Level 3",
+  "national-5": "National 5",
+  higher: "Higher",
+  "advanced-higher": "Advanced Higher",
 };
 
 // Exam boards available per level. "Additional Maths" is offered on every
@@ -74,6 +81,9 @@ export const examBoardsByLevel: Record<Level, ExamBoard[]> = {
     { code: "ocr", name: "OCR" },
     { code: "wjec", name: "WJEC" },
   ],
+  "national-5": [sqaBoard],
+  higher: [sqaBoard],
+  "advanced-higher": [sqaBoard],
 };
 
 // Boards confirmed NOT to offer a given subject at a given level — e.g. AQA
@@ -813,6 +823,11 @@ export function examBoardsFor(level: Level, subjectName: string): ExamBoard[] {
   const active = (board: ExamBoard) => !isRetiredQualification(level, slug, board.code);
   if (level === "ib") return ibLevelsFor(subjectName).filter(active);
 
+  // Scottish levels have one board (SQA) for every course on the level.
+  if (isScottishLevel(level)) {
+    return sqaSubjectsFor(level).some(name => slugify(name) === slug) ? [sqaBoard].filter(active) : [];
+  }
+
   // Level 2 / Level 3 are board-baked: each subject is a single specific
   // subject+board combo (e.g. Level 3 Additional Maths is OCR FSMQ only), not
   // a subject offered across the whole level's board list. Resolve the board(s)
@@ -1528,6 +1543,10 @@ function featuredSubjectsForLevel(level: Level): string[] {
       return level2Subjects;
     case "level-3":
       return level3Subjects;
+    case "national-5":
+    case "higher":
+    case "advanced-higher":
+      return sqaSubjectsFor(level);
     case "ap":
       return apSubjects;
     case "ib":
@@ -1569,6 +1588,10 @@ function listedSubjectsForLevel(level: Level): string[] {
       return level2Subjects;
     case "level-3":
       return level3Subjects;
+    case "national-5":
+    case "higher":
+    case "advanced-higher":
+      return sqaSubjectsFor(level);
     case "ap":
       return apSubjects;
     case "ib":
@@ -1608,6 +1631,8 @@ export function resolveSubjectForLevel(
 
 export function slugify(value: string): string {
   return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[()]/g, "")
     .replace(/&/g, "and")

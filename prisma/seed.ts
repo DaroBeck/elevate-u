@@ -4,7 +4,9 @@ import { slugify } from "../src/lib/subjects";
 
 const prisma = new PrismaClient();
 
-const levelKeyToEnum: Record<LevelKey, Level> = {
+// Scottish levels have no database enum value yet (the schema is unchanged),
+// so they are left out of the seed.
+const levelKeyToEnum: Partial<Record<LevelKey, Level>> = {
   gcse: Level.GCSE,
   igcse: Level.IGCSE,
   "o-level": Level.O_LEVEL,
@@ -61,6 +63,7 @@ async function main() {
     { code: string }[],
   ][]) {
     const level = levelKeyToEnum[levelKey];
+    if (!level) continue;
     for (const subjectName of coreSubjects) {
       const subject = subjectsByName.get(subjectName)!;
       for (const board of boards) {

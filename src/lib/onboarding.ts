@@ -13,7 +13,7 @@ import {
 
 import { SUBJECT_CHANGE_COOLDOWN_MS } from "./subjectLimits";
 
-export type TrackId = "gcse-igcse" | "as-a" | "ib" | "ap";
+export type TrackId = "gcse-igcse" | "as-a" | "ib" | "ap" | "scotland";
 
 export type Track = {
   id: TrackId;
@@ -103,6 +103,27 @@ export const TRACKS: Track[] = [
       "AP Microeconomics",
       "AP Macroeconomics",
       "AP United States History",
+    ],
+  },
+  {
+    id: "scotland",
+    label: "National 5, Higher & Advanced Higher",
+    blurb: "Pick up to 10 SQA courses across National 5, Higher and Advanced Higher.",
+    levels: ["national-5", "higher", "advanced-higher"],
+    limit: 10,
+    popular: [
+      "Mathematics",
+      "English",
+      "Biology",
+      "Chemistry",
+      "Physics",
+      "Human Biology",
+      "Applications of Mathematics",
+      "Computing Science",
+      "Geography",
+      "History",
+      "Modern Studies",
+      "Business Management",
     ],
   },
 ];
