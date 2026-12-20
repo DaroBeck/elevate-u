@@ -22,6 +22,10 @@ export const updateCategories: Record<UpdateCategory, { label: string; plural: s
 };
 
 export const siteUpdates: SiteUpdate[] = [
+  { id: "chemistry-banks", date: "2026-12-21", category: "resources",
+    title: "GCSE Chemistry question banks for Edexcel, OCR and WJEC",
+    body: "Chemistry joins Biology: past paper questions sorted by topic for Edexcel, OCR Gateway (A), OCR Twenty First Century (B) and WJEC, as well as AQA. Each question has its mark scheme, and examiner comments where the board publishes them.",
+    tags: ["Chemistry", "Question Bank"], link: { href: "/gcse/chemistry/edexcel/question-bank", label: "Practise Edexcel Chemistry" } },
   { id: "sit-paper-questions", date: "2026-12-21", category: "feature",
     title: "Mark questions as you sit a past paper",
     body: "When you sit a paper, tap a question number to mark it right, unsure or wrong, bookmark it, or send it to your Mistake Bank. Add parts like 3(b) as you go, then send every wrong question to the Mistake Bank in one tap. Bookmarked paper questions show up in Bookmarks with a link straight back to the question.",

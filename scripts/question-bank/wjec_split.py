@@ -90,6 +90,9 @@ def split_paper(path, extra=()):
                     continue
                 if al <= last["a"] and not (al == last["a"] and (rn or cp)):
                     continue
+                # parts run (a), (b), (c)...: a letter out of turn is a graph's "Mass (g)" axis label
+                if al > last["a"] and ord(al) != ord(last["a"] or "`") + 1:
+                    continue
             elif rn:
                 if rn not in NUMERALS or not (0.15 * W < x0 < 0.3 * W) or NUMERALS.index(rn) + 1 <= last["i"]:
                     continue
@@ -273,6 +276,16 @@ def split_scheme(path, tier, combined=None):
             it = (it[0], lined[-1][1], it[2], it[3])
         lined.append(it)
     items = sorted(lined)
+    # join a shared label printed as pieces on one line: "9", "/", "1"
+    side = []
+    for it in items:
+        if side and side[-1][:2] == it[:2] and 0 < it[2] - side[-1][2] < 20 \
+                and re.fullmatch(r"\d{1,2}/?", side[-1][3].strip()) and re.fullmatch(r"/\d{0,2}|\d{1,2}", it[3].strip()) \
+                and (side[-1][3].strip().endswith("/") or it[3].strip().startswith("/")):
+            side[-1] = (it[0], it[1], side[-1][2], side[-1][3].strip() + it[3].strip())
+            continue
+        side.append(it)
+    items = side
     # join a stacked shared label: "9" over "/" over "2"
     joined = []
     for it in items:

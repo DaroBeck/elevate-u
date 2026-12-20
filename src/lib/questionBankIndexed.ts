@@ -15,6 +15,10 @@ import edexcelGcseBiology from "./questionBankData/edexcel-gcse-biology.json";
 import ocrGcseBiologyA from "./questionBankData/ocr-gcse-biology-a.json";
 import ocrGcseBiologyB from "./questionBankData/ocr-gcse-biology-b.json";
 import wjecGcseBiology from "./questionBankData/wjec-gcse-biology.json";
+import edexcelGcseChemistry from "./questionBankData/edexcel-gcse-chemistry.json";
+import ocrGcseChemistryA from "./questionBankData/ocr-gcse-chemistry-a.json";
+import ocrGcseChemistryB from "./questionBankData/ocr-gcse-chemistry-b.json";
+import wjecGcseChemistry from "./questionBankData/wjec-gcse-chemistry.json";
 import edexcelMaths from "./questionBankData/edexcel-maths.json";
 import ocrBiologyA from "./questionBankData/ocr-biology-a.json";
 import ocrMeiFurtherMaths from "./questionBankData/ocr-mei-further-maths.json";
@@ -37,6 +41,10 @@ const indexed: Record<string, IndexedRoute> = {
   ...(ocrGcseBiologyA as unknown as Record<string, IndexedRoute>),
   ...(ocrGcseBiologyB as unknown as Record<string, IndexedRoute>),
   ...(wjecGcseBiology as unknown as Record<string, IndexedRoute>),
+  ...(edexcelGcseChemistry as unknown as Record<string, IndexedRoute>),
+  ...(ocrGcseChemistryA as unknown as Record<string, IndexedRoute>),
+  ...(ocrGcseChemistryB as unknown as Record<string, IndexedRoute>),
+  ...(wjecGcseChemistry as unknown as Record<string, IndexedRoute>),
   ...(edexcelMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiFurtherMaths as unknown as Record<string, IndexedRoute>),
@@ -57,6 +65,9 @@ const boards: Record<string, { board: string; subject: string }> = {
   "biology/ocr-b": { board: "OCR", subject: "Biology B" },
   "biology/wjec": { board: "WJEC", subject: "Biology" },
   "chemistry/edexcel": { board: "Pearson Edexcel", subject: "Chemistry" },
+  "chemistry/ocr-a": { board: "OCR", subject: "Chemistry A" },
+  "chemistry/ocr-b": { board: "OCR", subject: "Chemistry B" },
+  "chemistry/wjec": { board: "WJEC", subject: "Chemistry" },
   "biology/edexcel": { board: "Pearson Edexcel", subject: "Biology" },
   "mathematics/edexcel": { board: "Pearson Edexcel", subject: "Mathematics" },
   "mathematics/ocr-b": { board: "OCR", subject: "Mathematics B (MEI)" },
