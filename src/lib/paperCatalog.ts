@@ -75,6 +75,7 @@ import aqaBiologyLegacySpecial from "./paperArchives/addons/aqa-biology-legacy-s
 import verifiedLegacyDocuments from "./paperArchives/addons/free-exam-papers-legacy-papers.json";
 import pearsonEarlyInternational from "./paperArchives/addons/pearson-gcse-international-legacy.json";
 import pearsonPreReform from "./paperArchives/addons/pearson-gcse-pre-reform-papers.json";
+import pearsonPreReformGceBackfill from "./paperArchives/addons/pearson-gce-2008-publisher-backfill.json";
 import pearsonPreReformBackfill from "./paperArchives/addons/pearson-gcse-pre-reform-publisher-backfill.json";
 import pearsonGcseLegacyMaths from "./paperArchives/addons/pearson-gcse-legacy-maths.json";
 import { mergeVerifiedLegacyDocuments } from "./paperArchives/mergeLegacyDocuments";
@@ -216,7 +217,8 @@ export function getExactPastPapers(
     : earlyPearson ? [...(legacyDocuments ?? []), ...earlyPearson] : legacyDocuments;
   const preReform = (pearsonPreReform as Readonly<Record<string, readonly PastPaper[]>>)[key];
   const preReformBackfill = (pearsonPreReformBackfill as Readonly<Record<string, readonly PastPaper[]>>)[key];
-  const officialLegacy = mergeVerifiedLegacyDocuments(base, [...(verified ?? []), ...(preReform ?? []), ...(preReformBackfill ?? [])]);
+  const preReformGce = (pearsonPreReformGceBackfill as Readonly<Record<string, readonly PastPaper[]>>)[key];
+  const officialLegacy = mergeVerifiedLegacyDocuments(base, [...(verified ?? []), ...(preReform ?? []), ...(preReformBackfill ?? []), ...(preReformGce ?? [])]);
   const fullKey = level === "as-level" && isPearsonModularMathArchive(key) ? `a-level/${subjectSlug}/${boardCode}` : undefined;
   const fullFallback = fullKey ? mergePaperArchives(pastPapers[fullKey], ...supplements.map((catalog) => catalog[fullKey])) : undefined;
   const enrichedArchive = fillVerifiedPaperAttachments(key, addVerifiedTimings(key, addPearsonModularMaths(key, officialLegacy, fullFallback)));

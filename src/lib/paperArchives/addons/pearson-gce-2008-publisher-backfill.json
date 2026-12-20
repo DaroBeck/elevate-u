@@ -1,0 +1,3149 @@
+{
+  "a-level/business/edexcel": [
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6BS03/01",
+      "code": "6BS03/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Business-Studies/2013/Exam-materials/6BS03_01_msc_20150812.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6BS03/01",
+      "code": "6BS03/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS03_01_rms_20130307.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6BS03/01",
+      "code": "6BS03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS03_01_pef_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6BS04/01",
+      "code": "6BS04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS04_01_pef_20120307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS04_01_msc_20120208.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS04_01_que_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6BS03/01",
+      "code": "6BS03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS03_01_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS03_01_rms_20120816.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6BS04/01",
+      "code": "6BS04/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS04_01_rms_20120816.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6BS03/01",
+      "code": "6BS03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS03_01_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS03_01_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS03_01_que_20110610.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6BS03/01",
+      "code": "6BS03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS03_01_pef_20100310.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS03_01_msc_20100208.pdf"
+    }
+  ],
+  "a-level/chemistry/edexcel": [
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 5",
+      "title": "Unit 5 · 6CH05/01",
+      "code": "6CH05/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Chemistry/2013/Exam-materials/6CH05_01_pef_20160817.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 6",
+      "title": "Unit 6 · 6CH06/01",
+      "code": "6CH06/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Chemistry/2013/Exam-materials/6CH06_1A_pef_20150812.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 5",
+      "title": "Unit 5 · 6CH05/01",
+      "code": "6CH05/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH05_01_pef_20130815.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH05_01_msc_20130815.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 6",
+      "title": "Unit 6 · 6CH06/01",
+      "code": "6CH06/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH06_1A_pef_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 5",
+      "title": "Unit 5 · 6CH05/01",
+      "code": "6CH05/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH05_01_pef_20120307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH05_01_msc_20120210.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH05_01_que_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6CH04/01",
+      "code": "6CH04/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH04_01_rms_20120816.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 6",
+      "title": "Unit 6 · 6CH06/01",
+      "code": "6CH06/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH06_1A_pef_20120816.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 5",
+      "title": "Unit 5 · 6CH05/01",
+      "code": "6CH05/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH05_01_rms_20110309.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 6",
+      "title": "Unit 6 · 6CH06/01",
+      "code": "6CH06/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH06_1A_pef_20100818.pdf"
+    }
+  ],
+  "a-level/french/edexcel": [
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6FR04/01",
+      "code": "6FR04/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_rms_20180815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_que_20180620.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6FR03/01",
+      "code": "6FR03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR03_1A_pef_20170816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR03_1A_msc_20170816.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6FR04/01",
+      "code": "6FR04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_pef_20170816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_que_20170623.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6FR03/01",
+      "code": "6FR03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR03_1A_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR03_1A_rms_20160824.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6FR04/01",
+      "code": "6FR04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_rms_20160824.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_que_20160701.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6FR03/01",
+      "code": "6FR03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR03_1A_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR03_1A_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6FR04/01",
+      "code": "6FR04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/French/2013/Exam-materials/6FR04_01_que_20150615.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6FR03/01",
+      "code": "6FR03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR03_1A_pef_20130815.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6FR04/01",
+      "code": "6FR04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_pef_20130815.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_msc_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_que_20130614.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6FR03/01",
+      "code": "6FR03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR03_1A_pef_20120816.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6FR04/01",
+      "code": "6FR04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_que_20120619.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6FR03/01",
+      "code": "6FR03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR03_1A_pef_20110817.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6FR04/01",
+      "code": "6FR04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_que_20110617.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6FR03/01",
+      "code": "6FR03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR03_1A_pef_20100818.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6FR04/01",
+      "code": "6FR04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_msc_20100713.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Exam%20materials/6FR04_01_que_20100624.pdf"
+    }
+  ],
+  "a-level/geography/edexcel": [
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GE03/01",
+      "code": "6GE03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Geography/2013/Exam-materials/6GE03_01_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Geography/2013/Exam-materials/6GE03_01_rms_20160817.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GE04/01",
+      "code": "6GE04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Geography/2013/Exam-materials/6GE04_01_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Geography/2013/Exam-materials/6GE04_01_rms_20160817.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GE03/01",
+      "code": "6GE03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE03_01_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE03_01_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE03_1301.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GE04/01",
+      "code": "6GE04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE04_01_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE04_01_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE04_1301.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GE04/01",
+      "code": "6GE04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE04_01_pef_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GE04/01",
+      "code": "6GE04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE04_01_pef_20120307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE04_01_msc_20120307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE04_01_que_20120307.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GE03/01",
+      "code": "6GE03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/Geography%206GE03_FINAL.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GE04/01",
+      "code": "6GE04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/Geography%206GE04_FINAL.pdf"
+    }
+  ],
+  "a-level/german/edexcel": [
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GN04/01",
+      "code": "6GN04/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_rms_20180815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_que_20180606.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GN03/01",
+      "code": "6GN03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN03_1A_pef_20170816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN03_1A_msc_20170816.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GN04/01",
+      "code": "6GN04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_pef_20170816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_msc_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_que_20170617.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GN03/01",
+      "code": "6GN03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN03_1A_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN03_1A_rms_20160824.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GN04/01",
+      "code": "6GN04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_rms_20160824.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_que_20160701.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GN03/01",
+      "code": "6GN03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN03_1A_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN03_1A_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GN04/01",
+      "code": "6GN04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/German/2013/Exam-materials/6GN04_01_msc_20150812.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GN03/01",
+      "code": "6GN03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN03_1A_pef_20130815.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GN04/01",
+      "code": "6GN04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_pef_20130815.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_msc_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_que_20130607.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GN03/01",
+      "code": "6GN03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN03_1A_pef_20120816.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GN04/01",
+      "code": "6GN04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_msc_20120816.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GN03/01",
+      "code": "6GN03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN03_1A_pef_20110817.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GN04/01",
+      "code": "6GN04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_que_20110624.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6GN03/01",
+      "code": "6GN03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN03_1A_pef_20100818.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6GN04/01",
+      "code": "6GN04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_msc_20100716.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/Exam%20materials/6GN04_01_que_20100623.pdf"
+    }
+  ],
+  "a-level/history/edexcel": [
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/A option",
+      "code": "6HI03/A",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_A_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_A_que_20170610.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/B option",
+      "code": "6HI03/B",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_B_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_B_que_20170610.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/C option",
+      "code": "6HI03/C",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_C_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_C_que_20170610.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/D option",
+      "code": "6HI03/D",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_D_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_D_que_20170610.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/E option",
+      "code": "6HI03/E",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_E_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_E_que_20170610.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/A option",
+      "code": "6HI03/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_A_pef_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_A_que_20160610.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/B option",
+      "code": "6HI03/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_B_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_B_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_B_que_20160610.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/C option",
+      "code": "6HI03/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_C_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_C_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_C_que_20160610.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/D option",
+      "code": "6HI03/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_D_pef_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_D_que_20160610.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/E option",
+      "code": "6HI03/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_E_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_E_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_E_que_20160610.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/A option",
+      "code": "6HI03/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_A_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_A_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_A_que_20150608.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/B option",
+      "code": "6HI03/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_B_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_B_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_B_que_20150608.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/C option",
+      "code": "6HI03/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_C_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_C_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_C_que_20150608.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/D option",
+      "code": "6HI03/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_D_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_D_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_D_que_20150608.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/E option",
+      "code": "6HI03/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_E_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_E_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI03_E_que_20150608.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/A option",
+      "code": "6HI03/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_que_20130603.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/B option",
+      "code": "6HI03/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_que_20130603.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/C option",
+      "code": "6HI03/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_que_20130603.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/D option",
+      "code": "6HI03/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_que_20130603.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/E option",
+      "code": "6HI03/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_que_20130603.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/A option",
+      "code": "6HI03/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_que_20120612.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/B option",
+      "code": "6HI03/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_que_20120612.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/C option",
+      "code": "6HI03/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_que_20120612.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/D option",
+      "code": "6HI03/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_que_20120612.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/E option",
+      "code": "6HI03/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_que_20120612.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6HI04/01",
+      "code": "6HI04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI04_01_pef_20110309.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/A option",
+      "code": "6HI03/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_que_20110610.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/B option",
+      "code": "6HI03/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_que_20110610.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/C option",
+      "code": "6HI03/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_que_20110610.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/D option",
+      "code": "6HI03/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_que_20110610.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/E option",
+      "code": "6HI03/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_que_20110610.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/A option",
+      "code": "6HI03/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_A_que_20100616.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/B option",
+      "code": "6HI03/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_B_que_20100616.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/C option",
+      "code": "6HI03/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_C_que_20100616.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/D option",
+      "code": "6HI03/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_D_que_20100616.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6HI03/E option",
+      "code": "6HI03/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI03_E_que_20100616.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6HI04/01",
+      "code": "6HI04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI04_01_pef_20100818.pdf"
+    }
+  ],
+  "a-level/physics/edexcel": [
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PH04/01",
+      "code": "6PH04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2013/Exam-materials/6PH04_01_pef_20160817.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PH04/01",
+      "code": "6PH04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2013/Exam-materials/6PH04_01_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2013/Exam-materials/6PH04_01_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 5",
+      "title": "Unit 5 · 6PH05/01",
+      "code": "6PH05/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2013/Exam-materials/6PH05_01_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2013/Exam-materials/6PH05_01_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 6",
+      "title": "Unit 6 · 6PH06/01",
+      "code": "6PH06/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2013/Exam-materials/6PH06_1A_pef_20150812.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PH04/01",
+      "code": "6PH04/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH04_01_rms_20130307.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 6",
+      "title": "Unit 6 · 6PH06/01",
+      "code": "6PH06/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH06_1A_pef_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PH04/01",
+      "code": "6PH04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH04_01_pef_20120307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH04_01_msc_20120208.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PH04/01",
+      "code": "6PH04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH04_01_pef_20120816.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 6",
+      "title": "Unit 6 · 6PH06/01",
+      "code": "6PH06/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH06_1A_pef_20120816.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PH04/01",
+      "code": "6PH04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH04_01_pef_20110309.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PH04/01",
+      "code": "6PH04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH04_01_pef_20110817.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 5",
+      "title": "Unit 5 · 6PH05/01",
+      "code": "6PH05/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH05_01_rms_20110817.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 6",
+      "title": "Unit 6 · 6PH06/01",
+      "code": "6PH06/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH06_1A_pef_20110817.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 6",
+      "title": "Unit 6 · 6PH06/01",
+      "code": "6PH06/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH06_1A_pef_20100818.pdf"
+    }
+  ],
+  "a-level/psychology/edexcel": [
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PS03/01",
+      "code": "6PS03/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Psychology/2013/Exam-materials/6PS03_01_msc_20170816.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PS04/01",
+      "code": "6PS04/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Psychology/2013/Exam-materials/6PS04_01_msc_20170816.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PS03/01",
+      "code": "6PS03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Psychology/2013/Exam-materials/6PS03_01_pef_20160817.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PS04/01",
+      "code": "6PS04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Psychology/2013/Exam-materials/6PS04_01_pef_20160817.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PS03/01",
+      "code": "6PS03/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS03_01_rms_20130307.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PS03/01",
+      "code": "6PS03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS03_01_pef_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PS03/01",
+      "code": "6PS03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS03_01_pef_20120816.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6PS04/01",
+      "code": "6PS04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS04_01_pef_20110824.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PS03/01",
+      "code": "6PS03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS03_01_pef_20100818.pdf"
+    }
+  ],
+  "a-level/spanish/edexcel": [
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6SP04/01",
+      "code": "6SP04/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_rms_20180815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_que_20180612.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6SP03/01",
+      "code": "6SP03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP03_1A_pef_20170816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP03_1A_msc_20170816.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6SP04/01",
+      "code": "6SP04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_pef_20170816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_msc_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_que_20170627.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6SP03/01",
+      "code": "6SP03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP03_1A_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP03_1A_rms_20160824.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6SP04/01",
+      "code": "6SP04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_pef_20160817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_rms_20160824.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_que_20160620.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6SP03/01",
+      "code": "6SP03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP03_1A_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP03_1A_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6SP04/01",
+      "code": "6SP04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Spanish/2013/Exam-materials/6SP04_01_que_20150610.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6SP03/01",
+      "code": "6SP03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP03_1A_pef_20130815.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6SP04/01",
+      "code": "6SP04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_pef_20130815.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_msc_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_que_20130604.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6SP03/01",
+      "code": "6SP03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP03_1A_pef_20120816.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6SP04/01",
+      "code": "6SP04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_que_20120612.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6SP03/01",
+      "code": "6SP03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP03_1A_pef_20110817.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6SP04/01",
+      "code": "6SP04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_que_20110623.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6SP03/01",
+      "code": "6SP03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP03_1A_pef_20100818.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 4",
+      "title": "Unit 4 · 6SP04/01",
+      "code": "6SP04/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_msc_20100705.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/Exam%20materials/6SP04_01_que_20100625.pdf"
+    }
+  ],
+  "as-level/business/edexcel": [
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6BS01/01",
+      "code": "6BS01/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS01_01_msc_20130307.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6BS02/01",
+      "code": "6BS02/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS02_01_rms_20130307.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6BS01/01",
+      "code": "6BS01/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS01_01_msc_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6BS01/01",
+      "code": "6BS01/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS01_01_msc_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6BS02/01",
+      "code": "6BS02/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS02_01_msc_20120307.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6BS01/01",
+      "code": "6BS01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Exam%20materials/6BS01_01_pef_20110817.pdf"
+    }
+  ],
+  "as-level/chemistry/edexcel": [
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6CH03/01",
+      "code": "6CH03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Chemistry/2013/Exam-materials/6CH03_1A_pef_20150812.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6CH01/01",
+      "code": "6CH01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH01_01_pef_20130307.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6CH02/01",
+      "code": "6CH02/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH02_01_pef_20130307.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6CH01/01",
+      "code": "6CH01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH01_01_pef_20130815.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6CH03/01",
+      "code": "6CH03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH03_1A_pef_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6CH02/01",
+      "code": "6CH02/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH02_01_pef_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6CH01/01",
+      "code": "6CH01/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH01_01_rms_20120816.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6CH02/01",
+      "code": "6CH02/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH02_01_pef_20120816.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6CH03/01",
+      "code": "6CH03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Exam%20materials/6CH03_1A_pef_20100818.pdf"
+    }
+  ],
+  "as-level/geography/edexcel": [
+    {
+      "year": 2018,
+      "session": "June 2018",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6GE01/01",
+      "code": "6GE01/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Geography/2013/Exam-materials/6GE01_01_rms_20180815.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6GE01/01",
+      "code": "6GE01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Geography/2013/Exam-materials/6GE01_01_pef_20170816.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6GE01/01",
+      "code": "6GE01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Geography/2013/Exam-materials/6GE01_01_pef_20150812.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6GE02/01",
+      "code": "6GE02/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE02_01_msc_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6GE02/01",
+      "code": "6GE02/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE02_01_rms_20120816.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6GE01/01",
+      "code": "6GE01/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE01_01_rms_20110309.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6GE01/01",
+      "code": "6GE01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE01_01_pef_20110817.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6GE01/01",
+      "code": "6GE01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/Geography%206GE01_FINAL.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE01_01_msc_20100219.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6GE02/01",
+      "code": "6GE02/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/Geography%206GE02_FINAL.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6GE02/01",
+      "code": "6GE02/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/3673%20Geography%206GE02%2001_FINAL.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6GE02/01",
+      "code": "6GE02/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE02_01_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Exam%20materials/6GE02_01_que_20090119.pdf"
+    }
+  ],
+  "as-level/history/edexcel": [
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_A_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_A_que_20170518.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_B_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_B_que_20170518.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_C_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_C_que_20170518.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_D_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_D_que_20170518.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_E_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_E_que_20170518.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_F_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_F_que_20170518.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_A_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_A_que_20170710.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_B_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_B_que_20170710.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_C_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_C_que_20170710.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_D_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_D_que_20170710.pdf"
+    },
+    {
+      "year": 2017,
+      "session": "June 2017",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_E_rms_20170816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_E_que_20170710.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_A_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_A_que_20160518.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_B_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_B_que_20160518.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_C_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_C_que_20160518.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_D_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_D_que_20160518.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_E_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_E_que_20160518.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_F_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_F_que_20160518.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_A_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_A_que_20160525.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_B_que_20160525.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_C_que_20160525.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_D_que_20160525.pdf"
+    },
+    {
+      "year": 2016,
+      "session": "June 2016",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_E_rms_20160817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_E_que_20160525.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_A_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_A_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_B_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_B_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_C_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_C_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_D_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_D_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_E_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_E_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_F_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI01_F_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_A_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_A_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_A_que_20150520.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_B_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_B_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_B_que_20150520.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_C_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_C_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_C_que_20150520.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_D_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_D_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_D_que_20150520.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_E_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_E_msc_20150812.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A-Level/History/2013/Exam-materials/6HI02_E_que_20150520.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_que_20130116.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_que_20130116.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_que_20130116.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_que_20130116.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20130116.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20130116.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20130122.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20130122.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_que_20130122.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_que_20130122.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_rms_20130307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_que_20130122.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_que_20130514.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_que_20130514.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_que_20130514.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_que_20130514.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20130514.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20130514.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20130522.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20130522.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_que_20130522.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_que_20130522.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_pef_20130815.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_que_20130522.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_pef_20120307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_pef_20120307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_que_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_pef_20120307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_que_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_pef_20120307.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_que_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_que_20120515.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_que_20120515.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_que_20120515.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_que_20120515.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20120515.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20120515.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20120522.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20120522.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_que_20120522.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_que_20120522.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_pef_20120816.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_rms_20120816.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_que_20120522.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_pef_20110309.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_rms_20110309.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_que_20110113.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_pef_20110309.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_rms_20110309.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_que_20110113.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_pef_20110309.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_rms_20110309.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_que_20110113.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_pef_20110309.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_rms_20110309.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_que_20110113.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_pef_20110309.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_rms_20110309.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20110113.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_pef_20110309.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_rms_20110309.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20110113.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_pef_20110309.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_rms_20110309.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20110121.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_pef_20110309.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_rms_20110309.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20110121.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "January 2011",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_pef_20110309.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_que_20110517.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_que_20110517.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_que_20110517.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_que_20110517.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20110517.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20110517.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20110519.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20110519.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_que_20110519.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_que_20110519.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_pef_20110817.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_rms_20110817.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_que_20110519.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_msc_20100217.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_que_20100114.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/History%206HI01%20B%20v4.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_que_20100114.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/History%206HI01%20C_FINAL.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_que_20100114.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/History%206HI01%20D%20V4.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_que_20100114.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20100114.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20100114.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/History%206HI02%20A%20v3.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20100120.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/History%206HI02%20B%20v3.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20100120.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/History%206HI02%20C%20v3.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_msc_20100217.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_que_20100120.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/History%206HI02%20D%20v3.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_que_20100120.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/History%206HI02%20E%20v3.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_que_20100120.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_que_20100526.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_que_20100526.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_que_20100526.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_que_20100526.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20100526.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20100526.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20100610.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20100610.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_que_20100610.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_que_20100610.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_pef_20100818.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_msc_20100715.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_que_20100610.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_que_20090113.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_que_20090113.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_que_20090113.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_que_20090113.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20090113.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20090113.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20090116.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20090116.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_que_20090116.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_que_20090116.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_rms_20090312.pdf",
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_que_20090116.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/A option",
+      "code": "6HI01/A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_A_que_20090602.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/B option",
+      "code": "6HI01/B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_B_que_20090602.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/C option",
+      "code": "6HI01/C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_C_que_20090602.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/D option",
+      "code": "6HI01/D",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_D_que_20090602.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/E option",
+      "code": "6HI01/E",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_E_que_20090602.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6HI01/F option",
+      "code": "6HI01/F",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI01_F_que_20090602.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/A option",
+      "code": "6HI02/A",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_A_que_20090608.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/B option",
+      "code": "6HI02/B",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_B_que_20090608.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/C option",
+      "code": "6HI02/C",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_C_que_20090608.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/D option",
+      "code": "6HI02/D",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_D_que_20090608.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6HI02/E option",
+      "code": "6HI02/E",
+      "legacy": true,
+      "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/Exam%20materials/6HI02_E_que_20090608.pdf"
+    }
+  ],
+  "as-level/physics/edexcel": [
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6PH01/01",
+      "code": "6PH01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2013/Exam-materials/6PH01_01_pef_20150812.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2013/Exam-materials/6PH01_01_msc_20150812.pdf"
+    },
+    {
+      "year": 2015,
+      "session": "June 2015",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PH03/01",
+      "code": "6PH03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2013/Exam-materials/6PH03_1A_pef_20150812.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6PH01/01",
+      "code": "6PH01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH01_01_pef_20130307.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH01_01_rms_20130307.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "January 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6PH02/01",
+      "code": "6PH02/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH02_01_pef_20130307.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6PH02/01",
+      "code": "6PH02/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH02_01_pef_20130815.pdf"
+    },
+    {
+      "year": 2013,
+      "session": "June 2013",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PH03/01",
+      "code": "6PH03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH03_1A_pef_20130815.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6PH01/01",
+      "code": "6PH01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH01_01_pef_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "January 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6PH02/01",
+      "code": "6PH02/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH02_01_pef_20120307.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6PH02/01",
+      "code": "6PH02/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH02_01_rms_20120816.pdf"
+    },
+    {
+      "year": 2012,
+      "session": "June 2012",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PH03/01",
+      "code": "6PH03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH03_1A_pef_20120816.pdf"
+    },
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PH03/01",
+      "code": "6PH03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH03_1A_pef_20110817.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6PH01/01",
+      "code": "6PH01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH01_01_pef_20100310.pdf",
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH01_01_msc_20100219.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 3",
+      "title": "Unit 3 · 6PH03/01",
+      "code": "6PH03/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH03_1A_pef_20100818.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6PH01/01",
+      "code": "6PH01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Exam%20materials/6PH01_6PH02_GCE%20Physics_rep_20090312_US020961.pdf"
+    }
+  ],
+  "as-level/psychology/edexcel": [
+    {
+      "year": 2011,
+      "session": "June 2011",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6PS01/01",
+      "code": "6PS01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS01_01_pef_20110817.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "January 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6PS01/01",
+      "code": "6PS01/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS01_01_msc_20100219.pdf"
+    },
+    {
+      "year": 2010,
+      "session": "June 2010",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6PS01/01",
+      "code": "6PS01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS01_01_pef_20100818.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "January 2009",
+      "group": "Unit 1",
+      "title": "Unit 1 · 6PS01/01",
+      "code": "6PS01/01",
+      "legacy": true,
+      "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS01_GCE%20Psychology_rep_20090312_US020975.pdf"
+    },
+    {
+      "year": 2009,
+      "session": "June 2009",
+      "group": "Unit 2",
+      "title": "Unit 2 · 6PS02/01",
+      "code": "6PS02/01",
+      "legacy": true,
+      "markScheme": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/Exam%20materials/6PS02_01_rms_20090819.pdf"
+    }
+  ]
+}

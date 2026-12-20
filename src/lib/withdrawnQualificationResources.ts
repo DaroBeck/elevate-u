@@ -1,3 +1,4 @@
+import wjecArchiveDec20 from "./paperArchives/addons/verified-wjec-legacy-0410-20261220.json";
 import ocrEarlyGceDec20 from "./paperArchives/addons/verified-ocr-early-gce-20261220.json";
 import ocrWithdrawnDec20 from "./paperArchives/addons/verified-ocr-withdrawn-dec20.json";
 import preUJune2012 from "./paperArchives/addons/verified-cambridge-pre-u-2012-20261220.json";
@@ -94,6 +95,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(scottishModernAdditions[key] ?? []),
     ...((ocrWithdrawnDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrEarlyGceDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((wjecArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacyFollowup as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnSpecimens as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? [])];
