@@ -13,6 +13,7 @@ import { paperDocuments, paperReportLabel } from "@/lib/resourceInbox";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { FinishedPaperReview } from "@/components/study/FinishedPaperReview";
 import { PaperMistakeDialog } from "@/components/study/PaperMistakeDialog";
+import { PaperQuestionTracker } from "./PaperQuestionTracker";
 import type { MistakeSource } from "@/components/study/MistakeBank";
 import { saveHubActivity } from "@/components/hub/hubActivityStorage";
 import { dismissPlannedFinish, finishPlannedStudy, markFinishedBlockDone, type PlannedResult } from "@/components/hub/plannedStudyStorage";
@@ -404,6 +405,16 @@ export function TimedPaperSession({
     };
   }
 
+  const trackerSource = subject ? reviewSourceFor(subject.path) : undefined;
+  const trackerPaper = { title: [paper.title, paper.session, paper.code].filter(Boolean).join(" · "), subject: trackerSource?.subject ?? "", href: trackerSource?.href, paperUrl: paper.questionPaper };
+
+  function reviewSourceFor(path: string) {
+    return {
+      subject: subject ? [subject.level, subject.name, subject.board].filter(Boolean).join(" · ") : "",
+      href: cleanPaperHref(path, paperKey),
+    };
+  }
+
   function openMistake() {
     setSavedMistake(false);
     setMistake(reviewSource());
@@ -553,8 +564,10 @@ export function TimedPaperSession({
               )}
             </section>
 
+            {subject && <PaperQuestionTracker id={standardKey} paper={trackerPaper} />}
+
             <div className="grid gap-2">
-              {subject && !complete && <button type="button" onClick={openMistake} className={resourceClass + " text-left"}>
+              {!subject && !complete && <button type="button" onClick={openMistake} className={resourceClass + " text-left"}>
                 <NotebookPen className="size-4 shrink-0 text-accent" aria-hidden="true" />Add to Mistake Bank
               </button>}
               {savedMistake && <p className="px-1 text-xs font-medium text-accent" role="status">Saved to Mistake Bank.</p>}
