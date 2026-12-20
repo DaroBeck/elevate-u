@@ -40,6 +40,7 @@ import {
   legacyRelationText,
   pastPaperKey,
   type LegacySpec,
+  legacyErasFor,
   type PastPaper,
   type SubjectPastPapers,
 } from "@/lib/pastPapers";
@@ -101,6 +102,8 @@ export function PastPapersView({
   const [legacy, setLegacy] = useState(defaultLegacy);
   // "" = every old specification; otherwise a LegacySpec id.
   const [legacySpec, setLegacySpec] = useState("");
+  // "" = the newest legacy era; otherwise an era id from legacyErasFor.
+  const [legacyEra, setLegacyEra] = useState("");
   const [legacyPeriod, setLegacyPeriod] = useState<FsmqLegacyPeriod>(defaultFsmqLegacyPeriod);
   const datedFsmq = usesFsmqLegacyPeriods(storageKey);
   const selectedPeriod = datedFsmq && legacy ? legacyPeriod : undefined;
@@ -446,8 +449,11 @@ export function PastPapersView({
   const hasModified = periodPapers.some((p) => p.modified && (!pilot || Boolean(p.legacy) === legacy));
   const scoped = periodPapers.filter((p) => Boolean(p.modified) === showModified);
   const currentPapers = scoped.filter((p) => !p.legacy);
-  const legacySpecs = (data?.legacySpecs ?? []).filter(spec => scoped.some(p => p.legacy && p.legacySpec === spec.id));
-  const legacyPapers = scoped.filter((p) => p.legacy && (!legacySpec || p.legacySpec === legacySpec));
+  const eras = datedFsmq ? [] : legacyErasFor(data?.legacySpecs ?? [], scoped.filter(p => p.legacy));
+  const activeEra = eras.find(era => era.id === legacyEra) ?? eras[0];
+  const inEra = (p: PastPaper) => !activeEra || activeEra.matches(p);
+  const legacySpecs = (data?.legacySpecs ?? []).filter(spec => scoped.some(p => p.legacy && inEra(p) && p.legacySpec === spec.id));
+  const legacyPapers = scoped.filter((p) => p.legacy && inEra(p) && (!legacySpec || p.legacySpec === legacySpec));
   const canFilterRoute = Boolean(routeCodes && currentPapers.some(p=>paperMatchesExamRoute(p,routePath,routeCodes)));
   const currentRouteScope = routeOnly && routeCodes && canFilterRoute
     ? currentPapers.filter(p=>paperMatchesExamRoute(p,routePath,routeCodes)) : currentPapers;
@@ -547,8 +553,10 @@ export function PastPapersView({
 
   if (pilot) {
     const hasFilters = filters.query || filters.group || filters.year || filters.variant || filters.order !== "newest" || filters.qualification || hideCompleted;
-    const setSpecification = (isLegacy: boolean, period: FsmqLegacyPeriod = defaultFsmqLegacyPeriod) => {
+    const setSpecification = (isLegacy: boolean, period: FsmqLegacyPeriod = defaultFsmqLegacyPeriod, era = "") => {
       setLegacy(isLegacy);
+      setLegacyEra(era);
+      setLegacySpec("");
       setLegacyPeriod(period);
       setShowModified(false);
       setFilters(defaultFilters);
@@ -663,7 +671,9 @@ export function PastPapersView({
               {(!datedFsmq || !defaultLegacy) && <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>{specificationLabels?.current ?? "Current spec"}</ToggleButton>}
               {datedFsmq ? fsmqLegacyPeriods.map(period => <ToggleButton key={period.id} quiet active={selectedPeriod === period.id}
                 onClick={() => setSpecification(true, period.id)}>{period.label}</ToggleButton>)
-                : <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>{specificationLabels?.legacy ?? "Legacy"}</ToggleButton>}
+                : eras.length > 1 ? eras.map(era => <ToggleButton key={era.id} quiet active={legacy && activeEra?.id === era.id}
+                  onClick={() => setSpecification(true, defaultFsmqLegacyPeriod, era.id)}>{era.label}</ToggleButton>)
+                : <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>{eras[0]?.label ?? specificationLabels?.legacy ?? "Legacy"}</ToggleButton>}
             </div>
             {familyProfile && (
               <div aria-label={familyProfile.kind === "edexcel" ? "Course format" : "Grading scale"} role="group" className={quietToggleGroup}>

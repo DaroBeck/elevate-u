@@ -199,6 +199,8 @@ type Props = {
   subjectPath: string;
   questionRefs?: BankQuestionRef[];
   questionStyles: ReturnType<typeof buildBankQuestionStyles>;
+  /** Legacy eras of this course's past-paper archive, newest first. */
+  legacyEras?: { id: string; label: string }[];
 };
 
 // Topic ids above each specification code, for counting questions per chip.
@@ -230,7 +232,7 @@ function countBy(rows: BankQuestionRef[], key: (q: BankQuestionRef) => readonly 
   return out;
 }
 
-export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionRefs = [], questionStyles }: Props) {
+export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionRefs = [], questionStyles, legacyEras = [] }: Props) {
   const aLevel = level === "a-level";
   const [examLevel, setExamLevel] = useState("all");
   const [schoolYear, setSchoolYear] = useState("all");
@@ -506,7 +508,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           {knownSkills.filter(sk => sk.id === "calculation").map(skillRule)}
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Segments label="Specification" items={[{id:"current",label:"Current specification"},{id:"legacy",label:"Legacy practice"}]} value={specEra} change={setSpecEra} />
+          <Segments label="Specification" items={[{id:"current",label:"Current specification"},...legacyEras]} value={specEra} change={setSpecEra} />
           <div role="group" aria-label="Difficulty" className="flex flex-wrap items-center gap-2">
             <span className={fieldLabel} title={indexed ? "Estimated from marks, question type and skills" : undefined}>Difficulty</span>
             <div className="flex flex-wrap gap-1.5">

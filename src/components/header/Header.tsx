@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { headerLevelMenus } from "@/lib/navigation";
 import { AuthControls } from "./AuthControls";
@@ -58,6 +59,9 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
           <NavDropdown label="OTHER">
             <OtherDropdownContent />
           </NavDropdown>
+          <Link href="/tuition" className="flex items-center rounded-md px-1.5 xl:px-2 py-2 text-sm font-semibold tracking-wide text-foreground/90 hover:text-accent transition-colors whitespace-nowrap">
+            TUITION
+          </Link>
         </nav>
 
         {/* Below xl the search box doesn't fit beside the levels; it moves into the menu (DesktopSecondaryMenu). */}

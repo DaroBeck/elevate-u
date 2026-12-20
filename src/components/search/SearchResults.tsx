@@ -36,6 +36,9 @@ const SEARCHABLE_LEVELS: Level[] = [
   "a-level",
   "ib",
   "ap",
+  "national-5",
+  "higher",
+  "advanced-higher",
 ];
 
 // Every subject at every level, plus the fixed Level 2/3 entries (whose
@@ -93,7 +96,7 @@ export function SearchResults({ initialQuery }: { initialQuery: string }) {
     if (!q) return [];
     return searchIndex
       .filter((entry) =>
-        `${levelLabels[entry.level]} ${entry.label}`.toLowerCase().includes(q),
+        `${levelLabels[entry.level]} ${entry.label} ${subjectDisplayLabel(entry.level, entry.subject)}`.toLowerCase().includes(q),
       )
       .slice(0, MAX_RESULTS);
   }, [query]);

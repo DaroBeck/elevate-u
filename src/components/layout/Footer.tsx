@@ -3,7 +3,7 @@ import { BrandMark } from "@/components/header/Logo";
 import { levelNav, secondaryMenu } from "@/lib/navigation";
 
 const companyLinks = secondaryMenu.filter((item) =>
-  ["/about", "/contact", "/faq", "/support", "/suggestions", "/news"].includes(
+  ["/about", "/contact", "/faq", "/support", "/suggestions", "/updates"].includes(
     item.href,
   ),
 );

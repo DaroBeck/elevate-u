@@ -111,7 +111,8 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
   const codes = new Set([...index].filter(([,entry])=>[...entry.leaves].some(id=>filters.topicIds.has(id))).map(([code])=>code));
   const words = searchTerms(filters.search);
   return rows.filter(q => {
-    if (filters.era === "legacy") return false;
+    // Only current-specification questions are indexed so far.
+    if (filters.era && filters.era !== "current") return false;
     if (filters.examLevel && filters.examLevel !== "all" && q.qualLevel !== filters.examLevel) return false;
     if (filters.tier !== "all" && q.tier !== filters.tier) return false;
     if (filters.paper !== "all" && q.paperId !== filters.paper) return false;

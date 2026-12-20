@@ -46,9 +46,9 @@ function CanopyLanding() {
       <div className="relative z-10 max-w-lg">
         <h2 id="canopy-title" className="text-3xl font-bold tracking-tight sm:text-4xl">Canopy</h2>
         <p className="mt-2 text-sm leading-relaxed text-secondary">Study with friends, even when you’re working on different subjects.</p>
-        <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[var(--surface-border-strong)] px-3 py-1.5 text-xs font-semibold">
-          <LockKeyhole className="size-3.5" aria-hidden="true" /> Shared rooms aren’t open here yet
-        </p>
+        <Link href="/sign-up" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--surface-border-strong)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--surface-strong)]">
+          <LockKeyhole className="size-3.5" aria-hidden="true" /> Create a free account to open a shared room
+        </Link>
       </div>
       <Trees className="absolute bottom-3 right-3 size-20 text-emerald-400 opacity-20 sm:size-28" aria-hidden="true" />
     </header>

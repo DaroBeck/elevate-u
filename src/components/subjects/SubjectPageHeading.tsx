@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { CourseResourceLink } from "./CourseResourceLink";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, GraduationCap } from "lucide-react";
 
 export function SubjectPageHeading({ levelHref, levelLabel, courseHref, courseName, title, description, children, context, resource = false }: {
   levelHref: string;
@@ -35,6 +35,10 @@ export function SubjectPageHeading({ levelHref, levelLabel, courseHref, courseNa
       <div className="relative mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
         {isResource && <p className="min-w-0 break-words text-sm font-semibold text-foreground sm:text-base">{courseName}</p>}
         {children}
+        <Link href={`/tuition?course=${encodeURIComponent(courseHref)}`} prefetch={false}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--surface-border)] px-3 text-xs font-semibold text-foreground hover:border-accent hover:text-accent">
+          <GraduationCap className="size-3.5 text-cap" aria-hidden="true" />Book tuition for this subject
+        </Link>
       </div>
       {context}
       {description && <p className="mt-2 text-sm text-secondary">{description}</p>}

@@ -6,7 +6,7 @@ import { Canopy } from "../src/components/canopy/Canopy";
 test("the public Canopy landing is useful without exposing room controls", () => {
   const html = renderToStaticMarkup(<Canopy available={false} subjects={[]} />);
   assert.match(html, /<h2[^>]+id="canopy-title"[^>]*>Canopy<\/h2>/);
-  assert.match(html, /Shared rooms aren’t open here yet/);
+  assert.match(html, /Create a free account to open a shared room/);
   assert.match(html, /href="\/hub#focus-sprint"/);
   assert.match(html, /href="\/hub\?view=garden"/);
   assert.doesNotMatch(html, /<button|<input|Create private group|your invite link/i);
