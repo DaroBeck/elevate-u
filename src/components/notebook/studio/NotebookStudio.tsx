@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BookPlus, CalendarDays, ChevronDown, ChevronRight, Copy, Eraser, Hand, FilePlus2, Hash, Highlighter, Lasso, Link2, Maximize2, Menu,
+  BookPlus, CalendarDays, LayoutTemplate, Printer, ChevronDown, ChevronRight, Copy, Eraser, Hand, FilePlus2, Hash, Highlighter, Lasso, Link2, Maximize2, Menu,
   Minimize2, PanelRight, PenLine, Plus, Redo2, RotateCcw, Search, Settings2, Sparkles, Star, Trash2, Type, Undo2, X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -12,6 +12,7 @@ import {
   trashNotebookNote, updateNotebookNote, type NotebookNote, type NotebookState,
 } from "@/lib/notebook";
 import { addNotebookExample } from "@/lib/notebookExample";
+import { notebookTemplates, type NotebookTemplate } from "@/lib/notebookTemplates";
 import { getOrCreateNotebookDay, localNotebookDay } from "@/lib/notebookDaily";
 import { handwritingPage, highlighterColours, penColours, type HandwritingStroke, type HighlighterColour, type PenColour } from "@/lib/notebookHandwriting";
 import { NotebookEditor } from "../NotebookEditor";
@@ -140,6 +141,21 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
     if (!target) return;
     act(s => parent ? createNotebookSubpage(s, parent, "Untitled page") : createNotebookNote(s, target.id, "Untitled page"), id => { open(id); setView("pages"); requestAnimationFrame(() => document.getElementById("studio-title")?.focus()); });
   };
+  const fromTemplate = (template: NotebookTemplate) => {
+    const target = section ?? state.sections[0];
+    if (!target) return;
+    act(s => {
+      const made = createNotebookNote(s, target.id, template.title);
+      return made.id ? { state: updateNotebookNote(made.state, made.id, { content: template.content() }), id: made.id } : made;
+    }, id => { open(id); setView("pages"); });
+  };
+  const printPage = () => {
+    const root = document.documentElement;
+    root.classList.add("nb-printing");
+    const done = () => { root.classList.remove("nb-printing"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
+  };
   const outline = note ? headings(note.content) : [];
   const backlinks = note ? notebookBacklinks(state, note.id) : [];
   const outgoing = note ? notebookNoteLinks(state, note.id) : [];
@@ -157,6 +173,13 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
         <button type="button" onClick={() => act(s => { const r = getOrCreateNotebookDay(s, localNotebookDay(new Date())); return { state: r.state, id: r.id }; }, open)}
           className="flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-[var(--surface-border)] text-xs font-semibold hover:bg-[var(--surface-strong)]"><CalendarDays className="size-3.5" aria-hidden="true" />Today</button>
       </div>
+      <details className="nb-templates group rounded-lg border border-[var(--surface-border)] text-xs">
+        <summary className="flex min-h-9 cursor-pointer list-none items-center gap-1.5 px-3 font-semibold"><LayoutTemplate className="size-3.5" aria-hidden="true" />New page from a template<ChevronDown className="ml-auto size-3.5 transition group-open:rotate-180" aria-hidden="true" /></summary>
+        <ul className="space-y-0.5 px-1 pb-1">{notebookTemplates.map(t => <li key={t.id}>
+          <button type="button" onClick={e => { fromTemplate(t); e.currentTarget.closest("details")?.removeAttribute("open"); }} className="w-full rounded-md px-2 py-1.5 text-left hover:bg-[var(--surface-strong)]">
+            <span className="block font-semibold">{t.name}</span><span className="block text-[0.68rem] text-secondary">{t.description}</span>
+          </button></li>)}</ul>
+      </details>
     </div>
     <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
       {!searching && view === "pages" && <>
@@ -308,6 +331,7 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
                     <span className="ml-auto flex items-center gap-0.5">
                       <button type="button" onClick={() => act(s => updateNotebookNote(s, note.id, { favorite: !note.favorite }))} aria-pressed={note.favorite} aria-label={note.favorite ? "Unstar page" : "Star page"} className="grid size-8 place-items-center rounded-md hover:bg-black/5">
                         <Star className={`size-4 ${note.favorite ? "fill-amber-400 text-amber-400" : ""}`} aria-hidden="true" /></button>
+                      <button type="button" onClick={printPage} aria-label="Print page" title="Print or save as PDF" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Printer className="size-4" aria-hidden="true" /></button>
                       <button type="button" onClick={() => act(s => duplicateNotebookNote(s, note.id), open)} aria-label="Duplicate page" title="Duplicate" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Copy className="size-4" aria-hidden="true" /></button>
                       <button type="button" onClick={() => { act(s => trashNotebookNote(s, note.id)); setNoteId(active.find(n => n.id !== note.id && n.sectionId === note.sectionId)?.id ?? ""); }} aria-label="Move page to trash" title="Move to trash" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Trash2 className="size-4" aria-hidden="true" /></button>
                     </span>

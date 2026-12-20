@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, FileText, NotebookPen, Sparkles } from "lucide-react";
 import { revisionPicks } from "@/lib/revisionGuide";
@@ -10,7 +11,7 @@ export function RevisionGuide(props: Parameters<typeof revisionPicks>[0]) {
   return <section className="hub-card p-4 sm:p-5" aria-labelledby="revision-guide">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 id="revision-guide" className="flex items-center gap-2 font-bold"><Sparkles className="size-4 text-accent" aria-hidden="true" /> What to do next</h2>
-      <a href="#focus-sprint" className="hub-link">Start a focus sprint <ArrowRight className="size-4" aria-hidden="true" /></a>
+      <OpenTimerButton className="hub-link">Start a focus sprint <ArrowRight className="size-4" aria-hidden="true" /></OpenTimerButton>
     </div>
     {picks.length ? <ul className="mt-3 grid gap-2">{picks.map(pick=>{
       const Icon=icons[pick.kind];

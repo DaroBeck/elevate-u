@@ -1,5 +1,7 @@
 "use client";
 
+import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
+import { Forest } from "./Forest";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check, Lock, Sprout, Trees } from "lucide-react";
@@ -127,11 +129,12 @@ export function Garden({ studiedDays, rows, now, compact = false, canopy = false
         <progress className="garden-growth mt-3 w-full" value={plant.progress} max={1} aria-label={plant.next ? `Progress towards ${plant.next.label.toLowerCase()}` : "Fully grown"} />
         <p className="mt-3 text-sm leading-relaxed text-secondary">{didStudyToday ? "You’ve watered your plant today. Resting tomorrow won’t undo your progress." : "A finished focus session or paper, or a marked question counts as watering. You only need one study day at a time."}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Link className="hub-primary" href="/hub#focus-sprint">Start a focus session<ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
+          <OpenTimerButton className="hub-primary">Start a focus session<ArrowRight className="size-4 shrink-0" aria-hidden="true" /></OpenTimerButton>
           <span className="text-xs text-secondary">No streak required. Plants don’t wilt.</span>
         </div>
       </div>
     </section>
+    <Forest rows={rows} now={now} grove={trees} />
     <section className="hub-card p-4 sm:p-6" aria-labelledby="garden-seeds">
       <h3 id="garden-seeds" className="flex items-center gap-2 font-bold"><Sprout className="size-5 text-accent" aria-hidden="true" /> Seed collection</h3>
       <p className="mt-1 text-sm text-secondary">Pick a seed to change how your plant looks. Switching keeps all your growth.</p>

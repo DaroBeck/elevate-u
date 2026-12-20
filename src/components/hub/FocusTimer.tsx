@@ -58,6 +58,13 @@ export function quickFocus(userId:string,minutes:10|25|45,start=false) {
   } catch {return "unavailable";}
 }
 
+/** True while a run from the older focus timer is still going on this browser. */
+export function useLegacyFocusRun(userId: string) {
+  const snapshot=useCallback(()=>read(userId),[userId]);
+  const clock=useSyncExternalStore(subscribe,snapshot,()=>initialClock);
+  return Boolean(clock.run);
+}
+
 export function FocusTimer({ userId, compact = false, savedSubjects }: { userId: string; compact?: boolean; savedSubjects?: readonly StudySubject[] }) {
   const snapshot=useCallback(()=>read(userId),[userId]);
   const clock=useSyncExternalStore(subscribe,snapshot,()=>initialClock);
