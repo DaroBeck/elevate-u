@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { otherDropdown } from "../src/lib/navigation";
-import { addedQualifications } from "../src/lib/qualificationAdditions";
+import { addedQualifications, deferredQualifications } from "../src/lib/qualificationAdditions";
 import { appliedFamily } from "../src/lib/qualificationFamilies";
 import { getSpecificationDocs } from "../src/lib/specifications";
 import { allSubjectsForLevel, examBoardsFor, resolveSubjectForLevel, slugify } from "../src/lib/subjects";
@@ -37,4 +37,22 @@ test("new English-medium listings have exact routes and official specification l
     assert.ok(resolveSubjectForLevel("level-2", slug));
     assert.ok(getSpecificationDocs("level-2", slug, row.board.code).length);
   }
+});
+
+test("the curated lists hide paused awards but preserve their source rows", () => {
+  assert.ok(deferredQualifications.some(row => row.board.code === "ual"));
+  assert.ok(deferredQualifications.some(row => row.subject === "Business" && row.board.code === "wjec"));
+  assert.ok(deferredQualifications.some(row => row.subject === "Applied General Business" && row.board.code === "aqa"));
+  for (const row of deferredQualifications) {
+    if (row.level !== "level-2" && row.level !== "level-3") continue;
+    assert.ok(!examBoardsFor(row.level,row.subject).some(board=>board.code===row.board.code));
+    assert.ok(row.docs.length);
+  }
+  for (const [level,subject,board] of [
+    ["level-2","Further Maths","aqa"],["level-2","Additional Maths","wjec"],
+    ["level-2","Functional Skills Mathematics","edexcel"],["level-2","Creative iMedia","ocr"],
+    ["level-3","Additional Maths","ocr"],["level-3","Criminology","wjec"],
+    ["level-3","Extended Project","aqa"],["level-3","Core Maths","aqa"],
+    ["level-3","Applied Science","ocr"],["gcse","Business","aqa"],["a-level","Business","aqa"],
+  ] as const) assert.ok(examBoardsFor(level,subject).some(item=>item.code===board), subject);
 });

@@ -67,7 +67,6 @@ export const studyMenu: NavItem[] = [
   { label: "Subjects on my desk", href: deskSubjectsHref },
   { label: "Bookmarks", href: bookmarksHref },
   { label: "Mistake Bank", href: mistakeBankHref },
-  { label: "Book tuition", href: "/tuition" },
 ];
 
 export const secondaryMenu: NavItem[] = [
@@ -77,6 +76,6 @@ export const secondaryMenu: NavItem[] = [
   { label: "FAQ's", href: "/faq" },
   { label: "Support & Volunteering", href: "/support" },
   { label: "Suggestions", href: "/suggestions" },
-  { label: "What’s new", href: "/news" },
+  { label: "Updates", href: "/updates" },
   { label: "Privacy Policy and Terms of Service", href: "/legal" },
 ];

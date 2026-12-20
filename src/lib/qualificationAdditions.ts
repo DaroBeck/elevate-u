@@ -1,3 +1,4 @@
+import { isPausedQualification } from "./qualificationFamilies";
 import { aeaMathematicsQualification } from "./aeaMathematics";
 import { currentQualificationAdditions } from "./currentQualifications";
 import data from "./paperArchives/qualification-catalog-additions.json";
@@ -15,4 +16,7 @@ type AddedQualification = {
   note?: string;
 };
 
-export const addedQualifications: ReadonlyArray<AddedQualification> = [...currentQualificationAdditions, ...btecCurrentSuites, ...btecContinuingNationals, ...data, aeaMathematicsQualification];
+const allAdditions: ReadonlyArray<AddedQualification> = [...currentQualificationAdditions, ...btecCurrentSuites, ...btecContinuingNationals, ...data, aeaMathematicsQualification];
+
+export const deferredQualifications = allAdditions.filter(row => isPausedQualification(row.level, row.subject, row.board.code));
+export const addedQualifications = allAdditions.filter(row => !isPausedQualification(row.level, row.subject, row.board.code));

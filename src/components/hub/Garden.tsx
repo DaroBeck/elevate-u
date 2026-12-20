@@ -75,7 +75,7 @@ function Grove({ trees, canopy }: { trees: GroveTree[]; canopy: boolean }) {
         {trees.length > 40 && <span className="text-sm font-semibold text-secondary">+{trees.length - 40}</span>}
       </div>
       <ul className="mt-3 flex flex-wrap gap-2 text-xs">{groups.map(g => <li key={g.room} className="rounded-full bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-600">{g.name} · {g.count} {g.count === 1 ? "tree" : "trees"}</li>)}</ul>
-    </> : <p className="mt-4 rounded-xl border border-dashed border-[var(--surface-border)] p-4 text-sm text-secondary">{canopy ? "No trees yet. Start a study group in Canopy and focus together to plant your first one." : "Study groups are coming soon. When they open, trees you grow together will appear here."}</p>}
+    </> : <p className="mt-4 rounded-xl border border-dashed border-[var(--surface-border)] p-4 text-sm text-secondary">{canopy ? "No trees yet. Start a study group in Canopy and focus together to plant your first one." : "No trees yet. Focus with friends in a study group and the trees you grow together will appear here."}</p>}
   </section>;
 }
 

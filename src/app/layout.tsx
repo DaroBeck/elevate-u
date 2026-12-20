@@ -13,6 +13,7 @@ import { StudySyncBridge } from "@/components/study/StudySync";
 import { studySyncEnabled } from "@/lib/canopyConfig";
 import { isClerkConfigured } from "@/lib/clerk";
 import { AccountStatusProvider } from "@/components/auth/AccountStatus";
+import { StudyTimerRoot } from "@/components/studyTimer/StudyTimerRoot";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -58,6 +59,7 @@ export default async function RootLayout({
           <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-32 focus:outline-none">{children}</main>
           <Footer />
           <Suspense fallback={null}><PlannedStudyDock /></Suspense>
+          <StudyTimerRoot />
           </AccountStatusProvider>
         </ClerkProviderGate>
         </SiteThemeProvider>

@@ -3,6 +3,8 @@
 import { CanopyBlockedGroups, CanopyPlan, CanopySafety } from "./CanopyCollaboration";
 
 import { CanopyStudy } from "./CanopyStudy";
+import { BoardsTab } from "@/components/studyTimer/BoardsTab";
+import { GroupsTab } from "@/components/studyTimer/GroupsTab";
 import { CANOPY_SAMPLE_INVITE, canopyDemoRequest } from "@/lib/canopyDemo";
 import { plantGroveTree, useGrove } from "@/components/hub/groveStorage";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -43,21 +45,27 @@ export function Canopy({ available, demo=false, initialRoom, subjects }: { avail
 function CanopyLanding() {
   return <section className="space-y-4" aria-labelledby="canopy-title">
     <header className="hub-garden hub-card relative overflow-hidden p-5 sm:p-8">
-      <div className="relative z-10 max-w-lg">
-        <h2 id="canopy-title" className="text-3xl font-bold tracking-tight sm:text-4xl">Canopy</h2>
-        <p className="mt-2 text-sm leading-relaxed text-secondary">Study with friends, even when you’re working on different subjects.</p>
-        <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[var(--surface-border-strong)] px-3 py-1.5 text-xs font-semibold">
-          <LockKeyhole className="size-3.5" aria-hidden="true" /> Shared rooms aren’t open here yet
-        </p>
+      <div className="relative z-10 flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-lg">
+          <h2 id="canopy-title" className="text-3xl font-bold tracking-tight sm:text-4xl">Canopy</h2>
+          <p className="mt-2 text-sm leading-relaxed text-secondary">Study groups that keep each other going. See who’s studying right now, what they’re on, and how your day stacks up.</p>
+        </div>
+        <Link href="/sign-up" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--site-action)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+          <LockKeyhole className="size-3.5" aria-hidden="true" /> Create a free account to open a shared room
+        </Link>
       </div>
       <Trees className="absolute bottom-3 right-3 size-20 text-emerald-400 opacity-20 sm:size-28" aria-hidden="true" />
     </header>
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="hub-card p-4 sm:p-5"><GroupsTab /></div>
+      <div className="hub-card p-4 sm:p-5"><h3 className="sr-only">Group board</h3><BoardsTab /></div>
+    </div>
     <div className="hub-card p-5">
       <h3 className="font-bold">How Canopy works</h3>
       <ul className="mt-3 grid gap-3 text-sm leading-6 text-secondary sm:grid-cols-3">
-        <li><strong className="block text-foreground">Invite a friend</strong>Meet in a private study room using a link or code.</li>
-        <li><strong className="block text-foreground">Focus together</strong>Run a shared timer while each of you works on your own task.</li>
-        <li><strong className="block text-foreground">Grow your grove</strong>Finish a shared session to add a tree to your Garden.</li>
+        <li><strong className="block text-foreground">Join or start a group</strong>Find a public group for your subject and year, or make a private one and share the code.</li>
+        <li><strong className="block text-foreground">Press play</strong>Start the timer in the header. Your book opens on everyone’s screen while you study.</li>
+        <li><strong className="block text-foreground">Climb the board</strong>Daily, weekly and monthly shelves, a group goal, and a tree in your Garden when you finish.</li>
       </ul>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link className={button} href="/hub#focus-sprint">Start a solo focus session</Link>

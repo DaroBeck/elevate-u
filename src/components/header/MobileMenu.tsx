@@ -48,7 +48,7 @@ export function MobileMenu({
           Levels
         </p>
         <ul className="grid grid-cols-2 gap-1">
-          {levelNav.map((item) => (
+          {[...levelNav, { label: "TUITION", href: "/tuition" }].map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}

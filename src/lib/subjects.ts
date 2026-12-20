@@ -1607,6 +1607,9 @@ function listedSubjectsForLevel(level: Level): string[] {
 // syllabus code for O Level (when one exists), otherwise just the plain
 // name.
 export function subjectDisplayLabel(level: Level, subjectName: string): string {
+  // OCR's Level 3 Additional Maths and Level 2 Foundations are FSMQs; students search by that name.
+  if (level === "level-3" && subjectName === "Additional Maths") return "Additional Maths (FSMQ)";
+  if (level === "level-2" && subjectName === "Foundations of Advanced Mathematics") return "Foundations of Advanced Mathematics (FSMQ)";
   if (level === "o-level") {
     const match = oLevelAllSubjects.find((subject) => subject.name === subjectName);
     if (match?.code) return `${match.name} - ${match.code}`;

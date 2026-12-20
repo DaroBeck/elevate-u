@@ -1,3 +1,4 @@
+import { deferredQualifications } from "../src/lib/qualificationAdditions";
 import { isNonEnglishMedium } from "../src/lib/qualificationFamilies";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -53,9 +54,10 @@ test("Course Overview distinguishes AQA topics, Edexcel linear and modular, and 
 test("the broad first wave matches only real catalogue routes and valid assessment IDs", async () => {
   const { courseOverviewExplicitRoutes } = await import("../src/lib/courseOverview");
   const { allSubjectsForLevel, examBoardsFor, resolveSubjectForLevel, slugify } = await import("../src/lib/subjects");
+  const paused = new Set(deferredQualifications.map(row => `${row.level}/${slugify(row.subject)}/${row.board.code}`));
   for (const key of courseOverviewExplicitRoutes) {
     const [level, subject, board] = key.split("/") as [import("../src/lib/subjects").Level, string, string];
-    if (isNonEnglishMedium(level, subject)) continue;
+    if (isNonEnglishMedium(level, subject) || paused.has(key)) continue;
     const name = resolveSubjectForLevel(level, subject);
     assert.ok(name && examBoardsFor(level, name).some(x => x.code === board), key);
     const variants = getCourseOverview(level, subject, board)!;

@@ -34,7 +34,7 @@ function ResourceLinks({ coursePath, current, ap }: ResourceNavigationProps) {
               <span className="block break-words">{ap && slug === "past-papers" ? "Released assessments" : label}</span>
               {access !== "public" && <span className="mt-1 block">
                 <AccessBadge access={access} label={resourceAccessMetals[access]} />
-                <span className="sr-only"> Planned access: {resourceAccessLabels[access]}.</span>
+                <span className="sr-only"> Included with: {resourceAccessLabels[access]}.</span>
               </span>}
             </span>
           </>;

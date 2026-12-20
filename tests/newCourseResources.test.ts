@@ -136,9 +136,9 @@ test("reviewed catalogue lists active routes, retains regional cohorts and inclu
     assert.ok(!routes.has(row.route), row.route);
     assert.ok(URL.canParse(row.source));
   }
-  const { isNonEnglishMedium } = await import("../src/lib/qualificationFamilies");
+  const { isNonEnglishMedium, isPausedQualification } = await import("../src/lib/qualificationFamilies");
   for (const row of currentQualificationAdditions) {
-    if (isNonEnglishMedium(row.level, slugify(row.subject))) continue;
+    if (isNonEnglishMedium(row.level, slugify(row.subject)) || isPausedQualification(row.level,row.subject,row.board.code)) continue;
     assert.ok(routes.has(`${row.level}/${slugify(row.subject)}/${row.board.code}`), row.subject);
   }
   assert.ok(routes.has("level-2/btec-animal-care-tech-award/edexcel"));

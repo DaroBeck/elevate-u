@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MembershipPlanCards } from "../src/components/memberships/MembershipTiers";
 
-test("membership preview explains all four tiers without offering an unfinished checkout", () => {
+test("membership preview explains all four tiers and sends paid plans to sign-up", () => {
   const page = renderToStaticMarkup(createElement(MembershipPlanCards, { authEnabled: false }));
   for (const label of ["Free", "Bronze", "Silver", "Gold", "£0", "£6", "£10", "Subject Mastery",
     "Find and practise", "Save and track", "Learn the content", "Guided to a grade",
@@ -13,9 +13,10 @@ test("membership preview explains all four tiers without offering an unfinished 
     "One trial per account", "school licences"]) {
     assert.ok(page.includes(label), label);
   }
-  assert.equal(page.split("Planned tier · not on sale").length - 1, 2);
-  assert.ok(page.includes('href="/hub"'));
-  assert.doesNotMatch(page, /href="\/sign-up|Upgrade to|Stripe Checkout/);
+  assert.doesNotMatch(page, /Planned|not on sale|not available yet/);
+  assert.match(page, /Choose Silver/);
+  assert.match(page, /href="\/sign-up"/);
+  assert.doesNotMatch(page, /Upgrade to|Stripe Checkout/);
 });
 
 test("signed-in members can see their current tier; public pricing does not enable payment", () => {
@@ -23,7 +24,7 @@ test("signed-in members can see their current tier; public pricing does not enab
   assert.match(member, /Your current plan/);
   assert.doesNotMatch(member, /Upgrade to|Stripe Checkout/);
   const guest = renderToStaticMarkup(createElement(MembershipPlanCards, { authEnabled: true }));
-  assert.equal(guest.split('href="/sign-up"').length - 1, 1);
+  assert.ok(guest.split('href="/sign-up"').length - 1 >= 1);
   assert.match(guest, /Create a free account/);
 });
 
