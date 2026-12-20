@@ -28,6 +28,9 @@ import {useCalendarPreferences} from "./calendarPreferences";
 import {PlannerFind} from "./PlannerFind";
 import {PlanTemplatesPanel,SavePlanTemplate,usePlanTemplates} from "./PlanTemplates";
 import {StudyInbox} from "./StudyInbox";
+import {CalendarConnect,CalendarList} from "./CalendarConnect";
+import {parseQuickAdd} from "@/lib/quickAdd";
+import {refreshCalendars,useExternalCalendars,visibleExternal} from "./externalCalendars";
 import {inboxItemDetails, parseStudyInbox, readStudyInboxSnapshot, removeStudyInboxItem, restoreStudyInboxItem, type StudyInboxItem} from "@/lib/studyInboxStorage";
 
 import { plannedPaperKey, plannedRunHref, plannerChanged as changed, plannerStorageKey as storageKey } from "@/lib/plannedStudy";
@@ -114,6 +117,9 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   const view=viewOverride??preferences.view;
   const [statusFilter,setStatusFilter]=useState<CalendarStatus>("all");
   const [findOpen,setFindOpen]=useState(false);
+  const [connectOpen,setConnectOpen]=useState(false);
+  const externalCalendars=useExternalCalendars(userId);
+  useEffect(()=>{void refreshCalendars(userId);const t=window.setInterval(()=>void refreshCalendars(userId),30*60_000);return ()=>window.clearInterval(t);},[userId]);
   const [templatesOpen,setTemplatesOpen]=useState(false);
   const templates=usePlanTemplates(userId);
   const [slots,setSlots]=useState<FreeSlot[]>();
@@ -181,6 +187,16 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   }
   function newSession(date=selected,time="16:00",duration=45) {
     editSession({id:crypto.randomUUID(),title:"",date,time,duration});
+  }
+  function quickAdd(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();
+    const field=e.currentTarget.elements.namedItem("quick-add");
+    if(!(field instanceof HTMLInputElement))return;
+    const parsed=parseQuickAdd(field.value,today,subjects);
+    if(!parsed)return;
+    setSelected(parsed.date);
+    editSession({id:crypto.randomUUID(),title:parsed.title,date:parsed.date,time:parsed.time??"16:00",duration:parsed.duration??45,subjectKey:parsed.subjectKey});
+    field.value="";
   }
   function closeDraft(){setInboxDraft(undefined);setDraft(null);setRemove(null);setSubjectPicker(false);setError("");}
   function chooseResource(value:PlanStudyResource|undefined){
@@ -419,17 +435,24 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   return <section aria-labelledby={heading} className="space-y-4">
     <h2 id={heading} className="sr-only">Study plan</h2>
     <CoursePlanChoices request={coursePlan} userId={userId} entries={entries} openCalendar={(request,unit)=>{setCalendarTopic({request,unit});document.getElementById("study-plan-calendar")?.focus();}}/>
+    <form onSubmit={quickAdd} className="planner-quick-add" aria-label="Quick add a study session">
+      <Plus size={17} aria-hidden/>
+      <input name="quick-add" className="planner-input" maxLength={160} autoComplete="off" placeholder="Quick add: “Chemistry papers fri 5pm 1h”" aria-label="Quick add, for example Chemistry papers Friday 5pm for 1 hour"/>
+      <button type="submit" className="planner-button">Add</button>
+    </form>
     <StudyCalendarGrid date={selected} view={view} today={today} setDate={setSelected} setView={setView} entries={entries} subjects={savedSubjects}
       usual={routine} exams={runway} onCreate={(date,time,duration)=>{if(calendarTopic){editSession({id:crypto.randomUUID(),title:calendarTopic.unit.title.slice(0,100),date,time:time??"17:00",duration:duration??25,subjectKey:calendarTopic.request.course.path,planKey:coursePlanKey(calendarTopic.request,calendarTopic.unit),sourceHref:coursePlanLink(calendarTopic.request,calendarTopic.unit)});setCalendarTopic(undefined);}
         else newSession(date,time,duration);}}
       inbox={<StudyInbox key={userId} userId={userId} subjects={subjects} entries={entries} onSchedule={item=>scheduleInbox(item.id)}/>}
       onInboxDrop={scheduleInbox}
+      external={visibleExternal(externalCalendars)} calendars={<CalendarList owner={userId} calendars={externalCalendars} onConnect={()=>setConnectOpen(true)}/>}
       onEdit={editSession} onAdjust={adjustOnGrid} onFind={()=>setFindOpen(true)} onTemplates={()=>setTemplatesOpen(true)} onUndo={undo?undoLast:undefined}
       preferences={preferences} statusFilter={statusFilter} onStatusFilter={setStatusFilter} onUsualVisibility={usual=>savePreferences({usual})} onUsual={eventId=>setUsualOpen({eventId})} onSettings={()=>setSettings(true)} onCopy={()=>{setCopyTarget(moveDay(monday(selected),7));setCopyOpen(true);}}
       subjectColors={colors} onSubjectColor={subjectColor} notice={notice} rotation={timetable.mode==="alternating"?usualWeekLetter(selected,timetable.anchor):undefined}
       headerExtra={calendarTopic?<div className="planner-notice flex flex-wrap items-center gap-2"><p>Pick a time for <strong>{calendarTopic.unit.title}</strong>.</p>
         <button type="button" className="planner-button" onClick={()=>scheduleTopic(calendarTopic.request,calendarTopic.unit)}>Choose time on {dateName}</button>
         <button type="button" className="planner-button" onClick={()=>setCalendarTopic(undefined)}>Cancel</button></div>:undefined}/>
+    {connectOpen&&<CalendarConnect owner={userId} calendars={externalCalendars} onClose={()=>setConnectOpen(false)}/>}
     {error&&!draft&&!settings&&<p role="alert" className="text-sm text-red-400">{error}</p>}
     {(due.length>0||nextReview) && <div className="flex flex-wrap items-center gap-2">
       {due.length>0&&<button type="button" className={control} onClick={()=>jumpToReview(due[0])}><RefreshCw size={15} aria-hidden/>{due.length} {due.length===1?"review":"reviews"} due</button>}
