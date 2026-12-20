@@ -1,3 +1,4 @@
+import cambridgeDomesticLegacy from "./paperArchives/addons/verified-cambridge-domestic-historical-20261220.json";
 import type { WithdrawalCollection, WithdrawalRecord } from "./withdrawnQualificationCatalogue";
 
 const records = (names: readonly string[]): WithdrawalRecord[] => names.map(title => ({ title }));
@@ -18,7 +19,19 @@ export const historicalPlaceholderTitles = new Set([
   "General National Vocational Qualification (GNVQ)", "Advanced Vocational Certificate of Education (AVCE)",
   "14–19 Diploma (Foundation, Higher and Advanced)", "Principal Learning",
 ]);
+const cambridgeDomesticSamples = [
+  ["legacy-cambridge-domestic-gce", "Historical Cambridge A Level specifications", "UK · Domestic GCE A Level"],
+  ["legacy-cambridge-domestic-gcse", "Historical Cambridge GCSE specifications", "UK · Domestic GCSE"],
+].map(([id, title, scope]): WithdrawalCollection => ({
+  id, title, scope, classification: "superseded-specification",
+  summary: "Original historical exam papers, syllabuses and companion documents from the Cambridge Assessment Archive. These are samples of older specifications, not a complete sitting index or a withdrawal of today's qualifications.",
+  sources: [{label: "Cambridge Assessment Archive · sample exam material", href: oLevelArchive}],
+  records: Object.entries(cambridgeDomesticLegacy).filter(([key]) => key.startsWith(id + "/"))
+    .map(([, {title: subject, source}]) => ({title: subject, source})),
+}));
+
 export const historicalArchiveSubjects: readonly WithdrawalCollection[] = [
+  ...cambridgeDomesticSamples,
   {
     id:"domestic-o-level", title:"UK domestic GCE O Level", scope:"UK · GCE Ordinary Level",
     summary:"Historical domestic exams replaced by GCSEs. These are not Cambridge International O Levels.",

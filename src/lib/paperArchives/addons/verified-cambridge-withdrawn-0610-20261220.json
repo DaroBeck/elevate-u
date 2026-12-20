@@ -1,0 +1,104 @@
+{
+  "cambridge-international/igcse-first-language-korean": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/187651-june-2014-examiner-report.pdf",
+      "label": "Cambridge · June 2014 examiner report · 0521"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/424487-june-2016-examiner-report.pdf",
+      "label": "Cambridge · June 2016 examiner report · 0521"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569806-june-2019-examiner-report.pdf",
+      "label": "Cambridge · June 2019 examiner report · 0521"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569807-june-2019-paper-11-mark-scheme.pdf",
+      "label": "Cambridge · June 2019 mark scheme · 0521/11"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/603770-june-2019-paper-21-mark-scheme.pdf",
+      "label": "Cambridge · June 2019 mark scheme · 0521/21"
+    }
+  ],
+  "cambridge-international/igcse-first-language-russian": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/187003-june-2013-question-paper-1.pdf",
+      "label": "Cambridge · June 2013 question paper · 0516/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/570065-june-2019-examiner-report.pdf",
+      "label": "Cambridge · June 2019 examiner report · 0516"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/images/252306-first-language-russian-0516-grade-thresholds-june-2015.pdf",
+      "label": "Cambridge · June 2015 grade thresholds · 0516"
+    }
+  ],
+  "cambridge-international/igcse-portuguese-foreign-language": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/252298-portuguese-foreign-language-0540-grade-thresholds-june-2015.pdf",
+      "label": "Cambridge · June 2015 grade thresholds · 0540"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/570039-june-2019-examiner-report.pdf",
+      "label": "Cambridge · June 2019 examiner report · 0540"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/images/145748-2015-specimen-paper-2-markscheme.pdf",
+      "label": "Cambridge · 2015 specimen mark scheme · 0540/02"
+    }
+  ],
+  "cambridge-international/international-as-level-nepal-studies": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/410499-nepal-studies-as-level-only-8024-june-2017.pdf",
+      "label": "Cambridge · June 2017 grade thresholds · 8024"
+    }
+  ],
+  "cambridge-international/igcse-development-studies": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/423646-november-2016-mark-scheme-paper-1.pdf",
+      "label": "Cambridge · November 2016 mark scheme · 0453/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/646358-november-2020-paper-01-mark-scheme.pdf",
+      "label": "Cambridge · November 2020 mark scheme · 0453/01"
+    }
+  ],
+  "cambridge-international/international-a-level-afrikaans": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/368056-november-2015-mark-scheme-2.pdf",
+      "label": "Cambridge · November 2015 mark scheme · 9679/02"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/572130-afrikaans-grade-threshold-table-9679-.pdf",
+      "label": "Cambridge · November 2019 grade thresholds · 9679"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/644243-november-2021-mark-scheme-paper-04.pdf",
+      "label": "Cambridge · November 2021 mark scheme · 9679/04"
+    }
+  ],
+  "cambridge-international/o-level-french": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/344392-june-2015-mark-scheme-21.pdf",
+      "label": "Cambridge · June 2015 mark scheme · 3015/21"
+    }
+  ],
+  "cambridge-international/o-level-marine-science": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/526120-november-2017-mark-scheme-paper-1.pdf",
+      "label": "Cambridge · November 2017 mark scheme · 5180/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/images/350439-marine-science-5180-november-2016.pdf",
+      "label": "Cambridge · November 2016 grade thresholds · 5180"
+    }
+  ],
+  "cambridge-international/igcse-dutch-foreign-language": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569339-june-2018-examiner-report.pdf",
+      "label": "Cambridge · June 2018 examiner report · 0515"
+    }
+  ]
+}

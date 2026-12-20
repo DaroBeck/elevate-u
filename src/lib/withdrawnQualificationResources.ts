@@ -1,3 +1,5 @@
+import cambridgeArchiveDec20 from "./paperArchives/addons/verified-cambridge-withdrawn-0610-20261220.json";
+import cambridgeDomesticLegacy from "./paperArchives/addons/verified-cambridge-domestic-historical-20261220.json";
 import wjecArchiveDec20 from "./paperArchives/addons/verified-wjec-legacy-0410-20261220.json";
 import ocrEarlyGceDec20 from "./paperArchives/addons/verified-ocr-early-gce-20261220.json";
 import ocrWithdrawnDec20 from "./paperArchives/addons/verified-ocr-withdrawn-dec20.json";
@@ -89,6 +91,8 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : []),
     ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(newlyVerifiedPublisherResources[key] ?? []),
+    ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((cambridgeDomesticLegacy as Readonly<Record<string, {resources: readonly ArchiveResource[]}>>)[key]?.resources ?? []),
     ...((preUJune2012 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((withdrawnPearsonBusiness as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(scottishStandardGradeAdditions[key] ?? []),
