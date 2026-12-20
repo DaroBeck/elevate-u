@@ -90,3 +90,28 @@ test("1936–1949 originals use local URLs with the correct rights on either sid
     assert.ok(ref?.attribution?.source.endsWith(`#page=${page}`));
   }
 });
+
+test("1892–1908 Scottish volumes retain all 595 attributed paper and companion anchors", () => {
+  const ids = new Set([
+    "129599933", "129599934", "129599935", "129599936",
+    "143841027", "143841028", "143841029", "143841030", "143841031",
+    "143841032", "143841033", "143841034", "143841035", "143841036",
+    "143841037", "143841038", "143841039",
+  ]);
+  const seen = new Set<string>();
+  let papers = 0, companions = 0;
+  for (const group of archiveDirectoryEntries().filter(g => g.id.startsWith("scottish-"))) {
+    for (const record of group.records) {
+      for (const item of getArchiveResourceEntry(group.id, record.subject)?.resources ?? []) {
+        const match = /^\/archive-documents\/nls\/(\d+)\.pdf#page=(\d+)$/.exec(item.href);
+        if (!match || !ids.has(match[1])) continue;
+        seen.add(match[1]);
+        assert.equal(item.attribution?.licenceLabel, "Public Domain Mark 1.0");
+        assert.ok(item.attribution?.source.endsWith("#page=" + match[2]));
+        if (isArchiveQuestionPaper(item)) papers++; else companions++;
+      }
+    }
+  }
+  assert.equal(seen.size, ids.size);
+  assert.deepEqual([papers, companions], [591, 4]);
+});
