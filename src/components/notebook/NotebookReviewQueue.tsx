@@ -12,7 +12,7 @@ const emptyRatings=():RatingCounts=>({again:0,hard:0,remembered:0});
 const plural=(count:number,label:string)=>`${count} ${label}${count===1?"":"s"}`;
 type Props={
   notes:readonly NotebookNote[];filters?:readonly NotebookReviewFilter[];
-  onRate:(noteId:string,cardId:string,rating:NotebookRecallRating)=>boolean|Promise<boolean>;
+  onRate:(noteId:string,cardId:string,rating:NotebookRecallRating,ratedAt:number)=>boolean|Promise<boolean>;
   onClose:()=>void;
   onOpenNote?:(noteId:string)=>void;
 };
@@ -92,10 +92,11 @@ export function NotebookReviewQueue({notes,filters=[],onRate,onClose,onOpenNote}
   }
   async function rate(rating:NotebookRecallRating){
     if(!ref||!current||!isRevealed||lock.current)return;
-    if(!resolveNotebookReviewCard(pageIndex.get(ref.noteId),ref,Date.now()))return;
+    const ratedAt=Date.now();
+    if(!resolveNotebookReviewCard(pageIndex.get(ref.noteId),ref,ratedAt))return;
     lock.current=true;setSaving(true);setError("");
     try{
-      const saved=await onRate(ref.noteId,ref.cardId,rating);
+      const saved=await onRate(ref.noteId,ref.cardId,rating,ratedAt);
       if(!saved){setError("Couldn’t save this rating. The card is still in the queue.");return;}
       move(rating,active);
     }catch{setError("Couldn’t save this rating. The card is still in the queue.");}

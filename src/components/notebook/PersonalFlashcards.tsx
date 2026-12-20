@@ -85,8 +85,8 @@ export function PersonalFlashcards({scope, subjects, initialCourse, noteId, mist
     form.reset(); setActivePage(savedId); setNow(Date.now()); setMessage("Flashcard saved.");
   }
 
-  function rate(noteId:string,cardId:string,rating:NotebookRecallRating){
-    const when=Date.now(),ref=notebookDueReviewRefs(scoped,when).find(r=>r.noteId===noteId&&r.cardId===cardId);
+  function rate(noteId:string,cardId:string,rating:NotebookRecallRating,when:number){
+    const ref=notebookDueReviewRefs(scoped,when).find(r=>r.noteId===noteId&&r.cardId===cardId);
     if(!ref)return false;
     let applied=false;
     const saved=commit(latest=>{
