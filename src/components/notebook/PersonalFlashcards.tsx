@@ -34,7 +34,10 @@ export function PersonalFlashcards({scope, subjects, initialCourse, noteId, mist
   const guidedRetry = mistake && paperTarget ? mistakeReviewHref(mistake.id) : undefined;
   const mistakeHref = mistake && (paperTarget?.source || cleanRetryHref(mistake.href, mistake.question) || mistake.href);
   const original=mistakeHref?notebookSource(mistakeHref,"Original question"):undefined;
-  const inferred=notebookCourseFromResource(mistake?.href)??(sourceNote?notebookNoteCourses(sourceNote)[0]:undefined);
+  const noteCourse = sourceNote
+    ? state?.sections.find(section => section.id === sourceNote.sectionId)?.coursePath ?? notebookNoteCourses(sourceNote)[0]
+    : undefined;
+  const inferred = notebookCourseFromResource(mistake?.href) ?? noteCourse;
   const exact=notebookShelfSubject(initialCourse??inferred??"");
   const allSubjects=[...new Map([...subjects,...local,...(exact?[exact]:[])].map(s=>[s.path,s])).values()];
   const selected=course??exact?.path??"";
@@ -82,7 +85,9 @@ export function PersonalFlashcards({scope, subjects, initialCourse, noteId, mist
     });
     if(!saved||error){setMessage(error||"The card didn’t save. Your draft is still here.");return;}
     if(!savedId)return;
-    form.reset(); setActivePage(savedId); setNow(Date.now()); setMessage("Flashcard saved.");
+    form.reset();
+    if(sourceNote)setCourse(noteCourse ?? "");
+    setActivePage(savedId); setNow(Date.now()); setMessage("Flashcard saved.");
   }
 
   function rate(noteId:string,cardId:string,rating:NotebookRecallRating,when:number){
@@ -126,7 +131,7 @@ export function PersonalFlashcards({scope, subjects, initialCourse, noteId, mist
       </section>
       <form onSubmit={save} className="grid gap-3 rounded-2xl border border-[var(--surface-border)] p-5">
         <h2 className="text-xl font-bold">New flashcard</h2>
-        {sourceNote&&<p>From your note: {sourceNote.title}</p>}
+        {sourceNote&&<p>From your note: {sourceNote.title}<span className="block text-sm text-secondary">This card stays with its source note.</span></p>}
         {mistake&&<p>From Mistake Bank: {mistake.title}{original&&<> · <Link className="text-accent underline" href={original.href}>Open original question</Link></>}{guidedRetry&&<> · <Link className="text-accent underline" href={guidedRetry}>Retry this question</Link></>}</p>}
         {(noteId&&!sourceNote||mistakeId&&!mistake)&&<p className="text-secondary">That source wasn’t found on this device. You can still create a card without it.</p>}
         <label className="grid gap-2">Question<input className={control} name="prompt" maxLength={notebookPromptLimit} required/></label>
