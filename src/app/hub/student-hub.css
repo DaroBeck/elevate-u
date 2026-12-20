@@ -293,3 +293,4 @@ button.garden-choice:not([aria-disabled="true"]):hover { border-color: var(--col
   .desk-book-tools { grid-column: 3; }
   .desk-book-tools:has(.desk-book-resources[open]) { grid-column: 2 / -1; }
 }
+.progress-anchor,#weekly-review,#year-activity{scroll-margin-top:6rem}

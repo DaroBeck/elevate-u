@@ -40,6 +40,7 @@ import { StudySyncPanel } from "@/components/study/StudySync";
 import { ReviewQueue, TopicsToRevisit } from "./ReviewQueue";
 import { Canopy } from "@/components/canopy/Canopy";
 import { HubCalendarExport } from "./HubCalendarExport";
+import { ProgressOverview } from "./ProgressOverview";
 import { FocusTimer, useLegacyFocusRun } from "./FocusTimer";
 import { TodayAgenda, TodayTimer, DeskShortcuts } from "./TodayPanels";
 import { BookShelf } from "@/components/shared/BookShelf";
@@ -467,9 +468,10 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} calendarExport={calendarExport} />}
           {current === "plan" && <StudyPlanner key={initialCoursePlan ?? initialDay ?? "plan"} userId={userId} subjects={plannerSubjects} savedSubjects={savedPlannerSubjects} exactSubjects={subjects} coursePlan={coursePlan} coursePlanningRunway={coursePlanningRunway} busy={prefs.busy} onToggleBusy={toggleBusy} pausedPaths={prefs.paused} runway={runway} calendarExport={calendarExport} examDates={runway.map(r=>r.exam.date)} initialDay={initialDay} todayIso={browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now)} />}
           {(current === "saved" || current === "mistakes") && <><HHeading title={current === "saved" ? "Bookmarks" : "Mistake Bank"} description={current === "saved" ? "Questions you saved from Question Banks and past papers." : "Questions that went wrong come back here until you get them right."} /><MistakeBank key={current + (initialReview ?? "all")} initialReview={current === "mistakes" ? initialReview : undefined} mode={current === "saved" ? "bookmarks" : "mistakes"} /></>}
-          {current === "progress" && <><HHeading title="Progress" description="See your study time, weekly goals and past papers. Study time is tracked on this browser." />
-            <ProgressTracking activity={time} now={now} today={today} showCanopy={Boolean(canopyAvailable||canopyDemo)} />
-            <div className="mb-4 grid gap-3"><div className={"grid gap-3"+(display.hideStreak?"":" md:grid-cols-2")}>{!display.hideStreak && <StreakCard stats={weekStats} />}<WeeklyGoals userId={userId} stats={weekStats} /></div><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} /></div>
+          {current === "progress" && <><HHeading title="Progress" description="How much you’ve studied, what you’ve finished and what to look at next." />
+            <ProgressOverview stats={stats} rows={time} now={now} hideStreak={display.hideStreak} />
+            <div id="progress-time" className="progress-anchor"><ProgressTracking activity={time} now={now} today={today} showCanopy={Boolean(canopyAvailable||canopyDemo)} /></div>
+            <div className="mb-4 grid gap-3"><div id="progress-goals" className={"progress-anchor grid gap-3"+(display.hideStreak?"":" md:grid-cols-2")}>{!display.hideStreak && <StreakCard stats={weekStats} />}<WeeklyGoals userId={userId} stats={weekStats} /></div><div id="progress-papers" className="progress-anchor grid gap-3"><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} /></div></div>
             <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby="weekly-review">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 id="weekly-review" className="font-bold">Weekly Review</h2>
@@ -487,8 +489,8 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <ApplyPlanChange userId={userId} review={week} />
               <Internal view="plan">Open study plan</Internal>
             </section>
-            <TopicsToRevisit subjects={subjects} now={now} runway={runway} confidence={confidence} paused={prefs.paused} />
-            <BankTopicBreakdown />
+            <div id="progress-topics" className="progress-anchor"><TopicsToRevisit subjects={subjects} now={now} runway={runway} confidence={confidence} paused={prefs.paused} />
+            <BankTopicBreakdown /></div>
             {browserTime !== undefined && <section className="hub-card mt-4 p-4 sm:p-6" aria-labelledby="year-activity">
               <h3 id="year-activity" className="font-bold">Your study year</h3>
               <p className="mt-1 text-xs text-secondary">The last 52 weeks. Brighter squares mean more time studying that day.</p>
@@ -506,12 +508,15 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <p className="mt-2 text-xs text-secondary">{stats.studiedDays} recorded {stats.studiedDays === 1 ? "study day" : "study days"} on this browser.</p>
             </section>}
             <ProgressCanopyLeaderboard available={Boolean(canopyAvailable)} demoRequest={canopyDemo?readDemoCanopyLeaderboard:undefined}/>
-            <div className="mt-6 space-y-3" aria-label="Progress settings and downloads">
+            <div id="share-progress" className="progress-anchor mt-4">{userId === "visitor" && accountsEnabled ? <ShareProgressLocked /> : <ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} />}</div>
+            <details id="progress-settings" className="progress-anchor mt-6 border-t border-[var(--surface-border)] pt-2">
+              <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-bold">Settings and your data <ChevronDown size={16} className="ml-auto text-accent" aria-hidden /></summary>
+              <div className="mt-3 space-y-3">
               <HubDisplayPreferences userId={userId} />
               <StudySyncPanel />
-              <div id="share-progress">{userId === "visitor" && accountsEnabled ? <ShareProgressLocked /> : <ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} />}</div>
               <PortableProgressPanel />
-            </div>
+              </div>
+            </details>
           </>}
           {current === "garden" && <><HHeading title="Garden" description="Grow a plant with the days you study. Take breaks without losing your progress." /><Garden studiedDays={stats.studiedDays} rows={time} now={now} canopy={Boolean(canopyAvailable)} /></>}
           {current === "lab" && <section className="hub-card p-5 sm:p-8"><Pictogram icon={FlaskConical} /><div className="mt-4"><HHeading title="Virtual Lab" description="Coming later: simulated science practicals. There aren’t any experiments to run yet." /></div><Internal view="today">Back to Today</Internal></section>}
