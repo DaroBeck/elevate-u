@@ -126,6 +126,7 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
                   m?.paperUrl ? <DocumentLink href={m.paperUrl} className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again <ArrowUpRight aria-hidden="true" className="size-3.5" /></DocumentLink> :
                   row.href ? <Link href={row.href} className="inline-flex min-h-11 items-center rounded-lg bg-accent/15 px-3 text-accent hover:underline">Try again</Link> :
                   <details className="max-w-full"><summary className="inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-accent/15 px-3 text-accent">Try again</summary><p className="mt-1 text-xs text-secondary">Explain this topic or redo the question from memory before revealing your notes.</p></details>}
+                {!isBookmarks && m && <Link href={"/flashcards?mistake="+encodeURIComponent(m.id)} className="hub-link min-h-11">Make flashcard</Link>}
                 {!isBookmarks && (m || row.href) && !m?.guidedReview && !guidedPaper && <>
                   <button type="button" className="min-h-11 px-1 text-secondary hover:underline" onClick={() => move(false)}>Not yet</button>
                   <button type="button" className="min-h-11 px-1 text-accent hover:underline" onClick={() => move(true)}>Got it</button>

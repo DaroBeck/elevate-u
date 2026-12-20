@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ThemePicker } from "@/components/layout/ThemePicker";
 import dynamic from "next/dynamic";
 import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, Clock, FileText, Flag, FlaskConical, FolderClosed, GraduationCap, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, type LucideIcon } from "lucide-react";
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { resumeForCourse } from "@/lib/exactStudyResume";
 import { addToDeskLabel, libraryHref, bookmarksHref } from "@/lib/deskNavigation";
 import { useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
@@ -33,6 +33,7 @@ import { shiftWeek, weekReview, weekStart, weeklyTrackedSeconds } from "@/lib/hu
 import { useWeekPreferences } from "./WeekPreferences";
 import { ExactResumeLink, useExactStudyResume } from "@/components/study/ExactResume";
 import { TodayStudyAction } from "./TodayStudyAction";
+import { FirstDeskStart } from "./FirstDeskStart";
 import { PaperScoreTrends } from "./PaperScoreTrends";
 import { PortableProgressPanel } from "@/components/study/PortableProgressPanel";
 import { StudySyncPanel } from "@/components/study/StudySync";
@@ -182,11 +183,10 @@ function PaperProgress({ subjects, progress }: { subjects: StudySubject[]; progr
     </ul> : <div className="mt-2"><Internal view="subjects">Add a subject</Internal></div>}
   </section>;
 }
-function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view: "practice" | "papers" | "cards"; subjects: StudySubject[]; progress: Record<string, SubjectPaperProgress>; availability: HubCourseAvailabilityMap; onAdd: () => void }) {
+function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view: "practice" | "papers"; subjects: StudySubject[]; progress: Record<string, SubjectPaperProgress>; availability: HubCourseAvailabilityMap; onAdd: () => void }) {
   const options = {
     practice: ["Topic Practice", "See where original exam-style questions are published. For past-paper questions, look for Question Bank on the subject page.", "topic-practice", "Open Topic Practice"],
     papers: ["Past papers", "Open the full paper archive for one of your subjects, with its filters, mark schemes and timer.", "past-papers", "Open past papers"],
-    cards: ["Flashcards", "Find published flashcard decks by subject and exam board.", "flashcards", "Open flashcards"],
   } as const;
   const [title, desc, suffix, action] = options[view];
   const [search, setSearch] = useState("");
@@ -196,11 +196,11 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
     {subjects.length > 0 && <input type="search" aria-label="Filter your subjects" placeholder="Filter your subjects" value={search} onChange={e => setSearch(e.target.value)} className="mb-4 min-h-11 w-full rounded-xl border border-[var(--surface-border)] bg-primary-light px-3 sm:max-w-xs" />}
     {visible.length ? <ul className="grid gap-3 sm:grid-cols-2">{visible.map((subject, i) => {
       const published = availability[subject.path];
-      const hasResource = published?.[view === "cards" ? "flashcards" : view];
-      const unavailable = view === "papers" ? "No question papers published yet" : view === "cards" ? "No flashcards published yet" : "No original questions published yet";
+      const hasResource = published?.[view];
+      const unavailable = view === "papers" ? "No question papers published yet" : "No original questions published yet";
       return <li key={subject.path}>
         <Link className={`hub-subject ${cardColors[i%4]}`} href={hasResource ? `${subject.path}/${suffix}` : subject.path}>
-          <Pictogram icon={view === "practice" ? Pencil : view === "papers" ? FileText : Layers} />
+          <Pictogram icon={view === "practice" ? Pencil : FileText} />
           <div className="min-w-0 flex-1"><p className="break-words font-bold">{subject.name}</p><p className="text-xs text-secondary">{subject.level} · {subject.board}</p>
             <p className="mt-2 text-xs font-semibold">{hasResource ? action : "Open subject"}</p>
             <p className="mt-1 text-xs text-secondary">{hasResource ? view === "papers" && progressLabel(progress[subject.path.slice(1)]) : published ? unavailable : "Publication status not confirmed"}</p>
@@ -226,6 +226,11 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const exactResume = useExactStudyResume(now);
   const [message, setMessage] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [firstPickerOpen, setFirstPickerOpen] = useState(false);
+  const setupId = useId();
+  const setupPicker = useRef<HTMLElement>(null);
+  const setupButton = useRef<HTMLButtonElement>(null);
+  const firstTaskLink = useRef<HTMLAnchorElement>(null);
   const [deskAdded, setDeskAdded] = useState("");
   const [accountPin, setAccountPin] = useState<StudySubject>();
   useEffect(() => {
@@ -273,6 +278,19 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const hour = new Date(now).getHours();
   const greeting = browserTime === undefined ? "Welcome back" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const plannedToday = entries.filter(entry => entry.date === today && entry.status !== "done" && entry.status !== "skipped").length;
+  // Don't interrupt a returning learner or anyone who already has work queued.
+  const newDesk = !workspace.recent.length && !exactResume && !plannedToday && !due && subjects.length <= 1 &&
+    (!subjects.length || activeSubjects.length === 1);
+  const firstCourse = newDesk ? activeSubjects[0] : undefined;
+  const closeFirstPicker = () => {
+    setFirstPickerOpen(false);
+    requestAnimationFrame(() => setupButton.current?.focus());
+  };
+  const toggleFirstPicker = () => {
+    if (firstPickerOpen) { closeFirstPicker(); return; }
+    setFirstPickerOpen(true);
+    requestAnimationFrame(() => setupPicker.current?.querySelector<HTMLInputElement>('input[type="search"]')?.focus());
+  };
   return <div className="student-hub elevate-desk mx-auto max-w-[88rem] px-3 py-4 sm:px-6 sm:py-7">
     <h1 className="sr-only">My Desk</h1>
     <div className="desk-shell-layout grid min-w-0 items-start gap-4" data-sidebar-collapsed={sidebarCollapsed}>
@@ -334,10 +352,21 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
                 {plannedToday > 0 && <span>{plannedToday} {plannedToday === 1 ? "session" : "sessions"} planned for today</span>}
                 {due > 0 && <span>{due} {due === 1 ? "retry" : "retries"} ready</span>}
               </p>}
-              <TodayStudyAction userId={userId} subjects={activeSubjects} visits={activeVisits} mistakes={activeMistakes} pausedOnly={subjects.length>0&&!activeSubjects.length} busy={prefs.busy} now={now} today={today} availability={availability} onAdd={() => setPickerOpen(true)} />
+              {newDesk ? <FirstDeskStart subject={firstCourse} availability={availability} open={firstPickerOpen}
+                controls={setupId} choose={toggleFirstPicker} readyRef={firstTaskLink} chooserRef={setupButton} /> :
+                <TodayStudyAction userId={userId} subjects={activeSubjects} visits={activeVisits} mistakes={activeMistakes} pausedOnly={subjects.length>0&&!activeSubjects.length} busy={prefs.busy} now={now} today={today} availability={availability} onAdd={() => setPickerOpen(true)} />}
               <ExactResumeLink now={now} />
             </div>
           </section>
+          {newDesk && !subjects.length && firstPickerOpen && <section ref={setupPicker} id={setupId}
+            className="hub-card scroll-mt-28 p-4 sm:p-6"
+            onKeyDown={event => { if (event.key === "Escape" && !event.defaultPrevented && event.target instanceof HTMLElement && !event.target.closest("select")) { event.preventDefault(); closeFirstPicker(); } }}>
+            <StudySubjectPicker inline userId={userId} saved={subjects} onAdd={subject => {
+              setDeskAdded(subject.name);
+              setFirstPickerOpen(false);
+              requestAnimationFrame(() => firstTaskLink.current?.focus());
+            }}/>
+          </section>}
               <section className="hub-card desk-subjects p-4 sm:p-5" aria-labelledby="hub-my-subjects">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="hub-my-subjects" className="font-bold">Subjects on my desk</h2><div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   {subjects.length > 0 && <Internal view="subjects">Manage subjects</Internal>}
@@ -385,7 +414,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
             <Link href={bookmarksHref} scroll={false} className="hub-shortcut"><Pictogram icon={Bookmark}/><span className="min-w-0 flex-1"><strong className="block text-sm">Bookmarks</strong><span className="text-xs text-secondary">{bookmarkCount ? `${bookmarkCount} saved ${bookmarkCount===1?"question":"questions"}` : "Questions you’ve saved for later"}</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
             <Link href={hubLink("mistakes")} scroll={false} className="hub-shortcut"><Pictogram icon={NotebookPen}/><span className="min-w-0 flex-1"><strong className="block text-sm">Mistake Bank</strong><span className="text-xs text-secondary">{due ? `${due} ready to review` : "Questions to try again"}</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
           </div>
-          {!prefs.paused.includes("/gcse/biology/aqa") && <section className="hub-card p-4 sm:p-5" aria-labelledby="guided-retry-heading">
+          {activeSubjects.some(subject => subject.path === "/gcse/biology/aqa") && <section className="hub-card p-4 sm:p-5" aria-labelledby="guided-retry-heading">
             <h2 id="guided-retry-heading" className="font-bold">Five-minute Mistake Bank review</h2>
             <p className="mt-1 text-sm text-secondary">Retry a few AQA GCSE Biology questions you missed, with the answers hidden until you’re ready to mark.</p>
             <Link className="hub-link min-h-11" href="/mistake-bank/review">Start a five-minute review</Link>
@@ -435,7 +464,15 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
             </section>}
             <MySubjects userId={userId} accountPaths={accountSubjects.map(s=>s.path)} now={now} paused={prefs.paused} onPause={prefs.setPaused} paperProgress={paperProgress} />
           </>}
-          {(current === "practice" || current === "papers" || current === "cards") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
+          {current === "cards" && <section className="hub-card p-4 sm:p-6">
+            <HHeading title="Flashcards" description="Make cards from your notes or mistakes and review everything in one queue." />
+            <Link href="/flashcards" className="hub-primary"><Layers aria-hidden="true" className="size-4"/> Open my flashcards <ArrowRight aria-hidden="true" className="size-4"/></Link>
+            {subjects.length > 0 && <ul className="mt-4 flex flex-wrap gap-2" aria-label="Subject flashcard decks">{subjects.map(subject =>
+              <li key={subject.path}><Link className="hub-soft" href={"/flashcards?course=" + encodeURIComponent(subject.path)}>
+                {subject.name} <span className="text-xs text-secondary">· {subject.level} · {subject.board}</span>
+              </Link></li>)}</ul>}
+          </section>}
+          {(current === "practice" || current === "papers") && <SubjectLinks key={current} view={current} subjects={subjects} progress={paperProgress} availability={availability} onAdd={() => setPickerOpen(true)} />}
           {current === "daily" && <DailyChallenge subjects={subjects} userId={userId} now={now} display={display} />}
           {(current === "plan" || current === "exams") && <PlanNavigation current={current} />}
           {current === "exams" && <ExamRunway userId={userId} subjects={subjects} today={today} calendarExport={calendarExport} />}
