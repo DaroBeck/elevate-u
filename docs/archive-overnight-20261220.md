@@ -35,3 +35,7 @@ Added 1,858 public Pearson PDFs to Legacy Past Papers on 26 existing GCSE course
 ## Withdrawn OCR Government and Politics, Performance Studies and GCSE Law
 
 Added 78 direct OCR publisher PDFs: 37 Government and Politics (H095/H495), 27 Performance Studies (H148/H548), and 14 GCSE Law (J485), including 19 actual question papers and nine specimen papers. OCR Government and Politics has its own board-specific archive page; it does not imply withdrawal of Politics offered by other boards. OCR's public PDF covers were used to verify qualification, components, date and type. Performance Studies practical commissions and a paper-cover correction are assessment companions, not counted as question papers. Watermarked mirrors and publisher URLs that did not return verified originals were excluded.
+
+## 03:20 pass: five more withdrawn OCR AS/A-level subjects
+
+Added **78 distinct direct OCR PDF links**: Human Biology 32, Critical Thinking 8, Home Economics (Food, Nutrition and Health) 17, Humanities 15, and Applied ICT 6. Types: 27 sitting question papers, 25 mark schemes, 8 sitting inserts, 6 examiner reports, 5 specimen papers, and 7 specimen/support companions. The batch used public historical listings for discovery and linked only to PDFs independently fetched from OCR. The archive omitted 63 already-indexed URLs and all candidates that were unreachable, unclear or failed cover checks. Candidate exemplars and the specimen question-booklet insert are not counted as papers. No PDFs were rehosted. Exact-route classification tests passed.
