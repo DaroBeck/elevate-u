@@ -1,6 +1,7 @@
 import preUJune2012 from "./paperArchives/addons/verified-cambridge-pre-u-2012-20261220.json";
 import withdrawnPearsonBusiness from "./paperArchives/addons/verified-pearson-withdrawn-business-20261220.json";
 import apRetiredDocumentLinks from "./paperArchives/addons/ap-retired-document-links.json";
+import scottishModernBackfill from "./paperArchives/addons/scottish-intermediate-access-backfill.json";
 import scottishStandardGradeBackfill from "./paperArchives/addons/scottish-standard-grade-backfill.json";
 import ukWithdrawnSpecimens from "./paperArchives/addons/verified-uk-withdrawn-specimens-20261219.json";
 import ukWithdrawnLegacyFollowup from "./paperArchives/addons/verified-uk-withdrawn-papers-followup-20261219.json";
@@ -59,6 +60,7 @@ const index = new Map(archiveResourceCollections.map(group => [
 ]));
 
 const withdrawnApAssetUrls = new Set<string>(apRetiredDocumentLinks.confirmed);
+const scottishModernAdditions: Readonly<Record<string, readonly ArchiveResource[]>> = scottishModernBackfill;
 const scottishStandardGradeAdditions: Readonly<Record<string, readonly ArchiveResource[]>> = scottishStandardGradeBackfill;
 
 const newlyVerifiedPublisherResources: Readonly<Record<string,readonly ArchiveResource[]>> = {
@@ -87,6 +89,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((preUJune2012 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((withdrawnPearsonBusiness as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(scottishStandardGradeAdditions[key] ?? []),
+    ...(scottishModernAdditions[key] ?? []),
     ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacyFollowup as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnSpecimens as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? [])];

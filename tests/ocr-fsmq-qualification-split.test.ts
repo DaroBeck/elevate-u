@@ -14,7 +14,7 @@ test("the archive presents historic 6989 separately from both 6993 specification
   assert.ok(advanced.papers.every(p=>p.code==="6993/01"));
   assert.ok(intermediate.papers.every(p=>p.code==="6989/01" && p.legacy && p.maxMarks===40));
   assert.equal(intermediate.legacySource?.url,ocrFoundationsSpecification);
-  assert.equal(intermediate.papers.filter(p=>p.questionPaper).length,7);
+  assert.equal(intermediate.papers.filter(p=>p.questionPaper).length,15);
   assert.ok(intermediate.papers.some(p=>p.session==="January 2012"&&p.questionPaper?.includes("79050")&&p.examinerReport?.includes("64431")));
   assert.ok(intermediate.papers.some(p=>p.session==="June 2016"&&p.questionPaper?.includes("407123")&&p.markScheme?.includes("409689")));
   assert.equal(intermediate.papers.filter(p=>p.year===2018).length,2);
@@ -64,4 +64,20 @@ test("both FSMQs split their legacy dates without changing paper identities or o
   const store = { setItem:(k:string,v:string)=>fake.set(k,v),getItem:(k:string)=>fake.get(k)??null };
   rememberArchiveView(store,"/"+advancedKey,saved.searchParams);
   assert.match(archiveReturnHref(store,"/"+advancedKey),/period=2003-2008/);
+});
+
+test("6989 publisher backfill retains a single row per exact sitting and keeps the erratum beside the question paper", () => {
+  const archive = getExactPastPapers("level-2", "foundations-of-advanced-mathematics", "ocr")!.papers;
+  assert.equal(new Set(archive.map(paper => paper.session)).size, archive.length);
+  assert.equal(archive.length, 20);
+  const summer2012 = archive.find(paper => paper.session === "June 2012");
+  assert.match(summer2012?.questionPaper ?? "", /130159-/);
+  assert.match(summer2012?.markScheme ?? "", /170834-/);
+  assert.match(summer2012?.examinerReport ?? "", /67146-/);
+  assert.deepEqual(archive.find(paper => paper.session === "June 2018")?.extras, [{
+    label: "OCR erratum for question 38",
+    url: "https://www.ocr.org.uk/Images/537611-question-paper-6989-01-foundations-of-advanced-mathematics-erratum.pdf",
+  }]);
+  const advanced = getExactPastPapers("level-3", "additional-maths", "ocr")!.papers;
+  assert.ok(!advanced.some(paper => paper.extras?.some(extra => /537611-/.test(extra.url))));
 });
