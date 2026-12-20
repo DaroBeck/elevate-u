@@ -3,7 +3,7 @@ import test from "node:test";
 import { canTimeArchivePaper } from "../src/lib/paperPractice";
 import { getExactPastPapers } from "../src/lib/paperCatalog";
 import { getSpecificationDocs } from "../src/lib/specifications";
-import { archiveResourceCollections } from "../src/lib/withdrawnQualificationResources";
+import { archiveResourceCollections, getArchiveResourceEntry, isArchiveQuestionPaper } from "../src/lib/withdrawnQualificationResources";
 import current from "../src/lib/paperArchives/addons/btec-public-papers-dec20.json";
 import editions from "../src/lib/paperArchives/addons/btec-public-specifications-dec20.json";
 
@@ -58,4 +58,12 @@ test("legacy Sport is distinct and awards still open or certifying are excluded 
   assert.ok(sport?.resources?.length);
   const qcf = archiveResourceCollections.find(a => a.id === "pearson-btec-nationals-qcf-2010")!;
   assert.ok(!qcf.records.some(r => ["Aviation Operations","Creative Media Production","Hospitality","Music"].includes(r.title)));
+});
+
+test("published QCF unit specifications attach to exact closed routes and do not count as past papers", () => {
+  const exact = getArchiveResourceEntry("pearson-btec-nationals-qcf-2010", "applied-science");
+  assert.ok(exact?.resources.some(doc => /^Unit 0?1:/i.test(doc.label) && /specification/i.test(doc.href)));
+  assert.ok(exact?.resources.every(doc => !isArchiveQuestionPaper(doc)));
+  const oldVehicle = archiveResourceCollections.find(g => g.id === "pearson-btec-firsts-nqf-2006");
+  assert.ok(oldVehicle?.records.some(r => r.title.includes("Vehicle")));
 });
