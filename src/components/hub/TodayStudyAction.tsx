@@ -25,7 +25,7 @@ export function TodayStudyAction({ userId, subjects, visits, mistakes, now, toda
   if (first.kind === "add") return <>
     <h2 id="today-action-title" className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">Start with one subject</h2>
     <p className="mt-2 text-sm text-secondary">Pick your course and exam board to get a useful next step.</p>
-    <button className="hub-primary mt-4" type="button" onClick={onAdd} aria-haspopup="dialog"><Plus className="size-4" aria-hidden="true" />Add a subject</button>
+    <button className="hub-primary mt-4" type="button" onClick={onAdd} aria-haspopup="dialog"><Plus className="size-4" aria-hidden="true" />Add to my desk</button>
   </>;
 
   const choices = [first, ...alternativeHubSteps({ first, subjects, visits, availability, retries: dueStudyAlternatives(mistakes, now) })];

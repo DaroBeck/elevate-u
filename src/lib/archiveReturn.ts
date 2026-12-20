@@ -1,7 +1,7 @@
 // Keep the last view in this tab only. Never carry an attempt, report,
 // tracking parameter, or destination received from storage into navigation.
 const archiveFilterKeys = [
-  "format", "spec", "modified", "view", "tier", "paper", "session",
+  "format", "spec", "period", "modified", "view", "tier", "paper", "session",
   "qualification", "sort", "q", "unfinished",
 ] as const;
 export const archiveViewChanged = "elevateu:archive-view-changed";

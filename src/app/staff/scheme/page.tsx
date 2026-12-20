@@ -48,7 +48,7 @@ export default async function StaffSchemePage({
       <p className="mt-1 text-sm text-secondary">
         Set the topic &amp; subtopic structure once. This is the master — saving
         adds any new topics/subtopics into Revision Notes, Subject Mastery,
-        Course and Topical Questions (keeping their content), and each editor can
+        and Topical Questions (keeping their content), and each editor can
         also &ldquo;Sync from scheme of work&rdquo; on its own.
       </p>
 

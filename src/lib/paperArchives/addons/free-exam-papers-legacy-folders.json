@@ -1,0 +1,290 @@
+{
+  "a-level/biology/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/2410/",
+      "label": "2410"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/Specification-A/",
+      "label": "Specification A"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Biology/AQA/Specification-B/",
+      "label": "Specification B"
+    }
+  ],
+  "a-level/chemistry/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Chemistry/AQA/2420/",
+      "label": "2420"
+    }
+  ],
+  "a-level/economics/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Economics/AQA/2140/",
+      "label": "2140"
+    }
+  ],
+  "a-level/further-mathematics/ocr-a": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/",
+      "label": "Legacy OCR units (Maths and Further Maths)"
+    }
+  ],
+  "a-level/further-mathematics/ocr-b": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Maths/OCR/MEI-3895-3898-7895-7898/",
+      "label": "Legacy OCR units (Maths and Further Maths)"
+    }
+  ],
+  "a-level/mathematics/ocr-a": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Maths/OCR/3890-3892-7890-7892/",
+      "label": "Legacy OCR units (Maths and Further Maths)"
+    }
+  ],
+  "a-level/mathematics/ocr-b": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Maths/OCR/MEI-3895-3898-7895-7898/",
+      "label": "Legacy OCR units (Maths and Further Maths)"
+    }
+  ],
+  "a-level/physics/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/",
+      "label": "Physics A 2450"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-B-Physics-in-Context-2455/",
+      "label": "Physics B Physics in Context 2455"
+    }
+  ],
+  "a-level/psychology/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Psychology/AQA/Psycholgy-A-2180/",
+      "label": "Psycholgy A 2180"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/A-Level/Psychology/AQA/Psycholgy-B-2185/",
+      "label": "Psycholgy B 2185"
+    }
+  ],
+  "gcse/biology/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Biology/AQA/4411/",
+      "label": "4411"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Biology/AQA/Biology-M-4601/",
+      "label": "Biology M 4601"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Biology/AQA/Modular-A/",
+      "label": "Modular A"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Biology/AQA/Specification-B-4401/",
+      "label": "Specification B 4401"
+    }
+  ],
+  "gcse/chemistry/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Chemistry/AQA/4421/",
+      "label": "4421"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Chemistry/AQA/Chemistry-3421/",
+      "label": "Chemistry 3421"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Chemistry/AQA/Chemistry-Modular-3423/",
+      "label": "Chemistry Modular 3423"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Chemistry/AQA/Modular-4402/",
+      "label": "Modular 4402"
+    }
+  ],
+  "gcse/english-language/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/English-Language/AQA/5705/",
+      "label": "5705"
+    }
+  ],
+  "gcse/english-literature/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/English-Literature/AQA/4710/",
+      "label": "4710"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/English-Literature/AQA/9710/",
+      "label": "9710"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/English-Literature/AQA/9715/",
+      "label": "9715"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/English-Literature/AQA/Specification-A-3711/",
+      "label": "Specification A 3711"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/English-Literature/AQA/Specification-B-3712/",
+      "label": "Specification B 3712"
+    }
+  ],
+  "gcse/mathematics/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/4307/",
+      "label": "4307"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/4360/",
+      "label": "4360"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/4365/",
+      "label": "4365"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/9365/",
+      "label": "9365"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/9370/",
+      "label": "9370"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/Linear/",
+      "label": "Linear"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/Mathematics-A-(4301)/",
+      "label": "Mathematics A (4301)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/Mathematics-A-(4306)/",
+      "label": "Mathematics A (4306)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/Modular-(4302)/",
+      "label": "Modular (4302)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/Modular-Specification-B-(3302)/",
+      "label": "Modular Specification B (3302)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/AQA/Specification-A-(3301)/",
+      "label": "Specification A (3301)"
+    }
+  ],
+  "gcse/mathematics/edexcel": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/1380/",
+      "label": "1380"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/1385-1386/",
+      "label": "1385 1386"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/1387/",
+      "label": "1387"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/1388/",
+      "label": "1388"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/2381/",
+      "label": "2381"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/2540/",
+      "label": "2540"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/Linked-Pair-Pilot/",
+      "label": "Linked Pair Pilot"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/Modular-2544/",
+      "label": "Modular 2544"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/Specification-A/",
+      "label": "Specification A"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/Edexcel/Specification-B/",
+      "label": "Specification B"
+    }
+  ],
+  "gcse/mathematics/ocr": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/OCR/J512/",
+      "label": "J512"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/OCR/J562/",
+      "label": "J562"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/OCR/J567/",
+      "label": "J567"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/OCR/Mathematics-A-1962/",
+      "label": "Mathematics A 1962"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/OCR/Mathematics-B-(MEI)-J519/",
+      "label": "Mathematics B (MEI) J519"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Maths/OCR/Mathematics-C(Graduated-Assessment)-J517/",
+      "label": "Mathematics C(Graduated Assessment) J517"
+    }
+  ],
+  "gcse/physics/aqa": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Physics/AQA/4403/",
+      "label": "4403"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Physics/AQA/4451/",
+      "label": "4451"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Physics/AQA/Physics-A-Modular-(3453)/",
+      "label": "Physics A Modular (3453)"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Physics/AQA/Physics-B/",
+      "label": "Physics B"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/GCSE/Physics/AQA/Physics-M-Modular-4505/",
+      "label": "Physics M Modular 4505"
+    }
+  ],
+  "level-3/additional-maths/ocr": [
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/FSMQ/OCR/Additional-Maths/2006-Jun/",
+      "label": "2006 Jun"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/FSMQ/OCR/Additional-Maths/2007-Jun/",
+      "label": "2007 Jun"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/FSMQ/OCR/Additional-Maths/2008-Jun/",
+      "label": "2008 Jun"
+    },
+    {
+      "href": "https://www.freeexampapers.com/exam-papers/FSMQ/OCR/Additional-Maths/Resources/",
+      "label": "Resources"
+    }
+  ]
+}

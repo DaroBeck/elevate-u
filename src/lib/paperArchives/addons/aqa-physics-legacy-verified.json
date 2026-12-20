@@ -1,0 +1,76 @@
+{
+  "as-level/physics/aqa": {
+    "papers": [
+      {
+        "year": 2009,
+        "session": "Specimen (legacy specification)",
+        "title": "Particles, quantum phenomena and electricity",
+        "group": "PHYA1",
+        "code": "PHYA1",
+        "kind": "specimen",
+        "legacy": true,
+        "qualificationLevel": "as-level",
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA1-W-SQP-07.PDF",
+        "maxMarks": 70,
+        "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA1-W-SMS-07.PDF"
+      },
+      {
+        "year": 2009,
+        "session": "Specimen (legacy specification)",
+        "title": "Mechanics, materials and waves",
+        "group": "PHYA2",
+        "code": "PHYA2",
+        "kind": "specimen",
+        "legacy": true,
+        "qualificationLevel": "as-level",
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA2-W-SQP-07.PDF",
+        "maxMarks": 70,
+        "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA2-W-SMS-07.PDF"
+      }
+    ]
+  },
+  "a-level/physics/aqa": {
+    "papers": [
+      {
+        "year": 2010,
+        "session": "Specimen (legacy specification)",
+        "title": "Fields and further mechanics · Section A",
+        "group": "PHYA4",
+        "code": "PHYA4A",
+        "kind": "specimen",
+        "legacy": true,
+        "qualificationLevel": "a-level",
+        "questionPaper": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA4A-W-SQP-07.PDF",
+        "maxMarks": 25,
+        "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA4-W-SMS-07.PDF"
+      },
+      {
+        "year": 2010,
+        "session": "Specimen (legacy specification)",
+        "title": "Fields and further mechanics · Section B",
+        "group": "PHYA4",
+        "code": "PHYA4B",
+        "kind": "specimen",
+        "legacy": true,
+        "qualificationLevel": "a-level",
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA4B-W-SQP-07.PDF",
+        "maxMarks": 50,
+        "markScheme": "https://freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA4-W-SMS-07.PDF"
+      },
+      {
+        "year": 2010,
+        "session": "Specimen (legacy specification)",
+        "title": "Nuclear and thermal physics and options",
+        "group": "PHYA5",
+        "code": "PHYA5",
+        "kind": "specimen",
+        "legacy": true,
+        "qualificationLevel": "a-level",
+        "questionPaper": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA5-W-SQP-07.PDF",
+        "maxMarks": 40,
+        "durationMinutes": 55,
+        "markScheme": "https://www.freeexampapers.com/exam-papers/A-Level/Physics/AQA/Physics-A-2450/Specimen/AQA-PHYA5-W-SMS-07.PDF"
+      }
+    ]
+  }
+}

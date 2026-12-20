@@ -17,6 +17,7 @@ function read(k:string):typeof empty {
     cache.set(k,{raw,value});return value;
   }catch{return empty;}
 }
+export function readWeekPreferences(user:string,week:string) { return read(key(user,week)); }
 export function useWeekPreferences(user:string,week:string) {
   const k=key(user,week);
   const state=useSyncExternalStore(subscribe,()=>read(k),()=>empty);

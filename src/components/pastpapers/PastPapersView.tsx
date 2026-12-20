@@ -1,13 +1,22 @@
 "use client";
 
+import { useAccountOwner } from "@/components/auth/AccountStatus";
+import { readPlannedStudy } from "@/components/hub/plannedStudyStorage";
+import { matchPlannedPaper, planRunParam, type PlannedRun } from "@/lib/plannedStudy";
+import { notebookPaperPage } from "@/lib/notebookReaderPosition";
+import { pdfViewport } from "@/lib/pdfViewport";
+import { useSearchParams } from "next/navigation";
 import { DocumentLink } from "@/components/shared/DocumentLink";
+import { defaultFsmqLegacyPeriod, fsmqLegacyPeriods, legacyPeriodForFsmqPaper, usesFsmqLegacyPeriods, type FsmqLegacyPeriod } from "@/lib/ocrFsmqPeriods";
+import { examRouteHref, examRoutePaperCodes, paperMatchesExamRoute } from "@/lib/myExamRoute";
+import { useExamRoutes } from "@/lib/myExamRouteBrowser";
 import { studyDataChanged } from "@/lib/accountStudyScope";
 import { archiveViewChanged, rememberArchiveView } from "@/lib/archiveReturn";
 
 import { ArrowUpRight, ChevronDown, Clock3, FileText, Flag, Headphones, Link2, MoreHorizontal, Search, SlidersHorizontal, X } from "lucide-react";
 import { isPlayableAudio } from "@/lib/paperAudio";
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { archiveFamily, archiveFamilyLabels, archiveFamilyProfile, archivePaperGroup, archiveTier, archiveSittingKey, archiveYearLabel, compareArchiveSittings, isExamSitting, compareTiers, defaultFilters, defaultLegacyArchive, filterArchive, hasRecordedScore, paperMatchesSearch, readArchiveSelection, writeArchiveSelection, type ArchiveFamily, type ArchiveFilters } from "@/lib/paperPractice";
 import { paperQualificationSections, papersByMatrixColumn, paperCellTitle, sittingMatrixLayout } from "@/lib/pastPaperMatrix";
 import { checklistChange, checklistSnapshot, markPaperManually, notifyChecklistChanged, paperAttemptKey, paperScoresKey, rememberDeskPapers, rememberPaperScoreLabels, storeAutomaticCompletions, storePaperScoreLabel } from "@/lib/paperChecklist";
@@ -17,10 +26,11 @@ import { ReportResource } from "@/components/subjects/ReportResource";
 import { TableDensityControl, useTableDensity } from "@/components/ui/TableDensity";
 import { TimedPaperSession } from "./TimedPaperSession";
 import { PaperPackDownloads, PaperPackLink } from "./PaperPackDownloads";
+import { LegacyMeiPacks } from "./LegacyMeiPacks";
 import { forgetExactPaper, rememberExactStudy } from "@/components/study/ExactResume";
 import { readPinnedSubjectDefaults, recordStudyVisit } from "@/components/study/studyStorage";
 import { comparablePaperScores, paperModes, isPaperMode, readPaperScoreHistory, recordPaperScore, removeLatestPaperScore, type PaperMode, type PaperScoreAttempt, type PaperScoreHistory } from "@/lib/paperScoreHistory";
-import { isSpoilerDocument } from "@/lib/paperPractice";
+import { canTimeArchivePaper as writtenPaper, isSpoilerDocument } from "@/lib/paperPractice";
 import { archiveDocumentStatuses, archiveDocumentStatusLabel } from "@/lib/paperDocumentAvailability";
 import { findSharedPaper, sharedPaperParam, sharedPaperUrl } from "@/lib/sharedPaper";
 import { cleanPaperHref, cleanPaperTarget, cleanQuestionRef } from "@/lib/cleanRetry";
@@ -36,11 +46,6 @@ import {
 
 type GroupBy = "year" | "group";
 type Scores = Record<string, string>;
-function writtenPaper(paper: PastPaper): boolean {
-  return Boolean(paper.questionPaper && paper.assessmentType !== "coursework" &&
-    !/\.(?:zip|docx?)(?:$|[?#])/i.test(paper.questionPaper) &&
-    !/externally set|non.exam assessment|coursework/i.test(paper.title));
-}
 const quietToggleGroup = "inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-[var(--surface)] p-1 text-sm";
 
 
@@ -52,6 +57,10 @@ export function PastPapersView({
   examDeskEnabled = false,
   studySubject,
   initialSharedPaper = null,
+  examRouteOwner = "visitor",
+  initialExamRoute = false,
+  specificationLabels,
+  legacyContext,
 }: {
   data: SubjectPastPapers | null;
   storageKey: string;
@@ -60,16 +69,41 @@ export function PastPapersView({
   examDeskEnabled?: boolean;
   studySubject?: StudySubject;
   initialSharedPaper?: string | null;
+  examRouteOwner?: string;
+  initialExamRoute?: boolean;
+  specificationLabels?: { current: string; legacy: string };
+  legacyContext?: ReactNode;
 }) {
   const [groupBy, setGroupBy] = useState<GroupBy>("year");
   const [variant, setVariant] = useState<string | null>(
     data?.variants?.[0] ?? null,
   );
   const [showModified, setShowModified] = useState(false);
+  const [routeOnly, setRouteOnly] = useState(initialExamRoute);
+  const savedRoutes = useExamRoutes(examRouteOwner);
+  const routePath = "/" + storageKey;
+  const owner = useAccountOwner();
+  const routeParams = useSearchParams();
+  const requestedPlanRun = routeParams.get(planRunParam);
+  const requestedPlanPaper = routeParams.get(sharedPaperParam);
+  const [mountedPlan, setMountedPlan] = useState<{paper:PastPaper; run:PlannedRun; owner:string}>();
+  useEffect(()=>{
+    if (!owner || !requestedPlanRun || !requestedPlanPaper || !data) return;
+    const run = readPlannedStudy(owner);
+    const key = matchPlannedPaper(run, new URLSearchParams([[planRunParam,requestedPlanRun],[sharedPaperParam,requestedPlanPaper]]), routePath);
+    const matched = key ? data.papers.filter(row => writtenPaper(row) && pastPaperKey(row)===key) : [];
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- validate the exact route against this browser's account-scoped plan
+    if (run && matched.length===1) setMountedPlan({paper:matched[0],run,owner});
+  },[owner,requestedPlanRun,requestedPlanPaper,routePath,data]);
+  const activePlan = mountedPlan?.owner===owner && mountedPlan.run.id===requestedPlanRun ? mountedPlan : undefined;
+  const routeCodes = examRoutePaperCodes(routePath, savedRoutes[routePath]);
   const defaultLegacy = pilot && defaultLegacyArchive(data?.papers ?? []);
   const [legacy, setLegacy] = useState(defaultLegacy);
   // "" = every old specification; otherwise a LegacySpec id.
   const [legacySpec, setLegacySpec] = useState("");
+  const [legacyPeriod, setLegacyPeriod] = useState<FsmqLegacyPeriod>(defaultFsmqLegacyPeriod);
+  const datedFsmq = usesFsmqLegacyPeriods(storageKey);
+  const selectedPeriod = datedFsmq && legacy ? legacyPeriod : undefined;
   const [family, setFamily] = useState<ArchiveFamily>();
   const [filters, setFilters] = useState(defaultFilters);
   const [locationReady, setLocationReady] = useState(false);
@@ -83,6 +117,7 @@ export function PastPapersView({
   function clearSharedPaper() {
     const url = new URL(window.location.href);
     url.searchParams.delete(sharedPaperParam);
+    url.searchParams.delete("paperPage");
     window.history.replaceState(null, "", url);
     setSharedKey(null);
   }
@@ -249,7 +284,7 @@ export function PastPapersView({
     if (paper) setRetryPaper({paper, question:cleanQuestionRef(params.get("retryQuestion"))});
   }, [archivePapers]);
 
-  const cleanRetrySession = retryPaper && <TimedPaperSession key={"retry:"+pastPaperKey(retryPaper.paper)} paper={retryPaper.paper}
+  const cleanRetrySession = retryPaper && <TimedPaperSession notebookScope={examRouteOwner} key={"retry:"+pastPaperKey(retryPaper.paper)} paper={retryPaper.paper}
     storageKey={storageKey} subject={studySubject} freshRetry retryQuestion={retryPaper.question} onScoreSaved={(key,value) => {
       setSaved(prev => ({ ...prev, [key]: value }));
       setScores(prev => ({ ...prev, [key]: value }));
@@ -261,6 +296,19 @@ export function PastPapersView({
       url.searchParams.delete("attempt");
       window.history.replaceState(null,"",url);
       setRetryPaper(undefined);
+    }} />;
+  const plannedSession = activePlan && <TimedPaperSession notebookScope={examRouteOwner} key={"planned:"+activePlan.run.id} paper={activePlan.paper}
+    storageKey={storageKey} subject={studySubject} noSpoilers={noSpoilers} planned={activePlan}
+    onScoreSaved={(key,value)=>{
+      setSaved(prev=>({...prev,[key]:value}));
+      setScores(prev=>({...prev,[key]:value}));
+      setScoreHistory(readPaperScoreHistory(localStorage,storageKey));
+    }}
+    onClose={()=>{
+      const url=new URL(window.location.href);
+      url.searchParams.delete(planRunParam);
+      window.history.replaceState(null,"",url);
+      setMountedPlan(undefined);
     }} />;
   function rememberAttempt(paper: PastPaper, started: boolean) {
     if (!studySubject) return;
@@ -283,9 +331,11 @@ export function PastPapersView({
       const params = new URLSearchParams(window.location.search);
       const selection = readArchiveSelection(params, archivePapers, storageKey, familyProfile, defaults);
       setHideCompleted(params.get("unfinished") === "1");
+      setRouteOnly(params.get("myRoute") === "1");
       setFilters(selection.filters);
       setGroupBy(selection.groupBy);
       setLegacy(selection.legacy);
+      setLegacyPeriod(selection.legacyPeriod ?? defaultFsmqLegacyPeriod);
       setFamily(selection.family);
       setShowModified(selection.modified);
       setLocationReady(true);
@@ -307,27 +357,30 @@ export function PastPapersView({
     if (!pilot || !locationReady || sharedKey !== null) return;
     const url = new URL(window.location.href);
     const defaults = readPinnedSubjectDefaults("/" + storageKey);
-    const next = writeArchiveSelection(url, { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, defaults);
+    const next = writeArchiveSelection(url, { legacy, legacyPeriod: selectedPeriod, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, defaults);
     // Opening an archive with no explicit filter should not turn a personal
     // default into a permanent override. A copied link still records it.
     if (!url.searchParams.has("tier") && defaults?.tier === filters.variant) next.searchParams.delete("tier");
     if (!url.searchParams.has("format") && defaults?.format === activeFamily) next.searchParams.delete("format");
     if (hideCompleted) next.searchParams.set("unfinished", "1");
     else next.searchParams.delete("unfinished");
+    if (routeOnly) next.searchParams.set("myRoute", "1");
+    else next.searchParams.delete("myRoute");
     try {
       rememberArchiveView(window.sessionStorage, "/" + storageKey, next.searchParams);
       window.dispatchEvent(new Event(archiveViewChanged));
     }
     catch { /* Private browsing can block access to sessionStorage. */ }
     if (next.href !== url.href) window.history.replaceState(null, "", next);
-  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, sharedKey, showModified, storageKey]);
+  }, [activeFamily, defaultLegacy, familyProfile, filters, groupBy, hideCompleted, legacy, locationReady, pilot, routeOnly, selectedPeriod, sharedKey, showModified, storageKey]);
 
   async function copyFilterLink() {
-    const next = writeArchiveSelection(new URL(window.location.href), { legacy, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");
+    const next = writeArchiveSelection(new URL(window.location.href), { legacy, legacyPeriod: selectedPeriod, modified: showModified, groupBy, family: activeFamily, filters }, defaultLegacy, familyProfile?.defaultFamily, "portable");
     next.searchParams.delete("attempt");
     next.searchParams.delete(sharedPaperParam);
     next.searchParams.delete("retryPaper");
     next.searchParams.delete("retryQuestion");
+    next.searchParams.delete("myRoute");
     try {
       await navigator.clipboard.writeText(next.href);
       setManualLink("");
@@ -389,12 +442,16 @@ export function PastPapersView({
       : data.papers;
   }, [activeFamily, data, familyProfile, pilot, variant]);
 
-  const hasModified = allPapers.some((p) => p.modified && (!pilot || Boolean(p.legacy) === legacy));
-  const scoped = allPapers.filter((p) => Boolean(p.modified) === showModified);
+  const periodPapers = selectedPeriod ? allPapers.filter(p => legacyPeriodForFsmqPaper(p) === selectedPeriod) : allPapers;
+  const hasModified = periodPapers.some((p) => p.modified && (!pilot || Boolean(p.legacy) === legacy));
+  const scoped = periodPapers.filter((p) => Boolean(p.modified) === showModified);
   const currentPapers = scoped.filter((p) => !p.legacy);
   const legacySpecs = (data?.legacySpecs ?? []).filter(spec => scoped.some(p => p.legacy && p.legacySpec === spec.id));
   const legacyPapers = scoped.filter((p) => p.legacy && (!legacySpec || p.legacySpec === legacySpec));
-  const pilotScope = legacy ? legacyPapers : currentPapers;
+  const canFilterRoute = Boolean(routeCodes && currentPapers.some(p=>paperMatchesExamRoute(p,routePath,routeCodes)));
+  const currentRouteScope = routeOnly && routeCodes && canFilterRoute
+    ? currentPapers.filter(p=>paperMatchesExamRoute(p,routePath,routeCodes)) : currentPapers;
+  const pilotScope = legacy ? legacyPapers : currentRouteScope;
   const matchedPapers = pilot ? filterArchive(pilotScope, filters, storageKey, familyProfile) : [];
   const doneCount = matchedPapers.filter(p => checked.has(pastPaperKey(p))).length;
   const archiveResult = hideCompleted ? matchedPapers.filter(p => !checked.has(pastPaperKey(p))) : matchedPapers;
@@ -455,6 +512,9 @@ export function PastPapersView({
     showQualifications: combinedLevel,
   };
 
+  const sharedPage=notebookPaperPage(routeParams.get("paperPage"));
+  const sharedQuestionPdf=sharedPage && sharedPaper?.questionPaper && /\.pdf(?:$|[?#])/i.test(sharedPaper.questionPaper)
+    ? pdfViewport(sharedPaper.questionPaper,sharedPage) : undefined;
   const sharedPaperNotice = sharedKey !== null && <section className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3" aria-label="Shared paper">
     <div>
       <h2 className="font-semibold">{sharedPaper ? "Shared paper" : "This shared paper couldn’t be found"}</h2>
@@ -462,7 +522,10 @@ export function PastPapersView({
         archiveSittingKey(sharedPaper), sharedPaper.title, sharedPaper.code, sharedPaper.variant, sharedPaper.legacy && "Legacy specification",
       ].filter(Boolean).join(" · ") : "It may have been moved or renamed. Find it in the full archive."}</p>
     </div>
-    <button type="button" className="inline-flex min-h-11 items-center rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-accent" onClick={clearSharedPaper}>Show full archive</button>
+    <div className="flex flex-wrap gap-2">
+      {sharedQuestionPdf&&<DocumentLink href={sharedQuestionPdf} className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-accent/10 px-3 text-sm font-semibold text-accent"><FileText size={16} aria-hidden="true"/>Open PDF at page {sharedPage}</DocumentLink>}
+      <button type="button" className="inline-flex min-h-11 items-center rounded-lg border border-[var(--surface-border)] px-3 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-accent" onClick={clearSharedPaper}>Show full archive</button>
+    </div>
   </section>;
 
   const search = (
@@ -484,8 +547,9 @@ export function PastPapersView({
 
   if (pilot) {
     const hasFilters = filters.query || filters.group || filters.year || filters.variant || filters.order !== "newest" || filters.qualification || hideCompleted;
-    const setSpecification = (isLegacy: boolean) => {
+    const setSpecification = (isLegacy: boolean, period: FsmqLegacyPeriod = defaultFsmqLegacyPeriod) => {
       setLegacy(isLegacy);
+      setLegacyPeriod(period);
       setShowModified(false);
       setFilters(defaultFilters);
     };
@@ -518,6 +582,13 @@ export function PastPapersView({
     return (
       <div className="mt-6 space-y-3">
         {sharedPaperNotice}
+        {!sharedPaper && !legacy && (canFilterRoute || initialExamRoute) && <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-[var(--surface-border)] p-2.5 text-sm">
+          {canFilterRoute ? <label className="inline-flex min-h-11 items-center gap-2 font-semibold">
+            <input type="checkbox" className="size-4 shrink-0 accent-accent" checked={routeOnly} onChange={event=>{setRouteOnly(event.target.checked);}}/>
+            My Exam Route only
+          </label> : <p className="text-secondary">No matching saved route here, so the full archive is shown.</p>}
+          <Link href={examRouteHref(routePath)} className="inline-flex min-h-11 items-center text-accent underline">Manage My Exam Route</Link>
+        </div>}
         {sharedPaper && <div className="mt-3">{viewControls}<PaperTable {...groupProps} papers={[sharedPaper]} groupBy="group" /></div>}
         {!sharedPaper && <div className="z-30 rounded-2xl border border-[var(--surface-border)] bg-primary-light/95 p-2.5 shadow-lg shadow-black/20 backdrop-blur lg:sticky lg:top-[var(--paper-filter-top,7.75rem)]">
           <div className="flex flex-wrap items-center gap-2">
@@ -588,9 +659,11 @@ export function PastPapersView({
               <ToggleButton quiet active={groupBy === "year"} onClick={() => setGroupBy("year")}>By sitting</ToggleButton>
               <ToggleButton quiet active={groupBy === "group"} onClick={() => setGroupBy("group")}>By paper</ToggleButton>
             </div>
-            <div aria-label="Specification" role="group" className={quietToggleGroup}>
-              <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>Current spec</ToggleButton>
-              <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>Legacy</ToggleButton>
+            <div aria-label={datedFsmq ? "Archive period" : "Specification"} role="group" className={quietToggleGroup}>
+              {(!datedFsmq || !defaultLegacy) && <ToggleButton quiet active={!legacy} onClick={() => setSpecification(false)}>{specificationLabels?.current ?? "Current spec"}</ToggleButton>}
+              {datedFsmq ? fsmqLegacyPeriods.map(period => <ToggleButton key={period.id} quiet active={selectedPeriod === period.id}
+                onClick={() => setSpecification(true, period.id)}>{period.label}</ToggleButton>)
+                : <ToggleButton quiet active={legacy} onClick={() => setSpecification(true)}>{specificationLabels?.legacy ?? "Legacy"}</ToggleButton>}
             </div>
             {familyProfile && (
               <div aria-label={familyProfile.kind === "edexcel" ? "Course format" : "Grading scale"} role="group" className={quietToggleGroup}>
@@ -636,6 +709,8 @@ export function PastPapersView({
                 {data.legacySource.label}<ArrowUpRight className="size-3.5" aria-hidden="true" />
               </DocumentLink></>}</p>}
             {legacy && legacySpecs.length > 0 && <LegacySpecPicker specs={legacySpecs} value={legacySpec} onChange={value => { setLegacySpec(value); setFilters(defaultFilters); }} />}
+            {legacy && legacyContext}
+            {legacy && <LegacyMeiPacks archive={storageKey} qualification={filters.qualification} />}
             {data.archiveNote && <p>{data.archiveNote}</p>}
           </div>
         )}
@@ -691,8 +766,9 @@ export function PastPapersView({
         ))}
         {!sharedPaper && <div className="mt-8"><PaperPackDownloads course={storageKey} papers={data.papers} noSpoilers={noSpoilers} /></div>}
         {sourceLinks}
-        {cleanRetrySession}
-        {!retryPaper && activePaper && <TimedPaperSession key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
+        {plannedSession}
+        {!activePlan && cleanRetrySession}
+        {!activePlan && !retryPaper && activePaper && <TimedPaperSession notebookScope={examRouteOwner} key={pastPaperKey(activePaper)} paper={activePaper} storageKey={storageKey} subject={studySubject} examDeskEnabled={examDeskEnabled} noSpoilers={noSpoilers} onRemember={(started) => rememberAttempt(activePaper, started)} onScoreSaved={(key, value) => { setSaved(prev => ({ ...prev, [key]: value })); setScores(prev => ({ ...prev, [key]: value })); setScoreHistory(readPaperScoreHistory(localStorage, storageKey)); }} onClose={() => { const url = new URL(window.location.href); url.searchParams.delete("attempt"); if (url.href !== window.location.href) window.history.replaceState(null, "", url); setActivePaper(null); }} />}
       </div>
     );
   }
@@ -703,7 +779,8 @@ export function PastPapersView({
       {sharedPaperNotice}
       {sharedPaper && <PaperTable {...groupProps} papers={[sharedPaper]} groupBy="group" />}
       {!sharedPaper && <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 focus-visible:outline-accent">{search}{hideCompletedControl}</div>}
-      {cleanRetrySession}
+      {plannedSession}
+      {!activePlan && cleanRetrySession}
       {checklistStatus}
       {paperReport}
       {reviewPaper && <PaperReviewDialog scoreSaved scoreContext={{ archive: storageKey, score: { key: pastPaperKey(reviewPaper), label: reviewPaper.title, value: saved[pastPaperKey(reviewPaper)] ?? "", max: reviewPaper.maxMarks, mode: scoreHistory[pastPaperKey(reviewPaper)]?.at(-1)?.mode } }} scheme={{ url: noSpoilers && !finishedSessions.has(pastPaperKey(reviewPaper)) ? undefined : reviewPaper.markScheme, label: reviewPaper.markSchemeLabel ?? (reviewPaper.assessmentType === "free-response" ? "Scoring guidelines" : undefined) }} source={{

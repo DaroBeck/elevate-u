@@ -1,8 +1,9 @@
 import { paperRetryHref } from "./paperReview";
+import { paperQuestionTarget } from "./paperQuestionRetry";
 import { cleanQuestionHref, cleanRetryHref } from "./cleanRetry";
 import { exactMistakeKey } from "./savedRevision";
 import { openSpacedReviews } from "./spacedReview";
-import { studyLink, type Mistake, type StudySubject } from "./studyWorkspace";
+import { mistakeIsDue, studyLink, type Mistake, type StudySubject } from "./studyWorkspace";
 import type { PlannerEntry } from "./studyPlanner";
 import { questionIdPrefix, topicRecoveryIds, topicScores, weakTopics, type BankTopicData } from "./questionBankRoutes";
 import type { BankQuestionScore } from "./questionBankMarks";
@@ -30,9 +31,9 @@ export function reviewQueue(entries: readonly PlannerEntry[], mistakes: readonly
     const key = exactMistakeKey(m) ?? "note:"+m.id;
     if (seen.has(key)) continue;
     seen.add(key);
-    if (m.dueAt > now) continue;
+    if (!mistakeIsDue(m, now)) continue;
     retries.push({key,title:m.title,detail:[m.subject,m.question&&"Question "+m.question].filter(Boolean).join(" · ") || "Revisit the note you saved.",
-      href:cleanRetryHref(href,m.question) ?? paperRetryHref(m.id), minutes:10, source:"Saved retry"});
+      href:(paperQuestionTarget(m) ? paperRetryHref(m.id) : cleanRetryHref(href,m.question)) ?? paperRetryHref(m.id), minutes:10, source:"Saved retry"});
   }
   // Mix both sources when available. The queue is deliberately short; never show an overdue total.
   return [...retries.slice(0,1),...plans.slice(0,1),...retries.slice(1),...plans.slice(1)].slice(0,limit);

@@ -12,7 +12,7 @@ export function storedZip(entries: readonly { name: string; data: Uint8Array }[]
   const chunks: Buffer[] = [], directory: Buffer[] = [];
   let at = 0, directorySize = 0;
   for (const { name, data } of entries) {
-    if (!/^[a-z0-9][a-z0-9./-]{0,245}$/i.test(name) || name.split("/").some(p => !p || p === "." || p === "..")) throw new Error("Invalid archive path");
+    if ((name !== "[Content_Types].xml" && !/^[a-z0-9_][a-z0-9_./-]{0,245}$/i.test(name)) || name.split("/").some(p => !p || p === "." || p === "..")) throw new Error("Invalid archive path");
     const path = Buffer.from(name), checksum = crc32(data);
     const header = Buffer.alloc(30);
     header.writeUInt32LE(0x04034b50,0); header.writeUInt16LE(20,4); header.writeUInt16LE(33,12);

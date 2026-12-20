@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { checklistPracticeHref, checklistTopicCodes } from "@/lib/checklistPractice";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { notebookCaptureHref } from "@/lib/notebookContext";
 import { rememberExactStudy } from "@/components/study/ExactResume";
 import { ChevronDown } from "lucide-react";
 import { PrintSheetButton, printStyles as ps } from "./PrintSheet";
@@ -138,6 +139,8 @@ export function LearningChecklist({coursePath,outlines,indexedTopicCodes=[], ext
                 {needsWork && <> {href ? <Link className="ml-1 whitespace-nowrap text-xs font-semibold text-accent underline" href={href}>Practise<span className="sr-only">: {row.title}</span></Link>
                   : <Link className="ml-1 whitespace-nowrap text-xs text-accent underline" href={coursePath+"/past-papers"}>Past papers<span className="sr-only"> for {row.title}</span></Link>}</>}
               </span>
+              <Link className="inline-flex min-h-11 items-center rounded-md px-2 text-xs font-semibold text-accent hover:bg-accent/10 print:hidden" aria-label={`Take a note on ${row.title}`}
+                href={notebookCaptureHref(coursePath+"/learning-checklist?"+new URLSearchParams({topic:row.id}),row.title)} prefetch={false}>Note</Link>
               <span role="group" aria-label={row.title+" confidence"} className="flex shrink-0 gap-1">
                 {rag.map(r=><button key={r.value} type="button" aria-pressed={rating===r.value} title={r.label} onClick={()=>rate(row,r.value)}
                   className={"grid size-9 place-items-center rounded-md border text-xs font-bold transition-colors "+(rating===r.value ? r.on : "border-[var(--surface-border)] text-secondary hover:border-[var(--surface-border-strong)] hover:text-foreground")}>

@@ -17,10 +17,10 @@ test("legacy papers listed without a specification are placed by unit code", () 
       { id: "b", name: "Additional Science", relation: "split", codes: "^(BL|CH|PH)2" },
     ],
     papers: [
-      { year: 2016, session: "June 2016", title: "Biology Unit 2", code: "4408/BL2HP", legacy: true },
-      { year: 2016, session: "June 2016", title: "Biology Unit 1", code: "4405/BL1FP", legacy: true },
-      { year: 2016, session: "June 2016", title: "Placed", code: "BL1F", legacy: true, legacySpec: "b" },
-      { year: 2024, session: "June 2024", title: "Current", code: "8464/B/1F" },
+      { group: "Question paper", year: 2016, session: "June 2016", title: "Biology Unit 2", code: "4408/BL2HP", legacy: true },
+      { group: "Question paper", year: 2016, session: "June 2016", title: "Biology Unit 1", code: "4405/BL1FP", legacy: true },
+      { group: "Question paper", year: 2016, session: "June 2016", title: "Placed", code: "BL1F", legacy: true, legacySpec: "b" },
+      { group: "Question paper", year: 2024, session: "June 2024", title: "Current", code: "8464/B/1F" },
     ],
   };
   const placed = placeLegacyPapers(archive).papers.map(paper => paper.legacySpec);

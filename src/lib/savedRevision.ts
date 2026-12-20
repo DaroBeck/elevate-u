@@ -1,10 +1,12 @@
+import { masteredReview } from "./mistakeReview";
+import { paperQuestionTarget } from "./paperQuestionRetry";
 import { allSubjectsForLevel, examBoardsFor, levelLabels, slugify, type Level } from "./subjects";
 import { studyLink, type Mistake } from "./studyWorkspace";
 
-export type RevisionStatus = "saved" | "retry" | "retried";
+export type RevisionStatus = "saved" | "retry" | "retried" | "mastered";
 type Score = { awarded: number; max: number; at?: number };
 type Course = { path: string; label: string };
-type Row = { key: string; title: string; subject: string; href?: string; bookmark?: string; mistakes: Mistake[]; state: RevisionStatus; score?: Score; notes: string[] };
+type Row = { key: string; title: string; subject: string; href?: string; bookmark?: string; mistakes: Mistake[]; state: RevisionStatus; suggestedByScore?: true; score?: Score; notes: string[] };
 
 let routes: Map<string, Course> | undefined;
 function courseForId(id: string) {
@@ -30,6 +32,8 @@ export function exactBankItem(href?: string) {
 export function exactMistakeKey(m: Pick<Mistake, "href" | "paperUrl" | "question">) {
   const item = exactBankItem(m.href);
   if (item) return "bank:" + item;
+  const archive = paperQuestionTarget(m);
+  if (archive) return archive.key;
   if (m.paperUrl && m.question) return "paper:" + m.paperUrl.split("#")[0] + "#" + m.question.toLowerCase().replace(/\s+/g, "");
 }
 
@@ -52,7 +56,11 @@ export function buildSavedRevision(bookmarks: readonly string[], scores: Readonl
   }
   for (const id of bookmarks) bankRow(id).bookmark = id;
   for (const [id, score] of Object.entries(scores)) {
-    if (score.awarded < score.max && courseForId(id)) bankRow(id).state = "retry";
+    if (score.awarded < score.max && courseForId(id)) {
+      const row = bankRow(id);
+      row.state = "retry";
+      row.suggestedByScore = true;
+    }
   }
   for (const mistake of mistakes) {
     const item = exactBankItem(mistake.href);
@@ -69,7 +77,7 @@ export function buildSavedRevision(bookmarks: readonly string[], scores: Readonl
   }
   for (const row of grouped.values()) {
     const latest = row.mistakes[0];
-    if (latest) row.state = latest.reviewedAt != null && latest.reviewOutcome !== "not-yet" && latest.dueAt > now ? "retried" : "retry";
+    if (latest) row.state = masteredReview(latest.guidedReview) ? "mastered" : latest.reviewedAt != null && latest.reviewOutcome !== "not-yet" && latest.dueAt > now ? "retried" : "retry";
   }
   return [...grouped.values()].sort((a,b) => (b.mistakes[0]?.createdAt ?? b.score?.at ?? 0) - (a.mistakes[0]?.createdAt ?? a.score?.at ?? 0));
 }

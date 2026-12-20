@@ -42,7 +42,7 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-primary">
+    <header className="site-header sticky top-0 z-50 bg-[var(--site-header)]">
       <div className="flex h-28 items-center gap-2 pl-6 sm:pl-12 lg:pl-6 xl:pl-12 pr-2 sm:pr-4">
         <Logo />
 
@@ -76,7 +76,7 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
               aria-expanded={menuOpen}
               aria-controls={menuOpen ? "mobile-menu desktop-utility-menu" : undefined}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="flex size-11 items-center justify-center rounded-full text-foreground hover:bg-white/10 transition-colors"
+              className="flex size-11 items-center justify-center rounded-full text-foreground hover:bg-[var(--surface-strong)] transition-colors"
             >
               {menuOpen ? (
                 <X className="size-5" aria-hidden="true" />

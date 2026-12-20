@@ -1,0 +1,16 @@
+.direct-plan-block { user-select:none; }
+.direct-plan-resize { display:none; }
+@media (any-pointer:fine) {
+  .planner-block.direct-plan-adjustable { cursor:grab; }
+  .direct-plan-resize {
+    position:absolute; inset:auto 0 0; height:9px; display:grid; place-items:center; cursor:ns-resize;
+    border-radius:0 0 4px 4px;
+  }
+  .direct-plan-resize::after {
+    content:""; width:min(18px,40%); height:2px; background:currentColor; opacity:.46; border-radius:20px;
+  }
+  .direct-plan-block:hover .direct-plan-resize,
+  .direct-plan-block:focus-visible .direct-plan-resize { background:color-mix(in srgb,currentColor 12%,transparent); }
+  .planner-day-lane:has(> [data-direct-plan-dragging="true"]) { z-index:3; }
+  .planner-block[data-direct-plan-dragging="true"] { z-index:7; cursor:grabbing; outline:2px solid var(--color-accent); opacity:.94; }
+}

@@ -1,9 +1,11 @@
 import type { HubActivity } from "./hubActivity";
 
+import { cleanFocusDetails, type FocusDetails } from "./focusDetails";
+
 export const sprintMinutes = [10,15,25,45,60] as const;
 export type FocusMode = "pomodoro" | "sprint";
 export type Phase = "focus" | "short" | "long";
-export type Run = {id:string; durationMs:number; remainingMs:number; deadline:number|null};
+export type Run = {id:string; durationMs:number; remainingMs:number; deadline:number|null; details?:FocusDetails};
 export type FocusClock = {mode:FocusMode; sprint:number; phase:Phase; rounds:number; run:Run|null};
 export const initialClock:FocusClock={mode:"pomodoro",sprint:25,phase:"focus",rounds:0,run:null};
 const phases:Phase[]=["focus","short","long"];
@@ -36,16 +38,20 @@ export function parseFocusClock(raw:string|null, legacy:string|null):FocusClock 
     const r=value.run;
     if(reasonableId(r?.id)&&Number.isSafeInteger(r.durationMs)&&r.durationMs>0&&r.durationMs<=60*minute&&
        Number.isSafeInteger(r.remainingMs)&&r.remainingMs>0&&r.remainingMs<=r.durationMs&&
-       (r.deadline===null||Number.isSafeInteger(r.deadline)&&r.deadline>0))s.run=r;
+       (r.deadline===null||Number.isSafeInteger(r.deadline)&&r.deadline>0)) {
+      const details=cleanFocusDetails(r.details);
+      s.run={id:r.id,durationMs:r.durationMs,remainingMs:r.remainingMs,deadline:r.deadline,...(details&&{details})};
+    }
     return s;
   }catch{return initialClock;}
 }
 export function timeLeft(run:Run,now:number) {
   return run.deadline===null ? run.remainingMs : Math.min(run.remainingMs,Math.max(0,run.deadline-now));
 }
-export function startFocus(s:FocusClock,id:string,now:number):FocusClock {
+export function startFocus(s:FocusClock,id:string,now:number,selection?:FocusDetails):FocusClock {
   const duration=durationFor(s);
-  return s.run?s:{...s,run:{id,durationMs:duration,remainingMs:duration,deadline:now+duration}};
+  const details=s.mode==="sprint"||s.phase==="focus"?cleanFocusDetails(selection):undefined;
+  return s.run?s:{...s,run:{id,durationMs:duration,remainingMs:duration,deadline:now+duration,...(details&&{details})}};
 }
 export function pauseFocus(s:FocusClock,now:number):FocusClock {
   if(!s.run||s.run.deadline===null)return s;
@@ -66,7 +72,7 @@ export function finishFocus(s:FocusClock,now:number):{state:FocusClock;activity?
   const seconds=Math.floor((s.run.durationMs-remaining)/1000);
   const done=remaining===0;
   const activity=(s.mode==="sprint"||s.phase==="focus")&&seconds>0
-    ? {id:s.run.id,seconds,endedAt:done?s.run.deadline??now:now,kind:"focus" as const}:undefined;
+    ? {id:s.run.id,seconds,endedAt:done?s.run.deadline??now:now,kind:"focus" as const,...(s.run.details&&{details:s.run.details})}:undefined;
   const state={...s,run:null};
   if(s.mode==="sprint")return {state,activity,note:activity?"Focus time added to Progress.":"Timer stopped."};
   if(s.phase!=="focus") {

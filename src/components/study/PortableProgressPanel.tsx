@@ -8,7 +8,7 @@ import {
 } from "@/lib/portableProgress";
 
 const options: ReadonlyArray<{ id: BrowserProgressCategory; label: string }> = [
-  { id: "subjects", label: "My Subjects (unsynced browser list)" },
+  { id: "subjects", label: "Desk subjects (unsynced browser list)" },
   { id: "ratings", label: "Topic checklist ratings (this browser)" },
   { id: "scores", label: "Saved paper scores and attempt history (this browser)" },
   { id: "bankScores", label: "Question Bank marks (this browser)" },
@@ -80,12 +80,12 @@ export function PortableProgressPanel() {
 
   return <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby={titleId}>
     <h3 id={titleId} className="font-bold">Download or clear progress</h3>
-    <p className="mt-1 text-sm text-secondary">Checklist ratings and scores stay in this browser. With Study Sync, My Subjects uses a separate account list. Clearing the unsynced list won’t change what your account shows here or on other devices.</p>
+    <p className="mt-1 text-sm text-secondary">Checklist ratings and scores stay in this browser. With Study Sync, My Desk uses a separate account list. Clearing the unsynced list won’t change what your account shows here or on other devices.</p>
     <p className="mt-2 text-sm text-secondary">These controls don’t delete your account, synced progress, Mistake Bank, answers, timers, activity totals or paper checkmarks. The JSON download is a record for you to keep, not a restore file.</p>
     <div className="mt-4 grid gap-4 lg:grid-cols-2">
       <fieldset className="rounded-xl border border-[var(--surface-border)] p-3">
         <legend className="px-1 font-semibold">Download a copy</legend>
-        {[...options, ...(scope ? [{id: "accountSubjects" as const, label: "My Subjects (account list last saved here)"}] : [])].map(item =>
+        {[...options, ...(scope ? [{id: "accountSubjects" as const, label: "Desk subjects (account list last saved here)"}] : [])].map(item =>
           <label className="flex min-h-11 items-center gap-2 text-sm" key={item.id}>
             <input type="checkbox" checked={download.includes(item.id)} onChange={e => setDownload(toggle(download, item.id, e.target.checked))} />
             {item.label}

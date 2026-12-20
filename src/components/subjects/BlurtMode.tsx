@@ -1,5 +1,6 @@
 "use client";
 
+import { NotebookStudyCaptureButton } from "@/components/notebook/NotebookStudyCaptureButton";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { useEffect, useRef, useState } from "react";
 import { blurtSeconds, reviewBlurt, type BlurtTopic } from "@/lib/blurtMode";
@@ -9,7 +10,7 @@ const choices=[60,120,180,300];
 const control="min-h-11 rounded-lg border border-[var(--surface-border)] bg-primary-light px-3 text-sm";
 const action="min-h-11 rounded-lg border border-accent px-4 text-sm font-semibold text-accent hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent";
 
-export function BlurtMode({topics}:{topics:readonly BlurtTopic[]}) {
+export function BlurtMode({topics,subjectPath}:{topics:readonly BlurtTopic[];subjectPath:string}) {
   const [phase,setPhase]=useState<Phase>("setup");
   const [selected,setSelected]=useState(topics[0]?.id??"custom");
   const [custom,setCustom]=useState("");
@@ -24,6 +25,13 @@ export function BlurtMode({topics}:{topics:readonly BlurtTopic[]}) {
   const name=topic?.title??custom.trim();
   const points=topic?.points??[];
   const results=phase==="review"?reviewBlurt(draft,points):[];
+  useEffect(()=>{
+    const requested = new URLSearchParams(window.location.search).get("topic");
+    if(requested && topics.some(topic => topic.id===requested)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read the exact activity source after hydration
+      setSelected(requested);
+    }
+  },[topics]);
   useEffect(()=>{
     if(phase==="review") { review.current?.focus(); return; }
     if(phase!=="writing") return;
@@ -40,7 +48,7 @@ export function BlurtMode({topics}:{topics:readonly BlurtTopic[]}) {
     setDraft("");setTimedOut(false);setRemaining(seconds);setDeadline(Date.now()+seconds*1000);setPhase("writing");
   }
   return <section className="mt-6 grid gap-4 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4 sm:p-6" aria-label="Blurt practice">
-    <p className="text-sm text-secondary">Close your notes and write everything you remember. Your writing is not sent or saved, so don’t refresh during a session.</p>
+    <p className="text-sm text-secondary">Close your notes and write everything you remember. Your writing stays on this page unless you choose to save it to My Notebook.</p>
     {phase==="setup" ? <>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="grid gap-1 text-sm font-semibold">Topic<select className={control} value={selected} onChange={e=>setSelected(e.target.value)}>
@@ -70,7 +78,15 @@ export function BlurtMode({topics}:{topics:readonly BlurtTopic[]}) {
           <strong>{result.status==="revisit"?"Revisit this point":"Matching words found"}</strong><p>{result.point}</p>
         </li>)}</ul>
       </> : <p className="text-sm text-secondary">No automatic check for this topic yet. Compare your recall with your notes and highlight facts, examples or explanations you missed.</p>}
-      <button type="button" className={action+" justify-self-start"} onClick={()=>setPhase("setup")}>Try another blurt</button>
+      <div className="flex flex-wrap items-start gap-2">
+        <NotebookStudyCaptureButton
+          className={action+" inline-flex items-center justify-center gap-1.5 disabled:opacity-50"}
+          disabled={!draft.trim()}
+          capture={{kind:"blurt",subjectPath,topic:name,topicId:topic?.id,recall:draft,timerSeconds:seconds,timedOut,
+            pointCount:results.length,mentionCount:results.filter(result=>result.status==="mentioned").length}}
+        >Save my blurt to Notebook</NotebookStudyCaptureButton>
+        <button type="button" className={action} onClick={()=>setPhase("setup")}>Try another blurt</button>
+      </div>
     </>}
   </section>;
 }

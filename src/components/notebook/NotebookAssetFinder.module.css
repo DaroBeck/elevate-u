@@ -1,0 +1,14 @@
+.finder{display:grid;gap:.52rem;min-width:0;font-size:.8rem}
+.finder>p{margin:0;color:var(--color-secondary)}
+.search{display:flex;align-items:center;gap:.35rem;border:1px solid var(--surface-border);border-radius:.55rem;padding:.05rem .48rem;min-height:2.75rem}
+.search input{min-width:0;flex:1;background:transparent;font-size:1rem;padding:.3rem;color:var(--foreground)}
+.search:focus-within{outline:2px solid var(--color-accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:.25rem}
+.tabs button,.more{min-height:2.75rem;border:1px solid var(--surface-border);border-radius:.47rem;padding:.36rem .55rem}
+.tabs button[aria-pressed=true]{color:var(--color-accent);background:var(--surface-strong)}
+.results{display:grid;gap:.28rem;max-height:48vh;overflow:auto;overscroll-behavior:contain;padding:.12rem}
+.results button{width:100%;display:flex;align-items:start;gap:.4rem;text-align:left;min-height:2.75rem;padding:.42rem;border-radius:.48rem;border:1px solid var(--surface-border);overflow-wrap:anywhere}
+.results button:hover{background:var(--surface-strong)}
+.results button svg{flex:none;color:var(--color-accent);margin-top:.14rem}
+.results button small,.results button strong{display:block}
+.results button small{margin-top:.15rem;color:var(--color-secondary)}

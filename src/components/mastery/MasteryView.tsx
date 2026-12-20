@@ -1,5 +1,7 @@
 "use client";
 
+import { MathText } from "@/components/shared/MathText";
+
 import { Check, ChevronDown, Lock, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -311,7 +313,7 @@ function QuestionCard({
           </span>
         )}
       </div>
-      <p className="mt-2 font-semibold text-foreground">{question.prompt}</p>
+      <p className="mt-2 font-semibold text-foreground"><MathText text={question.prompt}/></p>
 
       {question.type === "mcq" ? (
         <div className="mt-3 grid gap-2">
@@ -333,7 +335,7 @@ function QuestionCard({
                 onClick={() => onAnswer(opt.id)}
                 className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm transition-colors ${cls}`}
               >
-                <span>{opt.text}</span>
+                <span><MathText text={opt.text}/></span>
                 {result && isCorrect && (
                   <Check className="size-4 shrink-0 text-green-400" aria-hidden="true" />
                 )}
@@ -399,7 +401,7 @@ function QuestionCard({
               <span className="font-semibold text-red-400">Not quite.</span>
               {result.acceptedAnswer && (
                 <span className="text-secondary">
-                  Answer: <span className="text-foreground">{result.acceptedAnswer}</span>
+                  Answer: <span className="text-foreground"><MathText text={result.acceptedAnswer}/></span>
                 </span>
               )}
               {canRetry ? (
@@ -425,7 +427,7 @@ function QuestionCard({
             </>
           )}
           {result.explanation && (
-            <p className="w-full text-secondary">{result.explanation}</p>
+            <p className="w-full text-secondary"><MathText text={result.explanation}/></p>
           )}
         </div>
       )}

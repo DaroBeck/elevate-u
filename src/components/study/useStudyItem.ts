@@ -4,18 +4,18 @@ import type { StudySubject } from "@/lib/studyWorkspace";
 import { recordStudyVisit } from "./studyStorage";
 
 type Item = { id: string; title: string; available?: boolean };
-export function useStudyItem(items: Item[], subject?: StudySubject) {
-  const [index, setIndex] = useState(0);
+export function useStudyItem(items: Item[], subject?: StudySubject, defaultIndex = 0) {
+  const [index, setIndex] = useState(defaultIndex);
   useEffect(() => {
     function restore() {
       const key = new URLSearchParams(window.location.search).get("item");
       const at = key ? items.findIndex(entry => entry.id === key && entry.available !== false) : -1;
-      setIndex(at >= 0 ? at : 0);
+      setIndex(at >= 0 ? at : defaultIndex);
     }
     restore();
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
-  }, [items]);
+  }, [items,defaultIndex]);
   function select(next: number) {
     const entry = items[next];
     if (!entry) return;

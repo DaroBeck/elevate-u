@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { notebookCaptureHref } from "@/lib/notebookContext";
 import { useState, type FormEvent } from "react";
-import { PaperReviewActions, PaperReviewDialog } from "./PaperReviewDialog";
+import { PaperReviewActions, PaperReviewDialog, type PaperReviewAction } from "./PaperReviewDialog";
 import type { MistakeSource } from "./MistakeBank";
 import { notifyChecklistChanged, storePaperScoreLabel, type SavedPaperScore } from "@/lib/paperChecklist";
 import { recordPaperScore, type PaperMode } from "@/lib/paperScoreHistory";
@@ -12,7 +14,7 @@ export function FinishedPaperReview({ archive, paper, scheme, source, onScoreSav
 }) {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
-  const [review, setReview] = useState<{ source: MistakeSource; score?: SavedPaperScore; open: boolean }>();
+  const [review, setReview] = useState<{ source: MistakeSource; score?: SavedPaperScore; open: boolean; action?: PaperReviewAction }>();
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!paper) return;
@@ -36,7 +38,8 @@ export function FinishedPaperReview({ archive, paper, scheme, source, onScoreSav
     setReview({ source: source(), score: { key, label: paper.title, value: raw, max: paper.maxMarks, mode }, open: true });
   }
   return <div className="space-y-3">
-    <PaperReviewActions scheme={scheme} />
+    <PaperReviewActions scheme={scheme} choose={paper ? action=>setReview({source:source(),open:true,action}) : undefined} />
+    {paper && <Link prefetch={false} className="hub-link min-h-11" href={notebookCaptureHref("/"+archive+"/past-papers?"+new URLSearchParams({focusPaper:pastPaperKey(paper)}), [paper.title,paper.session,paper.code].filter(Boolean).join(" · "))}>Take a note on this paper</Link>}
     {paper ? <>
       <form onSubmit={save} className="flex flex-wrap items-end gap-2">
         <label className="text-sm">Your marked score
@@ -48,6 +51,6 @@ export function FinishedPaperReview({ archive, paper, scheme, source, onScoreSav
       {review?.score && !review.open && <button type="button" className="hub-link" onClick={() => setReview({ ...review, open: true })}>Review my score</button>}
     </> : <button className="hub-primary" type="button" onClick={() => setReview({ source: source(), open: true })}>Save one question to retry</button>}
     {error && <p role="alert" className="text-sm text-secondary">{error}</p>}
-    {review?.open && <PaperReviewDialog source={review.source} scheme={scheme} scoreSaved={Boolean(review.score)} scoreContext={review.score ? { archive, score: review.score } : undefined} initialAction={paper ? undefined : "retry"} close={() => setReview({ ...review, open: false })} />}
+    {review?.open && <PaperReviewDialog source={review.source} scheme={scheme} scoreSaved={Boolean(review.score)} scoreContext={review.score ? { archive, score: review.score } : undefined} initialAction={paper ? review.action : "retry"} close={() => setReview({ ...review, open: false })} />}
   </div>;
 }

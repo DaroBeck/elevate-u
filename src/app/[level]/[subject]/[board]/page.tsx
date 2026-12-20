@@ -1,3 +1,6 @@
+import { OcrFsmqArchiveLinks } from "@/components/subjects/OcrFsmqArchiveLinks";
+import { ocrAdditionalMaths } from "@/lib/paperArchives/ocrFsmqRoutes";
+import { fsmqFullCourseKey, getPublishedFsmqCourse } from "@/lib/fsmqFullCoursePreview";
 import { formulaSheetFor } from "@/lib/studySheets/data";
 import { CourseResourceLink } from "@/components/subjects/CourseResourceLink";
 import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
@@ -187,9 +190,12 @@ export default async function SubjectBoardPage({
       getDisplayCourse(level, subject, board),
     ]);
   const contentBlocks = overview.filter(hasContentBlock);
+  const builtInCourse = getPublishedFsmqCourse([level,subject,board].join("/"));
+  const fsmqLessonOutline = builtInCourse && !course.topics.length && !course.description?.trim();
   const resources = getAvailableResources({
-    pastPapers, mastery, revisionNotes, topicalQuestions, course,
+    pastPapers, mastery, revisionNotes, topicalQuestions, course: builtInCourse ?? course,
   });
+  if (studySubject.path === `/${fsmqFullCourseKey}`) resources["topic-practice"] = true;
 
   // Link straight to a sole document; use the listing for multiple documents.
   const boundaryDocs = gradeBoundaryDocs.filter((doc) => doc.url.trim());
@@ -227,6 +233,7 @@ export default async function SubjectBoardPage({
         <SubjectStudyActions subject={studySubject} label="Subject overview" specs={setupSpecs} />
       </SubjectPageHeading>
       <ReportResource target={{ level, subject, board }} />
+      {studySubject.path === ocrAdditionalMaths && <OcrFsmqArchiveLinks />}
 
       {qualificationNote && (
         <p className="mt-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4 py-3 text-sm text-secondary">
@@ -255,7 +262,7 @@ export default async function SubjectBoardPage({
           className="font-semibold text-accent underline-offset-4 hover:underline"><time dateTime={nextSitting.date}>{sittingDate}</time></DocumentLink> : "No verified date yet"}
       </p>
 
-      <section className="mt-8" aria-label="Subject content">
+      <section id="subject-resources" className="mt-8 scroll-mt-24" aria-label="Subject content">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="text-xs text-secondary">Locks show the planned access level. Coming soon means the resource isn’t published yet.</p>
           <Link href="/memberships" className="text-xs font-semibold text-accent hover:underline">Compare memberships</Link>
@@ -266,9 +273,11 @@ export default async function SubjectBoardPage({
             const assessmentOnly = slug === "past-papers" && !resources[slug] &&
               Boolean(pastPapers?.source?.url && pastPapers?.archiveNote);
             const labelText = assessmentOnly ? "Assessment resources" : slug === "past-papers" && level === "ap" ? "Released assessment materials" : label;
-            const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline." : description;
+            const detail = assessmentOnly ? "Open the official exam board guidance or course assessment outline."
+              : fsmqLessonOutline && slug === "full-course" ? "Lesson outlines, learning objectives and practice resources."
+              : description;
             const tierNote = slug === "revision-notes"
-              ? resources[slug] && revisionNotes.topics.flatMap(topic => topic.subtopics).slice(0, 1).some(subtopic => hasRichContent(subtopic.html))
+              ? resources[slug] && revisionNotes.topics.flatMap(topic => topic.subtopics).slice(0, 1).some(subtopic => Boolean(subtopic.bundle?.pages) || hasRichContent(subtopic.html))
                 ? "Free sample · all notes with Silver"
                 : "Full collection planned for Silver"
               : accessNote;
@@ -287,7 +296,9 @@ export default async function SubjectBoardPage({
                   <p className="mt-4 font-bold text-foreground">{label}</p>
                   <p className="mt-1 text-sm text-secondary">{description}</p>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <ComingSoon />
+                    {slug === "full-course" || slug === "topic-practice"
+                      ? <span className="text-xs font-semibold text-secondary">{slug === "full-course" ? "Course outline" : "Topic list"}</span>
+                      : <ComingSoon />}
                     {tierNote && <span className="text-xs text-secondary">{tierNote}</span>}
                   </div>
                 </CourseResourceLink>

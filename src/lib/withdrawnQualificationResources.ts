@@ -1,0 +1,170 @@
+import cambridgeArchiveDec20 from "./paperArchives/addons/verified-cambridge-withdrawn-0610-20261220.json";
+import cambridgeDomesticLegacy from "./paperArchives/addons/verified-cambridge-domestic-historical-20261220.json";
+import wjecArchiveDec20 from "./paperArchives/addons/verified-wjec-legacy-0410-20261220.json";
+import ocrEarlyGceDec20 from "./paperArchives/addons/verified-ocr-early-gce-20261220.json";
+import ocrWithdrawnDec20 from "./paperArchives/addons/verified-ocr-withdrawn-dec20.json";
+import preUJune2012 from "./paperArchives/addons/verified-cambridge-pre-u-2012-20261220.json";
+import withdrawnPearsonBusiness from "./paperArchives/addons/verified-pearson-withdrawn-business-20261220.json";
+import apRetiredDocumentLinks from "./paperArchives/addons/ap-retired-document-links.json";
+import scottishModernBackfill from "./paperArchives/addons/scottish-intermediate-access-backfill.json";
+import scottishStandardGradeBackfill from "./paperArchives/addons/scottish-standard-grade-backfill.json";
+import ukWithdrawnSpecimens from "./paperArchives/addons/verified-uk-withdrawn-specimens-20261219.json";
+import ukWithdrawnLegacyFollowup from "./paperArchives/addons/verified-uk-withdrawn-papers-followup-20261219.json";
+import ukWithdrawnLegacy from "./paperArchives/addons/verified-uk-withdrawn-papers-20261219.json";
+import hostedOfqualDocuments from "./paperArchives/addons/hosted-ofqual-archive.json";
+import verifiedArchiveBatch from "./paperArchives/addons/verified-withdrawn-archive-batch.json";
+import verifiedPaperCompanions from "./paperArchives/addons/verified-withdrawn-paper-companions.json";
+import pearsonWithdrawnGcse from "./paperArchives/addons/verified-pearson-withdrawn-gcse.json";
+import pearsonWithdrawnAea from "./paperArchives/addons/verified-pearson-withdrawn-aea.json";
+import pearsonWithdrawnGce from "./paperArchives/addons/verified-pearson-withdrawn-a-level.json";
+import pearsonWithdrawnDiploma from "./paperArchives/addons/verified-pearson-withdrawn-diploma.json";
+import pearsonPrincipalLearning from "./paperArchives/addons/verified-pearson-withdrawn-principal-learning.json";
+import cambridgeWithdrawnPreU from "./paperArchives/addons/verified-cambridge-withdrawn-pre-u.json";
+import { archivedQualifications, qualificationArchivePath } from "./qualificationArchive";
+import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
+import { withdrawalCollections, type ArchiveResource, type WithdrawalCollection, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
+import { scottishHistoricalExamPapers } from "./scottishHistoricalExamPapers";
+import { scottishLegacyHigherPapers } from "./scottishLegacyHigherPapers";
+import { historicalArchiveSubjects, historicalPlaceholderTitles } from "./withdrawnQualificationHistorical";
+import { recoveredWithdrawnDocuments, withdrawnDiscoveryFolders } from "./paperArchives/freeExamPapersArchive";
+import { additionalArchiveResources, archivedExamCodes } from "./withdrawnQualificationDocuments";
+
+export const archiveSubjectKey = (record: Pick<WithdrawalRecord, "title">) => record.title
+  .toLowerCase().normalize("NFKD").replace(/\p{Mark}/gu, "")
+  .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export const archiveResourcePath = (category: string, subject: string) =>
+  `${qualificationArchivePath}/${category}/${subject}/resources`;
+export const archiveCategoryPath = (category: string) => `${qualificationArchivePath}?category=${category}#${category}`;
+
+const standalone = {
+  id: "fsmq", title: "OCR FSMQ", scope: "Level 2 · OCR",
+  summary: "The withdrawn Intermediate FSMQ. The current Level 3 Additional Mathematics qualification is separate.",
+  sources: [],
+  records: archivedQualifications.map(item => ({
+    title: item.title, code: item.code, date: item.lastAssessment, detail: item.summary,
+    source: item.source, resources: [
+      {label: "OCR 6989 specification (PDF)", href: ocrFoundationsSpecification},
+      {label: "Browse all available 6989 past papers", href: item.href},
+    ],
+  })),
+};
+
+export const archiveResourceCollections: readonly WithdrawalCollection[] = [
+  standalone,
+  ...withdrawalCollections.map(section => section.id === "historical-uk" ? {
+    ...section, records: section.records.filter(record => !historicalPlaceholderTitles.has(record.title)),
+  } : section),
+  ...historicalArchiveSubjects,
+  ...scottishHistoricalExamPapers,
+  ...scottishLegacyHigherPapers,
+];
+
+const index = new Map(archiveResourceCollections.map(group => [
+  group.id, { group, subjects: new Map(group.records.map(record => [archiveSubjectKey(record), record])) },
+]));
+
+const withdrawnApAssetUrls = new Set<string>(apRetiredDocumentLinks.confirmed);
+const scottishModernAdditions: Readonly<Record<string, readonly ArchiveResource[]>> = scottishModernBackfill;
+const scottishStandardGradeAdditions: Readonly<Record<string, readonly ArchiveResource[]>> = scottishStandardGradeBackfill;
+
+const newlyVerifiedPublisherResources: Readonly<Record<string,readonly ArchiveResource[]>> = {
+  ...pearsonWithdrawnGcse,
+  ...pearsonWithdrawnAea,
+  ...pearsonWithdrawnGce,
+  ...pearsonWithdrawnDiploma,
+  ...pearsonPrincipalLearning,
+  ...cambridgeWithdrawnPreU,
+};
+
+export function getArchiveResourceEntry(category: string, subject: string) {
+  const collection = index.get(category);
+  const record = collection?.subjects.get(subject);
+  if (!collection || !record) return null;
+  const { group } = collection;
+  const key = `${category}/${subject}`;
+  const code = record.code || archivedExamCodes[key];
+  const batch = verifiedArchiveBatch as Readonly<Record<string, readonly ArchiveResource[]>>;
+  const resources = [...(record.resources ?? []), ...(additionalArchiveResources[key] ?? []),
+    ...(code && additionalArchiveResources[`${category}/${code}`] || []),
+    ...recoveredWithdrawnDocuments(category, subject, code),
+    ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : []),
+    ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...(newlyVerifiedPublisherResources[key] ?? []),
+    ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((cambridgeDomesticLegacy as Readonly<Record<string, {resources: readonly ArchiveResource[]}>>)[key]?.resources ?? []),
+    ...((preUJune2012 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((withdrawnPearsonBusiness as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...(scottishStandardGradeAdditions[key] ?? []),
+    ...(scottishModernAdditions[key] ?? []),
+    ...((ocrWithdrawnDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ocrEarlyGceDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((wjecArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ukWithdrawnLegacyFollowup as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ukWithdrawnSpecimens as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? [])];
+  const isRetiredApAsset = ({href}: ArchiveResource) => category === "ap" && withdrawnApAssetUrls.has(href);
+  const hasRetiredApAssets = resources.some(isRetiredApAsset);
+  const seen = new Set<string>();
+  const hosted = category === "14-19-diploma" || category === "principal-learning"
+    ? (hostedOfqualDocuments as Readonly<Record<string, string>>)[subject]
+    : undefined;
+  const genuinelyHosted = resources.filter(resource => !isRetiredApAsset(resource)).map<ArchiveResource>(resource => {
+    // Only substitute the named, individually cleared Ofqual PDF. In particular,
+    // Pearson, AQA and other exam papers remain links to the publisher or archive.
+    if (!hosted || !/^https:\/\/assets\.publishing\.service\.gov\.uk\//i.test(resource.href)
+      || resource.href.split("/").at(-1) !== hosted.split("/").at(-1)) return resource;
+    return {
+      ...resource,
+      href: `/archive-documents/ofqual-2011/${subject}.pdf`,
+      attribution: {
+        source: hosted, licence: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/open-government-licence.htm",
+        notice: "Ofqual, 2011. Contains public sector information licensed under the Open Government Licence. Publisher logo omitted; withdrawn status retained.",
+      },
+    };
+  });
+  const unique = genuinelyHosted.filter(resource => {
+    // Cambridge and FreeExamPapers sometimes expose the same document under
+    // both www/non-www; Cambridge's asset paths are also case-insensitive.
+    const signature = /^https:\/\/(?:www\.)?cambridgeinternational\.org\/images\//i.test(resource.href)
+      ? resource.href.toLowerCase().replace("://www.", "://")
+      : resource.href.replace(/^https:\/\/www\.freeexampapers\.com\//i, "https://freeexampapers.com/");
+    if (seen.has(signature)) return false;
+    seen.add(signature);
+    return true;
+  });
+  return { group, record, code, subject, resources: unique, hasRetiredApAssets, discovery: withdrawnDiscoveryFolders(category, subject, code), path: archiveResourcePath(category, subject) };
+}
+
+export function archiveDirectoryEntries() {
+  return archiveResourceCollections.map(group => ({
+    id: group.id, title: group.title, summary: group.summary, scope: group.scope,
+    records: group.records.map(record => {
+      const subject = archiveSubjectKey(record);
+      const entry = getArchiveResourceEntry(group.id, subject);
+      const resourceCount = entry?.resources.length ?? 0;
+      const questionPaperCount = entry?.resources.filter(isArchiveQuestionPaper).length ?? 0;
+      return { subject, title: record.title, code: entry?.code, date: record.date, detail: record.detail, resourceCount, questionPaperCount, hasMaterials: resourceCount > 0 };
+
+    }).sort((a,b)=>a.title.localeCompare(b.title,"en")),
+  }));
+}
+
+export type ArchiveDirectory = ReturnType<typeof archiveDirectoryEntries>;
+export type ArchiveResourceEntry = NonNullable<ReturnType<typeof getArchiveResourceEntry>>;
+
+export function isExamMaterial(resource: ArchiveResource) {
+  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions|scoring guidelines|data and formulae booklet|moderator.?s? reports?|assessment materials|sample assessment booklet|assessment instructions|paper insert)/i.test(resource.label)
+    && !/past-paper finder/i.test(resource.label);
+}
+
+
+export function isArchiveQuestionPaper(resource: ArchiveResource) {
+  const { href, label } = resource;
+  if (/^\d{4} paper insert or companion\b/i.test(label)) return false;
+  if (href.startsWith("/archive/") && /browse all available .*past papers/i.test(label)) return true;
+  if (!/\.(?:pdf|ashx|jpe?g|png)(?:[?#]|$)/i.test(href)) return false;
+  if (/mark(?:ing)? (?:scheme|instructions)|scoring|report|commentary|formula/i.test(label)
+    && !/(?:question|specimen) papers? and (?:mark(?:ing)? (?:schemes?|instructions)|scoring)/i.test(label)) return false;
+  return /(?:\bquestion papers?\b|\b(?:specimen|sample|practice|past) (?:exam )?papers?\b|\bpaper \d|free.response questions|released exams|sample assessment booklet)/i.test(label);
+}

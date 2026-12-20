@@ -1,5 +1,7 @@
-import { Bookmark, LayoutDashboard, NotebookPen, Search } from "lucide-react";
+import { Bookmark, FolderClosed, LayoutDashboard, LibraryBig, NotebookPen, Search } from "lucide-react";
 import Link from "next/link";
+import { ThemePicker } from "@/components/layout/ThemePicker";
+import { bookmarksHref, deskHref, deskSubjectsHref, libraryHref } from "@/lib/deskNavigation";
 import { secondaryMenu, studyMenu } from "@/lib/navigation";
 
 export function DesktopSecondaryMenu({ onClose }: { onClose: () => void }) {
@@ -12,7 +14,7 @@ export function DesktopSecondaryMenu({ onClose }: { onClose: () => void }) {
       <div className="mb-2 rounded-lg border border-accent/25 bg-accent/8 p-1">
         <p className="px-2.5 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wider text-secondary">Study</p>
         {studyMenu.map((item) => {
-          const Icon = item.href === "/hub" ? LayoutDashboard : item.href === "/my-subjects" ? Bookmark : NotebookPen;
+          const Icon = item.href === deskHref ? LayoutDashboard : item.href === deskSubjectsHref ? FolderClosed : item.href === libraryHref ? LibraryBig : item.href === bookmarksHref ? Bookmark : NotebookPen;
           return (
             <Link key={item.href} href={item.href} onClick={onClose} className="flex min-h-11 items-center gap-2 rounded-md px-2.5 text-sm font-semibold text-foreground hover:bg-accent/15">
               <Icon className="size-4 text-accent" aria-hidden="true" />
@@ -21,6 +23,7 @@ export function DesktopSecondaryMenu({ onClose }: { onClose: () => void }) {
           );
         })}
       </div>
+      <ThemePicker className="mb-3" />
       {secondaryMenu.map((item) => (
         <Link
           key={item.href}

@@ -1,5 +1,4 @@
-import { archiveDefaultOptions } from "@/lib/paperPractice";
-import { getDisplayPastPapers } from "@/lib/pastPapersStore";
+import { getCourseStudyOptions } from "@/lib/courseStudyOptions.server";
 import { emptySubjectDefaultOptions } from "@/lib/studySubjectDefaults";
 import { examBoardsFor, resolveSubjectForLevel, type Level } from "@/lib/subjects";
 import type { NextRequest } from "next/server";
@@ -12,8 +11,7 @@ export async function GET(request: NextRequest) {
   if (!name || !examBoardsFor(level as Level, name).some(item => item.code === board)) {
     return Response.json(emptySubjectDefaultOptions, { status: 404 });
   }
-  const archive = await getDisplayPastPapers(level, subject, board);
-  return Response.json(archiveDefaultOptions(path.slice(1), archive?.papers ?? []), {
+  return Response.json(await getCourseStudyOptions(level, subject, board), {
     headers: { "Cache-Control": "public, max-age=300" },
   });
 }

@@ -1,6 +1,9 @@
+import { noteMatchesChoice, readNoteVariant, type NoteVariant } from "./noteVariants";
+import { canViewSubtopic, type MembershipTier } from "./membership";
+import { legacyNotesLink, parseNoteBundle, type NoteBundle } from "./revisionNoteAssets";
+
 // Revision notes are organised as Topics → Subtopics, each subtopic holding
-// rich HTML content. Shown in a two-pane reader (topic tree on the left, notes
-// on the right) and authored by staff at /staff/revision-notes.
+// rich HTML content. Shown in a two-pane reader (notes on the left, topics on the right) and authored by staff at /staff/revision-notes.
 
 export type RnSubtopic = {
   id: string;
@@ -9,6 +12,8 @@ export type RnSubtopic = {
   html: string;
   // The downloadable PDF version (R2 / external link).
   pdfUrl?: string;
+  bundle?: NoteBundle;
+  variant?: NoteVariant;
 };
 export type RnTopic = { id: string; title: string; subtopics: RnSubtopic[] };
 export type RevisionNotes = {
@@ -42,9 +47,13 @@ export function parseRevisionTopics(value: unknown): RnTopic[] {
       for (const rawSub of t.subtopics) {
         if (!rawSub || typeof rawSub !== "object") continue;
         const s = rawSub as Record<string, unknown>;
+        const bundle = parseNoteBundle(s.bundle);
+        const variant=readNoteVariant(s.variant);
         subs.push({
           id: typeof s.id === "string" ? s.id : nextId("s"),
           title: String(s.title ?? ""),
+          ...(bundle ? {bundle} : {}),
+          ...(variant ? {variant} : {}),
           html: String(s.html ?? ""),
           ...(typeof s.pdfUrl === "string" && s.pdfUrl
             ? { pdfUrl: s.pdfUrl }
@@ -112,9 +121,47 @@ export function notesForMember(notes: RevisionNotes, canView: (globalIndex: numb
       ...topic,
       subtopics: topic.subtopics.map(sub => {
         const open = canView(index++);
-        const { pdfUrl, ...rest } = sub;
+        const { pdfUrl, bundle: _privateBundle, ...rest } = sub;
+        void _privateBundle;
         return open ? { ...rest, ...(canDownload && pdfUrl ? { pdfUrl } : {}) } : { ...rest, html: "" };
       }),
     })),
   };
+}
+
+export function canReadNote(sub: RnSubtopic | undefined, index: number, tier: MembershipTier) {
+  // A whole-course PDF must not accidentally become the free first-subtopic taster.
+  return sub?.bundle?.courseReader ? tier !== "free" : canViewSubtopic(index,tier);
+}
+
+/** Information needed for the viewer, without any bucket keys or source links. */
+export function revisionReaderData(notes: RevisionNotes, tier: MembershipTier) {
+  return flattenSubtopics(notes).map(({sub, globalIndex}) => {
+    const allowed=canReadNote(sub,globalIndex,tier);
+    return ({
+    title: sub.title,
+    html: allowed ? sub.html : "",
+    pages: allowed ? sub.bundle?.pages ?? 0 : 0,
+    hasDownload: allowed && Boolean(sub.bundle || legacyNotesLink(sub.pdfUrl)),
+    available:allowed,
+    courseReader:sub.bundle?.courseReader === true,
+    navigation:allowed ? sub.bundle?.navigation : undefined,
+  }); });
+}
+
+
+/** Shared notes apply to every view; an exact note replaces the shared version
+ * of the same topic/subtopic, without changing the permanent PDF asset index. */
+export function noteIndicesForChoice(notes: RevisionNotes, choice: NoteVariant) {
+  const key=(topic:string,sub:string,course:boolean)=>course?"whole-course":
+    JSON.stringify([topic.trim().toLowerCase(),sub.trim().toLowerCase()]);
+  const eligible=flattenSubtopics(notes).filter(({sub})=>noteMatchesChoice(sub.variant,choice));
+  const specificity=(sub:RnSubtopic)=>Number(Boolean(sub.variant?.tier))+Number(Boolean(sub.variant?.format));
+  const greatest=new Map<string,number>();
+  for(const {topic,sub} of eligible) {
+    const k=key(topic.title,sub.title,Boolean(sub.bundle?.courseReader));
+    greatest.set(k,Math.max(greatest.get(k) ?? 0,specificity(sub)));
+  }
+  return eligible.filter(({topic,sub})=>specificity(sub)===greatest.get(key(topic.title,sub.title,Boolean(sub.bundle?.courseReader))))
+    .map(({globalIndex})=>globalIndex);
 }

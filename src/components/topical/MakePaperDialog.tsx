@@ -183,7 +183,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
   const changed = () => setOwnMinutes(undefined);
 
   return <dialog ref={ref} onClose={close} aria-labelledby="make-paper-title"
-    className="m-auto h-[94vh] max-h-[94vh] w-[min(80rem,97vw)] overflow-hidden rounded-3xl border border-[var(--bank-border)] bg-[var(--bank-panel)] p-0 text-foreground backdrop:bg-black/60 [--bank-border:#4a3a6e] [--bank-module:#1f0e40] [--bank-panel:#160533] [--bank-selected-border:#5d58e0] [[data-theme=light]_&]:[--bank-border:#b1b6c8] [[data-theme=light]_&]:[--bank-module:#fff] [[data-theme=light]_&]:[--bank-panel:#f8f9fc]">
+    className="m-auto h-[94vh] max-h-[94vh] w-[min(80rem,97vw)] overflow-hidden rounded-3xl border border-[var(--bank-border)] bg-[var(--bank-panel)] p-0 text-foreground backdrop:bg-black/60 [--bank-border:var(--surface-border-strong)] [--bank-module:var(--color-primary-light)] [--bank-panel:var(--site-feature)] [--bank-selected-border:var(--color-accent)]">
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 border-b border-[var(--bank-border)] px-5 py-3">
         <span className="grid size-10 place-items-center rounded-xl bg-[var(--bank-selected-border)]/25"><FileText className="size-5" aria-hidden="true" /></span>

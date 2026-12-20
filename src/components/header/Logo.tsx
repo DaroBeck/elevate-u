@@ -1,5 +1,30 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useSiteTheme } from "@/components/layout/ThemePicker";
+
+const markSrc = "/branding/logo.png";
+
+export function BrandMark({ compact = false }: { compact?: boolean }) {
+  return <span className={`site-brand-mark ${compact ? "site-brand-mark-small" : ""}`} aria-hidden="true">
+    <Image src={markSrc} alt="" width={compact ? 40 : 64} height={compact ? 34 : 54} sizes={compact ? "40px" : "64px"} preload={!compact} />
+  </span>;
+}
+
+/** For places that ask for the full lockup, not navigation or printed marks. */
+export function FullBrandLogo({ className = "" }: { className?: string }) {
+  const theme = useSiteTheme();
+  if (theme === "dark") return <span className={`inline-flex items-center gap-2 font-bold text-foreground ${className}`}>
+    <BrandMark />
+    <span>Elevate<span className="text-[var(--site-brand-end)]">U</span></span>
+  </span>;
+  return <Image
+    src={theme === "cozy" ? "/branding/logo-forest.png" : "/branding/logo-light.png"}
+    alt="ElevateU" width={600} height={478} sizes="(max-width: 640px) 160px, 240px"
+    className={`h-auto w-40 max-w-full rounded-xl sm:w-60 ${className}`}
+  />;
+}
 
 export function Logo() {
   return (
@@ -8,16 +33,9 @@ export function Logo() {
       className="flex items-center gap-2 shrink-0 ml-4 sm:ml-6 lg:ml-0"
       aria-label="ElevateU home"
     >
-      <Image
-        src="/branding/logo.png"
-        alt="ElevateU logo"
-        width={64}
-        height={54}
-        priority
-        className="h-14 w-auto sm:h-16 lg:h-14 xl:h-16"
-      />
+      <BrandMark />
       <span className="text-xl sm:text-2xl lg:text-xl xl:text-2xl font-bold tracking-tight text-foreground">
-        Elevate<span className="text-brain">U</span>
+        Elevate<span className="text-[var(--site-brand-end)]">U</span>
       </span>
     </Link>
   );

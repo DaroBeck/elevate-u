@@ -72,7 +72,7 @@ function Check({ label, number, state, toggle, withLabel = false, count }: {
   return <label className={`flex min-h-9 cursor-pointer items-center gap-2 ${withLabel ? "px-3 py-2.5" : "min-w-12 justify-center px-3"}`}>
     <input type="checkbox" aria-label={number ? `${number} ${label}` : label} checked={state === true}
       ref={el => { if (el) el.indeterminate = state === "mixed"; }}
-      onChange={toggle} className={`size-4 shrink-0 cursor-pointer scheme-dark [[data-theme=light]_&]:scheme-light ${styles.checkbox} ${focus}`} />
+      onChange={toggle} className={`size-4 shrink-0 cursor-pointer scheme-dark [[data-theme=light]_&]:scheme-light [[data-theme=cozy]_&]:scheme-light ${styles.checkbox} ${focus}`} />
     {withLabel && <span className="flex min-w-0 items-baseline gap-2 text-sm font-medium leading-snug">
       {number && <span className={styles.number}>{number}</span>}
       <span className="min-w-0 [overflow-wrap:anywhere]">{label}<Count n={count} /></span>
@@ -269,11 +269,14 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const outline = displayOutlines.find(item => item.id === spec) ?? displayOutlines[0];
   // Open the exact course option and topic from the checklist or Student Hub.
   useEffect(() => {
-    const match=findBankPracticeTopic(outlines,new URLSearchParams(window.location.search));
+    const params=new URLSearchParams(window.location.search);
+    const requested=params.get("examLevel");
+    const examLevel=aLevel && (requested==="a-level" || (requested==="as-level" && hasAs)) ? requested : "all";
+    const match=findBankPracticeTopic(examLevel==="as-level"?alternateOutlines:outlines,params);
     if (!match) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
-    setSpec(match.outline.id); setChosen(new Set(bankLeafIds(match.topic))); setOpenGroups([match.group.id]);
-  }, [outlines]);
+    setExamLevel(examLevel); setSpec(match.outline.id); setChosen(new Set(bankLeafIds(match.topic))); setOpenGroups([match.group.id]);
+  }, [outlines,alternateOutlines,aLevel,hasAs]);
   const indexed = questionRefs.length > 0;
   const pictured = questionRefs.some(q => q.images);
   const labelsForFormat: Record<string,string> = {
@@ -505,7 +508,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <Segments label="Specification" items={[{id:"current",label:"Current specification"},{id:"legacy",label:"Legacy practice"}]} value={specEra} change={setSpecEra} />
           <div role="group" aria-label="Difficulty" className="flex flex-wrap items-center gap-2">
-            <span className={fieldLabel} title={indexed ? "ElevateU’s estimate from marks, question type and skills" : undefined}>Difficulty</span>
+            <span className={fieldLabel} title={indexed ? "Estimated from marks, question type and skills" : undefined}>Difficulty</span>
             <div className="flex flex-wrap gap-1.5">
               {difficulty.map((item, index) => {
                 const isOn = difficultyChoice.includes(item.id);
@@ -545,7 +548,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     {indexed ? <QuestionBankResults key={matches.length + ":" + (matches[0]?.id ?? "")} matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
       tags={resultTags} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} filterInfo={filterInfo} paperTopics={paperTopics} />
       : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
-      <p>No verified question and mark-scheme pairs have been indexed here yet.</p>
+      <p>No questions with verified mark schemes yet.</p>
       <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>
     </div>}
   </div>;

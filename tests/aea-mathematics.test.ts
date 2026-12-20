@@ -25,11 +25,11 @@ test("the AEA is a separate Level 3 route with the 9811 specification and writte
 test("Pearson's AEA series separate actual sittings, current and legacy papers, and specimen sets", () => {
   const archive = getPastPapers(level, subject, board)!;
   const real = archive.papers.filter(p => p.kind === "past");
-  assert.equal(real.length, 18);
+  assert.equal(real.length, 23);
   assert.deepEqual(real.filter(p => !p.legacy).map(p => p.session), [
     "June 2025", "June 2024", "June 2023", "June 2022", "October 2020", "June 2019",
   ]);
-  assert.deepEqual(real.filter(p => p.legacy).map(p => p.year), [2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2006]);
+  assert.deepEqual(real.filter(p => p.legacy).map(p => p.year), [2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002]);
   assert.equal(archive.papers.filter(p => p.kind === "specimen").length, 2);
   assert.ok(real.every(p => p.markScheme && p.durationMinutes === 180 && p.maxMarks === 100 && p.code === (p.legacy ? "9801/01" : "9811/01")));
   assert.ok(real.every(p => p.examinerReport));

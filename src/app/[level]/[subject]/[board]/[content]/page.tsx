@@ -1,5 +1,11 @@
+import { ocrAdditionalMaths, ocrFoundations } from "@/lib/paperArchives/ocrFsmqRoutes";
+import { ocrFsmqFormulaChange } from "@/lib/ocrFsmqPeriods";
 import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
 import { DocumentLink } from "@/components/shared/DocumentLink";
+import { NotesVariantControls } from "@/components/revision/NotesVariantControls";
+import { getCourseStudyOptions } from "@/lib/courseStudyOptions.server";
+import { noteMatchesChoice, noteVariantFromLabel, noteVariantKey } from "@/lib/noteVariants";
+import { hasSubjectDefaultOptions, emptySubjectDefaultOptions } from "@/lib/studySubjectDefaults";
 import { CourseContext } from "@/components/study/CourseContext";
 import { Suspense } from "react";
 import { BlurtMode } from "@/components/subjects/BlurtMode";
@@ -10,6 +16,7 @@ import { ExamEssentials } from "@/components/subjects/ExamEssentials";
 import { examEssentials } from "@/lib/examEssentials";
 import { checklistExtras } from "@/lib/checklistOutlines";
 import { LearningChecklist } from "@/components/subjects/LearningChecklist";
+import { NotebookResourceLink } from "@/components/notebook/NotebookResourceLink";
 import { SubjectResourceNavigation } from "@/components/subjects/SubjectResourceNavigation";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import { SubjectStudyActions } from "@/components/study/SubjectStudyActions";
@@ -24,6 +31,7 @@ import {
   type Level,
 } from "@/lib/subjects";
 import { ArrowUpRight, Download } from "lucide-react";
+import { supportsExamRouteArchive } from "@/lib/myExamRoute";
 import { isClerkConfigured } from "@/lib/clerk";
 import { findContentType } from "@/lib/subjectContent";
 import { getPastPapers } from "@/lib/paperCatalog";
@@ -34,23 +42,25 @@ import { getGradeBoundaryNotice } from "@/lib/gradeBoundaryNotices";
 import { GradeBoundarySeriesTable } from "@/components/pastpapers/GradeBoundarySeriesTable";
 import { ManageGradeBoundariesLink } from "@/components/pastpapers/ManageGradeBoundariesLink";
 import { ManagePapersLink } from "@/components/pastpapers/ManagePapersLink";
+import { LegacyArchiveSources } from "@/components/pastpapers/LegacyArchiveSources";
+import { legacyDiscoveryFolders, verifiedLegacySupport } from "@/lib/paperArchives/freeExamPapersArchive";
 import { PastPapersView } from "@/components/pastpapers/PastPapersView";
 import { getDisplayRevisionNotes } from "@/lib/revisionNotesStore";
-import { getDisplayCourse } from "@/lib/courseStore";
-import { getDisplayTopicalQuestions } from "@/lib/topicalQuestionsStore";
-import { onlyTopicalSource } from "@/lib/topicalQuestions";
+import FullCourseWorkspace from "@/components/course/FullCourseWorkspace";
+import { ResourceOutlineView } from "@/components/resources/ResourceOutlineView";
+import { resourceChapters } from "@/lib/resourceChapters";
+import { fsmqPracticeMetadata } from "@/lib/topicPracticeFsmq";
+import { fsmqFullCourseKey } from "@/lib/fsmqFullCoursePreview";
 import {
   getDisplayMastery,
   getUserCorrectQuestionIds,
   getUserXp,
 } from "@/lib/masteryStore";
 import { toPublicMastery } from "@/lib/mastery";
-import { getMembershipStatus } from "@/lib/membership.server";
-import { canDownloadNotes, canViewSubtopic } from "@/lib/membership";
-import { notesForMember } from "@/lib/revisionNotes";
-import { currentUser } from "@clerk/nextjs/server";
+import { getMembershipStatus, getRevisionNotesAccess } from "@/lib/membership.server";
+import { flattenSubtopics, noteIndicesForChoice, revisionReaderData } from "@/lib/revisionNotes";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
-import { CourseView } from "@/components/course/CourseView";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from "@/lib/questionBank";
@@ -58,7 +68,7 @@ import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
 import { getIndexedQuestionRefs, hasIndexedQuestions } from "@/lib/questionBankIndexed";
 import { getQuestionBankPilot } from "@/lib/questionBankPilot";
 import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
-import { TopicalQuestionsView } from "@/components/topical/TopicalQuestionsView";
+import { TopicPracticeCatalogue } from "@/components/topical/TopicPracticeCatalogue";
 import { MasteryView } from "@/components/mastery/MasteryView";
 
 function isLevel(value: string): value is Level {
@@ -96,7 +106,7 @@ export default async function SubjectContentPage({
   params, searchParams,
 }: {
   params: Promise<PageParams>;
-  searchParams: Promise<{ print?: string | string[]; variant?: string | string[]; focusPaper?: string | string[] }>;
+  searchParams: Promise<{ print?: string | string[]; variant?: string | string[]; focusPaper?: string | string[]; myRoute?: string | string[] }>;
 }) {
   const { level, subject, board, content } = await params;
   const resolved = resolveParams(await params);
@@ -109,14 +119,21 @@ export default async function SubjectContentPage({
   const seededArchive = isPastPapers ? getPastPapers(level, subject, board) : undefined;
   const hasVerifiedArchive = Boolean(seededArchive);
   const displayedArchive = isPastPapers ? await getDisplayPastPapers(level, subject, board) : null;
+  const archiveKey = `${level}/${subject}/${board}`;
+  const sourceFolders = isPastPapers ? legacyDiscoveryFolders(archiveKey) : [];
+  const legacySupport = isPastPapers ? verifiedLegacySupport(archiveKey) : [];
   const shareTarget = isPastPapers ? (await searchParams).focusPaper : undefined;
   const initialSharedPaper = typeof shareTarget === "string" && shareTarget.length <= 1300 ? shareTarget : null;
+  const examRouteAvailable = isPastPapers && supportsExamRouteArchive(studySubject.path);
+  const examRouteOwner = isPastPapers && isClerkConfigured ? (await auth()).userId ?? "visitor" : "visitor";
+  const initialExamRoute = examRouteAvailable && (await searchParams).myRoute === "1";
   const displayLabel = isPastPapers && level === "ap" ? "Released assessment materials"
     : seededArchive && seededArchive.papers.length === 0 ? "Assessment resources"
     : contentType.label;
   const isGradeBoundaries = contentType.slug === "grade-boundaries";
   const isRevisionNotes = contentType.slug === "revision-notes";
   const isCourse = contentType.slug === "full-course";
+  const isOutlineResource = contentType.slug === "flashcards" || contentType.slug === "mindmaps";
   const isQuestionBank = contentType.slug === "question-bank";
   const isChecklist = contentType.slug === "learning-checklist";
   const isBlurt = contentType.slug === "blurt-mode";
@@ -138,14 +155,37 @@ export default async function SubjectContentPage({
   const revisionNotes = isRevisionNotes || isBlurt
     ? await getDisplayRevisionNotes(level, subject, board)
     : null;
-  const course = isCourse ? await getDisplayCourse(level, subject, board) : null;
-  const topicalQuestions = isTopicPractice
-    ? onlyTopicalSource(await getDisplayTopicalQuestions(level, subject, board), "original")
-    : null;
-  const bankAs = isQuestionBank && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
+  const catalogueVariants=getCourseOverview(level, subject, board);
+  const outlineDetails=isRevisionNotes || isOutlineResource || isTopicPractice ? await getBankSpecificationDetails(level,subject,board) : undefined;
+  const chapterSections = isOutlineResource
+    ? resourceChapters(buildBankOutline(catalogueVariants,level,subject,board,outlineDetails)) : [];
+  const notesOptions=isRevisionNotes ? await getCourseStudyOptions(level,subject,board) : emptySubjectDefaultOptions;
+  const notesViews=isRevisionNotes && revisionNotes ? Object.fromEntries(
+    (notesOptions.formats.length ? notesOptions.formats : [undefined]).flatMap(format=>
+      (notesOptions.tiers.length ? notesOptions.tiers : [undefined]).map(tier=>{
+        const choice={format,tier};
+        const tagged=catalogueVariants?.filter(variant=>{
+          const scope=noteVariantFromLabel(variant);
+          return noteMatchesChoice({format:format && scope.format,tier:tier && scope.tier},choice);
+        });
+        const indices=noteIndicesForChoice(revisionNotes,choice);
+        return [noteVariantKey(choice),{indices,sections:resourceChapters(
+          buildBankOutline(tagged,level,subject,board,outlineDetails),revisionNotes,new Set(indices))}] as const;
+      })
+    )) : {};
+  const hasFsmqPractice = isTopicPractice && studySubject.path === `/${fsmqFullCourseKey}`;
+  const bankAs = (isQuestionBank || isFrequency) && level === "a-level" && examBoardsFor("as-level", subjectName).some(b => b.code === board);
   const currentRefs = isChecklist || isQuestionBank || isFrequency
     ? hasIndexedQuestions(level, subject, board) ? getIndexedQuestionRefs(level, subject, board)
       : [...getQuestionBankPilot(level, subject, board), ...getRolloutQuestionRefs(level, subject, board)]
+    : [];
+  const bankRefs = bankAs ? [...currentRefs, ...(hasIndexedQuestions(level, subject, board)
+    ? getIndexedQuestionRefs("as-level", subject, board) : getRolloutQuestionRefs("as-level", subject, board))] : currentRefs;
+  const bankAlternateOutlines = bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board),
+    "as-level", subject, board, await getBankSpecificationDetails("as-level", subject, board)) : [];
+  // The A Level archive already tags and combines its AS archive, when offered.
+  const frequencyArchive = isFrequency
+    ? (await getDisplayPastPapers(level, subject, board))?.papers ?? []
     : [];
   const bankCourses = isQuestionBank ? getCourseOverview(level, subject, board) : undefined;
   const bankArchive = isQuestionBank ? getPastPapers(level, subject, board)?.papers ?? [] : [];
@@ -161,8 +201,8 @@ export default async function SubjectContentPage({
   const masteryXp = isSubjectMastery
     ? await getUserXp(masteryUser?.id ?? null)
     : { total: 0, weekly: 0 };
-  const membership =
-    isRevisionNotes || isSubjectMastery ? await getMembershipStatus() : { tier: "free" as const, onTrial: false };
+  const notesAccess = isRevisionNotes ? await getRevisionNotesAccess(studySubject.path) : undefined;
+  const membership = notesAccess ?? (isSubjectMastery ? await getMembershipStatus() : { tier: "free" as const, onTrial: false });
   const membershipTier = membership.tier;
   // Strip answers + tier-locked questions before anything reaches the browser.
   const masteryPublic =
@@ -211,9 +251,11 @@ export default async function SubjectContentPage({
         <SubjectPageHeading resource levelHref={`/${level}`} levelLabel={levelLabel} courseHref={studySubject.path}
           courseName={level === "ap" ? subjectName : `${subjectName} · ${examBoard.name}`}
           title={displayLabel} description={isPastPapers ? "" : contentType.description}
-          context={<Suspense fallback={null}><CourseContext coursePath={studySubject.path} specs={setupSpecs} /></Suspense>}>
+          context={isRevisionNotes && hasSubjectDefaultOptions(notesOptions) ? undefined : <Suspense fallback={null}><CourseContext coursePath={studySubject.path} specs={setupSpecs} /></Suspense>}>
           <ExamBoardSwitcher level={level} subject={subject} board={board} section={contentType.slug} />
           <SubjectStudyActions subject={studySubject} label={displayLabel} specs={setupSpecs} />
+          <Suspense fallback={null}><NotebookResourceLink path={studySubject.path + "/" + contentType.slug} label={`${subjectName} · ${displayLabel}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] px-2.5 text-xs font-semibold text-foreground hover:bg-[var(--surface-strong)]" /></Suspense>
+          {isRevisionNotes && <Suspense fallback={null}><NotesVariantControls coursePath={studySubject.path} options={notesOptions}/></Suspense>}
         </SubjectPageHeading>
         {!isPastPapers && <ReportResource target={{ level, subject, board, section: contentType.slug }} />}
 
@@ -232,47 +274,42 @@ export default async function SubjectContentPage({
           <LearningChecklist coursePath={studySubject.path} title={subjectName+" · Learning Checklist"} eyebrow={[levelLabel, examBoard.name].join(" · ")} extras={extras} indexedTopicCodes={[...new Set(currentRefs.flatMap(question=>question.codes))]}
             outlines={checklistOutlines} />
         ) : isBlurt ? (
-          <BlurtMode topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
+          <BlurtMode subjectPath={studySubject.path} topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
             outline.groups.flatMap(group=> group.topics.map(topic=>topic.title))))], studySubject.path)} />
         ) : isFrequency ? (
-          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, currentRefs, (await getDisplayPastPapers(level, subject, board))?.papers ?? [])} coursePath={studySubject.path} />
+          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, bankRefs, frequencyArchive, {asOutlines:bankAlternateOutlines})} coursePath={studySubject.path} />
         ) : isQuestionBank ? (
           <QuestionBankFoundation
             outlines={buildBankOutline(bankCourses, level, subject, board, await getBankSpecificationDetails(level, subject, board))}
-            alternateOutlines={bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board), "as-level", subject, board, await getBankSpecificationDetails("as-level", subject, board)) : []}
+            alternateOutlines={bankAlternateOutlines}
             level={level}
             hasAs={bankAs}
             subjectPath={studySubject.path}
-            questionRefs={bankAs ? [...currentRefs, ...(hasIndexedQuestions(level, subject, board)
-              ? getIndexedQuestionRefs("as-level", subject, board) : getRolloutQuestionRefs("as-level", subject, board))] : currentRefs}
+            questionRefs={bankRefs}
             questionStyles={buildBankQuestionStyles(subject, bankCourses, bankArchive)}
             {...buildBankPaperFilters(bankArchive, `${level}/${subject}/${board}`, bankCourses)}
           />
-        ) : topicalQuestions ? (
-          <TopicalQuestionsView
-            data={topicalQuestions}
-            studySubject={studySubject}
-            subjectName={subjectName}
-            boardName={level === "ap" ? "" : examBoard.name}
-            label={contentType.label}
-            emptyMessage="Original exam-style practice questions are coming soon for this course."
-          />
-        ) : isCourse && course ? (
-          <CourseView
-            course={course}
-            studySubject={studySubject}
-            subjectName={subjectName}
-            boardName={level === "ap" ? "" : examBoard.name}
-          />
+        ) : isTopicPractice ? (
+          <Suspense fallback={<p className="mt-6 text-secondary">Loading Topic Practice…</p>}>
+            <TopicPracticeCatalogue
+              outlines={buildBankOutline(catalogueVariants, level, subject, board, outlineDetails)}
+              packs={hasFsmqPractice ? fsmqPracticeMetadata : []}
+            />
+          </Suspense>
+        ) : isCourse ? (
+          <FullCourseWorkspace courseKey={`${level}/${subject}/${board}`} studySubject={studySubject}
+            subjectName={subjectName} boardName={level === "ap" ? "" : examBoard.name} />
         ) : isRevisionNotes && revisionNotes ? (
-          <RevisionNotesView
-            notes={notesForMember(revisionNotes, index => canViewSubtopic(index, membershipTier), canDownloadNotes(membershipTier, membership.onTrial))}
+          <Suspense fallback={null}><RevisionNotesView
+            options={notesOptions} views={notesViews}
+            reader={revisionReaderData(revisionNotes, membershipTier)}
+            itemIds={flattenSubtopics(revisionNotes).map(({topic, sub}) => topic.id + "/" + sub.id)}
             tier={membershipTier}
-            onTrial={membership.onTrial}
+            downloadAccess={notesAccess?.download ?? "plan"}
             studySubject={studySubject}
-            subjectName={subjectName}
-            boardName={level === "ap" ? "" : examBoard.name}
-          />
+          /></Suspense>
+        ) : isOutlineResource ? (
+          <ResourceOutlineView sections={chapterSections} label={contentType.label} />
         ) : isPastPapers ? (
           <>
             {isClerkConfigured && (
@@ -288,7 +325,18 @@ export default async function SubjectContentPage({
                 examDeskEnabled={isClerkConfigured}
                 studySubject={studySubject}
                 initialSharedPaper={initialSharedPaper}
+                examRouteOwner={examRouteOwner}
+                initialExamRoute={initialExamRoute}
+                specificationLabels={studySubject.path === ocrAdditionalMaths ? { current: "Current · 2019 onward", legacy: "Legacy" } : undefined}
+                legacyContext={<>
+                {studySubject.path === ocrAdditionalMaths && <>
+                  <p>Both legacy periods belong to OCR’s 2002 specification. <DocumentLink href={ocrFsmqFormulaChange} className="font-medium text-accent hover:underline">OCR introduced a formulae sheet in June 2009</DocumentLink>.</p>
+                  <p>Looking for the separate Level 2 qualification? <Link href={ocrFoundations + "/past-papers"} className="font-medium text-accent hover:underline">Foundations of Advanced Mathematics (6989)</Link> was withdrawn after June 2018. It is not the Advanced Additional Maths qualification.</p>
+                </>}
+                {hasVerifiedArchive && Boolean(displayedArchive?.papers.length) && <LegacyArchiveSources sources={sourceFolders} support={legacySupport}/>}
+                </>}
               />
+              {(!hasVerifiedArchive || !displayedArchive?.papers.length) && <LegacyArchiveSources sources={sourceFolders} support={legacySupport}/>}
             </div>
             <ReportResource target={{ level, subject, board, section: contentType.slug }} />
           </>

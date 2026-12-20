@@ -1,10 +1,13 @@
 import type { PastPaper, SubjectPastPapers } from "../pastPapers";
+import { ocrLegacyAdditionalSpecification } from "./ocrFsmqRoutes";
 
 const hub = "https://www.ocr.org.uk/qualifications/fsmq/additional-mathematics/assessment/";
+const teacherPracticeSource = "https://www.ocr.org.uk/blog/level3-fsmq-additional-maths-introducing-the-enumeration-section/";
+const teacherPractice = { state: "not-released", source: teacherPracticeSource, checkedOn: "2026-12-18" } as const;
 const june2026 = { state: "not-released", source: hub, checkedOn: "2026-12-16" } as const;
 const pdf = (file: string) => `https://www.ocr.org.uk/Images/${file}.pdf`;
 
-type Series = [year: number, question: string, markScheme?: string, report?: string, extra?: [label: string, file: string, page?: number]];
+type Series = [year: number, question: string | undefined, markScheme?: string, report?: string, extra?: [label: string, file: string, page?: number]];
 
 const current: Series[] = [
   [2025, "753118-question-paper", "753120-mark-scheme", "753121-examiners-report", ["Formulae sheet", "753122-formulae-sheet-"]],
@@ -14,19 +17,29 @@ const current: Series[] = [
   [2019, "619293-question-paper", "619295-mark-scheme", "620177-examiners-report"],
 ];
 
+// Verified OCR originals supplied for these withdrawn sittings. Preserve the
+// actual files, including scans, and serve them from this site.
+const saved = (year: number, kind: "question-paper" | "mark-scheme" | "examiners-report" | "printed-answer-book") =>
+  `/past-papers/ocr-fsmq/legacy/june-${year}-${kind}.pdf`;
+const documentUrl = (file: string) => file.startsWith("/") ? file : pdf(file);
+
 const legacy: Series[] = [
   [2018, "537601-question-paper", "529784-mark-scheme", "538384-examiners-report", ["Printed answer book", "537602-printed-answer-book"]],
   [2017, "469377-question-paper", "470570-mark-scheme", "415362-examiners-report", ["Printed answer book", "469392-printed-answer-book"]],
-  [2016, "407120-question-paper", "409688-mark-scheme", undefined, ["Printed answer book", "407121-printed-answer-book"]],
-  [2015, "318351-question-paper", "319665-mark-scheme", undefined, ["Printed answer book", "318352-printed-answer-book"]],
-  [2014, "243798-question-paper", undefined, undefined, ["Printed answer book", "243799-printed-answer-book"]],
-];
-
-const fep = (path: string) => `https://freeexampapers.com/exam-papers/FSMQ/OCR/${path}`;
-const archived: [year: number, question?: string, markScheme?: string, report?: string][] = [
-  [2008, "Additional-Maths/2008-Jun/FSMQ_Additional_Maths_MS_Jun_2008.pdf", "Additional-Maths/2008-Jun/FSMQ_Add_Maths_MS_Jun_2008.pdf", "Foundations-of-Advanced-Mathematics/2008-Jun/FSMQ_FA_Maths_6993_CER_Jun_2008.pdf"],
-  [2007, "Additional-Maths/2007-Jun/FSMQ_Additional_Mathematics_6993_01_June_2007_Question_Paper.pdf", "Additional-Maths/2007-Jun/FSMQ_Additional_Maths_MS_Jun_07.pdf"],
-  [2006, undefined, undefined, "Additional-Maths/2006-Jun/FSMQ_Add_Maths_CER_June_06.pdf"],
+  [2016, "407120-question-paper", "409688-mark-scheme", saved(2016, "examiners-report"), ["Printed answer book", "407121-printed-answer-book"]],
+  [2015, "318351-question-paper", "319665-mark-scheme", saved(2015, "examiners-report"), ["Printed answer book", "318352-printed-answer-book"]],
+  [2014, "243798-question-paper", saved(2014, "mark-scheme"), saved(2014, "examiners-report"), ["Printed answer book", "243799-printed-answer-book"]],
+  [2013, saved(2013, "question-paper"), saved(2013, "mark-scheme"), saved(2013, "examiners-report"), ["Printed answer book", saved(2013, "printed-answer-book")]],
+  [2012, saved(2012, "question-paper"), "135673-mark-scheme-unit-6963-additional-mathematics-june", saved(2012, "examiners-report"), ["Printed answer book", saved(2012, "printed-answer-book")]],
+  [2011, saved(2011, "question-paper"), saved(2011, "mark-scheme"), saved(2011, "examiners-report"), ["Printed answer book", saved(2011, "printed-answer-book")]],
+  [2010, saved(2010, "question-paper"), saved(2010, "mark-scheme"), saved(2010, "examiners-report"), ["Specimen printed answer book", saved(2010, "printed-answer-book")]],
+  [2009, saved(2009, "question-paper"), saved(2009, "mark-scheme"), saved(2009, "examiners-report"), ["Specimen printed answer book", saved(2009, "printed-answer-book")]],
+  [2008, saved(2008, "question-paper"), saved(2008, "mark-scheme")],
+  [2007, saved(2007, "question-paper"), saved(2007, "mark-scheme"), saved(2007, "examiners-report")],
+  [2006, saved(2006, "question-paper"), saved(2006, "mark-scheme"), saved(2006, "examiners-report")],
+  [2005, saved(2005, "question-paper"), saved(2005, "mark-scheme"), saved(2005, "examiners-report")],
+  [2004, saved(2004, "question-paper"), saved(2004, "mark-scheme"), saved(2004, "examiners-report")],
+  [2003, saved(2003, "question-paper"), saved(2003, "mark-scheme"), saved(2003, "examiners-report")],
 ];
 
 function papers(series: Series[], legacy = false): PastPaper[] {
@@ -36,12 +49,11 @@ function papers(series: Series[], legacy = false): PastPaper[] {
     title: "Additional Mathematics",
     group: "Paper 1",
     code: "6993/01",
-    durationMinutes: 120,
-    maxMarks: 100,
-    questionPaper: pdf(question),
-    markScheme: markScheme ? pdf(markScheme) : undefined,
-    examinerReport: report ? pdf(report) : undefined,
-    extras: extra ? [{ label: extra[0], url: pdf(extra[1]) + (extra[2] ? `#page=${extra[2]}` : "") }] : undefined,
+    ...(question && { durationMinutes: 120, maxMarks: 100, questionPaper: documentUrl(question) }),
+    ...(legacy && year === 2012 && { savedProgressKey: "2012|June 2012|Paper 1|Additional Mathematics · mark scheme only|6993/01||" }),
+    markScheme: markScheme ? documentUrl(markScheme) : undefined,
+    examinerReport: report ? documentUrl(report) : undefined,
+    extras: extra ? [{ label: extra[0], url: documentUrl(extra[1]) + (extra[2] ? `#page=${extra[2]}` : "") }] : undefined,
     legacy,
   }));
 }
@@ -60,9 +72,16 @@ const modifiedPapers: PastPaper[] = modifiedFiles.map(([year, id]) => ({
 
 export const ocrFsmq: SubjectPastPapers = {
   source: { label: "OCR assessment resources", url: hub },
-  legacySource: { label: "OCR legacy specification", url: "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/fsmq-amendment-240118/" },
+  legacySource: { label: "OCR 2002 specification (archived PDF)", url: ocrLegacyAdditionalSpecification },
   papers: [
     ...papers(current),
+    ...([1, 2] as const).map((set): PastPaper => ({
+      year: 0, kind: "practice", session: `Practice Paper · Set ${set}`,
+      title: `Practice Paper · Set ${set}`, group: "Paper 1", code: "6993/01",
+      durationMinutes: 120, maxMarks: 100,
+      extras: [{ label: "Teach Cambridge (teacher login)", url: "https://teachcambridge.org/" }],
+      documentAvailability: { questionPaper: teacherPractice, markScheme: teacherPractice },
+    })),
     {
       year: 2026, session: "June 2026", title: "Additional Mathematics", group: "Paper 1", code: "6993/01",
       durationMinutes: 120, maxMarks: 100,
@@ -77,20 +96,6 @@ export const ocrFsmq: SubjectPastPapers = {
       legacy: true, durationMinutes: 120, maxMarks: 100,
       questionPaper: pdf("67819-specimen-paper-unit-6993-01-additional-mathematics-advanced-level"),
       markScheme: pdf("67819-specimen-paper-unit-6993-01-additional-mathematics-advanced-level") + "#page=9",
-    },
-    // Archived copies of OCR's original 2006-2008 files (freeexampapers.com, no
-    // added watermark). The 2008 question paper is filed there under a mark
-    // scheme name; its cover reads 6993/01, Friday 6 June 2008.
-    ...archived.map(([year, question, markScheme, report]) => ({
-      year, session: `June ${year}`,
-      title: question ? "Additional Mathematics" : "Additional Mathematics · examiner report only",
-      group: "Paper 1", code: "6993/01", legacy: true, durationMinutes: 120, maxMarks: 100,
-      questionPaper: question && fep(question), markScheme: markScheme && fep(markScheme), examinerReport: report && fep(report),
-    })),
-    {
-      year: 2012, session: "June 2012", title: "Additional Mathematics · mark scheme only",
-      group: "Paper 1", code: "6993/01", legacy: true,
-      markScheme: pdf("135673-mark-scheme-unit-6963-additional-mathematics-june"),
     },
     {
       year: 2020, kind: "specimen", session: "Specimen (2020)", title: "Additional Mathematics · Specimen",

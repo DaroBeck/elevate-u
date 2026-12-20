@@ -39,3 +39,11 @@ test("saved outlines don't count; usable lesson material does", () => {
   outline.subtopics[0].lessons[0].resources = [{ label: "Handout", url: "https://example.com/handout.pdf" }];
   assert.equal(getAvailableResources({ ...blank, course: { topics: [outline] } })["full-course"], true);
 });
+
+test("a private PDF with readable preview pages is a published revision resource", () => {
+  const revisionNotes = {topics:[{id:"cells",title:"Cells",subtopics:[{
+    id:"n",title:"Cell structures",html:"",
+    bundle:{id:"df1561b0-ccda-444e-a067-3af257115285",pages:2},
+  }]}]};
+  assert.equal(getAvailableResources({...blank,revisionNotes})["revision-notes"],true);
+});

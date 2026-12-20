@@ -1,8 +1,9 @@
 "use client";
 
-import { Activity, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock, Heart, LockKeyhole, Plus, Sprout, Target, Users } from "lucide-react";
-import { useCallback, useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { Activity, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock, Heart, LockKeyhole, Plus, Sprout, Target } from "lucide-react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { canopyActivities, runningSeconds, studyDestination, studyWeekSummary, type GroupStudy, type StudyWeek, type StudyActivity, type StudyLog } from "@/lib/canopyStudy";
+import { CanopyLeaderboard, formatCanopyTime as format, useNicknames, type SeatNamer } from "./CanopyLeaderboard";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
 type Props = {
@@ -12,59 +13,6 @@ type Props = {
 };
 const soft="hub-soft min-h-11 justify-center";
 const input="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--surface-border)] bg-primary-light px-3 text-sm";
-const seatName=(seat:number,you:boolean)=>you?"You":seat===1?"Host":`Study buddy ${seat-1}`;
-type SeatNamer=(seat:number,you:boolean)=>string;
-// Nicknames for group members stay on this browser: only you see them, and nothing is sent to the group.
-const nicknameKey=(room:string)=>"elevateu:canopy-nicknames:v1:"+room;
-const nicknameEvent="elevateu:canopy-nicknames";
-function nicknameSubscribe(callback:()=>void) {
-  window.addEventListener("storage",callback);window.addEventListener(nicknameEvent,callback);
-  return ()=>{window.removeEventListener("storage",callback);window.removeEventListener(nicknameEvent,callback);};
-}
-function useNicknames(room:string) {
-  const raw=useSyncExternalStore(nicknameSubscribe,()=>{try{return localStorage.getItem(nicknameKey(room))??"{}";}catch{return "{}";}},()=>"{}");
-  let names:Record<string,string>={};
-  try{const value:unknown=JSON.parse(raw);if(value&&typeof value==="object"&&!Array.isArray(value))names=Object.fromEntries(Object.entries(value).filter(([,v])=>typeof v==="string"&&v.length<=20)) as Record<string,string>;}catch{/* none saved */}
-  const name:SeatNamer=(seat,you)=>you?"You":names[seat]?.trim()||seatName(seat,false);
-  function rename(seat:number,value:string) {
-    const next:Record<string,string>={...names,[seat]:value.slice(0,20)};
-    if(!value.trim())delete next[seat];
-    try{localStorage.setItem(nicknameKey(room),JSON.stringify(next));window.dispatchEvent(new Event(nicknameEvent));}catch{/* optional */}
-  }
-  return {names,name,rename};
-}
-const medals=["🥇","🥈","🥉"];
-function Leaderboard({data,room}:{data:GroupStudy;room:string}) {
-  const {names,name,rename}=useNicknames(room);
-  const [editing,setEditing]=useState(false);
-  const ranked=[...data.totals].sort((a,b)=>b.week-a.week||b.today-a.today||a.seat-b.seat);
-  return <section className="hub-card p-5" aria-labelledby={"leaderboard-"+room}>
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <h3 id={"leaderboard-"+room} className="flex items-center gap-2 font-bold"><Users className="size-5" aria-hidden="true"/> This week’s leaderboard</h3>
-      <button type="button" className="hub-link min-h-10 text-xs" aria-expanded={editing} onClick={()=>setEditing(!editing)}>{editing?"Done":"Nicknames"}</button>
-    </div>
-    <p className="mt-1 text-sm text-secondary">Shared study time since Monday. Drop in with your own stopwatch any time.</p>
-    {editing&&<div className="mt-3 grid gap-2 rounded-xl border border-[var(--surface-border)] p-3">
-      {ranked.filter(row=>!row.you).map(row=><label key={row.seat} className="flex items-center justify-between gap-2 text-xs">{seatName(row.seat,false)}
-        <input className="min-h-9 w-40 rounded-lg border border-[var(--surface-border)] bg-primary-light px-2 text-sm" maxLength={20} placeholder="Add a nickname" defaultValue={names[row.seat]??""} onBlur={e=>rename(row.seat,e.target.value)}/>
-      </label>)}
-      <p className="text-xs text-secondary">Only you can see these nicknames. They stay on this browser and aren’t shared with the group.</p>
-    </div>}
-    <ol className="mt-4 space-y-2">{ranked.map((row,i)=><li key={row.seat} className={"flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm "+(row.you?"bg-accent/10":"border border-[var(--surface-border)]")}>
-      <span className="flex min-w-0 items-center gap-3">
-        <span className="w-6 shrink-0 text-center font-semibold text-secondary">{row.week>0&&i<3?<span role="img" aria-label={`Rank ${i+1}`}>{medals[i]}</span>:i+1}</span>
-        <span className="min-w-0"><span className="block break-words font-semibold">{name(row.seat,row.you)}</span>
-          <span className={"block text-xs "+(row.active?"text-emerald-500":"text-secondary")}>{row.active?"● Focusing now":`${format(row.today)} today`}</span></span>
-      </span>
-      <strong className="shrink-0 tabular-nums">{format(row.week)}</strong>
-    </li>)}</ol>
-    <p className="mt-3 text-xs text-secondary">Only shared activity counts. It’s here to keep each other going, not to compare.</p>
-  </section>;
-}
-const format=(seconds:number)=>{
-  const mins=Math.floor(seconds/60), hours=Math.floor(mins/60);
-  return hours ? `${hours}h ${mins % 60}m` : mins ? `${mins} min` : `${seconds}s`;
-};
 const clock=(s:number)=>`${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
 const when=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",dateStyle:"medium",timeStyle:"short"});
 const draftKey=(room:string)=>"canopy-study-draft:"+room;
@@ -286,7 +234,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
             </li>)}
           </ol>}
         </section>
-        <Leaderboard data={data} room={room}/>
+        <CanopyLeaderboard totals={data.totals} room={room}/>
       </div></> : <>
       <WeekSummary week={data.studyWeek} offset={weekOffset} onChange={setWeekOffset}/>
       <div className="grid gap-4 xl:grid-cols-2">
@@ -313,7 +261,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
             <label className="block text-sm">Subject
               <select className={input} required value={selection?.value??""} onChange={e=>setDraft(old=>({...old,subject:e.target.value}))}>
                 {!saved.length&&!extras.length&&<option value="">Add a subject to start</option>}
-                {saved.length>0&&<optgroup label="My Subjects">{saved.map(s=><option key={s.value} value={s.value}>{s.label}{s.meta?" · "+s.meta:""}</option>)}</optgroup>}
+                {saved.length>0&&<optgroup label="Subjects on my desk">{saved.map(s=><option key={s.value} value={s.value}>{s.label}{s.meta?" · "+s.meta:""}</option>)}</optgroup>}
                 {extras.length>0&&<optgroup label="Custom subjects">{extras.map(s=><option key={s.value} value={s.value}>{s.label}</option>)}</optgroup>}
               </select>
             </label>

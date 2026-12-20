@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { archivedQualifications, qualificationArchivePath } from "@/lib/qualificationArchive";
+import { archiveDirectoryEntries, archiveResourcePath } from "@/lib/withdrawnQualificationResources";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { getPastPapers } from "@/lib/paperCatalog";
 import { hasIndexedQuestions } from "@/lib/questionBankIndexed";
@@ -9,7 +11,12 @@ import { allSubjectsForLevel, examBoardsFor, levelLabels, slugify, type Level } 
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (isPreviewDeployment()) return [];
-  const paths = new Set(["/", "/about", "/contact", "/faq", "/support", "/memberships", "/news"]);
+  const paths = new Set(["/", "/library", "/about", "/contact", "/faq", "/support", "/memberships", "/news", qualificationArchivePath, ...archivedQualifications.map(item => item.href)]);
+  for (const category of archiveDirectoryEntries()) {
+    for (const record of category.records) {
+      if (record.hasMaterials) paths.add(archiveResourcePath(category.id, record.subject));
+    }
+  }
   for (const level of Object.keys(levelLabels) as Level[]) {
     for (const name of allSubjectsForLevel(level)) {
       const subject = slugify(name);

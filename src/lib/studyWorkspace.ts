@@ -1,13 +1,16 @@
+import { cleanMistakeReview, masteredReview, type MistakeReviewHistory } from "./mistakeReview";
+import { legacyFsmqPdfPath } from "./legacyFsmqPdf";
 import { cleanSubjectDefaults, type StudySubjectDefaults } from "./studySubjectDefaults";
+import { cleanRecentSubjectRemovals, type SubjectRemoval } from "./subjectLimits";
 import mirrorBase from "./paperArchives/mirror/base.json";
 
 export type StudySubject = { path: string; name: string; level: string; board: string; defaults?: StudySubjectDefaults };
 export type StudyVisit = { subject: StudySubject; href: string; label: string; at: number };
 export type Mistake = {
   id: string; title: string; subject: string; question: string; notes: string;
-  href?: string; paperUrl?: string; createdAt: number; dueAt: number; reviewedAt?: number; reviewOutcome?: "not-yet" | "got-it"; paperRetry?: boolean;
+  href?: string; paperUrl?: string; createdAt: number; dueAt: number; reviewedAt?: number; reviewOutcome?: "not-yet" | "got-it"; paperRetry?: boolean; guidedReview?: MistakeReviewHistory;
 };
-export type StudyWorkspace = { subjects: StudySubject[]; recent: StudyVisit[]; mistakes: Mistake[] };
+export type StudyWorkspace = { subjects: StudySubject[]; recent: StudyVisit[]; mistakes: Mistake[]; subjectRemovals?: SubjectRemoval[] };
 export const EMPTY_STUDY: StudyWorkspace = { subjects: [], recent: [], mistakes: [] };
 export const DAY = 86_400_000;
 
@@ -41,6 +44,8 @@ const mirrorHost = (() => {
 })();
 
 export function officialPaperLink(value: unknown): string | undefined {
+  const local = legacyFsmqPdfPath(value);
+  if (local) return local;
   if (typeof value !== "string" || value.length > 1600) return;
   try {
     const u = new URL(value);
@@ -68,6 +73,7 @@ export function parseStudy(raw: string | null): StudyWorkspace {
     const value = JSON.parse(raw);
     const subjects = (Array.isArray(value?.subjects) ? value.subjects.slice(0, 48) : [])
       .map(cleanSubject).filter((x: StudySubject | undefined): x is StudySubject => Boolean(x));
+    const distinctSubjects = [...new Map<string, StudySubject>(subjects.map((item: StudySubject) => [item.path,item])).values()];
     const recent: StudyVisit[] = [];
     for (const v of Array.isArray(value?.recent) ? value.recent.slice(0, 32) : []) {
       const subject = cleanSubject(v?.subject);
@@ -81,16 +87,17 @@ export function parseStudy(raw: string | null): StudyWorkspace {
       mistakes.push({ id, title, subject: field(x.subject, 120), question: field(x.question, 40), notes: field(x.notes, 800),
         href: studyLink(x.href), paperUrl: officialPaperLink(x.paperUrl), createdAt: x.createdAt, dueAt: x.dueAt,
         reviewedAt: positiveDate(x.reviewedAt) ? x.reviewedAt : undefined,
-        reviewOutcome: x.reviewOutcome === "not-yet" || x.reviewOutcome === "got-it" ? x.reviewOutcome : undefined, paperRetry: x.paperRetry === true ? true : undefined });
+        reviewOutcome: x.reviewOutcome === "not-yet" || x.reviewOutcome === "got-it" ? x.reviewOutcome : undefined, paperRetry: x.paperRetry === true ? true : undefined, guidedReview: cleanMistakeReview(x.guidedReview) });
     }
-    return { subjects, recent, mistakes };
+    const subjectRemovals = cleanRecentSubjectRemovals(value?.subjectRemovals);
+    return { subjects:distinctSubjects, recent, mistakes, ...(subjectRemovals.length > 0 && {subjectRemovals}) };
   } catch { return EMPTY_STUDY; }
 }
 
 export function studyResumeHref(subject: StudySubject, visit?: StudyVisit): string {
   return studyLink(visit?.href, subject.path) ?? subject.path;
 }
-export function mistakeIsDue(item: Mistake, now: number): boolean { return item.dueAt <= now; }
+export function mistakeIsDue(item: Mistake, now: number): boolean { return !masteredReview(item.guidedReview) && item.dueAt <= now; }
 export function nextReview(item: Mistake, now: number, days: number, reviewed: boolean): Mistake {
   return { ...item, dueAt: now + days * DAY, reviewedAt: reviewed ? now : item.reviewedAt };
 }

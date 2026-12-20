@@ -27,7 +27,7 @@ export function SearchBar({ className = "" }: { className?: string }) {
       onClick={event => { if ((event.target as Element).closest("a")) setActive(false); }}
       onKeyDown={event => { if (event.key === "Escape" && active && !query.trim()) { event.preventDefault(); event.stopPropagation(); inputRef.current?.focus(); setActive(false); } }}
       role="search"
-      className={`relative flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 focus-within:border-accent transition-colors ${className}`}
+      className={`relative flex items-center gap-2 rounded-full border border-[var(--surface-border-strong)] bg-[var(--surface)] px-3 py-1.5 focus-within:border-accent transition-colors ${className}`}
     >
       <Search className="size-4 text-secondary shrink-0" aria-hidden="true" />
       <input

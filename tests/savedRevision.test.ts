@@ -59,3 +59,17 @@ test("Not yet keeps the previous successful review without classing the question
   assert.equal(row.bookmark,pilot.id);
   assert.deepEqual(row.notes,["Read the graph"]);
 });
+
+test("removing a retry record leaves a mark-based suggestion and its bookmark", () => {
+  const scores = { [pilot.id]: { awarded: 1, max: 3 } };
+  const [withRecord] = buildSavedRevision([pilot.id], scores, [mistake], 20);
+  const [withoutRecord] = buildSavedRevision([pilot.id], scores, [], 20);
+  assert.equal(withRecord.mistakes.length, 1);
+  assert.equal(withRecord.suggestedByScore, true);
+  assert.equal(withoutRecord.suggestedByScore, true);
+  assert.equal(withoutRecord.mistakes.length, 0);
+  assert.equal(withoutRecord.bookmark, pilot.id);
+  assert.deepEqual(withoutRecord.score, scores[pilot.id]);
+  assert.deepEqual(withoutRecord.notes, []);
+  assert.equal(buildSavedRevision([pilot.id], {[pilot.id]: { awarded:3, max:3 }}, [], 20)[0].suggestedByScore, undefined);
+});

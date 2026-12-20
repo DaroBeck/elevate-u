@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PlannedStudyDock } from "@/components/hub/PlannedStudyDock";
 import { Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import { Header } from "@/components/header/Header";
 import { SiteHistoryControls } from "@/components/header/SiteHistoryControls";
+import { SiteThemeProvider } from "@/components/layout/ThemePicker";
+import { THEME_COOKIE, parseSiteTheme } from "@/lib/siteTheme";
 import { Footer } from "@/components/layout/Footer";
 import { ClerkProviderGate } from "@/components/providers/ClerkProviderGate";
 import { StudySyncBridge } from "@/components/study/StudySync";
@@ -10,10 +14,6 @@ import { studySyncEnabled } from "@/lib/canopyConfig";
 import { isClerkConfigured } from "@/lib/clerk";
 import { AccountStatusProvider } from "@/components/auth/AccountStatus";
 import "./globals.css";
-
-// Theme is stored in a cookie so it can be applied during SSR — no flash, no
-// client init script, no hydration mismatch. The Appearance control writes it.
-const THEME_COOKIE = "elevateu-theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,16 +36,17 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const theme = (await cookies()).get(THEME_COOKIE)?.value;
-  const dataTheme = theme === "light" || theme === "dark" ? theme : undefined;
+  // Read the same theme before paint and when hydrating the picker.
+  const theme = parseSiteTheme((await cookies()).get(THEME_COOKIE)?.value);
 
   return (
     <html
       lang="en"
-      data-theme={dataTheme}
+      data-theme={theme}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-primary text-foreground">
+        <SiteThemeProvider initial={theme}>
         <ClerkProviderGate>
           {studySyncEnabled() && <StudySyncBridge />}
           <a href="#main-content" className="sr-only z-[100] rounded-lg border border-[var(--surface-border)] bg-primary-light px-4 py-2 font-semibold text-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:outline-2 focus:outline-accent">
@@ -56,8 +57,10 @@ export default async function RootLayout({
           <SiteHistoryControls />
           <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-32 focus:outline-none">{children}</main>
           <Footer />
+          <Suspense fallback={null}><PlannedStudyDock /></Suspense>
           </AccountStatusProvider>
         </ClerkProviderGate>
+        </SiteThemeProvider>
       </body>
     </html>
   );

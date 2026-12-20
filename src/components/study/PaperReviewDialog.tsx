@@ -5,7 +5,8 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarDays, FileText, NotebookPen } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { MistakeSource } from "./MistakeBank";
-import { addStudyMistake } from "./studyStorage";
+import { addStudyMistake, findStudyMistake } from "./studyStorage";
+import { mistakeReviewHref } from "@/lib/paperQuestionRetry";
 import { dateKey } from "@/lib/studyPlanner";
 import { paperRetryHref, paperReviewDocument, paperReviewRecommendation, parsePaperRetryDate } from "@/lib/paperReview";
 
@@ -40,6 +41,7 @@ export function PaperReviewDialog({ source, scheme, close, initialAction, scoreS
   const [action, setAction] = useState<PaperReviewAction | undefined>(initialAction);
   const [wantDate, setWantDate] = useState(false);
   const [saved, setSaved] = useState<"mistake" | "retry">();
+  const [savedQuestionLink, setSavedQuestionLink] = useState<string>();
   const [error, setError] = useState("");
   const today = new Date();
   const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
@@ -62,11 +64,13 @@ export function PaperReviewDialog({ source, scheme, close, initialAction, scoreS
     if (action === "mistake" && !question) { setError("Enter the question number you want to save."); return; }
     if (scheduled && due === undefined) { setError("Choose today or a future retry date."); return; }
     const notes = [reason, note].filter(Boolean).join(": ") || (action === "retry" ? (question ? "Retry this question." : "Retry this paper.") : "");
-    if (!addStudyMistake({ ...source, question, notes, paperRetry: scheduled }, due)) {
+    const item = { ...source, question, notes, paperRetry: scheduled };
+    if (!addStudyMistake(item, due)) {
       setError("Couldn’t save this in your browser. Check browser storage or remove an old Mistake Bank entry.");
       return;
     }
     setError("");
+    if (question) setSavedQuestionLink(mistakeReviewHref(findStudyMistake(item)?.id));
     setSaved(scheduled ? "retry" : "mistake");
   }
   const input = "mt-1 block w-full rounded-lg border border-[var(--surface-border)] bg-primary px-3 py-2 text-base text-foreground sm:text-sm";
@@ -87,8 +91,8 @@ export function PaperReviewDialog({ source, scheme, close, initialAction, scoreS
       </div>}
       {saved ? <div role="status" className="space-y-2 text-sm">
         <p>{saved === "retry" ? "Retry scheduled. You’ll find it on Student Hub → Today." : "Question saved to your Mistake Bank."}</p>
-        <Link href={saved === "retry" ? "/hub#paper-retries" : paperRetryHref()} className="inline-flex min-h-11 items-center font-semibold text-accent">
-          {saved === "retry" ? "See my paper retries" : "Open Mistake Bank"}
+        <Link href={savedQuestionLink ?? (saved === "retry" ? "/hub#paper-retries" : paperRetryHref())} className="inline-flex min-h-11 items-center font-semibold text-accent">
+          {savedQuestionLink ? "Open this retry in Mistake Bank" : saved === "retry" ? "See my paper retries" : "Open Mistake Bank"}
         </Link>
       </div> : !action ? (scoreSaved ? <div className="space-y-3">
         <p className="text-sm"><strong>Next step:</strong> {nextStep.instruction}</p>

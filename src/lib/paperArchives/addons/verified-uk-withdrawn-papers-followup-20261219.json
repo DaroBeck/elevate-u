@@ -1,0 +1,566 @@
+{
+  "gce-england/applied-ict": [
+    {
+      "href": "https://www.ocr.org.uk/Images/142353-mark-scheme-unit-g041-how-organisations-use-ict-january.pdf",
+      "label": "OCR · January 2013 · G041 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/142354-mark-scheme-unit-g054-software-development-january.pdf",
+      "label": "OCR · January 2013 · G054 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/142355-mark-scheme-unit-g055-networking-solutions-january.pdf",
+      "label": "OCR · January 2013 · G055 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/136534-examiners-reports-january.pdf",
+      "label": "OCR · January 2013 · H515 / H715 / H115 / H315 examiner report"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/176205-mark-scheme-unit-g041-how-organisations-use-ict-june.pdf",
+      "label": "OCR · June 2013 · G041 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/176206-mark-scheme-unit-g054-software-development-june.pdf",
+      "label": "OCR · June 2013 · G054 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/410454-mark-scheme-unit-g041-how-organisations-use-ict-june.pdf",
+      "label": "OCR · June 2016 · G041 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407185-question-paper-unit-g048-01-working-to-a-brief-instructions-for-candidates.pdf",
+      "label": "OCR · June 2016 · G048 assessment instructions (candidates)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407186-question-paper-unit-g048-01-working-to-a-brief-instructions-for-teachers.pdf",
+      "label": "OCR · June 2016 · G048 assessment instructions (teachers)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/410455-mark-scheme-unit-g054-software-development-june.pdf",
+      "label": "OCR · June 2016 · G054 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407189-question-paper-unit-g054-01-ic-software-development-instructions-for-candidates.pdf",
+      "label": "OCR · June 2016 · G054/01 assessment instructions (candidates)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407190-question-paper-unit-g054-01-it-software-development-instructions-for-teachers.pdf",
+      "label": "OCR · June 2016 · G054/01 assessment instructions (teachers)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407188-question-paper-unit-g054-01-ic-software-development-insert.pdf",
+      "label": "OCR · June 2016 · G054/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407187-question-paper-unit-g054-01-software-development.pdf",
+      "label": "OCR · June 2016 · G054/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/410456-mark-scheme-unit-g055-networking-solutions-june.pdf",
+      "label": "OCR · June 2016 · G055 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407193-question-paper-unit-g055-01-ic-networking-solutions-instructions-for-candidates.pdf",
+      "label": "OCR · June 2016 · G055/01 assessment instructions (candidates)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407194-question-paper-unit-g055-01-it-networking-solutions-instructions-for-teachers.pdf",
+      "label": "OCR · June 2016 · G055/01 assessment instructions (teachers)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407192-question-paper-unit-g055-01-ic-networking-solutions-insert.pdf",
+      "label": "OCR · June 2016 · G055/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407191-question-paper-unit-g055-01-networking-solutions.pdf",
+      "label": "OCR · June 2016 · G055/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470432-question-paper-unit-g041-01-ic-how-organisations-use-ict-instructions-for-candidates.pdf",
+      "label": "OCR · June 2017 · G041/01 assessment instructions (candidates)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470433-question-paper-unit-g041-01-it-how-organisations-use-ict-instructions-for-teachers.pdf",
+      "label": "OCR · June 2017 · G041/01 assessment instructions (teachers)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470431-question-paper-unit-g041-01-ic-how-organisations-use-ict-insert.pdf",
+      "label": "OCR · June 2017 · G041/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470430-question-paper-unit-g041-01-how-organisations-use-ict.pdf",
+      "label": "OCR · June 2017 · G041/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470434-question-paper-unit-g048-01-working-to-a-brief-instructions-for-candidates.pdf",
+      "label": "OCR · June 2017 · G048 assessment instructions (candidates)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470438-question-paper-unit-g054-01-ic-software-development-instructions-for-candidates.pdf",
+      "label": "OCR · June 2017 · G054/01 assessment instructions (candidates)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470437-question-paper-unit-g054-01-ic-software-development-insert.pdf",
+      "label": "OCR · June 2017 · G054/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470436-question-paper-unit-g054-01-software-development.pdf",
+      "label": "OCR · June 2017 · G054/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470442-question-paper-unit-g055-01-ic-networking-solutions-instructions-for-candidates.pdf",
+      "label": "OCR · June 2017 · G055/01 assessment instructions (candidates)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470441-question-paper-unit-g055-01-ic-networking-solutions-insert.pdf",
+      "label": "OCR · June 2017 · G055/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/415455-examiners-report-june.pdf",
+      "label": "OCR · June 2017 · H515 / H715 / H115 / H315 examiner report"
+    }
+  ],
+  "gce-england/applied-science": [
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s16-additional-applied-science-ms.pdf",
+      "label": "WJEC · Summer 2016 · 1661/01 mark scheme"
+    }
+  ],
+  "gce-england/critical-thinking": [
+    {
+      "href": "https://www.ocr.org.uk/Images/142269-mark-scheme-unit-f502-assessing-and-developing-argument-january.pdf",
+      "label": "OCR · January 2013 · F502/01–02 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/142270-mark-scheme-unit-f503-ethical-reasoning-and-decision-making-january.pdf",
+      "label": "OCR · January 2013 · F503 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/142271-mark-scheme-unit-f504-critical-reasoning-january.pdf",
+      "label": "OCR · January 2013 · F504 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/176094-mark-scheme-unit-f501-introduction-to-critical-thinking-june.pdf",
+      "label": "OCR · June 2013 · F501 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/176095-mark-scheme-unit-f502-assessing-and-developing-argument-june.pdf",
+      "label": "OCR · June 2013 · F502/01–02 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/176096-mark-scheme-unit-f503-ethical-reasoning-and-decision-making-june.pdf",
+      "label": "OCR · June 2013 · F503 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/176097-mark-scheme-unit-f504-critical-reasoning-june.pdf",
+      "label": "OCR · June 2013 · F504 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407629-question-paper-unit-f501-01-rb-introduction-to-critical-thinking-resource-booklet.pdf",
+      "label": "OCR · June 2016 · F501/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407626-question-paper-unit-f501-01-introduction-to-critical-thinking.pdf",
+      "label": "OCR · June 2016 · F501/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407633-question-paper-unit-f502-01-and-f502-02-assessing-and-developing-argument-instructions.pdf",
+      "label": "OCR · June 2016 · F502/01–02 assessment instructions (invigilators)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/409912-mark-scheme-unit-f502-assessing-and-developing-argument-june.pdf",
+      "label": "OCR · June 2016 · F502/01–02 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407632-question-paper-unit-f502-01-rb-and-f502-02-rb-assessing-and-developing-argument-resource-booklet.pdf",
+      "label": "OCR · June 2016 · F502/01–02 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407631-question-paper-unit-f502-01-and-f502-02-assessing-and-developing-argument.pdf",
+      "label": "OCR · June 2016 · F502/01–02 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/409913-mark-scheme-unit-f503-ethical-reasoning-and-decision-making-june.pdf",
+      "label": "OCR · June 2016 · F503 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407635-question-paper-unit-f503-01-rb-ethical-reasoning-and-decision-making-resource-booklet.pdf",
+      "label": "OCR · June 2016 · F503/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407634-question-paper-unit-f503-01-ethical-reasoning-and-decision-making.pdf",
+      "label": "OCR · June 2016 · F503/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/409914-mark-scheme-unit-f504-critical-reasoning-june.pdf",
+      "label": "OCR · June 2016 · F504 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/407636-question-paper-unit-f504-01-critical-reasoning.pdf",
+      "label": "OCR · June 2016 · F504/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/484325-question-paper-unit-f501-01-rb-introduction-to-critical-thinking-resource-booklet.pdf",
+      "label": "OCR · June 2017 · F501/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/484320-question-paper-unit-f501-01-introduction-to-critical-thinking.pdf",
+      "label": "OCR · June 2017 · F501/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/484338-question-paper-unit-f502-01-and-f502-02-assessing-and-developing-argument-instructions.pdf",
+      "label": "OCR · June 2017 · F502/01–02 assessment instructions (invigilators)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/484335-question-paper-unit-f502-01-rb-and-f502-02-rb-assessing-and-developing-argument-resource-booklet.pdf",
+      "label": "OCR · June 2017 · F502/01–02 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/484330-question-paper-unit-f502-01-and-f502-02-assessing-and-developing-argument.pdf",
+      "label": "OCR · June 2017 · F502/01–02 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471513-question-paper-unit-f503-01-rb-ethical-reasoning-and-decision-making-resource-booklet.pdf",
+      "label": "OCR · June 2017 · F503/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471512-question-paper-unit-f503-01-ethical-reasoning-and-decision-making.pdf",
+      "label": "OCR · June 2017 · F503/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471515-question-paper-unit-f504-01-rb-critical-reasoning-resource-booklet.pdf",
+      "label": "OCR · June 2017 · F504/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471514-question-paper-unit-f504-01-critical-reasoning.pdf",
+      "label": "OCR · June 2017 · F504/01 question paper"
+    }
+  ],
+  "gce-england/health-and-social-care": [
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s14-health-and-social-care-ms.pdf",
+      "label": "WJEC · Summer 2014 · mark scheme"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s16-1626-01.pdf",
+      "label": "WJEC · Summer 2016 · 1626/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s16-1627-01.pdf",
+      "label": "WJEC · Summer 2016 · 1627/01 question paper"
+    }
+  ],
+  "gce-england/home-economics-food-nutrition-and-health": [
+    {
+      "href": "https://www.ocr.org.uk/Images/142344-mark-scheme-unit-g001-society-and-health-january.pdf",
+      "label": "OCR · January 2013 · G001 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/142345-mark-scheme-unit-g002-resource-management-january.pdf",
+      "label": "OCR · January 2013 · G002 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/142346-mark-scheme-unit-g004-nutrition-and-food-production-january.pdf",
+      "label": "OCR · January 2013 · G004 mark scheme"
+    }
+  ],
+  "gce-england/human-biology": [
+    {
+      "href": "https://www.ocr.org.uk/Images/144788-question-paper-unit-f225-01-genetics-control-and-ageing-insert.pdf",
+      "label": "OCR · January 2013 · F225/01 paper insert"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/144787-question-paper-unit-f225-01-genetics-control-and-ageing.pdf",
+      "label": "OCR · January 2013 · F225/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/136533-examiners-reports-january.pdf",
+      "label": "OCR · January 2013 · H423 / H023 examiner report"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s14-1072-02.pdf",
+      "label": "WJEC · Summer 2014 · 1072/02 question paper"
+    }
+  ],
+  "gce-england/travel-and-tourism": [
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s14-1681-01.pdf",
+      "label": "WJEC · Summer 2014 · 1681/01 question paper"
+    }
+  ],
+  "gce-england/world-development": [
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/w14-world-development-ms.pdf",
+      "label": "WJEC · February 2014 · mark scheme"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/w13-1391-01.pdf",
+      "label": "WJEC · January 2013 · 1391/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/w13-1393-01-a.pdf",
+      "label": "WJEC · January 2013 · 1393/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/w14-1391-01.pdf",
+      "label": "WJEC · January 2014 · 1391/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s15-1391-01.pdf",
+      "label": "WJEC · Summer 2015 · 1391/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s17-world-development2-ms.pdf",
+      "label": "WJEC · Summer 2017 · 1393/01 mark scheme"
+    }
+  ],
+  "gcse-england/additional-applied-science": [
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s13-4791-01.pdf",
+      "label": "WJEC · Summer 2013 · 4791/01 FOUNDATION question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s13-4791-02.pdf",
+      "label": "WJEC · Summer 2013 · 4791/02 HIGHER question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s14-4791-02.pdf",
+      "label": "WJEC · Summer 2014 · 4791/02 HIGHER question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s15-4791-02.pdf",
+      "label": "WJEC · Summer 2015 · 4791/02 HIGHER question paper"
+    }
+  ],
+  "gcse-england/applied-business": [
+    {
+      "href": "https://www.ocr.org.uk/Images/236558-mark-scheme-unit-a241-business-in-action-june.pdf",
+      "label": "OCR · June 2014 · A241 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412897-mark-scheme-unit-a241-business-in-action-june.pdf",
+      "label": "OCR · June 2016 · A241 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412320-question-paper-unit-a241-01-business-in-action.pdf",
+      "label": "OCR · June 2016 · A241/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412321-question-paper-unit-a243-01-working-in-business.pdf",
+      "label": "OCR · June 2016 · A243/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469710-question-paper-unit-a241-01-business-in-action.pdf",
+      "label": "OCR · June 2017 · A241/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469712-question-paper-unit-a243-01-working-in-business.pdf",
+      "label": "OCR · June 2017 · A243/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/415388-examiners-report-june.pdf",
+      "label": "OCR · June 2017 · J226 / J213 examiner report"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s14-4704-01.pdf",
+      "label": "WJEC · Summer 2014 · 4704/01 question paper"
+    }
+  ],
+  "gcse-england/business-and-communication-systems": [
+    {
+      "href": "https://www.ocr.org.uk/Images/236555-mark-scheme-unit-a265-businesses-and-their-communication-systems-june.pdf",
+      "label": "OCR · June 2014 · A265 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/236557-mark-scheme-unit-a267-ict-skills-for-business-communication-systems-june.pdf",
+      "label": "OCR · June 2014 · A267 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412894-mark-scheme-unit-a265-businesses-and-their-communication-systems-june.pdf",
+      "label": "OCR · June 2016 · A265 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412895-mark-scheme-unit-a267-ict-skills-for-business-communication-systems-june.pdf",
+      "label": "OCR · June 2016 · A267 mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412333-question-paper-unit-a267-01-ict-skills-for-business-communication-systems-contents-list.pdf",
+      "label": "OCR · June 2016 · A267/01 assessment instructions (contents list)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412331-question-paper-unit-a267-01-ict-skills-for-business-communication-systems-post-exam-correction.pdf",
+      "label": "OCR · June 2016 · A267/01 correction notice (assessment materials)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412330-question-paper-unit-a267-01-ict-skills-for-business-communication-systems.pdf",
+      "label": "OCR · June 2016 · A267/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469731-question-paper-unit-a265-01-businesses-and-their-communication-systems.pdf",
+      "label": "OCR · June 2017 · A265/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469734-question-paper-unit-a267-01-ict-skills-for-business-communication-systems-contents-list.pdf",
+      "label": "OCR · June 2017 · A267/01 assessment instructions (contents list)"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469732-question-paper-unit-a267-01-ict-skills-for-business-communication-systems.pdf",
+      "label": "OCR · June 2017 · A267/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/416310-examiners-report-june.pdf",
+      "label": "OCR · June 2017 · J230 examiner report"
+    }
+  ],
+  "gcse-england/catering": [
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/w13-4732-01.pdf",
+      "label": "WJEC · January 2013 · 4732/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/w17-4732-01.pdf",
+      "label": "WJEC · January 2017 · 4732/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s15-hospitality-and-catering-ms.pdf",
+      "label": "WJEC · Summer 2015 · mark scheme"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s16-4732-01.pdf",
+      "label": "WJEC · Summer 2016 · 4732/01 question paper"
+    }
+  ],
+  "gcse-england/environmental-and-land-based-science": [
+    {
+      "href": "https://www.ocr.org.uk/Images/413214-mark-scheme-unit-b681-02-management-of-the-environment-higher-tier-june.pdf",
+      "label": "OCR · June 2016 · B681/02 Higher mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/413215-mark-scheme-unit-b682-01-plant-cultivation-and-small-animal-care-foundation-tier-june.pdf",
+      "label": "OCR · June 2016 · B682/01 Foundation mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/413216-mark-scheme-unit-b682-02-plant-cultivation-and-small-animal-care-higher-tier-june.pdf",
+      "label": "OCR · June 2016 · B682/02 Higher mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/413217-mark-scheme-unit-b683-01-commercial-horticulture-agriculture-and-livestock-husbandry-foundation-tier-june.pdf",
+      "label": "OCR · June 2016 · B683/01 Foundation mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412424-question-paper-unit-b683-01-commercial-horticulture-agriculture-and-livestock-husbandry-foundation-tier.pdf",
+      "label": "OCR · June 2016 · B683/01 Foundation question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471024-mark-scheme-unit-b681-02-management-of-the-environment-higher-tier-june.pdf",
+      "label": "OCR · June 2017 · B681/01 Foundation mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469878-question-paper-unit-b681-01-management-of-the-natural-environment-foundation-tier.pdf",
+      "label": "OCR · June 2017 · B681/01 Foundation question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471019-mark-scheme-unit-b681-02-management-of-the-environment-higher-tier-june.pdf",
+      "label": "OCR · June 2017 · B681/02 Higher mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469879-question-paper-unit-b681-02-management-of-the-natural-environment-higher-tier.pdf",
+      "label": "OCR · June 2017 · B681/02 Higher question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471020-mark-scheme-unit-b682-01-plant-cultivation-and-small-animal-care-foundation-tier-june.pdf",
+      "label": "OCR · June 2017 · B682/01 Foundation mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469880-question-paper-unit-b682-01-plant-cultivation-and-small-animal-care-foundation-tier.pdf",
+      "label": "OCR · June 2017 · B682/01 Foundation question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471021-mark-scheme-unit-b682-02-plant-cultivation-and-small-animal-care-higher-tier-june.pdf",
+      "label": "OCR · June 2017 · B682/02 Higher mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471022-mark-scheme-unit-b683-01-commercial-horticulture-agriculture-and-livestock-husbandry-foundation-tier-june.pdf",
+      "label": "OCR · June 2017 · B683/01 Foundation mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469882-question-paper-unit-b683-01-commercial-horticulture-agriculture-and-livestock-husbandry-foundation-tier.pdf",
+      "label": "OCR · June 2017 · B683/01 Foundation question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/471023-mark-scheme-unit-b683-02-commercial-horticulture-agriculture-and-livestock-husbandry-higher-tier-june.pdf",
+      "label": "OCR · June 2017 · B683/02 Higher mark scheme"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/469914-question-paper-unit-b683-02-commercial-horticulture-agriculture-and-livestock-husbandry-higher-tier.pdf",
+      "label": "OCR · June 2017 · B683/02 Higher question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/416702-examiners-report-june.pdf",
+      "label": "OCR · June 2017 · J271 examiner report"
+    }
+  ],
+  "gcse-england/health-and-social-care": [
+    {
+      "href": "https://www.ocr.org.uk/Images/412690-question-paper-unit-a912-01-understanding-personal-development-and-relationships.pdf",
+      "label": "OCR · June 2016 · A912/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412691-question-paper-unit-a914-01-safeguarding-and-protecting-individuals.pdf",
+      "label": "OCR · June 2016 · A914/02 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/470167-question-paper-unit-a914-01-safeguarding-and-protecting-individuals.pdf",
+      "label": "OCR · June 2017 · A914/02 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s15-health-and-social-care-ms.pdf",
+      "label": "WJEC · Summer 2015 · mark scheme"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s16-4722-01.pdf",
+      "label": "WJEC · Summer 2016 · 4722/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s16-4723-01.pdf",
+      "label": "WJEC · Summer 2016 · 4723/01 question paper"
+    }
+  ],
+  "gcse-england/home-economics-child-development": [
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s15-4291-01.pdf",
+      "label": "WJEC · Summer 2015 · 4291/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s18-4291-01.pdf",
+      "label": "WJEC · Summer 2018 · 4291/01 question paper"
+    }
+  ],
+  "gcse-england/home-economics-textiles": [
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s14-4311-01.pdf",
+      "label": "WJEC · Summer 2014 · 4311/01 question paper"
+    }
+  ],
+  "gcse-england/hospitality": [
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/w13-4742-01.pdf",
+      "label": "WJEC · January 2013 · 4742/01 question paper"
+    },
+    {
+      "href": "https://pastpapers.download.wjec.co.uk/s15-hospitality-and-catering-ms.pdf",
+      "label": "WJEC · Summer 2015 · mark scheme"
+    }
+  ],
+  "gcse-england/law": [
+    {
+      "href": "https://www.ocr.org.uk/Images/412755-question-paper-unit-b143-01-employment-rights-and-responsibilities.pdf",
+      "label": "OCR · June 2016 · B143/01 question paper"
+    },
+    {
+      "href": "https://www.ocr.org.uk/Images/412757-question-paper-unit-b144-01-consumer-rights-and-responsibilities-erratum.pdf",
+      "label": "OCR · June 2016 · B144/01 correction notice (assessment materials)"
+    }
+  ]
+}

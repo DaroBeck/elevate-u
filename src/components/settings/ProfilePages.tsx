@@ -5,12 +5,11 @@ import {
   CreditCard,
   Crown,
   ExternalLink,
-  Moon,
   Sparkles,
-  Sun,
   User as UserIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { ThemePicker } from "@/components/layout/ThemePicker";
 import { useEffect, useState, useTransition } from "react";
 import {
   createBillingPortalSession,
@@ -66,8 +65,8 @@ function formatDate(seconds: number) {
 function PageHeading({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div className="mb-6 border-b border-white/10 pb-4">
-      <h1 className="text-lg font-bold text-[#f5f5f7]">{title}</h1>
-      <p className="mt-1 text-sm text-[#9aa0b4]">{subtitle}</p>
+      <h1 className="text-lg font-bold text-foreground">{title}</h1>
+      <p className="mt-1 text-sm text-secondary">{subtitle}</p>
     </div>
   );
 }
@@ -119,53 +118,12 @@ export function AppearanceProfilePage() {
 }
 
 function ThemeSection() {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
-
-  useEffect(() => {
-    const saved = document.documentElement.dataset.theme;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (saved === "light") setTheme("light");
-  }, []);
-
-  function apply(next: "light" | "dark") {
-    setTheme(next);
-    // Instant switch for this page…
-    document.documentElement.setAttribute("data-theme", next);
-    // …and persist in a cookie so SSR applies it on future loads (no flash).
-    // eslint-disable-next-line react-hooks/immutability
-    document.cookie = `elevateu-theme=${next}; path=/; max-age=31536000; samesite=lax`;
-  }
-
   return (
-    <div>
-      <p className="text-sm font-semibold text-[#f5f5f7]">Theme</p>
-      <p className="mb-3 text-xs text-[#9aa0b4]">
-        Choose how ElevateU looks on this device.
-      </p>
-      <div className="inline-flex rounded-full border border-white/10 bg-white/5 p-1">
-        {(
-          [
-            { id: "dark", label: "Dark", icon: Moon },
-            { id: "light", label: "Light", icon: Sun },
-          ] as const
-        ).map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => apply(id)}
-            aria-pressed={theme === id}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-              theme === id
-                ? "bg-[#4a9eff] text-white"
-                : "text-[#9aa0b4] hover:text-[#f5f5f7]"
-            }`}
-          >
-            <Icon className="size-4" aria-hidden="true" />
-            {label}
-          </button>
-        ))}
-      </div>
-    </div>
+    <section aria-labelledby="profile-theme">
+      <h2 id="profile-theme" className="text-sm font-semibold text-foreground">Theme</h2>
+      <p className="mb-3 text-xs text-secondary">Choose how ElevateU looks on this device.</p>
+      <ThemePicker className="max-w-xs" />
+    </section>
   );
 }
 
@@ -215,16 +173,16 @@ function EmailPrefsSection() {
 
   return (
     <div>
-      <p className="text-sm font-semibold text-[#f5f5f7]">Email notifications</p>
-      <p className="mb-4 text-xs text-[#9aa0b4]">
+      <p className="text-sm font-semibold text-foreground">Email notifications</p>
+      <p className="mb-4 text-xs text-secondary">
         Pick which emails you&apos;d like to receive.
       </p>
       <div className="space-y-4">
         {rows.map((row) => (
           <div key={row.key} className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#f5f5f7]">{row.label}</p>
-              <p className="text-xs text-[#9aa0b4]">{row.hint}</p>
+              <p className="text-sm font-medium text-foreground">{row.label}</p>
+              <p className="text-xs text-secondary">{row.hint}</p>
             </div>
             <Toggle
               checked={prefs[row.key]}
@@ -308,20 +266,20 @@ export function MembershipProfilePage() {
               <Icon className="size-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-[#9aa0b4]">
+              <p className="text-xs uppercase tracking-wide text-secondary">
                 Current plan
               </p>
-              <p className="text-lg font-bold text-[#f5f5f7]">
+              <p className="text-lg font-bold text-foreground">
                 {TIER_LABELS[tier]}
               </p>
             </div>
           </div>
           {sub?.amount != null && sub.interval && (
             <div className="text-right">
-              <p className="text-lg font-bold text-[#f5f5f7]">
+              <p className="text-lg font-bold text-foreground">
                 {formatMoney(sub.amount, sub.currency)}
               </p>
-              <p className="text-xs text-[#9aa0b4]">
+              <p className="text-xs text-secondary">
                 per {sub.interval === "year" ? "year" : "month"}
               </p>
             </div>
@@ -329,9 +287,9 @@ export function MembershipProfilePage() {
         </div>
 
         {loading ? (
-          <p className="mt-4 text-sm text-[#9aa0b4]">Loading billing…</p>
+          <p className="mt-4 text-sm text-secondary">Loading billing…</p>
         ) : sub ? (
-          <p className="mt-4 text-sm text-[#9aa0b4]">
+          <p className="mt-4 text-sm text-secondary">
             {sub.status === "trialing" && !sub.cancelAtPeriodEnd
               ? `Free trial${renews ? ` until ${renews}, then your first payment` : ""}. Downloads and exports unlock once your plan starts.`
               : sub.cancelAtPeriodEnd
@@ -342,7 +300,7 @@ export function MembershipProfilePage() {
           </p>
         ) : (
           tier === "free" && (
-            <p className="mt-4 text-sm text-[#9aa0b4]">
+            <p className="mt-4 text-sm text-secondary">
               You&apos;re on the free plan. Upgrade to unlock all revision notes,
               topical questions, flashcards and more.
             </p>
@@ -350,7 +308,7 @@ export function MembershipProfilePage() {
         )}
 
         {notice && (
-          <p className="mt-4 rounded-xl border border-[#ffd700]/30 bg-[#ffd700]/5 px-4 py-3 text-sm text-[#9aa0b4]">
+          <p className="mt-4 rounded-xl border border-[#ffd700]/30 bg-[#ffd700]/5 px-4 py-3 text-sm text-secondary">
             {notice}
           </p>
         )}
@@ -367,7 +325,7 @@ export function MembershipProfilePage() {
               type="button"
               onClick={openPortal}
               disabled={pending}
-              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-2 text-sm font-semibold text-[#f5f5f7] transition-colors hover:bg-white/5 disabled:opacity-50"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-white/5 disabled:opacity-50"
             >
               {pending ? "Opening…" : "Manage billing"}
               <ExternalLink className="size-4" aria-hidden="true" />
@@ -375,7 +333,7 @@ export function MembershipProfilePage() {
           )}
         </div>
         {sub && (
-          <p className="mt-3 text-xs text-[#9aa0b4]">
+          <p className="mt-3 text-xs text-secondary">
             Change your billing cycle, update your card or cancel from the secure
             Stripe billing portal.
           </p>
@@ -398,11 +356,11 @@ export function BillingProfilePage() {
         subtitle="Your past ElevateU invoices."
       />
       {loading ? (
-        <p className="text-sm text-[#9aa0b4]">Loading payments…</p>
+        <p className="text-sm text-secondary">Loading payments…</p>
       ) : invoices.length === 0 ? (
         <div className="flex flex-col items-center rounded-2xl border border-white/10 bg-white/5 py-8 text-center">
-          <CreditCard className="size-8 text-[#9aa0b4]" aria-hidden="true" />
-          <p className="mt-3 max-w-xs text-sm text-[#9aa0b4]">
+          <CreditCard className="size-8 text-secondary" aria-hidden="true" />
+          <p className="mt-3 max-w-xs text-sm text-secondary">
             No payments yet. Your invoices will appear here once you start a paid
             membership.
           </p>
@@ -417,7 +375,7 @@ export function BillingProfilePage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase tracking-wide text-[#9aa0b4]">
+              <tr className="border-b border-white/10 text-xs uppercase tracking-wide text-secondary">
                 <th className="py-2 pr-4 font-medium">Date</th>
                 <th className="py-2 pr-4 font-medium">Amount</th>
                 <th className="py-2 pr-4 font-medium">Status</th>
@@ -427,10 +385,10 @@ export function BillingProfilePage() {
             <tbody className="divide-y divide-white/10">
               {invoices.map((inv) => (
                 <tr key={inv.id}>
-                  <td className="py-3 pr-4 text-[#f5f5f7]">
+                  <td className="py-3 pr-4 text-foreground">
                     {formatDate(inv.created)}
                   </td>
-                  <td className="py-3 pr-4 text-[#f5f5f7]">
+                  <td className="py-3 pr-4 text-foreground">
                     {formatMoney(inv.amountPaid, inv.currency)}
                   </td>
                   <td className="py-3 pr-4">
@@ -446,7 +404,7 @@ export function BillingProfilePage() {
                         <ExternalLink className="size-3.5" aria-hidden="true" />
                       </a>
                     ) : (
-                      <span className="text-[#9aa0b4]">—</span>
+                      <span className="text-secondary">—</span>
                     )}
                   </td>
                 </tr>

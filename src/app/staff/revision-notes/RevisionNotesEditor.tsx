@@ -18,10 +18,15 @@ import {
   type RnSubtopic,
   type RnTopic,
 } from "@/lib/revisionNotes";
+import { legacyNotesLink, noteUploadMaxBytes } from "@/lib/revisionNoteAssets";
+import { readNoteVariant } from "@/lib/noteVariants";
+import { studyFormatLabels, type SubjectDefaultOptions } from "@/lib/studySubjectDefaults";
+import { noteChapterMap } from "@/lib/revisionNoteNavigation";
+import { renderNotePreview } from "@/components/revision/renderNotePreview.client";
 import { RichTextEditor } from "../content-overview/RichTextEditor";
 import {
   saveRevisionNotes,
-  uploadRevisionPdf,
+  uploadRevisionAsset,
   type ActionResult,
 } from "../actions";
 
@@ -42,12 +47,14 @@ export function RevisionNotesEditor({
   boardCode,
   initialExamCode,
   initialTopics,
+  noteOptions,
 }: {
   level: string;
   subjectSlug: string;
   boardCode: string;
   initialExamCode: string;
   initialTopics: RnTopic[];
+  noteOptions: SubjectDefaultOptions;
 }) {
   const router = useRouter();
   const [examCode, setExamCode] = useState(initialExamCode);
@@ -180,7 +187,7 @@ export function RevisionNotesEditor({
                         }`}
                       >
                         {sub.title || "Untitled"}
-                        {sub.pdfUrl && (
+                        {(sub.pdfUrl || sub.bundle) && (
                           <FileText
                             className="ml-1 inline size-3 text-secondary/70"
                             aria-hidden="true"
@@ -259,12 +266,24 @@ export function RevisionNotesEditor({
                 />
               </label>
 
+              {(noteOptions.formats.length>1 || noteOptions.tiers.length>1) && <div className="flex flex-wrap gap-3">
+                {noteOptions.formats.length>1 && <label className="grid flex-1 gap-1 text-sm text-secondary">Notes format
+                  <select className={field} value={selected.variant?.format ?? ""} onChange={e=>patchSub(selected.id,{variant:readNoteVariant({...selected.variant,format:e.target.value})})}>
+                    <option value="">Shared across formats</option>{noteOptions.formats.map(f=><option key={f} value={f}>{studyFormatLabels[f]}</option>)}
+                  </select>
+                </label>}
+                {noteOptions.tiers.length>1 && <label className="grid flex-1 gap-1 text-sm text-secondary">Notes tier
+                  <select className={field} value={selected.variant?.tier ?? ""} onChange={e=>patchSub(selected.id,{variant:readNoteVariant({...selected.variant,tier:e.target.value})})}>
+                    <option value="">Shared across tiers</option>{noteOptions.tiers.map(t=><option key={t}>{t}</option>)}
+                  </select>
+                </label>}
+              </div>}
               <PdfSection
                 subtopic={selected}
                 level={level}
                 subjectSlug={subjectSlug}
                 boardCode={boardCode}
-                onChange={(pdfUrl) => patchSub(selected.id, { pdfUrl })}
+                onChange={(changes) => patchSub(selected.id, changes)}
               />
 
               <div>
@@ -320,29 +339,41 @@ function PdfSection({
   level: string;
   subjectSlug: string;
   boardCode: string;
-  onChange: (pdfUrl: string | undefined) => void;
+  onChange: (changes: Pick<RnSubtopic, "bundle" | "pdfUrl">) => void;
 }) {
   const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState("");
+  const legacy = legacyNotesLink(subtopic.pdfUrl);
 
   async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    if (file.size > noteUploadMaxBytes) return setMsg("The PDF must be under 4 MB. Try compressing it or splitting it by subtopic.");
     setUploading(true);
-    setMsg("");
-    const fd = new FormData();
-    fd.set("file", file);
-    fd.set("level", level);
-    fd.set("subjectSlug", subjectSlug);
-    fd.set("boardCode", boardCode);
-    const res = await uploadRevisionPdf(fd);
-    setUploading(false);
-    if (res.ok && res.url) {
-      onChange(res.url);
-      setMsg("PDF uploaded.");
-    } else {
-      setMsg(res.message);
+    setMsg("Preparing the PDF…");
+    const id = crypto.randomUUID();
+    async function upload(asset: string, blob: Blob, filename: string) {
+      const fd = new FormData();
+      fd.set("file", blob, filename);
+      fd.set("level", level);
+      fd.set("subjectSlug", subjectSlug);
+      fd.set("boardCode", boardCode);
+      fd.set("bundle", id);
+      fd.set("asset", asset);
+      const response = await uploadRevisionAsset(fd);
+      if (!response.ok) throw new Error(response.message);
+    }
+    try {
+      const rendered = await renderNotePreview(file, (page, image) => upload("p" + page, image, "p" + page + ".webp"),
+        (page,count) => setMsg(`Preparing preview page ${page} of ${count}…`));
+      await upload("original", file, file.name);
+      onChange({bundle:{id,...rendered,...(subtopic.bundle?.courseReader ? {courseReader:true as const} : {})}, pdfUrl:undefined});
+      setMsg("Preview and original uploaded. Save the notes to make them available.");
+    } catch (error) {
+      setMsg(error instanceof Error ? error.message : "Could not prepare that PDF.");
+    } finally {
+      setUploading(false);
     }
   }
 
@@ -350,21 +381,21 @@ function PdfSection({
     <div>
       <p className="mb-2 text-sm font-semibold text-foreground">
         PDF notes{" "}
-        <span className="font-normal text-secondary">(downloadable version)</span>
+        <span className="font-normal text-secondary">(on-site preview and Gold download)</span>
       </p>
       <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-        {subtopic.pdfUrl ? (
+        {subtopic.bundle || legacy ? (
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <DocumentLink
-              href={subtopic.pdfUrl}
+            {legacy && !subtopic.bundle ? <DocumentLink
+              href={legacy}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
             >
               <FileText className="size-4" aria-hidden="true" /> Current PDF
               <ExternalLink className="size-3.5" aria-hidden="true" />
-            </DocumentLink>
+            </DocumentLink> : <span className="text-sm text-accent">Private PDF · {subtopic.bundle?.pages} preview pages</span>}
             <button
               type="button"
-              onClick={() => onChange(undefined)}
+              onClick={() => onChange({bundle:undefined,pdfUrl:undefined})}
               className="inline-flex items-center gap-1 text-xs text-secondary/70 hover:text-red-400 transition-colors"
             >
               <X className="size-3.5" aria-hidden="true" /> Remove
@@ -385,14 +416,22 @@ function PdfSection({
               className="hidden"
             />
           </label>
-          <input
-            value={subtopic.pdfUrl ?? ""}
-            onChange={(e) => onChange(e.target.value || undefined)}
-            placeholder="…or paste a PDF link (e.g. Google Drive)"
-            className={field}
-          />
+          <p className="self-center text-xs text-secondary">PDF only, up to 4 MB. Include typed notes below for a selectable reading alternative.</p>
         </div>
-        {msg && <p className="mt-2 text-xs text-secondary">{msg}</p>}
+        {subtopic.bundle && <div className="mt-3 space-y-2 text-xs text-secondary">
+          <label className="flex items-center gap-2"><input type="checkbox" checked={Boolean(subtopic.bundle.courseReader)}
+            onChange={e=>{const bundle=subtopic.bundle; if(bundle) onChange({bundle:{...bundle,courseReader:e.target.checked ? true : undefined}});}} />
+            Use as the full-course notes PDF (Silver and Gold; opens at the cover)</label>
+          {subtopic.bundle.courseReader && <label className="block">Chapters and page numbers
+            <textarea key={subtopic.bundle.id} className="mt-1 block w-full rounded-lg border border-white/15 bg-black/15 p-2 font-mono"
+              rows={4} defaultValue={subtopic.bundle.navigation?.chapters.map(ch=>"  ".repeat(ch.depth)+ch.page+" | "+ch.title).join("\n") ?? ""}
+              onChange={e=>{const bundle=subtopic.bundle; if(bundle) onChange({bundle:{...bundle,navigation:{
+                pages:bundle.navigation?.pages ?? [],chapters:noteChapterMap(e.target.value,bundle.pages),
+              }}});}} />
+            PDF bookmarks fill this in automatically. For manual entries, use “5 | Atomic structure” on its own line; indent two spaces for subtopics. Cover and Contents stay off the topic list.
+          </label>}
+        </div>}
+        {msg && <p role="status" className="mt-2 text-xs text-secondary">{msg}</p>}
       </div>
     </div>
   );

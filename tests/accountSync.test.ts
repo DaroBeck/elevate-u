@@ -51,3 +51,26 @@ test("pushes are checked", () => {
   assert.equal(parsePush({ items: Array.from({ length: 41 }, () => ok.items[0]) }, "user_a"), undefined);
   assert.equal(parsePush("nope", "user_a"), undefined);
 });
+
+test("private Notebook keys are not pushed, restored or adopted into account sync", () => {
+  const owner="user_a";
+  for(const key of [
+    "elevateu:my-notebook:v1:account:user_a",
+    "elevateu:my-notebook:v1:account:user_a:recovery",
+    "elevateu:my-notebook-collections:v1:account:user_a",
+    "elevateu:notebook-canvas:v1:user_a:page",
+    "elevateu:notebook-db:v1:user_a:page",
+    "elevateu:notebook-reader:v1:user_a",
+    "elevateu:notebook-recent:v1:user_a",
+    "elevateu:notebook-study-capture:v1:user_a",
+    "elevateu:paper-private-answers:v1:user_a:test",
+    "elevateu:paper-working:v1:user_a:test",
+    "elevateu:fresh-paper:v1:user_a:test",
+    "elevateu:paper-attempt:gcse/biology/aqa:example",
+    "elevateu:planned-paper:v1:user_a:id",
+  ]){
+    assert.equal(isSyncedKey(key,owner),false,key);
+    assert.equal(parsePush({items:[{key,value:"private note",base:0}]},owner),undefined,key);
+    assert.equal(isSyncedKey(adoptedKey(key.replace(owner,"visitor"),owner),owner),false,key);
+  }
+});

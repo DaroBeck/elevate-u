@@ -1,8 +1,12 @@
 "use client";
+import { gradeRetry, pilotCoursePath, pilotQuestionId } from "@/lib/mistakeReview";
+import type { BankQuestionScore } from "@/lib/questionBankMarks";
 import { exactMistakeKey } from "@/lib/savedRevision";
+import { paperQuestionTarget } from "@/lib/paperQuestionRetry";
 import { useSyncExternalStore } from "react";
 import { EMPTY_STUDY, nextReview, officialPaperLink, parseStudy, studyLink, type Mistake, type StudySubject, type StudyWorkspace } from "@/lib/studyWorkspace";
 
+import { SUBJECT_CHANGE_COOLDOWN_MS, subjectAddBlock } from "@/lib/subjectLimits";
 import { cleanSubjectDefaults, type StudySubjectDefaults } from "@/lib/studySubjectDefaults";
 import { scopedStudyKey, studyDataKey, studyDataChanged } from "@/lib/accountStudyScope";
 const eventName = studyDataChanged;
@@ -43,12 +47,17 @@ function change(update: (current: StudyWorkspace) => StudyWorkspace): boolean {
   } catch { return false; }
 }
 
-export function addStudySubject(subject: StudySubject) {
+export function studySubjectAddBlock(path: string, extraPaths: readonly string[] = []) {
+  const current = read();
+  return subjectAddBlock([...current.subjects.map(item=>item.path), ...extraPaths], current.subjectRemovals ?? [], path, Date.now());
+}
+
+export function addStudySubject(subject: StudySubject, extraPaths: readonly string[] = []) {
   const current = read();
   if (current.subjects.some(item => item.path === subject.path)) {
     return subject.defaults ? updateStudySubjectDefaults(subject.path, subject.defaults) : true;
   }
-  if (current.subjects.length >= 48) return false;
+  if (studySubjectAddBlock(subject.path, extraPaths)) return false;
   return change(state => ({ ...state, subjects: [subject, ...state.subjects] }));
 }
 
@@ -62,10 +71,16 @@ export function updateStudySubjectDefaults(path: string, defaults?: StudySubject
   return change(s => ({ ...s, subjects: s.subjects.map(item => item.path === path ? { ...item, defaults: cleaned } : item) }));
 }
 
+export function removeStudySubject(path: string) {
+  if (!read().subjects.some(subject => subject.path === path)) return true;
+  const at = Date.now();
+  return change(s => ({ ...s, subjects: s.subjects.filter(subject => subject.path !== path), subjectRemovals: [
+    {path,at}, ...(s.subjectRemovals ?? []).filter(row => row.path !== path && row.at <= at && row.at + SUBJECT_CHANGE_COOLDOWN_MS > at),
+  ].slice(0,48) }));
+}
+
 export function toggleStudySubject(subject: StudySubject) {
-  return change(s => s.subjects.some(x => x.path === subject.path)
-    ? { ...s, subjects: s.subjects.filter(x => x.path !== subject.path) }
-    : { ...s, subjects: [subject, ...s.subjects].slice(0, 48) });
+  return read().subjects.some(x => x.path === subject.path) ? removeStudySubject(subject.path) : addStudySubject(subject);
 }
 
 export function recordStudyVisit(subject: StudySubject, url: string, label: string, replaceAttempt = false) {
@@ -92,16 +107,22 @@ export function addStudyMistake(input: Pick<Mistake, "title" | "subject" | "ques
     id: crypto.randomUUID(), createdAt: now, reviewedAt: retried ? now : undefined, reviewOutcome, dueAt: retryAt !== undefined && Number.isFinite(retryAt) && retryAt >= 0 ? retryAt : now,
   };
   const key = exactMistakeKey(item);
+  const exactPaper = paperQuestionTarget(item);
   return change(s => {
     const existing = key && s.mistakes.find(m => exactMistakeKey(m) === key);
     // Keep the original storage ID and notes for compatibility with synced workspaces.
     if (existing) {
       const notes = [existing.notes, item.notes].filter((note, i, all) => note && all.indexOf(note) === i).join("\n").slice(0, 800);
       return { ...s, mistakes: s.mistakes.map(m => m.id === existing.id ?
-        { ...m, notes, reviewedAt: item.reviewedAt ?? m.reviewedAt, reviewOutcome: item.reviewOutcome, dueAt: item.dueAt, paperRetry: m.paperRetry || item.paperRetry } : m) };
+        { ...m, notes, reviewedAt: item.reviewedAt ?? m.reviewedAt, reviewOutcome: exactPaper && retryAt === undefined && !retried ? m.reviewOutcome : item.reviewOutcome, dueAt: exactPaper && retryAt === undefined && !retried ? m.dueAt : item.dueAt, paperRetry: m.paperRetry || item.paperRetry, paperUrl: m.paperUrl ?? item.paperUrl } : m) };
     }
     return s.mistakes.length < 250 ? { ...s, mistakes: [item, ...s.mistakes] } : s;
   }) && read().mistakes.some(x => x.id === item.id || Boolean(key && exactMistakeKey(x) === key));
+}
+
+export function findStudyMistake(input: Pick<Mistake, "href" | "paperUrl" | "question">) {
+  const key = exactMistakeKey(input);
+  return key ? read().mistakes.find(item => exactMistakeKey(item) === key) : undefined;
 }
 
 export function reviewStudyMistake(id: string, reviewed: boolean) {
@@ -121,5 +142,28 @@ export function appendStudyMistakeReason(id: string, input: string) {
 }
 
 export function removeStudyMistake(id: string) {
-  return change(s => ({ ...s, mistakes: s.mistakes.filter(m => m.id !== id) }));
+  return removeStudyMistakes([id]);
+}
+
+export function removeStudyMistakes(ids: readonly string[]) {
+  const removing = new Set(ids);
+  return change(s => ({ ...s, mistakes: s.mistakes.filter(m => !removing.has(m.id)) }));
+}
+
+export function saveGuidedMistakeMark(id: string, title: string, question: string, score: BankQuestionScore, previous?: BankQuestionScore) {
+  if (!pilotQuestionId(id)) return;
+  const now = Date.now();
+  const href = pilotCoursePath + "/question-bank?item=" + encodeURIComponent(id);
+  const workspace = read();
+  const key = exactMistakeKey({ href, question });
+  const existing = workspace.mistakes.filter(m => exactMistakeKey(m) === key).sort((a,b) => b.createdAt-a.createdAt)[0];
+  if (existing && existing.dueAt > now) return;
+  if (!existing && workspace.mistakes.length >= 250) return;
+  const next = gradeRetry(existing?.guidedReview, previous, score, now);
+  if (!next) return;
+  const entry: Mistake = {
+    ...(existing ?? { id: crypto.randomUUID(), notes: "", subject: "AQA GCSE Biology", createdAt: now, title, question, href }),
+    dueAt: next.dueAt, reviewedAt: now, reviewOutcome: score.awarded === score.max ? "got-it" : "not-yet", guidedReview: next.history,
+  };
+  if (change(s => ({ ...s, mistakes: existing ? s.mistakes.map(m => m.id === existing.id ? entry : exactMistakeKey(m) === key ? { ...m, dueAt: entry.dueAt, reviewedAt: entry.reviewedAt, reviewOutcome: entry.reviewOutcome, guidedReview: next.history } : m) : [entry, ...s.mistakes] }))) return next;
 }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parsePush, type SyncResult } from "../src/lib/accountSync";
-import { createSync, type SyncStorage } from "../src/lib/accountSyncClient";
+import { fingerprint, parsePush, type SyncResult } from "../src/lib/accountSync";
+import { META_KEY, createSync, type SyncStorage } from "../src/lib/accountSyncClient";
 
 /** A browser's localStorage. */
 class Store implements SyncStorage {
@@ -124,4 +124,25 @@ test("an account store that isn't set up leaves the browser alone", async () => 
   assert.equal(await sync.pull("user_a"), false);
   assert.equal(storage.getItem(SCORES), "{}");
   assert.equal(states.at(-1), "unavailable");
+});
+
+test("old account-sync metadata does not overwrite or delete private Notebook data", async()=>{
+  const server=account("user_a"), laptop=device(server);
+  const privateNote="elevateu:my-notebook:v1:account:user_a",oldGuest=privateNote.replace("user_a","visitor");
+  laptop.storage.setItem(privateNote,"Private local copy");
+  laptop.storage.setItem(oldGuest,"Private guest copy");
+  laptop.storage.setItem(META_KEY,JSON.stringify({account:"user_a",synced:{[privateNote]:{h:fingerprint("Private local copy"),t:100}}}));
+  server.rows.set(privateNote,{value:"Old stored copy",t:150});
+  laptop.sync.begin("user_a");
+  await laptop.sync.pull("user_a");
+  await laptop.sync.push("user_a");
+  assert.equal(server.rows.get(privateNote)?.value,"Old stored copy");
+  assert.equal(laptop.storage.getItem(privateNote),"Private local copy");
+  assert.equal(laptop.announced.includes(privateNote),false);
+  laptop.sync.signedOut();
+  assert.equal(laptop.storage.getItem(privateNote),"Private local copy");
+  const other=device(account("user_b"));
+  other.storage.setItem(oldGuest,"Private guest copy");
+  other.sync.begin("user_b");
+  assert.equal(other.storage.getItem(privateNote.replace("user_a","user_b")),null);
 });

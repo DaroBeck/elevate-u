@@ -262,5 +262,7 @@
 {"id":"board-2027-summer-ed-igcse-4ge1-01","title":"Geography · Paper 1","date":"2027-05-18","session":"AM","subjectPath":"/igcse/geography/edexcel","codes":["4GE1/01","4WGE1/01"],"source":"ed-igcse-summer-2027"},
 {"id":"board-2027-summer-ed-igcse-4ge1-02","title":"Geography · Paper 2","date":"2027-05-26","session":"PM","subjectPath":"/igcse/geography/edexcel","codes":["4GE1/02","4WGE2/01"],"source":"ed-igcse-summer-2027"},
 {"id":"board-2027-summer-ed-igcse-4hi1-01","title":"History · Paper 1","date":"2027-05-20","session":"AM","subjectPath":"/igcse/history/edexcel","codes":["4HI1/01","4WHI1/01"],"source":"ed-igcse-summer-2027"},
-{"id":"board-2027-summer-ed-igcse-4hi1-02","title":"History · Paper 2","date":"2027-05-28","session":"AM","subjectPath":"/igcse/history/edexcel","codes":["4HI1/02","4WHI2/01"],"source":"ed-igcse-summer-2027"}
+{"id":"board-2027-summer-ed-igcse-4hi1-02","title":"History · Paper 2","date":"2027-05-28","session":"AM","subjectPath":"/igcse/history/edexcel","codes":["4HI1/02","4WHI2/01"],"source":"ed-igcse-summer-2027"},
+{"id":"board-2027-summer-aqa-gcse-8145-1","title":"History · Paper 1: Understanding the modern world","date":"2027-05-20","session":"AM","subjectPath":"/gcse/history/aqa","codes":["8145/1"],"source":"aqa-gcse"},
+{"id":"board-2027-summer-aqa-gcse-8145-2","title":"History · Paper 2: Shaping the nation","date":"2027-05-28","session":"AM","subjectPath":"/gcse/history/aqa","codes":["8145/2"],"source":"aqa-gcse"}
 ]}

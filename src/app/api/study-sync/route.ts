@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { studySyncEnabled } from "@/lib/canopyConfig";
 import { parseProgressChange, recordKey, type CloudItem, type ProgressChange } from "@/lib/accountProgress";
+import { subjectAddBlock, subjectAddBlockText, type SubjectRemoval } from "@/lib/subjectLimits";
 import { prisma } from "@/lib/prisma";
 
 const response=(data:object,status=200)=>NextResponse.json(data,{status,headers:{"Cache-Control":"private, no-store"}});
@@ -16,7 +17,8 @@ export async function GET() {
   if(!userId)return unauthorized();
   try {
     const rows=await prisma.$queryRaw<CloudItem[]>`
-      SELECT "kind","itemKey","revision","value" FROM "CanopyAccountProgress"
+      SELECT "kind","itemKey","revision",
+        CASE WHEN "kind"='subject' AND "value" ? 'removedAt' THEN NULL ELSE "value" END AS "value" FROM "CanopyAccountProgress"
       WHERE "userId"=${userId} ORDER BY "kind","itemKey" LIMIT ${rowLimit+1}`;
     if(rows.length>rowLimit)return response({error:"This account has exceeded its sync limit. No local changes were replaced."},409);
     return response({rows});
@@ -45,9 +47,34 @@ export async function POST(req:Request) {
       await tx.$queryRaw`SELECT true AS locked FROM pg_advisory_xact_lock(hashtextextended(${lock},0))`;
       const [{count}]=await tx.$queryRaw<{count:number}[]>`SELECT COUNT(*)::integer AS count FROM "CanopyAccountProgress" WHERE "userId"=${userId}`;
       if(count+edits.filter(x=>x.revision===0).length>rowLimit)return null;
-      const rows:CloudItem[]=[], conflicts:string[]=[];
-      for (const item of edits) {
-        const value=JSON.stringify(item.value);
+      const rows:CloudItem[]=[], conflicts:string[]=[], subjectBlocks:string[]=[];
+      const now=Date.now();
+      const roster = edits.some(e=>e.kind==="subject") ? await tx.$queryRaw<{itemKey:string;revision:number;value:unknown}[]>`
+        SELECT "itemKey","revision","value" FROM "CanopyAccountProgress"
+        WHERE "userId"=${userId} AND "kind"='subject'` : [];
+      const subjectRevisions=new Map(roster.map(row=>[row.itemKey,row.revision]));
+      const activeSubjects=new Set<string>();
+      const removed=new Map<string,SubjectRemoval>();
+      for(const {itemKey,value} of roster){
+        if(!value || typeof value!=="object")continue;
+        if("removedAt" in value && typeof value.removedAt==="number") removed.set(itemKey,{path:itemKey,at:value.removedAt});
+        else activeSubjects.add(itemKey);
+      }
+      // A removal and a new course in the same batch are still a switch.
+      const sorted = [...edits].sort((a,b)=>Number(b.kind==="subject"&&b.value===null)-Number(a.kind==="subject"&&a.value===null));
+      for (const item of sorted) {
+        let subjectRemoval=false;
+        if(item.kind==="subject"){
+          if(item.revision!==(subjectRevisions.get(item.itemKey)??0)){conflicts.push(recordKey(item));continue;}
+          if(item.value===null){
+            if(!activeSubjects.has(item.itemKey))continue;
+            subjectRemoval=true;
+          } else {
+            const block=subjectAddBlock([...activeSubjects],[...removed.values()],item.itemKey,now);
+            if(block){subjectBlocks.push(subjectAddBlockText(block));continue;}
+          }
+        }
+        const value=JSON.stringify(subjectRemoval ? {removedAt:now} : item.value);
         const result=item.revision===0?await tx.$queryRaw<CloudItem[]>`
           INSERT INTO "CanopyAccountProgress" ("userId","kind","itemKey","value")
           VALUES (${userId},${item.kind},${item.itemKey},${value}::jsonb)
@@ -57,9 +84,16 @@ export async function POST(req:Request) {
             UPDATE "CanopyAccountProgress" SET "value"=${value}::jsonb, "revision"="revision"+1
               WHERE "userId"=${userId} AND "kind"=${item.kind} AND "itemKey"=${item.itemKey} AND "revision"=${item.revision}
             RETURNING "kind","itemKey","revision","value"`;
-        if(result[0])rows.push(result[0]);else conflicts.push(recordKey(item));
+        if(!result[0]){conflicts.push(recordKey(item));continue;}
+        if(item.kind==="subject"){
+          if(subjectRemoval){
+            activeSubjects.delete(item.itemKey);
+            removed.set(item.itemKey,{path:item.itemKey,at:now});
+          } else activeSubjects.add(item.itemKey);
+        }
+        rows.push(subjectRemoval?{...result[0],value:null}:result[0]);
       }
-      return {rows,conflicts};
+      return {rows,conflicts,subjectBlocks:[...new Set(subjectBlocks)]};
     },{timeout:18000});
     return result?response(result):response({error:"The account reached its sync limit. Your local changes were kept."},409);
   }catch{return failed();}

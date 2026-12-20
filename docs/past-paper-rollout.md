@@ -6,11 +6,11 @@ The shared archive view is enabled only on seeded subject/board routes. Its filt
 
 | Route | Public records in the preview | Notes |
 | --- | --- | --- |
-| /level-3/additional-maths/ocr/past-papers | 21 | OCR 6993: 2019 and 2022–25 current sets, 2020 specimen, 2014–18 legacy, a 2002-spec specimen, the 2012 mark scheme, and eight modified bundles. The 2014 question paper and answer book are public; a matching mark scheme was not located. |
+| /level-3/additional-maths/ocr/past-papers | See the live archive | OCR 6993: 2019 and 2022–25 current sets, legacy June sittings from 2003, separate 2002 and 2020 specimens, and modified bundles. See [Legacy FSMQ coverage](./ocr-fsmq-legacy-coverage.md) for the exact gaps. |
 | /level-2/further-maths/aqa/past-papers | 12 | AQA 8365: November 2021, June 2022–25 and the two 2020 specimens. The Drive has 8360 legacy copies for June 2012–19 and January 2013, but no official public 8360 download was verified. |
 | /level-2/additional-maths/wjec/past-papers | 21 | WJEC legacy 9550/01 papers from 2011–19 and 2022–25, plus legacy specimen; current 5322Q0 has six specimen units published for the 2026 specification. The first actual current exams are in 2027. |
 
-Paper PDFs are hosted in R2, not committed to this repository (see [Hosting past papers in R2](./hosting-past-papers.md)). Add a document only if its board, qualification, session, and component can be matched; omit an attachment rather than guess. Question papers, schemes, reports, and inserts go in separate fields.
+Bulk paper PDFs are hosted in R2 (see [Hosting past papers in R2](./hosting-past-papers.md)). A limited set of verified owner-supplied OCR FSMQ originals is included as site assets; do not use this approach for bulk uploads. Add a document only if its board, qualification, session, and component can be matched; omit an attachment rather than guess. Question papers, schemes, reports, and inserts go in separate fields.
 
 ## GCSE
 
@@ -32,7 +32,7 @@ For example, AQA removed its legacy GCSE French 8658, German 8668 and Spanish 86
 
 The Year / material filter puts specimens, samples and practice sets under named sections, not a calendar-year heading. Published dates can still appear in the individual card. Where the board lists accessible formats, turn on **Modified papers only**; these are separate from Foundation and Higher. A board-issued ZIP remains a ZIP rather than being presented as an individual or timed question paper.
 
-OCR has not published a 2013 FSMQ question paper or the older Practice Sets 1 and 2 at any public URL verified in this audit. [OCR directs centres to Teach Cambridge for practice papers and their mark schemes](https://support.ocr.org.uk/hc/en-gb/articles/10063164325138-Where-can-I-find-resources-for-the-FSMQ). Its [public release schedule](https://www.ocr.org.uk/qualifications/past-paper-finder/past-paper-schedule/) keeps June 2026 materials off the public website until 2027. The 2020 and 2021 summer results were based on centre/teacher grades; there are no June live papers to add for those sittings.
+The archived June 2013 FSMQ question paper, answer book, mark scheme and report are linked. Practice Sets 1 and 2 are for the revised FSMQ specification, not legacy; OCR provides these via its teacher-only Teach Cambridge site. [OCR directs centres to Teach Cambridge for practice papers and their mark schemes](https://support.ocr.org.uk/hc/en-gb/articles/10063164325138-Where-can-I-find-resources-for-the-FSMQ). Its [public release schedule](https://www.ocr.org.uk/qualifications/past-paper-finder/past-paper-schedule/) keeps June 2026 materials off the public website until 2027. The 2020 and 2021 summer results were based on centre/teacher grades; there are no June live papers to add for those sittings.
 
 ## International GCSE and O Level
 

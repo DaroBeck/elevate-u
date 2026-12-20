@@ -1,0 +1,146 @@
+{
+  "gcse/french/aqa": {
+    "papers": [
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Foundation",
+        "code": "8658/SF",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8658SF-MS-JUN22.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8658SF-WRE-JUN22.PDF"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Higher",
+        "code": "8658/SH",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8658SH-MS-JUN22.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8658SH-WRE-JUN22.PDF"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Foundation",
+        "code": "8658/SF",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8658SF-MS-JUN23.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8658SF-WRE-JUN23.PDF"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Higher",
+        "code": "8658/SH",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8658SH-MS-JUN23.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8658SH-WRE-JUN23.PDF"
+      }
+    ]
+  },
+  "gcse/german/aqa": {
+    "papers": [
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Foundation",
+        "code": "8668/SF",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8668SF-MS-JUN22.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8668SF-WRE-JUN22.PDF"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Higher",
+        "code": "8668/SH",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8668SH-MS-JUN22.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8668SH-WRE-JUN22.PDF"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Foundation",
+        "code": "8668/SF",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8668SF-MS-JUN23.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8668SF-WRE-JUN23.PDF"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Higher",
+        "code": "8668/SH",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8668SH-MS-JUN23.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8668SH-WRE-JUN23.PDF"
+      }
+    ]
+  },
+  "gcse/spanish/aqa": {
+    "papers": [
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Foundation",
+        "code": "8698/SF",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8698SF-MS-JUN22.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8698SF-WRE-JUN22.PDF"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Higher",
+        "code": "8698/SH",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8698SH-MS-JUN22.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8698SH-WRE-JUN22.PDF"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Foundation",
+        "code": "8698/SF",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8698SF-MS-JUN23.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8698SF-WRE-JUN23.PDF"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Paper 2",
+        "title": "Paper 2: Speaking \u00b7 Higher",
+        "code": "8698/SH",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8698SH-MS-JUN23.PDF",
+        "examinerReport": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8698SH-WRE-JUN23.PDF"
+      }
+    ]
+  }
+}

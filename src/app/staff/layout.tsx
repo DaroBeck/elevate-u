@@ -22,7 +22,7 @@ const staffNavGroups: { heading: string | null; items: { href: string; label: st
       { href: "/staff/revision-notes", label: "Revision Notes" },
       { href: "/staff/topical-questions", label: "Topical Questions" },
       { href: "/staff/subject-mastery", label: "Subject Mastery" },
-      { href: "/staff/course", label: "Course" },
+      { href: "/staff/course", label: "Full Course", adminOnly: true },
       { href: "/staff/grade-boundaries", label: "Grade Boundaries" },
       { href: "/staff/content-overview", label: "Content Overview" },
     ],

@@ -1,0 +1,332 @@
+{
+  "gcse/art-and-design/wjec": {
+    "legacySource": {
+      "label": "WJEC legacy qualification and assessment resources",
+      "url": "https://www.wjec.co.uk/en/qualifications/art-and-design-gcse-legacy/"
+    },
+    "papers": [
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Examiner reports",
+        "title": "Portfolio examiner’s report",
+        "examinerReport": "https://www.wjec.co.uk/media/frojfmoq/wjec-gcse-art-and-design-report-s22.pdf",
+        "legacy": true
+      }
+    ]
+  },
+  "gcse/french/wjec": {
+    "legacySource": {
+      "label": "WJEC legacy qualification and assessment resources",
+      "url": "https://www.wjec.co.uk/en/qualifications/french-gcse-legacy/"
+    },
+    "papers": [
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 2",
+        "title": "Unit 2: Listening - Foundation",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3802-01.pdf",
+        "variant": "Foundation",
+        "legacy": true,
+        "extras": [
+          {
+            "label": "Resource",
+            "url": "https://pastpapers.download.wjec.co.uk/S18/S18-3800U20-1-Resource.mp3"
+          }
+        ],
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 4",
+        "title": "Unit 4: Writing - Higher",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3804-02.pdf",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-french10-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 3",
+        "title": "Unit 3: Reading - Higher",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3803-02.pdf",
+        "variant": "Higher",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-french9-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 3",
+        "title": "Unit 3: Reading - Foundation",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3803-01.pdf",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-french4-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 4",
+        "title": "Unit 4: Writing - Foundation",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3804-01.pdf",
+        "variant": "Foundation",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-french5-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Unit 2",
+        "title": "Unit 2: Listening - Higher",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3802-02.pdf",
+        "variant": "Higher",
+        "legacy": true,
+        "extras": [
+          {
+            "label": "Resource",
+            "url": "https://pastpapers.download.wjec.co.uk/S18/S18-3800UB0-1-Resource.mp3"
+          }
+        ],
+        "examinerReport": "https://www.wjec.co.uk/media/43jkkxnz/gcse-french-from-2016-examiners-report-summer-2018.pdf"
+      }
+    ]
+  },
+  "gcse/english-literature/wjec": {
+    "legacySource": {
+      "label": "WJEC legacy qualification and assessment resources",
+      "url": "https://www.wjec.co.uk/en/qualifications/english-literature-gcse-legacy/"
+    },
+    "papers": [
+      {
+        "year": 2016,
+        "session": "June 2016",
+        "group": "Examiner reports",
+        "title": "Examiner’s report",
+        "examinerReport": "https://www.wjec.co.uk/media/umxhybjv/gcse-english-literature-examiners-report-june-2016.pdf",
+        "legacy": true
+      },
+      {
+        "year": 2016,
+        "session": "January 2016",
+        "group": "Examiner reports",
+        "title": "Examiner’s report",
+        "examinerReport": "https://www.wjec.co.uk/media/siemuxvh/gcse-english-literature-examiners-report-january-2016.pdf",
+        "legacy": true
+      }
+    ]
+  },
+  "gcse/music/wjec": {
+    "legacySource": {
+      "label": "WJEC legacy qualification and assessment resources",
+      "url": "https://www.wjec.co.uk/en/qualifications/music-gcse-legacy/"
+    },
+    "papers": [
+      {
+        "year": 2017,
+        "session": "June 2017",
+        "group": "Examiner reports",
+        "title": "Examiner’s report",
+        "examinerReport": "https://www.wjec.co.uk/media/eulbhuot/gcse-music-examiners-report-summer-2017.pdf",
+        "legacy": true
+      }
+    ]
+  },
+  "gcse/religious-studies/wjec": {
+    "papers": [
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Question paper",
+        "title": "Religion & Philosophical Themes - Christianity and Buddhism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3122-05.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-religious-studies12-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/fespgm3t/gcse-religious-studies-christianity-and-buddhism-from-2017-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Question paper",
+        "title": "Religion&Philosophical Themes -Catholic Christianity&Judaism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3122-06.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-religious-studies11-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/iwsblegu/gcse-religious-studies-catholic-christianity-and-judaism-from-2017-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Question paper",
+        "title": "Religion and Philosophical Themes - Christianity and Judaism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s18-3122-01.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s18-religious-studies15-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/3qwfzegj/gcse-religious-studies-christianity-and-judaism-from-2017-examiners-report-summer-2018.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "group": "Question paper",
+        "title": "Religion and Ethical Themes - Christianity and Judaism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s19-3123-01.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s19-3120u10-1%20wjec%20gcse%20rs%20unit%202%20judaism%20ms%20s1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/lsomh0x1/wjec-gcse-religious-studies-unit-2-christianity-and-judaism-examiners-report-summer-2019.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "group": "Question paper",
+        "title": "Religion and Ethical Themes - Christianity and Islam",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s19-3123-02.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s19-3120u20-1%20wjec%20gcse%20rs%20unit%202%20islam%20ms%20s19%20-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/x0hl5qm1/wjec-gcse-religious-studies-unit-2-christianity-and-islam-examiners-report-summer-2019.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "group": "Question paper",
+        "title": "Religion and Philosophical Themes - Christianity and Judaism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s19-3122-01.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s19-3120ua0-1%20wjec%20gcse%20rs%20unit%201%20option%20a%20ms%20s-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/vduh5mup/wjec-gcse-religious-studies-unit-1-christianity-and-judaism-examiners-report-summer-2019.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "group": "Question paper",
+        "title": "Religion and Philosophical Themes - Christianity and Islam",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s19-3122-02.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s19-3120ub0-1%20wjec%20gcse%20rs%20unit%201%20option%20b%20ms%20s-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/nw1hhqze/wjec-gcse-religious-studies-unit-1-christianity-and-islam-examiners-report-summer-2019.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "group": "Question paper",
+        "title": "Religion&Philosophical Themes -Catholic Christianity&Judaism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/s19-3122-06.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/s19-3120uf0-1%20wjec%20gcse%20rs%20unit%201%20option%20f%20ms%20s-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/p1fovqca/wjec-gcse-religious-studies-unit-1-catholic-christianity-and-judaism-examiners-report-summer-2019.pdf"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Question paper",
+        "title": "Religion & Philosophical Themes - Christianity and Buddhism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/Z22/z22-3122-05.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S22/s22-3120UE0-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/eqijnq0c/wjec-gcse-rs-u1-christianity-buddhism-report-s22-e.pdf"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Question paper",
+        "title": "Religion&Philosophical Themes -Catholic Christianity&Judaism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/Z22/z22-3122-06.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S22/s22-3120UF0-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/npyeuwne/wjec-gcse-rs-u1-catholic-christianity-judaism-report-s22-e.pdf"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Question paper",
+        "title": "Religion and Ethical Themes - Christianity and Judaism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/Z22/z22-3123-01.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S22/s22-3120U10-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/xi0mlzzr/wjec-gcse-rs-u2-christianity-judaism-report-s22-e.pdf"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Question paper",
+        "title": "Religion and Ethical Themes - Christianity and Islam",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/Z22/z22-3123-02.pdf",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S22/s22-3120U20-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/4z3hbdn3/wjec-gcse-rs-u2-christianity-islam-report-e.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Question paper",
+        "title": "Religion and Ethical Themes - Christianity and Hinduism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/S23/s23-3120u30-1.pdf",
+        "code": "3120U30",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S23/s23-3120u30-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/csch1cqg/wjec-gcse-rs-christianity-hinduism-u2-report-s23-e.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Question paper",
+        "title": "Religion and Ethical Themes - Christianity and Buddhism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/S23/s23-3120u50-1.pdf",
+        "code": "3120U50",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S23/s23-3120u50-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/givbwmkk/wjec-gcse-rs-christianity-buddhism-u2-report-s23-e.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Question paper",
+        "title": "Religion and Philosophical Themes - Christianity and Judaism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/S23/s23-3120ua0-1.pdf",
+        "code": "3120UA0",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S23/s23-3120ua0-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/bu3g4i2n/wjec-gcse-u1-christianity-judaism-report-s23-e.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Question paper",
+        "title": "Religion and Philosophical Themes - Christianity and Islam",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/S23/s23-3120ub0-1.pdf",
+        "code": "3120UB0",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S23/s23-3120ub0-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/lejccd0u/wjec-gcse-u1-islam-report-s23-e.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Question paper",
+        "title": "Religion & Philosophical Themes - Christianity and Hinduism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/S23/s23-3120uc0-1.pdf",
+        "code": "3120UC0",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S23/s23-3120uc0-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/ddqpec50/wjec-gcse-u1-hinduism-report-s23-e.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Question paper",
+        "title": "Religion & Philosophical Themes - Christianity and Buddhism",
+        "questionPaper": "https://pastpapers.download.wjec.co.uk/S23/s23-3120ue0-1.pdf",
+        "code": "3120UE0",
+        "legacy": true,
+        "markScheme": "https://pastpapers.download.wjec.co.uk/S23/s23-3120ue0-1-ms.pdf",
+        "examinerReport": "https://www.wjec.co.uk/media/p4uh1rnz/wjec-gcse-u1-buddhism-report-s23-e.pdf"
+      }
+    ]
+  }
+}

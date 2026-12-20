@@ -1,5 +1,8 @@
 "use client";
 
+import { NotebookStudyCaptureButton } from "@/components/notebook/NotebookStudyCaptureButton";
+import { MathText } from "@/components/shared/MathText";
+
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { rememberExactStudy } from "@/components/study/ExactResume";
 import { readTopicRecoveryIds } from "@/lib/questionBankRoutes";
@@ -193,6 +196,12 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     if (focusedId) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
   }, [focusedId]);
 
+  const focusedQuestion = focused?.id;
+  const focusedLabel = focused ? `Q${focused.ref} · ${focused.sitting} · ${focused.paperCode}` : "";
+  useEffect(() => {
+    if (focusedQuestion && !freshRetry) rememberExactStudy("question",subjectPath+"/question-bank",focusedQuestion,focusedLabel);
+  }, [focusedQuestion, focusedLabel, freshRetry, subjectPath]);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read URL only in the browser
@@ -241,7 +250,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
 
   function bookmark(parts: BankQuestionRef[], save: boolean) {
     const ok = updateSavedQuestionRefs(parts.map(q => q.id), save);
-    setStatus(ok ? (save ? "Saved to Saved & retries." : "Bookmark removed.") : "This browser could not update your saved questions.");
+    setStatus(ok ? (save ? "Added to Bookmarks on My Desk." : "Bookmark removed.") : "This browser could not update your saved questions.");
   }
 
   const resumable = !practice && stored && stored.ids.every(id => rowsById.has(id)) ? stored : undefined;
@@ -318,8 +327,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} whole={whole} filterInfo={filterInfo} topics={paperTopics} fixed={paperSet}
       practise={(chosen, minutes) => start(chosen, minutes ?? false)} />}
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
-      <span>{pictured ? `Questions © ${copyrightHolder(rows[0]?.boardName) ?? "the exam board"}, from published past papers · Topics and difficulty are ElevateU’s own tagging`
-        : rows.some(q=>q.indexingStage) ? "Official past-paper references · Topic tags are still being verified" : "AQA Cell biology pilot · June 2022 and 2023"} · Scores saved in this browser</span>
+      <span>{pictured ? `Past-paper questions © ${copyrightHolder(rows[0]?.boardName) ?? "the exam board"}`
+        : rows.some(q=>q.indexingStage) ? "Some topics are still being checked" : "AQA Cell Biology · June 2022 and June 2023"} · Scores saved in this browser</span>
       <Link className="text-accent hover:underline" href={`${subjectPath}/past-papers`}>View whole past papers →</Link>
     </div>
     {status && <p className="text-sm text-accent" role="status">{status}</p>}
@@ -327,7 +336,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       {!setRows.length ? <p className="text-sm text-secondary">Use “Add to set” on any question.</p> : <>
         <ul className="mb-3 space-y-1 text-sm">
           {setRows.map(q => <li className="flex flex-wrap items-center justify-between gap-x-3" key={q.id}>
-            <span>Q{q.ref} · {q.sitting} · {q.title}</span>
+            <span>Q{q.ref} · {q.sitting} · <MathText text={q.title}/></span>
             <button type="button" aria-label={`Remove Q${q.ref} from set`} className="min-h-9 text-accent hover:underline" onClick={() => toggleSet([q])}>Remove</button>
           </li>)}
         </ul>
@@ -378,7 +387,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         return <article id={questionId(q.id)} key={q.id}
           className="grid scroll-mt-24 gap-3 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[9rem_minmax(0,1fr)_15rem]">
           <aside aria-label={`Topics for question ${number}`} className="flex min-w-0 flex-wrap gap-x-4 gap-y-2 sm:flex-col sm:items-start">
-            {!details.length && <span className="text-xs text-secondary">Topic not tagged yet</span>}
+            {!details.length && <span className="text-xs text-secondary">Topic not assigned</span>}
             {details.map(tag => <div key={tag.code} className="min-w-0">
               <p className={styles.topicPath}>{tag.parent}</p>
               <button type="button" className="min-h-9 text-left text-sm font-medium text-accent underline-offset-4 hover:underline aria-pressed:underline"
@@ -392,7 +401,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               <h3 className="text-lg font-semibold">Q{number}</h3>
               <span className="text-sm text-secondary">{sourceLabel(q)}</span>
               <span className="text-sm font-medium">· {plural(marks, "mark")}</span>
-              {!isWhole && q.difficulty && <span title="ElevateU’s estimate" className="inline-flex items-center gap-1.5 text-sm text-secondary">
+              {!isWhole && q.difficulty && <span title="Estimated difficulty" className="inline-flex items-center gap-1.5 text-sm text-secondary">
                 · {bars !== undefined && <Bars n={bars} />}{bankDifficultyLabels[q.difficulty]}</span>}
               {!isWhole && q.skills.map(s => <span key={s} className="rounded-full border border-[var(--surface-border)] px-2 py-0.5 text-xs text-secondary">{skills[s] ?? s}</span>)}
             </header>
@@ -404,7 +413,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               {images.length ? <Crops base={q.images!.base} images={images} label={`Question ${number}: ${q.title}`} />
                 : <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-secondary">{isWhole ? "Question overview" : formats[q.format] ?? "Question preview"}</p>
-                {!isWhole && <h4 className="mt-1 font-semibold">{q.title}</h4>}
+                {!isWhole && <h4 className="mt-1 font-semibold"><MathText text={q.title}/></h4>}
                 {isWhole ? <ul className="mt-2 space-y-1 text-sm text-secondary">
                   {parts.map(part => <li key={part.id}><DocumentLink className="text-accent hover:underline" href={questionPdfPage(part.questionPdf,part.questionPage)}>Q{part.ref}</DocumentLink>{` · ${part.title} · ${plural(part.marks, "mark")}`}</li>)}
                 </ul> : showPreview && <p className="mt-2 text-sm leading-relaxed text-secondary">{q.preview}</p>}
@@ -429,6 +438,16 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);}}>
                 {open ? "Hide mark scheme" : freshRetry ? "Reveal mark scheme" : "Mark scheme"}</button>
               <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>
+              {parts.length===1
+                ? <NotebookStudyCaptureButton className={control} ariaLabel={`Take a note on question ${q.ref}`}
+                    capture={{kind:"question",subjectPath,questionId:q.id,ref:q.ref,sitting:q.sitting,paperCode:q.paperCode}}>Take a note on this question</NotebookStudyCaptureButton>
+                : <details className="relative">
+                  <summary className={control+" cursor-pointer list-none"}>Take a note on a part <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
+                  <ul className="absolute left-0 z-10 mt-1 grid max-h-60 min-w-52 gap-1 overflow-y-auto rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
+                    {parts.map(part=><li key={part.id}><NotebookStudyCaptureButton className={control+" justify-start"} ariaLabel={`Take a note on question ${part.ref}`}
+                      capture={{kind:"question",subjectPath,questionId:part.id,ref:part.ref,sitting:part.sitting,paperCode:part.paperCode}}>{`Take a note on Q${part.ref}`}</NotebookStudyCaptureButton></li>)}
+                  </ul>
+                </details>}
               <details className="relative">
                 <summary className={control+" cursor-pointer list-none"}>More <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
                 <div className="absolute left-0 z-10 mt-1 grid min-w-56 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">

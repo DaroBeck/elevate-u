@@ -45,6 +45,7 @@ export default async function StaffOverviewPage() {
             {[
               ["/staff/resource-reports", "Resource Inbox", "Triage reports and repair links."],
               ["/staff/resource-coverage", "Resource Coverage", "Fix first: missing files, broken links and verified release gaps."],
+              ["/staff/resource-coverage/catalogue", "Course Coverage Catalogue", "What’s listed and what needs checking across all qualifications."],
               ["/staff/resource-changes", "Resource Changes", "Find recent fixes and reviewed reports."],
               ...(isPreviewDeployment() ? [["/staff/canopy-reports", "Canopy Reports", "Review private safety reports by group and reason."]] : []),
             ].map(([href, label, detail]) => (

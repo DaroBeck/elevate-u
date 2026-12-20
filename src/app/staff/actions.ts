@@ -3,7 +3,9 @@
 import { Prisma } from "@prisma/client";
 import { currentUser } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
-import { parseCourseTopics } from "@/lib/course";
+import { courseTarget } from "@/lib/courseEditorial";
+import { decodeCoursePublishDraft } from "@/lib/coursePublishDraft";
+import { getStaffActor, staffAdminModeActive } from "@/lib/staffAdminMode.server";
 import {
   feedbackFor,
   findQuestion,
@@ -22,7 +24,9 @@ import { getStaffRole } from "@/lib/roles.server";
 import { describeSaveError } from "@/lib/saveError";
 import type { GradeBoundary, PaperResource } from "@/lib/pastPapers";
 import { isStorageConfigured, uploadFile } from "@/lib/storage";
-import { slugify } from "@/lib/subjects";
+import { examBoardsFor, levelLabels, resolveSubjectForLevel, slugify, type Level } from "@/lib/subjects";
+import { noteAssetNumber, noteBundleId, noteUploadMaxBytes, noteUploadMaxPages } from "@/lib/revisionNoteAssets";
+import { privateNotesConfigured, putNoteAsset } from "@/lib/revisionNoteStorage.server";
 
 export type ActionResult = { ok: boolean; message: string };
 
@@ -769,111 +773,81 @@ export async function uploadTopicalFile(
 // --- Course: Topics → Lessons (video + resources) per level/subject/board. ---
 
 export async function saveCourse(formData: FormData): Promise<ActionResult> {
-  const role = await getStaffRole();
-  if (!can(role, "edit")) {
-    return {
-      ok: false,
-      message: "You don't have permission to edit the course.",
-    };
-  }
-  if (!isDatabaseConfigured) {
-    return {
-      ok: false,
-      message: "Connect a database (set DATABASE_URL) to save the course.",
-    };
-  }
-
-  const level = String(formData.get("level") ?? "").trim();
-  const subjectSlug = String(formData.get("subjectSlug") ?? "").trim();
-  const boardCode = String(formData.get("boardCode") ?? "").trim();
-  if (!level || !subjectSlug || !boardCode) {
-    return { ok: false, message: "Pick a level, subject and board first." };
-  }
-
-  let topics: Prisma.InputJsonValue;
+  const actor = await getStaffActor();
+  if (actor?.role !== "admin" || !(await staffAdminModeActive())) return { ok: false, message: "Enter Admin View to edit the course." };
+  if (!isDatabaseConfigured) return { ok: false, message: "Connect the course database before publishing." };
+  const target = courseTarget(...(["level", "subjectSlug", "boardCode"].map(k => String(formData.get(k) ?? "")) as [string, string, string]));
+  if (!target) return { ok: false, message: "Pick a valid course first." };
+  const version = String(formData.get("version") ?? "");
+  if (formData.get("reviewed") !== "yes" || !version) return { ok: false, message: "Review your draft before publishing." };
+  const stale = { ok: false, message: "This course changed in another tab. Keep your draft and reopen the editor before publishing." };
+  const canonical = decodeCoursePublishDraft(formData);
+  if (!canonical) return {ok:false,message:"Check the course text, formatting, player links and attachments before publishing."};
   try {
-    topics = parseCourseTopics(
-      JSON.parse(String(formData.get("topics") ?? "[]")),
-    ) as unknown as Prisma.InputJsonValue;
-  } catch {
-    return { ok: false, message: "Couldn't read the course — please retry." };
-  }
-
-  const user = await currentUser();
-  try {
-    await prisma.courseSet.upsert({
-      where: {
-        level_subjectSlug_boardCode: { level, subjectSlug, boardCode },
-      },
-      update: { topics, updatedBy: user?.id ?? null },
-      create: {
-        level,
-        subjectSlug,
-        boardCode,
-        topics,
-        updatedBy: user?.id ?? null,
-      },
-    });
+    // The same JSON column stores both the structured text and plain fallback.
+    const data = {topics: (canonical.description || canonical.richDescription ? canonical : canonical.topics) as Prisma.InputJsonValue, updatedBy:actor.id};
+    if (version === "new") await prisma.courseSet.create({data: {...target, ...data}});
+    else {
+      const updatedAt = new Date(version);
+      if (!Number.isFinite(+updatedAt)) return stale;
+      const updated = await prisma.courseSet.updateMany({where: {...target, updatedAt}, data});
+      if (!updated.count) return stale;
+    }
   } catch (error) {
-    return { ok: false, message: describeSaveError(error) };
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") return stale;
+    return { ok: false, message: "Couldn’t publish the course. No changes were confirmed." };
   }
-
-  revalidateSubjectResource(level, subjectSlug, boardCode, "full-course");
+  revalidateSubjectResource(target.level, target.subjectSlug, target.boardCode, "full-course");
   revalidatePath("/staff/course");
-  return { ok: true, message: "Course saved." };
+  return { ok: true, message: "Course published." };
 }
 
-// Uploads a course resource file and returns its URL for the editor to store.
-export async function uploadCourseResource(
-  formData: FormData,
-): Promise<ActionResult & { url?: string }> {
-  const role = await getStaffRole();
-  if (!can(role, "edit")) {
-    return { ok: false, message: "You don't have permission to upload files." };
-  }
-  const level = String(formData.get("level") ?? "").trim();
-  const subjectSlug = String(formData.get("subjectSlug") ?? "").trim();
-  const boardCode = String(formData.get("boardCode") ?? "").trim();
+export async function uploadCourseResource(formData: FormData): Promise<ActionResult & { url?: string }> {
+  const actor = await getStaffActor();
+  if (actor?.role !== "admin" || !(await staffAdminModeActive())) return { ok: false, message: "Enter Admin View to upload files." };
+  const target = courseTarget(...(["level", "subjectSlug", "boardCode"].map(k => String(formData.get(k) ?? "")) as [string, string, string]));
+  const file = formData.get("file");
+  if (!target || !(file instanceof File) || !/\.(pdf|pptx|docx|xlsx)$/i.test(file.name) || file.size > 20 * 1024 * 1024)
+    return { ok: false, message: "Choose a PDF, PPTX, DOCX or XLSX under 20 MB." };
   try {
-    const url = await uploadOr(
-      formData.get("file"),
-      "",
-      `course/${level}/${subjectSlug}/${boardCode}/${Date.now()}.bin`,
-    );
-    if (!url) return { ok: false, message: "No file selected." };
-    return { ok: true, message: "File uploaded.", url };
-  } catch (error) {
-    return {
-      ok: false,
-      message: error instanceof Error ? error.message : "Upload failed.",
-    };
+    const ext = file.name.split(".").at(-1)!.toLowerCase();
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const validHeader = ext === "pdf" ? bytes.subarray(0, 5).toString() === "%PDF-" : bytes.subarray(0, 4).equals(Buffer.from([80, 75, 3, 4]));
+    if (!validHeader) return { ok: false, message: "The file contents don’t match the filename." };
+    const url = await uploadFile(`course/${target.level}/${target.subjectSlug}/${target.boardCode}/${crypto.randomUUID()}.${ext}`, bytes, ext === "pdf" ? "application/pdf" : "application/octet-stream");
+    return url ? { ok: true, message: "File uploaded.", url } : { ok: false, message: "Choose a non-empty file." };
+  } catch {
+    return { ok: false, message: "Upload unavailable. Paste a hosted HTTPS link instead." };
   }
 }
 
-// Uploads a subtopic's PDF notes and returns its URL for the editor to store.
-export async function uploadRevisionPdf(
-  formData: FormData,
-): Promise<ActionResult & { url?: string }> {
-  const role = await getStaffRole();
-  if (!can(role, "edit")) {
-    return { ok: false, message: "You don't have permission to upload notes." };
+// Uploaded notes are stored in the private bucket. The browser renders a
+// static page image for each viewable page; students never need the PDF bytes.
+export async function uploadRevisionAsset(formData: FormData): Promise<ActionResult> {
+  if (!can(await getStaffRole(), "edit")) return {ok:false, message:"You don't have permission to upload notes."};
+  if (!privateNotesConfigured) return {ok:false, message:"Connect private notes storage to enable PDF uploads."};
+  const level = String(formData.get("level") ?? "");
+  const subject = String(formData.get("subjectSlug") ?? "");
+  const board = String(formData.get("boardCode") ?? "");
+  const id = String(formData.get("bundle") ?? "");
+  const asset = String(formData.get("asset") ?? "");
+  const file = formData.get("file");
+  const name = Object.hasOwn(levelLabels, level) ? resolveSubjectForLevel(level as Level, subject) : undefined;
+  const page = noteAssetNumber(asset, noteUploadMaxPages);
+  if (!name || slugify(name) !== subject || !examBoardsFor(level as Level, name).some(x => x.code === board) ||
+    !noteBundleId.test(id) || (asset !== "original" && !page) ||
+    !(file instanceof File) || !file.size || file.size > noteUploadMaxBytes) {
+    return {ok:false, message:"Choose a valid course and a PDF or preview page under 4 MB."};
   }
-  const level = String(formData.get("level") ?? "").trim();
-  const subjectSlug = String(formData.get("subjectSlug") ?? "").trim();
-  const boardCode = String(formData.get("boardCode") ?? "").trim();
+  const body = Buffer.from(await file.arrayBuffer());
+  if (page ? body.toString("ascii", 0, 4) !== "RIFF" || body.toString("ascii", 8, 12) !== "WEBP" : !body.subarray(0, 1024).includes("%PDF-")) {
+    return {ok:false, message:"This file isn't a valid PDF or WebP preview."};
+  }
   try {
-    const url = await uploadOr(
-      formData.get("file"),
-      String(formData.get("url") ?? ""),
-      `revision-notes/${level}/${subjectSlug}/${boardCode}/${Date.now()}.pdf`,
-    );
-    if (!url) return { ok: false, message: "Upload a file or paste a link." };
-    return { ok: true, message: "PDF added.", url };
-  } catch (error) {
-    return {
-      ok: false,
-      message: error instanceof Error ? error.message : "Upload failed.",
-    };
+    await putNoteAsset(`${level}/${subject}/${board}`, id, page ? `p${page}.webp` : "original.pdf", body);
+    return {ok:true, message:"Saved to private notes storage."};
+  } catch {
+    return {ok:false, message:"Could not save to private notes storage. Try uploading again."};
   }
 }
 
