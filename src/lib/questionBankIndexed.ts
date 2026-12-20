@@ -1,4 +1,4 @@
-import type { BankImage, BankQuestionRef } from "./questionBankIndex";
+import type { BankAnswerBox, BankImage, BankQuestionRef } from "./questionBankIndex";
 import type { BankDifficulty } from "./questionBankMarks";
 import mirrorBase from "./paperArchives/mirror/base.json";
 import aqaGcseMaths from "./questionBankData/aqa-gcse-maths.json";
@@ -31,6 +31,8 @@ type Paper = { code: string; sitting: string; year: number; label: string; title
 type Part = {
   p: number; ref: string; m: number; f: string; d: string; c: string[]; t: string;
   q: BankImage[]; st?: BankImage[]; ms?: BankImage[]; s?: string[]; a?: string; e?: string[]; ln?: 1; au?: string;
+  // Answer boxes found in the question crops: crop index, then left, top, right and bottom in pixels.
+  bx?: [number, number, number, number, number][];
 };
 type IndexedRoute = { prefix: string; papers: Paper[]; parts: Part[] };
 
@@ -91,13 +93,54 @@ export function hasIndexedQuestions(level: string, subject: string, board: strin
   return Boolean(indexed[`${level}/${subject}/${board}`]);
 }
 
+const squash = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+const total = (images: BankImage[] | undefined) => (images ?? []).reduce((sum, image) => sum + image[2], 0);
+
+/**
+ * Questions printed on both the Foundation and the Higher paper of a sitting: the same
+ * wording and marks, matched one to one, preferring the closest crop and mark-scheme sizes.
+ * Short wording ("1 .") only counts when both crops are the same size.
+ */
+export function findTierTwins(papers: Paper[], parts: Part[]) {
+  const higher = new Map<string, number[]>();
+  parts.forEach((part, i) => {
+    const paper = papers[part.p];
+    if (paper.tier !== "higher") return;
+    const key = `${paper.sitting}|${squash(part.t)}|${part.m}`;
+    higher.set(key, [...(higher.get(key) ?? []), i]);
+  });
+  const used = new Set<number>();
+  const pairs: [number, number][] = [];
+  parts.forEach((part, i) => {
+    const paper = papers[part.p];
+    if (paper.tier !== "foundation") return;
+    const text = squash(part.t);
+    if (text.length < 8) return;
+    let best: [number, number] | undefined;
+    for (const j of higher.get(`${paper.sitting}|${text}|${part.m}`) ?? []) {
+      if (used.has(j)) continue;
+      const crop = Math.abs(total(parts[j].q) - total(part.q)), scheme = Math.abs(total(parts[j].ms) - total(part.ms));
+      if (text.length < 20 && (crop > 4 || scheme > 4)) continue;
+      if (!best || crop + scheme < best[0]) best = [crop + scheme, j];
+    }
+    if (best) { used.add(best[1]); pairs.push([i, best[1]]); }
+  });
+  return pairs;
+}
+
 export function getIndexedQuestionRefs(level: string, subject: string, board: string): BankQuestionRef[] {
   const route = `${level}/${subject}/${board}`;
   const data = indexed[route];
   if (!data) return [];
   const qualLevel = level === "a-level" || level === "as-level" ? level : undefined;
   const names = boards[`${subject}/${board}`];
-  return data.parts.map(part => {
+  const ids = data.parts.map(part => {
+    const paper = data.papers[part.p];
+    return [safe(route), paper.year, safe(paper.sitting), safe(paper.code), safe(part.ref)].join("-");
+  });
+  const twins = new Map<number, number>();
+  for (const [a, b] of findTierTwins(data.papers, data.parts)) { twins.set(a, b); twins.set(b, a); }
+  return data.parts.map((part, index) => {
     const paper = data.papers[part.p];
     // "B/A": the answer, then letters the mark scheme also allows
     const [main, ...also] = part.a?.split("/") ?? [];
@@ -105,7 +148,7 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
     const letters = main === undefined ? undefined : toNumbers(main);
     const alsoAccepted = toNumbers(also.join(""));
     return {
-      id: [safe(route), paper.year, safe(paper.sitting), safe(paper.code), safe(part.ref)].join("-"),
+      id: ids[index],
       paperId: `:${paper.label}`, paperCode: paper.code, year: paper.year, sitting: paper.sitting,
       qualLevel, paperLabel: paper.label, paperTitle: paper.title, ...(paper.tier ? { tier: paper.tier } : {}),
       boardName: names?.board, subjectName: names?.subject,
@@ -119,6 +162,14 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
       questionPage: 1, contextPage: 1, schemePage: 1, questionPdf: paper.qp, schemePdf: paper.ms,
       images: { base: `${base}/${data.prefix}/`, stem: part.st ?? [], question: part.q, scheme: part.ms ?? [] },
       ...(part.au ? { audio: `${base}/${data.prefix}/audio/${part.au}` } : {}),
+      ...(twins.has(index) ? (() => {
+        const other = data.parts[twins.get(index)!];
+        return { twin: { id: ids[twins.get(index)!], ref: other.ref, tier: data.papers[other.p].tier ?? "" } };
+      })() : {}),
+      ...(part.bx?.length ? { boxes: part.bx.flatMap(([n, x0, y0, x1, y1]): BankAnswerBox[] => {
+        const image = part.q[n];
+        return image ? [{ image: image[0], left: x0 / image[1], top: y0 / image[2], width: (x1 - x0) / image[1], height: (y1 - y0) / image[2] }] : [];
+      }) } : {}),
     };
   });
 }

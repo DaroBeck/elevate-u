@@ -440,3 +440,19 @@ to split (it stays on the past papers page); OCR's one-page erratum and
 "post exam correction" notices, which are not papers. WJEC papers before 2023
 carry the old 3411/3412 file names; they are filed under 3410U10/UA0 (Unit 1)
 and 3410U20/UB0 (Unit 2), and the 2022 contingency papers under 3410U40/UD0.
+
+## Answer boxes and Foundation/Higher repeats
+
+The question bank lets students answer on the paper. Two things make that work:
+
+- **Answer boxes** (`bx` on each exported part): run `answer_boxes.py` on a bank's
+  export with its crop folder after rendering, for example
+  `python3 answer_boxes.py ../../src/lib/questionBankData/aqa-gcse-chemistry.json <imgdir>`.
+  It finds empty square outlines (AQA tick boxes, Edexcel's option boxes, OCR's
+  "Your answer" box) and skips table cells, grids and numbered tiles. A part with one
+  box per option of its multiple-choice key is answered on the paper by its boxes; a
+  part with a single box takes a typed letter; any other box is a tick box.
+- **Repeats** are found when the bank loads (`findTierTwins` in
+  `src/lib/questionBankIndexed.ts`): a Foundation and a Higher part in the same sitting
+  with the same wording and marks. Wording under 20 characters also needs matching crop
+  and mark-scheme sizes. No export step is needed.
