@@ -365,3 +365,27 @@ body {
   html.study-docked .site-footer,
   html.study-docked .site-history { padding-right: 400px; }
 }
+
+/* Notebook paper (studio). Ink and text follow the site theme. */
+:root { --nb-paper: #151a30; --nb-text: #e9ecf5; --nb-muted: #8b93ad; --nb-rule: #283052; --nb-ink: #f1f4fb; --nb-margin: #6b2f45; --nb-desk: #0b0d22; }
+html[data-theme="light"] { --nb-paper: #fffefa; --nb-text: #1d2333; --nb-muted: #7a8194; --nb-rule: #d6dce8; --nb-ink: #1d2333; --nb-margin: #f2b3b3; --nb-desk: #e9ecf3; }
+html[data-theme="cozy"] { --nb-paper: #fdf6e8; --nb-text: #3a2e21; --nb-muted: #8a7a63; --nb-rule: #e4d5b8; --nb-ink: #2c241a; --nb-margin: #e7b0a0; --nb-desk: #efe3cc; }
+.nb-desk { background: var(--nb-desk); }
+.nb-paper { background-color: var(--nb-paper); color: var(--nb-text); --nb-offset: 0px; }
+.nb-paper-lined {
+  background-image:
+    linear-gradient(to right, transparent 2.6rem, var(--nb-margin) 2.6rem, var(--nb-margin) calc(2.6rem + 1.5px), transparent calc(2.6rem + 1.5px)),
+    linear-gradient(to bottom, transparent calc(2rem - 1px), var(--nb-rule) calc(2rem - 1px));
+  background-size: 100% 100%, 100% 2rem;
+  background-position: 0 0, 0 var(--nb-offset);
+}
+.nb-paper-grid {
+  background-image: linear-gradient(to bottom, transparent calc(2rem - 1px), var(--nb-rule) calc(2rem - 1px)), linear-gradient(to right, transparent calc(2rem - 1px), var(--nb-rule) calc(2rem - 1px));
+  background-size: 2rem 2rem; background-position: 0 var(--nb-offset), 0 0;
+}
+.nb-paper-dots {
+  background-image: radial-gradient(circle at 1rem 1rem, var(--nb-rule) 1.3px, transparent 1.7px);
+  background-size: 2rem 2rem; background-position: 0 calc(var(--nb-offset) + 1rem);
+}
+.nb-paper .nb-editor { color: var(--nb-text); }
+html.notebook-full { overflow: hidden; }

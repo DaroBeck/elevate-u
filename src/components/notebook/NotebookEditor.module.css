@@ -327,3 +327,19 @@
   .blockPanel > div:last-of-type .small { flex: 1 1 auto; }
   .toggleBody { margin-inline-start: .7rem; padding-inline-start: .55rem; }
 }
+
+/* On notebook paper (the studio): no card, a toolbar that stays in reach, text on the rules. */
+.editor[data-variant="page"] { border: 0; border-radius: 0; background: transparent; }
+.editor[data-variant="page"] .toolbar {
+  position: sticky; top: 0; z-index: 15; border-radius: .9rem; margin: 0 .5rem .5rem;
+  border: 1px solid var(--surface-border); background: color-mix(in srgb, var(--color-primary-light) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+.editor[data-variant="page"] .hint { display: none; }
+.editor[data-variant="page"] .prose { min-height: 36rem; padding: 0 clamp(1rem, 5cqw, 3.5rem) 6rem; line-height: 2rem; font-size: 1rem; }
+.editor[data-variant="page"] .prose > * + * { margin-block-start: 0; }
+.editor[data-variant="page"] .prose :is(h1, h2, h3) { margin-block: 0; line-height: 2rem; padding-block: 1rem 0; }
+.editor[data-variant="page"] .prose h1 { line-height: 3rem; padding-block: 1rem 0; }
+.editor[data-variant="page"] .placeholder { inset-block-start: 0; inset-inline-start: clamp(1rem, 5cqw, 3.5rem); line-height: 2rem; }
+.editor[data-variant="page"] .toolbar, .editor[data-variant="page"] .toolGroup { flex-wrap: nowrap; }
+.editor[data-variant="page"] .toolbar { overflow-x: auto; scrollbar-width: thin; }
