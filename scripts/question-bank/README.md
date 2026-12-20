@@ -413,3 +413,30 @@ guidance in Part 2 of the mark scheme (one scheme for both of a choice's
 tasks). Topics are the specification's themes (`aqa_french_topics.py`), from
 the words of the question, its set's heading and its mark scheme; the Higher
 writing tasks print their theme, which decides it.
+
+## GCSE Chemistry: Edexcel (1CH0), OCR A (J248), OCR B (J258), WJEC (3410)
+
+```
+python3 build_edexcel_gcse_chemistry.py chem/edexcel-papers.json chem/edexcel-parts.json
+python3 build_ocr_gcse_biology.py chem/ocr-a-papers.json chem/ocr-a-parts.json ocr_gcse_chemistry_topics
+python3 build_ocr_gcse_biology.py chem/ocr-b-papers.json chem/ocr-b-parts.json ocr_gcse_chemistry_b_topics
+python3 build_wjec_gcse_chemistry.py chem/wjec-papers.json chem/wjec-parts.json
+```
+
+(then render, upload and export as above, with `qbank/edexcel-gcse-chemistry`
+(`QP_FRAME=1`, `"board": "pearson"`), `qbank/ocr-gcse-chemistry-a`,
+`qbank/ocr-gcse-chemistry-b` and `qbank/wjec-gcse-chemistry`.)
+
+Every board's GCSE Chemistry covers the same subject content, so the topic
+modules (`edexcel_gcse_chemistry_topics.py`, `ocr_gcse_chemistry_topics.py`,
+`ocr_gcse_chemistry_b_topics.py`, `wjec_gcse_chemistry_topics.py`) file a
+question by the words of the AQA 8462 statements each section covers
+(`gcse_chemistry_terms.terms`), plus words of their own. Edexcel's sections
+are ElevateU's own division of its nine topics; OCR's and WJEC's are the
+specifications' own.
+
+Left out: the Edexcel 1F June 2019 paper, a scan whose OCR text is too poor
+to split (it stays on the past papers page); OCR's one-page erratum and
+"post exam correction" notices, which are not papers. WJEC papers before 2023
+carry the old 3411/3412 file names; they are filed under 3410U10/UA0 (Unit 1)
+and 3410U20/UB0 (Unit 2), and the 2022 contingency papers under 3410U40/UD0.

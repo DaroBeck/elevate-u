@@ -404,7 +404,10 @@ def split_scheme(path, centred_labels=False):
                 continue
             joined.append((y0, x0, t))
         for y0, x0, t in joined:
+            # the label and the start of its answer in one span: "26 (a)  Any four from:"
+            t = re.sub(r"^((?:\d{1,2}\s*)?\([a-h]\)(?:\s*\([ivx]+\))?)\s+[A-Z][A-Za-z]+\b.*$", r"\1", t)
             t = re.sub(r"\(\s*([a-hivx]+)\s*\)", r"(\1)", t)                 # "(c )"
+            t = re.sub(r"^(\d{1,2})\(([a-h])\(([ivx]+)\)$", r"\1(\2)(\3)", t)       # "2(b(ii)", a misprint
             t = re.sub(r"^\((\d{1,2})([a-h])\)$", r"\1(\2)", t)               # "(7c)", a misprint for "7(c)"
             t = re.sub(r"^\*\s*|(?<=\))\s*\*$", "", t)                      # "* (b)", "(iii)*": extended-response marker
             t = re.sub(r"(?<=\))\s*DR$", "", t)                              # "(b)(ii) DR": detailed reasoning
@@ -421,7 +424,7 @@ def split_scheme(path, centred_labels=False):
             if x0 < qcol + 50:
                 t = re.sub(r"^([ivx]+)\s+[A-Z].*$", r"(\1)", t)          # "ii FIRST CHECK…"
                 t = re.sub(r"^(\([ivx]+\))\*?\s+[A-Za-z].*$", r"\1", t)     # "(ii) FIRST CHECK…": label and answer in one span
-                t = re.sub(r"^(\([a-h]\))\s+[A-Z][a-z].*$", r"\1", t)        # "(b) Model the resistance…"
+                t = re.sub(r"^(\([a-h]\))\s+[A-Z][A-Za-z]+\b.*$", r"\1", t)        # "(b) Model the resistance…"
             bare = False
             if t in ROMAN and x0 < qcol + 50:
                 t = f"({t})"
