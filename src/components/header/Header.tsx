@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { StudyTimerPill } from "@/components/studyTimer/StudyTimerPill";
 import { useEffect, useRef, useState } from "react";
 import { headerLevelMenus } from "@/lib/navigation";
 import { AuthControls } from "./AuthControls";
@@ -44,12 +45,12 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
 
   return (
     <header className="site-header sticky top-0 z-50 bg-[var(--site-header)]">
-      <div className="flex h-28 items-center gap-2 pl-6 sm:pl-12 lg:pl-6 xl:pl-12 pr-2 sm:pr-4">
+      <div className="flex h-28 items-center gap-2 lg:gap-1.5 2xl:gap-2 pl-6 sm:pl-12 lg:pl-4 xl:pl-5 2xl:pl-12 pr-2 sm:pr-4">
         <Logo />
 
         <nav
           aria-label="Exam levels"
-          className="hidden lg:flex items-center gap-0.5 ml-2 xl:ml-10"
+          className="hidden lg:flex items-center gap-0.5 ml-2 xl:ml-4 2xl:ml-10"
         >
           {headerLevelMenus.map((menu) => (
             <NavDropdown key={menu.label} label={menu.label}>
@@ -59,17 +60,18 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
           <NavDropdown label="OTHER">
             <OtherDropdownContent />
           </NavDropdown>
-          <Link href="/tuition" className="flex items-center rounded-md px-1.5 xl:px-2 py-2 text-sm font-semibold tracking-wide text-foreground/90 hover:text-accent transition-colors whitespace-nowrap">
+          <Link href="/tuition" className="flex items-center rounded-md px-1.5 xl:px-2 py-2 text-[0.8rem] xl:text-sm font-semibold tracking-wide text-foreground/90 hover:text-accent transition-colors whitespace-nowrap">
             TUITION
           </Link>
         </nav>
 
         {/* Below xl the search box doesn't fit beside the levels; it moves into the menu (DesktopSecondaryMenu). */}
-        <div className="hidden xl:block ml-4 w-56">
+        <div className="hidden xl:block ml-3 w-36 2xl:ml-4 2xl:w-56">
           <SearchBar />
         </div>
 
-        <div className="ml-auto flex items-center gap-2 sm:gap-3 pr-2 sm:pr-4">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:gap-2 2xl:gap-3 pr-2 sm:pr-4 lg:pr-0 2xl:pr-4">
+          <StudyTimerPill />
           {authEnabled && <StaffViewButton />}
           <AuthControls authEnabled={authEnabled} variant="desktop" />
 

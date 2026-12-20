@@ -358,3 +358,10 @@ body {
 :where([data-theme="light"],[data-theme="cozy"]) :is(.border-white\/20,.border-white\/30) { border-color: var(--surface-border-strong); }
 :where(.site-header) :is(button,a,input,label) { transition-property: opacity,box-shadow; }
 .bg-accent.text-white { background-color: var(--site-action); }
+
+/* Study panel docked to the right: the page makes room for it. */
+@media (min-width: 1024px) {
+  html.study-docked #main-content,
+  html.study-docked .site-footer,
+  html.study-docked .site-history { padding-right: 400px; }
+}

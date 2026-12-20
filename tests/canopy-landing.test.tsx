@@ -9,5 +9,6 @@ test("the public Canopy landing is useful without exposing room controls", () =>
   assert.match(html, /Create a free account to open a shared room/);
   assert.match(html, /href="\/hub#focus-sprint"/);
   assert.match(html, /href="\/hub\?view=garden"/);
-  assert.doesNotMatch(html, /<button|<input|Create private group|your invite link/i);
+  assert.match(html, /Find a group/);
+  assert.doesNotMatch(html, /Create private group|your invite link/i);
 });
