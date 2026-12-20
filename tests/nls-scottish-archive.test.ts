@@ -140,3 +140,28 @@ test("1909–1925 Scottish volumes retain all 596 attributed paper and companion
   assert.equal(seen.size, ids.size);
   assert.deepEqual([papers, companions], [553, 43]);
 });
+
+test("1926–1947 Scottish volumes retain all 614 attributed paper and companion anchors", () => {
+  const ids = new Set([
+    "129599958", "129599959", "129599960", "129599961",
+    "129599962", "129599963", "129599964", "129599965",
+    "129599966", "129599967", "129599969", "129599972",
+    "129599973",
+  ]);
+  const seen = new Set<string>();
+  let papers = 0, companions = 0;
+  for (const group of archiveDirectoryEntries().filter(g => g.id.startsWith("scottish-"))) {
+    for (const record of group.records) {
+      for (const item of getArchiveResourceEntry(group.id, record.subject)?.resources ?? []) {
+        const match = /^\/archive-documents\/nls\/(\d+)\.pdf#page=(\d+)$/.exec(item.href);
+        if (!match || !ids.has(match[1])) continue;
+        seen.add(match[1]);
+        assert.equal(item.attribution?.licenceLabel, "Public Domain Mark 1.0");
+        assert.ok(item.attribution?.source.endsWith("#page=" + match[2]));
+        if (isArchiveQuestionPaper(item)) papers++; else companions++;
+      }
+    }
+  }
+  assert.equal(seen.size, ids.size);
+  assert.deepEqual([papers, companions], [586, 28]);
+});

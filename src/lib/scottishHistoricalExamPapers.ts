@@ -17,6 +17,10 @@ const scottishLeavingSources = [
   { label: "1946 · national written examinations resumed (Hansard)", href: "https://api.parliament.uk/historic-hansard/commons/1946/jun/06/public-education-scotland" },
 ];
 const hostedVolumes = new Set([
+  "129599958", "129599959", "129599960", "129599961",
+  "129599962", "129599963", "129599964", "129599965",
+  "129599966", "129599967", "129599969", "129599972",
+  "129599973",
   "129599937", "129599938", "129599939", "129599940",
   "129599941", "129599942", "129599943", "129599944",
   "129599950", "129599951", "129599952", "129599953",

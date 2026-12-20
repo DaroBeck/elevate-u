@@ -4,6 +4,18 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/biology/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-biology-alevel-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · H021-H421"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-biology-alevel-report.pdf",
+        "label": "OCR · June 2010 examiner report · H021-H421"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-biology-alevel-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · H021-H421 · F211, F212, F214, F215 (collected units)"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2000j-biology-alevel-report.pdf",
         "label": "June 2000 examiner report · 9264"
       },
@@ -151,6 +163,24 @@
       }
     ]
   },
+  "legacy-cambridge-domestic-gce/chemistry-a": {
+    "title": "Chemistry A",
+    "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/chemistry/",
+    "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-chemistry-alevel-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · H034-H434"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-chemistry-alevel-report.pdf",
+        "label": "OCR · June 2010 examiner report · H034-H434"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-chemistry-alevel-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · H034-H434 · F321, F322, F324, F325 (collected units)"
+      }
+    ]
+  },
   "legacy-cambridge-domestic-gce/english": {
     "title": "English",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/english/",
@@ -222,6 +252,18 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/english/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-englishliterature-alevel-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · H071-H471"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-englishliterature-alevel-report.pdf",
+        "label": "OCR · June 2010 examiner report · H071-H471"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-englishliterature-alevel-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · H071-H471 · F661, F663 (collected units)"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2000j-englishliterature-alevel-report.pdf",
         "label": "June 2000 examiner report · 9000"
       },
@@ -243,6 +285,18 @@
     "title": "French",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/french/",
     "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-french-alevel-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · H075-H475"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-french-alevel-report.pdf",
+        "label": "OCR · June 2010 examiner report · H075-H475"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-french-alevel-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · H075-H475 · F701, F702, F703, F704 (collected units)"
+      },
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/2000j-french-alevel-report.pdf",
         "label": "June 2000 examiner report · 9110"
@@ -391,10 +445,60 @@
       }
     ]
   },
+  "legacy-cambridge-domestic-gce/history-a": {
+    "title": "History A",
+    "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/history/",
+    "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-historya-alevel-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · H106-H506"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-alevel-report.pdf",
+        "label": "OCR · June 2010 examiner report · H106-H506"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-alevel-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · H106-H506 · F961, F962, F963, F964, F966 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-alevel-questionpaper-f961.pdf",
+        "label": "OCR · June 2010 question paper · H106-H506 · F961"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-alevel-questionpaper-f962.pdf",
+        "label": "OCR · June 2010 question paper · H106-H506 · F962"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-alevel-questionpaper-f966.pdf",
+        "label": "OCR · June 2010 question paper · H106-H506 · F966"
+      }
+    ]
+  },
   "legacy-cambridge-domestic-gce/mathematics": {
     "title": "Mathematics",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/maths/",
     "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-mathematics-alevel-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · 3890-7890; 3892-7892"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematics-alevel-report.pdf",
+        "label": "OCR · June 2010 examiner report · 3890-7890; 3892-7892"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematics-alevel-questionpaper-4721-4724.pdf",
+        "label": "OCR · June 2010 question paper · 3890-7890; 3892-7892 · 4721, 4722, 4723, 4724 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematics-alevel-questionpaper-4725-4727.pdf",
+        "label": "OCR · June 2010 question paper · 3890-7890; 3892-7892 · 4725, 4726, 4727 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematics-alevel-questionpaper-4736-4737.pdf",
+        "label": "OCR · June 2010 question paper · 3890-7890; 3892-7892 · 4736, 4737 (collected units)"
+      },
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/2000j-mathematics-alevel-report.pdf",
         "label": "June 2000 examiner report · 9200"
@@ -539,6 +643,28 @@
       }
     ]
   },
+  "legacy-cambridge-domestic-gce/physics-a": {
+    "title": "Physics A",
+    "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/physics/",
+    "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-physics-alevel-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · H158-H558"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-physics-alevel-report.pdf",
+        "label": "OCR · June 2010 examiner report · H158-H558"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-physics-alevel-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · H158-H558 · G481, G482, G484, G485 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-physics-alevel-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · H158-H558 · G481, G482, G484, G485 (collected units)"
+      }
+    ]
+  },
   "legacy-cambridge-domestic-gcse/biology": {
     "title": "Biology",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/biology/",
@@ -558,6 +684,24 @@
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/1994-biology-gcse-syllabus.pdf",
         "label": "Type 1994 syllabus · 1325"
+      }
+    ]
+  },
+  "legacy-cambridge-domestic-gcse/biology-a": {
+    "title": "Biology A",
+    "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/biology/",
+    "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-biologya-gcse-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · J633"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-biologya-gcse-report.pdf",
+        "label": "OCR · June 2010 examiner report · J633"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-biologya-gcse-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · J633 · A221, A222, A223 (collected units)"
       }
     ]
   },
@@ -583,10 +727,40 @@
       }
     ]
   },
+  "legacy-cambridge-domestic-gcse/chemistry-a": {
+    "title": "Chemistry A",
+    "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/chemistry/",
+    "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-chemistrya-gcse-report.pdf",
+        "label": "OCR · June 2010 examiner report · J634"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-chemistrya-gcse-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · J634 · A321, A322, A323 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-chemistrya-gcse-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · J634 · A321, A322, A323 (collected units)"
+      }
+    ]
+  },
   "legacy-cambridge-domestic-gcse/english": {
     "title": "English",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/english/",
     "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-english-gcse-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · 1900"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-english-gcse-report.pdf",
+        "label": "OCR · June 2010 examiner report · 1900"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-english-gcse-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · 1900 · 2431, 2432, 2433 (collected units)"
+      },
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/2000j-english-gcse-report.pdf",
         "label": "June 2000 examiner report · 1500"
@@ -626,6 +800,22 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/english/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-englishliterature-gcse-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · 1901"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-englishliterature-gcse-report.pdf",
+        "label": "OCR · June 2010 examiner report · 1901"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-englishliterature-gcse-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · 1901 · 2441, 2442, 2444, 2445, 2446, 2448 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-englishliterature-gcse-questionpaper-2444.pdf",
+        "label": "OCR · June 2010 question paper · 1901 · 2444/01"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2000j-englishliterature-gcse-report.pdf",
         "label": "June 2000 examiner report · 1501"
       },
@@ -647,6 +837,22 @@
     "title": "French",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/french/",
     "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-french-gcse-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · J030-J130-J730"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-french-gcse-report.pdf",
+        "label": "OCR · June 2010 examiner report · J030-J130-J730"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-french-gcse-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · J030-J130-J730 · A701, A702, A703, A704 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-french-gcse-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · J030-J130-J730 · A701, A703 (collected units)"
+      },
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/2000j-french-gcse-report.pdf",
         "label": "June 2000 examiner report · 1525"
@@ -719,6 +925,24 @@
       }
     ]
   },
+  "legacy-cambridge-domestic-gcse/history-a": {
+    "title": "History A",
+    "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/history/",
+    "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-historya-gcse-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · J415"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-gcse-report.pdf",
+        "label": "OCR · June 2010 examiner report · J415"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-gcse-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · J415 · A951, A952 (collected units)"
+      }
+    ]
+  },
   "legacy-cambridge-domestic-gcse/mathematics": {
     "title": "Mathematics",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/maths/",
@@ -757,6 +981,28 @@
       }
     ]
   },
+  "legacy-cambridge-domestic-gcse/mathematics-a": {
+    "title": "Mathematics A",
+    "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/maths/",
+    "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-mathematicsa-gcse-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · J512"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematicsa-gcse-report.pdf",
+        "label": "OCR · June 2010 examiner report · J512"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematicsa-gcse-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · J512 · 01, 02, 03, 04 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematicsa-gcse-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · J512 · 01, 02, 03, 04 (collected units)"
+      }
+    ]
+  },
   "legacy-cambridge-domestic-gcse/physics": {
     "title": "Physics",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/physics/",
@@ -779,6 +1025,24 @@
       }
     ]
   },
+  "legacy-cambridge-domestic-gcse/physics-a": {
+    "title": "Physics A",
+    "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/physics/",
+    "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-physicsa-gcse-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · J635"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-physicsa-gcse-report.pdf",
+        "label": "OCR · June 2010 examiner report · J635"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-physicsa-gcse-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · J635 · A331, A332, A333 (collected units)"
+      }
+    ]
+  },
   "legacy-cambridge-domestic-gcse/science": {
     "title": "Science",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/science/",
@@ -798,6 +1062,24 @@
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/2000-science-gcse-syllabus.pdf",
         "label": "Type 2000 syllabus · 1794"
+      }
+    ]
+  },
+  "legacy-cambridge-domestic-gcse/science-a": {
+    "title": "Science A",
+    "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/science/",
+    "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010-sciencea-gcse-syllabus.pdf",
+        "label": "OCR · 2010 syllabus · J630"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-sciencea-gcse-report.pdf",
+        "label": "OCR · June 2010 examiner report · J630"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-sciencea-gcse-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · J630 · A211, A212, A231, A214 (collected units)"
       }
     ]
   }

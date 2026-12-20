@@ -36,3 +36,17 @@ test("withdrawn Cambridge international companion documents keep the exact exam 
     }
   }
 });
+
+test("OCR 2010 holdings distinguish Science A from Chemistry A and retain document roles", () => {
+  const find = (subject: string) => getArchiveResourceEntry("legacy-cambridge-domestic-gcse", subject)!.resources;
+  const science = find("science-a");
+  const chemistry = find("chemistry-a");
+  assert.ok(science.some(r => r.label === "OCR · 2010 syllabus · J630"));
+  assert.ok(!chemistry.some(r => /syllabus · J630/.test(r.label)));
+  assert.ok(chemistry.some(r => r.label.includes("mark scheme · J634")));
+  const physics = find("physics-a");
+  const markScheme = physics.find(r => r.href.endsWith("2010j-physicsa-gcse-markscheme.pdf"));
+  assert.ok(markScheme?.label.includes("mark scheme · J635"));
+  assert.equal(isArchiveQuestionPaper(markScheme!), false);
+  assert.ok(!physics.some(r => r.href.endsWith("2010j-physicsa-gcse-questionpaper.pdf")));
+});
