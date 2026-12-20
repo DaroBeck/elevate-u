@@ -1,3 +1,4 @@
+import ocrWithdrawnDec20 from "./paperArchives/addons/verified-ocr-withdrawn-dec20.json";
 import preUJune2012 from "./paperArchives/addons/verified-cambridge-pre-u-2012-20261220.json";
 import withdrawnPearsonBusiness from "./paperArchives/addons/verified-pearson-withdrawn-business-20261220.json";
 import apRetiredDocumentLinks from "./paperArchives/addons/ap-retired-document-links.json";
@@ -90,6 +91,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((withdrawnPearsonBusiness as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(scottishStandardGradeAdditions[key] ?? []),
     ...(scottishModernAdditions[key] ?? []),
+    ...((ocrWithdrawnDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacyFollowup as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnSpecimens as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? [])];

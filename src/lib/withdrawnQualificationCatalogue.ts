@@ -13,6 +13,7 @@ export type WithdrawalCollection = {
   sources: readonly ArchiveResource[]; records: readonly WithdrawalRecord[];
 };
 
+const ocr = "https://www.ocr.org.uk";
 const cambridge = "https://www.cambridgeinternational.org";
 const ofqualSubjects = "https://www.gov.uk/government/publications/gcse-as-and-a-level-subjects-that-are-not-being-reformed/gcse-as-and-a-level-subjects-that-are-not-being-reformed";
 const preU = cambridge + "/programmes-and-qualifications/cambridge-advanced/cambridge-pre-u/";
@@ -114,6 +115,17 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       ],"AS and A Level"),
       ...names(["Quantitative Methods","Science","Use of Mathematics"],"AS Level only"),
     ],
+  },
+  {
+    id:"ocr-withdrawn",title:"Withdrawn OCR qualifications",scope:"OCR · England",
+    summary:"Qualifications that OCR stopped offering. Related subjects may still be assessed by other exam boards.",
+    sources:[{label:"OCR Government and Politics withdrawal notice",href:ocr + "/administration/support-and-tools/subject-updates/gce-government-and-politics-211215/"}],
+    records:[{
+      title:"Government and Politics (OCR)", code:"H095 / H495",
+      date:"Summer 2018 final standard series",
+      detail:"OCR withdrew these AS and A Level awards. This archive does not mark Politics from other exam boards as withdrawn.",
+      source:ocr + "/administration/support-and-tools/subject-updates/gce-government-and-politics-211215/",
+    }],
   },
   {
     id:"historical-uk",title:"Historical UK school qualifications",scope:"UK · Levels vary",
