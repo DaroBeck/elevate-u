@@ -4,7 +4,7 @@ export const notebookAnswerLimit=2800;
 const day=86_400_000, lastDate=253_402_300_799_999;
 const intervals=[1,3,7,14,30,60,120];
 export type NotebookRecallRating="again"|"hard"|"remembered";
-export type NotebookRecallCard={id:string; prompt:string;answer:string;createdAt:number;dueAt:number;step:number;attempts:number;lastReviewedAt?:number;lastRating?:NotebookRecallRating};
+export type NotebookRecallCard={id:string; prompt:string;answer:string;createdAt:number;dueAt:number;step:number;attempts:number;lastReviewedAt?:number;lastRating?:NotebookRecallRating;personal?:true};
 const integer=(value:unknown,max:number)=>typeof value==="number"&&Number.isSafeInteger(value)&&value>=0&&value<=max?value:undefined;
 const trim=(value:unknown,max:number)=>typeof value==="string"?value.replace(/\u0000/g,"").trim().slice(0,max):"";
 const rating=(value:unknown):value is NotebookRecallRating=>value==="again"||value==="hard"||value==="remembered";
@@ -19,7 +19,7 @@ export function sanitizeNotebookRecall(value:unknown):NotebookRecallCard[]{
     if(!prompt||!answer||createdAt===undefined||dueAt===undefined)continue;
     const lastReviewedAt=integer(row.lastReviewedAt,lastDate);
     result.push({id:row.id,prompt,answer,createdAt,dueAt,step:integer(row.step,intervals.length)??0,
-      attempts:integer(row.attempts,10_000)??0,...(lastReviewedAt!==undefined&&{lastReviewedAt}),...(rating(row.lastRating)&&{lastRating:row.lastRating})});
+      attempts:integer(row.attempts,10_000)??0,...(row.personal===true&&{personal:true as const}),...(lastReviewedAt!==undefined&&{lastReviewedAt}),...(rating(row.lastRating)&&{lastRating:row.lastRating})});
     seen.add(row.id);
   }
   return result;
@@ -69,4 +69,12 @@ export function notebookRecallTsv(cards:readonly NotebookRecallCard[]) {
     return /^[=+\-@]/.test(text)?"'"+text:text;
   };
   return cards.map(card=>clean(card.prompt)+"\t"+clean(card.answer)).join("\n")+"\n";
+}
+
+/** Only cards explicitly marked as original writing enter personal exports. */
+export function personalFlashcardTsv(cards:readonly NotebookRecallCard[], protectHtml=true){
+  const selected=cards.filter(card=>card.personal===true);
+  if(protectHtml)return selected.length?notebookRecallTsv(selected):"";
+  const plain=(value:string)=>value.replace(/[\t\r\n]+/g," ").trim().replace(/^[=+\-@]/u,"'$&");
+  return selected.map(card=>plain(card.prompt)+"\t"+plain(card.answer)).join("\n");
 }

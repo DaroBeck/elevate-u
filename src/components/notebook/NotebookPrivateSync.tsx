@@ -29,6 +29,7 @@ export function NotebookPrivateSync({scope,flush,refresh}:{
   const [message,setMessage]=useState("");
   const [remote,setRemote]=useState<NotebookRemote>();
   const [conflict,setConflict]=useState(false);
+  const [recoverRevision,setRecoverRevision]=useState<number>();
   const [confirmDelete,setConfirmDelete]=useState(false);
   const pending=useRef<AbortController|null>(null);
 
@@ -124,13 +125,34 @@ export function NotebookPrivateSync({scope,flush,refresh}:{
     const focus=()=>{if(read(scope).active)void run();};
     const timer=window.setInterval(()=>{if(document.visibilityState==="visible")focus();},14000);
     window.addEventListener("focus",focus);
-    return ()=>{cancelAnimationFrame(frame);window.clearInterval(timer);window.removeEventListener("focus",focus);};
+    window.addEventListener("online",focus);
+    return ()=>{cancelAnimationFrame(frame);window.clearInterval(timer);window.removeEventListener("focus",focus);window.removeEventListener("online",focus);};
   },[scope,run,open]);
   useEffect(()=>()=>pending.current?.abort(),[scope]);
   function download(state:NotebookState){
     const url=URL.createObjectURL(new Blob([exportNotebookBackup(state,undefined,false)],{type:"application/json"}));
     const link=document.createElement("a");link.href=url;link.download="elevateu-account-notebook.json";
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),400);
+  }
+  function recoverCopy(revision:number){
+    if(busy||pending.current)return;
+    const selected=remote?.versions.find(v=>v.revision===revision);
+    if(!selected)return;
+    if(!flush()){setMessage("Save or recover this browser’s edits first.");return;}
+    const local=loadNotebook(scope);
+    if(!local.ok){setMessage(local.error);return;}
+    if(sameNotebook(local.state,selected.notebook)){
+      setRecoverRevision(undefined);setMessage("That copy already matches this browser’s notebook.");return;
+    }
+    const merged=keepBothNotebooks(local.state,selected.notebook);
+    if(!merged.state){setMessage("There isn’t room to keep both copies. Download the earlier copy instead.");return;}
+    // Pause first: restoring an old revision must not automatically change the account copy.
+    if(!persist({...read(scope),active:false}))return;
+    const saved=saveNotebook(merged.state,scope,local.revision);
+    if(!saved.ok){setMessage(saved.error+" Sync is paused on this device.");return;}
+    refresh();
+    setRecoverRevision(undefined);
+    setMessage("Both copies are now in this browser. Sync is paused; your account copy is unchanged.");
   }
   async function deleteRemote(){
     if(!remote?.enabled||pending.current)return;
@@ -163,6 +185,7 @@ export function NotebookPrivateSync({scope,flush,refresh}:{
     <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold">{active?<Cloud size={16} aria-hidden="true"/>:<CloudOff size={16} aria-hidden="true"/>} Private sync {active?"· on":""}</summary>
     <div className="grid gap-2 pb-3">
       <p className={help}>Opt in to keep your writing and saved paper work in your own account. Uploaded files, canvases and databases stay on this device; protected Library PDFs are never uploaded.</p>
+      {remote?.enabled&&remote.savedAt&&<p className={help}>Account copy saved {new Date(remote.savedAt).toLocaleString()}.</p>}
       <p className={help} role="status">{busy?"Checking…":message}</p>
       <div className="flex flex-wrap gap-2">
         {!active&&<button className={button} type="button" disabled={busy} onClick={()=>void run("enable")}>Turn on sync for this device</button>}
@@ -180,8 +203,16 @@ export function NotebookPrivateSync({scope,flush,refresh}:{
         </>}
       </div>}
       {!!remote?.versions.length&&<details><summary className="min-h-10 cursor-pointer text-sm">Earlier account copies</summary>
-        <p className={help}>Download a copy and import it separately if needed.</p>
-        {remote.versions.map(v=><button className={button+" mr-2 mt-1"} type="button" key={v.revision} onClick={()=>download(v.notebook)}>Download revision {v.revision}</button>)}
+        <p className={help}>Keep an earlier copy beside your current notes, or download it. Recovering a copy pauses sync on this device.</p>
+        {remote.versions.map(v=><div className="mb-2 grid gap-1" key={v.revision}>
+          <p className={help}>Revision {v.revision} · {new Date(v.savedAt).toLocaleString()}</p>
+          <div className="flex flex-wrap gap-2">
+            <button className={button} type="button" onClick={()=>download(v.notebook)}>Download revision {v.revision}</button>
+            {recoverRevision===v.revision?<><button className={button} type="button" disabled={busy} onClick={()=>recoverCopy(v.revision)}>Confirm recovery on this device</button>
+              <button className={button} type="button" onClick={()=>setRecoverRevision(undefined)}>Cancel</button></>
+              :<button className={button} type="button" disabled={busy} onClick={()=>setRecoverRevision(v.revision)}>Recover a copy</button>}
+          </div>
+        </div>)}
       </details>}
     </div>
   </details>;

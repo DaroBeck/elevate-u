@@ -2,7 +2,7 @@ import { initialNotebookState, validateNotebookState, type NotebookState } from 
 import { mergeNotebookBackup } from "./notebookBackup";
 
 export type NotebookSyncVersion = { revision:number; notebook:NotebookState; savedAt:string };
-export type NotebookRemote = { enabled:boolean; revision:number; notebook:NotebookState|null; versions:NotebookSyncVersion[] };
+export type NotebookRemote = { enabled:boolean; revision:number; notebook:NotebookState|null; versions:NotebookSyncVersion[]; savedAt?:string };
 export type NotebookSyncStamp = { localRevision:number; remoteRevision:number };
 const revision = (v:unknown):v is number => Number.isSafeInteger(v) && Number(v)>=0;
 
@@ -18,7 +18,8 @@ export function parseNotebookRemote(input:unknown):NotebookRemote|null {
     const saved=validateNotebookState(entry.notebook);
     if(saved)versions.push({revision:entry.revision,notebook:saved,savedAt:entry.savedAt});
   }
-  return {enabled:v.enabled,revision:v.revision,notebook,versions};
+  const savedAt=typeof v.savedAt==="string"&&!Number.isNaN(Date.parse(v.savedAt))?v.savedAt:undefined;
+  return {enabled:v.enabled,revision:v.revision,notebook,versions,...(savedAt?{savedAt}:{})};
 }
 export const sameNotebook=(a:NotebookState,b:NotebookState)=>JSON.stringify(a)===JSON.stringify(b);
 export function hasLocalNotebookWork(local:NotebookState,localRevision:number) {
