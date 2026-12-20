@@ -14,7 +14,10 @@ test("all eight exact Pearson archive routes have AS and A historical papers wit
     const combined = getPastPapers("a-level",subject,board)!.papers.filter(row => row.legacy);
     assert.ok(as.length>0 && as.every(row => row.qualificationLevel === "as-level"));
     assert.ok(combined.some(row => row.qualificationLevel === "a-level"));
-    assert.equal(new Set(combined.map(row => row.questionPaper)).size,combined.length);
+    const questionPapers = combined.flatMap(row => row.questionPaper ? [row.questionPaper] : []);
+    assert.equal(new Set(questionPapers).size, questionPapers.length);
+    // A sitting can still have genuine publisher companions when its question paper is not publicly available.
+    assert.ok(combined.every(row => row.questionPaper || row.markScheme || row.examinerReport));
     assert.ok(combined.every(row => row.year < 2020));
   }
   const biologyB = getPastPapers("a-level","biology","edexcel-b")!;
