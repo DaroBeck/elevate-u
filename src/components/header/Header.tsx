@@ -2,10 +2,10 @@
 
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { levelNav } from "@/lib/navigation";
+import { headerLevelMenus } from "@/lib/navigation";
 import { AuthControls } from "./AuthControls";
 import { DesktopSecondaryMenu } from "./DesktopSecondaryMenu";
-import { LevelSubjectsMenu } from "./LevelSubjectsMenu";
+import { CombinedLevelMenu } from "./CombinedLevelMenu";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavDropdown } from "./NavDropdown";
@@ -50,9 +50,9 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
           aria-label="Exam levels"
           className="hidden lg:flex items-center gap-0.5 ml-2 xl:ml-10"
         >
-          {levelNav.map((item) => (
-            <NavDropdown key={item.href} label={item.label}>
-              <LevelSubjectsMenu levelHref={item.href} levelLabel={item.label} />
+          {headerLevelMenus.map((menu) => (
+            <NavDropdown key={menu.label} label={menu.label}>
+              <CombinedLevelMenu menu={menu} />
             </NavDropdown>
           ))}
           <NavDropdown label="OTHER">

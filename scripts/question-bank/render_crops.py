@@ -15,6 +15,7 @@ import io
 import json
 import os
 import re
+from collections import Counter
 import sys
 
 import pymupdf
@@ -25,7 +26,7 @@ ZOOM = 2.0
 
 class Pages:
     def __init__(self):
-        self.docs, self.cache, self.lines = {}, {}, {}
+        self.docs, self.cache, self.lines, self.draws = {}, {}, {}, {}
 
     def image(self, path, pno):
         key = (path, pno)
@@ -45,7 +46,9 @@ def drop_bars(img):
     px = g.load()
     def bar(y):
         dark = sum(1 for x in range(0, w, 4) if px[x, y] < 120)
-        return dark > 0.6 * (w / 4)
+        # ...or a page frame's grey rule running (nearly) the strip's full width
+        grey = sum(1 for x in range(0, w, 4) if px[x, y] < 200)
+        return dark > 0.6 * (w / 4) or grey > 0.9 * (w / 4)
     top, bottom = 0, h
     for y in range(min(h, int(30 * ZOOM))):
         if bar(y):
@@ -62,8 +65,10 @@ def trim(img, bars=True):
         img = drop_bars(img)
     bg = Image.new("RGB", img.size, (255, 255, 255))
     diff = ImageChops.difference(img, bg).convert("L").point(lambda v: 255 if v > 24 else 0)
-    box = diff.getbbox()
-    if not box or box[3] - box[1] < 22 * ZOOM / 2 and box[2] - box[0] < 60 * ZOOM:
+    # (a page frame's sides, running down the strip's outer edges, are not content)
+    side = int(0.015 * img.width)
+    box = diff.crop((side, 0, img.width - side, img.height)).getbbox()
+    if not box or box[3] - box[1] < 22 * ZOOM / 2 and box[2] - box[0] < 60 * ZOOM or box[3] - box[1] <= 6 * ZOOM:
         return None                     # nothing, or only a stray question number
     pad = int(5 * ZOOM)
     return img.crop((0, max(0, box[1] - pad), img.width, min(img.height, box[3] + pad)))
@@ -111,17 +116,68 @@ def edges(pages, path, region, kind):
                     found.append((r, text))
         cache[path, pno] = found
     lines = cache[path, pno]
+    if kind == "scheme":
+        # Pearson's registered-office line at the foot of a mark scheme's last page
+        foot = [r.y0 for r, t in lines if r.y0 > 0.8 * H and t.startswith("Pearson Education Limited")]
+        if foot and min(foot) < bottom:
+            bottom = min(foot) - 2
     if kind != "scheme":
         foot = [r.y0 for r, t in lines if r.y0 > 0.85 * H and FOOTER.search(t)]
+        # WJEC's footer: a barcode drawn as thin bars, under a rule
+        draws = pages.draws.get((path, pno))
+        if draws is None:
+            draws = pages.draws[path, pno] = [d["rect"] * M for d in page.get_drawings()]
+        bars = [r for r in draws if r.y0 > 0.86 * H and r.width < 4 and 10 < r.height < 60]
+        # a barcode's bars all share one top edge (a mark box's sides beside an answer do not)
+        tops = Counter(round(r.y0) for r in bars)
+        if tops and tops.most_common(1)[0][1] >= 8:
+            y = tops.most_common(1)[0][0] - 0.5
+            rules = [r.y0 for r in draws if y - 25 <= r.y0 < y and r.height < 2.5 and r.width > 0.5 * W]
+            foot.append(min(rules + [y]))
         if foot and min(foot) < bottom:
             bottom = min(bottom, min(foot) - 2)
+        # The paper's end, or a page left blank, is not part of any question
+        end = [r.y0 for r, t in lines if re.fullmatch(r"END OF (THE )?(PAPER|QUESTIONS|EXAMINATION)|BLANK PAGE", t.strip(" .").upper())]
+        if any(re.fullmatch(r"BLANK PAGE", t.strip(" .").upper()) for r, t in lines):
+            return top, top
+        if end and top < min(end) < bottom:
+            bottom = min(end) - 2
+        # A running header (a centred page number, the paper's code, "Examiner only",
+        # a black bar) at the top of the page is not part of any question.
+        HEADER = r"\d{1,2}|\(?\d{4}[A-Z0-9]{2,4}(-\d+)?\)?|Examiner(\s+only)?|only"
+        head = [r.y1 for r, t in lines if r.y1 < 0.13 * H and re.fullmatch(HEADER, t) and (
+            not t.isdigit() or abs((r.x0 + r.x1) / 2 - W / 2) < 0.1 * W) and "Examiner" not in t and t != "only"]
+        head += [r.y1 for r in draws if r.y1 < 0.1 * H and r.width > 0.5 * W and r.height > 4]
+        if head and top < max(head) + 1:
+            top = max(head) + 1
+        # A strip at the top of a page with nothing in it but the running header
+        # ("Examiner only") holds no question: leave it empty.
+        if top < 0.15 * H and bottom < 0.2 * H:
+            pics = [pymupdf.Rect(i["bbox"]) * M for i in page.get_image_info()]
+            real = [r for r, t in lines if r.y0 >= top - 1 and r.y1 <= bottom + 1 and not re.fullmatch(HEADER, t)]
+            real += [r for r in pics + draws if r.y0 >= top - 1 and r.y1 <= bottom + 1 and r.height > 6 and r.width > 6]
+            if not real:
+                return top, top
+        # The previous question's "(Total for Question 9 = 11 marks)" at the top of a strip
+        total = [r.y1 for r, t in lines if re.fullmatch(r"\(Total for Question \d+ = \d+ marks?\)", t)
+                 and top - 4 <= r.y0 < top + 30 and r.y1 < bottom]
+        if total:
+            top = max(total) + 1
+        # The bottom of the line above (a part label sitting a little high) poking in at the top
+        poke = [r.y1 for r, t in lines if r.y0 < top - 2 and top < r.y1 - 0.2 * r.height <= top + 6]
+        if poke:
+            top = max(poke) + 0.5
+        # A marks label ("[2]") cut through by the bottom edge: take all of it in
+        cut = [r.y1 for r, t in lines if re.search(r"\[\d{1,2}\]$", t) and r.y0 + 0.3 * r.height < bottom < r.y1 - 0.2 * r.height]
+        if cut:
+            bottom = max(cut) + 1
     # A sliver of the next line (its first few points) under the bottom edge, or of the
     # line before over the top edge, is left out. Deeper cuts are left alone: a tall
     # formula's box reaches well past its own line.
     # A line's box has blank padding over and under its letters (about a fifth).
     def inside(r):          # a piece of a formula on a line above (a denominator, a limit)
         return any(q.y0 < r.y0 - 3 and q.y1 > r.y0 + 0.5 * r.height for q, _ in lines)
-    sliced = [r.y0 for r, t in lines if r.y0 + 0.22 * r.height < bottom <= r.y0 + 0.22 * r.height + 4
+    sliced = [r.y0 for r, t in lines if r.y0 + 1 < bottom <= r.y0 + 0.22 * r.height + 4
               and r.y0 > top + 8 and not inside(r)]       # (a line the strip starts on is its own)
     if sliced:
         bottom = min(sliced) - 1
@@ -249,8 +305,28 @@ def main(parts_path, out_dir, prefix):
                 key = hashlib.sha1((f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}" + ("|answer" if answer else "") + rev).encode()).hexdigest()[:16]
                 file = os.path.join(out_dir, key + ".webp")
                 size_file = file + ".size"
+                img = None
                 if os.path.exists(size_file):
                     w, h = map(int, open(size_file).read().split())
+                    if os.environ.get("RECHECK"):
+                        # Trimming changed since the image was made: if it now comes out
+                        # differently, it gets a key of its own (the old image stays as it was).
+                        img = strip(pages, path, region, kind)
+                        if img is not None and answer:
+                            head = header_region(pages, path, region[0])
+                            img = answer_crop(head and strip(pages, path, head, kind), img)
+                        if img is not None and img.size == (w, h):
+                            img = None
+                        else:
+                            key = hashlib.sha1((key + "|trim2").encode()).hexdigest()[:16]
+                            file = os.path.join(out_dir, key + ".webp")
+                            size_file = file + ".size"
+                            if img is None:
+                                continue
+                            img.save(file, "WEBP", quality=78, method=6)
+                            w, h = img.size
+                            open(size_file, "w").write(f"{w} {h}")
+                            made += 1
                 else:
                     img = strip(pages, path, region, kind)
                     if img is None:

@@ -100,11 +100,39 @@ function schemeImages(parts: BankQuestionRef[]) {
 function Crops({ base, images, label, full = QUESTION_WIDTH }: { base: string; images: BankImage[]; label: string; full?: number }) {
   return <div className={`${styles.sheet} space-y-1`}>
     {/* Plain images: crops are already sized WebP files served from storage. */}
-    {/* eslint-disable-next-line @next/next/no-img-element */}
     {/* Every crop is rendered at the same zoom, so its share of a full text width keeps all text the same size. */}
-    {images.map(([key, w, h], i) => <img key={key} src={`${base}${key}.webp`} width={w} height={h} loading="lazy" decoding="async"
-      style={{ width: `${Math.min(100, (w / full) * 100)}%` }} alt={i === 0 ? label : ""} />)}
+    {images.map(([key, w, h], i) => <CropImage key={key} src={`${base}${key}.webp`} width={w} height={h}
+      widthShare={Math.min(100, (w / full) * 100)} alt={i === 0 ? label : ""} />)}
   </div>;
+}
+
+// A crop that failed to load (a dropped connection, a busy storage host) would otherwise
+// leave a blank white space where the question should be: try again a few times, then
+// say so and offer a retry.
+const RETRY_DELAYS = [800, 2500, 6000];
+
+function CropImage({ src, width, height, widthShare, alt }: { src: string; width: number; height: number; widthShare: number; alt: string }) {
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
+  useEffect(() => {
+    if (state !== "failed" || attempt >= RETRY_DELAYS.length) return;
+    const timer = setTimeout(() => { setAttempt(n => n + 1); setState("loading"); }, RETRY_DELAYS[attempt]);
+    return () => clearTimeout(timer);
+  }, [state, attempt]);
+  const url = attempt ? `${src}?retry=${attempt}` : src;
+  if (state === "failed" && attempt >= RETRY_DELAYS.length) {
+    return <div role="alert" className={styles.cropFailed} style={{ width: `${widthShare}%`, aspectRatio: `${width} / ${height}` }}>
+      <span>This part of the question didn’t load.</span>
+      <button type="button" onClick={() => { setAttempt(1); setState("loading"); }}>
+        <RotateCcw aria-hidden="true" className="size-3.5" /> Try again
+      </button>
+    </div>;
+  }
+  // eslint-disable-next-line @next/next/no-img-element -- crops are sized WebP files served from storage
+  return <img src={url} width={width} height={height} loading="lazy" decoding="async"
+    className={state === "loading" ? styles.cropLoading : undefined}
+    onLoad={() => setState("loaded")} onError={() => setState("failed")}
+    style={{ width: `${widthShare}%` }} alt={alt} />;
 }
 
 type Practice = { ids: string[]; at: number; ends?: number };

@@ -21,13 +21,28 @@ export const levelNav: NavItem[] = [
   { label: "AP", href: "/ap" },
 ];
 
+// The desktop header's level menus. Related levels share one menu, so its
+// name says plainly that both are offered (GCSE & IGCSE, AS & A Level); the
+// menu opens with a switch between them above that level's subjects.
+export type HeaderLevelMenu = { label: string; levels: NavItem[] };
+
+const navItem = (href: string) => levelNav.find((item) => item.href === href)!;
+
+export const headerLevelMenus: HeaderLevelMenu[] = [
+  { label: "GCSE & IGCSE", levels: [{ label: "GCSE", href: "/gcse" }, { label: "IGCSE", href: "/igcse" }] },
+  { label: "O LEVEL", levels: [navItem("/o-level")] },
+  { label: "AS & A LEVEL", levels: [{ label: "AS Level", href: "/as-level" }, { label: "A Level", href: "/a-level" }] },
+  { label: "IB", levels: [navItem("/ib")] },
+  { label: "AP", levels: [navItem("/ap")] },
+];
+
 // Contents of the "OTHER" dropdown in the desktop header.
 export const otherDropdown: NavItem[] = [
   { label: "Level 2", href: "/level-2" },
   { label: "Level 3", href: "/level-3" },
   { label: "Archive", href: qualificationArchivePath },
   { label: "University Advice", href: "/university-advice", locked: true },
-  { label: "Admissions Test", href: "/admissions-test", locked: true },
+  { label: "Admissions", href: "/admissions-test", locked: true },
   { label: "Personal Statement", href: "/personal-statement", locked: true },
   { label: "Interviews", href: "/interviews", locked: true },
 ];
