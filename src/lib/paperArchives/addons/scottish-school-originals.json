@@ -1,0 +1,347 @@
+{
+  "advanced-higher/modern-studies/sqa": {
+    "legacySource": {
+      "label": "Official school archives of SQA materials",
+      "url": "https://www.standrewspaisley.com/past-papers.html"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "2017 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/adv_2017_qs.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "code": "X749/77/11",
+        "legacy": true,
+        "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/adv_2017_ans.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "2018 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/adv_2018_qs.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "code": "X749/77/11",
+        "legacy": true,
+        "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/adv_2018_ans.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2019,
+        "session": "2019 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/adv_2019_qs.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "code": "X749/77/11",
+        "legacy": true,
+        "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/adv_2019_ans.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      }
+    ]
+  },
+  "higher/mathematics/sqa": {
+    "legacySource": {
+      "label": "Madras College · original SQA documents",
+      "url": "https://madras.fife.sch.uk/Maths-Higher-Past-Papers/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Papers 1 & 2 (combined) (Pre-CfE)",
+        "title": "Papers 1 & 2 (combined) (Pre-CfE)",
+        "markScheme": "https://madras.fife.sch.uk/docs/maths/higher_maths/higher_past_papers/higher_2014/Higher_2014_Marking_Instructions.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true,
+        "questionPaper": "https://madras.fife.sch.uk/docs/maths/higher_maths/higher_past_papers/higher_2014/Higher_2014_Paper_1_and_2.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Papers 1 & 2 (combined) (Pre-CfE)",
+        "title": "Papers 1 & 2 (combined) (Pre-CfE)",
+        "markScheme": "https://madras.fife.sch.uk/docs/maths/higher_maths/higher_past_papers/higher_2015/Higher_Old_2015_Marking_Instructions.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true,
+        "questionPaper": "https://madras.fife.sch.uk/docs/maths/higher_maths/higher_past_papers/higher_2015/Higher_Old_2015_Paper_1_and_2.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined) marking instructions",
+        "markScheme": "https://madras.fife.sch.uk/docs/maths/higher_maths/higher_past_papers/higher_2015/Higher_New_2015_Marking_Instructions.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2016,
+        "session": "2016 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined) marking instructions",
+        "markScheme": "https://madras.fife.sch.uk/docs/maths/higher_maths/higher_past_papers/higher_2016/Higher_New_2016_Marking_Instructions.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "2017 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined) marking instructions",
+        "markScheme": "https://madras.fife.sch.uk/docs/maths/higher_maths/higher_past_papers/higher_2017/Higher_New_2017_Marking_Instructions.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "2018 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined) marking instructions",
+        "markScheme": "https://madras.fife.sch.uk/docs/maths/higher_maths/higher_past_papers/higher_2018/Higher_New_2018_Marking_Instructions.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2019,
+        "session": "2019 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined) marking instructions",
+        "markScheme": "https://madras.fife.sch.uk/docs/maths/higher_maths/higher_past_papers/higher_2019/Higher_New_2019_Marking_Instructions.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      }
+    ]
+  },
+  "higher/modern-studies/sqa": {
+    "legacySource": {
+      "label": "Official school archives of SQA materials",
+      "url": "https://www.standrewspaisley.com/past-papers.html"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "2017 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/higher_2017_qs.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "code": "X749/76/11",
+        "legacy": true,
+        "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/higher_2017_ans.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "2018 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/higher_2018_qs.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "code": "X749/76/11",
+        "legacy": true,
+        "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/higher_2018_ans.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2019,
+        "session": "2019 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/2019_qs.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/higher_2019_ans.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      }
+    ]
+  },
+  "national-5/applications-of-mathematics/sqa": {
+    "legacySource": {
+      "label": "Official school archives of SQA materials",
+      "url": "https://glenwood.greenhousecms.co.uk/N5-Apps-Past-Papers/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "2018 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://glenwood.greenhousecms.co.uk/docs/Applications_of_Maths_Past_Papers_N5/N5_Applications-of-Mathematics_all_2018.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://glenwood.greenhousecms.co.uk/docs/mi_N5_Applications-of-Mathematics_all_2018.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2019,
+        "session": "2019 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://glenwood.greenhousecms.co.uk/docs/N5_Applications-of-Mathematics_all_2019.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://glenwood.greenhousecms.co.uk/docs/mi_N5_Applications-of-Mathematics_all_2019.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      }
+    ]
+  },
+  "national-5/mathematics/sqa": {
+    "legacySource": {
+      "label": "Official school archives of SQA materials",
+      "url": "https://glenwood.greenhousecms.co.uk/N5-Past/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://dunfermline.greenhousecms.co.uk/docs/2014-N5-Exam.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://dunfermline.greenhousecms.co.uk/docs/2014-N5-Marking.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://dunfermline.greenhousecms.co.uk/docs/2015-N5-Exam-1.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://dunfermline.greenhousecms.co.uk/docs/2015-N5-Marking-1.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2016,
+        "session": "2016 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://dunfermline.greenhousecms.co.uk/docs/2016-N5-Exam1.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://dunfermline.greenhousecms.co.uk/docs/2016-N5-Marking-1.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "2017 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://dunfermline.greenhousecms.co.uk/docs/2017-N5-Exam.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://dunfermline.greenhousecms.co.uk/docs/2017-N5-Marking.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "2018 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://dunfermline.greenhousecms.co.uk/docs/2018-N5-Exam.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://dunfermline.greenhousecms.co.uk/docs/2018-N5-Marking.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2019,
+        "session": "2019 exam diet",
+        "group": "Papers 1 & 2 (combined)",
+        "title": "Papers 1 & 2 (combined)",
+        "questionPaper": "https://dunfermline.greenhousecms.co.uk/docs/N5_Mathematics_all_2019.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "markScheme": "https://dunfermline.greenhousecms.co.uk/docs/mi_N5_Mathematics_all_2019.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      }
+    ]
+  },
+  "national-5/modern-studies/sqa": {
+    "legacySource": {
+      "label": "Official school archives of SQA materials",
+      "url": "https://www.standrewspaisley.com/past-papers.html"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "2017 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/2017_qs.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "code": "X749/75/11",
+        "legacy": true,
+        "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/2017_ans.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "2018 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/2018_qs.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "code": "X849/75/11",
+        "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/2018_ans.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2019,
+        "session": "2019 exam diet",
+        "group": "Question paper",
+        "title": "Question paper",
+        "questionPaper": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/n5_modern-studies_qp_2019.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "code": "X849/75/11",
+        "markScheme": "https://www.standrewspaisley.com/uploads/6/0/2/3/60230905/mi_n5_modern-studies_mi_2019.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      }
+    ]
+  }
+}

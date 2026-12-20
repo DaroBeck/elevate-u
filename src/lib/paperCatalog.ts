@@ -16,6 +16,7 @@ import newCourses10 from "./paperArchives/addons/new-courses-pearson-1.json";
 import newCourses11 from "./paperArchives/addons/new-courses-wjec-qualifiers-1.json";
 import newCourses12 from "./paperArchives/addons/new-courses-wjec-tech-1.json";
 import sqaPastPapers from "./paperArchives/addons/sqa-past-papers.json";
+import sqaSchoolOriginals from "./paperArchives/addons/scottish-school-originals.json";
 import btecPublicPapers from "./paperArchives/addons/btec-public-papers-dec20.json";
 import sqaSpecimensAndReports from "./paperArchives/addons/scottish-current-specimens-and-reports-20261220.json";
 import { addedQualifications } from "./qualificationAdditions";
@@ -218,7 +219,7 @@ export function getExactPastPapers(
   boardCode: string,
 ): SubjectPastPapers | undefined {
   const key = `${level}/${subjectSlug}/${boardCode}`;
-  const base = mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]));
+  const base = mergePaperArchives(pastPapers[key], ...supplements.map((catalog) => catalog[key]), (sqaSchoolOriginals as Catalog)[key]);
   const legacyDocuments = (verifiedLegacyDocuments as Readonly<Record<string, PastPaper[]>>)[key];
   const earlyPearson = (pearsonEarlyInternational as Readonly<Record<string, readonly PastPaper[]>>)[key];
   const verified = key === "gcse/mathematics/edexcel"
