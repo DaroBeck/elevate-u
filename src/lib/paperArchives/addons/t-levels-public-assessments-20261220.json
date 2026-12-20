@@ -1680,12 +1680,28 @@
     "papers": [],
     "collections": [
       {
+        "label": "EEY - Core - ESP - AT - Additional SAMs - Preliminary Research Activity",
+        "url": "https://www.ncfe.org.uk/media/tnypdpwg/eey-core-esp-at-additional-sams-preliminary-research-activity.pdf"
+      },
+      {
         "label": "EEY - Core - ESP - AT - Additional SAMs - Scenario And Control Documents",
         "url": "https://www.ncfe.org.uk/media/4mbbqcjq/eey-core-esp-at-additional-sams-scenario-and-control-documents.pdf"
       },
       {
         "label": "EEY - Core - ESP - AT - Additional SAMs - Task 1 - Pro-formas",
         "url": "https://www.ncfe.org.uk/media/ihkgvepx/eey-core-esp-at-additional-sams-task-1-pro-formas-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - AT - Additional SAMs - Task 2 - Pro-formas",
+        "url": "https://www.ncfe.org.uk/media/pvef0xis/eey-core-esp-at-additional-sams-task-2-pro-formas-v1-1.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - AT - Additional SAMs - Task 4 - Pro-formas BKW",
+        "url": "https://www.ncfe.org.uk/media/2vhpbzsu/eey-core-esp-at-additional-sams-task-4-pro-formas-bkw-v1-1.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - AT - Additional SAMs - Task 4 - Pro-formas GIBBS",
+        "url": "https://www.ncfe.org.uk/media/dmzp3svf/eey-core-esp-at-additional-sams-task-4-pro-formas-gibbs-v1-1.pdf"
       },
       {
         "label": "EEY - Core - ESP - AT - Additional SAMs - Task 4 - Pro-formas KOLB",
@@ -1736,8 +1752,20 @@
         "url": "https://www.ncfe.org.uk/media/exafh4to/eey-core-esp-eye-additional-sams-task-4-pro-formas-bkw-v1-1.pdf"
       },
       {
+        "label": "EEY - Core - ESP - EYE - Additional SAMs - Task 4 - Pro-formas GIBBS",
+        "url": "https://www.ncfe.org.uk/media/kxaokuei/eey-core-esp-eye-additional-sams-task-4-pro-formas-gibbs-v1-1.pdf"
+      },
+      {
         "label": "EEY - Core - ESP - EYE - Additional SAMs - Task 4 - Pro-formas KOLB",
         "url": "https://www.ncfe.org.uk/media/xkqpfyre/eey-core-esp-eye-additional-sams-task-4-pro-formas-kolb-v1-1.pdf"
+      },
+      {
+        "label": "EEY - Core - Examination - Additional SAMs - Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/fu0dpj25/eey-core-exam-additional-sams-mark-scheme-v1-1.pdf"
+      },
+      {
+        "label": "EEY - Core - Examination - Additional SAMs - Question Paper",
+        "url": "https://www.ncfe.org.uk/media/1vee0niw/eey-core-exam-additional-sams-question-paper-v1-1.pdf"
       },
       {
         "label": "EEY – Core – ESP – AT – SAMs – Preliminary research activity",
@@ -1768,6 +1796,34 @@
         "url": "https://www.ncfe.org.uk/media/ioip3r3f/eey-core-esp-at-sams-task-4-pro-formas-kolb-v2-0.pdf"
       },
       {
+        "label": "EEY – Core – ESP – EYE & AT – SAMs – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/jjdliwll/eey-core-esp-eye-at-sams-mark-scheme-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE & AT – SAMs – Provider Guide",
+        "url": "https://www.ncfe.org.uk/media/4j5pom0m/eey-core-esp-eye-at-sams-provider-guide-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE & AT – SAMs – Task 1 – Generic brief",
+        "url": "https://www.ncfe.org.uk/media/atxpl0ro/eey-core-esp-eye-at-sams-task-1-generic-brief.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE & AT – SAMs – Task 2 – Generic brief",
+        "url": "https://www.ncfe.org.uk/media/1npapv1p/eey-core-esp-eye-at-sams-task-2-generic-brief-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE & AT – SAMs – Task 3 – Generic brief",
+        "url": "https://www.ncfe.org.uk/media/1yqhmonb/eey-core-esp-eye-at-sams-task-3-generic-brief.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE & AT – SAMs – Task 4 – Generic brief",
+        "url": "https://www.ncfe.org.uk/media/fveelim4/eey-core-esp-eye-at-sams-task-4-generic-brief.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE – SAMs – Preliminary research activity",
+        "url": "https://www.ncfe.org.uk/media/24uhsjtw/eey-core-esp-eye-sams-preliminary-research-activity-v2-0.pdf"
+      },
+      {
         "label": "EEY – Core – ESP – EYE – SAMs – Scenario and Control documents",
         "url": "https://www.ncfe.org.uk/media/wjbfs3wg/eey-core-esp-eye-sams-scenario-and-control-documents-v2-0.pdf"
       },
@@ -1790,6 +1846,102 @@
       {
         "label": "EEY – Core – ESP – EYE – SAMs – Task 4 – Pro-formas KOLB",
         "url": "https://www.ncfe.org.uk/media/ibnj023k/eey-core-esp-eye-sams-task-4-pro-formas-kolb-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – Examination – SAMs – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/r1pbjtww/eey-core-examination-sams-mark-scheme-v1-0.pdf"
+      },
+      {
+        "label": "EEY – Core – Examination – SAMs – Question Paper",
+        "url": "https://www.ncfe.org.uk/media/xd0bvfpk/eey-core-examination-sams-question-paper-v1-0.pdf"
+      },
+      {
+        "label": "EEY – OS – AT – Additional Sams – All Assignments – Provider Guide",
+        "url": "https://www.ncfe.org.uk/media/rtwlwtry/eey-os-at-additional-sams-all-assignments-provider-guide-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – AT – Additional Sams – Assignment 2 – Brief",
+        "url": "https://www.ncfe.org.uk/media/de1d0mqk/sr5-1-eey-os-at-assignment-2-brief-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – AT – Additional Sams – Assignment 2 – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/y1ae0ya1/eey-os-at-additional-sams-assignment-2-mark-scheme.pdf"
+      },
+      {
+        "label": "EEY – OS – AT – Additional Sams – Assignment 2 – Preliminary Material",
+        "url": "https://www.ncfe.org.uk/media/ww3musww/sr5-1-eey-os-at-assignment-2-preliminary-material-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – AT – Additional Sams – Assignment 3 – Briefs",
+        "url": "https://www.ncfe.org.uk/media/ve4e2uqo/eey-os-at-additional-sams-assignment-3-briefs.pdf"
+      },
+      {
+        "label": "EEY – OS – AT – Additional Sams – Assignment 3 – Insert",
+        "url": "https://www.ncfe.org.uk/media/cznowyi0/eey-os-at-additional-sams-assignment-3-insert.pdf"
+      },
+      {
+        "label": "EEY – OS – AT – Additional Sams – Assignment 3 – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/wxeglbwn/eey-os-at-additional-sams-assignment-3-mark-scheme.pdf"
+      },
+      {
+        "label": "EEY – OS – AT – Assignment 2 – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/bvopqae5/eey-os-at-assignment-2-mark-scheme-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – AT – Assignment 3 – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/vcndkvdj/eey-os-at-assignment-3-mark-scheme-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – All Assignments – Provider Guide",
+        "url": "https://www.ncfe.org.uk/media/m0jhqk1c/eey-os-eye-additional-sams-all-assignments-provider-guide-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – Assignment 2 – Brief",
+        "url": "https://www.ncfe.org.uk/media/10qcvaly/sr5-1-eey-os-eye-assignment-2-brief-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – Assignment 2 – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/0pbe3exb/eey-os-eye-additional-sams-assignment-2-mark-scheme.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – Assignment 2 – Preliminary Material",
+        "url": "https://www.ncfe.org.uk/media/cxjjhwel/sr5-1-eey-os-eye-assignment-2-preliminary-material-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – Assignment 3 Part 1 (a) – Brief",
+        "url": "https://www.ncfe.org.uk/media/lp4juyb2/sr5-1-eey-os-eye-assignment-3-part-1-a-brief-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – Assignment 3 Part 1 (a) – Observation Record Form Template",
+        "url": "https://www.ncfe.org.uk/media/t2tlszh0/eey-os-eye-additional-sams-assignment-3-part-1-a-observation-record-form-template.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – Assignment 3 Part 1 (a), Part 1 (b) Part 2 – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/2w3htjpf/eey-os-eye-additional-sams-assignment-3-part-1-a-part-1-b-part-2-mark-scheme.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – Assignment 3 Part 1 (b) – Brief",
+        "url": "https://www.ncfe.org.uk/media/ceqfmwae/sr5-1-eey-os-eye-assignment-3-part-1-b-brief-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – Assignment 3 Part 2 – Scenario Based Questions",
+        "url": "https://www.ncfe.org.uk/media/o3uj1yvk/eey-os-eye-additional-sams-assignment-3-part-2-scenario-based-questions.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Additional Sams – Assignment 3 Part 2 – Scenario Based Questions – Insert",
+        "url": "https://www.ncfe.org.uk/media/0vqdqzpm/eey-os-eye-additional-sams-assignment-3-part-2-scenario-based-questions-insert.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Assignment 2 – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/rzfmq13c/eey-os-eye-assignment-2-mark-scheme-v2-0.pdf"
+      },
+      {
+        "label": "EEY – OS – EYE – Assignment 3 Part 1 (a), Part 1 (b) Part 2 – Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/x20ldw1f/eey-os-eye-assignment-3-part-1-a-part-1-b-part-2-mark-scheme-v3-0.pdf"
+      },
+      {
+        "label": "Qualification Specification – teaching from 1 September 2025",
+        "url": "https://www.ncfe.org.uk/media/flai5a24/qualification-specification-teaching-from-1-september-2025-v1-1.pdf"
       }
     ]
   },
@@ -1884,6 +2036,54 @@
         "url": "https://www.ncfe.org.uk/media/0b2frbkw/additional-sample-at-esp-project-brief.pdf"
       },
       {
+        "label": "Assisting Teaching assignment 1 specimen mark scheme - teaching from 01 September 2024",
+        "url": "https://www.ncfe.org.uk/media/2hfaupd1/eac-0005-01-tq-eac-osa-assisting-teaching-assignment-1-mark-scheme.pdf"
+      },
+      {
+        "label": "Assisting Teaching assignment 1 specimen mark scheme - teaching up until September 2024",
+        "url": "https://www.ncfe.org.uk/media/jefbqdat/eac-0005-01-tq-eac-osa-assisting-teaching-assignment-1-mark-scheme.pdf"
+      },
+      {
+        "label": "Assisting Teaching assignment 1 specimen question paper - teaching from 01 September 2024",
+        "url": "https://www.ncfe.org.uk/media/qx1berhi/eac-0005-03-tq-eac-osa-assisting-teaching-assignment-1-question-paper.pdf"
+      },
+      {
+        "label": "Assisting Teaching assignment 1 specimen question paper - teaching up until September 2024",
+        "url": "https://www.ncfe.org.uk/media/5gupkh0p/eac-0005-03-tq-eac-osa-assisting-teaching-assignment-1-question-paper.pdf"
+      },
+      {
+        "label": "Assisting Teaching assignment 3 question paper insert",
+        "url": "https://www.ncfe.org.uk/media/vuehr4uh/eac-0007-03-tq-eac-osa-assisting-teaching-assignment-3-question-paper-insert.pdf"
+      },
+      {
+        "label": "Assisting Teaching assignment 3 specimen mark scheme - teaching from 01 September 2024",
+        "url": "https://www.ncfe.org.uk/media/grud4m1e/eac-0007-01-tq-eac-osa-assisting-teaching-assignment-3-mark-scheme.pdf"
+      },
+      {
+        "label": "Assisting Teaching assignment 3 specimen mark scheme - teaching up until September 2024",
+        "url": "https://www.ncfe.org.uk/media/l3xnamwz/eac-0007-01-tq-eac-osa-assisting-teaching-assignment-3-mark-scheme.pdf"
+      },
+      {
+        "label": "Assisting Teaching assignment 3 specimen question paper - teaching from 01 September 2024",
+        "url": "https://www.ncfe.org.uk/media/jjyhsegj/eac-0007-02-tq-eac-osa-assisting-teaching-assignment-3-question-paper.pdf"
+      },
+      {
+        "label": "Assisting Teaching assignment 3 specimen question paper - teaching up until September 2024",
+        "url": "https://www.ncfe.org.uk/media/yowpzz50/eac-0007-02-tq-eac-osa-assisting-teaching-assignment-3-question-paper.pdf"
+      },
+      {
+        "label": "Assisting Teaching specimen employer set project brief",
+        "url": "https://www.ncfe.org.uk/media/rk2dx5os/eac-0002-03-tq-eac-esp-assisting-teaching-project-brief.pdf"
+      },
+      {
+        "label": "Assisting Teaching specimen employer set project mark scheme",
+        "url": "https://www.ncfe.org.uk/media/rcgdqu2d/eac-0002-01-tq-eac-esp-assisting-teaching-mark-scheme.pdf"
+      },
+      {
+        "label": "Assisting Teaching specimen employer set project pro-formas",
+        "url": "https://www.ncfe.org.uk/media/bm4ipjbz/eac-0002-02-tq-eac-esp-assisting-teaching-pro-formas.pdf"
+      },
+      {
         "label": "Autumn 2021 · Assistant Teaching - Employer Set Project Brief",
         "url": "https://www.ncfe.org.uk/media/gg4bwh5b/p01351-at-esp-project-brief-final-v10.pdf"
       },
@@ -1916,6 +2116,38 @@
         "url": "https://www.ncfe.org.uk/media/0prpbsy5/eye-esp-6-mark-scheme-pre-stand.pdf"
       },
       {
+        "label": "Chief Examiner report - Core A and B - Summer 2025",
+        "url": "https://www.ncfe.org.uk/media/lwuhiu4p/education-and-early-years-chief-examiner-report-core-a-and-b-summer-2025.pdf"
+      },
+      {
+        "label": "Chief examiner report - core A and B papers - Summer 2023",
+        "url": "https://www.ncfe.org.uk/media/niipyobx/603-5829-4-chief-examiner-report-core-a-and-b-summer-2023.pdf"
+      },
+      {
+        "label": "Chief examiner report - core exams - December 2021",
+        "url": "https://www.ncfe.org.uk/media/3wagqmyi/autumn21_corea-b_ce_report_v1.pdf"
+      },
+      {
+        "label": "Chief examiner report - employer set project - November 2021",
+        "url": "https://www.ncfe.org.uk/media/oklh2qyz/autumn21_esp_ce_report_v1.pdf"
+      },
+      {
+        "label": "Chief Examiner Report Early Years Educator Autumn 2025",
+        "url": "https://www.ncfe.org.uk/media/la1l2te3/education-and-early-years-chief-examiner-report-core-a-and-b-autumn-2025.pdf"
+      },
+      {
+        "label": "Chief examiner report ESP (Early Years Educator and Assisting Teaching ) Summer 2023",
+        "url": "https://www.ncfe.org.uk/media/xv5dpcq2/chief-examiner-report-esp-education-and-early-years-assisting-teaching-august-2023.pdf"
+      },
+      {
+        "label": "Chief examiner report ESP (Early Years Educator and Assisting Teaching) Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/bb2hk2hm/chief-examiner-report-esp-early-years-educator-and-assisting-teaching-autumn-2023.pdf"
+      },
+      {
+        "label": "Chief examiner report – core A and B papers – Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/zsul1lzk/chief-examiner-report-t-level-education-and-early-years-core-a-and-b.pdf"
+      },
+      {
         "label": "Early Years Educator - additional support materials",
         "url": "https://www.ncfe.org.uk/media/it4dqypu/early-years-educator-_-additional-_-materials.zip"
       },
@@ -1926,6 +2158,54 @@
       {
         "label": "Early Years Educator - Employer Set Project - Sample Pro-Formas",
         "url": "https://www.ncfe.org.uk/media/qgrdyyji/additional-sample-eye-esp-pro-formas.pdf"
+      },
+      {
+        "label": "Early Years Educator assignment 1 specimen mark scheme",
+        "url": "https://www.ncfe.org.uk/media/etnnxs12/eac-0008-01-tq-eac-osa-early-years-educator-assignment-1-mark-scheme.pdf"
+      },
+      {
+        "label": "Early Years Educator assignment 1 specimen question paper",
+        "url": "https://www.ncfe.org.uk/media/czdh50vd/eac-0009-01-tq-eac-osa-early-years-educator-assignment-1-question-paper.pdf"
+      },
+      {
+        "label": "Early Years Educator assignment 3 part 1A specimen question paper",
+        "url": "https://www.ncfe.org.uk/media/0ojbf0gi/eac-0010-02-tq-eac-osa-early-years-educator-assignment-3-part-1a-question-paper.pdf"
+      },
+      {
+        "label": "Early Years Educator assignment 3 part 1B specimen question paper",
+        "url": "https://www.ncfe.org.uk/media/0ysk3ajl/eac-0010-03-tq-eac-osa-early-years-educator-assignment-3-part-1b-question-paper.pdf"
+      },
+      {
+        "label": "Early Years Educator assignment 3 part 2 specimen question paper",
+        "url": "https://www.ncfe.org.uk/media/tn3p21er/eac-0010-05-tq-eac-osa-early-years-educator-assignment-3-part-2-question-paper.pdf"
+      },
+      {
+        "label": "Early Years Educator assignment 3 part 2 specimen question paper insert",
+        "url": "https://www.ncfe.org.uk/media/qrhp2xev/eac-0010-04-tq-eac-osa-early-years-educator-assignment-3-part-2-question-paper-insert.pdf"
+      },
+      {
+        "label": "Early Years Educator assignment 3 specimen mark scheme",
+        "url": "https://www.ncfe.org.uk/media/sdgg4y40/eac-0010-01-tq-eac-osa-early-years-educator-assignment-3-part-1a-part-1b-and-part-2-mark-scheme.pdf"
+      },
+      {
+        "label": "Early Years Educator specimen employer set project brief",
+        "url": "https://www.ncfe.org.uk/media/3hzly1o5/eac-0003-03-tq-eac-esp-early-years-educator-project-brief.pdf"
+      },
+      {
+        "label": "Early Years Educator specimen employer set project mark scheme",
+        "url": "https://www.ncfe.org.uk/media/krymqsrv/eac-0003-01-tq-eac-esp-early-years-educator-mark-scheme.pdf"
+      },
+      {
+        "label": "Early Years Educator specimen employer set project pro-formas",
+        "url": "https://www.ncfe.org.uk/media/k5anqzwm/eac-0003-02-tq-eac-esp-early-years-educator-pro-formas.pdf"
+      },
+      {
+        "label": "OS EYE Assignment 3 Part 2 Question Paper Insert Summer 2023",
+        "url": "https://www.ncfe.org.uk/media/drvjhozt/p001566-assignment-3-part-2-insert-qp-v1-0.pdf"
+      },
+      {
+        "label": "Paper A in-browser (online) question paper",
+        "url": "https://www.ncfe.org.uk/media/kvhjgf10/education-and-childcare.pdf"
       },
       {
         "label": "Paper A Specimen 1 Mark Scheme",
@@ -1944,6 +2224,18 @@
         "url": "https://www.ncfe.org.uk/media/1p5n0ncj/paper-a-specimen-2-qp.pdf"
       },
       {
+        "label": "Paper A specimen mark scheme",
+        "url": "https://www.ncfe.org.uk/media/51vibj1i/eac-0001-01-tq-eac-core-exam-paper-a-mark-scheme.pdf"
+      },
+      {
+        "label": "Paper A specimen question paper",
+        "url": "https://www.ncfe.org.uk/media/os2dt5zs/eac-0001-01-tq-eac-core-exam-paper-a-question-paper.pdf"
+      },
+      {
+        "label": "Paper B in-browser (online) question paper",
+        "url": "https://www.ncfe.org.uk/media/k3mbspdw/education-and-childcare.pdf"
+      },
+      {
         "label": "Paper B Specimen 1 Mark Scheme",
         "url": "https://www.ncfe.org.uk/media/5wghjhw1/paper-b-specimen-1-ms.pdf"
       },
@@ -1958,6 +2250,146 @@
       {
         "label": "Paper B Specimen 2 Question Paper",
         "url": "https://www.ncfe.org.uk/media/xilnc0np/paper-b-specimen-2-qp.pdf"
+      },
+      {
+        "label": "Paper B specimen mark scheme",
+        "url": "https://www.ncfe.org.uk/media/vhybjnvj/eac-0001-03-tq-eac-core-exam-paper-b-mark-scheme.pdf"
+      },
+      {
+        "label": "Paper B specimen question paper",
+        "url": "https://www.ncfe.org.uk/media/x5vj5lvp/eac-0001-04-tq-eac-core-exam-paper-b-question-paper.pdf"
+      },
+      {
+        "label": "Past paper - Assisting Teaching ESP preliminary material",
+        "url": "https://www.ncfe.org.uk/media/hltheokx/p01351-at-esp-preliminary-material-final-v10.pdf"
+      },
+      {
+        "label": "Past paper - Assisting Teaching ESP pro-forma - task 1",
+        "url": "https://www.ncfe.org.uk/media/31qnzktl/esp-assisting-teaching-task-1-planning-pro-formas.docx"
+      },
+      {
+        "label": "Past paper - Assisting teaching ESP pro-forma - task 2(a)",
+        "url": "https://www.ncfe.org.uk/media/sc2n1ilj/esp-assisting-teaching-task-2-a-peer-discussion-pro-formas.docx"
+      },
+      {
+        "label": "Past paper - Assisting Teaching ESP pro-forma - task 3",
+        "url": "https://www.ncfe.org.uk/media/avglkm3t/esp-assisting-teaching-task-3-tutor-discussion-pro-formas.docx"
+      },
+      {
+        "label": "Past paper - Assisting Teaching ESP pro-forma - task 4",
+        "url": "https://www.ncfe.org.uk/media/bg3iqk5t/esp-assisting-teaching-task-4-reflective-account.docx"
+      },
+      {
+        "label": "Past paper - Assisting Teaching ESP pro-formas",
+        "url": "https://www.ncfe.org.uk/media/xfdjvaew/at-esp-pro-formas-final-v10.pdf"
+      },
+      {
+        "label": "Past paper - Assisting Teaching ESP pro-formas (one document)",
+        "url": "https://www.ncfe.org.uk/media/0tsnvsrn/esp-assisting-teaching-pro-formas.docx"
+      },
+      {
+        "label": "Past paper - Assisting Teaching OS preliminary material - assignment 1 - Summer 2023",
+        "url": "https://www.ncfe.org.uk/media/xi2jm4gq/os-at-assisting-teaching-assignment-1-preliminary-material-v1-0.pdf"
+      },
+      {
+        "label": "Past paper - Assisting Teaching OS QP insert - Assignment 3 - Summer 2023",
+        "url": "https://www.ncfe.org.uk/media/hyom2mv3/os-at-assisting-teaching-assignment-3-question-paper-insert-v1-0.pdf"
+      },
+      {
+        "label": "Past paper - Early Years Educator ESP preliminary material",
+        "url": "https://www.ncfe.org.uk/media/3vandcfa/p001350-eye-esp-preliminary-material-final-v10.pdf"
+      },
+      {
+        "label": "Past paper - Early Years Educator ESP pro-forma - task 1",
+        "url": "https://www.ncfe.org.uk/media/2asehvrk/eac-forms-eye-01-tq-eac-esp-early-years-educator-task-1-planning-pro-formas.docx"
+      },
+      {
+        "label": "Past paper - Early Years Educator ESP pro-forma - task 2(a)",
+        "url": "https://www.ncfe.org.uk/media/2jah5pwn/eac-forms-eye-02-tq-eac-esp-early-years-educator-task-2-a-peer-discussion-pro-formas.docx"
+      },
+      {
+        "label": "Past paper - Early Years Educator ESP pro-forma - task 3",
+        "url": "https://www.ncfe.org.uk/media/gz3nvvis/eac-forms-eye-03-tq-eac-esp-early-years-educator-task-3-tutor-discussion-pro-formas.docx"
+      },
+      {
+        "label": "Past paper - Early Years Educator ESP pro-forma - Task 3 (b) - Tutor Discussion Question",
+        "url": "https://www.ncfe.org.uk/media/zlijpp32/tq-esp-task-3-b-tutor-discussion-question-pro-forma.pdf"
+      },
+      {
+        "label": "Past paper - Early Years Educator ESP pro-forma - task 4",
+        "url": "https://www.ncfe.org.uk/media/enkasd2x/eac-forms-eye-04-tq-eac-esp-early-years-educator-task-4-reflective-account-pro-formas.docx"
+      },
+      {
+        "label": "Past paper - Early Years Educator ESP pro-formas",
+        "url": "https://www.ncfe.org.uk/media/nm4jlgdc/p001350-eye-esp-pro-formas-final-v10.pdf"
+      },
+      {
+        "label": "Past paper - Early Years Educator ESP pro-formas (one document)",
+        "url": "https://www.ncfe.org.uk/media/sr0bqe5d/eac-forms-eye-01-tq-eac-esp-early-years-educator-pro-formas.docx"
+      },
+      {
+        "label": "Past paper ESP Core Component Tutor Guidance",
+        "url": "https://www.ncfe.org.uk/media/5sdlqzng/tutor-guidance.pdf"
+      },
+      {
+        "label": "Past paper – Assisting Teaching ESP pro-forma – task 1 – Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/avpn4tgp/tq-esp-early-years-educator-task-1-planning-pro-formas.docx"
+      },
+      {
+        "label": "Past paper – Assisting Teaching ESP pro-forma – task 2 (a) – Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/hbudi4hd/tq-esp-early-years-educator-task-2-a-peer-discussion-pro-formas.docx"
+      },
+      {
+        "label": "Past paper – Assisting Teaching ESP pro-forma – task 3 – Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/ghellfnt/esp-assisting-teaching-task-3-tutor-discussion-pro-formas.docx"
+      },
+      {
+        "label": "Past paper – Assisting Teaching ESP pro-forma – task 4 – Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/s41hzlpg/esp-assisting-teaching-task-4-reflective-account.docx"
+      },
+      {
+        "label": "Past paper – Early Years Educator ESP pro-forma – task 1 – Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/02qnx2kx/tq-esp-early-years-educator-task-1-planning-pro-formas.docx"
+      },
+      {
+        "label": "Past paper – Early Years Educator ESP pro-forma – task 2 (a) – Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/vmzjjufe/tq-esp-early-years-educator-task-2-a-peer-discussion-pro-formas.docx"
+      },
+      {
+        "label": "Past paper – Early Years Educator ESP pro-forma – task 3 – Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/32shk1cf/tq-esp-early-years-educator-task-3-tutor-discussion-pro-formas.docx"
+      },
+      {
+        "label": "Past paper – Early Years Educator ESP pro-forma – task 4 – Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/mhzhed4l/tq-esp-early-years-educator-task-4-reflective-account-pro-formas.docx"
+      },
+      {
+        "label": "Past paper – Early Years Educator ESP – preliminary material– Autumn 2023",
+        "url": "https://www.ncfe.org.uk/media/avbbpleb/eye-p002185-esp-preliminary-material-v1-0.pdf"
+      },
+      {
+        "label": "Sample - paper A specimen 1 mark scheme first teach September 2022",
+        "url": "https://www.ncfe.org.uk/media/zvvhdoru/paper-a-specimen-1-2021-ms-annual-review.pdf"
+      },
+      {
+        "label": "Sample - paper A specimen 1 question paper - first teach September 2022",
+        "url": "https://www.ncfe.org.uk/media/gujosom5/paper-a-specimen-1-2021-qp-annual-review.pdf"
+      },
+      {
+        "label": "Sample - paper A specimen 2 mark scheme - first teach September 2022",
+        "url": "https://www.ncfe.org.uk/media/3tefqwaf/paper-a-specimen-2-ms.pdf"
+      },
+      {
+        "label": "Sample - paper A specimen 2 question paper - first teach September 2022",
+        "url": "https://www.ncfe.org.uk/media/cm5h0zqg/paper-a-specimen-2-2021-qp-annual-review.pdf"
+      },
+      {
+        "label": "Sample - paper B specimen 1 mark scheme - first teach September 2022",
+        "url": "https://www.ncfe.org.uk/media/h2oko1qm/paper-b-specimen-1-2021-ms-annual-review.pdf"
+      },
+      {
+        "label": "Sample - paper B specimen 1 question paper - first teach September 2022",
+        "url": "https://www.ncfe.org.uk/media/pfobx4yg/paper-b-specimen-1-2021-qp-annual-review.pdf"
       },
       {
         "label": "Summer 2023 · Assisting Teaching - Employer Set Project Brief",
@@ -2026,6 +2458,26 @@
     "papers": [
       {
         "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper B",
+        "title": "Core Paper B",
+        "code": "Core Paper B",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.ncfe.org.uk/media/bslh32vx/p002988-ms-v1-0-pre-standardisation.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper A",
+        "title": "Core Paper A",
+        "code": "Core Paper A",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.ncfe.org.uk/media/qlelvboa/p002724-ms-v1-0.pdf"
+      },
+      {
+        "kind": "past",
         "year": 2023,
         "session": "Summer 2023",
         "group": "Core Paper B",
@@ -2044,7 +2496,8 @@
         "code": "Core Paper A",
         "questionPaperOutboundOnly": true,
         "questionPaper": "https://www.ncfe.org.uk/media/rh1di30v/805-128-cache-tq-p001976_clean_proof.pdf",
-        "markScheme": "https://www.ncfe.org.uk/media/sqebca1a/tq-p001976-ms-v1-11-post-stand.pdf"
+        "markScheme": "https://www.ncfe.org.uk/media/sqebca1a/tq-p001976-ms-v1-11-post-stand.pdf",
+        "examinerReport": "https://www.ncfe.org.uk/media/3vnb2h4t/6013-7066-x-core-a-b-chief-examiner-report-summer-2023.pdf"
       },
       {
         "kind": "past",
@@ -2109,6 +2562,10 @@
       {
         "label": "Health Additional Assessment Materials Employer Set Project",
         "url": "https://www.ncfe.org.uk/media/fmhboitx/health-additional-assessment-materials-employer-set-project.zip"
+      },
+      {
+        "label": "Paper A in-browser (online) question paper",
+        "url": "https://www.ncfe.org.uk/media/ltpbiqft/health.pdf"
       },
       {
         "label": "Paper A Specimen Mark Scheme",
