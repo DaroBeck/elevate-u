@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
 import { CanopyBlockedGroups, CanopyPlan, CanopySafety } from "./CanopyCollaboration";
 
 import { CanopyStudy } from "./CanopyStudy";
@@ -68,7 +69,7 @@ function CanopyLanding() {
         <li><strong className="block text-foreground">Climb the board</strong>Daily, weekly and monthly shelves, a group goal, and a tree in your Garden when you finish.</li>
       </ul>
       <div className="mt-5 flex flex-wrap gap-3">
-        <Link className={button} href="/hub#focus-sprint">Start a solo focus session</Link>
+        <OpenTimerButton className={button}>Start a solo focus session</OpenTimerButton>
         <Link className="hub-link min-h-11" href="/hub?view=garden" scroll={false}>Open Garden</Link>
       </div>
     </div>

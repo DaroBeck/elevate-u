@@ -12,27 +12,37 @@ export function isNonEnglishMedium(level: string, subjectSlug: string): boolean 
     ["cymraeg-language-and-literature", "welsh-language", "welsh-literature"].includes(subjectSlug);
 }
 
-// Paused from the current catalogue, not deleted from the source archives.
-// The exact board matters: this must not hide GCSE Business or BTEC Business.
-const pausedLevel2 = new Set([
-  "Event Operations", "Global Business Communication (French)",
-  "Global Business Communication (German)", "Global Business Communication (Spanish)",
-  "Creative Design and Production (Technical Award)", "Graphic Design (Technical Award)",
-  "Interactive Media (Technical Award)", "Music Technology (Technical Award)",
-  "Tourism (Vocational Award)", "Retail Business", "Sport and Coaching Principles",
-  "Engineering Programmable Systems",
-  "Working with Children in Early Years and Primary Settings",
+// Current catalogue scope only. The original qualification and resource records
+// remain available to archive/specification lookups and can be re-enabled.
+const level2Subjects = new Set([
+  "Further Maths", "Additional Maths", "Extended Mathematics",
+  "Functional Skills English", "Functional Skills Mathematics",
+  "Engineering Design", "Engineering Manufacture", "Engineering (Technical Award)", "Engineering",
+  "Sport Science", "Sport Studies", "Sports Studies (Technical Award)",
+  "Sport and Coaching Principles", "Health and Fitness (Technical Award)",
+  "BTEC Sport (Tech Award)",
 ]);
-const pausedLevel3 = new Set([
-  "Applied General Business", "Applied General Science", "Tourism", "Art and Design",
-  "Mental Health: Individuals and Society",
-]);
+
+// Keep the order used by the Level 3 browse page and header.
+const level3Subjects = [
+  "Additional Maths", "Core Maths B (MEI)", "Criminology", "Extended Project",
+  "Medical Science", "Sport", "Core Maths", "Health and Social Care",
+  "Engineering", "Human Biology", "Applied Science", "Applied General Science", "AEA Mathematics",
+  "BTEC Sport (National 2016)", "BTEC Medical Science (National AAQ)",
+  "BTEC Health and Social Care (National AAQ)", "BTEC Health and Social Care (National 2016)",
+  "BTEC Engineering (National AAQ)", "BTEC Engineering (National 2016)",
+  "BTEC Applied Science (National AAQ)", "BTEC Applied Science (National 2016)",
+] as const;
+
+const level3Order = new Map<string, number>(level3Subjects.map((subject, index) => [subject, index]));
+
+export function level3SubjectPriority(subject: string): number {
+  return level3Order.get(subject) ?? level3Order.size;
+}
 
 export function isPausedQualification(level: string, subject: string, board: string): boolean {
   if (level !== "level-2" && level !== "level-3") return false;
   if (board === "ual") return true;
-  if (appliedFamily(subject)) return false;
-  if (board === "ocr" && /\(Cambridge Technicals\)$/.test(subject)) return true;
-  if (level === "level-2") return pausedLevel2.has(subject);
-  return pausedLevel3.has(subject) || (board === "wjec" && subject === "Business");
+  if (appliedFamily(subject) === "t-levels") return false;
+  return level === "level-2" ? !level2Subjects.has(subject) : !level3Order.has(subject);
 }

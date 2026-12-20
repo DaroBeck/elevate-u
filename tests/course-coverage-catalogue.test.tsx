@@ -11,7 +11,7 @@ test("every exact route is covered by one workbook row in each tab",()=>{
   const rows = buildCoverageCatalogue();
   const routes=exactCoverageCourses().map(c=>c.path);
   const sheet=catalogueSheets(rows,"2026-12-17");
-  assert.ok(rows.length >= 1500);
+  assert.equal(rows.length, routes.length);
   assert.equal(sheet.courseCount,rows.length);
   for(const tab of [sheet.pastPapers,sheet.specifications,sheet.otherResources]){
     assert.deepEqual(tab.map(row=>new URL(row["Course URL"]).pathname),routes);
@@ -31,7 +31,7 @@ test("every exact route is covered by one workbook row in each tab",()=>{
   const archive=rows.find(r=>r.course.path==="/level-3/additional-maths/ocr")!.pastPapers;
   assert.ok(archive.furtherCheck.some(issue=>issue.label==="June 2008 · 6993/01: Examiner report"));
   assert.ok(sheet.specifications.some(r=>r["Linked document edition stated"]==="Version 2.0 (June 2026)"&&r["First assessment stated"]==="2019"));
-  assert.ok(sheet.specifications.filter(r=>r["Direct specification PDFs"]>0).length>=1450);
+  assert.ok(sheet.specifications.filter(r=>r["Direct specification PDFs"]>0).length >= sheet.courseCount * 0.95);
   assert.equal(sheet.otherResources.find(x=>x["Course URL"].endsWith("/level-3/additional-maths/ocr"))?.["Topic Practice"],"37 packs, with worked solutions");
   const edexcel=sheet.otherResources.find(x=>x["Course URL"].endsWith("/a-level/chemistry/edexcel"))!;
   assert.match(edexcel["Question Bank"],/indexed question parts/);

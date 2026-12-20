@@ -141,7 +141,8 @@ test("reviewed catalogue lists active routes, retains regional cohorts and inclu
     if (isNonEnglishMedium(row.level, slugify(row.subject)) || isPausedQualification(row.level,row.subject,row.board.code)) continue;
     assert.ok(routes.has(`${row.level}/${slugify(row.subject)}/${row.board.code}`), row.subject);
   }
-  assert.ok(routes.has("level-2/btec-animal-care-tech-award/edexcel"));
+  assert.ok(!routes.has("level-2/btec-animal-care-tech-award/edexcel"));
+  assert.ok(routes.has("level-2/btec-sport-tech-award/edexcel"));
   assert.ok(routes.has("o-level/arabic/cambridge"));
   assert.ok(routes.has("a-level/food-studies/cambridge"));
   assert.ok(routes.has("as-level/health-and-social-care-and-childcare/wjec"));

@@ -10,7 +10,7 @@ test("Other opens separate directories without changing existing course routes",
   assert.deepEqual(otherDropdown.slice(0,4).map(item => item.href), ["/level-2", "/level-3", "/t-levels", "/btecs"]);
   const suites = addedQualifications.filter(row => appliedFamily(row.subject));
   assert.ok(suites.filter(row => appliedFamily(row.subject) === "t-levels").length >= 30);
-  assert.ok(suites.filter(row => appliedFamily(row.subject) === "btecs").length >= 20);
+  assert.ok(suites.filter(row => appliedFamily(row.subject) === "btecs").length === 9);
   for (const row of suites) {
     if (row.level !== "level-2" && row.level !== "level-3") continue;
     const slug = slugify(row.subject);
@@ -32,7 +32,7 @@ test("Gaelic-medium and Welsh-medium first-language courses are out of current b
 
 test("new English-medium listings have exact routes and official specification links", () => {
   assert.ok(resolveSubjectForLevel("igcse", "american-history-us"));
-  for (const row of addedQualifications.filter(row => row.level === "level-2" && /functional skills|working with children/i.test(row.subject))) {
+  for (const row of addedQualifications.filter(row => row.level === "level-2" && /functional skills/i.test(row.subject))) {
     const slug = slugify(row.subject);
     assert.ok(resolveSubjectForLevel("level-2", slug));
     assert.ok(getSpecificationDocs("level-2", slug, row.board.code).length);
@@ -50,9 +50,38 @@ test("the curated lists hide paused awards but preserve their source rows", () =
   }
   for (const [level,subject,board] of [
     ["level-2","Further Maths","aqa"],["level-2","Additional Maths","wjec"],
-    ["level-2","Functional Skills Mathematics","edexcel"],["level-2","Creative iMedia","ocr"],
+    ["level-2","Functional Skills Mathematics","edexcel"],["level-2","Sport Science","ocr"],
     ["level-3","Additional Maths","ocr"],["level-3","Criminology","wjec"],
     ["level-3","Extended Project","aqa"],["level-3","Core Maths","aqa"],
     ["level-3","Applied Science","ocr"],["gcse","Business","aqa"],["a-level","Business","aqa"],
   ] as const) assert.ok(examBoardsFor(level,subject).some(item=>item.code===board), subject);
+});
+
+
+test("Level 3 follows the requested list and order, with Sport in its own BTEC directory", () => {
+  assert.deepEqual(allSubjectsForLevel("level-3").filter(subject => !appliedFamily(subject)), [
+    "Additional Maths", "Core Maths B (MEI)", "Criminology", "Extended Project",
+    "Medical Science", "Sport", "Core Maths", "Health and Social Care",
+    "Engineering", "Human Biology", "Applied Science", "Applied General Science", "AEA Mathematics",
+  ]);
+  assert.ok(examBoardsFor("level-3", "Sport").some(board => board.code === "wjec"));
+  assert.ok(examBoardsFor("level-3", "BTEC Sport (National 2016)").some(board => board.code === "edexcel"));
+  for (const slug of ["advanced-skills-baccalaureate-wales", "food-science-and-nutrition",
+    "computing-application-development", "it-data-analytics", "cyber-security-and-networks", "childcare",
+    "btec-business-national-2016", "btec-computing-national-aaq"]) {
+    assert.equal(resolveSubjectForLevel("level-3", slug), undefined, slug);
+  }
+});
+
+test("Level 2 keeps maths, Functional Skills, applied STEM and sport without niche awards", () => {
+  for (const subject of ["Further Maths", "Additional Maths", "Extended Mathematics",
+    "Functional Skills Mathematics", "Functional Skills English", "Engineering Design",
+    "Sport Studies", "Sport and Coaching Principles", "BTEC Sport (Tech Award)"]) {
+    assert.equal(resolveSubjectForLevel("level-2", slugify(subject)), subject);
+  }
+  for (const subject of ["Creative iMedia", "IT", "ICT", "Child Development", "Enterprise and Marketing",
+    "Business and Enterprise (Technical Award)", "Food and Cookery (Technical Award)", "Skills Challenge Certificate",
+    "Additional Core Cymraeg", "Performing Arts", "Hospitality and Catering", "BTEC Enterprise (Tech Award)"]) {
+    assert.equal(resolveSubjectForLevel("level-2", slugify(subject)), undefined, subject);
+  }
 });
