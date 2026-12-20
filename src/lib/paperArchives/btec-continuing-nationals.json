@@ -1,0 +1,128 @@
+[
+  {
+    "level": "level-3",
+    "subject": "BTEC Business (National 2016)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Business National (2016): specifications and qualification sizes",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/business-2016.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/business-2016.html",
+    "format": "National Diploma / Extended Diploma",
+    "language": "English",
+    "note": "Pearson lists 2027 or 2028 last registrations by qualification size for England DfE-funded entrants, and 2030 for other UK routes on the qualification page."
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Sport (National 2016)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Sport National (2016): specifications and qualification sizes",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/sport-2016.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/sport-2016.html",
+    "format": "National Diploma / Extended Diploma",
+    "language": "English",
+    "note": "English-medium 2016 National suite. Check the last-registration date for the chosen size and funding route."
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Applied Science (National 2016)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Applied Science National (2016): specifications and qualification sizes",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-2016.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-2016.html",
+    "format": "National Diploma / Extended Diploma",
+    "language": "English",
+    "note": "Some smaller sizes closed to DfE-funded new registrations in England in 2025 and remain available in eligible regions/routes; the Diploma and Extended Diploma continue."
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Engineering (National 2016)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Engineering National (2016): specifications and qualification sizes",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/engineering-2016.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/engineering-2016.html",
+    "format": "National Diploma / Extended Diploma",
+    "language": "English",
+    "note": "Some variants are closed to English DfE-funded new entrants, or withdrawn; the continuing National Diploma and Extended Diploma are separate from the AAQ."
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Health and Social Care (National 2016)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Health and Social Care National (2016): specifications and qualification sizes",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/health-and-social-care-2016.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/health-and-social-care-2016.html",
+    "format": "National Diploma / Extended Diploma",
+    "language": "English",
+    "note": "Pearson confirms 2016 Diploma and Extended Diploma funding in England for 2026/27 and 2027/28."
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Information Technology (National 2016)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Information Technology National (2016): specifications and qualification sizes",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/information-technology-2016.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/news-policy/subject-updates/ict/v-level-aaq-btec-nationals-nov26-update.html",
+    "format": "National Diploma / Extended Diploma",
+    "language": "English",
+    "note": "2016 Diploma and Extended Diploma remain funded in England in 2026/27. Eligible non-DfE cohorts have region-specific registration dates."
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Computing (National 2016)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Computing National (2016): specifications and qualification sizes",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/computing-2016.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/news-policy/subject-updates/ict/v-level-aaq-btec-nationals-nov26-update.html",
+    "format": "National Diploma / Extended Diploma",
+    "language": "English",
+    "note": "2016 Diploma and Extended Diploma remain funded in England in 2026/27. Eligible non-DfE cohorts have region-specific registration dates."
+  }
+]
