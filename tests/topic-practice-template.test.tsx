@@ -1,3 +1,4 @@
+import { isOfficialResourceOnlyCourse } from "./official-resource-only-courses";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -21,6 +22,7 @@ test("every exact course renders a board-specific Topic Practice template withou
       for(const board of examBoardsFor(level,name)){
         const subject=slugify(name);
         const route=`${level}/${subject}/${board.code}`;
+        if (isOfficialResourceOnlyCourse(route)) continue;
         const variants=await outline(level,subject,board.code);
         assert.ok(variants[0]?.groups.length,route);
         const html=renderToStaticMarkup(<TopicPracticeCatalogue outlines={variants} packs={[]}/>);

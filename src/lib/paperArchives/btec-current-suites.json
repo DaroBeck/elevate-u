@@ -1,0 +1,342 @@
+[
+  {
+    "level": "level-2",
+    "subject": "BTEC Animal Care (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Animal Care official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/animal-care-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Art and Design Practice (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Art and Design Practice official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/art-and-design-practice-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Child Development (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Child Development official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/child-development-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Construction and the Built Environment (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Construction and the Built Environment official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/construction-and-the-built-environment-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Creative Media Production (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Creative Media Production official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/creative-media-production-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Digital Information Technology (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Digital Information Technology official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/digital-information-technology-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Enterprise (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Enterprise official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/enterprise-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Health and Social Care (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Health and Social Care official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/health-and-social-care-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Music Practice (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Music Practice official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/music-practice-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Performing Arts (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Performing Arts official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/performing-arts-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Sport (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Sport official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/sport-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-2",
+    "subject": "BTEC Travel and Tourism (Tech Award)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Travel and Tourism official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/travel-and-tourism-2022.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards.html",
+    "format": "Tech Award",
+    "language": "English"
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Applied Science (National AAQ)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Applied Science official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-aaqs.html",
+    "format": "Certificate / Extended Certificate",
+    "language": "English"
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Computing (National AAQ)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Computing official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/computing-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-aaqs.html",
+    "format": "Certificate / Extended Certificate",
+    "language": "English"
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Construction and the Built Environment (National AAQ)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Construction and the Built Environment official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/construction-and-the-built-environment-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-aaqs.html",
+    "format": "Extended Certificate",
+    "language": "English"
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Early Childhood Development (National AAQ)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Early Childhood Development official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/early-childhood-development-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-aaqs.html",
+    "format": "Extended Certificate",
+    "language": "English"
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Engineering (National AAQ)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Engineering official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/engineering-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-aaqs.html",
+    "format": "Extended Certificate",
+    "language": "English"
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Health and Social Care (National AAQ)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Health and Social Care official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/health-and-social-care-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-aaqs.html",
+    "format": "Certificate / Extended Certificate",
+    "language": "English"
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Information Technology (National AAQ)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Information Technology official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/information-technology-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-aaqs.html",
+    "format": "Certificate / Extended Certificate",
+    "language": "English"
+  },
+  {
+    "level": "level-3",
+    "subject": "BTEC Medical Science (National AAQ)",
+    "board": {
+      "code": "edexcel",
+      "name": "Pearson BTEC"
+    },
+    "docs": [
+      {
+        "label": "Pearson BTEC Medical Science official specification and assessment resources",
+        "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/medical-science-aaq.html"
+      }
+    ],
+    "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-aaqs.html",
+    "format": "Extended Certificate",
+    "language": "English"
+  }
+]

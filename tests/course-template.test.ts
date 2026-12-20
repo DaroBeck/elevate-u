@@ -1,3 +1,4 @@
+import { isOfficialResourceOnlyCourse } from "./official-resource-only-courses";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getCourseOverview } from "../src/lib/courseOverview";
@@ -15,6 +16,7 @@ test("every exact course has a syllabus-based template, not fabricated lessons",
       const subject = slugify(name);
       for (const { code:board } of examBoardsFor(level,name)) {
         const route = `${level}/${subject}/${board}`;
+        if (isOfficialResourceOnlyCourse(route)) continue;
         const template = courseTemplateFromSyllabus(buildBankOutline(getCourseOverview(level, subject, board), level, subject, board,
           await getBankSpecificationDetails(level, subject, board)));
         assert.ok(template.course.topics.length, route);

@@ -1,3 +1,4 @@
+import { isNonEnglishMedium } from "../src/lib/qualificationFamilies";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getCourseOverview } from "../src/lib/courseOverview";
@@ -54,6 +55,7 @@ test("the broad first wave matches only real catalogue routes and valid assessme
   const { allSubjectsForLevel, examBoardsFor, resolveSubjectForLevel, slugify } = await import("../src/lib/subjects");
   for (const key of courseOverviewExplicitRoutes) {
     const [level, subject, board] = key.split("/") as [import("../src/lib/subjects").Level, string, string];
+    if (isNonEnglishMedium(level, subject)) continue;
     const name = resolveSubjectForLevel(level, subject);
     assert.ok(name && examBoardsFor(level, name).some(x => x.code === board), key);
     const variants = getCourseOverview(level, subject, board)!;

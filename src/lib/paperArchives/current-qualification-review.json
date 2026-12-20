@@ -2095,6 +2095,134 @@
           "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=14#module-162878"
         }
       ]
+    },
+    {
+      "level": "igcse",
+      "subject": "American History (US)",
+      "board": {
+        "code": "cambridge",
+        "name": "Cambridge"
+      },
+      "syllabusCode": "0409",
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-history-american-us-0409/",
+      "docs": [
+        {
+          "label": "Cambridge 0409 specification",
+          "url": "https://www.cambridgeinternational.org/Images/664594-2025-2027-syllabus.pdf"
+        }
+      ]
+    },
+    {
+      "level": "level-2",
+      "subject": "Functional Skills English",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "syllabusCode": "4748-02",
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/skills-for-work-and-life/english-mathematics-and-ict-skills/4748-functional-skills",
+      "docs": [
+        {
+          "label": "City & Guilds 4748-02 official qualification and assessment resources",
+          "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/skills-for-work-and-life/english-mathematics-and-ict-skills/4748-functional-skills"
+        }
+      ]
+    },
+    {
+      "level": "level-2",
+      "subject": "Functional Skills Mathematics",
+      "board": {
+        "code": "city-and-guilds",
+        "name": "City & Guilds"
+      },
+      "syllabusCode": "4748-04",
+      "source": "https://www.cityandguilds.com/qualifications-and-apprenticeships/skills-for-work-and-life/english-mathematics-and-ict-skills/4748-functional-skills",
+      "docs": [
+        {
+          "label": "City & Guilds 4748-04 specification",
+          "url": "https://www.cityandguilds.com/-/media/productdocuments/skills_for_work_and_life/english_mathematics_and_ict_skills/4748/centre_documents/qualification-handbooks/4748-04-qualification-handbook-level-1-and-2-mathematics-v1%2C-d-%2C3-pdf.pdf"
+        }
+      ]
+    },
+    {
+      "level": "level-2",
+      "subject": "Functional Skills English",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "syllabusCode": "603/5054/4",
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-2-functional-skills-qualification-in-english-187",
+      "docs": [
+        {
+          "label": "NCFE 603/5054/4 official qualification and assessment resources",
+          "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-2-functional-skills-qualification-in-english-187"
+        }
+      ]
+    },
+    {
+      "level": "level-2",
+      "subject": "Functional Skills Mathematics",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE"
+      },
+      "syllabusCode": "603/5060/X",
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-2-functional-skills-qualification-in-mathematics-1609",
+      "docs": [
+        {
+          "label": "NCFE 603/5060/X official qualification and assessment resources",
+          "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-level-2-functional-skills-qualification-in-mathematics-1609"
+        }
+      ]
+    },
+    {
+      "level": "level-2",
+      "subject": "Functional Skills English",
+      "board": {
+        "code": "highfield",
+        "name": "Highfield"
+      },
+      "syllabusCode": "603/4997/9",
+      "source": "https://www.highfieldqualifications.com/products/qualifications/functional-skills/level-2-english",
+      "docs": [
+        {
+          "label": "Highfield 603/4997/9 official qualification and assessment resources",
+          "url": "https://www.highfieldqualifications.com/products/qualifications/functional-skills/level-2-english"
+        }
+      ]
+    },
+    {
+      "level": "level-2",
+      "subject": "Functional Skills Mathematics",
+      "board": {
+        "code": "highfield",
+        "name": "Highfield"
+      },
+      "syllabusCode": "603/4992/X",
+      "source": "https://www.highfieldqualifications.com/products/qualifications/functional-skills/level-2-mathematics",
+      "docs": [
+        {
+          "label": "Highfield 603/4992/X official qualification and assessment resources",
+          "url": "https://www.highfieldqualifications.com/products/qualifications/functional-skills/level-2-mathematics"
+        }
+      ]
+    },
+    {
+      "level": "level-2",
+      "subject": "Working with Children in Early Years and Primary Settings",
+      "board": {
+        "code": "ncfe",
+        "name": "NCFE CACHE"
+      },
+      "syllabusCode": "603/5937/7",
+      "source": "https://www.ncfe.org.uk/qualification-search/qualification-detail/ncfe-cache-level-2-certificate-in-working-with-children-in-early-years-and-prima-1157",
+      "docs": [
+        {
+          "label": "NCFE CACHE 603/5937/7 specification",
+          "url": "https://www.ncfe.org.uk/media/il3bkrzj/603-5937-7-qualification-specification-version-1-3.pdf"
+        }
+      ]
     }
   ],
   "retired": [
@@ -2796,6 +2924,33 @@
           "url": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4107&section=5"
         }
       ]
+    },
+    "igcse/design-and-technology/cambridge": {
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-design-and-technology-9-1-0979/",
+      "docs": [
+        {
+          "label": "Cambridge (9–1) Design and Technology (0979) — 2027 syllabus",
+          "url": "https://www.cambridgeinternational.org/Images/721373-2027-syllabus.pdf"
+        }
+      ]
+    },
+    "igcse/music/cambridge": {
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-music-9-1-0978/",
+      "docs": [
+        {
+          "label": "Cambridge (9–1) Music (0978) — 2026–2028 syllabus",
+          "url": "https://www.cambridgeinternational.org/Images/694054-2026-2028-syllabus.pdf"
+        }
+      ]
+    },
+    "igcse/physical-education/cambridge": {
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physical-education-0995/",
+      "docs": [
+        {
+          "label": "Cambridge (9–1) Physical Education (0995) — 2027–2028 syllabus",
+          "url": "https://www.cambridgeinternational.org/Images/721394-2027-2028-syllabus.pdf"
+        }
+      ]
     }
   },
   "notes": {
@@ -3094,6 +3249,10 @@
     "o-level/telugu/cambridge": {
       "text": "This Cambridge syllabus (3214) is available to eligible centres in Mauritius. Open the Cambridge syllabus page, then select the syllabus for your exam year.",
       "source": "https://learning.cambridgeinternational.org/classroom/course/view.php?id=4091&section=14#module-162878"
+    },
+    "igcse/american-history-us/cambridge": {
+      "text": "Outgoing Cambridge IGCSE (0409). Final assessment in June 2027; not a new-intake route.",
+      "source": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-history-american-us-0409/"
     }
   }
 }

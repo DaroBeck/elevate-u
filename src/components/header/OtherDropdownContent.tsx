@@ -3,6 +3,7 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { appliedFamily } from "@/lib/qualificationFamilies";
 import { otherDropdown } from "@/lib/navigation";
 import {
   level2MenuSubjects,
@@ -17,8 +18,8 @@ import { useNavDropdownClose } from "./NavDropdown";
 // — each is just a couple of fixed board-baked entries — so they expand
 // into a small side flyout instead of navigating directly.
 const expandableItems: Record<string, BoardBakedSubject[]> = {
-  "/level-2": level2MenuSubjects,
-  "/level-3": level3MenuSubjects,
+  "/level-2": level2MenuSubjects.filter(item => !appliedFamily(item.subject)),
+  "/level-3": level3MenuSubjects.filter(item => !appliedFamily(item.subject)),
 };
 
 export function OtherDropdownContent() {

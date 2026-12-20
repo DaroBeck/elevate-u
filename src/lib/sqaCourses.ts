@@ -68,7 +68,6 @@ export const sqaCourseCategories: { name: string; courses: SqaCourse[] }[] = [
       { name: "ESOL", levels: [N5, H] },
       { name: "French", levels: [N5, H, AH] },
       { name: "Gaelic (Learners)", levels: [N5, H, AH] },
-      { name: "Gàidhlig", levels: [N5, H, AH] },
       { name: "German", levels: [N5, H, AH] },
       { name: "Italian", levels: [N5, H, AH] },
       { name: "Latin", levels: [N5, H, AH] },

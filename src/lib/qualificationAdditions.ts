@@ -1,6 +1,8 @@
 import { aeaMathematicsQualification } from "./aeaMathematics";
 import { currentQualificationAdditions } from "./currentQualifications";
 import data from "./paperArchives/qualification-catalog-additions.json";
+import btecCurrentSuites from "./paperArchives/btec-current-suites.json";
+import btecContinuingNationals from "./paperArchives/btec-continuing-nationals.json";
 
 type AddedQualification = {
   level: string;
@@ -9,6 +11,8 @@ type AddedQualification = {
   docs: { label: string; url: string }[];
   source: string;
   syllabusCode?: string;
+  format?: string;
+  note?: string;
 };
 
-export const addedQualifications: ReadonlyArray<AddedQualification> = [...currentQualificationAdditions, ...data, aeaMathematicsQualification];
+export const addedQualifications: ReadonlyArray<AddedQualification> = [...currentQualificationAdditions, ...btecCurrentSuites, ...btecContinuingNationals, ...data, aeaMathematicsQualification];

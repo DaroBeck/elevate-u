@@ -1,3 +1,4 @@
+import { appliedFamily } from "@/lib/qualificationFamilies";
 import { OcrFsmqArchiveLinks } from "@/components/subjects/OcrFsmqArchiveLinks";
 import { ocrAdditionalMaths } from "@/lib/paperArchives/ocrFsmqRoutes";
 import { fsmqFullCourseKey, getPublishedFsmqCourse } from "@/lib/fsmqFullCoursePreview";
@@ -206,7 +207,7 @@ export default async function SubjectBoardPage({
 
   const chips: SpecChip[] = [
     ...specChips.map((chip) => ({ ...chip, kind: "link" as const })),
-    { label: "Course Overview", kind: "content" },
+    ...(getCourseOverview(level, subject, board)?.length ? [{ label: "Course Overview", kind: "content" as const }] : []),
     { label: "Grade Boundaries", href: gradeBoundariesHref, kind: "link" },
     // Branded ElevateU sheets that open straight as PDFs.
     ...(formulaSheetFor(level, subject) ? [{ label: "Formula Sheet", href: `${studySubject.path}/sheets/formula-sheet.pdf`, kind: "link" as const }] : []),
@@ -215,6 +216,7 @@ export default async function SubjectBoardPage({
   const cardStyle = "flex flex-col rounded-2xl border p-5";
   const qualificationNote = getQualificationNote(level, subject, board);
   const courseVariants = getCourseOverview(level, subject, board);
+  const family = appliedFamily(subjectName);
   // The exact archive keeps AS and A Level, and board-specific resources, separate.
   const hasFrequency = hasIndexedQuestions(level, subject, board) || getQuestionBankPilot(level, subject, board).length > 0 || getRolloutQuestionRefs(level, subject, board).length > 0;
   const nextSitting = nextOfficialSitting(studySubject.path);
@@ -226,7 +228,7 @@ export default async function SubjectBoardPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
-      <SubjectPageHeading levelHref={`/${level}`} levelLabel={levelLabel} courseHref={studySubject.path}
+      <SubjectPageHeading levelHref={family ? `/${family}` : `/${level}`} levelLabel={family === "t-levels" ? "T Levels" : family === "btecs" ? "BTECs" : levelLabel} courseHref={studySubject.path}
         courseName={subjectName} title={heading}
         context={<Suspense fallback={null}><CourseContext coursePath={studySubject.path} specs={setupSpecs} /></Suspense>}>
         <ExamBoardSwitcher level={level} subject={subject} board={board} />
@@ -242,6 +244,9 @@ export default async function SubjectBoardPage({
         </p>
       )}
 
+      {!courseVariants?.length && specChips.length > 0 && (
+        <p className="mt-4 text-sm text-secondary">The official qualification documents are below. An ElevateU course overview has not been added yet.</p>
+      )}
       <section className="mt-10" aria-labelledby="content-structure-heading">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="content-structure-heading" className="text-lg font-bold text-foreground">Specification and assessment</h2>

@@ -1,3 +1,4 @@
+import { appliedFamily } from "@/lib/qualificationFamilies";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { officialIbSubjectList } from "@/lib/ibLanguageRoutes";
 import type { Metadata } from "next";
@@ -212,7 +213,7 @@ export default async function LevelPage({
   // dropdowns), not a real subject — it shouldn't appear as a pickable
   // option in the full subject list.
   const subjects = allSubjectsForLevel(level).filter(
-    (subject) => subject !== OTHER_SUBJECTS_LABEL,
+    (subject) => subject !== OTHER_SUBJECTS_LABEL && !appliedFamily(subject),
   );
 
   return (
@@ -228,6 +229,12 @@ export default async function LevelPage({
         ) : "Choose a subject, then pick your exam board to see notes and past papers."}
       </p>
 
+      {(level === "level-2" || level === "level-3") && (
+        <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-accent">
+          {level === "level-3" && <Link href="/t-levels" className="hover:underline">Browse T Levels</Link>}
+          <Link href="/btecs" className="hover:underline">Browse BTECs</Link>
+        </div>
+      )}
       <div className="mt-8">
         <SubjectBoardSelector
           level={level}

@@ -51,6 +51,8 @@ export const headerLevelMenus: HeaderLevelMenu[] = [
 export const otherDropdown: NavItem[] = [
   { label: "Level 2", href: "/level-2" },
   { label: "Level 3", href: "/level-3" },
+  { label: "T Levels", href: "/t-levels" },
+  { label: "BTECs", href: "/btecs" },
   { label: "Archive", href: qualificationArchivePath },
   { label: "University Advice", href: "/university-advice", locked: true },
   { label: "Admissions", href: "/admissions-test", locked: true },

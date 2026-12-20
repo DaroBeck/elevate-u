@@ -1,14 +1,9 @@
 const prefix = "Qualification suggestion: ";
 const separator = "\n\nReason: ";
 
-export function isExcludedQualification(value: string): boolean {
-  return /\bb[\s.-]*t[\s.-]*e[\s.-]*c(?:s)?\b|\bbusiness\s+and\s+technology\s+education\s+council\b/i
-    .test(value.normalize("NFKC"));
-}
-
 function valid(qualification: string, rationale: string) {
   return qualification.length >= 2 && qualification.length <= 120 &&
-    rationale.length >= 3 && rationale.length <= 500 && !isExcludedQualification(qualification);
+    rationale.length >= 3 && rationale.length <= 500;
 }
 
 /** Only the course and the reason are collected; catalogue changes are never automatic. */

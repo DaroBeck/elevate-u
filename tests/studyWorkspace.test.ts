@@ -30,7 +30,7 @@ test("practised mistakes return to the queue, without marking snoozed mistakes a
   assert.equal(mistakeIsDue(r, 50), false);
   assert.equal(mistakeIsDue(r, 50 + 3 * DAY), true);
 });
-test("Pearson BTEC routes are removed without losing other awards or boards", () => {
+test("BTEC-specific routes do not absorb other awards or boards", () => {
   assert.equal(resolveSubjectForLevel("level-2", "animal-care"), undefined);
   assert.ok(!examBoardsFor("level-3", "Applied Science").some(b => b.code === "edexcel"));
   assert.ok(examBoardsFor("level-3", "Applied Science").some(b => b.code === "ocr"));

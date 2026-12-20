@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { prioritiseQualificationSuggestions } from "../src/lib/qualificationPriority";
-import { isExcludedQualification, parseQualificationSuggestion, qualificationSuggestionMessage } from "../src/lib/qualificationSuggestion";
+import { parseQualificationSuggestion, qualificationSuggestionMessage } from "../src/lib/qualificationSuggestion";
 
 function row(id: string, day:number, qualification: string, reason: string) {
   return { id, name: null, email: null, message: `Qualification suggestion: ${qualification}\n\nReason: ${reason}`,
@@ -20,10 +20,8 @@ test("rank real request text rather than repeat submissions; keep exam boards se
   assert.deepEqual(prioritiseQualificationSuggestions(rows),prioritiseQualificationSuggestions([...rows].reverse()));
 });
 
-test("ignore generic notes, malformed records, contact-bearing feedback and BTECs",()=>{
+test("ignore generic notes, malformed records, contact-bearing feedback",()=>{
   const rows = [
-    row("bad",5,"Pearson BTEC Sport","Reason text"),
-    row("bad2",5,"B.T.E.C. Digital Media","Reason text"),
     {...row("bad3",5,"SQA Higher Chemistry","Reason text"),message:"General feedback"},
     {...row("bad4",5,"SQA Higher Chemistry","Reason text"),name:"General commenter"},
     {...row("bad5",5,"SQA Higher Chemistry","Reason text"),email:"fixture@example.invalid"},
@@ -37,12 +35,11 @@ test("ignore generic notes, malformed records, contact-bearing feedback and BTEC
   assert.doesNotMatch(JSON.stringify(result),/example\.invalid|Reason text/);
 });
 
-test("BTECs are out of scope before a suggestion is written",()=>{
+test("BTEC suggestions are accepted alongside other qualifications",()=>{
   const form=new FormData();
   form.set("qualification","Pearson BTEC Science");
   form.set("rationale","It would be useful.");
-  assert.equal(qualificationSuggestionMessage(form),undefined);
-  assert.ok(isExcludedQualification("Business and Technology Education Council Sports"));
+  assert.deepEqual(parseQualificationSuggestion(qualificationSuggestionMessage(form)!),{qualification:"Pearson BTEC Science",rationale:"It would be useful."});
   form.set("qualification","WJEC Level 3 Criminology");
   assert.deepEqual(parseQualificationSuggestion(qualificationSuggestionMessage(form)!),{qualification:"WJEC Level 3 Criminology",rationale:"It would be useful."});
 });

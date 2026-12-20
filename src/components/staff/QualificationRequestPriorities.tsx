@@ -13,7 +13,7 @@ export function QualificationRequestPriorities({ submissions }: {
       Ranked by distinct reasons people submitted, with newer requests first when tied. Repeat text is counted once.
       These are anonymous submissions, not verified student or vote counts.
     </p>
-    <p className="mt-1 text-sm text-secondary">Check the exam board, level and whether the course is already offered before deciding what to add. BTECs are out of scope. Nothing is added automatically.</p>
+    <p className="mt-1 text-sm text-secondary">Check the exam board, level and whether the course is already offered before deciding what to add. Nothing is added automatically.</p>
     {groups.length === 0 ? <p className="mt-4 text-sm text-secondary">No eligible qualification requests yet.</p> :
       <ol className="mt-3 divide-y divide-[var(--surface-border)]">
         {groups.slice(0, topCount).map(group => <li key={group.exampleId} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">

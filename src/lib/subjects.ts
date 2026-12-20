@@ -1,3 +1,4 @@
+import { isNonEnglishMedium } from "./qualificationFamilies";
 import { isRetiredQualification } from "./currentQualifications";
 import { addedQualifications } from "./qualificationAdditions";
 import { findIbNamedLanguage, ibNamedLanguageGroups } from "./ibLanguageRoutes";
@@ -820,6 +821,7 @@ const curatedBoardSubjects: Partial<Record<string, Set<string>>> = {
 export function examBoardsFor(level: Level, subjectName: string): ExamBoard[] {
   // IB uses SL/HL (or "core") in the board slot, chosen per subject.
   const slug = slugify(subjectName);
+  if (isNonEnglishMedium(level, slug)) return [];
   const active = (board: ExamBoard) => !isRetiredQualification(level, slug, board.code);
   if (level === "ib") return ibLevelsFor(subjectName).filter(active);
 
@@ -1621,6 +1623,7 @@ export function resolveSubjectForLevel(
   level: Level,
   slug: string,
 ): string | undefined {
+  if (isNonEnglishMedium(level, slug)) return undefined;
   if (slug === slugify(OTHER_SUBJECTS_LABEL)) return OTHER_SUBJECTS_LABEL;
   if (level === "ib") {
     const language = findIbNamedLanguage(slug);
