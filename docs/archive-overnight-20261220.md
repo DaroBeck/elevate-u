@@ -11,3 +11,11 @@ Hosted 17 unaltered [National Library of Scotland Scottish School Exam Papers](h
 ## AQA GCSE French, German and Spanish (legacy 8658, 8668, 8698)
 
 Added 79 individual official AQA PDFs across the June 2022 and June 2023 sittings: 55 modified question-paper PDFs in their applicable print formats, plus 12 mark schemes and 12 examiner reports for Foundation/Higher Speaking. The 12 Speaking entries intentionally have no question-paper link. The URLs are public links to AQA, not hosted copies. Original covers and sittings were checked against the named qualification and the existing exact archive. French/German 2023 speaking reports have a header discrepancy but the printed Speaking component codes and the corresponding official mark scheme identify the correct component.
+
+## Pearson withdrawn GCSE Business pathways
+
+Added 43 direct publisher PDF links on the two distinct archived pathways: 15 question papers, 15 mark schemes and 13 examiner reports. Business Communications uses code 5BS04; Business Studies and Economics uses 5BS05. Not added to the ordinary Business Studies route. No files rehosted.
+
+## Cambridge Pre-U June 2012 and Art & Design
+
+Added 20 links over eight withdrawn subject pages: 16 question papers, two candidate inserts, an official Art & Design specimen/mark scheme booklet and the official syllabus-transition document. Inspected original exam cover images and checked component/sitting/type and document text for mirror branding. Only unmarked mirror copies linked; official Cambridge used when available. Excluded publicly mirrored teacher instructions marked confidential and the many watermarked files. The Art & Design project paper serving six former syllabus codes is a single byte-identical file, counted once and separately labeled from qualification 9837; [Cambridge confirms the transition](https://www.cambridgeinternational.org/images/164736-syllabus-changes-2014-including-cambridge-pre-u-.pdf#page=131). Code 1348 belongs to Further Mathematics Short Course, not the principal-subject route.

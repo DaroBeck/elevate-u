@@ -1,3 +1,5 @@
+import preUJune2012 from "./paperArchives/addons/verified-cambridge-pre-u-2012-20261220.json";
+import withdrawnPearsonBusiness from "./paperArchives/addons/verified-pearson-withdrawn-business-20261220.json";
 import apRetiredDocumentLinks from "./paperArchives/addons/ap-retired-document-links.json";
 import scottishStandardGradeBackfill from "./paperArchives/addons/scottish-standard-grade-backfill.json";
 import ukWithdrawnSpecimens from "./paperArchives/addons/verified-uk-withdrawn-specimens-20261219.json";
@@ -82,6 +84,8 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : []),
     ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(newlyVerifiedPublisherResources[key] ?? []),
+    ...((preUJune2012 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((withdrawnPearsonBusiness as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(scottishStandardGradeAdditions[key] ?? []),
     ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacyFollowup as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
