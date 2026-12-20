@@ -19,6 +19,12 @@ test("superseded Higher and Advanced Higher materials stay separate, and only ac
       for (const resource of resources) {
         assert.ok(!refs.has(resource.href), resource.href);
         refs.add(resource.href);
+        if (resource.label.startsWith("SQA course arrangements")) {
+          assert.match(resource.href, /^https:\/\/www\.sqa\.org\.uk\/files\/nq\/.+\.pdf$/i);
+          assert.equal(isExamMaterial(resource), false);
+          assert.equal(isArchiveQuestionPaper(resource), false);
+          continue;
+        }
         assert.match(resource.href, /^https:\/\/(?:www\.)?freeexampapers\.com\/exam-papers\/SQA\/.+\.pdf$/i);
         assert.match(resource.label, /^20(?:0\d|1[0-3]) · (?:Question paper|Marking instructions|Examiner report|Paper insert)/);
         assert.equal(isExamMaterial(resource), true);

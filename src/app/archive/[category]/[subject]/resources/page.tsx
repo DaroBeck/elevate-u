@@ -61,7 +61,7 @@ export default async function ArchivedSubjectResourcesPage({ params }: Props) {
       <Link href={archiveCategoryPath(group.id)} className="inline-flex min-h-11 items-center text-accent underline">{group.title}</Link>
     </nav>
     <header className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-5 sm:p-7">
-      <p className="text-sm font-semibold text-secondary">{group.classification === "superseded-specification" ? "Legacy specification" : "Withdrawn"} · {group.scope}{code ? ` · ${code}` : ""}</p>
+      <p className="text-sm font-semibold text-secondary">{group.classification === "superseded-specification" ? "Legacy specification" : group.classification === "closed-to-new-enrolments" ? "Closed to new enrolments" : "Withdrawn"} · {group.scope}{code ? ` · ${code}` : ""}</p>
       <h1 className="brand-underline mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Resources</h1>
       <p className="mt-3 text-xl font-semibold">{record.title}</p>
       {(record.date || record.detail) && <p className="mt-2 max-w-2xl text-sm text-secondary">{[record.date, record.detail].filter(Boolean).join(" · ")}</p>}

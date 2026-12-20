@@ -1,3 +1,4 @@
+import tLevelLegacyArchive from "./paperArchives/addons/t-levels-legacy-archive-20261220.json";
 import cambridgeArchiveDec20 from "./paperArchives/addons/verified-cambridge-withdrawn-0610-20261220.json";
 import cambridgeDomesticLegacy from "./paperArchives/addons/verified-cambridge-domestic-historical-20261220.json";
 import wjecArchiveDec20 from "./paperArchives/addons/verified-wjec-legacy-0410-20261220.json";
@@ -60,6 +61,7 @@ export const archiveResourceCollections: readonly WithdrawalCollection[] = [
   ...(btecLegacyCollections as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
   ...scottishLegacyHigherPapers,
+  ...(tLevelLegacyArchive as readonly WithdrawalCollection[]),
 ];
 
 const index = new Map(archiveResourceCollections.map(group => [

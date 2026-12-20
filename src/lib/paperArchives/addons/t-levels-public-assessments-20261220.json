@@ -1,0 +1,2947 @@
+{
+  "level-3/t-level-animal-care-and-management/city-and-guilds": {
+    "source": {
+      "label": "City & Guilds official qualification and assessment materials",
+      "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/land-based-services/agriculture/8717-t-level-agriculture-environmental-and-animal-care#tab=documents"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 2 – Animal Management and Science",
+        "title": "Core Paper 2 – Animal Management and Science",
+        "code": "8717-041",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/paper-2---8717-041/2026_summer/8717-041-paper_2_summer_2026-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/paper-2---8717-041/2026_summer/8717-041_paper_2_mark_scheme_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 2 – Animal Management and Behaviour",
+        "title": "Core Paper 2 – Animal Management and Behaviour",
+        "code": "8717-040",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/2026_summer/8717-040_paper_2_summer_2026_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/2026_summer/8717-040_paper_2_summer_2026_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8717-030",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/common-paper-1---8717-030/2026_summer/8717-030_paper_1_summer_2026_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/common-paper-1---8717-030/2026_summer/8717-030_paper_1_summer_2026_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "8717-411",
+        "title": "8717-411",
+        "code": "8717-411",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/2026_summer/8717-411_animal_science_knowledge_test_mark_scheme_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 2 – Animal Management and Science",
+        "title": "Core Paper 2 – Animal Management and Science",
+        "code": "8717-041",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/paper-2---8717-041/2025-summer/8717-041_paper_2_summer_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/paper-2---8717-041/2025-summer/8717-041_paper_2_summer_2025_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 2 – Animal Management and Behaviour",
+        "title": "Core Paper 2 – Animal Management and Behaviour",
+        "code": "8717-040",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/2025-summer/8717-040_paper_2_summer_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/2025-summer/8717-040_paper_2_summer_2025_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8717-030",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/common-paper-1---8717-030/2025-summer/8717-030_paper_1_summer_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/common-paper-1---8717-030/2025-summer/8717-030_paper_1_summer_2025_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 2 – Animal Management and Science",
+        "title": "Core Paper 2 – Animal Management and Science",
+        "code": "8717-041",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/paper-2---8717-041/2025-autumn/8717-041_animal_science_paper_2_autumn_2025_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/paper-2---8717-041/2025-autumn/8717-041-paper-2-mark-scheme-autumn-2025-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 2 – Animal Management and Behaviour",
+        "title": "Core Paper 2 – Animal Management and Behaviour",
+        "code": "8717-040",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/2025-autumn/8717-040_paper_2_autumn_2025_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/2025-autumn/8717-040_paper_2_autumn_2025_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8717-030",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/common-paper-1---8717-030/2025-autumn/8717-030_paper_1_autumn_2025_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/common-paper-1---8717-030/2025-autumn/8717-030_paper_1_autumn_2025_past_paper_v1-0-pdf.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "8717-030 Paper 1 Summer 2025 past paper size 18 font",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/common-paper-1---8717-030/2025-summer/8717-030-paper-1-summer-2025-past-paper-size-18-font-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-040 Paper 2 Summer 2025 past paper size 18 font",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/2025-summer/8717-040-paper-2-summer-2025-past-paper-size-18-font-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-040 Paper 2 Summer 2025 past paper size 36 font",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/2025-summer/8717-040-paper-2-summer-2025-past-paper-size-36-font-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-042 ACM ESP Marking Grid Autumn 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/employer-set-project---8717-042/2025-autumn/8717-042_acm_esp_marking_grid_autumn_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-042 ACM ESP Marking Grid Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/employer-set-project---8717-042/2026_summer/8717-042_acm_esp_marking_grid_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-042 ACM ESP Marking Grid Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/employer-set-project---8717-042/2026_summer/8717-042_acm_esp_marking_grid_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-042 ESP Marking Grid Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/employer-set-project---8717-042/2025-summer/8717-042_esp_marking_grid_summer_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-042 ESP Marking Grid Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/employer-set-project---8717-042/2025-summer/8717-042_esp_marking_grid_summer_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-042 ESP Materials Autumn 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/employer-set-project---8717-042/2025-autumn/8717-042-esp-materials-autumn-2025-v1-0-zip-zip.zip"
+      },
+      {
+        "label": "8717-042 ESP Materials Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/employer-set-project---8717-042/2026_summer/8717-042_esp_materials_summer_2026_v1-0-zip.zip"
+      },
+      {
+        "label": "8717-35 Core Report Autumn 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/core-reports/8717-35_core_report_autumn_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-35 Core Report Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/core-reports/8717-35_core_report_summer_-2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-35 Core Report Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/core-reports/8717-35_core_report_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-36 Core Report Autumn 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/core-reports/8717-36-core-report-autumn--2025-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-36 Core Report Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/core-reports/8717-36_core_report_summer_-2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-36 Core Report Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/core-reports/8717-36_core_report_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-407 AMB Synoptic Assignment Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/2026_summer/8717-407_amb_synoptic_assignment_summer_2026_v1-0-zip.zip"
+      },
+      {
+        "label": "8717-407 Animal Management Behaviour CSM Candidate Evidence",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/centre-standardisation-materials/8717-407_animal_management_behaviour_csm_candidate_evidence_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-408 AMB Research Project Marking Grid Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/2026_summer/8717-408_amb_research_project_marking_grid_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-410 Animal Science Research Project Marking Grid Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/2026_summer/8717-410_animal_science_research_project_marking_grid_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-47 Occupational Specialism Report Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/2026_summer/8717-47_occupational_specialism_report_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8717-48 Occupational Specialism Report Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/2026_summer/8717-48_occupational_specialism_report_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "label": "ACM Animal Management and Animal Science Core Pathway Employer Set Project Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/employer-set-project---8717-042/sample-assessment/acm_animal_management_and_animal_science_core_pathway_employer_set_project_sample_assessor_pack_v2-1-pdf.pdf"
+      },
+      {
+        "label": "ACM Animal Management and Animal Science Core Pathway Employer Set Project Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/employer-set-project---8717-042/sample-assessment/acm_animal_management_and_animal_science_core_pathway_employer_set_project_sample_assessor_pack_v2-2-pdf.pdf"
+      },
+      {
+        "label": "ACM Animal Management and Animal Science Core Pathway Employer Set Project Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/employer-set-project---8717-042/sample-assessment/acm_animal_management_and_animal_science_core_pathway_employer_set_project_sample_candidate_pack_v2-0-pdf.pdf"
+      },
+      {
+        "label": "ACM Animal Management and Animal Science Core Pathway Employer Set Project Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/employer-set-project---8717-042/sample-assessment/acm_animal_management_and_animal_science_core_pathway_employer_set_project_sample_candidate_pack_v2-0-pdf.pdf"
+      },
+      {
+        "label": "ACM Animal Management and Animal Science Core Pathway Employer Set Project Sample Marking Grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/employer-set-project---8717-042/sample-assessment/acm_animal_management_and_animal_science_core_pathway_employer_set_project_sample_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "ACM Animal Management and Animal Science Core Pathway Employer Set Project Sample Marking Grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/employer-set-project---8717-042/sample-assessment/acm_animal_management_and_animal_science_core_pathway_employer_set_project_sample_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "AEAC Common Core Exam Paper",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/common-paper-1---8717-030/sample-assessment/aeac_common_core_exam_paper_v2-1-pdf.pdf"
+      },
+      {
+        "label": "AEAC Common Core Exam Paper A Mark Scheme Sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/common-paper-1---8717-030/sample-assessment/aeac_common_core_exam_paper_a_mark_scheme_sample_v2-1-pdf.pdf"
+      },
+      {
+        "label": "AM Core Pathway Exam Paper 2 Mark Scheme sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/sample-assessment/am_core_pathway_exam_paper_2_mark_scheme_sample_v1-0-pdf.pdf"
+      },
+      {
+        "label": "AM Core Pathway Exam Paper 2 Sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/paper-2---8717-040/sample-assessment/am_core_pathway_exam_paper_2_sample_v1-1-pdf.pdf"
+      },
+      {
+        "label": "AMB Animal Management Behaviour Research Project Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/sample-assessment/amb-animal-management-behaviour-research-project-sample-assessor-pack-v2-1-pdf.pdf"
+      },
+      {
+        "label": "AMB Animal Management Behaviour Research Project Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/sample-assessment/amb-animal-management-behaviour-research-project-sample-candidate-pack-v2-0-pdf.pdf"
+      },
+      {
+        "label": "AMB Animal Management Behaviour Research Project Sample Marking Grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/sample-assessment/amb_animal_management_behaviour_research_project_sample_marking_grid_v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "AMB Animal Management Behaviour Synoptic Assignment Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/sample-assessment/amb-animal-management-behaviour-synoptic-assignment-sample-assessor-pack-v2-2-pdf.pdf"
+      },
+      {
+        "label": "AMB Animal Management Behaviour Synoptic Assignment Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/sample-assessment/amb-animal-management-behaviour-synoptic-assignment-sample-candidate-pack-v2-0-pdf.pdf"
+      },
+      {
+        "label": "AMB GSEM Synoptic assignment Distinction",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/guide-standard-exemplification-materials-sample/amb-gsem-synoptic-assignment-distinction-v1-1-pdf.pdf"
+      },
+      {
+        "label": "AMB GSEM Synoptic assignment TC",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-behaviour/occupational-specialism---8717-47/guide-standard-exemplification-materials-sample/amb_gsem_synoptic_assignment_tc-v1-0-pdf.pdf"
+      },
+      {
+        "label": "AMS Animal Management Science Research Project Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/sample-assessment/ams-animal-management-science-research-project-sample-assessor-pack-v2-1-pdf.pdf"
+      },
+      {
+        "label": "AMS Animal Management Science Research Project Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/sample-assessment/ams-animal-management-science-research-project-sample-candidate-pack-v2-0-pdf.pdf"
+      },
+      {
+        "label": "AMS Animal Management Science Research Project Sample Marking Grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/sample-assessment/ams-animal-management-science-research-project-sample-marking-grid-v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "AMS Animal Management Science Synoptic Assignment Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/sample-assessment/ams-animal-management-science-synoptic-assignment-sample-assessor-pack-v2-2-pdf.pdf"
+      },
+      {
+        "label": "AMS Animal Management Science Synoptic Assignment Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/sample-assessment/ams-animal-management-science-synoptic-assignment-sample-candidate-pack-v2-0-pdf.pdf"
+      },
+      {
+        "label": "AMS GSEM Synoptic assignment Distinction",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/guide-standard-exemplification-materials-sample/ams-gsem-synoptic-assignment-distinction-v1-1-pdf.pdf"
+      },
+      {
+        "label": "AMS GSEM Synoptic assignment TC",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/guide-standard-exemplification-materials-sample/ams_gsem_synoptic_assignment_tc-v1-0-pdf.pdf"
+      },
+      {
+        "label": "AMS Science Knowledge Test Mark Scheme Sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/sample-assessment/ams-science-knowledge-test-mark-scheme-sample-v1-2-pdf.pdf"
+      },
+      {
+        "label": "AMS Science Knowledge Test Sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/occupational-specialism---8717-48/sample-assessment/ams_science_knowledge_test_sample_v1-2-pdf.pdf"
+      },
+      {
+        "label": "AS Core Pathway Exam Paper 2 Mark Scheme Sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/paper-2---8717-041/sample-assessment/as_core_pathway_exam_paper_2_mark_scheme_sample_v1-0-pdf.pdf"
+      },
+      {
+        "label": "AS Core Pathway Exam Paper 2 Sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/land_based_services/agriculture/8717/assessment-materials/animal-management-and-science/paper-2---8717-041/sample-assessment/as_core_pathway_exam_paper_2_sample_v1-1-pdf.pdf"
+      }
+    ]
+  },
+  "level-3/t-level-design-and-development-for-engineering-and-manufacturing/city-and-guilds": {
+    "source": {
+      "label": "City & Guilds official qualification and assessment materials",
+      "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/engineering/mechanical/8714-t-level-technical-qualification-in-design-and-development-for-engineering-and-manufacturing"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-032-paper-2/8730-032-paper-2-summer-2026-past-paper-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-paper-1-summer-2026-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-paper-1-summer-2026-past-paper-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-032_paper_2/8730-032_paper_2_summer_2025_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-032_paper_2/8730-032_paper_2_summer_2025_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_paper_1_summer_2025_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_paper_1_summer_2025_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2025_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2025_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-032-paper-2/8730-032_paper_2_summer_2024_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-032-paper-2/8730-032_paper_2_summer_2024_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-paper-1-summer-2024-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-paper-1-summer-2024-past-paper-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2024_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2024_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2024_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2024_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-032-paper-2/8730-032_paper_2_summer_2023_past_paper_v1,-d-,pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-032-paper-2/8730-032-paper-2-summer-2023-mark-scheme-v1,-d-,pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-031-paper-1/8730-031-paper-1-summer-2023-past-paper-v1-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-031-paper-1/8730-031_paper_1_summer_2023_mark_scheme_v1,-d-,pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2023_past_paper_v1-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2023_mark_scheme_v1-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2023_past_paper_v1-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2023_mark_scheme_v1-pdf.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "8714-321 DD Mechanical Occupational Specialism Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-31-mechanical-engineering/2025-summer/8714-321_dd_mechanical_occupational_specialism_report_-_summer_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8714-321 DD Mechanical Occupational Specialism Report Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-31-mechanical-engineering/2026-summer/8714-321_dd_mechanical_occupational_specialism_report_summer_2026_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8714-321 Mechanical T Level Candidate evidence",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-31-mechanical-engineering/centre-standardisation-materials/8714-321_mechanical_t_level_candidate-evidence-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8714-321 Occupational Specialism Report - Summer 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-31-mechanical-engineering/2024-summer/8714-321-occupational-specialism-report---summer-2024-pdf.pdf"
+      },
+      {
+        "label": "8714-322 DD Electrical and Electronic Engineering Occupational Specialism Report Summer 2026-v1-0",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-32-electrical-and-electronic-engineering/2026-summer/8714-322_dd_electrical_and_electronic_engineering_occupational_specialism_report_summer_2026-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8714-322 DD Electrical and Electronic Engineering OS Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-32-electrical-and-electronic-engineering/2025-summer/8714-322_dd_electrical_and_electronic_engineering_os_report_-_summer_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8714-322 Electrical and Electronic T Level Candidate evidence",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-32-electrical-and-electronic-engineering/centre-standardisation-materials/8714-322_electrical_and_electronic_t_level_candidate_evidence_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8714-322 Occupational Specialism Report - Summer 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-32-electrical-and-electronic-engineering/2024-summer/8714-322-occupational-specialism-report---summer-2024-pdf.pdf"
+      },
+      {
+        "label": "8714-323 Control and Instrumentation T Level Candidate evidence",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-33-control-and-instrumentation-engineering/centre-standardisation-materials/8714-323_control-and-instrumentation_t_level_candidate-evidence_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8714-323 DD Control and Instrumentation OS Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-33-control-and-instrumentation-engineering/2025-summer/8714-323_dd_control_and_instrumentation_os_report_-_summer_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8714-323 DD Control and Instrumentation OS Report Summer 2026 v1-0 298 KB 13 Aug 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-33-control-and-instrumentation-engineering/2026-summer/8714-323_dd_control_and_instrumentation_os_report_summer_2026_v1-0.pdf"
+      },
+      {
+        "label": "8730 EM T-Level Exam Guide",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/exam-guide-and-support/8730-em-t-level-exam-guide-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-035 DD ESP Autumn 2023 marking grid v1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-035_design_and_development_esp/8730-035_dd_esp_autumn_2023_marking_grid_v1-pdf.pdf"
+      },
+      {
+        "label": "8730-035 DD ESP Autumn 2023 materials v1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-035_design_and_development_esp/8730-035_dd_esp_autumn_2023_materials_v1-zip.zip"
+      },
+      {
+        "label": "8730-035 DD ESP Autumn 2024 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-035_design_and_development/8730-035_dd_esp_autumn_2024_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-035 DD ESP Autumn 2024 materials",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-035_design_and_development/8730-035_dd_esp_autumn_2024_materials_v1-0-zip.zip"
+      },
+      {
+        "label": "8730-035 DD ESP Autumn 2025 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-035_design_and_development/8730-035_dd_esp_autumn_2025_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-035 DD ESP Autumn 2025 materials",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-035_design_and_development/8730-035_dd_esp_autumn_2025_materials_v1-0-zip.zip"
+      },
+      {
+        "label": "8730-035 DD ESP Summer 2023 marking grid v1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-035-design-and-development-esp/8730-035-dd-esp-summer-2023-marking-grid-v1-pdf.pdf"
+      },
+      {
+        "label": "8730-035 DD ESP Summer 2023 materials v1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-035-design-and-development-esp/8730-035-dd-esp-summer-2023-materials-v1-zip.zip"
+      },
+      {
+        "label": "8730-035 DD ESP Summer 2025 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-035_design_and_development_esp/8730-035_dd_esp_summer_2025_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-035 DD ESP Summer 2025 materials",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-035_design_and_development_esp/8730-035_dd_esp_summer_2025_materials_v1-0-zip.zip"
+      },
+      {
+        "label": "8730-14 Core Report - Autumn 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730_core_reports/8730-14-core-report---autumn-2024-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-14 Core Report - Autumn 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730_core_reports/8730-14_core_report_-_autumn_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-14 Core Report - Summer 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-core-reports/8730-14-core-report---summer-2024-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-14 Core Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730_core_reports/8730-14-core-report---summer-2025-v1-2-pdf.pdf"
+      },
+      {
+        "label": "8730-14 Core Report - Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-core-reports/8730-14-core-report---summer-2026-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-14 Design and Development Core Report Autumn 2023 v1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730_core_reports/8730-14_design_and_development_core_report_autumn_2023_v1-pdf.pdf"
+      },
+      {
+        "label": "8730-14 Design and Development Core Report Summer 2023 v1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-core-reports/8730-14-design-and-development-core-report-summer-2023-v1-pdf.pdf"
+      },
+      {
+        "label": "8730035 DD ESP materials v1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-035-design-and-development-esp/8730035-dd-esp-materials-v1-zip.zip"
+      },
+      {
+        "label": "8730035 DD ESP Summer 2024 marking grid v10",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-035-design-and-development-esp/8730035-dd-esp-summer-2024-marking-grid-v10-pdf.pdf"
+      },
+      {
+        "label": "8730035 DD ESP Summer 2026 marking grid v10",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-035-design-and-development-esp/8730035-dd-esp-summer-2026-marking-grid-v10-pdf.pdf"
+      },
+      {
+        "label": "8730035 DD ESP Summer 2026 materials v10",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-035-design-and-development-esp/8730035-dd-esp-summer-2026-materials-v10-zip.zip"
+      },
+      {
+        "label": "DD Employer Set Project Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/sample-employer-set-project/design-and-development-for-engineering-and-manufacturing/dd-employer-set-project-sample-assessor-pack-v3-1-pdf.pdf"
+      },
+      {
+        "label": "DD Employer Set Project Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/sample-employer-set-project/design-and-development-for-engineering-and-manufacturing/dd-employer-set-project-sample-candidate-pack-v2-0-pdf.pdf"
+      },
+      {
+        "label": "DD Employer Set Project Sample Marking Grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/sample-employer-set-project/design-and-development-for-engineering-and-manufacturing/dd-employer-set-project-sample-marking-grid-v1-0-pdf.pdf"
+      },
+      {
+        "label": "DD Practical Assignment Control and Instrumentation Engineering Assessor Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-33-control-and-instrumentation-engineering/sample-assessments/dd-practical-assignment-control-and-instrumentation-engineering-assessor-pack-sample-v4-0-pdf.pdf"
+      },
+      {
+        "label": "DD Practical Assignment Control and Instrumentation Engineering Candidate Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-33-control-and-instrumentation-engineering/sample-assessments/dd-practical-assignment-control-and-instrumentation-engineering-candidate-pack-sample-v3-0-pdf.pdf"
+      },
+      {
+        "label": "DD Practical Assignment Electrical and Electronic Engineering Assessor Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-32-electrical-and-electronic-engineering/sample-assessments/dd-practical-assignment-electrical-and-electronic-engineering-assessor-pack-sample-v3-0-pdf.pdf"
+      },
+      {
+        "label": "DD Practical Assignment Electrical and Electronic Engineering Candidate Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-32-electrical-and-electronic-engineering/sample-assessments/dd-practical-assignment-electrical-and-electronic-engineering-candidate-pack-sample-v3-0-pdf.pdf"
+      },
+      {
+        "label": "DD Practical Assignment Mechanical Engineering Assessor Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-31-mechanical-engineering/sample-assessments/dd-practical-assignment-mechanical-engineering-assessor-pack-sample-v3-0-pdf.pdf"
+      },
+      {
+        "label": "DD Practical Assignment Mechanical Engineering Candidate Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-31-mechanical-engineering/sample-assessments/dd-practical-assignment-mechanical-engineering-candidate-pack-sample-v3-0-pdf.pdf"
+      },
+      {
+        "label": "DD Practical Assignment Structural Engineering Assessor Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-34-structural-engineering/sample-assessments/dd-practical-assignment-structural-engineering-assessor-pack-sample-v4-0-pdf.pdf"
+      },
+      {
+        "label": "DD Practical Assignment Structural Engineering Candidate Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8714/assessment-materials/8714-34-structural-engineering/sample-assessments/dd-practical-assignment-structural-engineering-candidate-pack-sample-v2-0-pdf.pdf"
+      },
+      {
+        "label": "DD T Level Technical Qualification Specification",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/centre-documents/design-and-development-for-engineering-and-manufacturing-8714/dd-t-level-technical-qualification-specification-v1,-d-,5-pdf.pdf"
+      },
+      {
+        "label": "E and M Core Exam Paper 1 Formulae Sheet Source Document",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/sample-core-exams/e-and-m-core-exam-paper-1-formulae-sheet-source-document-v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "E and M Core Exam Paper 1 SAM",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/sample-core-exams/e-and-m-core-exam-paper-1-sam-v1,-d-,1-pdf.pdf"
+      },
+      {
+        "label": "E and M Core Exam Paper 2",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/sample-core-exams/e-and-m-core-exam-paper-2-v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "E and M Core Mark Scheme 1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/sample-core-exams/e-and-m-core-mark-scheme-1-v1,-d-,1-pdf.pdf"
+      },
+      {
+        "label": "E and M Core Mark Scheme 2",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/sample-core-exams/e-and-m-core-mark-scheme-2-v1,-d-,0-pdf.pdf"
+      }
+    ]
+  },
+  "level-3/t-level-design-surveying-and-planning-for-construction/edexcel": {
+    "source": {
+      "label": "Pearson official qualification and assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/t-levels/design-surveying-and-planning.html"
+    },
+    "papers": [],
+    "collections": [
+      {
+        "label": "Building Services Design [AddSAM] - All Tasks",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/building-services-and-design-addsam-all-tasks.zip"
+      },
+      {
+        "label": "Building Services Design [SAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-os-bsd-sam.zip"
+      },
+      {
+        "label": "Building Services Design: Pass",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/t-level-exemplification-os-building-services-design-pass.pdf"
+      },
+      {
+        "label": "Civil Engineering [SAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-os-civil-sam.zip"
+      },
+      {
+        "label": "Construction T Level BTEC Transition Mapping Guide",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/Teaching-and-learning-materials/construction-t-level-btec-transition-mapping-guide.pdf"
+      },
+      {
+        "label": "Core Exams [SAMs]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/tlevel-design-surveying-and-planning-for-construction-gen2-core-papers-sam.zip"
+      },
+      {
+        "label": "Employer Set Project [SAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/tlevel-design-surveying-and-planning-for-construction-gen2-esp-sam.zip"
+      },
+      {
+        "label": "Project Delivery [AdSAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-os-pd-adsam.zip"
+      },
+      {
+        "label": "Project Delivery [SAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-os-pd-sam.zip"
+      },
+      {
+        "label": "Surveying and Design for Construction and the Built Environment [AddSAM] - All Tasks",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/surveying-os-addsam-all-tasks.zip"
+      },
+      {
+        "label": "Surveying and Design for Construction and the Built Environment [SAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/dsp-os-surv-sam.zip"
+      },
+      {
+        "label": "T Level Design Surveying and Planning for Construction Gen2 Specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2025/specification-and-sample-assessments/tlevel-design-surveying-and-planning-for-construction-gen2.pdf"
+      },
+      {
+        "label": "T Level Technical Qualification in Construction - Occupational Specialism: Grade Descriptors",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/tlevel-construction-os-gd.pdf"
+      }
+    ]
+  },
+  "level-3/t-level-design-surveying-and-planning-for-construction-legacy-cohort/edexcel": {
+    "source": {
+      "label": "Pearson official qualification and assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/t-levels/design-surveying-and-planning.html"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19530",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/core-paper-2-examiner-report-19530-summer-2025.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/core-paper-2-mark-scheme-19530-summer-2025.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p83567-qp-t-level-core-construction-19530-exam-2-jun-2025.pdf",
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p83567-ib-t-level-core-construction-19530-exam-2-jun-2025.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19529",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/core-paper-1-examiner-report-19529-summer-2025.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/core-paper-1-mark-scheme-19529-summer-2025.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/p83563-qp-t-level-core-construction-19529-exam-1-jun-2025.pdf",
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p83563-sb-t-level-core-construction-19529-exam-1-jun-2025.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19530",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/lead-examiner-report-core-2-2406.pdf",
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p77284-t-level-core-construction-ib-19530-exam-2-summer-2024.pdf"
+          }
+        ],
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p77284-t-level-core-construction-qp-19530-exam-2-summer-2024.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19529",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/lead-examiner-report-core-1-2406.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-contruction-core-exam-1-mark-scheme-summer-2024.pdf",
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p77282-t-level-core-construction-information-booklet-19529-exam-1-jun-2024.pdf"
+          }
+        ],
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p77282-t-level-core-construction-qp-19529-exam-1-jun-2024.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19530",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-core-construction-19530-exam2-question-paper-november-2024.pdf",
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-core-construction-19530-exam2-information-booklet-november-2024.pdf"
+          }
+        ],
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/mark-scheme-t-levels-construction-exam-2-autumn-2024.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/lead-examiner-report-core-2-2411-1.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19529",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-core-construction-19529-exam1-information-booklet-november-2024.pdf"
+          }
+        ],
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-core-construction-19529-exam1-question-paper-november-2024.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/mark-scheme-t-levels-construction-exam-1-autumn-2024.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/lead-examiner-report-core-1-2411-1.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19530",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p76557-t-level-core-construction-sb-19530-unit-2-jun-2023.pdf"
+          }
+        ],
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p76557-t-level-core-construction-qp-19530-unit-2-jun-2023-1.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-core-exam-2-ms-summer-2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/core-paper-2-construction-industry-and-sustainability-summer-2023.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19529",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p76556-t-level-core-construction-sb-19529-unit-1-jun-2023.pdf"
+          }
+        ],
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p76556-t-level-core-construction-qp-19529-unit-1-jun-2023-1.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-core-exam-1-ms-summer-2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/core-paper-1-science-and-building-technology-summer-2023.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19530",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-core-exam-2-ms-autumn-2023.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p76735-qp-t-level-core-construction-19530-exam-2-nov-2023.pdf",
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p76735-sb-t-level-core-construction-19530-exam-2-nov-2023.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19529",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-core-exam-1-ms-autumn-2023.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p76733-qp-t-level-core-construction-19529-exam-1-nov-2023.pdf",
+        "extras": [
+          {
+            "label": "Information booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/p76733-sb-t-level-core-construction-19529-exam-1-nov-2023.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2022,
+        "session": "Summer 2022",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19530",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/19530-01-pef-20220817.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2022,
+        "session": "Summer 2022",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19529",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/19529-01-pef-20220817.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2022,
+        "session": "Autumn 2022",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19530",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/core-paper-2-construction-industry-and-sustainability-autumn-2022.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2022,
+        "session": "Autumn 2022",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19529",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/core-paper-1-science-and-building-technology-autumn-2022.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2021,
+        "session": "Autumn 2021",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19530",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-core-paper-2-autumn-2021-le-report.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2021,
+        "session": "Autumn 2021",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19529",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-core-paper-1-autumn-2021-le-report.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "Building Services Design [AddSAM] - All Tasks",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/building-services-and-design-addsam-all-tasks.zip"
+      },
+      {
+        "label": "Building Services Design: Distinction",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/t-level-exemplification-os-building-services-design-distinction.pdf"
+      },
+      {
+        "label": "Building Services Design: Pass",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/t-level-exemplification-os-building-services-design-pass.pdf"
+      },
+      {
+        "label": "Civil Engineering: Distinction",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/t-level-exemplification-os-civil-engineering-distinction.pdf"
+      },
+      {
+        "label": "Civil Engineering: Pass",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/t-level-exemplification-civil-engineering-pass.pdf"
+      },
+      {
+        "label": "Construction T Level BTEC Transition Mapping Guide",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/Teaching-and-learning-materials/construction-t-level-btec-transition-mapping-guide.pdf"
+      },
+      {
+        "label": "Core Exams [AdSAMs]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/t-level-in-construction-adsams.zip"
+      },
+      {
+        "label": "Core Exams [SAMs]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/t-level-in-construction-sams.zip"
+      },
+      {
+        "label": "Core Exams Grade Descriptors",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/grade-descriptors-t-level-in-con-dsp-core-exams.pdf"
+      },
+      {
+        "label": "Core Exams Lead Examiner Report - Autumn 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/19529-core-paper-1-science-and-building-technology-november-2023-v3.pdf"
+      },
+      {
+        "label": "Core Exams Lead Examiner Report - Autumn 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/19530-core-paper-2-construction-industry-and-sustainability-november-2023-v3.pdf"
+      },
+      {
+        "label": "Employer Set Project - [Autumn 2024]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-esp-november-2024.zip"
+      },
+      {
+        "label": "Employer Set Project - [Summer 2025]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-esp-19531-summer-2025.zip"
+      },
+      {
+        "label": "Employer Set Project - Autumn 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-core-construction-19531-esp-all-tasks-nov-2023.zip"
+      },
+      {
+        "label": "Employer Set Project - Mark Scheme - Summer 2025",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/esp-mark-scheme-19531-summer-2025.pdf"
+      },
+      {
+        "label": "Employer Set Project - Principal Examiner Report - Summer 2025",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/esp-examiner-report-19531-summer-2025.pdf"
+      },
+      {
+        "label": "Employer Set Project [AdSAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/employer-set-project-adsam.zip"
+      },
+      {
+        "label": "Employer Set Project [SAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/employer-set-project-sam.zip"
+      },
+      {
+        "label": "Employer Set Project [Summer 2023]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-esp-2306.zip"
+      },
+      {
+        "label": "Employer Set Project [Summer 2023]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-employer-set-project-ms-summer-2023.pdf"
+      },
+      {
+        "label": "Employer Set Project [Summer 2024]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-esp-summer-2024.zip"
+      },
+      {
+        "label": "Employer Set Project Lead Examiner Report - Autumn 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/19531-core-employer-set-project-2311-v3.pdf"
+      },
+      {
+        "label": "Employer Set Project Lead Examiner Report - Summer 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/lead-examiner-report-esp.pdf"
+      },
+      {
+        "label": "ESP Lead Examiner Report - Autumn 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/lead-examiner-report-esp-1.pdf"
+      },
+      {
+        "label": "ESP Lead Examiner Report [Autumn 2021]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-employer-set-project-autumn-2021-le-report.pdf"
+      },
+      {
+        "label": "ESP Lead Examiner Report [Autumn 2022]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/core-employer-set-project-autumn-2022.pdf"
+      },
+      {
+        "label": "ESP Lead Examiner Report [Summer 2022]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/19531-01-pef-20220817.pdf"
+      },
+      {
+        "label": "ESP Mark Scheme - Autumn 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-esp-ms-autumn-2023.pdf"
+      },
+      {
+        "label": "ESP Mark Scheme [Autumn 2024]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-employer-set-project-mark-scheme-autumn-2024.pdf"
+      },
+      {
+        "label": "ESP Mark Scheme [Summer 2024]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-contruction-esp-mark-scheme-summer-2024.pdf"
+      },
+      {
+        "label": "Hazardous Material Analysis and Surveying: Distinction",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/t-level-exemplification-hazardous-materials-distinction.pdf"
+      },
+      {
+        "label": "Hazardous Materials Analysis and Surveying [SAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/hazardous-materials-analysis-and-survying-sam.zip"
+      },
+      {
+        "label": "Hazardous Materials: Pass",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/t-level-exemplification-hazardous-materials-pass.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Building Services Design - Mark Scheme - Summer 2025",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/occupational-specialism-mark-scheme-19533-summer-2025.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Building Services Design Mark Scheme [Summer 2024]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-building-services-design-mark-scheme-summer-2024.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Civil Engineering - Lead Examiner Report [Summer 2022]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/19534-01-pef-20220817.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Civil Engineering - Mark Scheme - Summer 2025",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/occupational-specialism-mark-19534-scheme-summer-2025.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Civil Engineering Mark Scheme [Summer 2023]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/construction-occupational-specialism-ms-civil-engineering-summer-2023.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Civil Engineering Mark Scheme [Summer 2024]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-contruction-civil-engineering-mark-scheme-summer-2024.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Survey and Design Lead Examiner Report [Summer 2023]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-occupatinal-specialism-surveying-and-design-summer-2023.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Surveying and Design - Lead Examiner Report [Summer 2022]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/19532-01-pef-20220817.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Surveying and Design for Construction and the Built Environment - Mark Scheme - Summer 2025",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2019/Assessment-materials/occupational-specialism-mark-scheme-19532-summer-2025.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Surveying and Design Lead Examiner Report - Summer 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-surveying-and-design-os-lead-examiner-report.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Surveying and Design Mark Scheme [Summer 2023]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/construction-occupational-specialism-ms-surveying-and-design-summer-2023.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Surveying and Design Mark Scheme [Summer 2024]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Design-surveying-and-planning/2025/Assessment-materials/t-level-construction-surveying-and-design-mark-scheme-summer-2024.pdf"
+      },
+      {
+        "label": "Project Delivery: Distinction",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/dsp-project-delivery-guidesem-distinction-v1-0.pdf"
+      },
+      {
+        "label": "Project Delivery: Pass",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/dsp-project-delivery-guidesem-pass-v1-0.pdf"
+      },
+      {
+        "label": "Specification: T Level Technical Qualification In Design, Surveying and Planning for Construction",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/t-level-tq-in-design-surveying-and-planning-for-construction-spec.pdf"
+      },
+      {
+        "label": "Specification: T Level Technical Qualification In Design, Surveying and Planning for Construction",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/t-level-tq-in-design-surveying-and-planning-for-construction-spec-2022.pdf"
+      },
+      {
+        "label": "Specification: T Level Technical Qualification In Design, Surveying and Planning for Construction",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/t-level-tq-in-design-surveying-and-planning-for-construction-spec-2023.pdf"
+      },
+      {
+        "label": "Surveying and Design for Construction and the Built Environment [AddSAM] - All Tasks",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/surveying-os-addsam-all-tasks.zip"
+      },
+      {
+        "label": "Surveying and Design: Distinction",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/t-level-exemplification-surveying-distinction.pdf"
+      },
+      {
+        "label": "Surveying and Design: Pass",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/exemplification-materials/t-level-exemplification-surveying-pass.pdf"
+      },
+      {
+        "label": "T Level Technical Qualification in Construction - Occupational Specialism: Grade Descriptors",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/construction/2020/specification-and-sample-assessments/tlevel-construction-os-gd.pdf"
+      }
+    ],
+    "archiveNote": "Earlier cohort materials. Use the specification that matches your registration and check the awarding body for availability of more recent sittings."
+  },
+  "level-3/t-level-digital-production-design-and-development-legacy-cohort/edexcel": {
+    "source": {
+      "label": "Pearson official qualification and assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/t-levels/digital-production-design-and-development.html"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19537",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-2-examiner-report-19537-summer-2025.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-2-mark-scheme-19537-summer-2025.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/p83600-t-level-core-digital-technology-19537-exam-2-summer-2025.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19536",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-1-examiner-report-19536-summer-2025.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-1-mark-scheme-19536-summer-2025.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production,-design-and-development/2019/Assessment-materials/p83594-t-level-core-digital-technology-19536-exam-1-summer-2025.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19537",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/le-report-core-paper-2-the-business-environment-summer-2024.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-digital-exam-2-mark-scheme-summer-2024.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/p76774-t-level-core-digital-19537-exam-2-summer-2024.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19536",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/le-report-core-paper-1-digital-analysis-legislation-and-emerging-issues-summer-2024.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-digital-exam-1-mark-scheme-summer-2024.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/p76768-t-level-core-digital-19536-exam-1-summer-2024.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19537",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-core-digital-technology-19537-exam-2-november-2024.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production,-design-and-development/2019/Assessment-materials/t-level-digital-core-paper-2-mark-scheme-autumn-2024.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-2-principal-examiner-report-2411-v0-2.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19536",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-core-digital-technology-19536-exam-1-november-2024.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production,-design-and-development/2019/Assessment-materials/t-level-digital-core-paper-1-mark-scheme-autumn-2024.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19537",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/p76731-t-level-core-digital-technology-19537-exam-2-jun-2023.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/q-0050004360-u-005019769-laa-005019537-ms.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-2-the-business-environment-summer-2023.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19536",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/p76729-t-level-core-digital-19536-exam-1-jun-2023.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/q-0050004360-u-005019769-laa-005019536-ms.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-1-digital-analysis-legislation-and-emerging-issues-summer-2023.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19537",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-2-the-business-environment-nov-23.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19536",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-1-digital-analysis-legislation-and-emerging-issues-nov-23.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-digital-core-paper-1-19536-mark-scheme-november-2023.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2022,
+        "session": "Summer 2022",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19537",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/19537-01-pef-20220817.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2022,
+        "session": "Summer 2022",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19536",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/19536-01-pef-20220817.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2022,
+        "session": "Autumn 2022",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19536",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-1-digital-analysis-legislation-and-emerging-issues-autumn-2022.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2021,
+        "session": "Autumn 2021",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "19537",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-digital-core-paper-2-autumn-2021-le-report.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2021,
+        "session": "Autumn 2021",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "19536",
+        "questionPaperOutboundOnly": true,
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-digital-core-paper-1-autumn-2021-le-report.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "Core Employer Set Project - Summer 2022 · Examiner report",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/19538-01-pef-20220817.pdf"
+      },
+      {
+        "label": "Core Exams [AdSAMs]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/t-level-digital-core-exams-adsams.zip"
+      },
+      {
+        "label": "Core Exams Curriculum Mapping",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/curriculum-mapping-t-level-in-digital.pptx"
+      },
+      {
+        "label": "Core Exams Grade Descriptors",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/grade-descriptors-t-level-in-digital-pdd-core-exams.pdf"
+      },
+      {
+        "label": "Core Paper 1: Digital Analysis, Legislation and Emerging Issues - Autumn 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-paper-1-digital-analysis-legislation-and-emerging-issues-autumn-2024-1.pdf"
+      },
+      {
+        "label": "Digital ESP [SAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/digital-esp-sam.zip"
+      },
+      {
+        "label": "Digital Production, Design and Development - Markscheme and Project Brief [SAMs]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/t-level-in-digital-occupational-specialism-sam-ms-and-sam-project-brief.zip"
+      },
+      {
+        "label": "Digital Production, Design and Development [AdSAM]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/t-level-digital-occ-spec-adsam.pdf"
+      },
+      {
+        "label": "Digital Production, Design and Development: Distinction (Summer 2022)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/t-level-exemplification-os-digital-distinction.pdf"
+      },
+      {
+        "label": "Digital Production, Design and Development: Pass (Summer 2022)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/t-level-exemplification-os-digital-pass.pdf"
+      },
+      {
+        "label": "Employer Set Project - [Autumn 2024]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production,-design-and-development/2019/Assessment-materials/t-level-core-digital-esp-autumn-2024.zip"
+      },
+      {
+        "label": "Employer Set Project - [Summer 2024]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-core-digital-esp-19538-summer-2024.zip"
+      },
+      {
+        "label": "Employer Set Project - [Summer 2025]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-Production-Design-and-Development/2019/Assessment-materials/t-level-digital-employer-set-project-summer-2025.zip"
+      },
+      {
+        "label": "Employer Set Project - Autumn 2021 · Examiner report",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-digital-employer-set-project-autumn-2021-le-report.pdf"
+      },
+      {
+        "label": "Employer Set Project - Lead Examiner Report - Autumn 2022",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-employer-set-project-autumn-2022.pdf"
+      },
+      {
+        "label": "Employer Set Project - Lead Examiner Report - Autumn 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/esp-principal-examiner-report-2411-v0-2.pdf"
+      },
+      {
+        "label": "Employer Set Project - Lead Examiner Report - Summer 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-employer-set-project-summer-2023.pdf"
+      },
+      {
+        "label": "Employer Set Project - Lead Examiner Report - Summer 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/le-report-core-employer-set-project-summer-2024.pdf"
+      },
+      {
+        "label": "Employer Set Project - Mark Scheme - Autumn 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/esp-mark-scheme-2411.pdf"
+      },
+      {
+        "label": "Employer Set Project - Mark Scheme - Summer 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-digital-esp-mark-scheme-summer-2024.pdf"
+      },
+      {
+        "label": "Employer Set Project - Principal Examiner Report - Summer 2025",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/esp-examiner-report-19538-summer-2025.pdf"
+      },
+      {
+        "label": "Employer Set Project - Summer 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/digital-esp-2306-documents.zip"
+      },
+      {
+        "label": "Employer Set Project [AdSAMs]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/t-level-digital-esp-adsams.zip"
+      },
+      {
+        "label": "Employer Set Project: Mark Scheme - Summer 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/digital-employer-set-project-ms-summer-2023.pdf"
+      },
+      {
+        "label": "Employer Set Project: Mark Scheme - Summer 2025",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/esp-mark-scheme-19538-summer-2025.pdf"
+      },
+      {
+        "label": "ESP Grade Descriptors",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/grade-descriptors-t-level-in-digital-pdd-esp.pdf"
+      },
+      {
+        "label": "ESP Lead Examiner Report [Autumn 2023]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/core-employer-set-project-le-report-to-centres-november-2023-1.pdf"
+      },
+      {
+        "label": "Occupational Specialism - Lead Examiner Report - Summer 2022",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/19540-01-pef-20220817.pdf"
+      },
+      {
+        "label": "Occupational Specialism - Lead Examiner Report - Summer 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/t-level-digital-occupational-specialism-summer-2023.pdf"
+      },
+      {
+        "label": "Occupational Specialism - Mark Scheme - Summer 2025",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-Production-Design-and-Development/2019/Assessment-materials/occupational-specialism-mark-scheme-19540-summer-2025.pdf"
+      },
+      {
+        "label": "Occupational Specialism - Principal Examiner Report - Summer 2025",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/occupational-specialism-examiner-report-19540-summer-2025.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Mark scheme - Summer 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/digital-occupational-specialism-ms-summer-2023.pdf"
+      },
+      {
+        "label": "Occupational Specialism: Mark scheme - Summer 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/T-Levels/Digital-production-design-and-development/2019/Assessment-materials/digital-occupational-specialism-summer-2024-ms.pdf"
+      },
+      {
+        "label": "Specification: T level Technical Qualification in Digital Production Design and Development",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/t-level-tq-in-digital-production-design-and-development-spec-2023.pdf"
+      },
+      {
+        "label": "T Level Technical Qualification in Digital Production, Design and Development  - Occupational Specialism: Grade Descriptors",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/tlevel-digital-os-gd.pdf"
+      },
+      {
+        "label": "T Level TQ in Digital Production, Design and Development Specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/t-level-digital-occ-spec.pdf"
+      },
+      {
+        "label": "T Level TQ in Digital Production, Design and Development Specification",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital/2020/specification-and-sample-assessments/t-level-tq-in-digital-production-design-and-development-spec.pdf"
+      }
+    ],
+    "archiveNote": "Earlier cohort materials. Use the specification that matches your registration and check the awarding body for availability of more recent sittings."
+  },
+  "level-3/t-level-digital-software-development/edexcel": {
+    "source": {
+      "label": "Pearson official qualification and assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/t-levels/digital-software-development.html"
+    },
+    "papers": [],
+    "collections": [
+      {
+        "label": "3.10 Data Models Worksheet",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-10-data-models-worksheet.pdf"
+      },
+      {
+        "label": "3.11 Access Control Answers",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-11-access-control-answers.xlsx"
+      },
+      {
+        "label": "3.11 Access Control Worksheet",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-11-access-control-worksheet.pdf"
+      },
+      {
+        "label": "3.2 Messy Data set",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-2-messy-data-set.xlsx"
+      },
+      {
+        "label": "3.4 Data Cards",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-4-data-cards.xlsx"
+      },
+      {
+        "label": "3.4 Data Cards",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-4-data-cards.pptx"
+      },
+      {
+        "label": "3.5 Data Format worksheet",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-5-data-format-worksheet.pdf"
+      },
+      {
+        "label": "3.7  Big Data answers",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-7-big-data-answers.pdf"
+      },
+      {
+        "label": "3.7  Big Data worksheet",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-7-big-data-worksheet.pdf"
+      },
+      {
+        "label": "3.8 Data Wrangling Dataset",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/3-8-data-wrangling-dataset.pdf"
+      },
+      {
+        "label": "Digital Software Development - Content Depth Guide",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-content-depth-guide.pdf"
+      },
+      {
+        "label": "Digital Software Development 3.1 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-1-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.10 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-10-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.11 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-11-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.12 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-12-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.2 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-2-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.3 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-3-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.4 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-4-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.5 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-5-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.6 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-6-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.7 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-7-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.8 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-8-data.pptx"
+      },
+      {
+        "label": "Digital Software Development 3.9 Data",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-3-9-data.pptx"
+      },
+      {
+        "label": "Digital Software Development Emerging Issues 3.2",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-emerging-issues-3-2.pptx"
+      },
+      {
+        "label": "Digital Software Development: Legislation and Regulatory Requirements 4.2",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-legislation-4-2.pptx"
+      },
+      {
+        "label": "Digital Software Development: Security 8.1",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-security-8-1.pptx"
+      },
+      {
+        "label": "Digital Software Development: Security 8.2",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-security-8-2.pptx"
+      },
+      {
+        "label": "Digital Software Development: Security 8.3",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-security-8-3.pptx"
+      },
+      {
+        "label": "Digital Software Development: Security 8.4",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/digital-software-development-security-8-4.pptx"
+      },
+      {
+        "label": "How To Use The Resources",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/how-to-use-the-resources.pptx"
+      },
+      {
+        "label": "Problem Solving Industry Resource Links",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/problem-solving-industry-resource-links.pdf"
+      },
+      {
+        "label": "Problem Solving Introduction",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/problem-solving-introduction.pptx"
+      },
+      {
+        "label": "Problem Solving Topic Lesson Plans",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-software-development/2025/teaching-and-learning-materials/problem-solving-topic-lesson-plans.pdf"
+      }
+    ]
+  },
+  "level-3/t-level-education-and-early-years/ncfe": {
+    "source": {
+      "label": "NCFE official qualification and assessment materials",
+      "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-education-and-early-years-level-3-delivered-b-1821"
+    },
+    "papers": [],
+    "collections": [
+      {
+        "label": "EEY - Core - ESP - AT - Additional SAMs - Scenario And Control Documents",
+        "url": "https://www.ncfe.org.uk/media/4mbbqcjq/eey-core-esp-at-additional-sams-scenario-and-control-documents.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - AT - Additional SAMs - Task 1 - Pro-formas",
+        "url": "https://www.ncfe.org.uk/media/ihkgvepx/eey-core-esp-at-additional-sams-task-1-pro-formas-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - AT - Additional SAMs - Task 4 - Pro-formas KOLB",
+        "url": "https://www.ncfe.org.uk/media/hzunccfx/eey-core-esp-at-additional-sams-task-4-pro-formas-kolb-v1-1.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE & AT - Additional SAMs - Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/t0iloer5/eey-core-esp-eye-at-additional-sams-mark-scheme-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE & AT - Additional SAMs - Provider Guide",
+        "url": "https://www.ncfe.org.uk/media/rwrdpm14/eey-core-esp-eye-at-additional-sams-provider-guide-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE & AT - Additional SAMs - Task 1 - Generic Brief",
+        "url": "https://www.ncfe.org.uk/media/ifopoacc/eey-core-esp-eye-at-additional-sams-task-1-generic-brief-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE & AT - Additional SAMs - Task 2 - Generic Brief",
+        "url": "https://www.ncfe.org.uk/media/llwhn5pd/eey-core-esp-eye-at-additional-sams-task-2-generic-brief-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE & AT - Additional SAMs - Task 3 - Generic Brief",
+        "url": "https://www.ncfe.org.uk/media/zvql4fgh/eey-core-esp-eye-at-additional-sams-task-3-generic-brief-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE & AT - Additional SAMs - Task 4 - Generic Brief",
+        "url": "https://www.ncfe.org.uk/media/jpef0rga/eey-core-esp-eye-at-additional-sams-task-4-generic-brief-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE - Additional SAMs - Preliminary Research Activity",
+        "url": "https://www.ncfe.org.uk/media/a5lksmr3/eey-core-esp-eye-additional-sams-preliminary-research-activity-v1-1.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE - Additional SAMs - Scenario And Control Documents",
+        "url": "https://www.ncfe.org.uk/media/2sehrq0z/eey-core-esp-eye-additional-sams-scenario-and-control-documents-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE - Additional SAMs - Task 1 - Pro-formas",
+        "url": "https://www.ncfe.org.uk/media/jp2h0y4x/eey-core-esp-eye-additional-sams-task-1-pro-formas-v2-0.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE - Additional SAMs - Task 2 - Pro-formas",
+        "url": "https://www.ncfe.org.uk/media/fikiigi1/eey-core-esp-eye-additional-sams-task-2-pro-formas-v1-1.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE - Additional SAMs - Task 4 - Pro-formas BKW",
+        "url": "https://www.ncfe.org.uk/media/exafh4to/eey-core-esp-eye-additional-sams-task-4-pro-formas-bkw-v1-1.pdf"
+      },
+      {
+        "label": "EEY - Core - ESP - EYE - Additional SAMs - Task 4 - Pro-formas KOLB",
+        "url": "https://www.ncfe.org.uk/media/xkqpfyre/eey-core-esp-eye-additional-sams-task-4-pro-formas-kolb-v1-1.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – AT – SAMs – Preliminary research activity",
+        "url": "https://www.ncfe.org.uk/media/mtjpruqn/eey-core-esp-at-sams-preliminary-research-activity-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – AT – SAMs – Scenario and Control documents",
+        "url": "https://www.ncfe.org.uk/media/3gvfrq0v/eey-core-esp-at-sams-scenario-and-control-documents-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – AT – SAMs – Task 1 – Pro-formas",
+        "url": "https://www.ncfe.org.uk/media/ezqlw5me/eey-core-esp-at-sams-task-1-pro-formas-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – AT – SAMs – Task 2 – Pro-formas",
+        "url": "https://www.ncfe.org.uk/media/12qpkgq2/eey-core-esp-at-sams-task-2-pro-formas-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – AT – SAMs – Task 4 – Pro-formas BKW",
+        "url": "https://www.ncfe.org.uk/media/uuhf33l3/eey-core-esp-at-sams-task-4-pro-formas-bkw-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – AT – SAMs – Task 4 – Pro-formas GIBBS",
+        "url": "https://www.ncfe.org.uk/media/umcmnnvk/eey-core-esp-at-sams-task-4-pro-formas-gibbs-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – AT – SAMs – Task 4 – Pro-formas KOLB",
+        "url": "https://www.ncfe.org.uk/media/ioip3r3f/eey-core-esp-at-sams-task-4-pro-formas-kolb-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE – SAMs – Scenario and Control documents",
+        "url": "https://www.ncfe.org.uk/media/wjbfs3wg/eey-core-esp-eye-sams-scenario-and-control-documents-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE – SAMs – Task 1 – Pro-formas",
+        "url": "https://www.ncfe.org.uk/media/bvkagvvm/eey-core-esp-eye-sams-task-1-pro-formas-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE – SAMs – Task 2 – Pro-formas",
+        "url": "https://www.ncfe.org.uk/media/5e1hgb11/eey-core-esp-eye-sams-task-2-pro-formas-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE – SAMs – Task 4 – Pro-formas BKW",
+        "url": "https://www.ncfe.org.uk/media/js4hmwhz/eey-core-esp-eye-sams-task-4-pro-formas-bkw-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE – SAMs – Task 4 – Pro-formas GIBBS",
+        "url": "https://www.ncfe.org.uk/media/gcmeqtfz/eey-core-esp-eye-sams-task-4-pro-formas-gibbs-v2-0.pdf"
+      },
+      {
+        "label": "EEY – Core – ESP – EYE – SAMs – Task 4 – Pro-formas KOLB",
+        "url": "https://www.ncfe.org.uk/media/ibnj023k/eey-core-esp-eye-sams-task-4-pro-formas-kolb-v2-0.pdf"
+      }
+    ]
+  },
+  "level-3/t-level-education-and-early-years-legacy-cohort/ncfe": {
+    "source": {
+      "label": "NCFE official qualification and assessment materials",
+      "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-education-and-early-years-level-3-delivered-b-377"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper B",
+        "title": "Core Paper B",
+        "code": "Core Paper B",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/uayj2chp/805-129-cache-tq-p002058_clean_proof.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/h5fctg04/p002058-ms-v1-2.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper A",
+        "title": "Core Paper A",
+        "code": "Core Paper A",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/xmxnmisw/805-123-cache-tq-p002054_clean_proof-updated-front-cover.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/15fbm3hw/core-paper-a-ms-1-2.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper B",
+        "title": "Core Paper B",
+        "code": "Core Paper B",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/ivoinepl/805-149-cache-tq-p002183-clean_proof.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/mnggshcx/tq-paper-p002183-ms-education-and-early-years-core-paper-b-final-v1-1.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper A",
+        "title": "Core Paper A",
+        "code": "Core Paper A",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/1e4glnms/805-146-cache-tq-p002182-clean_proof-final.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/4rvf223h/tq-p002182-ms-e-ey-core-paper-a-final-v1-1.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2021,
+        "session": "Autumn 2021",
+        "group": "Core Paper B",
+        "title": "Core Paper B",
+        "code": "Core Paper B",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/hkefzto2/p001348-qp-v53-core-b.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/vprms3lf/p001348-ms-v53.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2021,
+        "session": "Autumn 2021",
+        "group": "Core Paper A",
+        "title": "Core Paper A",
+        "code": "Core Paper A",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/h5ufapnb/p001346-qp-v51-core-a.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/i3bpf2rt/p001346-ms-v52.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "Assisting Teaching - additional support materials – teaching from 01 September 2024",
+        "url": "https://www.ncfe.org.uk/media/f5fbyv5h/sr5-1-at-assisting-teaching-additional-support-materials.zip"
+      },
+      {
+        "label": "Assisting Teaching - Employer Set Project - Sample Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/3iyjkdtw/additional-sample-at-esp-mark-scheme.pdf"
+      },
+      {
+        "label": "Assisting Teaching - Employer Set Project - Sample Pro-Formas",
+        "url": "https://www.ncfe.org.uk/media/aldnfidh/at-esp-pro-formas.pdf"
+      },
+      {
+        "label": "Assisting Teaching - Employer Set Project - Sample Project Brief",
+        "url": "https://www.ncfe.org.uk/media/0b2frbkw/additional-sample-at-esp-project-brief.pdf"
+      },
+      {
+        "label": "Autumn 2021 · Assistant Teaching - Employer Set Project Brief",
+        "url": "https://www.ncfe.org.uk/media/gg4bwh5b/p01351-at-esp-project-brief-final-v10.pdf"
+      },
+      {
+        "label": "Autumn 2021 · Assistant Teaching - Employer Set Project Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/jeulvryr/p01351-at-esp-mark-scheme-final-v11.pdf"
+      },
+      {
+        "label": "Autumn 2021 · Early Years Educator - Employer Set Project Brief",
+        "url": "https://www.ncfe.org.uk/media/1udkbg3g/p001350-project-brief-final-v10.pdf"
+      },
+      {
+        "label": "Autumn 2021 · Early Years Educator - Employer Set Project Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/uxmcix5e/p001350-eye-esp-mark-scheme-final-v10.pdf"
+      },
+      {
+        "label": "Autumn 2023 · Assisting Teaching - Employer Set Project Brief",
+        "url": "https://www.ncfe.org.uk/media/zxyjbcal/tq-paper-6-p002186-project-brief-esp-at-vfinal.pdf"
+      },
+      {
+        "label": "Autumn 2023 · Assisting Teaching - Employer Set Project Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/igcbewym/tq-paper-6-p002186-mark-scheme-e-ey-esp-at-vpre-stand.pdf"
+      },
+      {
+        "label": "Autumn 2023 · Early Years Educator - Employer Set Project Brief",
+        "url": "https://www.ncfe.org.uk/media/2zrh2wor/eye-esp-6-project-brief-final.pdf"
+      },
+      {
+        "label": "Autumn 2023 · Early Years Educator - Employer Set Project Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/0prpbsy5/eye-esp-6-mark-scheme-pre-stand.pdf"
+      },
+      {
+        "label": "Early Years Educator - additional support materials",
+        "url": "https://www.ncfe.org.uk/media/it4dqypu/early-years-educator-_-additional-_-materials.zip"
+      },
+      {
+        "label": "Early Years Educator - Employer Set Project - Sample Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/b2kh0233/additional-sample-eye-esp-mark-scheme.pdf"
+      },
+      {
+        "label": "Early Years Educator - Employer Set Project - Sample Pro-Formas",
+        "url": "https://www.ncfe.org.uk/media/qgrdyyji/additional-sample-eye-esp-pro-formas.pdf"
+      },
+      {
+        "label": "Paper A Specimen 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/adlcplhy/paper-a-specimen-1-ms.pdf"
+      },
+      {
+        "label": "Paper A Specimen 1 Question Paper",
+        "url": "https://www.ncfe.org.uk/media/kiip4xbu/paper-a-specimen-1-qp.pdf"
+      },
+      {
+        "label": "Paper A Specimen 2 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/rn1jfssm/paper-a-specimen-2-ms.pdf"
+      },
+      {
+        "label": "Paper A Specimen 2 Question Paper",
+        "url": "https://www.ncfe.org.uk/media/1p5n0ncj/paper-a-specimen-2-qp.pdf"
+      },
+      {
+        "label": "Paper B Specimen 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/5wghjhw1/paper-b-specimen-1-ms.pdf"
+      },
+      {
+        "label": "Paper B Specimen 1 Question Paper",
+        "url": "https://www.ncfe.org.uk/media/2agppb2i/paper-b-specimen-1-qp.pdf"
+      },
+      {
+        "label": "Paper B Specimen 2 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/giqiklsz/paper-b-specimen-2-ms.pdf"
+      },
+      {
+        "label": "Paper B Specimen 2 Question Paper",
+        "url": "https://www.ncfe.org.uk/media/xilnc0np/paper-b-specimen-2-qp.pdf"
+      },
+      {
+        "label": "Summer 2023 · Assisting Teaching - Employer Set Project Brief",
+        "url": "https://www.ncfe.org.uk/media/n0dmp0ju/esp-at-project-brief-v1-0.pdf"
+      },
+      {
+        "label": "Summer 2023 · Assisting Teaching - Employer Set Project Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/vbhpfezn/esp-at-mark-scheme-v1-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Assisting Teaching - Occupational Specialism - Assignment 1",
+        "url": "https://www.ncfe.org.uk/media/fjoklqtc/os-at-assisting-teaching-assignment-1-question-paper-v1-0.pdf"
+      },
+      {
+        "label": "Summer 2023 · Assisting Teaching - Occupational Specialism - Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/zhwmvz5i/os-at-assisting-teaching-assignment-1-mark-scheme-v1-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Assisting Teaching - Occupational Specialism - Assignment 3",
+        "url": "https://www.ncfe.org.uk/media/y3qj4d2u/os-at-assisting-teaching-assignment-3-question-paper-v1-0.pdf"
+      },
+      {
+        "label": "Summer 2023 · Assisting Teaching - Occupational Specialism - Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/cr5fb5kh/os-at-assisting-teaching-assignment-3-mark-scheme-v1-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Early Years Educator - Employer Set Project Brief",
+        "url": "https://www.ncfe.org.uk/media/52pbuwju/eye-p002062-esp-project-brief-v1-0.pdf"
+      },
+      {
+        "label": "Summer 2023 · Early Years Educator - Employer Set Project Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/cxmjwomo/p002062-esp-early-years-educator-mark-scheme-v1-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Early Years Educator - Occupational Specialism - Assignment 1",
+        "url": "https://www.ncfe.org.uk/media/gtvhklox/p001561-assignment-1-qp-v1-0.pdf"
+      },
+      {
+        "label": "Summer 2023 · Early Years Educator - Occupational Specialism - Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/uounscpt/p001561-assignment-1-ms-v1-0.pdf"
+      },
+      {
+        "label": "Summer 2023 · Early Years Educator - Occupational Specialism - Assignment 3 Mark Scheme (Parts 1A, 1B and 2)",
+        "url": "https://www.ncfe.org.uk/media/0nxd4b3l/p001564-p001566-assignment-3-ms-v1-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Early Years Educator - Occupational Specialism - Assignment 3 Part 1A Question Paper",
+        "url": "https://www.ncfe.org.uk/media/iv4j0k3y/os-eye-assignment-3-part-1a-question-paper-summer-2023.pdf"
+      },
+      {
+        "label": "Summer 2023 · Early Years Educator - Occupational Specialism - Assignment 3 Part 1B Question Paper",
+        "url": "https://www.ncfe.org.uk/media/h15nekg3/p001564-assignment-3-part-1b-qp-v1-0.pdf"
+      },
+      {
+        "label": "Summer 2023 · Early Years Educator - Occupational Specialism - Assignment 3 Part 2 Question Paper",
+        "url": "https://www.ncfe.org.uk/media/ufuhzvrq/p001566-assignment-3-part-2-qp-v1-0.pdf"
+      }
+    ],
+    "archiveNote": "Earlier cohort materials. Use the specification that matches your registration and check the awarding body for availability of more recent sittings."
+  },
+  "level-3/t-level-health-legacy-cohort/ncfe": {
+    "source": {
+      "label": "NCFE official qualification and assessment materials",
+      "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-health-level-3-delivered-by-ncfe-1644"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper B",
+        "title": "Core Paper B",
+        "code": "Core Paper B",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/beefoelq/805-135-cache-tq-p001982_clean_proof.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/sdslcipq/health-p001982-ms-v1-3-post-stand.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper A",
+        "title": "Core Paper A",
+        "code": "Core Paper A",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/rh1di30v/805-128-cache-tq-p001976_clean_proof.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/sqebca1a/tq-p001976-ms-v1-11-post-stand.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper B",
+        "title": "Core Paper B",
+        "code": "Core Paper B",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/dc3hjovs/t-level-in-health-paper-b-autumn-2023.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/eotjsy24/tq-p002371-health-core-paper-b-ms-v1-1-post-stand.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper A",
+        "title": "Core Paper A",
+        "code": "Core Paper A",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/sv5cbsez/t-level-in-health-paper-a-autumn-2023.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/inghoe4h/tq-p002370-ms-health-core-paper-a-final-v1-0-post-standardisation.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "Additional Sample - Adult Nursing - Assignment 1 Brief",
+        "url": "https://www.ncfe.org.uk/media/pnnokpoy/an-assignment-1-csa-project-brief-insert_23.pdf"
+      },
+      {
+        "label": "Additional Sample - Adult Nursing - Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/mdepti5e/an-assignment-1-csa-ms-sr5-1_23.pdf"
+      },
+      {
+        "label": "Additional Sample - Adult Nursing - Assignment 2 Brief",
+        "url": "https://www.ncfe.org.uk/media/sgoizyhu/an-assignment-2-paa-part-2-qp-sr5-1-_23.pdf"
+      },
+      {
+        "label": "Additional Sample - Adult Nursing - Assignment 2 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/444hwm5s/an-assignment-2-paa-part-2-ms-sr5-1-_23.pdf"
+      },
+      {
+        "label": "Additional Sample - Adult Nursing - Assignment 3 Brief",
+        "url": "https://www.ncfe.org.uk/media/uf5d4hp3/sr5-1-health-osa-an-assignment-3-pda-qp_23.pdf"
+      },
+      {
+        "label": "Additional Sample - Adult Nursing - Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/ezuldx2j/sr5-1-health-osa-an-assignment-3-pda-ms_23.pdf"
+      },
+      {
+        "label": "Additional Sample - Adult Nursing - Assignment 3 Provider Guide",
+        "url": "https://www.ncfe.org.uk/media/bz3e42pz/sr5-1-health-osa-an-assignment-3-pg_23.pdf"
+      },
+      {
+        "label": "Autumn 2023 · Health - Employer Set Project Brief",
+        "url": "https://www.ncfe.org.uk/media/tvoln02p/tq-p002374-project-brief-health-esp.pdf"
+      },
+      {
+        "label": "Autumn 2023 · Health - Employer Set Project Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/fcnjgfmt/tq-p002374-mark-scheme-health-esp.pdf"
+      },
+      {
+        "label": "Health Additional Assessment Materials Employer Set Project",
+        "url": "https://www.ncfe.org.uk/media/fmhboitx/health-additional-assessment-materials-employer-set-project.zip"
+      },
+      {
+        "label": "Paper A Specimen Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/1eibmodg/tq-health-core-paper-a-ms.pdf"
+      },
+      {
+        "label": "Paper A Specimen Question Paper",
+        "url": "https://www.ncfe.org.uk/media/1wnezxxw/tq-health-core-paper-a-qp.pdf"
+      },
+      {
+        "label": "Paper B Specimen 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/qusbdf3v/tq-health-core-paper-b-ms.pdf"
+      },
+      {
+        "label": "Paper B Specimen 1 Question Paper",
+        "url": "https://www.ncfe.org.uk/media/fszd31em/tq-health-core-paper-b-qp.pdf"
+      },
+      {
+        "label": "Paper B Specimen 2 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/v3nbtpel/rs5-1-sam-paper-b-mark-scheme.pdf"
+      },
+      {
+        "label": "Paper B Specimen 2 Question Paper",
+        "url": "https://www.ncfe.org.uk/media/5lcnfuea/sr5-1-paper-b-qp.pdf"
+      },
+      {
+        "label": "Summer 2022 · Past Paper Health ESP Core Skills Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/g0vhyzvq/past-paper-health-esp-core-skills-mark-scheme-may-2022.pdf"
+      },
+      {
+        "label": "Summer 2022 · Past Paper Health ESP Core Skills Project Brief",
+        "url": "https://www.ncfe.org.uk/media/sutegwra/past-paper-health-esp-core-skills-project-brief-may-2022.pdf"
+      },
+      {
+        "label": "Summer 2022 · Past Paper Health ESP Core Skills Tutor Guidance",
+        "url": "https://www.ncfe.org.uk/media/lv2nqbtz/past-paper-health-esp-core-skills-tutor-guidance-may-2022.pdf"
+      },
+      {
+        "label": "Summer 2023 · Health - Employer Set Project Brief",
+        "url": "https://www.ncfe.org.uk/media/uj3fodoz/p001988-esp-project-brief-v4-2.pdf"
+      },
+      {
+        "label": "Summer 2023 · Health - Employer Set Project Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/adocebm2/p001988-esp-mark-scheme-v4-2.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting Healthcare - Occupational Specialism Assignment brief",
+        "url": "https://www.ncfe.org.uk/media/ufcoiroq/tq-health-osa-supporting-healthcare-assignment-2-practical-activities-part-1-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting Healthcare - Occupational Specialism Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/ccspaeqq/tq-health-osa-supporting-healthcare-assignment-2-practical-activities-part-1-provider-delivery-guide-with-mark-scheme1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Adult Nursing Team - Occupational Specialism Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/emsh152z/tq-health-osa-an-assignment-1-csa-ms-v4-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Adult Nursing Team - Occupational Specialism Assignment 1 Paper",
+        "url": "https://www.ncfe.org.uk/media/omobxgxr/tq-health-osa-an-assignment-1-csa-qp-v4-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Adult Nursing Team - Occupational Specialism Assignment 2 Brief",
+        "url": "https://www.ncfe.org.uk/media/2dknq0le/tq-health-osa-an-assignment-2-paa-part-2-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Adult Nursing Team - Occupational Specialism Assignment 2 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/sw2bpdmg/tq-health-osa-an-assignment-2-paa-part-2-provider-guide-with-mark-scheme.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Adult Nursing Team - Occupational Specialism Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/1jxe13ld/tq-health-osa-an-assignment-3-pda-ms-prestand.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Adult Nursing Team - Occupational Specialism Assignment 3 Paper",
+        "url": "https://www.ncfe.org.uk/media/hmjffljb/tq-health-osa-an-assignment-3-pda-qp.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Care of Children and Young People - Occupational Specialism Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/433bcj42/tq-health-osa-ccyp-assignment-1-csa-ms-v5.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Care of Children and Young People - Occupational Specialism Assignment 1 Paper",
+        "url": "https://www.ncfe.org.uk/media/dqinj0x5/tq-health-osa-ccyp-assignment-1-csa-qp-v5.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Care of Children and Young People - Occupational Specialism Assignment 2 Brief",
+        "url": "https://www.ncfe.org.uk/media/0p4gmvv3/tq-health-osa-ccyp-assignment-2-paa-assignment-brief-v1-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Care of Children and Young People - Occupational Specialism Assignment 2 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/e3ihu5o5/tq-health-osa-ccyp-assignment-2-paa-provider-guide-with-mark-scheme-v1-2.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Care of Children and Young People - Occupational Specialism Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/xbqnfed4/tq-health-osa-ccyp-assignment-3-pda-ms.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Care of Children and Young People - Occupational Specialism Assignment 3 Paper",
+        "url": "https://www.ncfe.org.uk/media/14eleoti/tq-health-osa-ccyp-assignment-3-pda-qp.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Mental Health Team - Occupational Specialism - Assignment 1 Brief",
+        "url": "https://www.ncfe.org.uk/media/oablzaib/csa-a1-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Mental Health Team - Occupational Specialism - Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/jqrnuzty/csa-a1-mark-scheme.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Mental Health Team - Occupational Specialism - Assignment 2 - Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/1cblac03/paa-a2-assignment-provider-guide-and-ms.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Mental Health Team - Occupational Specialism - Assignment 2 Brief",
+        "url": "https://www.ncfe.org.uk/media/yvghzig1/paa-a2-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Mental Health Team - Occupational Specialism - Assignment 3 Brief",
+        "url": "https://www.ncfe.org.uk/media/gahib4ut/pda-a3-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Mental Health Team - Occupational Specialism - Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/1mfihm53/pda-a3-assignment-mark-scheme.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Midwifery Team - Occupational Specialism Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/rnkdulnc/csa-a1-mark-scheme-v5-1-post-stand.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Midwifery Team - Occupational Specialism Assignment 1 Paper",
+        "url": "https://www.ncfe.org.uk/media/fwnjwe4q/csa-a1-assignment-brief-v5-rebranded.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Midwifery Team - Occupational Specialism Assignment 2 Brief",
+        "url": "https://www.ncfe.org.uk/media/yqnf111j/tq-health-osa-midwifery-assignment-2-paa-assignment-brief-v1-2-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Midwifery Team - Occupational Specialism Assignment 2 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/o5cfacfh/tq-health-osa-midwifery-assignment-2-paa-provider-guide-with-mark-scheme-v1-2-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Midwifery Team - Occupational Specialism Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/mm3pzock/tq-health-osa-mid-assignment-3-pda-ms-prestand1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Midwifery Team - Occupational Specialism Assignment 3 Pape",
+        "url": "https://www.ncfe.org.uk/media/q14fk3l4/tq-health-osa-mid_assignment-3-pda-qp.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Therapy Teams - Occupational Specialism - Assignment 1 Case Study Brief",
+        "url": "https://www.ncfe.org.uk/media/vvzj1ajs/p002002-os-support-the-therapy-team-assignment-1-brief-v4-3.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Therapy Teams - Occupational Specialism - Assignment 1 Case Study Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/iaeooeub/p002002-os-supporting-the-therapy-team-assignment-1-ms-v4-3.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Therapy Teams - Occupational Specialism - Assignment 2 Case Study Brief",
+        "url": "https://www.ncfe.org.uk/media/x5enfj5r/tq-health-osa-therapy-assignment-2-paa-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Therapy Teams - Occupational Specialism - Assignment 2 Provider Guide with Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/0qogq2mn/tq-health-osa-therapy-assignment-2-paa-provider-guide-with-mark-scheme.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Therapy Teams - Occupational Specialism - Assignment 3 Professional Discussion Brief",
+        "url": "https://www.ncfe.org.uk/media/2lbje5s2/tq-health-osa-therapy-assignment-3-pda-qp.pdf"
+      },
+      {
+        "label": "Summer 2023 · Supporting the Therapy Teams - Occupational Specialism - Assignment 3 Professional Discussion Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/geeb0n5l/p002004-os-supporting-the-therapy-team-assignment-3-ms.pdf"
+      }
+    ],
+    "archiveNote": "Earlier cohort materials. Use the specification that matches your registration and check the awarding body for availability of more recent sittings."
+  },
+  "level-3/t-level-management-and-administration/city-and-guilds": {
+    "source": {
+      "label": "City & Guilds official qualification and assessment materials",
+      "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/business-skills/business-admin-and-public-services/8715-t-level-technical-qualification-in-management-and-administration"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8715-032",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2026_summer/8715-032-paper-2-summer-2026-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2026_summer/8715-032-paper-2-summer-2026-past-paper-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8715-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2026_summer/8715-031-paper-1-summer-2026-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2026_summer/8715-031-paper-1-summer-2026-past-paper-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8715-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-032-paper-2-summer-2025-past-paper-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-032-paper-2-summer-2025-mark-scheme-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8715-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-031-paper-1-summer-2025-past-paper-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-031-paper-1-summer-2025-mark-scheme-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8715-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_autumn/8715-032_paper_2_autumn_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_autumn/8715-032_paper_2_autumn_2025_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8715-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_autumn/8715-031_paper_1_autumn_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_autumn/8715-031_paper_1_autumn_2025_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8715-032",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024-summer/8715-032-paper-2-summer-2024-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024-summer/8715-032-paper-2-summer-2024-past-paper-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8715-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024-summer/8715-031-paper-1-summer-2024-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024-summer/8715-031-paper-1-summer-2024-past-paper-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8715-032",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024_autumn/8715-032_paper_2_autumn_2024_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024_autumn/8715-032_paper_2_autumn_2024_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8715-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024_autumn/8715-031_paper_1_autumn_2024_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024_autumn/8715-031_paper_1_autumn_2024_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8715-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-summer/8715-032-paper-2-summer-2023-past-paper-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-summer/8715-032-paper-2-summer-2023-mark-scheme-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8715-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-summer/8715-031-paper-1-summer-2023-past-paper-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-summer/8715-031-paper-1-summer-2023-mark-scheme-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8715-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-autumn/8715-032-paper-2-autumn-2023-past-paper-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-autumn/8715-032-paper-2-autumn-2023-mark-scheme-v1-1-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8715-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-autumn/8715-031-paper-1-autumn-2023-past-paper-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-autumn/8715-031-paper-1-autumn-2023-mark-scheme-v1-1-pdf.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "8715-031 Paper 1 Summer 2024 past paper enlarged",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/enlarged-past-question-papers/8715-031_paper_1_-summer_2024_past_paper_enlarged_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-031 Paper 1 Summer 2025 past paper size 18 font",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-031-paper-1-summer-2025-past-paper-size-18-font-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-031 Paper 1 Summer 2025 past paper size 24 font",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-031-paper-1-summer-2025-past-paper-size-24-font-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-031 Paper 1 Summer 2025 past paper size 36 font",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-031-paper-1-summer-2025-past-paper-size-36-font-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-032 Paper 2 Summer 2024 past paper enlarged",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/enlarged-past-question-papers/8715-032_paper_2_summer_2024_past_paper_enlarged_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-032 Paper 2 Summer 2025 past paper size 18 font",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-032-paper-2-summer-2025-past-paper-size-18-font-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-032 Paper 2 Summer 2025 past paper size 24 font",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-032-paper-2-summer-2025-past-paper-size-24-font-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-032 Paper 2 Summer 2025 past paper size 36 font",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-032-paper-2-summer-2025-past-paper-size-36-font-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-033 ESP Autumn 2023 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-autumn/8715-033-esp-autumn-2023-marking-grid-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-033 ESP Autumn 2024 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024_autumn/8715-033_esp_autumn_2024_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-033 ESP Summer 2023 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-summer/8715-033-esp-summer-2023-marking-grid-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-033 ESP Summer 2024 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024-summer/8715-033-esp-summer-2024-marking-grid-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-30 Core Report - Autumn 2023",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-autumn/8715-30-core-report---autumn-2023-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-30 Core Report - Autumn 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_autumn/8715-30_core_report_-_autumn_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-30 Core Report - Summer 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024-summer/8715-30-core-report---summer-2024-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-30 Core Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2025_summer/8715-30-core-report---summer-2025-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-30 Core Report - Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2026_summer/8715-30-core-report---summer-2026-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-30 Core Report-Autumn 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2024_autumn/8715-30_core_report-autumn_2024_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-311 Business Improvement Occupational Specialism Report - Summer 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-31-business-improvement/2024-summer/8715-311-business-improvement-occupational-specialism-report---summer-2024-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-311 Business Improvement Occupational Specialism Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-31-business-improvement/2025_summer/8715-311-business-improvement-occupational-specialism-report---summer-2025-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-311 Business Improvement Occupational Specialism Report - Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-31-business-improvement/2026-summer/8715-311-business-improvement-occupational-specialism-report---summer-2026-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-312 Team Leadership and Management Occupational Specialism Report - Summer 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-32-team-leadership-and-management/2024-summer/8715-312-team-leadership-and-management-occupational-specialism-report---summer-2024-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-312 Team Leadership and Management Occupational Specialism Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-32-team-leadership-and-management/2025_summer/8715-312-team-leadership-and-management-occupational-specialism-report---summer-2025-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-313 Business Support Occupational Specialism Report - Summer 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-33-business-support/2024-summer/8715-313-business-support-occupational-specialism-report---summer-2024-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-313 Business Support Occupational Specialism Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-33-business-support/2025_summer/8715-313-business-support-occupational-specialism-report---summer-2025-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8715-313 Business Support Occupational Specialism Report - Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-33-business-support/2026-summer/8715-313-business-support-occupational-specialism-report---summer-2026-v1-0-pdf.pdf"
+      },
+      {
+        "label": "871530 Core Report Summer 2023 v10 1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/2023-summer/871530-core-report--summer-2023-v10--1-pdf.pdf"
+      },
+      {
+        "label": "8715312 Team Leadership Management Occupational Specialism Report Summer 2026 v10",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-32-team-leadership-and-management/2026_summer/8715312-team-leadership--management-occupational-specialism-report--summer-2026-v10-pdf.pdf"
+      },
+      {
+        "label": "M and A Core Exam Paper 1 Mark Scheme",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/sample-core-exam/m-and-a-core-exam-paper-1-mark-scheme-v2,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Core Exam Paper 2 Mark Scheme",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/sample-core-exam/m-and-a-core-exam-paper-2-mark-scheme-v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Core Exam Question Paper 1",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/sample-core-exam/m-and-a-core-exam-question-paper-1-v3,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Core Exam Question Paper 2",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/sample-core-exam/m-and-a-core-exam-question-paper-2-v3,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Employer Set Project Marking Grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/sample-employer-set-project/m-and-a-employer-set-project-marking-grid-v1,-d-,1-pdf.pdf"
+      },
+      {
+        "label": "M and A Employer Set Project Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/sample-employer-set-project/m-and-a-employer-set-project-sample-assessor-pack-v3-1-pdf.pdf"
+      },
+      {
+        "label": "M and A Employer Set Project Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-30-core/sample-employer-set-project/m-and-a-employer-set-project-sample-candidate-pack-v3,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Improvement GSEM Distinction",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-31-business-improvement/guide-standard-exemplification-materials/m-and-a_practical_assignment_business_improvement_gsem_distinction_v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Improvement GSEM Pass",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-31-business-improvement/guide-standard-exemplification-materials/m-and-a_practical_assignment_business-improvement_gsem_pass_v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Improvement Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-31-business-improvement/sample-assessments/m-and-a-practical-assignment-business-improvement-sample-assessor-pack-v2-1-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Improvement Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-31-business-improvement/sample-assessments/m-and-a-practical-assignment-business-improvement-sample-candidate-pack-v2,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Improvement Sample Marking Grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-31-business-improvement/sample-assessments/m-and-a-practical-assignment-business-improvement-sample-marking-grid-v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Support GSEM Distinction",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-33-business-support/guide-standard-exemplification-materials/m-and-a_practical_assignment_business_support_gsem_distinction_v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Support GSEM Pass",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-33-business-support/guide-standard-exemplification-materials/m-and-a_practical_assignment_business_support_gsem_pass_v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Support Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-33-business-support/sample-assessments/m-and-a-practical-assignment-business-support-sample-assessor-pack-v2-1-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Support Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-33-business-support/sample-assessments/m-and-a-practical-assignment-business-support-sample-candidate-pack-v2,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Business Support Sample Marking Grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-33-business-support/sample-assessments/m-and-a-practical-assignment-business-support-sample-marking-grid-v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Team Leadership Management GSEM Distinction",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-32-team-leadership-and-management/guide-standard-exemplification-materials/m-and-a_practical_assignment_team_leadership_management_gsem_distinction_v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Team Leadership Management GSEM Pass",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-32-team-leadership-and-management/guide-standard-exemplification-materials/m-and-a_practical_assignment_team_leadership_management_gsem_pass_v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Team Leadership Management Marking Grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-32-team-leadership-and-management/sample-assessments/m-and-a-practical-assignment-team-leadership-management-marking-grid-v1,-d-,0-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Team Leadership Management Sample Assessor Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-32-team-leadership-and-management/sample-assessments/m-and-a-practical-assignment-team-leadership-management-sample-assessor-pack-v2-1-pdf.pdf"
+      },
+      {
+        "label": "M and A Practical Assignment Team Leadership Management Sample Candidate Pack",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/business_skills/business_admin_and_public_services/8715/assessment-materials/8715-32-team-leadership-and-management/sample-assessments/m-and-a-practical-assignment-team-leadership-management-sample-candidate-pack-v2,-d-,0-pdf.pdf"
+      }
+    ]
+  },
+  "level-3/t-level-science-legacy-cohort/ncfe": {
+    "source": {
+      "label": "NCFE official qualification and assessment materials",
+      "url": "https://www.ncfe.org.uk/qualification-search/qualification-detail/t-level-technical-qualification-in-science-level-3-delivered-by-ncfe-883"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper B",
+        "title": "Core Paper B",
+        "code": "Core Paper B",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/eiwo3521/805-133-cache-tq-p001932-clean-proof.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/e0gceigc/tq-p001932-ms-science-core-paper-b-v1-1-final-post-stand.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper A",
+        "title": "Core Paper A",
+        "code": "Core Paper A",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/ea1nlkpa/805-131-cache-tq-p001926-clean-proof.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/3cwl4oqb/tq-p001926-ms-science-core-paper-a-v1-1-final-post-stand.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper B",
+        "title": "Core Paper B",
+        "code": "Core Paper B",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/jbshlxwt/805-156-cache-tq-p002411-final.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/gk3lroqg/science-ms-core-paper-b-04-v1-0-pre-standardisation.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper A",
+        "title": "Core Paper A",
+        "code": "Core Paper A",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.ncfe.org.uk/media/g01cjgb4/805-150-cache-tq-p002410-final.pdf",
+        "markScheme": "https://www.ncfe.org.uk/media/geudzcxa/ms-science-core-paper-a-04-v1-0-post-standardisation.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "Additional Sample - Food Sciences - Assignment 1 Brief",
+        "url": "https://www.ncfe.org.uk/media/baje5z0f/food-sciences-assignment-1-assignment-brief-v1-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Food Sciences - Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/js3dm0xw/food-sciences-assignment-1-mark-scheme-v1-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Food Sciences - Assignment 2 Brief",
+        "url": "https://www.ncfe.org.uk/media/vdkjhgsc/food-sciences-assignment-2-assignment-brief-v1-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Food Sciences - Assignment 2 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/rmknk3de/food-sciences-assignment-2-mark-scheme-v1-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Food Sciences - Assignment 3 Brief",
+        "url": "https://www.ncfe.org.uk/media/w3wbuvuu/food-sciences-ass-3-ass-brief-v1-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Food Sciences - Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/na0mr20k/food-sciences-ass-3-ms-v1-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Food Sciences - Assignment 4 Brief",
+        "url": "https://www.ncfe.org.uk/media/arde4pir/food-sciences-ass-4-ass-brief-v1-2.pdf"
+      },
+      {
+        "label": "Additional Sample - Food Sciences - Assignment 4 Data",
+        "url": "https://www.ncfe.org.uk/media/jpun2bm3/ass4-data_assignment4.xlsx"
+      },
+      {
+        "label": "Additional Sample - Food Sciences - Assignment 4 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/awlbksgt/food-sciences-ass-4-ms-v1-2.pdf"
+      },
+      {
+        "label": "Additional Sample - Laboratory Sciences - Assignment 1 Brief",
+        "url": "https://www.ncfe.org.uk/media/qn0dfl4p/sci-0007-01-tq-science-osa-laboratory-sciences-assignment-1-assignment-brief-sr5-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Laboratory Sciences - Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/jcvanbqy/sci-0007-02-tq-science-osa-laboratory-sciences-assignment-1-mark-scheme-sr5-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Laboratory Sciences - Assignment 2 Part A Brief",
+        "url": "https://www.ncfe.org.uk/media/wzvfe1ch/sci-0008-01-tq-science-osa-laboratory-sciences-assignment-2-part-a-assignment-brief-sr5-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Laboratory Sciences - Assignment 2 Part A Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/ydajfqah/sci-0008-02-tq-science-osa-laboratory-sciences-assignment-2-part-a-mark-scheme-sr5-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Laboratory Sciences - Assignment 2 Part B Brief",
+        "url": "https://www.ncfe.org.uk/media/o3znvxj3/sci-0008-03-tq-science-osa-laboratory-sciences-assignment-2-part-b-assignment-brief-sr5-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Laboratory Sciences - Assignment 3 Brief",
+        "url": "https://www.ncfe.org.uk/media/1c0cy23n/sci-0009-01-tq-science-osa-laboratory-sciences-assignment-3-assignment-brief-sr5-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Laboratory Sciences - Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/1cqhyhm3/sci-0009-02-tq-science-osa-laboratory-sciences-assignment-3-mark-scheme-sr5-1.pdf"
+      },
+      {
+        "label": "Additional Sample - Laboratory Sciences - Assignment 3 MRSA LIMS data set",
+        "url": "https://www.ncfe.org.uk/media/5xfpjnex/mrsa-dataset-lims-sr5-1_lab_science.xlsx"
+      },
+      {
+        "label": "Additional Support Materials - ESP - Food Sciences",
+        "url": "https://www.ncfe.org.uk/media/gieh15dw/esp-food-sciences-additional-support-materials.zip"
+      },
+      {
+        "label": "Additional support materials - ESP - Laboratory Sciences",
+        "url": "https://www.ncfe.org.uk/media/wuodg25s/additional-support-materials-esp-laboratory-sciences.zip"
+      },
+      {
+        "label": "Additional Support Materials - ESP - Metrology Sciences",
+        "url": "https://www.ncfe.org.uk/media/protecteddocuments/lzgh0e2d/metrology-dataset.zip"
+      },
+      {
+        "label": "Autumn 2023 · Laboratory Sciences - Employer Set Project - Brief",
+        "url": "https://www.ncfe.org.uk/media/a51kbjg2/tq-esp-laboratory-sciences-brief-v1-0.pdf"
+      },
+      {
+        "label": "Autumn 2023 · Laboratory Sciences - Employer Set Project - Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/ce4g24iy/tq-science-esp-laboratory-science-main-ms-v1-0-post-standardisation.pdf"
+      },
+      {
+        "label": "Autumn 2023 · Laboratory Sciences - Employer Set Project - Statistical Techniques",
+        "url": "https://www.ncfe.org.uk/media/lmfo2jxb/tq-science-esp-laboratory-sciences-statistical-techniques-v1-0.pdf"
+      },
+      {
+        "label": "Autumn 2023 · LIMS Data Set",
+        "url": "https://www.ncfe.org.uk/media/durf3k0m/blood-glucose-lims-updated-v2-0.xlsx"
+      },
+      {
+        "label": "Autumn 2023 · LIMS Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/lutn22ei/lims-mark-scheme-v2-0-pre-standardisation.xlsx"
+      },
+      {
+        "label": "Sample Core Paper A",
+        "url": "https://www.ncfe.org.uk/media/3b0o4bdi/science-core-paper-a-question-paper.pdf"
+      },
+      {
+        "label": "Sample Core Paper A Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/si1fvwmi/science-core-paper-a-mark-scheme.pdf"
+      },
+      {
+        "label": "Sample Core Paper B",
+        "url": "https://www.ncfe.org.uk/media/ipsf2ock/science-core-paper-b-question-paper.pdf"
+      },
+      {
+        "label": "Sample Core Paper B Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/zhbf5cbo/science-core-paper-b-mark-scheme.pdf"
+      },
+      {
+        "label": "Summer 2022 · Laboratory Sciences - Employer Set Project - Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/hlghll23/past-paper-laboratory-sciences-esp-mark-scheme-may-2022.pdf"
+      },
+      {
+        "label": "Summer 2022 · Laboratory Sciences - Employer Set Project - Statistical Techniques",
+        "url": "https://www.ncfe.org.uk/media/owkejwov/tq-science-esp-laboratory-sciences-statistical-techniques-v11.pdf"
+      },
+      {
+        "label": "Summer 2022 · Laboratory Sciences - Employer Set Project Brief",
+        "url": "https://www.ncfe.org.uk/media/sbkhstsg/past-paper-laboratory-sciences-esp-project-brief-may-2022.pdf"
+      },
+      {
+        "label": "Summer 2022 · Laboratory Sciences ESP - LIMS",
+        "url": "https://www.ncfe.org.uk/media/02xfgkep/lims-stability-testing-of-biologic.xlsx"
+      },
+      {
+        "label": "Summer 2023 · ESP Guidance on Capturing Browser History",
+        "url": "https://www.ncfe.org.uk/media/v4glgbrn/tq-science-esp-guidance-on-capturing-browsing-history.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 1 Brief - Task 1",
+        "url": "https://www.ncfe.org.uk/media/kdsonxkq/food-sciences-assignment-1-assignment-brief-task-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 1 Brief - Task 2",
+        "url": "https://www.ncfe.org.uk/media/0ddfbceb/food-sciences-assignment-1-assignment-brief-task-2.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 1 Brief - Task 3",
+        "url": "https://www.ncfe.org.uk/media/bgzahgau/food-sciences-assignment-1-assignment-brief-task-3.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 1 Brief - Task 4",
+        "url": "https://www.ncfe.org.uk/media/rvqmnp24/food-sciences-assignment-1-assignment-brief-task-4.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/smabohcf/food-sciences-assignment-1-mark-scheme-pre-stand.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 2 Brief - Tasks 1 to 3",
+        "url": "https://www.ncfe.org.uk/media/dxcc1grq/food-sciences-assignment-2-assignment-brief-tasks-1-3.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 2 Brief - Tasks 4 to 6",
+        "url": "https://www.ncfe.org.uk/media/jx2fmvc0/food-sciences-assignment-2-assignment-brief-tasks-4-6.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 2 Brief - Tasks 7 to 10",
+        "url": "https://www.ncfe.org.uk/media/istp15ts/food-sciences-assignment-2-assignment-brief-tasks-7-10.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 2 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/csunc3ax/food-sciences-assignment-2-mark-scheme.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 3 Brief",
+        "url": "https://www.ncfe.org.uk/media/stfpwyca/food-sciences-assignment-3-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/oy0pzxgm/food-sciences-assignment-3-mark-scheme.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 4 Brief",
+        "url": "https://www.ncfe.org.uk/media/ysscuu31/food-sciences-assignment-4-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Food Sciences - Assignment 4 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/fmypqljt/food-sciences-assignment-4-mark-scheme-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 1 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/q1fpjwof/sci-0007-02-tq-science-osa-laboratory-sciences-assignment-1-mark-scheme-v4-2.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 1 Task 1",
+        "url": "https://www.ncfe.org.uk/media/jvzdarze/sci-0007-01-tq-science-osa-laboratory-sciences-assignment-1-assignment-brief-task-1-v4-2.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 1 Task 2",
+        "url": "https://www.ncfe.org.uk/media/g42bfbtc/sci-0007-01-tq-science-osa-laboratory-sciences-assignment-1-assignment-brief-task-2-v4-2.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 1 Task 3",
+        "url": "https://www.ncfe.org.uk/media/yz3a1nit/sci-0007-01-tq-science-osa-laboratory-sciences-assignment-1-assignment-brief-task-3-v4-2.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 2 Part A Brief",
+        "url": "https://www.ncfe.org.uk/media/xymd02du/tq-science-osa-laboratory-sciences-assignment-2-part-a-assignment-brief-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 2 Part A Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/bsdpsdnd/tq-science-osa-laboratory-sciences-assignment-2-part-a-mark-scheme-v4-4-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 2 Part B Brief",
+        "url": "https://www.ncfe.org.uk/media/g3sl234z/tq-science-osa-laboratory-sciences-assignment-2-part-b-assignment-brief-v4-4-1.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 2 Part B Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/l5opptlh/tq-science-osa-laboratory-sciences-assignment-2-part-b-mark-scheme.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 3 Brief",
+        "url": "https://www.ncfe.org.uk/media/k3vaxck0/sci-0009-01-tq-science-osa-laboratory-sciences-assignment-3-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Assignment 3 Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/b34bxsl5/sci-0009-02-tq-science-osa-laboratory-sciences-assignment-3-mark-scheme.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Employer Set Project - Brief",
+        "url": "https://www.ncfe.org.uk/media/cree2t2g/p001941-esp-lab-science-assignment-brief.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Employer Set Project - Mark Scheme",
+        "url": "https://www.ncfe.org.uk/media/vprfh053/p001941-esp-lab-science_ms-pre-standardisation.pdf"
+      },
+      {
+        "label": "Summer 2023 · Laboratory Sciences - Employer Set Project - Stastical Techniques",
+        "url": "https://www.ncfe.org.uk/media/cibjf0uy/tq-science-esp-laboratory-sciences-statistical-techniques.pdf"
+      }
+    ],
+    "archiveNote": "Earlier cohort materials. Use the specification that matches your registration and check the awarding body for availability of more recent sittings."
+  }
+}
