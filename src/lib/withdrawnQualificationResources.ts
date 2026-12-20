@@ -25,6 +25,7 @@ import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
 import { withdrawalCollections, type ArchiveResource, type WithdrawalCollection, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
 import { scottishHistoricalExamPapers } from "./scottishHistoricalExamPapers";
 import { scottishLegacyHigherPapers } from "./scottishLegacyHigherPapers";
+import btecLegacyCollections from "./paperArchives/addons/btec-legacy-collections-dec20.json";
 import { historicalArchiveSubjects, historicalPlaceholderTitles } from "./withdrawnQualificationHistorical";
 import { recoveredWithdrawnDocuments, withdrawnDiscoveryFolders } from "./paperArchives/freeExamPapersArchive";
 import { additionalArchiveResources, archivedExamCodes } from "./withdrawnQualificationDocuments";
@@ -56,6 +57,7 @@ export const archiveResourceCollections: readonly WithdrawalCollection[] = [
     ...section, records: section.records.filter(record => !historicalPlaceholderTitles.has(record.title)),
   } : section),
   ...historicalArchiveSubjects,
+  ...(btecLegacyCollections as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
   ...scottishLegacyHigherPapers,
 ];

@@ -1,0 +1,618 @@
+[
+  {
+    "id": "pearson-btec-first-generation-tech-awards",
+    "title": "Pearson BTEC Tech Awards (first generation)",
+    "scope": "Levels 1–2 · Pearson",
+    "summary": "The first-generation Tech Awards. Most were superseded by 2022 specifications; the older Engineering award closed on a separate timetable.",
+    "classification": "superseded-specification",
+    "sources": [
+      {
+        "label": "Pearson 2023 results and certification notes",
+        "href": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7"
+      }
+    ],
+    "records": [
+      {
+        "title": "Art & Design Practice",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Examiner report · June 2023 · Component 3 · Examiner Report - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Art-and-Design-Practice/2017/External-assessments/21181l-comp3-pef-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2023 · Component 3 · Mark Scheme - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Art-and-Design-Practice/2017/External-assessments/21181l-comp3-rms-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Externally set task · June 2023 · Component 3 · Externally Set Task - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Art-and-Design-Practice/2017/External-assessments/w74471-btec-l1l2-tech-award-art-and-design-practice-21181l-comp-3.pdf"
+          },
+          {
+            "label": "Pearson · Specification - BTEC Level 1/Level 2 Tech Award in Art and Design Practice",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/art-and-design-practice/2017/specification-and-sample-assessments/SPEC-BTEC-Tech-Award-Art-Design-Practice.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Material",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/art-and-design-practice/2017/specification-and-sample-assessments/Additional-Sample-Assessment-Material-Component-3.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/art-and-design-practice/2017/specification-and-sample-assessments/SAM-BTEC-Tech-Award-Art%26Design-Practice.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Child Development",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Examiner report · February 2023 · Component 3 · Examiner Report - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Child-Development/2017/External-assessments/21423k-comp3-pef-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · February 2023 · Component 3 · Mark Scheme - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Child-Development/2017/External-assessments/21423k-comp3-rms-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · February 2023 · Component 3 · Question Paper - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Child-Development/2017/External-assessments/btec-tech-award-child-development-21423k-comp-3-feb-2023.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · June 2023 · Component 3 · Examiner Report - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Child-Development/2017/External-assessments/21423k-comp3-pef-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2023 · Component 3 · Mark Scheme - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Child-Development/2017/External-assessments/21423k-comp3-rms-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · June 2023 · Component 3 · Question Paper - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Child-Development/2017/External-assessments/btec-tech-award-child-development-21423k-comp-3-june-2023.pdf"
+          },
+          {
+            "label": "Pearson · Specification - Pearson Edexcel BTEC Level 1/ Level 2 Tech Award in Child Development",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/child-development/2017/specification-and-sample-assessments/SPEC-TA-Child-Development.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Material Component 3 - Supporting Children to Play, Learn and Develop Mark Scheme",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/child-development/2017/specification-and-sample-assessments/Additional-sample-assessment-material-child-development-component-3-mark-scheme.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Material Component 3 - Supporting Children to Play, Learn and Develop Question Paper",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/child-development/2017/specification-and-sample-assessments/Additional-sample-assessment-material-child-development-component-3.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/child-development/2017/specification-and-sample-assessments/SAM-Tech-Award-Child-Development.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Creative Media Production",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Examiner report · June 2023 · Component 3 · Examiner Report - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Creative-Media-Production/2017/External-assessments/21153k-comp3-pef-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2023 · Component 3 · Mark Scheme - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Creative-Media-Production/2017/External-assessments/21153k-comp3-rms-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Specification - BTEC Tech Award in Creative Media Production Level 1/2",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/creative-media-production/2017/Specification%20and%20sample%20assessments/BTEC-Level-1-2-Tech-Award-in-Creative-Media-Production-Spec.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Material - BTEC Level 1/Level 2 Tech Award in Creative Media Production",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/creative-media-production/2017/Specification%20and%20sample%20assessments/BTEC-L1-L2-Tech-Award-Creative-Digital-Media-Production-Component-3-21154K-Additional-Sample-Assessment-Material.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material - BTEC Level 1/Level 2 Tech Award in Creative Media Production",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/creative-media-production/2017/Specification%20and%20sample%20assessments/BTEC-Level-1and2-Tech-Award-in-Creative-Media-Production-SAM.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Digital Information Technology",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Examiner report · February 2023 · Component 3 · Examiner Report - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Digital-Information-Technology/2017/External-assessments/21193l-comp3-pef-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · February 2023 · Component 3 · Mark Scheme - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Digital-Information-Technology/2017/External-assessments/21193l-comp3-rms-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · February 2023 · Component 3 · Question Paper - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Digital-Information-Technology/2017/External-assessments/p74802-btec-l1l2-tech-award-digital-information-technology-21193l-component-3.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · June 2023 · Component 3 · Examiner Report - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Digital-Information-Technology/2017/External-assessments/21193l-comp3-pef-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2023 · Component 3 · Mark Scheme - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Digital-Information-Technology/2017/External-assessments/21193l-comp3-rms-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Specification - Pearson BTEC Level 1/2 Tech Award in Digital Information Technology",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/information-technology/2017/specification-and-sample-assessments/Spec-BTEC-L1-2TECHAWD-DIT.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Material - Component 3 :Effective Digital Working Practices",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/information-technology/2017/specification-and-sample-assessments/63296-BTEC-L2-TechAward-DIT-21193L-AddSAM-Unit3-FULL.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material - Component 3 :Effective Digital Working Practices",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/information-technology/2017/specification-and-sample-assessments/SAM-BTEC-L1-2-Tech-Award-in-Digital-Information-Technology1.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Engineering",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Examiner report · June 2024 · Component 3 · Examiner Report - Component 3 - June 2024",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Engineering/2017/External-assessments/21141k-comp-3-pef-20240821.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2024 · Component 3 · Mark Scheme - Component 3 - June 2024",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Engineering/2017/External-assessments/21141k-comp-3-rms-20240821.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · June 2024 · Component 3 · Question Paper - Component 3 - June 2024",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Engineering/2017/External-assessments/question-paper-component-3-june-2024.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · February 2023 · Component 3 · Examiner Report - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Engineering/2017/External-assessments/21141k-comp3-pef-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · February 2023 · Component 3 · Mark Scheme - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Engineering/2017/External-assessments/21141k-comp3-rms-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · February 2023 · Component 3 · Question Paper - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Engineering/2017/External-assessments/question-paper-component-3-february-2023.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · June 2023 · Component 3 · Examiner Report - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Engineering/2017/External-assessments/21141k-comp3-pef-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2023 · Component 3 · Mark Scheme - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Engineering/2017/External-assessments/21141k-comp3-rms-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · June 2023 · Component 3 · Question Paper - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Engineering/2017/External-assessments/question-paper-component-3-june-2023.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · February 2022 · Component 3 · Question Paper - Component 3 - February 2022",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/external-assessments/21141K_comp3_que_20220406.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · February 2020 · Component 3 · Examiner Report - Component 3 - February 2020",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/external-assessments/21141k-comp3-pef-20200401.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · February 2020 · Component 3 · Question Paper - Component 3 - February 2020",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/external-assessments/21141k-comp3-que-20200401.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · February 2019 · Component 3 · Examiner Report - Component 3 - February 2019",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/external-assessments/21141k-com3-pef-20190403.pdf"
+          },
+          {
+            "label": "Pearson · Externally set task · February 2019 · Component 3 · BTEC Tech Awards Engineering - February 2019",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/external-assessments/btec-l1-l2-engineering-component-3-part-1-feb-2019.pdf"
+          },
+          {
+            "label": "Pearson · Externally set task · February 2019 · Component 3 · BTEC Tech Awards Engineering - February 2019",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/external-assessments/btec-l1-l2-engineering-component-3-part-2-feb-2019.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · June 2019 · Component 3 · Examiner Report - Component 3 - June 2019",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/external-assessments/21141k-unit3-pef-20190821.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2019 · Component 3 · Mark Scheme - Component 3",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/external-assessments/21141k-unit3-rms-20190821.pdf"
+          },
+          {
+            "label": "Pearson · Externally set task · June 2019 · Component 3 · BTEC L1 and L2 Engineering Component 3 Teacher Instructions June 2019",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/external-assessments/btec-l1-l2-engineering-component-3-part-1-june-2019.pdf"
+          },
+          {
+            "label": "Pearson · Specification - BTEC Level 1/Level 2 Tech Award in Engineering",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/Specification-and-sample-assessments/Pearson-BTEC-L12-Tech-Award-in-Engineering-Spec.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material- Responding to an Engineering Brief Part 1",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/Specification-and-sample-assessments/58605%20BTEC%20Part%201%20L1L2%20Tech%20Award%20Engineering%20Unit%203%20Sep%202017.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material- Responding to an Engineering Brief Part 2",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/Specification-and-sample-assessments/58605%20BTEC%20Part%202%20L1L2%20Tech%20Award%20Engineering%20Unit%203%20Sep%202017.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material - Component 3 : Responding to an Engineering Brief",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/engineering/2017/Specification-and-sample-assessments/Pearson-BTEC-L12-Tech-Award-in-Engineering-SAM.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Enterprise",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Examiner report · February 2023 · Component 3 · Examiner Report - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Enterprise/2017/External-assessments/21429k-comp3-pef-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · February 2023 · Component 3 · Mark Scheme - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Enterprise/2017/External-assessments/21429k-comp3-rms-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · June 2023 · Component 3 · Examiner Report - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Enterprise/2017/External-assessments/21429k-comp3-pef-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2023 · Component 3 · Mark Scheme - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Enterprise/2017/External-assessments/21429k-comp3-rms-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · June 2023 · Component 3 · Question Paper - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Enterprise/2017/External-assessments/p74467-btec-l1l2-tech-award-enterprise-level-1-level-2-21429k-component-3.pdf"
+          },
+          {
+            "label": "Pearson · Specification - BTEC Level 1/2 Tech Award in Enterprise",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/enterprise/2017/specification-and-sample-assessments/btec-l12-techawd-enterprise-spec.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/enterprise/2017/specification-and-sample-assessments/SAM-%20BTEC-L1-2-Tech-Award-Enterprise.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Material BTEC L1/L2 Tech Award Enterprise",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/enterprise/2017/specification-and-sample-assessments/BTEC-L1-L2-Tech-Award-Enterprise-21429K-Sep-2018.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Material BTEC L1/L2 Tech Award Enterprise Mark Scheme",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/enterprise/2017/specification-and-sample-assessments/BTEC-L1-L2-Tech-Award-Enterprise-21429K-Sep-2018-Mark-Scheme.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Health & Social Care",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Examiner report · February 2023 · Component 3 · Examiner Report - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2017/External-assessments/21117k-comp3-pef-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · February 2023 · Component 3 · Mark Scheme - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2017/External-assessments/21117k-comp3-rms-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · February 2023 · Component 3 · Question Paper - Component 3 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2017/External-assessments/btec-l1l2-tech-award-health-and-social-care-21117k-component-3.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · June 2023 · Component 3 · Examiner Report - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2017/External-assessments/21117k-comp3-pef-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2023 · Component 3 · Mark Scheme - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2017/External-assessments/21117k-comp3-rms-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · June 2023 · Component 3 · Question Paper - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2017/External-assessments/p71461-btec-l1l2-tech-award-health-and-social-care-21117k-unit-3.pdf"
+          },
+          {
+            "label": "Pearson · Specification - BTEC Tech Award in Health and Social Care",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2017/specification-and-sample-assessments/tech-award-hsc-spec.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Materials - BTEC Tech Award in Health and Social Care",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2017/specification-and-sample-assessments/btec-l1-l2-tech-award-health-and-social-care-21430k-add-sam.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Materials - BTEC Tech Award in Health and Social Care - Mark Scheme",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2017/specification-and-sample-assessments/btec-l1-l2-tech-award-health-and-social-care-21430k-add-sam-mark-scheme.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Materials - BTEC Tech Award in Health and Social Care",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2017/specification-and-sample-assessments/tech-awards-health-and-social-care-sample-assessment.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Music Practice",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Mark scheme · June 2023 · Component 3 · Mark Scheme - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Music-Practice/2017/External-assessments/21211l-comp3-rms-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2021 · Component 3 · Mark Scheme - Component 3 - June 2021",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/music-practice/2017/External_Assessments/21211L_Comp3_rms_2010821.pdf"
+          },
+          {
+            "label": "Pearson · Additional Sample Assessment Material - BTEC Level 1/Level 2 Tech Award in Music Practice",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/music-practice/2017/specification-and-sample-assessments/BTEC-L2-Tech-Award-Music-Practise-21211L-Part-S-AddSAM.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material - Pearson BTEC Level 1/2 Tech Award in Music Practice",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/music-practice/2017/specification-and-sample-assessments/SAM-BTEC-Tech-Award-in-Music-Practice.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Performing Arts",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Examiner report · June 2023 · Component 3 · Examiner Report - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Performing-Arts/2017/External-assessments/21123k-comp3-pef-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · June 2023 · Component 3 · Question Paper - Component 3 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Performing-Arts/2017/External-assessments/w75086-btec-l1-l2-performing-arts-21123k-component-3.pdf"
+          },
+          {
+            "label": "Pearson · Specification - Pearson BTEC Tech Award in Performing Arts",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/performing-arts/2017/specification-and-sample-assessments/9781446939628_BTEC_L1L2_AWD_PA_SPEC.pdf"
+          },
+          {
+            "label": "Pearson · Sample assessment material - Component 3: Responding to a Brief",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/performing-arts/2017/specification-and-sample-assessments/BTEC-Performing-Arts-SAM.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Travel & Tourism",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/News/btec-general-news/btec-tech-awards-results-2023.pdf#page=7",
+        "resources": [
+          {
+            "label": "Pearson · Examiner report · February 2023 · Component 2 · Examiner Report - Component 2 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Travel-and-Tourism/2017/External-assessments/21229l-comp2-pef-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · February 2023 · Component 2 · Mark Scheme - Component 2 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Travel-and-Tourism/2017/External-assessments/21229l-comp2-rms-20230405.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · February 2023 · Component 2 · Question Paper - Component 2 - February 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Travel-and-Tourism/2017/External-assessments/p67665-btec-l1l2-tech-award-travel-tourism-21229l-component-2.pdf"
+          },
+          {
+            "label": "Pearson · Examiner report · June 2023 · Component 2 · Examiner Report - Component 2 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Travel-and-Tourism/2017/External-assessments/21229l-comp2-pef-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Mark scheme · June 2023 · Component 2 · Mark Scheme - Component 2 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Travel-and-Tourism/2017/External-assessments/21229l-comp2-rms-20230823.pdf"
+          },
+          {
+            "label": "Pearson · Question paper · June 2023 · Component 2 · Question Paper - Component 2 - June 2023",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Travel-and-Tourism/2017/External-assessments/p74899-btec-l1l2-tech-award-travel-tourism-21229l-unit-2.pdf"
+          },
+          {
+            "label": "Pearson · Specification - BTEC Level 1/Level 2 Tech Award in Travel and Tourism",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/travel-and-tourism/2017/specification-and-sample-assessments/Spec-Tech-Award-T%26T.pdf"
+          },
+          {
+            "label": "Pearson · Sample Assessment Material - BTEC Level 1/Level 2 Tech Award in Travel and Tourism",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/travel-and-tourism/2017/specification-and-sample-assessments/SAM-Tech-Award-T%26T.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pearson-btec-nationals-qcf-2010",
+    "title": "Pearson BTEC Nationals (2010 QCF)",
+    "scope": "Level 3 · Pearson",
+    "summary": "Former QCF specifications, separate from the 2016/2017 Nationals and newer AAQs. Certification dates vary by award and region. Pearson confirms these awards did not contain external assessment.",
+    "classification": "superseded-specification",
+    "sources": [
+      {
+        "label": "Pearson withdrawal and certification dates",
+        "href": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html"
+      }
+    ],
+    "records": [
+      {
+        "title": "Applied Science",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2010/Specification/9781446934715_BTEC_90c_L3_AppSci_Iss3.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Art & Design",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Art-and-Design/2010/Specification/9781446934746_BTEC_90c_L3_ArtDgn_Iss3.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Aviation Operations",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification - Pearson BTEC Level 3 in Aviation Operations (QCF)",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Aviation-Operations/2010/Specification/9781446935262-btec-90c-l3-aviationops-iss2.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Business",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Business/2010/Specification/9781446934241_BTEC_90c_L3_Business_Iss4.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Construction & The Built Environment",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification - BTEC Level 3 in Construction and the Built Environment (QCF)",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Construction-and-the-Built-Environment/2010/Specification/9781446934449_BTEC_90C_CBE_Issue_8.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Creative Media Production",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification - BTEC Level 3 in Creative Media Production (QCF)",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Creative-Media-Production/2010/Specification/9781446934593_BTEC_90c_L3_CMediaProd_Iss3.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Engineering",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2010/Specification/9781446934647_BTEC_90c_L3_Eng_Iss4.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Environmental Sustainability",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Environmental-Sustainability/2010/Specification/9781446934463_BTEC_Nats_L3_EnvSustainability_Iss2.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Health & Social Care",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2010/Specification/9781446934623_BTEC_90c_L3_HSC_L3_Iss4.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Hospitality",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification - BTEC in Hospitality (QCF)",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Hospitality/2010/Specification/9781446934616-btec-90c-l3-hospitality-iss3.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Information Technology",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Level 3 in Information Technology (QCF)",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Information-Technology/2010/Specification/9781446934203-btec-90c-l3-it-iss3.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Music",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · BTEC Level 3 in Music and Music Technology",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Music/2010/Specification/btec-level-3-in-music-and-music-technology.pdf"
+          },
+          {
+            "label": "Pearson · BTEC Specification update",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Music/2010/teaching-and-learning-materials/BTEC-Spec-Update-L3-Ext-Dips-Music-Music-Tech-Dec2010%20(1).pdf"
+          },
+          {
+            "label": "Pearson · BTEC unit update",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Music/2010/teaching-and-learning-materials/BTEC-Unit-Update-L3-Music-Tech-Events-Support-Dec2010.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Performing Arts",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Performing-Arts/2010/Specification/9781446934678_BTEC_90c_L3_PerfArt_Iss3.pdf"
+          },
+          {
+            "label": "Pearson · Specification update - July 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Performing-Arts/2010/Specification/spec-update-Perf-Arts-July-2010.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Sport",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification- Sport",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2010/Specification/9781446934388-btec-90c-l3-sport-iss3.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Sport & Exercise Science",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification - BTEC in Sport and Exercise Sciences (QCF)",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport-and-Exercise-Sciences/2010/Specification/978144693437-btec-90c-l3-ses-iss3.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Travel & Tourism",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Travel-and-Tourism/2010/Specification/9781446934753_BTEC_90c_L3_TT_Iss3.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Vehicle Technology",
+        "source": "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html",
+        "resources": [
+          {
+            "label": "Pearson · Specification",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Vehicle-Technology/2010/Specification/9781446934777_BTEC_Splt_L3_VTechn_Issue_4.pdf"
+          }
+        ]
+      }
+    ]
+  }
+]
