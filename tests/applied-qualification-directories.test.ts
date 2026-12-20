@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { otherQualificationMenus } from "../src/lib/otherQualificationMenu";
 import { otherDropdown } from "../src/lib/navigation";
 import { addedQualifications, deferredQualifications } from "../src/lib/qualificationAdditions";
 import { appliedFamily } from "../src/lib/qualificationFamilies";
@@ -9,7 +10,7 @@ import { allSubjectsForLevel, examBoardsFor, resolveSubjectForLevel, slugify } f
 test("Other opens separate directories without changing existing course routes", () => {
   assert.deepEqual(otherDropdown.slice(0,4).map(item => item.href), ["/level-2", "/level-3", "/t-levels", "/btecs"]);
   const suites = addedQualifications.filter(row => appliedFamily(row.subject));
-  assert.ok(suites.filter(row => appliedFamily(row.subject) === "t-levels").length >= 30);
+  assert.ok(suites.filter(row => appliedFamily(row.subject) === "t-levels").length === 13);
   assert.ok(suites.filter(row => appliedFamily(row.subject) === "btecs").length === 9);
   for (const row of suites) {
     if (row.level !== "level-2" && row.level !== "level-3") continue;
@@ -84,4 +85,27 @@ test("Level 2 keeps maths, Functional Skills, applied STEM and sport without nic
     "Additional Core Cymraeg", "Performing Arts", "Hospitality and Catering", "BTEC Enterprise (Tech Award)"]) {
     assert.equal(resolveSubjectForLevel("level-2", slugify(subject)), undefined, subject);
   }
+});
+
+test("Other expands both applied families and opens exact course pages", () => {
+  const tLevels = otherQualificationMenus["/t-levels"]!;
+  const btecs = otherQualificationMenus["/btecs"]!;
+  assert.equal(tLevels.length, 8);
+  assert.equal(btecs.length, 9);
+  assert.ok(tLevels.some(course => course.href === "/level-3/t-level-health/edexcel"));
+  assert.ok(btecs.some(course => course.href === "/level-2/btec-health-and-social-care-tech-award/edexcel"));
+  assert.ok(btecs.some(course => course.href === "/level-3/btec-sport-national-2016/edexcel"));
+  assert.ok(!tLevels.some(course => course.href.includes("legacy-cohort")));
+  assert.ok(!otherQualificationMenus["/level-2"]!.some(course => course.href.includes("/btec-")));
+  assert.ok(!otherQualificationMenus["/level-3"]!.some(course => /\/(t-level-|btec-)/.test(course.href)));
+  assert.equal(new Set([...tLevels, ...btecs].map(course => course.href)).size, 17);
+  for (const link of [...tLevels, ...btecs]) {
+    const [, level, slug, board] = link.href.split("/");
+    assert.ok(level === "level-2" || level === "level-3");
+    const subject = resolveSubjectForLevel(level, slug);
+    assert.ok(subject, link.href);
+    assert.ok(examBoardsFor(level, subject).some(item => item.code === board), link.href);
+  }
+  assert.equal(resolveSubjectForLevel("level-3", "t-level-finance"), undefined);
+  assert.ok(getSpecificationDocs("level-3", "t-level-finance", "edexcel").length);
 });

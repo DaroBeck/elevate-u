@@ -6,13 +6,13 @@ import { examBoardsFor, slugify } from "@/lib/subjects";
 const copy = {
   "t-levels": {
     title: "T Levels",
-    description: "Browse T Level subjects and their official specifications. If you started under an older specification, check the legacy-cohort section.",
+    description: "Browse the T Levels covered on ElevateU. If you started under an older specification, check the legacy-cohort section.",
     source: "https://www.tlevels.gov.uk/students/subjects",
     sourceLabel: "Official T Level subject list",
   },
   btecs: {
     title: "BTECs",
-    description: "Find your Pearson BTEC by level, subject and qualification code. Course pages link to official specifications and any public assessment resources listed here.",
+    description: "Browse the Pearson BTECs covered on ElevateU by level, subject and qualification code. Course pages link to official specifications and any public assessment resources listed here.",
     source: "https://qualifications.pearson.com/en/qualifications/btec.html",
     sourceLabel: "Official Pearson BTEC qualifications",
   },
