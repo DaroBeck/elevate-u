@@ -37,6 +37,6 @@ test("Cambridge 2012 papers and candidate inserts use exact subject routes witho
       urls.add(item.href);
     }
   }
-  assert.equal(Object.keys(preU).length, 8);
-  assert.deepEqual([urls.size, papers], [20, 16]);
+  assert.equal(Object.keys(preU).length, 9);
+  assert.deepEqual([urls.size, papers], [21, 17]);
 });
