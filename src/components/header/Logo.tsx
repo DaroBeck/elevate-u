@@ -34,7 +34,8 @@ export function Logo() {
       aria-label="ElevateU home"
     >
       <BrandMark />
-      <span className="text-xl sm:text-2xl lg:text-xl xl:text-2xl font-bold tracking-tight text-foreground">
+      {/* Between lg and xl the level menus need the room, so only the mark shows. */}
+      <span className="text-xl sm:text-2xl lg:hidden xl:inline xl:text-2xl font-bold tracking-tight text-foreground">
         Elevate<span className="text-[var(--site-brand-end)]">U</span>
       </span>
     </Link>

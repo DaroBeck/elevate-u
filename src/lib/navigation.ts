@@ -19,6 +19,9 @@ export const levelNav: NavItem[] = [
   { label: "A LEVEL", href: "/a-level" },
   { label: "IB", href: "/ib" },
   { label: "AP", href: "/ap" },
+  { label: "NATIONAL 5", href: "/national-5" },
+  { label: "HIGHER", href: "/higher" },
+  { label: "ADVANCED HIGHER", href: "/advanced-higher" },
 ];
 
 // The desktop header's level menus. Related levels share one menu, so its
@@ -34,6 +37,14 @@ export const headerLevelMenus: HeaderLevelMenu[] = [
   { label: "AS & A LEVEL", levels: [{ label: "AS Level", href: "/as-level" }, { label: "A Level", href: "/a-level" }] },
   { label: "IB", levels: [navItem("/ib")] },
   { label: "AP", levels: [navItem("/ap")] },
+  {
+    label: "SCOTLAND",
+    levels: [
+      { label: "National 5", href: "/national-5" },
+      { label: "Higher", href: "/higher" },
+      { label: "Advanced Higher", href: "/advanced-higher" },
+    ],
+  },
 ];
 
 // Contents of the "OTHER" dropdown in the desktop header.

@@ -23,7 +23,7 @@ const coursePreview = [
 const qualificationLevels = [
   ...levelNav.map((level) => ({
     ...level,
-    label: level.href === "/o-level" ? "O Level" : level.href === "/a-level" ? "A Level" : level.href === "/as-level" ? "AS Level" : level.label,
+    label: ({ "/o-level": "O Level", "/a-level": "A Level", "/as-level": "AS Level", "/national-5": "National 5", "/higher": "Higher", "/advanced-higher": "Advanced Higher" } as Record<string, string>)[level.href] ?? level.label,
   })),
   { label: "Level 2", href: "/level-2" },
   { label: "Level 3", href: "/level-3" },

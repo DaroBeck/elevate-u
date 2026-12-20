@@ -14,6 +14,7 @@ import {
   subjectsForLevel,
   type Level,
 } from "@/lib/subjects";
+import { isScottishLevel, sqaBoard, sqaCategoriesFor } from "@/lib/sqaCourses";
 import { useNavDropdownClose } from "./NavDropdown";
 
 type MenuLink = { label: string; href: string };
@@ -36,6 +37,17 @@ function buildGroups(level: Level, levelHref: string): MenuGroup[] {
       entries: category.subjects.map((subject) => ({
         label: subject,
         directHref: `/ap/${slugify(subject)}/collegeboard`,
+        links: [],
+      })),
+    }));
+  }
+  if (isScottishLevel(level)) {
+    return sqaCategoriesFor(level).map((category) => ({
+      key: category.name,
+      label: category.name,
+      entries: category.subjects.map((subject) => ({
+        label: subject,
+        directHref: `${levelHref}/${slugify(subject)}/${sqaBoard.code}`,
         links: [],
       })),
     }));

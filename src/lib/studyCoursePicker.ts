@@ -47,6 +47,7 @@ export function pickerQueryLevel(query: string): Level | undefined {
     [/\bi\s*gcse\b|\binternational gcse\b/,"igcse"],[/\bgcse\b/,"gcse"],
     [/\bas(?:\s+level)?\b/,"as-level"],[/\ba\s*level\b/,"a-level"],
     [/\bo\s*level\b/,"o-level"],[/\blevel\s*2\b/,"level-2"],[/\blevel\s*3\b/,"level-3"],
+    [/\bnational\s*5\b|\bn5\b/,"national-5"],[/\badvanced\s+higher\b/,"advanced-higher"],[/^higher$|\b(?:sqa|scottish)\s+higher\b/,"higher"],
     [/\bib\b|\binternational baccalaureate\b/,"ib"],[/\bap\b|\badvanced placement\b/,"ap"],
   ];
   // “AS” on its own is unambiguous here; in general prose prefer “AS level”.

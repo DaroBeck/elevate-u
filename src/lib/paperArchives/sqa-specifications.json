@@ -1,0 +1,1368 @@
+{
+ "national-5/accounting/sqa": [
+  {
+   "label": "National 5 Accounting course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-accounting.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47434.html"
+  }
+ ],
+ "national-5/administration-and-it/sqa": [
+  {
+   "label": "National 5 Administration and IT course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AdministrationAndITCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47435.html"
+  }
+ ],
+ "national-5/applications-of-mathematics/sqa": [
+  {
+   "label": "National 5 Applications of Mathematics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-applications-mathematics.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/81281.html"
+  }
+ ],
+ "national-5/art-and-design/sqa": [
+  {
+   "label": "National 5 Art and Design course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-art-design.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47388.html"
+  }
+ ],
+ "national-5/biology/sqa": [
+  {
+   "label": "National 5 Biology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-biology.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47427.html"
+  }
+ ],
+ "national-5/business-management/sqa": [
+  {
+   "label": "National 5 Business Management course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-bus-management.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47436.html"
+  }
+ ],
+ "national-5/cantonese/sqa": [
+  {
+   "label": "National 5 Modern Languages course specification (covers Cantonese)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47415.html"
+  }
+ ],
+ "national-5/care/sqa": [
+  {
+   "label": "National 5 Care course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/CareCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47396.html"
+  }
+ ],
+ "national-5/chemistry/sqa": [
+  {
+   "label": "National 5 Chemistry course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-chemistry.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47428.html"
+  }
+ ],
+ "national-5/classical-studies/sqa": [
+  {
+   "label": "National 5 Classical Studies course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-classical-studies.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47445.html"
+  }
+ ],
+ "national-5/computing-science/sqa": [
+  {
+   "label": "National 5 Computing Science course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-computing-science.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/56923.html"
+  }
+ ],
+ "national-5/dance/sqa": [
+  {
+   "label": "National 5 Dance course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-dance.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47389.html"
+  }
+ ],
+ "national-5/design-and-manufacture/sqa": [
+  {
+   "label": "National 5 Design and Manufacture course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/DesignAndManufactureCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47457.html"
+  }
+ ],
+ "national-5/drama/sqa": [
+  {
+   "label": "National 5 Drama course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-drama.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47390.html"
+  }
+ ],
+ "national-5/economics/sqa": [
+  {
+   "label": "National 5 Economics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-economics.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47437.html"
+  }
+ ],
+ "national-5/electronics/sqa": [
+  {
+   "label": "National 5 Electronics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-electronics.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47460.html"
+  }
+ ],
+ "national-5/engineering-science/sqa": [
+  {
+   "label": "National 5 Engineering Science course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/EngineeringScienceCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47458.html"
+  }
+ ],
+ "national-5/english/sqa": [
+  {
+   "label": "National 5 English course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-english.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47410.html"
+  }
+ ],
+ "national-5/environmental-science/sqa": [
+  {
+   "label": "National 5 Environmental Science course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-environmental-science.pdf"
+  },
+  {
+   "label": "National 5 Environmental Science course specification (session 2020-21)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-environmental-science-course-spec.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47429.html"
+  }
+ ],
+ "national-5/esol/sqa": [
+  {
+   "label": "National 5 ESOL course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/ESOLCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47411.html"
+  }
+ ],
+ "national-5/fashion-and-textile-technology/sqa": [
+  {
+   "label": "National 5 Fashion and Textile Technology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-fashion-textile-technology.pdf"
+  },
+  {
+   "label": "National 5 Fashion and Textile Technology course specification (session 2027–28)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-fashion-textile-technology2027.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/56939.html"
+  }
+ ],
+ "national-5/french/sqa": [
+  {
+   "label": "National 5 Modern Languages course specification (covers French)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47415.html"
+  }
+ ],
+ "national-5/gaelic-learners/sqa": [
+  {
+   "label": "National 5 Modern Languages course specification (covers Gaelic (Learners))",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47415.html"
+  }
+ ],
+ "national-5/gaidhlig/sqa": [
+  {
+   "label": "National 5 Gàidhlig course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/GaidhligCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47412.html"
+  }
+ ],
+ "national-5/geography/sqa": [
+  {
+   "label": "National 5 Geography course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-geography.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47446.html"
+  }
+ ],
+ "national-5/german/sqa": [
+  {
+   "label": "National 5 Modern Languages course specification (covers German)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47415.html"
+  }
+ ],
+ "national-5/graphic-communication/sqa": [
+  {
+   "label": "National 5 Graphic Communication course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/GraphicCommunicationCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47459.html"
+  }
+ ],
+ "national-5/health-and-food-technology/sqa": [
+  {
+   "label": "National 5 Health and Food Technology course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HealthandFoodTechnologyCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47397.html"
+  }
+ ],
+ "national-5/history/sqa": [
+  {
+   "label": "National 5 History course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-history.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47447.html"
+  }
+ ],
+ "national-5/italian/sqa": [
+  {
+   "label": "National 5 Modern Languages course specification (covers Italian)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47415.html"
+  }
+ ],
+ "national-5/latin/sqa": [
+  {
+   "label": "National 5 Latin course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-latin.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47413.html"
+  }
+ ],
+ "national-5/mandarin-simplified/sqa": [
+  {
+   "label": "National 5 Modern Languages course specification (covers Mandarin (Simplified))",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47415.html"
+  }
+ ],
+ "national-5/mandarin-traditional/sqa": [
+  {
+   "label": "National 5 Modern Languages course specification (covers Mandarin (Traditional))",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47415.html"
+  }
+ ],
+ "national-5/mathematics/sqa": [
+  {
+   "label": "National 5 Mathematics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-mathematics.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47419.html"
+  }
+ ],
+ "national-5/media/sqa": [
+  {
+   "label": "National 5 Media course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-media.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47414.html"
+  }
+ ],
+ "national-5/modern-studies/sqa": [
+  {
+   "label": "National 5 Modern Studies course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-studies.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47448.html"
+  }
+ ],
+ "national-5/music/sqa": [
+  {
+   "label": "National 5 Music course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-music.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47391.html"
+  }
+ ],
+ "national-5/music-technology/sqa": [
+  {
+   "label": "National 5 Music Technology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-music-technology.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/56950.html"
+  }
+ ],
+ "national-5/philosophy/sqa": [
+  {
+   "label": "National 5 Philosophy course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-philosophy-course-specification.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47398.html"
+  }
+ ],
+ "national-5/physical-education/sqa": [
+  {
+   "label": "National 5 Physical Education course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-physical-education.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47399.html"
+  }
+ ],
+ "national-5/physics/sqa": [
+  {
+   "label": "National 5 Physics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-physics.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47430.html"
+  }
+ ],
+ "national-5/practical-cake-craft/sqa": [
+  {
+   "label": "National 5 Practical Cake Craft course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-practical-cake-craft.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/56929.html"
+  }
+ ],
+ "national-5/practical-cookery/sqa": [
+  {
+   "label": "National 5 Practical Cookery course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-practical-cookery.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47439.html"
+  }
+ ],
+ "national-5/practical-metalworking/sqa": [
+  {
+   "label": "National 5 Practical Metalworking course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-practical-metalworking.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47461.html"
+  }
+ ],
+ "national-5/practical-woodworking/sqa": [
+  {
+   "label": "National 5 Practical Woodworking course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-practical-woodworking.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47462.html"
+  }
+ ],
+ "national-5/psychology/sqa": [
+  {
+   "label": "National 5 Psychology course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/PsychologyCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47401.html"
+  }
+ ],
+ "national-5/religious-moral-and-philosophical-studies/sqa": [
+  {
+   "label": "National 5 Religious, Moral and Philosophical Studies course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-rmps.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47421.html"
+  }
+ ],
+ "national-5/sociology/sqa": [
+  {
+   "label": "National 5 Sociology course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/SociologyCourseSpecN5.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47402.html"
+  }
+ ],
+ "national-5/spanish/sqa": [
+  {
+   "label": "National 5 Modern Languages course specification (covers Spanish)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47415.html"
+  }
+ ],
+ "national-5/urdu/sqa": [
+  {
+   "label": "National 5 Modern Languages course specification (covers Urdu)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "National 5 course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47415.html"
+  }
+ ],
+ "higher/accounting/sqa": [
+  {
+   "label": "Higher Accounting course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-accounting.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47917.html"
+  }
+ ],
+ "higher/administration-and-it/sqa": [
+  {
+   "label": "Higher Administration and IT course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-administration-it.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47918.html"
+  }
+ ],
+ "higher/applications-of-mathematics/sqa": [
+  {
+   "label": "Higher Applications of Mathematics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-applications-mathematics.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/93396.html"
+  }
+ ],
+ "higher/art-and-design/sqa": [
+  {
+   "label": "Higher Art and Design course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-art-design.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47892.html"
+  }
+ ],
+ "higher/biology/sqa": [
+  {
+   "label": "Higher Biology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-biology.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47912.html"
+  }
+ ],
+ "higher/business-management/sqa": [
+  {
+   "label": "Higher Business Management course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-bus-management.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47919.html"
+  }
+ ],
+ "higher/cantonese/sqa": [
+  {
+   "label": "Higher Modern Languages course specification (covers Cantonese)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47909.html"
+  }
+ ],
+ "higher/care/sqa": [
+  {
+   "label": "Higher Care course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HigherCourseSpecCare.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47897.html"
+  }
+ ],
+ "higher/chemistry/sqa": [
+  {
+   "label": "Higher Chemistry course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-chemistry.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47913.html"
+  }
+ ],
+ "higher/childcare-and-development/sqa": [
+  {
+   "label": "Higher Childcare and Development course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HigherCourseSpecChildcareandDevelopment.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47898.html"
+  }
+ ],
+ "higher/classical-studies/sqa": [
+  {
+   "label": "Higher Classical Studies course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-classical-studies.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47921.html"
+  }
+ ],
+ "higher/computing-science/sqa": [
+  {
+   "label": "Higher Computing Science course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-computing-science.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/56924.html"
+  }
+ ],
+ "higher/dance/sqa": [
+  {
+   "label": "Higher Dance course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-dance.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47893.html"
+  }
+ ],
+ "higher/design-and-manufacture/sqa": [
+  {
+   "label": "Higher Design and Manufacture course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HigherCourseSpecDesignAndManufacture.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47927.html"
+  }
+ ],
+ "higher/drama/sqa": [
+  {
+   "label": "Higher Drama course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-drama.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47894.html"
+  }
+ ],
+ "higher/economics/sqa": [
+  {
+   "label": "Higher Economics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-economics.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47920.html"
+  }
+ ],
+ "higher/engineering-science/sqa": [
+  {
+   "label": "Higher Engineering Science course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HigherCourseSpecEngineeringScience.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47928.html"
+  }
+ ],
+ "higher/english/sqa": [
+  {
+   "label": "Higher English course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-english.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47904.html"
+  }
+ ],
+ "higher/environmental-science/sqa": [
+  {
+   "label": "Higher Environmental Science course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-environmental-science.pdf"
+  },
+  {
+   "label": "Higher Environmental Science course specification (session 2020–21)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/higher-environmental-science-course-spec.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47914.html"
+  }
+ ],
+ "higher/esol/sqa": [
+  {
+   "label": "Higher ESOL course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HigherCourseSpecESOL.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47905.html"
+  }
+ ],
+ "higher/fashion-and-textile-technology/sqa": [
+  {
+   "label": "Higher Fashion and Textile Technology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-fashion-textile-technology.pdf"
+  },
+  {
+   "label": "Higher Fashion and Textile Technology course specification (session 2027–28)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-fashion-textile-technology2027.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/56940.html"
+  }
+ ],
+ "higher/french/sqa": [
+  {
+   "label": "Higher Modern Languages course specification (covers French)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47909.html"
+  }
+ ],
+ "higher/gaelic-learners/sqa": [
+  {
+   "label": "Higher Modern Languages course specification (covers Gaelic (Learners))",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47909.html"
+  }
+ ],
+ "higher/gaidhlig/sqa": [
+  {
+   "label": "Higher Gàidhlig course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HigherCourseSpecGaidhlig.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47906.html"
+  }
+ ],
+ "higher/geography/sqa": [
+  {
+   "label": "Higher Geography course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-geography.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47922.html"
+  }
+ ],
+ "higher/german/sqa": [
+  {
+   "label": "Higher Modern Languages course specification (covers German)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47909.html"
+  }
+ ],
+ "higher/graphic-communication/sqa": [
+  {
+   "label": "Higher Graphic Communication course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HigherCourseSpecGraphComm.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47929.html"
+  }
+ ],
+ "higher/health-and-food-technology/sqa": [
+  {
+   "label": "Higher Health and Food Technology course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HigherCourseSpecHFT.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47899.html"
+  }
+ ],
+ "higher/history/sqa": [
+  {
+   "label": "Higher History course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-history.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47923.html"
+  }
+ ],
+ "higher/human-biology/sqa": [
+  {
+   "label": "Higher Human Biology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-human-biology.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47915.html"
+  }
+ ],
+ "higher/italian/sqa": [
+  {
+   "label": "Higher Modern Languages course specification (covers Italian)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47909.html"
+  }
+ ],
+ "higher/latin/sqa": [
+  {
+   "label": "Higher Latin course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-latin.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47907.html"
+  }
+ ],
+ "higher/mandarin-simplified/sqa": [
+  {
+   "label": "Higher Modern Languages course specification (covers Mandarin (Simplified))",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47909.html"
+  }
+ ],
+ "higher/mandarin-traditional/sqa": [
+  {
+   "label": "Higher Modern Languages course specification (covers Mandarin (Traditional))",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47909.html"
+  }
+ ],
+ "higher/mathematics/sqa": [
+  {
+   "label": "Higher Mathematics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-mathematics.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47910.html"
+  }
+ ],
+ "higher/media/sqa": [
+  {
+   "label": "Higher Media course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-media.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47908.html"
+  }
+ ],
+ "higher/modern-studies/sqa": [
+  {
+   "label": "Higher Modern Studies course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-studies.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47924.html"
+  }
+ ],
+ "higher/music/sqa": [
+  {
+   "label": "Higher Music course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-music.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47895.html"
+  }
+ ],
+ "higher/music-technology/sqa": [
+  {
+   "label": "Higher Music Technology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-music-technology.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/56951.html"
+  }
+ ],
+ "higher/philosophy/sqa": [
+  {
+   "label": "Higher Philosophy course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/h-course-spec-philosophy.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47900.html"
+  }
+ ],
+ "higher/photography/sqa": [
+  {
+   "label": "Higher Photography course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-photography.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47896.html"
+  }
+ ],
+ "higher/physical-education/sqa": [
+  {
+   "label": "Higher Physical Education course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-physical-education.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47901.html"
+  }
+ ],
+ "higher/physics/sqa": [
+  {
+   "label": "Higher Physics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-physics.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47916.html"
+  }
+ ],
+ "higher/politics/sqa": [
+  {
+   "label": "Higher Politics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-politics.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47925.html"
+  }
+ ],
+ "higher/psychology/sqa": [
+  {
+   "label": "Higher Psychology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-psychology.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47902.html"
+  }
+ ],
+ "higher/religious-moral-and-philosophical-studies/sqa": [
+  {
+   "label": "Higher Religious, Moral and Philosophical Studies course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-rmps.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47911.html"
+  }
+ ],
+ "higher/sociology/sqa": [
+  {
+   "label": "Higher Sociology course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/HigherCourseSpecSociology.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47903.html"
+  }
+ ],
+ "higher/spanish/sqa": [
+  {
+   "label": "Higher Modern Languages course specification (covers Spanish)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47909.html"
+  }
+ ],
+ "higher/urdu/sqa": [
+  {
+   "label": "Higher Modern Languages course specification (covers Urdu)",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-modern-languages.pdf"
+  },
+  {
+   "label": "Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/47909.html"
+  }
+ ],
+ "advanced-higher/accounting/sqa": [
+  {
+   "label": "Advanced Higher Accounting course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-accounting.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48461.html"
+  }
+ ],
+ "advanced-higher/art-and-design-design/sqa": [
+  {
+   "label": "Advanced Higher Art and Design (Design) course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-art-design-design.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48494.html"
+  }
+ ],
+ "advanced-higher/art-and-design-expressive/sqa": [
+  {
+   "label": "Advanced Higher Art and Design (Expressive) course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-art-design-expressive.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48495.html"
+  }
+ ],
+ "advanced-higher/biology/sqa": [
+  {
+   "label": "Advanced Higher Biology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-biology.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48458.html"
+  }
+ ],
+ "advanced-higher/business-management/sqa": [
+  {
+   "label": "Advanced Higher Business Management course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-business-management.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48462.html"
+  }
+ ],
+ "advanced-higher/cantonese/sqa": [
+  {
+   "label": "Advanced Higher Modern Languages course specification (covers Cantonese)",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecModernLanguages.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48456.html"
+  }
+ ],
+ "advanced-higher/chemistry/sqa": [
+  {
+   "label": "Advanced Higher Chemistry course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-chemistry.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48459.html"
+  }
+ ],
+ "advanced-higher/classical-studies/sqa": [
+  {
+   "label": "Advanced Higher Classical Studies course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-classical-studies.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48464.html"
+  }
+ ],
+ "advanced-higher/computing-science/sqa": [
+  {
+   "label": "Advanced Higher Computing Science course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-computing-science.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48508.html"
+  }
+ ],
+ "advanced-higher/design-and-manufacture/sqa": [
+  {
+   "label": "Advanced Higher Design and Manufacture course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecDesignandManufacture.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48468.html"
+  }
+ ],
+ "advanced-higher/drama/sqa": [
+  {
+   "label": "Advanced Higher Drama course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-drama.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48449.html"
+  }
+ ],
+ "advanced-higher/economics/sqa": [
+  {
+   "label": "Advanced Higher Economics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-economics.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48463.html"
+  }
+ ],
+ "advanced-higher/engineering-science/sqa": [
+  {
+   "label": "Advanced Higher Engineering Science course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecEngineeringScience.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48469.html"
+  }
+ ],
+ "advanced-higher/english/sqa": [
+  {
+   "label": "Advanced Higher English course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-english.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48453.html"
+  }
+ ],
+ "advanced-higher/french/sqa": [
+  {
+   "label": "Advanced Higher Modern Languages course specification (covers French)",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecModernLanguages.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48456.html"
+  }
+ ],
+ "advanced-higher/gaelic-learners/sqa": [
+  {
+   "label": "Advanced Higher Modern Languages course specification (covers Gaelic (Learners))",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecModernLanguages.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48456.html"
+  }
+ ],
+ "advanced-higher/gaidhlig/sqa": [
+  {
+   "label": "Advanced Higher Gàidhlig course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecGaidhlig.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48454.html"
+  }
+ ],
+ "advanced-higher/geography/sqa": [
+  {
+   "label": "Advanced Higher Geography course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecGeography.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48465.html"
+  }
+ ],
+ "advanced-higher/german/sqa": [
+  {
+   "label": "Advanced Higher Modern Languages course specification (covers German)",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecModernLanguages.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48456.html"
+  }
+ ],
+ "advanced-higher/graphic-communication/sqa": [
+  {
+   "label": "Advanced Higher Graphic Communication course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-graphic-communication.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48470.html"
+  }
+ ],
+ "advanced-higher/health-and-food-technology/sqa": [
+  {
+   "label": "Advanced Higher Health and Food Technology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/AHCourseSpecHFT.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48451.html"
+  }
+ ],
+ "advanced-higher/history/sqa": [
+  {
+   "label": "Advanced Higher History course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-history.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48466.html"
+  }
+ ],
+ "advanced-higher/italian/sqa": [
+  {
+   "label": "Advanced Higher Modern Languages course specification (covers Italian)",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecModernLanguages.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48456.html"
+  }
+ ],
+ "advanced-higher/latin/sqa": [
+  {
+   "label": "Advanced Higher Latin course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecLatin.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48455.html"
+  }
+ ],
+ "advanced-higher/mandarin-simplified/sqa": [
+  {
+   "label": "Advanced Higher Modern Languages course specification (covers Mandarin (Simplified))",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecModernLanguages.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48456.html"
+  }
+ ],
+ "advanced-higher/mandarin-traditional/sqa": [
+  {
+   "label": "Advanced Higher Modern Languages course specification (covers Mandarin (Traditional))",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecModernLanguages.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48456.html"
+  }
+ ],
+ "advanced-higher/mathematics/sqa": [
+  {
+   "label": "Advanced Higher Mathematics course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecMathematics.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48507.html"
+  }
+ ],
+ "advanced-higher/mathematics-of-mechanics/sqa": [
+  {
+   "label": "Advanced Higher Mathematics of Mechanics course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecMathematicsOfMechanics.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48505.html"
+  }
+ ],
+ "advanced-higher/modern-studies/sqa": [
+  {
+   "label": "Advanced Higher Modern Studies course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecModernStudies.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48467.html"
+  }
+ ],
+ "advanced-higher/music/sqa": [
+  {
+   "label": "Advanced Higher Music course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-music.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48450.html"
+  }
+ ],
+ "advanced-higher/music-technology/sqa": [
+  {
+   "label": "Advanced Higher Music Technology course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-music-technology.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/90337.html"
+  }
+ ],
+ "advanced-higher/physical-education/sqa": [
+  {
+   "label": "Advanced Higher Physical Education course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physical-education.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48452.html"
+  }
+ ],
+ "advanced-higher/physics/sqa": [
+  {
+   "label": "Advanced Higher Physics course specification",
+   "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-course-spec-physics.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48460.html"
+  }
+ ],
+ "advanced-higher/religious-moral-and-philosophical-studies/sqa": [
+  {
+   "label": "Advanced Higher Religious, Moral and Philosophical Studies course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecRMPS.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48457.html"
+  }
+ ],
+ "advanced-higher/spanish/sqa": [
+  {
+   "label": "Advanced Higher Modern Languages course specification (covers Spanish)",
+   "url": "https://www.sqa.org.uk/files_ccc/AHCourseSpecModernLanguages.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48456.html"
+  }
+ ],
+ "advanced-higher/statistics/sqa": [
+  {
+   "label": "Advanced Higher Statistics course specification",
+   "url": "https://www.sqa.org.uk/files_ccc/ah-course-spec-statistics.pdf"
+  },
+  {
+   "label": "Advanced Higher course page and support materials",
+   "url": "https://www.sqa.org.uk/sqa/48506.html"
+  }
+ ]
+}

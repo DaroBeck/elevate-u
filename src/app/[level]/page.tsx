@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SubjectBoardSelector } from "@/components/subjects/SubjectBoardSelector";
+import { isScottishLevel, sqaBoard, sqaCategoriesFor } from "@/lib/sqaCourses";
 import {
   OTHER_SUBJECTS_LABEL,
   allSubjectsForLevel,
@@ -70,6 +71,41 @@ export default async function LevelPage({
                       {subject === "AP Networking" && (
                         <span className="ml-2 rounded-full border border-white/15 px-2 py-0.5 text-xs text-secondary">Pilot · wider launch 2027</span>
                       )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Scottish levels have one board (SQA), so courses are grouped by area and
+  // link straight to the course page.
+  if (isScottishLevel(level)) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+        <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          {levelLabels[level]} Courses
+        </h1>
+        <p className="mt-2 text-sm text-secondary sm:text-base">
+          {levelLabels[level]} courses from Qualifications Scotland (formerly SQA). Choose a course to see notes and past papers.
+        </p>
+
+        <div className="mt-8 space-y-8">
+          {sqaCategoriesFor(level).map((category) => (
+            <section key={category.name}>
+              <h2 className="text-lg font-bold text-foreground">{category.name}</h2>
+              <ul className="mt-3 flex flex-col divide-y divide-white/10 rounded-2xl border border-white/10">
+                {category.subjects.map((subject) => (
+                  <li key={subject}>
+                    <Link
+                      href={`/${level}/${slugify(subject)}/${sqaBoard.code}`}
+                      className="flex min-h-11 items-center px-4 py-3 text-sm font-medium text-foreground hover:bg-white/5 transition-colors"
+                    >
+                      {subject}
                     </Link>
                   </li>
                 ))}
