@@ -6,7 +6,7 @@ import { archivePaperHash } from "@/lib/paperLinkOverrides";
 import { validPaperDocument } from "@/lib/resourceInbox";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 
-export type ResourceReportTarget = { level: string; subject: string; board: string; section?: string; paperKey?: string };
+export type ResourceReportTarget = { level: string; subject: string; board: string; section?: string; paperKey?: string; questionId?: string };
 export type ResourceReportResult = { ok: true } | { ok: false; error: string } | null;
 
 const routePart = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -41,6 +41,9 @@ export async function reportResource(target: ResourceReportTarget, _previous: Re
   const key = section === "past-papers" && typeof target.paperKey === "string" && target.paperKey.length <= 1500
     ? archivePaperHash(target.paperKey) : "";
   const file = field(formData, "document", 40);
+  const questionId = section === "question-bank" && typeof target.questionId === "string" &&
+    /^[a-z0-9-]{1,240}$/.test(target.questionId) && target.questionId.startsWith([level, target.subject, target.board].join("-") + "-")
+    ? target.questionId : undefined;
   const message = [
     "Resource report: " + (kind === "missing" ? "Missing resource" : "Broken resource"),
     "Course: " + [levelLabels[level], subject, board.name].join(" · "),
@@ -48,6 +51,7 @@ export async function reportResource(target: ResourceReportTarget, _previous: Re
     "Page: " + page,
     ...(item ? ["Document or sitting: " + item.replace(/\n/g, " ")] : []),
     ...(key ? ["Archive reference: " + key] : []),
+    ...(questionId ? ["Question reference: " + questionId] : []),
     ...(key && file && validPaperDocument(file) ? ["File: " + file] : []),
     "", detail,
   ].join("\n");

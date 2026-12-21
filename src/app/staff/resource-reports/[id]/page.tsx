@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
 import { prisma, isDatabaseConfigured } from "@/lib/prisma";
 import { coursePath, parseReport, reportStates, validPaperDocument } from "@/lib/resourceInbox";
+import { repairQuestionHref } from "@/lib/staffRepairQueue";
 import { findContentType } from "@/lib/subjectContent";
 import { archivedPaperForReport, getResourceReport, inboxPath, isReportId, resourceReportName, validatedRoute } from "../store";
 import { loadResourceHistory } from "../history";
@@ -35,7 +36,8 @@ export default async function ResourceReportDetail({params}:{params:Promise<{id:
   if(!row)notFound();
   const report=parseReport(row.message);
   const route=validatedRoute(report);
-  const publicPage=route&&coursePath(route)+(route.section&&findContentType(route.section)?"/"+route.section:"");
+  const resourcePage=route&&coursePath(route)+(route.section&&findContentType(route.section)?"/"+route.section:"");
+  const publicPage=resourcePage&&route?.section==="question-bank"&&report.questionId ? repairQuestionHref(resourcePage,report.questionId)??resourcePage : resourcePage;
   const section=route?.section ?? (report.section==="Specification / syllabus"?"specification":report.section==="Course overview"?"overview":undefined);
   const editor=route&&section&&Object.hasOwn(editors,section)?"/staff/"+editors[section]+"?"+
     new URLSearchParams({level:route.level,subject:route.subject,board:route.board}):undefined;

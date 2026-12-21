@@ -10,9 +10,13 @@ const catalogueKey = /^[\w.()/-]{1,250}$/;
 const privateLimit = 12_000;
 type CaptureStorage = Pick<Storage,"getItem"|"setItem"|"removeItem">;
 
+type QuestionSource = { subjectPath:string; questionId:string; ref:string; sitting:string; paperCode:string };
+export const notebookCorrectionFieldLimit = 6000;
+
 export type NotebookStudyCaptureInput =
   | { kind:"blurt"; subjectPath:string; topic:string; topicId?:string; recall:string; timerSeconds:number; timedOut:boolean; mentionCount?:number; pointCount?:number }
-  | { kind:"question"; subjectPath:string; questionId:string; ref:string; sitting:string; paperCode:string };
+  | ({ kind:"question" } & QuestionSource)
+  | ({ kind:"correction"; original:string; reason:string; corrected:string; awarded:number; max:number } & QuestionSource);
 export type NotebookStudyCapture = {
   id:string; kind:NotebookStudyCaptureInput["kind"]; title:string; resource:NotebookResource; subjectPath:string; content:JSONContent; createdAt:number;
 };
@@ -39,8 +43,8 @@ function authoredRecall(text:string):JSONContent {
 function object(value:unknown):value is Record<string,unknown>{return !!value && typeof value==="object" && !Array.isArray(value);}
 function isCatalogueKey(id:unknown):id is string {return typeof id==="string" && catalogueKey.test(id);}
 function hrefFor(path:string,kind:NotebookStudyCapture["kind"],id?:string) {
-  const page = path + (kind==="question" ? "/question-bank" : "/blurt-mode");
-  return id ? page + "?" + new URLSearchParams({[kind==="question" ? "item" : "topic"]:id}).toString() : page;
+  const page = path + (kind==="blurt" ? "/blurt-mode" : "/question-bank");
+  return id ? page + "?" + new URLSearchParams({[kind==="blurt" ? "topic" : "item"]:id}).toString() : page;
 }
 function sourceHref(href:unknown,path:string,kind:NotebookStudyCapture["kind"]) {
   if(typeof href!=="string" || !href.startsWith("/") || href.startsWith("//") || href.length>700)return;
@@ -48,7 +52,7 @@ function sourceHref(href:unknown,path:string,kind:NotebookStudyCapture["kind"]) 
     const parsed=new URL(href,"https://study-capture.invalid");
     const base=hrefFor(path,kind);
     if(parsed.origin!=="https://study-capture.invalid" || parsed.pathname!==base || parsed.hash)return;
-    const param=kind==="question"?"item":"topic";
+    const param=kind==="blurt"?"topic":"item";
     const values=[...parsed.searchParams.entries()];
     if(!values.length && kind==="blurt")return base;
     if(values.length!==1 || values[0][0]!==param || !isCatalogueKey(values[0][1]))return;
@@ -61,11 +65,32 @@ export function notebookStudyCaptureStorageKey(scope:string) {
 export function buildNotebookStudyCapture(input: NotebookStudyCaptureInput, now = Date.now(), id = globalThis.crypto.randomUUID()):NotebookStudyCapture|null {
   if(!coursePath.test(input.subjectPath) || !Number.isSafeInteger(now) || now<0)return null;
   const base={id,kind:input.kind,subjectPath:input.subjectPath,createdAt:now};
-  if(input.kind==="question"){
+  if(input.kind!=="blurt"){
     if(!isCatalogueKey(input.questionId))return null;
     const ref=label(input.ref,40), sitting=label(input.sitting,60), code=label(input.paperCode,44);
     if(!ref || !sitting || !code)return null;
     const display=`Q${ref} · ${sitting} · ${code}`;
+    if(input.kind==="correction"){
+      const fields=[input.original,input.reason,input.corrected];
+      if(fields.some(text=>typeof text!=="string" || text.length>notebookCorrectionFieldLimit) ||
+        !input.reason.trim() || !input.corrected.trim() ||
+        !Number.isSafeInteger(input.awarded) || !Number.isSafeInteger(input.max) ||
+        input.awarded<0 || input.awarded>=input.max || input.max>1000)return null;
+      const row=(type:"tableCell"|"tableHeader",cells:JSONContent[]):JSONContent=>({
+        type:"tableRow",content:cells.map(cell=>({type,content:[cell]})),
+      });
+      const href=hrefFor(input.subjectPath,"correction",input.questionId);
+      const content=sanitizeNotebookContent({type:"doc",content:[
+        paragraph(`${display} · ${input.awarded}/${input.max} marks`),
+        {type:"paragraph",content:[{type:"text",text:"Open original question",marks:[{type:"link",attrs:{href}}]}]},
+        {type:"table",content:[
+          row("tableHeader",["My original answer","Why I lost marks","My corrected answer"].map(paragraph)),
+          row("tableCell",[authoredRecall(input.original.trim() || "Nothing recorded"),authoredRecall(input.reason),authoredRecall(input.corrected)]),
+        ]},
+      ]});
+      if(!content)return null;
+      return {...base,title:`Correction · ${display}`,resource:{href,title:`Original question · ${display}`},content};
+    }
     return {...base,title:display,resource:{href:hrefFor(input.subjectPath,"question",input.questionId),title:display},
       content:{type:"doc",content:[paragraph(display),headings("My working"),paragraph(),headings("What I’ll remember next time"),paragraph()]}};
   }
@@ -89,7 +114,7 @@ function parseNotebookStudyCapture(raw:string|null,now:number):NotebookStudyCapt
   if(!raw || raw.length>captureSizeLimit)return null;
   try{
     const data:unknown=JSON.parse(raw);
-    if(!object(data) || (data.kind!=="blurt"&&data.kind!=="question") || typeof data.id!=="string" || !/^[a-f\d-]{36}$/i.test(data.id) ||
+    if(!object(data) || (data.kind!=="blurt"&&data.kind!=="question"&&data.kind!=="correction") || typeof data.id!=="string" || !/^[a-f\d-]{36}$/i.test(data.id) ||
       typeof data.subjectPath!=="string" || !coursePath.test(data.subjectPath) ||
       typeof data.createdAt!=="number" || !Number.isSafeInteger(data.createdAt) || data.createdAt>now+60_000 || now-data.createdAt>notebookStudyCaptureTtl ||
       !object(data.resource))return null;

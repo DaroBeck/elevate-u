@@ -7,6 +7,8 @@ import { Header } from "@/components/header/Header";
 import { SiteHistoryControls } from "@/components/header/SiteHistoryControls";
 import { SiteThemeProvider } from "@/components/layout/ThemePicker";
 import { THEME_COOKIE, parseSiteTheme } from "@/lib/siteTheme";
+import { ResourceUsageObserver } from "@/components/layout/ResourceUsageObserver";
+import { nativeResourceUsageEnabled } from "@/lib/resourceUsage.server";
 import { Footer } from "@/components/layout/Footer";
 import { ClerkProviderGate } from "@/components/providers/ClerkProviderGate";
 import { StudySyncBridge } from "@/components/study/StudySync";
@@ -64,6 +66,7 @@ export default async function RootLayout({
         <SiteThemeProvider initial={theme}>
         <ClerkProviderGate>
           {studySyncEnabled() && <StudySyncBridge />}
+          {nativeResourceUsageEnabled() && <Suspense fallback={null}><ResourceUsageObserver /></Suspense>}
           <a href="#main-content" className="sr-only z-[100] rounded-lg border border-[var(--surface-border)] bg-primary-light px-4 py-2 font-semibold text-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:outline-2 focus:outline-accent">
             Skip to main content
           </a>

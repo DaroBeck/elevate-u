@@ -368,7 +368,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         {type:"heading",attrs:{level:2},content:[{type:"text",text:"What I’ll work on next"}]},
         {type:"paragraph"},
       ]};
-      return updateNotebookNote(added.state,id,{content,captureId:draft.id,...(paper?{paperWork:paper,tags:["paper attempt"]}:{tags:[study?.kind==="question"?"saved question":"blurt"]})});
+      return updateNotebookNote(added.state,id,{content,captureId:draft.id,...(paper?{paperWork:paper,tags:["paper attempt"]}:{tags:[study?.kind==="question"?"saved question":study?.kind==="correction"?"correction desk":"blurt"]})});
     });
     if(!saved||!id){setNotice("Couldn’t save this page. Your work is still waiting to be added.");return;}
     setBookId(book);setSectionId(shelf);setShowLibrary(false);setView(wasArchived?"trash":"pages");setQuery("");setTagFilter("");
@@ -615,9 +615,9 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     <div className={styles.backupCue}><p>Keep a copy of your own writing and work. Reading references are saved as links, not Library files.</p><button type="button" className={styles.smallButton} onClick={()=>setShowImport(true)}><Download size={16} aria-hidden="true"/> Back up my work</button></div>
     {scope!=="visitor"&&<NotebookPrivateSync scope={scope} flush={flush} refresh={refresh}/>}
     {pendingCapture&&<section className={deskStyles.capture} aria-label="Add this work to My Notebook">
-      <h3>{pendingCapture.paper?"Save your paper work":pendingCapture.study.kind==="question"?"Save a question reference":"Save this Blurt"}</h3>
+      <h3>{pendingCapture.paper?"Save your paper work":pendingCapture.study.kind==="question"?"Save a question reference":pendingCapture.study.kind==="correction"?"Save to Correction Desk":"Save this Blurt"}</h3>
       <p>{pendingCapture.paper?.title??pendingCapture.study?.title}</p>
-      <small>{pendingCapture.paper?"Your answers and any annotations are included. The original paper stays in the Library.":pendingCapture.study.kind==="question"?"The page links to the exact question. No exam content is copied.":"Only what you wrote and your session details are included."}</small>
+      <small>{pendingCapture.paper?"Your answers and any annotations are included. The original paper stays in the Library.":pendingCapture.study.kind==="question"?"The page links to the exact question. No exam content is copied.":pendingCapture.study.kind==="correction"?"Your answers and reflection sit side by side, with a link to the original question. No exam content is copied.":"Only what you wrote and your session details are included."}</small>
       <label>Save to<select aria-label="Save to shelf" value={captureTarget} onChange={e=>setCaptureShelf(e.target.value)}>
         {shelfList.map(s=><option key={s.key} value={s.key}>{s.title}</option>)}
         {captureCourse&&!knownCaptureSubject&&<option value={captureCourse}>This resource’s subject</option>}
@@ -639,6 +639,10 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         <NotebookDeskShelves shelves={shelfList} current={section?.id} onChoose={chooseShelf}/>
         <button type="button" className={styles.overviewLink} aria-expanded={showLibrary} onClick={()=>showLibraryPanel(!showLibrary)}><LibraryBig size={16} aria-hidden="true"/> Library links</button>
         <button type="button" className={styles.overviewLink} onClick={()=>setCollections(true)}><Files size={16} aria-hidden="true"/> Collections</button>
+        <button type="button" className={styles.overviewLink} aria-pressed={!overview&&view==="pages"&&tagFilter==="correction desk"&&searchAll}
+          onClick={()=>{if(!flush())return;setShowLibrary(false);setOverview(false);setView("pages");setQuery("");setSearchAll(true);setTagFilter("correction desk");navigate(undefined,true);}}>
+          <NotebookPen size={16} aria-hidden="true"/> Correction Desk
+        </button>
         <form className={styles.search} onSubmit={e=>e.preventDefault()}><Search size={17} aria-hidden="true"/><input ref={search} type="search" aria-label="Search all notes" placeholder="Find a note…" value={query} onChange={e=>setQuery(e.target.value)}/></form>
         <div className={deskStyles.shelfButtons}><button type="button" onClick={()=>setFindFiles(true)}>Find files</button><button type="button" onClick={()=>setOrganize(true)}>Organise</button></div>
         {query&&<small className={styles.searchHint}>Try #tags, “quoted phrases”, has:cards or is:daily.</small>}
@@ -657,6 +661,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
         {query.trim()&&view==="pages"&&<label className={styles.inlineChoice}><input type="checkbox" checked={searchAll} onChange={e=>setSearchAll(e.target.checked)}/> Search all notebooks</label>}
         {tags.length>0&&view!=="trash"&&<label className={styles.tagFilter}>Tag<select value={tagFilter} onChange={e=>setTagFilter(e.target.value)}><option value="">All tags</option>{tags.map(tag=><option key={tag}>{tag}</option>)}</select></label>}
         <div className={styles.listCaption}>{query||tagFilter?`${listing.length} ${listing.length===1?"result":"results"}`:view==="trash"?"Recently deleted":view==="starred"?"Starred pages":"Pages in this section"}</div>
+        {!listing.length&&tagFilter==="correction desk"&&<p className={styles.searchHint}>No corrections yet. Save one from a Question Bank scorecard.</p>}
         <NotebookPageTree pages={listing} active={note?.id} openPage={id=>open(id,false,Boolean(query||tagFilter))} flat={Boolean(query||tagFilter||view!=="pages")} context={JSON.stringify([section?.id,view,query,tagFilter,searchAll])}
           snippet={n=>query?textOnly(n.content).trim().slice(0,75)||headingDate(n.updatedAt):headingDate(n.updatedAt)}/>
         {listing.length===0&&<p className={styles.emptyList}>{query?"No matching pages. Try a shorter search.":view==="starred"?"Star a page to keep it here.":view==="trash"?"Your trash is empty.":"No pages in this section yet."}</p>}

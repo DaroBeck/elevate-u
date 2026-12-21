@@ -8,10 +8,12 @@ import { rememberExactStudy } from "@/components/study/ExactResume";
 import { readTopicRecoveryIds } from "@/lib/questionBankRoutes";
 import Link from "next/link";
 import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, ExternalLink, FileText, LockKeyhole, Play, RotateCcw, Shuffle } from "lucide-react";
-import { useAccountStatus } from "@/components/auth/AccountStatus";
+import { useAccountOwner, useAccountStatus } from "@/components/auth/AccountStatus";
 import { bankTaster, bankTasterQuestions } from "@/lib/resourceAccess";
 import { useEffect, useRef, useState } from "react";
 import { BankMistakeActions } from "./BankMistakeActions";
+import { pickFreshCalculation } from "@/lib/freshQuestionRetry";
+import { markFreshQuestionViews, useFreshQuestionViews } from "./useFreshQuestionViews";
 import { addStudyMistake } from "@/components/study/studyStorage";
 import { groupBankQuestionRefs, questionPdfPage, type BankImage, type BankQuestionRef, type BankResultTag } from "@/lib/questionBankIndex";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "./savedQuestionRefs";
@@ -21,7 +23,8 @@ import { copyrightHolder } from "@/lib/paperPdf";
 import { QuestionBankMarking } from "./QuestionBankMarking";
 import { CropImage, PaperSheet, QUESTION_WIDTH } from "./PaperSheet";
 import { hasQuestionViewport, useQuestionViewport } from "./useQuestionViewport";
-import { objectiveBoxMode } from "./paperAnswers";
+import { MAX_ANSWER_TEXT, objectiveBoxMode, usePaperAnswers, writePaperAnswer } from "./paperAnswers";
+import { QuestionBankCorrectionDesk } from "./QuestionBankCorrectionDesk";
 import { PaperAnswerSaveStatus } from "./PaperAnswerSaveStatus";
 import { useQuestionScores, recordCompletedQuestionSession } from "./questionScores";
 import type { BankQuestionScore } from "@/lib/questionBankMarks";
@@ -110,9 +113,19 @@ function Crops({ base, images, label, full = QUESTION_WIDTH }: { base: string; i
   </div>;
 }
 
+function FallbackWorking({ id }: { id: string }) {
+  const stored = usePaperAnswers(id);
+  return <label className="block text-sm font-medium">Your working
+    <textarea className="mt-1 block w-full rounded-lg border border-[var(--surface-border)] bg-primary p-2 text-base"
+      rows={4} maxLength={MAX_ANSWER_TEXT} value={stored[id]?.text ?? ""}
+      onChange={e => writePaperAnswer(id, { text: e.target.value || undefined })}
+      placeholder="Optional. Compare it with the mark scheme when you’re ready." />
+  </label>;
+}
+
 type Marks = Record<string, BankQuestionScore | undefined>;
 type Practice = { ids: string[]; at: number; ends?: number; attemptId: string; marks: Marks; prior: Marks; retry?: boolean };
-type Scorecard = Pick<Practice, "ids" | "marks" | "prior">;
+type Scorecard = Pick<Practice, "ids" | "marks" | "prior"> & { attemptId?: string };
 
 type Props = {
   matches: BankQuestionRef[];
@@ -138,7 +151,6 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const [freshRetry, setFreshRetry] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
   const [status, setStatus] = useState("");
-  const [answers, setAnswers] = useState<Record<string,string>>({});
   const [answerFor, setAnswerFor] = useState<string[]>([]);
   const [reportFor, setReportFor] = useState<string[]>([]);
   const [paperOpen, setPaperOpen] = useState(false);
@@ -177,7 +189,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       (progressFilter === "marked" && marked) || (progressFilter === "retry" && marked && s.awarded < s.max);
   });
   // Visitors get a taster of each filtered list; a free account opens the whole bank.
-  const { shown: display, locked: lockedCount } = bankTaster(allMatching, useAccountStatus());
+  const accountStatus = useAccountStatus();
+  const { shown: display, locked: lockedCount } = bankTaster(allMatching, accountStatus);
   const order = new Map(shuffled.map((id,index) => [id,index]));
   if (order.size) display.sort((a,b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
   const groups = groupBankQuestionRefs(display, whole);
@@ -196,7 +209,10 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     setLimit(index + 1);
     return true;
   }
-  useQuestionViewport(viewportRoot, subjectPath, cards.slice(0, limit).map(parts => parts.map(p => p.id).join(" ")).join("|") + "/" + answerFor.join("|"), revealViewportQuestion);
+  const visibleLayout = cards.slice(0, limit).map(parts => parts.map(p => p.id).join(" ")).join("|");
+  useQuestionViewport(viewportRoot, subjectPath, visibleLayout + "/" + answerFor.join("|"), revealViewportQuestion);
+  const activityOwner = useAccountOwner();
+  const recentViews = useFreshQuestionViews(viewportRoot, subjectPath, activityOwner, visibleLayout);
   const timedRows = display.slice(0, size);
   const left = practice?.ends ? Math.max(0, practice.ends - now) : undefined;
 
@@ -246,7 +262,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
 
   function finish() {
     if (practice) {
-      const card = { ids: practice.ids, marks: { ...practice.marks }, prior: { ...practice.prior } };
+      const card = { attemptId: practice.attemptId, ids: practice.ids, marks: { ...practice.marks }, prior: { ...practice.prior } };
       setSummary(card);
       try {
         const storedHistory = JSON.parse(localStorage.getItem(historyKey) ?? "[]");
@@ -313,6 +329,34 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     const minutes = typeof timed === "number" ? timed : timed ? minutesFor(parts) : 0;
     setFreshRetry(false); setRetryScope(undefined);
     setPractice({ ids: parts.map(q => q.id), at: 0, attemptId: `try-${crypto.randomUUID().slice(0, 12)}`, marks: {}, prior: Object.fromEntries(parts.map(q => [q.id, previous?.marks[q.id] ?? previous?.prior[q.id] ?? [...history].reverse().find(card => card.marks[q.id])?.marks[q.id] ?? scores[q.id]])), retry: Boolean(previous), ...(minutes ? { ends: at + minutes * 60_000 } : {}) });
+  }
+
+  function differentCalculation(question: BankQuestionRef) {
+    if (!activityOwner) { setStatus("Wait for your account to load, then try again."); return; }
+    const pool = accountStatus === "signed-in" || accountStatus === "off" ? rows : display;
+    try {
+      const seen = markFreshQuestionViews(subjectPath, activityOwner, [question.id]);
+      for (const id of recentViews.current.keys()) seen.add(id);
+      for (const id of Object.keys(scores)) if (scores[id]) seen.add(id);
+      for (const card of history) for (const id of card.ids) seen.add(id);
+      if (stored) for (const id of stored.ids) seen.add(id);
+      const next = pickFreshCalculation(question, pool, tags, seen, rows);
+      if (!next) {
+        setStatus(`Q${question.ref}: no unseen calculation at this level is available for the same skill yet.`);
+        return;
+      }
+      markFreshQuestionViews(subjectPath, activityOwner, [next.id]);
+      // The existing no-spoilers route starts with blank working and does not replace a paused practice.
+      window.location.assign(`${subjectPath}/question-bank?${new URLSearchParams({ item: next.id, retry: "1" })}`);
+    } catch {
+      setStatus("Your browser couldn’t keep track of recently seen questions. Your current work is unchanged.");
+    }
+  }
+  function differentButton(q: BankQuestionRef, identify = false) {
+    if (!q.skills.includes("calculation")) return null;
+    return <button key={q.id} type="button" className={control} onClick={() => differentCalculation(q)}>
+      Try a different question on this{identify && ` · Q${q.ref}`}
+    </button>;
   }
 
   function shuffle() {
@@ -480,8 +524,11 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
           {droppedRows.length > 0 && <button type="button" className={control+" bg-accent/15 text-accent"} onClick={() => start(droppedRows, false, summary)}>
             <RotateCcw className="size-4" aria-hidden="true" /> Retry the {plural(droppedRows.length, "question")} you dropped marks on</button>}
           {droppedRows.length > 0 && <button type="button" className={control} onClick={() => saveDropped(droppedRows)}>Save them to Mistake Bank</button>}
+          {droppedRows.map(q => differentButton(q, true))}
           {done.length > markedRows.length && <button type="button" className={control} onClick={() => start(done.filter(q => !markedIds.has(q.id)))}>Finish the unmarked ones</button>}
         </div>
+        {droppedRows.length > 0 && <QuestionBankCorrectionDesk key={summary.attemptId ?? String(history.indexOf(summary))} subjectPath={subjectPath}
+          attemptId={summary.attemptId} control={control} rows={markedRows.filter(({ score }) => score.awarded < score.max)} />}
       </section>;
     })()}
     {status && <p className="text-sm text-accent" role="status">{status}</p>}
@@ -594,11 +641,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 <Bookmark aria-hidden="true" className={`size-5 ${bookmarked ? "fill-current" : ""}`} />
               </button>
             </div>}
-            {!images.length && (practising || freshRetry) && <label className="block text-sm font-medium">Your working
-              <textarea className="mt-1 block w-full rounded-lg border border-[var(--surface-border)] bg-primary p-2 text-sm"
-                rows={4} value={answers[answerScope ? `${answerScope}:${q.id}` : q.id] ?? ""} onChange={e => setAnswers({...answers,[answerScope ? `${answerScope}:${q.id}` : q.id]:e.target.value})}
-                placeholder="Optional. Stays on this page; compare it with the mark scheme." />
-            </label>}
+            {!images.length && (practising || freshRetry) && <FallbackWorking id={answerScope ? `${answerScope}:${q.id}` : q.id} />}
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`} data-qbank-anchor-control="mark-scheme"
                 onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);}}>
@@ -633,6 +676,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             {(!isWhole || open) && parts.map(part => <QuestionBankMarking key={answerScope ? `${answerScope}:${part.id}` : part.id} question={part}
               current={visibleScores[part.id]} freshRetry={freshRetry} answerScope={answerScope} answerOpen={open}
               onAttemptScore={practice ? value => saveAttemptScore(part.id, value) : undefined} />)}
+            {!freshRetry && !practice && dropped.some(part => part.skills.includes("calculation")) &&
+              <div className="flex flex-wrap gap-2">{dropped.map(part => differentButton(part, parts.length > 1))}</div>}
             {!freshRetry && (parts.length===1 ? <BankMistakeActions question={q} coursePath={subjectPath} control={control} prompt={dropped.length > 0}/> :
               <details className="rounded-lg border border-[var(--surface-border)] px-2 py-1">
                 <summary className="min-h-10 cursor-pointer py-2 text-sm font-medium">Save a question part to Mistake Bank{dropped.length > 0 && ` · marks dropped on ${dropped.map(p => `Q${p.ref}`).join(", ")}`}</summary>
