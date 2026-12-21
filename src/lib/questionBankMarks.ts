@@ -57,3 +57,15 @@ export function parseBankScores(raw: string | null): Record<string,BankQuestionS
   } catch { /* Malformed records are not treated as scores. */ }
   return result;
 }
+
+/** Combine display scores, leaving the standalone question and session stores independent. */
+export function mergeBankScores(
+  solo: Readonly<Record<string, BankQuestionScore>>,
+  sessions: Readonly<Record<string, BankQuestionScore>>,
+): Record<string, BankQuestionScore> {
+  const result = { ...solo };
+  for (const [id, score] of Object.entries(sessions)) {
+    if (!Object.hasOwn(result, id) || (score.at ?? 0) > (result[id].at ?? 0)) result[id] = score;
+  }
+  return result;
+}

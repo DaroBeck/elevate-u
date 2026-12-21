@@ -6,7 +6,7 @@ import { readPaperScoreHistory } from "@/lib/paperScoreHistory";
 import { scoresByAttemptMode } from "@/lib/paperScoreTrends";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
-export function useSubjectPaperProgress(subjects: readonly StudySubject[], trends = false) {
+export function useSubjectPaperProgress(subjects: readonly StudySubject[], trends: boolean | "history" = false) {
   const keys = subjects.map(s => s.path.slice(1)).sort().join(",");
   const [progress, setProgress] = useState<Record<string, SubjectPaperProgress>>({});
   const [trendProgress, setTrendProgress] = useState<Record<string, SubjectPaperProgress>>({});
@@ -16,7 +16,16 @@ export function useSubjectPaperProgress(subjects: readonly StudySubject[], trend
         const next = subjectPaperProgress(window.localStorage, keys ? keys.split(",") : [], Date.now());
         if (trends) {
           const summaries = Object.fromEntries(Object.entries(next).map(([archive, result]) => [
-            archive, { ...result, scores: scoresByAttemptMode(result.scores, readPaperScoreHistory(window.localStorage, archive)) },
+            archive, { ...result, scores: (() => {
+              const history = readPaperScoreHistory(window.localStorage, archive);
+              if (trends !== "history") return scoresByAttemptMode(result.scores, history);
+              return result.scores.flatMap(score => {
+                const attempts = Object.hasOwn(history, score.key) ? history[score.key] : [];
+                return attempts.length ? attempts.map(attempt => ({
+                  ...score, value: attempt.value, mode: attempt.mode, at: attempt.at || undefined,
+                })) : [score];
+              });
+            })() },
           ]));
           setTrendProgress(previous => JSON.stringify(previous) === JSON.stringify(summaries) ? previous : summaries);
         } else {
