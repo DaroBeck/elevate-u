@@ -1,3 +1,4 @@
+import pearsonIalLegacySpecsDec22 from "./paperArchives/addons/pearson-international-legacy-specs-dec22.json";
 import { currentQualificationSpecifications, isRetiredQualification } from "./currentQualifications";
 import archivedAsSpecificationDownloads from "./paperArchives/archived-as-spec-downloads.json";
 import { findIbNamedLanguage, officialIbSubjectList } from "./ibLanguageRoutes";
@@ -8,6 +9,7 @@ import auditedSpecRepairs from "./paperArchives/spec-link-repairs.json";
 import sixthFormSpecifications from "./paperArchives/asa-specifications.json";
 import catalogueSpecEnrichments from "./paperArchives/catalogue-spec-enrichments.json";
 import publicSpecificationAdditions from "./paperArchives/public-specifications.json";
+import btecVerifiedSpecificationsDec22 from "./paperArchives/addons/btec-verified-specifications-dec22.json";
 import btecPublicSpecifications from "./paperArchives/addons/btec-public-specifications-dec20.json";
 import sqaLegacySpecifications from "./paperArchives/addons/scottish-cfe-legacy-specifications-dec21.json";
 import sqaSpecifications from "./paperArchives/sqa-specifications.json";
@@ -2031,8 +2033,10 @@ export function getSpecificationDocs(
       : base;
   const sqaLegacySpecs = (sqaLegacySpecifications as Readonly<Record<string, SpecDoc[]>>)[route] ?? [];
   const btecSpecs = (btecPublicSpecifications as Readonly<Record<string, SpecDoc[]>>)[route] ?? [];
+  const btecExtraSpecs = (btecVerifiedSpecificationsDec22 as Readonly<Record<string, SpecDoc[]>>)[route] ?? [];
+  const pearsonInternationalLegacy = (pearsonIalLegacySpecsDec22 as Readonly<Record<string, SpecDoc[]>>)[route] ?? [];
   const seen = new Set<string>();
-  return byExamYears([...reviewed, ...downloads, ...archivedAs, ...(enrichment?.primary ?? []), ...supportingPage, ...sqaLegacySpecs, ...btecSpecs, ...(enrichment?.additional ?? [])].filter(doc => {
+  return byExamYears([...reviewed, ...downloads, ...archivedAs, ...(enrichment?.primary ?? []), ...supportingPage, ...sqaLegacySpecs, ...btecSpecs, ...btecExtraSpecs, ...pearsonInternationalLegacy, ...(enrichment?.additional ?? [])].filter(doc => {
     if (route === "as-level/business/aqa" && /7131|5c265ac92b9358f142c2b69483df78f811d52739/.test(doc.url)) return false;
     if (seen.has(doc.url)) return false;
     seen.add(doc.url);

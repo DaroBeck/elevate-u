@@ -26,3 +26,12 @@ test("MIR and EMPC reports and project grids stay on their exact pathways", () =
   assert.ok(f.every(r=>/^8730-(?:13|034) /.test(r.label)));
   assert.ok(!(papers(design).collections ?? []).some(r=>/^8730-(?:12|033|13|034) /.test(r.label)));
 });
+
+test("additional pathways expose documents without editing the primary catalogue", async () => {
+  const { tLevelSupplementalResources } = await import("../src/lib/tLevelSupplementalResources");
+  assert.equal(tLevelSupplementalResources.length,7);
+  for (const entry of tLevelSupplementalResources) {
+    assert.ok(entry.docs.length > 3);
+    assert.equal(new Set(entry.docs.map(d=>d.url)).size,entry.docs.length);
+  }
+});

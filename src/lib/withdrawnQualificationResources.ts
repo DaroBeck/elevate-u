@@ -1,3 +1,5 @@
+import btecVerifiedRetiredDec22 from "./paperArchives/addons/btec-verified-retired-resources-dec22.json";
+import ocrOfficialLegacyDec22 from "./paperArchives/addons/verified-ocr-official-legacy-dec22.json";
 import scottishOfficialLegacyDec21 from "./paperArchives/addons/scottish-official-legacy-dec21.json";
 import scottishOrdinaryGradeDec21 from "./paperArchives/addons/scottish-ordinary-grade-dec21.json";
 import cambridgeOfficialLegacyDec21 from "./paperArchives/addons/cambridge-official-legacy-dec21.json";
@@ -100,6 +102,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : []),
     ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(newlyVerifiedPublisherResources[key] ?? []),
+    ...((btecVerifiedRetiredDec22 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeDomesticLegacy as Readonly<Record<string, {resources: readonly ArchiveResource[]}>>)[key]?.resources ?? []),
@@ -110,6 +113,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(scottishModernAdditions[key] ?? []),
     ...((scottishOfficialLegacyDec21 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrWithdrawnDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ocrOfficialLegacyDec22 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrEarlyGceDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((wjecArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),

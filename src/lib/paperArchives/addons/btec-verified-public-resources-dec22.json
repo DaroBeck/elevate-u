@@ -1,0 +1,419 @@
+{
+  "level-2/btec-health-and-social-care-tech-award/edexcel": {
+    "source": {
+      "label": "Official Pearson specifications and course materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/health-and-social-care-2022.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Accessibility packs",
+        "title": "Modified papers - bhs0 - june 2023",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/Internal-assessments-(PSAs)/modified-papers-bhs0-june-2023.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "group": "Accessibility packs",
+        "title": "Modified papers - bhs0 - june 2024",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/Internal-assessments-(PSAs)/modified-papers-bhs0-june-2024.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true
+      }
+    ],
+    "collections": [
+      {
+        "label": "Marking grid · Marking grids for components 1 and 2",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2022/internal-assessments/btec-ta-health-and-social-care-2022-marking-grids..pdf"
+      },
+      {
+        "label": "Moderator report · January 2023 · Component 1 · Principal Moderator's Report - January 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2022/internal-assessments/bhs01-01-pmf-20230322.pdf"
+      },
+      {
+        "label": "Moderator report · January 2024 · Component 1 · Principal Moderator's Report - January 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/Internal-assessments/bhs01-comp1-pmf-20240320.pdf"
+      },
+      {
+        "label": "Moderator report · January 2024 · Component 2 · Principal Moderator's Report - January 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/Internal-assessments/bhs02-comp2-pmf-20240320.pdf"
+      },
+      {
+        "label": "Moderator report · June 2023 · Component 1 · Principal Moderator's Report - June 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2022/internal-assessments/bhs01-01-pmf-20230823.pdf"
+      },
+      {
+        "label": "Moderator report · June 2023 · Component 2 · Principal Moderator's Report - June 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2022/internal-assessments/bhs02-01-pmf-20230823.pdf"
+      },
+      {
+        "label": "Moderator report · June 2024 · Component 1 · Principal Moderator's Report - June 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/Internal-assessments/bhs01-comp-1-pmf-20240821.pdf"
+      },
+      {
+        "label": "Moderator report · June 2024 · Principal Moderator's Report - June 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/Internal-assessments/bhs02-comp-2-pmf-20240821.pdf"
+      }
+    ]
+  },
+  "level-2/btec-sport-tech-award/edexcel": {
+    "source": {
+      "label": "Official Pearson specifications and course materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/sport-2022.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "group": "Accessibility packs",
+        "title": "Modified papers - bsp0 - january 2024",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/Internal-assessments-(PSAs)/modified-papers-bsp0-january-2024.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Accessibility packs",
+        "title": "Modified papers - bsp0 - june 2023",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/Internal-assessments-(PSAs)/modified-papers-bsp0-june-2023.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "group": "Accessibility packs",
+        "title": "Modified papers - bsp0 - june 2024",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/Internal-assessments-(PSAs)/modified-papers-bsp0-june-2024.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true
+      }
+    ],
+    "collections": [
+      {
+        "label": "Marking grid · Marking grids for components 1 and 2",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/internal-assessments/btec-ta-sports-2022-marking-grids-internal-components.pdf"
+      },
+      {
+        "label": "Moderator report · January 2023 · Component 1 · Principal Moderator's Report - January 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/internal-assessments/bsp01-01-pmf-20230323-1.pdf"
+      },
+      {
+        "label": "Moderator report · January 2023 · Component 2 · Principal Moderator's Report - January 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/internal-assessments/bsp02-01-pef-20230323.pdf"
+      },
+      {
+        "label": "Moderator report · January 2024 · Component 1 · Principal Moderator's Report - January 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/Internal-assessments/bsp01-comp1-pmf-20240320.pdf"
+      },
+      {
+        "label": "Moderator report · January 2024 · Component 2 · Principal Moderator's Report - January 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/Internal-assessments/bsp02-comp2-pmf-20240320.pdf"
+      },
+      {
+        "label": "Moderator report · June 2023 · Component 1 · Principal Moderator's Report - June 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/internal-assessments/bsp01-comp1-pmf-20230823.pdf"
+      },
+      {
+        "label": "Moderator report · June 2023 · Component 2 · Principal Moderator's Report - June 2023",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/internal-assessments/bsp02-comp2-pmf-20230823.pdf"
+      },
+      {
+        "label": "Moderator report · June 2024 · Component 1 · Principal Moderator's Report - June 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/Internal-assessments/bsp01-comp-1-pmf-20240821.pdf"
+      },
+      {
+        "label": "Moderator report · June 2024 · Component 2 · Principal Moderator's Report - June 2024",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/Internal-assessments/bsp02-comp-2-pmf-20240821.pdf"
+      }
+    ]
+  },
+  "level-3/btec-applied-science-national-2016/edexcel": {
+    "source": {
+      "label": "Official Pearson specifications and course materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-2016.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31916h - January 2020",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/modified-papers-31916h-january-2020.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31916H"
+      }
+    ],
+    "collections": [
+      {
+        "label": "Sample assessment · Unit 3 · Additional Sample Assessment Materials - BTEC National in Applied Science",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/Additional-sample-assessment-material-Unit-3.zip"
+      },
+      {
+        "label": "Sample assessment · Unit 7 · Additional Sample Assessment Materials - BTEC National in Applied Science",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/Additional-sample-assessment-material-Unit-7.zip"
+      },
+      {
+        "label": "Sample assessment · Unit 3 · Additional Sample Assessment Materials - BTEC National in Applied Science",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/additional-sample-assessment-material-from-2021-unit-3.zip"
+      },
+      {
+        "label": "Sample assessment · Unit 1 · Additional Sample Assessment Materials - BTEC National in Applied Science",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit-1-principles-and-applications-of-science-i-pdf.zip"
+      },
+      {
+        "label": "Sample assessment · Unit 5 · Additional Sample Assessment Materials - BTEC National in Applied Science",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit-5.zip"
+      },
+      {
+        "label": "Sample assessment · Unit 1 · Sample Assessment Materials - BTEC National in Applied Science",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/sample-assessment-material-unit-1-principles-and-applications-of-science-i.zip"
+      },
+      {
+        "label": "Sample assessment · Unit 5 · Sample Assessment Materials - BTEC National in Applied Science",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/sample-assessment-material-unit-5-principles-and-applications-of-science-ii.zip"
+      },
+      {
+        "label": "Sample marked learner work · Unit 1 · Unit 1: External Sample Marked Learner Work- Principles and Applications of Science I [Biology only]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/internal-assessments/Unit-1-External-Sample-Marked-Learner-Work-Biology.pdf"
+      },
+      {
+        "label": "Sample marked learner work · Unit 1 · Unit 1: External Sample Marked Learner Work- Principles and Applications of Science I [Chemistry only]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/internal-assessments/External-Assessment-SMLW-for-Applied-Science-Chemistry-only.pdf"
+      },
+      {
+        "label": "Sample marked learner work · Unit 1 · Unit 1: External Sample Marked Learner Work- Principles and Applications of Science I [Physics only]",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/internal-assessments/Unit-1-External-Sample-Marked-Learner-Work-Physics.pdf"
+      },
+      {
+        "label": "Sample marked learner work · Unit 5 · Unit 5: External Sample Marked Learner Work -  Principles and Applications of Science II - Biology",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/Unit-5-External-Sample-Marked-Learner-Work-Principles-and-Applications-of-Science-II-Biology-Version-1-December-2017.pdf"
+      },
+      {
+        "label": "Sample marked learner work · Unit 5 · Unit 5: External Sample Marked Learner Work - Principles and Applications of Science II - Chemistry",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/Unit-5-External-Sample-Marked-Learner-Work-Principles-and-Applications-of-Science-II-Chemistry-Version-1-December-2017.pdf"
+      }
+    ]
+  },
+  "level-3/btec-applied-science-national-aaq/edexcel": {
+    "source": {
+      "label": "Official Pearson specifications and course materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-aaq.coursematerials.html"
+    },
+    "papers": [],
+    "collections": [
+      {
+        "label": "Practical support · Unit 4 · Unit 4: Practical Support Document",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2025/alternative-practical-support-unit-4-v1-0.pdf"
+      },
+      {
+        "label": "Practical support · Unit 5 · Unit 5: Scientific Investigation Skills - Practical Support Document",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2025/unit-5-scientific-investigation-support-document-v1-0.pdf"
+      }
+    ]
+  },
+  "level-3/btec-engineering-national-2016/edexcel": {
+    "source": {
+      "label": "Official Pearson specifications and course materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/engineering-2016.coursematerials.html"
+    },
+    "papers": [],
+    "collections": [
+      {
+        "label": "Sample assessment · Unit 6 · Additional Sample Assessment Materials - BTEC National in Engineering",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit-6-microcontroller-systems-for-engineers.zip"
+      },
+      {
+        "label": "Sample assessment · Unit 1 · Additional Sample Assessment Materials - BTEC National in Engineering",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/specification-and-sample-assessments/additional-sample-assessment-unit-1-engineering-principles.zip"
+      }
+    ]
+  },
+  "level-3/btec-health-and-social-care-national-2016/edexcel": {
+    "source": {
+      "label": "Official Pearson specifications and course materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/health-and-social-care-2016.coursematerials.html"
+    },
+    "papers": [],
+    "collections": [
+      {
+        "label": "Sample marked learner work · Unit 1 · Unit 1: External Sample Marked Learner Work - Human Lifespan Development",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/internal-assessments/Health-and-Social-Care-Unit%201-Sample-Marked-Learmer-Mark.pdf"
+      },
+      {
+        "label": "Sample marked learner work · Unit 2 · Unit 2: External Sample Marked Learner Work - Working in Health and Social Care",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/Unit-2-External-Sample-Marked-Learner-Work-Working-in-Health-and-Social-Care-Version-1-October-2016.pdf"
+      },
+      {
+        "label": "Sample marked learner work · Unit 3 · Unit 3: External Sample Marked Learner Work for Anatomy and Physiology for Health and Social Care",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/EA-HSC-Unit-3-Final-1.5.2018.pdf"
+      },
+      {
+        "label": "Sample marked learner work · Unit 4 · Unit 4: External Sample Marked Learner Work -  Enquiries into Current Research in Health and Social Care",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/Unit-4-External-Sample-Marked-Learner-Work-Enquiries-into-Current-Research-in-Health-and-Social-Care-Version-1-October-2017.pdf"
+      }
+    ]
+  },
+  "level-3/btec-sport-national-2016/edexcel": {
+    "source": {
+      "label": "Official Pearson specifications and course materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/sport-2016.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31824h - January 2019",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/modified-papers-31824h-january-2019.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31824H"
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31824h - january 2021",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/modified-papers-31824h-january-2021.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31824H"
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31824h - january 2022",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/modified-papers-31824h-january-2022.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31824H"
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31824h - january 2023",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/modified-papers-31824h-january-2023.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31824H"
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31824h - january 2024",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/modified-papers-31824h-january-2024.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31824H"
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31824h - June 2019",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/modified-papers-31824h-june-2019.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31824H"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31824h - june 2022",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/modified-papers-31824h-june-2022.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31824H"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31824h - june 2023",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/modified-papers-31824h-june-2023.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31824H"
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "group": "Accessibility packs",
+        "title": "Modified papers - 31824h - june 2024",
+        "kind": "past",
+        "modified": true,
+        "modificationLabel": "Official modified papers (ZIP)",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/modified-papers-31824h-june-2024.zip",
+        "questionPaperLabel": "Accessibility pack (ZIP)",
+        "questionPaperOutboundOnly": true,
+        "code": "31824H"
+      }
+    ],
+    "collections": [
+      {
+        "label": "Sample assessment · Unit 1 · Additional Sample Assessment Materials – BTEC National in Sport",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/specification-and-sample-assessments/unit-1.zip"
+      },
+      {
+        "label": "Sample assessment · Unit 19 · Additional Sample Assessment Materials – BTEC National in Sport",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/specification-and-sample-assessments/unit-19.zip"
+      },
+      {
+        "label": "Sample assessment · Unit 22 · Additional Sample Assessment Materials – BTEC National in Sport",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/specification-and-sample-assessments/unit-22.zip"
+      }
+    ]
+  }
+}

@@ -11,6 +11,30 @@
   ],
   "scottish-higher-legacy/mathematics": [
     {
+      "label": "2007 · Marking instructions · Paper 1 (archived copy)",
+      "href": "https://maths.scot/pdf/h/past-papers/Higher-Maths-2007-Paper-1-Marking-Instructions.pdf"
+    },
+    {
+      "label": "2007 · Marking instructions · Paper 2 (archived copy)",
+      "href": "https://maths.scot/pdf/h/past-papers/Higher-Maths-2007-Paper-2-Marking-Instructions.pdf"
+    },
+    {
+      "label": "2006 · Marking instructions · Paper 1 (archived copy)",
+      "href": "https://maths.scot/pdf/h/past-papers/Higher-Maths-2006-Paper-1-Marking-Instructions.pdf"
+    },
+    {
+      "label": "2006 · Marking instructions · Paper 2 (archived copy)",
+      "href": "https://maths.scot/pdf/h/past-papers/Higher-Maths-2006-Paper-2-Marking-Instructions.pdf"
+    },
+    {
+      "label": "2005 · Marking instructions · Paper 1 and 2 (archived copy)",
+      "href": "https://maths.scot/pdf/h/past-papers/Higher-Maths-2005-Marking-Instructions.pdf"
+    },
+    {
+      "label": "2000 · Question paper · Paper 1 (archived copy)",
+      "href": "https://maths.scot/pdf/h/past-papers/Higher-Maths-2000-papers.pdf"
+    },
+    {
       "label": "2004 · Question paper · Paper 1 (archived copy)",
       "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000016-51829527c8/Higher%202004.pdf"
     },
@@ -29,6 +53,50 @@
     {
       "label": "2008 · Question paper · Paper 2 (archived copy)",
       "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000021-ca630cb5d4/Higher%202008%20II.pdf"
+    },
+    {
+      "label": "2001 · Question paper · Paper 1 (archived copy)",
+      "href": "https://www.highermathematics.co.uk/wp-content/uploads/2018/01/application/pdf/pdf/Higher_2001.pdf"
+    }
+  ],
+  "scottish-intermediate-1/art-and-design": [
+    {
+      "label": "SQA course arrangements · August 2006",
+      "href": "https://www.sqa.org.uk/files/nq/Art_and_%20Design_Int%201.pdf"
+    }
+  ],
+  "scottish-intermediate-1/biology": [
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Biology_Int1_ed3.pdf"
+    }
+  ],
+  "scottish-intermediate-1/chemistry": [
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Chemistry_Int1_ed3.pdf"
+    },
+    {
+      "label": "2015 · Marking instructions (archived copy)",
+      "href": "https://chemistry-teaching-resources.com/Resources/PastPapers/Int1/mi_Int1_Chemistry_mi_2015.pdf"
+    },
+    {
+      "label": "2014 · Question paper (archived copy)",
+      "href": "https://chemistry-teaching-resources.com/Resources/PastPapers/Int1/Int1_Chemistry_all_2014.pdf"
+    },
+    {
+      "label": "2013 · Question paper (archived copy)",
+      "href": "https://chemistry-teaching-resources.com/Resources/PastPapers/Int1/Int1_Chemistry_all_2013.pdf"
+    },
+    {
+      "label": "2011 · Question paper (archived copy)",
+      "href": "https://chemistry-teaching-resources.com/Resources/PastPapers/Int1/Int1_Chemistry_all_2011.pdf"
+    }
+  ],
+  "scottish-intermediate-1/geography": [
+    {
+      "label": "SQA course arrangements · April 2004",
+      "href": "https://www.sqa.org.uk/files/nq/Geography%20Int%201.pdf"
     }
   ],
   "scottish-intermediate-1/mathematics": [
@@ -49,6 +117,24 @@
       "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000049-25c4026be6/Int%201%202011.pdf"
     }
   ],
+  "scottish-intermediate-2/biology": [
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Biology_Int2_ed3.pdf"
+    }
+  ],
+  "scottish-intermediate-2/geography": [
+    {
+      "label": "SQA course arrangements · April 2004",
+      "href": "https://www.sqa.org.uk/files/nq/Geography%20Int%202.pdf"
+    }
+  ],
+  "scottish-intermediate-2/information-systems": [
+    {
+      "label": "SQA course arrangements · 2005",
+      "href": "https://www.sqa.org.uk/files/nq/InformationSystems_Int2.pdf"
+    }
+  ],
   "scottish-intermediate-2/mathematics": [
     {
       "label": "2002 · Question paper · Paper 1 (archived copy)",
@@ -59,10 +145,22 @@
       "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000035-e3536e44d6/Int%202%202009.pdf"
     }
   ],
+  "scottish-intermediate-2/psychology": [
+    {
+      "label": "SQA course arrangements · October 2007",
+      "href": "https://www.sqa.org.uk/files/nq/Psychology_Int_2.pdf"
+    }
+  ],
   "scottish-standard-grade/administration": [
     {
       "label": "SQA course arrangements · from 2001",
       "href": "https://www.sqa.org.uk/archivedunits/archivedunit/download/1140"
+    }
+  ],
+  "scottish-standard-grade/biology": [
+    {
+      "label": "SQA course arrangements · April 2000",
+      "href": "https://www.sqa.org.uk/archivedunits/archivedunit/download/773"
     }
   ],
   "scottish-standard-grade/business-management": [
@@ -75,6 +173,18 @@
     {
       "label": "SQA course arrangements · revised",
       "href": "https://www.sqa.org.uk/archivedunits/archivedunit/download/1142"
+    },
+    {
+      "label": "2006 · Question paper · General (archived copy)",
+      "href": "https://chemistry-teaching-resources.com/Resources/PastPapers/SG/2006GeneralPP.pdf"
+    },
+    {
+      "label": "2005 · Question paper · General (archived copy)",
+      "href": "https://chemistry-teaching-resources.com/Resources/PastPapers/SG/2005GeneralPP.pdf"
+    },
+    {
+      "label": "2005 · Marking instructions · General (archived copy)",
+      "href": "https://chemistry-teaching-resources.com/Resources/PastPapers/SG/05miChemistrySGG.pdf"
     }
   ],
   "scottish-standard-grade/classical-studies": [
@@ -211,12 +321,50 @@
     {
       "label": "2010 · Question paper · General · Paper 1 and 2 (archived copy)",
       "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000079-dc498dd438/General%202010.pdf"
+    },
+    {
+      "label": "2006 · Question paper · Foundation · Paper 1 (archived copy)",
+      "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000093-03b7804b14/Foundation%202006.pdf"
+    },
+    {
+      "label": "2007 · Question paper · Foundation · Paper 1 (archived copy)",
+      "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000094-1656916d48/Foundation%202007%20I.pdf"
+    },
+    {
+      "label": "2007 · Question paper · Foundation · Paper 2 (archived copy)",
+      "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000095-d8c10d9baf/Foundation%202007%20II.pdf"
+    },
+    {
+      "label": "2008 · Question paper · Foundation · Paper 1 (archived copy)",
+      "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000089-b8b11b9ac0/Foundation%202008%20I.pdf"
+    },
+    {
+      "label": "2008 · Question paper · Foundation · Paper 2 (archived copy)",
+      "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000096-698396a7da/Foundation%202008%20II.pdf"
+    },
+    {
+      "label": "2009 · Question paper · Foundation · Paper 1 and 2 (archived copy)",
+      "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000091-c4cb1c5c53/Foundation%202009.pdf"
+    },
+    {
+      "label": "2010 · Question paper · Foundation · Paper 1 and 2 (archived copy)",
+      "href": "https://38e2334aae.cbaul-cdnwnd.com/0e2cc2077d602ca3db6048fd7fa76fbc/200000092-9ae9a9be24/Foundation%202010.pdf"
     }
   ],
   "scottish-standard-grade/modern-studies": [
     {
       "label": "SQA course arrangements · from 1999",
       "href": "https://www.sqa.org.uk/files/nq/Modern%20Studies.pdf"
+    }
+  ],
+  "scottish-standard-grade/physical-education": [
+    {
+      "label": "SQA course arrangements · from 1990",
+      "href": "https://www.sqa.org.uk/files/nq/physical%20education.pdf"
+    },
+    {
+      "label": "SQA course arrangements · updated 2004",
+      "href": "https://www.sqa.org.uk/files/nq/S_Grade_PE_sept04.pdf"
     }
   ],
   "scottish-standard-grade/physics": [

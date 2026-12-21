@@ -1,3 +1,4 @@
+import ocrAccountingDec22 from "./paperArchives/addons/verified-ocr-accounting-dec22.json";
 export type ArchiveResource = {
   label: string;
   href: string;
@@ -125,7 +126,7 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       date:"Summer 2018 final standard series",
       detail:"OCR withdrew these AS and A Level awards. This archive does not mark Politics from other exam boards as withdrawn.",
       source:ocr + "/administration/support-and-tools/subject-updates/gce-government-and-politics-211215/",
-    }],
+    }, ...ocrAccountingDec22],
   },
   {
     id:"historical-uk",title:"Historical UK school qualifications",scope:"UK · Levels vary",

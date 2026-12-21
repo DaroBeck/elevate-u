@@ -1,0 +1,122 @@
+{
+  "igcse/arabic-first-language/edexcel": [
+    {
+      "label": "Legacy specification · 4AR0, issue 3 (first exams 2011)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Arabic%20as%20a%20first%20language/2009/Specification%20and%20sample%20assessments/IGCSE-Arabic-First-Language-4AR0-specification.pdf"
+    }
+  ],
+  "igcse/geography/edexcel": [
+    {
+      "label": "Legacy specification and sample assessment · 4GE0 (first exams 2014)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Geography/2011/Specification%20and%20sample%20assessments/UG030050-International-GCSE-in-Geography-master-booklet-spec-SAMs-for-web-220212.pdf"
+    }
+  ],
+  "igcse/swahili/edexcel": [
+    {
+      "label": "Legacy language suite specification · 4SW0 (first exams 2012)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Hindi/2009/Specification%20and%20sample%20assessments/UG030036-International-GCSE-in-Urd-Guj-Tam-Turk-Swa-Sin-Hin-master-booklet-spec-Issue-3-for-web-120312.pdf"
+    }
+  ],
+  "igcse/tamil/edexcel": [
+    {
+      "label": "Legacy language suite specification · 4TA0 (first exams 2012)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Hindi/2009/Specification%20and%20sample%20assessments/UG030036-International-GCSE-in-Urd-Guj-Tam-Turk-Swa-Sin-Hin-master-booklet-spec-Issue-3-for-web-120312.pdf"
+    }
+  ],
+  "igcse/sinhala/edexcel": [
+    {
+      "label": "Legacy language suite specification · 4SI0 (first exams 2012)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Hindi/2009/Specification%20and%20sample%20assessments/UG030036-International-GCSE-in-Urd-Guj-Tam-Turk-Swa-Sin-Hin-master-booklet-spec-Issue-3-for-web-120312.pdf"
+    }
+  ],
+  "as-level/mathematics/edexcel-ial": [
+    {
+      "label": "Legacy Mathematics, Further Mathematics and Pure Mathematics specification · issue 3 (first teaching 2013)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2013/Specification%20and%20sample%20assessments/9781446925201_IAL_Maths_Iss3.pdf"
+    }
+  ],
+  "a-level/mathematics/edexcel-ial": [
+    {
+      "label": "Legacy Mathematics, Further Mathematics and Pure Mathematics specification · issue 3 (first teaching 2013)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2013/Specification%20and%20sample%20assessments/9781446925201_IAL_Maths_Iss3.pdf"
+    }
+  ],
+  "as-level/further-mathematics/edexcel-ial": [
+    {
+      "label": "Legacy Mathematics, Further Mathematics and Pure Mathematics specification · issue 3 (first teaching 2013)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2013/Specification%20and%20sample%20assessments/9781446925201_IAL_Maths_Iss3.pdf"
+    }
+  ],
+  "a-level/further-mathematics/edexcel-ial": [
+    {
+      "label": "Legacy Mathematics, Further Mathematics and Pure Mathematics specification · issue 3 (first teaching 2013)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2013/Specification%20and%20sample%20assessments/9781446925201_IAL_Maths_Iss3.pdf"
+    }
+  ],
+  "as-level/accounting/edexcel-ial": [
+    {
+      "label": "Legacy Accounting specification · XAC01/YAC01, issue 2 (first teaching 2013)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Accounting/2013/Specification%20and%20sample%20assessments/International%20Advanced%20Levels_Accounting_Spec_iss2.pdf"
+    }
+  ],
+  "a-level/accounting/edexcel-ial": [
+    {
+      "label": "Legacy Accounting specification · XAC01/YAC01, issue 2 (first teaching 2013)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Accounting/2013/Specification%20and%20sample%20assessments/International%20Advanced%20Levels_Accounting_Spec_iss2.pdf"
+    }
+  ],
+  "a-level/law/edexcel-ial": [
+    {
+      "label": "Legacy Law specification · YLA0, issue 3 (first teaching 2013)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Law/2013/Specification%20and%20sample%20assessments/International%20Advanced%20levels_Law_Specification_Issue3.pdf"
+    }
+  ],
+  "as-level/psychology/edexcel-ial": [
+    {
+      "label": "Earlier Psychology specification · XPS01/YPS01, issue 5 (first teaching 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/psychology/2015/specification-and-sample-assessments/ial-psychology-specification.pdf"
+    }
+  ],
+  "a-level/psychology/edexcel-ial": [
+    {
+      "label": "Earlier Psychology specification · XPS01/YPS01, issue 5 (first teaching 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/psychology/2015/specification-and-sample-assessments/ial-psychology-specification.pdf"
+    }
+  ],
+  "as-level/information-technology/edexcel-ial": [
+    {
+      "label": "Archived Applied ICT specification · XIT01/YIT01 (first teaching 2016)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/applied-ict/2016/specification-and-sample-assessments/IAL-Applied-ICT-Specification.pdf"
+    }
+  ],
+  "a-level/information-technology/edexcel-ial": [
+    {
+      "label": "Archived Applied ICT specification · XIT01/YIT01 (first teaching 2016)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/applied-ict/2016/specification-and-sample-assessments/IAL-Applied-ICT-Specification.pdf"
+    }
+  ],
+  "as-level/biology/edexcel-ial": [
+    {
+      "label": "Legacy Biology specification · WBI01–WBI06 (2013, issue 1)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/International%20Advanced%20levels_Biology_Specification_Issue_1.pdf"
+    }
+  ],
+  "a-level/biology/edexcel-ial": [
+    {
+      "label": "Legacy Biology specification · WBI01–WBI06 (2013, issue 1)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/International%20Advanced%20levels_Biology_Specification_Issue_1.pdf"
+    }
+  ],
+  "as-level/chemistry/edexcel-ial": [
+    {
+      "label": "Legacy Chemistry specification · WCH01–WCH06 (2013, issue 1)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/International%20Advanced%20levels_Chemistry_Specification_Issue1.pdf"
+    }
+  ],
+  "a-level/chemistry/edexcel-ial": [
+    {
+      "label": "Legacy Chemistry specification · WCH01–WCH06 (2013, issue 1)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/International%20Advanced%20levels_Chemistry_Specification_Issue1.pdf"
+    }
+  ]
+}
