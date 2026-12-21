@@ -18,10 +18,12 @@ function tone(score: BankQuestionScore) {
   return "border-amber-400/50 bg-amber-500/10";
 }
 
-export function QuestionBankMarking({ question, current, answerOpen, freshRetry = false }: {
+export function QuestionBankMarking({ question, current, answerOpen, freshRetry = false, answerScope, onAttemptScore }: {
   question: BankQuestionRef; current?: BankQuestionScore; answerOpen: boolean; freshRetry?: boolean;
+  answerScope?: string; onAttemptScore?: (score: BankQuestionScore) => void;
 }) {
-  const answers = usePaperAnswers(question.id);
+  const answerId = answerScope ? `${answerScope}:${question.id}` : question.id;
+  const answers = usePaperAnswers(answerId);
   const [localChoices,setLocalChoices] = useState<number[]>([]);
   const [input,setInput] = useState("");
   const [feedback,setFeedback] = useState("");
@@ -29,17 +31,18 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
   const key = question.objective;
   const onPaper = Boolean(objectiveBoxMode(question));
   // With the paper's boxes clickable, the paper holds the choice; the buttons below follow it.
-  const choices = onPaper ? paperChoices(question, answers[question.id]) : localChoices;
-  const setChoices = (next: number[]) => onPaper ? writePaperAnswer(question.id, { boxes: boxesForChoices(question, next) }) : setLocalChoices(next);
+  const choices = onPaper ? paperChoices(question, answers[answerId]) : localChoices;
+  const setChoices = (next: number[]) => onPaper ? writePaperAnswer(answerId, { boxes: boxesForChoices(question, next) }) : setLocalChoices(next);
   const score = freshRetry ? retryScore : current?.max === question.marks ? current : undefined;
   function save(value: BankQuestionScore | undefined) {
     if (!value) { setFeedback(`Enter a whole number from 0 to ${question.marks}.`); return; }
+    if (onAttemptScore) { onAttemptScore(value); setFeedback(""); return; }
     if (freshRetry) { setRetryScore(value); setFeedback(""); return; }
     setFeedback(writeQuestionScore(question.id,value) ? "" : "This browser could not save the score.");
   }
   function again() {
     setLocalChoices([]); setInput("");
-    if (freshRetry) { if (onPaper) writePaperAnswer(question.id, { boxes: undefined }); setRetryScore(undefined); setFeedback(""); return; }
+    if (freshRetry) { if (onPaper) writePaperAnswer(answerId, { boxes: undefined }); setRetryScore(undefined); setFeedback(""); return; }
     // The answer and its mark move to Previous attempts on the sheet.
     const kept = startNewAttempt(question.id, score ? { awarded: score.awarded, max: score.max } : undefined);
     if (kept && writeQuestionScore(question.id,undefined)) setFeedback("Fresh start. Your last answer is in Previous attempts.");
@@ -57,7 +60,7 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
         Q{question.ref}: {score.awarded}/{score.max} · {score.method === "checked" ? "Auto-checked" : "Self-marked"}
         {score.method === "checked" && key && score.awarded < score.max && <span className="font-normal text-secondary">· Answer: {key.answers.map(letter).join(", ")}</span>}
       </p>
-      <button type="button" className={button} onClick={again}>Try again</button>
+      {!onAttemptScore && <button type="button" className={button} onClick={again}>Try again</button>}
     </div>}
     {!score && key && (!onPaper || freshRetry) && <div className="space-y-2">
       <p className="text-sm text-secondary">{key.letters ? `Your answer${question.marks === 1 ? "" : `s (pick ${question.marks})`}:`

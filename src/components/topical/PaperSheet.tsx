@@ -61,7 +61,7 @@ const rightOptions = (part: BankQuestionRef) =>
   part.objective ? [...part.objective.answers, ...(part.marks === 1 ? part.objective.alsoAccepted ?? [] : [])] : [];
 
 /** One printed answer box, drawn as a button over it: a tick on a click, or a letter or number typed into it. */
-function AnswerBox({ placed, answer, verdict, locked }: { placed: PlacedBox; answer?: PaperAnswer; verdict: Verdict; locked: boolean }) {
+function AnswerBox({ placed, answer, verdict, locked, answerId }: { placed: PlacedBox; answerId: string; answer?: PaperAnswer; verdict: Verdict; locked: boolean }) {
   const { part, index, box, single, ratio } = placed;
   const mark = answer?.boxes?.[index] ?? "";
   const label = `Answer box ${index + 1} for Q${part.ref}`;
@@ -71,7 +71,7 @@ function AnswerBox({ placed, answer, verdict, locked }: { placed: PlacedBox; ans
     // A one-answer question takes one choice: a new one moves it.
     if (value && mode === "options" && part.marks === 1) boxes = {};
     if (value) boxes[index] = value; else delete boxes[index];
-    writePaperAnswer(part.id, { boxes: Object.keys(boxes).length ? boxes : undefined });
+    writePaperAnswer(answerId, { boxes: Object.keys(boxes).length ? boxes : undefined });
   }
   const className = `${styles.box} ${verdict ? styles[verdict] : ""}`;
   if (single && !mode) return <input aria-label={`${label}: type your answer`} className={`${className} ${styles.boxInput}`} style={place(box)}
@@ -91,14 +91,14 @@ function AnswerBox({ placed, answer, verdict, locked }: { placed: PlacedBox; ans
 }
 
 /** OCR's single "Your answer" box, replaced by the four options as buttons. */
-function LetterChoices({ placed, answer, locked }: { placed: PlacedBox; answer?: PaperAnswer; locked: boolean }) {
+function LetterChoices({ placed, answer, locked, answerId }: { placed: PlacedBox; answerId: string; answer?: PaperAnswer; locked: boolean }) {
   const { part, box } = placed;
   const chosen = paperChoices(part, answer);
   const right = rightOptions(part);
   const count = part.objective?.optionCount ?? 4;
   function toggle(n: number) {
     const next = chosen.includes(n) ? chosen.filter(x => x !== n) : part.marks === 1 ? [n] : chosen.length < part.marks ? [...chosen, n] : chosen;
-    writePaperAnswer(part.id, { boxes: boxesForChoices(part, next) });
+    writePaperAnswer(answerId, { boxes: boxesForChoices(part, next) });
   }
   return <div role="group" aria-label={`Your answer to Q${part.ref}`} className={styles.letterRow}
     style={{ left: `${box.left * 100}%`, top: `${(box.top + box.height / 2) * 100}%`, height: `max(${box.height * 100}%, ${MIN_BUTTON}rem)` }}>
@@ -194,7 +194,7 @@ function PreviousAttempts({ parts, answers, textId }: { parts: BankQuestionRef[]
  * into buttons, a bookmark ribbon on the top edge, ruled answer lines, the marks box,
  * and the student's previous attempts.
  */
-export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark, scores, lines = true, fresh = false }: {
+export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark, scores, lines = true, fresh = false, answerScope, onAttemptScore }: {
   parts: BankQuestionRef[]; base: string; images: BankImage[]; label: string;
   bookmarked: boolean; onBookmark: () => void;
   scores: Record<string, BankQuestionScore | undefined>;
@@ -202,9 +202,12 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
   lines?: boolean;
   /** A fresh retry: marks aren't saved. */
   fresh?: boolean;
+  answerScope?: string;
+  onAttemptScore?: (id: string, score: BankQuestionScore) => void;
 }) {
   const q = parts[0];
-  const answers = usePaperAnswers(q.id);
+  const answerId = (id: string) => answerScope ? `${answerScope}:${id}` : id;
+  const answers = usePaperAnswers(answerId(q.id));
   const [showAttempts, setShowAttempts] = useState(false);
   const [status, setStatus] = useState("");
   const scoreOf = (p: BankQuestionRef) => scores[p.id]?.max === p.marks ? scores[p.id] : undefined;
@@ -220,22 +223,23 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
   // Multiple choice answered on the paper: checked from the sheet, then locked until the student starts again.
   const onPaper = fresh ? [] : parts.filter(p => objectiveBoxMode(p) && p.objective);
   const locked = (p: BankQuestionRef) => Boolean(objectiveBoxMode(p) && scoreOf(p)?.method === "checked");
-  const ready = onPaper.filter(p => !scoreOf(p) && paperChoices(p, answers[p.id]).length === p.marks);
+  const ready = onPaper.filter(p => !scoreOf(p) && paperChoices(p, answers[answerId(p.id)]).length === p.marks);
   const waiting = onPaper.filter(p => !scoreOf(p));
   function check() {
     for (const p of ready) {
-      const score = checkBankChoices(p.objective!, paperChoices(p, answers[p.id]), p.marks);
-      if (score && !fresh) writeQuestionScore(p.id, score);
+      const score = checkBankChoices(p.objective!, paperChoices(p, answers[answerId(p.id)]), p.marks);
+      if (score && onAttemptScore) onAttemptScore(p.id, score);
+      else if (score && !fresh) writeQuestionScore(p.id, score);
     }
   }
   function verdict({ part, index }: PlacedBox): Verdict {
     if (!locked(part) || objectiveBoxMode(part) !== "options") return;
-    const chosen = Boolean(answers[part.id]?.boxes?.[index]);
+    const chosen = Boolean(answers[answerId(part.id)]?.boxes?.[index]);
     const right = rightOptions(part).includes(index + 1);
     return chosen ? (right ? "right" : "wrong") : right ? "missed" : undefined;
   }
-  const hasWork = parts.some(p => answers[p.id]?.text || Object.keys(answers[p.id]?.boxes ?? {}).length || scoreOf(p));
-  const attemptCount = new Set(parts.flatMap(p => (answers[p.id]?.attempts ?? []).map(a => a.at))).size;
+  const hasWork = parts.some(p => answers[answerId(p.id)]?.text || Object.keys(answers[answerId(p.id)]?.boxes ?? {}).length || scoreOf(p));
+  const attemptCount = new Set(parts.flatMap(p => (answers[answerId(p.id)]?.attempts ?? []).map(a => a.at))).size;
   function startAgain() {
     const at = Date.now();
     let ok = true;
@@ -256,12 +260,12 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
       {images.map(([key, w, h], i) => <div key={key} className={styles.crop} style={{ width: `${Math.min(100, (w / QUESTION_WIDTH) * 100)}%` }}>
         <CropImage src={`${base}${key}.webp`} width={w} height={h} widthShare={100} alt={i === 0 ? label : ""} />
         {placed.get(key)?.map(item => objectiveBoxMode(item.part) === "letter"
-          ? <LetterChoices key={`${item.part.id}-${item.index}`} placed={item} answer={answers[item.part.id]} locked={locked(item.part)} />
-          : <AnswerBox key={`${item.part.id}-${item.index}`} placed={item} answer={answers[item.part.id]} verdict={verdict(item)} locked={locked(item.part)} />)}
+          ? <LetterChoices key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} locked={locked(item.part)} />
+          : <AnswerBox key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} verdict={verdict(item)} locked={locked(item.part)} />)}
       </div>)}
     </div>
     <div className={styles.footer}>
-      {lines ? <AnswerLines id={q.id} answer={answers[q.id]} base={baseLines} label={`Your answer to ${label}`} />
+      {lines ? <AnswerLines key={answerId(q.id)} id={answerId(q.id)} answer={answers[answerId(q.id)]} base={baseLines} label={`Your answer to ${label}`} />
         : <div className={styles.checkRow}>
           {waiting.length > 0 && <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>
             Check answer</button>}
@@ -276,7 +280,7 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
     {lines && waiting.length > 0 && <div className={styles.checkRow}>
       <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>Check multiple choice</button>
     </div>}
-    {(hasWork || attemptCount > 0) && <div className={styles.attemptBar}>
+    {!answerScope && (hasWork || attemptCount > 0) && <div className={styles.attemptBar}>
       {attemptCount > 0 && <button type="button" aria-expanded={showAttempts} onClick={() => setShowAttempts(!showAttempts)}>
         <History aria-hidden="true" className="size-3.5" /> Previous attempts ({attemptCount})
         <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform ${showAttempts ? "rotate-180" : ""}`} /></button>}
@@ -284,6 +288,6 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
         <RotateCcw aria-hidden="true" className="size-3.5" /> Start again</button>}
       <span role="status" className={styles.muted}>{status}</span>
     </div>}
-    {showAttempts && <PreviousAttempts parts={parts} answers={answers} textId={q.id} />}
+    {!answerScope && showAttempts && <PreviousAttempts parts={parts} answers={answers} textId={q.id} />}
   </div>;
 }
