@@ -434,9 +434,14 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     {summary && !practice && (() => {
       const scores = summary.marks;
       const done = summary.ids.flatMap(id => rowsById.get(id) ?? []);
-      const markedRows = done.filter(q => scores[q.id]?.max === q.marks);
-      const got = markedRows.reduce((t, q) => t + scores[q.id].awarded, 0), out = markedRows.reduce((t, q) => t + q.marks, 0);
-      const droppedRows = markedRows.filter(q => scores[q.id].awarded < q.marks);
+      const markedRows = done.flatMap(q => {
+        const score = scores[q.id];
+        return score?.max === q.marks ? [{ q, score }] : [];
+      });
+      const got = markedRows.reduce((t, { score }) => t + score.awarded, 0);
+      const out = markedRows.reduce((t, { score }) => t + score.max, 0);
+      const droppedRows = markedRows.flatMap(({ q, score }) => score.awarded < score.max ? [q] : []);
+      const markedIds = new Set(markedRows.map(({ q }) => q.id));
       const share = out ? Math.round((got / out) * 100) : 0;
       return <section aria-label="Practice scorecard" className="rounded-2xl border border-accent/40 bg-[var(--surface)] p-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -449,7 +454,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         </div>
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Your marks by question">
           {done.map(q => {
-            const v = scores[q.id]?.max === q.marks ? scores[q.id] : undefined;
+            const storedScore = scores[q.id];
+            const v = storedScore?.max === q.marks ? storedScore : undefined;
             const tint = !v ? "border-[var(--surface-border)] text-secondary" : v.awarded === v.max ? "border-emerald-500/50 bg-emerald-500/10" : v.awarded === 0 ? "border-red-400/50 bg-red-500/10" : "border-amber-400/50 bg-amber-500/10";
             return <li key={q.id}><button type="button" onClick={() => setFocusedId(q.id)}
               className={`min-h-9 rounded-lg border px-2.5 text-sm tabular-nums hover:border-accent focus-visible:outline-2 focus-visible:outline-accent ${tint}`}>
@@ -460,7 +466,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
           {droppedRows.length > 0 && <button type="button" className={control+" bg-accent/15 text-accent"} onClick={() => start(droppedRows, false, summary)}>
             <RotateCcw className="size-4" aria-hidden="true" /> Retry the {plural(droppedRows.length, "question")} you dropped marks on</button>}
           {droppedRows.length > 0 && <button type="button" className={control} onClick={() => saveDropped(droppedRows)}>Save them to Mistake Bank</button>}
-          {done.length > markedRows.length && <button type="button" className={control} onClick={() => start(done.filter(q => !markedRows.includes(q)))}>Finish the unmarked ones</button>}
+          {done.length > markedRows.length && <button type="button" className={control} onClick={() => start(done.filter(q => !markedIds.has(q.id)))}>Finish the unmarked ones</button>}
         </div>
       </section>;
     })()}
