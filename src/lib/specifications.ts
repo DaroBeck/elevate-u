@@ -9,6 +9,7 @@ import sixthFormSpecifications from "./paperArchives/asa-specifications.json";
 import catalogueSpecEnrichments from "./paperArchives/catalogue-spec-enrichments.json";
 import publicSpecificationAdditions from "./paperArchives/public-specifications.json";
 import btecPublicSpecifications from "./paperArchives/addons/btec-public-specifications-dec20.json";
+import sqaLegacySpecifications from "./paperArchives/addons/scottish-cfe-legacy-specifications-dec21.json";
 import sqaSpecifications from "./paperArchives/sqa-specifications.json";
 // Links out to exam boards' own official specification / content overview
 // PDFs — we never download or rehost these ourselves (copyright), we just
@@ -2028,9 +2029,10 @@ export function getSpecificationDocs(
     : pearsonASWithdrawn ? base.map(doc => /\.html?(?:[?#]|$)/i.test(doc.url)
         ? { ...doc, label: "Pearson qualification information (this AS course was withdrawn)" } : doc)
       : base;
+  const sqaLegacySpecs = (sqaLegacySpecifications as Readonly<Record<string, SpecDoc[]>>)[route] ?? [];
   const btecSpecs = (btecPublicSpecifications as Readonly<Record<string, SpecDoc[]>>)[route] ?? [];
   const seen = new Set<string>();
-  return byExamYears([...reviewed, ...downloads, ...archivedAs, ...(enrichment?.primary ?? []), ...supportingPage, ...btecSpecs, ...(enrichment?.additional ?? [])].filter(doc => {
+  return byExamYears([...reviewed, ...downloads, ...archivedAs, ...(enrichment?.primary ?? []), ...supportingPage, ...sqaLegacySpecs, ...btecSpecs, ...(enrichment?.additional ?? [])].filter(doc => {
     if (route === "as-level/business/aqa" && /7131|5c265ac92b9358f142c2b69483df78f811d52739/.test(doc.url)) return false;
     if (seen.has(doc.url)) return false;
     seen.add(doc.url);
