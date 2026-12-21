@@ -30,6 +30,15 @@ test("next weekday, dates and 24-hour times", () => {
 });
 
 test("plain titles keep today and leave time open", () => {
-  assert.deepEqual(parseQuickAdd("Biology flashcards", today), { title: "Biology flashcards", date: today, time: undefined, duration: undefined, subjectKey: undefined });
+  assert.deepEqual(parseQuickAdd("Biology flashcards", today), { title: "Biology flashcards", date: today, time: undefined, duration: undefined, subjectKey: undefined, assumptions:["No clear day: previewing today.","No clear time: previewing 16:00.","No usable duration: previewing 45 minutes."] });
   assert.equal(parseQuickAdd("   ", today), undefined);
+});
+
+test("previews unambiguous course details, but never silently chooses the board or a second time",()=>{
+  const saved=[{key:"/gcse/chemistry/aqa",label:"Chemistry · AQA"},{key:"/gcse/chemistry/ocr",label:"Chemistry · OCR"}];
+  assert.equal(parseQuickAdd("Chemistry OCR fri 5pm 1h",today,saved)?.subjectKey,saved[1].key);
+  const ambiguous=parseQuickAdd("Chemistry fri 5pm 6pm 1h",today,saved);
+  assert.equal(ambiguous?.subjectKey,undefined);
+  assert.equal(ambiguous?.assumptions?.length,2);
+  assert.equal(parseQuickAdd("Chemistry 30 Feb 45m 17pm",today,saved)?.time,undefined);
 });

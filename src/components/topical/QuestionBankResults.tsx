@@ -10,7 +10,7 @@ import Link from "next/link";
 import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, ExternalLink, FileText, LockKeyhole, Play, RotateCcw, Shuffle } from "lucide-react";
 import { useAccountStatus } from "@/components/auth/AccountStatus";
 import { bankTaster, bankTasterQuestions } from "@/lib/resourceAccess";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BankMistakeActions } from "./BankMistakeActions";
 import { addStudyMistake } from "@/components/study/studyStorage";
 import { groupBankQuestionRefs, questionPdfPage, type BankImage, type BankQuestionRef, type BankResultTag } from "@/lib/questionBankIndex";
@@ -20,6 +20,7 @@ import { minutesForMarks } from "@/lib/questionBankPaper";
 import { copyrightHolder } from "@/lib/paperPdf";
 import { QuestionBankMarking } from "./QuestionBankMarking";
 import { CropImage, PaperSheet, QUESTION_WIDTH } from "./PaperSheet";
+import { hasQuestionViewport, useQuestionViewport } from "./useQuestionViewport";
 import { objectiveBoxMode } from "./paperAnswers";
 import { PaperAnswerSaveStatus } from "./PaperAnswerSaveStatus";
 import { useQuestionScores, recordCompletedQuestionSession } from "./questionScores";
@@ -183,17 +184,30 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const practising = practice ? rowsById.get(practice.ids[practice.at]) : undefined;
   const cards = focused ? [[focused]] : practising ? [[practising]] : groups;
   const practiceScores = practice?.ids.flatMap(id => { const score = practice.marks[id]; return score && score.max === rowsById.get(id)?.marks ? [score] : []; }) ?? [];
+  const viewportRoot = useRef<HTMLElement>(null);
+  function revealViewportQuestion(id: string) {
+    const index = cards.findIndex(parts => parts.some(part => part.id === id));
+    if (index < 0) {
+      if (focusedId === id || !rows.some(row => row.id === id)) return false;
+      setFocusedId(id);
+      return true;
+    }
+    if (index < limit) return false;
+    setLimit(index + 1);
+    return true;
+  }
+  useQuestionViewport(viewportRoot, subjectPath, cards.slice(0, limit).map(parts => parts.map(p => p.id).join(" ")).join("|") + "/" + answerFor.join("|"), revealViewportQuestion);
   const timedRows = display.slice(0, size);
   const left = practice?.ends ? Math.max(0, practice.ends - now) : undefined;
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const id = params.get("item");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- query parameters are read after hydration
     if (id) setFocusedId(id);
     if (id && params.get("retry")==="1") { setFreshRetry(true); setRetryScope(`try-${crypto.randomUUID().slice(0, 12)}`); }
     // "?progress=retry": the Student Hub's link to the questions that dropped marks.
     const progress = params.get("progress");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL after hydration
     if (progress === "retry" || progress === "unmarked" || progress === "marked") setProgressFilter(progress);
     // "?saved=1": the Student Hub's link to the questions the student bookmarked.
     if (params.get("saved") === "1") setSavedOnly(true);
@@ -209,8 +223,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   }, [storeKey, historyKey]);
 
   useEffect(() => {
-    if (focusedId) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
-  }, [focusedId]);
+    if (focusedId && !hasQuestionViewport(subjectPath, focusedId)) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
+  }, [focusedId, subjectPath]);
 
   const focusedQuestion = focused?.id;
   const focusedLabel = focused ? `Q${focused.ref} · ${focused.sitting} · ${focused.paperCode}` : "";
@@ -333,7 +347,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const resumable = !practice && stored && stored.ids.every(id => rowsById.has(id)) ? stored : undefined;
   const clock = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
-  return <section id="bank-results" aria-label="Past paper question results" className="mt-5 space-y-4">
+  return <section ref={viewportRoot} id="bank-results" aria-label="Past paper question results" className="mt-5 space-y-4">
     <PaperAnswerSaveStatus />
     {freshRetry ? <div className="rounded-xl border border-[var(--surface-border)] p-3">
       <p className="font-semibold">Fresh retry · No spoilers</p>
@@ -387,13 +401,13 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         <summary className={control+" min-h-11 cursor-pointer list-none"}>More options <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
         <div className="absolute right-0 z-20 mt-2 grid min-w-64 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
           <label className="grid gap-1 px-1 py-1 text-sm">Marking status
-            <select className={control+" bg-primary"} value={progressFilter} onChange={e=>{setProgressFilter(e.target.value);setPractice(undefined);}}>
+            <select className={control+" bg-primary"} data-qbank-filter value={progressFilter} onChange={e=>{setProgressFilter(e.target.value);setPractice(undefined);}}>
               <option value="all">All questions</option><option value="unmarked">Not marked yet</option>
               <option value="marked">Marked</option><option value="retry">Needs another try</option>
             </select>
           </label>
           <button type="button" className={control+" justify-start aria-pressed:bg-accent/15"} aria-pressed={savedOnly}
-            onClick={() => { setSavedOnly(!savedOnly); setPractice(undefined); }}><Bookmark className="size-4" aria-hidden="true" /> Saved only ({savedHere.length})</button>
+            data-qbank-filter onClick={() => { setSavedOnly(!savedOnly); setPractice(undefined); }}><Bookmark className="size-4" aria-hidden="true" /> Saved only ({savedHere.length})</button>
           <button type="button" className={control+" justify-start"} aria-expanded={setOpen} onClick={() => setSetOpen(!setOpen)}>Practice set ({setRows.length})</button>
           {!pictured && <button type="button" className={control} onClick={() => setShowPreview(!showPreview)}>Question previews: {showPreview ? "On" : "Off"}</button>}
           <button type="button" className={control+" justify-start"} onClick={shuffle} disabled={!display.length}><Shuffle className="size-4" aria-hidden="true" /> Shuffle questions</button>
@@ -419,10 +433,10 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       </span>
       <span className="tabular-nums"><strong>{listShare}%</strong> <span className="text-secondary">of marks ({listAwarded}/{listMax})</span></span>
       {listRetry > 0 && <button type="button" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent"
-        aria-pressed={progressFilter === "retry"} onClick={() => { setProgressFilter(progressFilter === "retry" ? "all" : "retry"); setPractice(undefined); }}>
+        data-qbank-filter aria-pressed={progressFilter === "retry"} onClick={() => { setProgressFilter(progressFilter === "retry" ? "all" : "retry"); setPractice(undefined); }}>
         {progressFilter === "retry" ? "Show every question" : `${plural(listRetry, "question")} to try again`}</button>}
       {listScores.length < matches.length && <button type="button" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent"
-        aria-pressed={progressFilter === "unmarked"} onClick={() => { setProgressFilter(progressFilter === "unmarked" ? "all" : "unmarked"); setPractice(undefined); }}>
+        data-qbank-filter aria-pressed={progressFilter === "unmarked"} onClick={() => { setProgressFilter(progressFilter === "unmarked" ? "all" : "unmarked"); setPractice(undefined); }}>
         {progressFilter === "unmarked" ? "Show every question" : "Only ones I haven’t done"}</button>}
     </div>}
     {history.length > 0 && !practice && !freshRetry && <label className="block text-sm text-secondary">Saved scorecards
@@ -523,14 +537,14 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         const cardScore = partScores.length && partScores.every(Boolean)
           ? { awarded: partScores.reduce((t, v) => t + v!.awarded, 0), max: marks } : undefined;
         const dropped = parts.filter((part, i) => partScores[i] && partScores[i]!.awarded < part.marks);
-        return <article id={questionId(q.id)} key={q.id}
+        return <article id={questionId(q.id)} key={q.id} data-qbank-question={parts.map(part => part.id).join(" ")}
           className="grid scroll-mt-24 gap-3 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[9rem_minmax(0,1fr)_15rem]">
           <aside aria-label={`Topics for question ${number}`} className="flex min-w-0 flex-wrap gap-x-4 gap-y-2 sm:flex-col sm:items-start">
             {!details.length && <span className="text-xs text-secondary">Topic not assigned</span>}
             {details.map(tag => <div key={tag.code} className="min-w-0">
               <p className={styles.topicPath}>{tag.parent}</p>
               <button type="button" className="min-h-9 text-left text-sm font-medium text-accent underline-offset-4 hover:underline aria-pressed:underline"
-                aria-pressed={tag.ids.every(id => picked.has(id))} onClick={() => {selectTag(tag);setPractice(undefined);}}>
+                data-qbank-filter aria-pressed={tag.ids.every(id => picked.has(id))} onClick={() => {selectTag(tag);setPractice(undefined);}}>
                 {tag.number && <span className="mr-1 text-xs text-secondary">{tag.number}</span>}{tag.title}
               </button>
             </div>)}
@@ -580,7 +594,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 placeholder="Optional. Stays on this page; compare it with the mark scheme." />
             </label>}
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`}
+              <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`} data-qbank-anchor-control="mark-scheme"
                 onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);}}>
                 {open ? "Hide mark scheme" : (practice?.retry || freshRetry) ? "Reveal mark scheme" : "Mark scheme"}</button>
               <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>

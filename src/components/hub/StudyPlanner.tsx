@@ -188,14 +188,18 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   function newSession(date=selected,time="16:00",duration=45) {
     editSession({id:crypto.randomUUID(),title:"",date,time,duration});
   }
+  const [quickPreview,setQuickPreview]=useState<{id:string;assumptions:string[];confirmed:boolean}>();
+  const activeQuick=quickPreview?.id===draft?.id?quickPreview:undefined;
   function quickAdd(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
     const field=e.currentTarget.elements.namedItem("quick-add");
     if(!(field instanceof HTMLInputElement))return;
     const parsed=parseQuickAdd(field.value,today,subjects);
-    if(!parsed)return;
+    if(!parsed){setNotice("Type a study session before previewing it.");return;}
+    const id=crypto.randomUUID();
+    setQuickPreview({id,assumptions:parsed.assumptions??[],confirmed:false});
     setSelected(parsed.date);
-    editSession({id:crypto.randomUUID(),title:parsed.title,date:parsed.date,time:parsed.time??"16:00",duration:parsed.duration??45,subjectKey:parsed.subjectKey});
+    editSession({id,title:parsed.title,date:parsed.date,time:parsed.time??"16:00",duration:parsed.duration??45,subjectKey:parsed.subjectKey});
     field.value="";
   }
   function closeDraft(){setInboxDraft(undefined);setDraft(null);setRemove(null);setSubjectPicker(false);setError("");}
@@ -270,6 +274,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   function save(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if(!draft)return;
+    if(activeQuick?.assumptions.length&&!activeQuick.confirmed){setError("Confirm the interpretation before saving.");return;}
     const previous=snapshot(storageKey(userId)).find(e=>e.id===draft.id);
     const fromInbox=inboxDraft?.id===draft.id;
     const inboxItem=fromInbox?parseStudyInbox(readStudyInboxSnapshot(userId)).find(item=>item.id===inboxDraft.itemId):undefined;
@@ -279,6 +284,20 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     const [valid]=parsePlanner(JSON.stringify([{...draft,title:draft.title.trim(),...(previous ? {originalDuration:previous.originalDuration??previous.duration} : {}),...(moved ? {status:previous.status==="done"||previous.status==="skipped"?previous.status:"moved",movedFrom:previous.movedFrom??previous.date} : {})}]));
     if(!valid) {setError("Enter a session name, valid date and time, and a duration from 5 to 480 minutes.");return;}
     const existing=snapshot(storageKey(userId));
+    if(activeQuick){
+      const now=Date.now(), start=+new Date(valid.date+"T"+valid.time);
+      if(!Number.isFinite(start)||start<=now){setError("Choose a future date and time.");return;}
+      const days=seriesDays(valid.date,7);
+      const external=externalCalendars.flatMap(calendar=>calendar.events.map(e=>({...e,id:e.uid,title:"a read-only calendar event",...(e.allDay?{time:"00:00",duration:Math.max(e.duration,1440)}:{})})));
+      const busyBlocks=[...existing.filter(e=>e.status!=="skipped"),...usualConflicts([moveDay(valid.date,-1),...days]),...external];
+      if(calendarClash(valid,busyBlocks)){
+        const found=findOpenStudySlots({from:valid.date,duration:valid.duration,now:Math.max(now,start-1),
+          availability:readPlanPreferences(userId).availability,busy:busyBlocks,free:[],examDays});
+        setSlots(found.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,1));
+        setError("That time overlaps your plan, usual week, or a read-only calendar event. Choose the available time below or edit the time.");
+        return;
+      }
+    }
     if((!previous||previous.date!==valid.date||previous.time!==valid.time||previous.duration!==valid.duration)&&usualConflicts([valid.date]).some(block=>slotsOverlap(valid,block))){
       setError("This block overlaps a lesson or commitment in My usual week. Pick another time.");return;
     }
@@ -438,7 +457,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     <form onSubmit={quickAdd} className="planner-quick-add" aria-label="Quick add a study session">
       <Plus size={17} aria-hidden/>
       <input name="quick-add" className="planner-input" maxLength={160} autoComplete="off" placeholder="Quick add: “Chemistry papers fri 5pm 1h”" aria-label="Quick add, for example Chemistry papers Friday 5pm for 1 hour"/>
-      <button type="submit" className="planner-button">Add</button>
+      <button type="submit" className="planner-button">Preview</button>
     </form>
     <StudyCalendarGrid date={selected} view={view} today={today} setDate={setSelected} setView={setView} entries={entries} subjects={savedSubjects}
       usual={routine} exams={runway} onCreate={(date,time,duration)=>{if(calendarTopic){editSession({id:crypto.randomUUID(),title:calendarTopic.unit.title.slice(0,100),date,time:time??"17:00",duration:duration??25,subjectKey:calendarTopic.request.course.path,planKey:coursePlanKey(calendarTopic.request,calendarTopic.unit),sourceHref:coursePlanLink(calendarTopic.request,calendarTopic.unit)});setCalendarTopic(undefined);}
@@ -546,6 +565,14 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     </PlannerDialog>}
     {draft&&<PlannerDialog title={original?"Edit block":inboxDraft?"Schedule inbox task":"Add a block"} onClose={closeDraft}>
       <form onSubmit={save} className="space-y-3" aria-labelledby={formId}>
+        {activeQuick&&<section aria-label="Quick add preview" className="rounded-xl border border-[var(--surface-border)] p-3 text-sm">
+          <p className="font-semibold">Review before adding</p>
+          <p>{subjects.find(subject=>subject.key===draft.subjectKey)?.label??"No subject"} · {draft.date} · {draft.time} · {draft.duration} min</p>
+          {!!activeQuick.assumptions.length&&<>
+            <ul className="my-2 list-disc pl-5 text-secondary">{activeQuick.assumptions.map(item=><li key={item}>{item}</li>)}</ul>
+            <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={activeQuick.confirmed} onChange={e=>setQuickPreview({...activeQuick,confirmed:e.target.checked})}/> I’ve checked the subject, day, time and duration.</label>
+          </>}
+        </section>}
         <span id={formId} className="sr-only">{original?"Edit study block":"New study block"}</span>
         {inboxDraft&&<p className="text-sm text-secondary">This task stays in your Study Inbox until you save the block.</p>}
         <fieldset className="min-w-0"><legend className="mb-2 text-sm font-semibold">Subject</legend>

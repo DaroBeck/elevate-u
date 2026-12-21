@@ -9,9 +9,12 @@ import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
 import { isPreviewDeployment, publicSiteOrigin } from "@/lib/siteDiscovery";
 import { allSubjectsForLevel, examBoardsFor, levelLabels, slugify, type Level } from "@/lib/subjects";
 
+import { updatesPublic } from "@/lib/updatesLaunch";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   if (isPreviewDeployment()) return [];
-  const paths = new Set(["/", "/t-levels", "/btecs", "/library", "/about", "/contact", "/faq", "/support", "/memberships", "/updates", qualificationArchivePath, ...archivedQualifications.map(item => item.href)]);
+  const paths = new Set(["/", "/t-levels", "/btecs", "/library", "/about", "/contact", "/faq", "/support", "/memberships", qualificationArchivePath, ...archivedQualifications.map(item => item.href)]);
+  if (updatesPublic()) paths.add("/updates");
   for (const category of archiveDirectoryEntries()) {
     for (const record of category.records) {
       if (record.hasMaterials) paths.add(archiveResourcePath(category.id, record.subject));

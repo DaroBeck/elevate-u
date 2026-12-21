@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, useActionState } from "react";
 import { ArrowUpRight, Bug, CheckCircle, Flame, Lightbulb, Megaphone, Pin, Search, Sparkles, ThumbsUp, Wrench, Package } from "lucide-react";
-import { siteUpdates, updateCategories, type SiteUpdate, type UpdateCategory } from "@/lib/siteUpdates";
+import { updateCategories, type SiteUpdate, type UpdateCategory } from "@/lib/siteUpdates";
 import { submitSuggestion, type SubmitSuggestionResult } from "@/lib/actions/suggestions";
 
 const reactionsKey = "elevateu:update-reactions";
@@ -39,28 +39,29 @@ function useReactions() {
   return { liked, toggle };
 }
 
-export function UpdatesBoard() {
+export function UpdatesBoard({ updates, launched }: { updates: SiteUpdate[]; launched: boolean }) {
   const [category, setCategory] = useState<UpdateCategory | "all">("all");
   const [query, setQuery] = useState("");
   const { liked, toggle } = useReactions();
   const counts = useMemo(() => {
     const map = new Map<string, number>();
-    for (const update of siteUpdates) map.set(update.category, (map.get(update.category) ?? 0) + 1);
+    for (const update of updates) map.set(update.category, (map.get(update.category) ?? 0) + 1);
     return map;
-  }, []);
+  }, [updates]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return siteUpdates
+    return updates
       .filter(update => category === "all" || update.category === category)
       .filter(update => !q || [update.title, update.body, ...(update.tags ?? [])].join(" ").toLowerCase().includes(q))
       .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || b.date.localeCompare(a.date));
-  }, [category, query]);
+  }, [category, query, updates]);
 
   return <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <div className="min-w-0">
+      {!launched ? <p className="rounded-2xl border border-dashed border-[var(--surface-border)] p-8 text-sm text-secondary">Nothing has been published here yet.</p> : <>
       <div className="sticky top-32 z-10 -mx-1 flex flex-col gap-3 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 shadow-sm backdrop-blur sm:flex-row sm:items-center">
         <div role="group" aria-label="Filter updates" className="flex flex-wrap gap-1.5">
-          <FilterChip active={category === "all"} onClick={() => setCategory("all")}>All <span className="tabular-nums opacity-70">{siteUpdates.length}</span></FilterChip>
+          <FilterChip active={category === "all"} onClick={() => setCategory("all")}>All <span className="tabular-nums opacity-70">{updates.length}</span></FilterChip>
           {(Object.keys(updateCategories) as UpdateCategory[]).map(key => <FilterChip key={key} active={category === key} onClick={() => setCategory(key)}>
             {updateCategories[key].plural} <span className="tabular-nums opacity-70">{counts.get(key) ?? 0}</span>
           </FilterChip>)}
@@ -77,15 +78,16 @@ export function UpdatesBoard() {
         {shown.map(update => <UpdatePost key={update.id} update={update} liked={liked.has(update.id)} onLike={() => toggle(update.id)} />)}
         {!shown.length && <li className="rounded-2xl border border-dashed border-[var(--surface-border)] p-8 text-center text-sm text-secondary">No updates match. Try another word or category.</li>}
       </ol>
+      </>}
     </div>
 
     <aside className="space-y-4 lg:sticky lg:top-32 lg:self-start" aria-label="Get in touch">
       <FeedbackPanel />
-      <section className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-5">
+      {launched && <section className="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-5">
         <h2 className="flex items-center gap-2 font-bold"><Megaphone className="size-4 text-brain" aria-hidden="true" />Never miss an update</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-secondary">Create a free account and we’ll show new resources for your subjects on My Desk as soon as they land.</p>
         <Link href="/sign-up" prefetch={false} className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--site-action)] px-4 text-sm font-bold text-white hover:opacity-90">Create a free account</Link>
-      </section>
+      </section>}
     </aside>
   </div>;
 }
