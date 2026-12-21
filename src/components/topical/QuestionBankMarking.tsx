@@ -33,7 +33,7 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
   // With the paper's boxes clickable, the paper holds the choice; the buttons below follow it.
   const choices = onPaper ? paperChoices(question, answers[answerId]) : localChoices;
   const setChoices = (next: number[]) => onPaper ? writePaperAnswer(answerId, { boxes: boxesForChoices(question, next) }) : setLocalChoices(next);
-  const score = freshRetry ? retryScore : current?.max === question.marks ? current : undefined;
+  const score = freshRetry && !onAttemptScore ? retryScore : current?.max === question.marks ? current : undefined;
   function save(value: BankQuestionScore | undefined) {
     if (!value) { setFeedback(`Enter a whole number from 0 to ${question.marks}.`); return; }
     if (onAttemptScore) { onAttemptScore(value); setFeedback(""); return; }
@@ -52,7 +52,8 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
   const right = key ? [...key.answers, ...(question.marks === 1 ? key.alsoAccepted ?? [] : [])] : [];
   if (!key && !answerOpen && !score) return null;
   // Multiple choice answered on the paper is chosen and checked on the sheet: only its mark shows here.
-  if (key && onPaper && !freshRetry && !score) return null;
+  const checkedOnSheet = onPaper && (!freshRetry || Boolean(onAttemptScore));
+  if (key && checkedOnSheet && !score) return null;
   return <section aria-label={`Marks for Q${question.ref}`} className={`space-y-2.5 rounded-xl border p-3 ${score ? tone(score) : "border-[var(--surface-border)]"}`}>
     {score && <div className="flex flex-wrap items-center justify-between gap-2">
       <p role="status" className="flex items-center gap-2 text-sm font-semibold">
@@ -62,7 +63,7 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
       </p>
       {!onAttemptScore && <button type="button" className={button} onClick={again}>Try again</button>}
     </div>}
-    {!score && key && (!onPaper || freshRetry) && <div className="space-y-2">
+    {!score && key && !checkedOnSheet && <div className="space-y-2">
       <p className="text-sm text-secondary">{key.letters ? `Your answer${question.marks === 1 ? "" : `s (pick ${question.marks})`}:`
         : <>Use the choices in the original paper. Pick {question.marks === 1 ? "one option" : `${question.marks} options`} in the order shown there.</>}</p>
       <div role="group" aria-label="Answer options" className="flex flex-wrap items-center gap-2">
