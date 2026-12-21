@@ -14,11 +14,46 @@ export type PaperAnswer = { text?: string; extraLines?: number; boxes?: Record<s
 const key = "elevateu:qbank-answers:v1";
 const changed = "elevateu:qbank-answers-changed";
 // Account sync takes values up to 200,000 characters: leave room, dropping the oldest answers first.
-const MAX_LENGTH = 150_000;
+export const MAX_LENGTH = 150_000;
 export const MAX_ANSWER_TEXT = 6_000;
 const empty: Readonly<Record<string, PaperAnswer>> = {};
 let previous: string | null = null;
 let saved = empty;
+let pending: Record<string, PaperAnswer | null> = {};
+let visible = empty;
+let visibleSaved = empty;
+let visiblePending = pending;
+type SaveState = "idle" | "saved" | "full" | "unavailable";
+let saveState: SaveState = "idle";
+const beforeUnload = (event: BeforeUnloadEvent) => {
+  event.preventDefault();
+  event.returnValue = "";
+};
+
+function setSaveState(state: SaveState) {
+  saveState = state;
+  if (state === "full" || state === "unavailable") window.addEventListener("beforeunload", beforeUnload);
+  else window.removeEventListener("beforeunload", beforeUnload);
+  window.dispatchEvent(new Event(changed));
+}
+
+function draftSnapshot() {
+  const persisted = read();
+  if (!Object.keys(pending).length) return persisted;
+  if (visibleSaved !== persisted || visiblePending !== pending) {
+    const all = { ...persisted };
+    for (const [id, answer] of Object.entries(pending)) {
+      if (answer === null) delete all[id]; else all[id] = answer;
+    }
+    visible = all;
+    visibleSaved = persisted;
+    visiblePending = pending;
+  }
+  return visible;
+}
+
+export const paperAnswerBackup = () => JSON.stringify({ version: 1, answers: draftSnapshot() }, null, 2);
+
 
 function parse(raw: string | null): Record<string, PaperAnswer> {
   try {
@@ -58,27 +93,37 @@ function subscribe(fn: () => void) {
   return () => { window.removeEventListener("storage", storage); window.removeEventListener(changed, fn); };
 }
 
-export function usePaperAnswers() { return useSyncExternalStore(subscribe, read, () => empty); }
+export function usePaperAnswers() { return useSyncExternalStore(subscribe, draftSnapshot, () => empty); }
 
 const isEmpty = (a: PaperAnswer) => !a.text?.trim() && !a.extraLines && !Object.keys(a.boxes ?? {}).length;
 
-/** Change one question's answer; `undefined` fields are removed. Returns false if this browser can't save. */
-export function writePaperAnswer(id: string, change: Partial<Omit<PaperAnswer, "at">> | null) {
-  const data = { ...read() };
-  const next = change === null ? undefined : { ...data[id], ...change, at: Date.now() };
-  if (next?.text) next.text = next.text.slice(0, MAX_ANSWER_TEXT);
-  for (const field of ["text", "extraLines", "boxes"] as const) if (next && next[field] === undefined) delete next[field];
-  if (!next || isEmpty(next)) delete data[id]; else data[id] = next;
-  let json = JSON.stringify(data);
-  if (json.length > MAX_LENGTH) {
-    const oldest = Object.entries(data).filter(([other]) => other !== id).sort((a, b) => a[1].at - b[1].at);
-    while (json.length > MAX_LENGTH && oldest.length) { delete data[oldest.shift()![0]]; json = JSON.stringify(data); }
-  }
+export function usePaperAnswerSaveState() {
+  return useSyncExternalStore<SaveState>(subscribe, () => saveState, () => "idle");
+}
+
+/** Do not evict unrelated work: keep uncommitted changes in this tab. */
+export function retryPaperAnswerSave() {
+  if (!Object.keys(pending).length) return true;
+  const json = JSON.stringify(draftSnapshot());
+  if (json.length > MAX_LENGTH) { setSaveState("full"); return false; }
   try {
     localStorage.setItem(key, json);
-    window.dispatchEvent(new Event(changed));
+    pending = {};
+    setSaveState("saved");
     return true;
-  } catch { return false; }
+  } catch {
+    setSaveState("unavailable");
+    return false;
+  }
+}
+
+/** Change one question's answer; undefined fields are removed. */
+export function writePaperAnswer(id: string, change: Partial<Omit<PaperAnswer, "at">> | null) {
+  const next = change === null ? undefined : { ...draftSnapshot()[id], ...change, at: Date.now() };
+  if (next?.text) next.text = next.text.slice(0, MAX_ANSWER_TEXT);
+  for (const field of ["text", "extraLines", "boxes"] as const) if (next && next[field] === undefined) delete next[field];
+  pending = { ...pending, [id]: next && !isEmpty(next) ? next : null };
+  return retryPaperAnswerSave();
 }
 
 /**
