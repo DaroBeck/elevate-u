@@ -24,3 +24,10 @@ test("verified legacy Pearson and OCR files appear on exact archived subjects", 
   assert.equal(routes, 91);
   assert.equal(resources.size, 2777);
 });
+
+test("follow-up OCR and WJEC legacy syllabuses attach to exact archive routes", () => {
+  const groups = archiveDirectoryEntries().filter(g => /legacy-ocr-gce-other-specifications|legacy-wjec-gcse-2015-2021-specifications/.test(g.id));
+  assert.equal(groups.length, 2);
+  const additional = getArchiveResourceEntry("legacy-ocr-gcse-pre-reform", "history-a-schools-history-project");
+  assert.ok(additional?.resources.some(r => /specification/i.test(r.label)));
+});

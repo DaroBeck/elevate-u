@@ -1,4 +1,51 @@
 {
+  "advanced-higher/biology/sqa": {
+    "legacySource": {
+      "label": "Official school archive of SQA materials",
+      "url": "https://www.st-ninians.e-dunbarton.sch.uk/learning/departments/biology/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Question paper (Revised specification)",
+        "title": "Question paper (Revised specification)",
+        "questionPaper": "https://www.st-ninians.e-dunbarton.sch.uk/media/8386/2014-revised.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://www.st-ninians.e-dunbarton.sch.uk/media/8384/revised-answers-2014.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Question paper (Revised specification)",
+        "title": "Question paper (Revised specification)",
+        "questionPaper": "https://www.st-ninians.e-dunbarton.sch.uk/media/8387/2015-ah.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://www.st-ninians.e-dunbarton.sch.uk/media/8385/revised-answer-2015.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2016,
+        "session": "2016 exam diet",
+        "group": "Sections 1 & 2 (combined)",
+        "title": "Sections 1 & 2 (combined)",
+        "questionPaper": "https://www.st-ninians.e-dunbarton.sch.uk/media/8388/2016-past-paper.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://www.st-ninians.e-dunbarton.sch.uk/media/8383/2016-answers.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      }
+    ]
+  },
   "advanced-higher/modern-studies/sqa": {
     "legacySource": {
       "label": "Official school archives of SQA materials",
@@ -138,6 +185,40 @@
         "markSchemeLabel": "Marking instructions (SQA original)",
         "code": "X757/77/01",
         "legacy": true
+      }
+    ]
+  },
+  "higher/biology/sqa": {
+    "legacySource": {
+      "label": "Official school archive of SQA materials",
+      "url": "https://www.st-ninians.e-dunbarton.sch.uk/learning/departments/biology/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Question paper (Revised specification)",
+        "title": "Question paper (Revised specification)",
+        "questionPaper": "https://www.st-ninians.e-dunbarton.sch.uk/media/8251/2014-revised.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://www.st-ninians.e-dunbarton.sch.uk/media/8248/2014-answers.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Question paper (Revised specification)",
+        "title": "Question paper (Revised specification)",
+        "questionPaper": "https://www.st-ninians.e-dunbarton.sch.uk/media/8245/2015-revised.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://www.st-ninians.e-dunbarton.sch.uk/media/8244/2015-answers.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
       }
     ]
   },
@@ -435,6 +516,128 @@
         "questionPaperLabel": "Question paper (SQA original)",
         "markScheme": "https://glenwood.greenhousecms.co.uk/docs/mi_N5_Applications-of-Mathematics_all_2019.pdf",
         "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Paper 1 — Lifeskills Mathematics",
+        "title": "Paper 1 — Lifeskills Mathematics",
+        "questionPaper": "https://madras.fife.sch.uk/docs/maths/nat5_apps/apps_2014/N5Apps_2014_Paper_1.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Paper 2 — Lifeskills Mathematics",
+        "title": "Paper 2 — Lifeskills Mathematics",
+        "questionPaper": "https://madras.fife.sch.uk/docs/maths/nat5_apps/apps_2014/N5Apps_2014_Paper_2.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Paper 1 — Lifeskills Mathematics",
+        "title": "Paper 1 — Lifeskills Mathematics",
+        "questionPaper": "https://madras.fife.sch.uk/docs/maths/nat5_apps/apps_2015/N5Apps_2015_Paper_1.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Paper 2 — Lifeskills Mathematics",
+        "title": "Paper 2 — Lifeskills Mathematics",
+        "questionPaper": "https://madras.fife.sch.uk/docs/maths/nat5_apps/apps_2015/N5Apps_2015_Paper_2.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2016,
+        "session": "2016 exam diet",
+        "group": "Papers 1 & 2 (combined) — Lifeskills Mathematics",
+        "title": "Papers 1 & 2 (combined) — Lifeskills Mathematics",
+        "questionPaper": "https://madras.fife.sch.uk/docs/maths/nat5_apps/apps_2016/N5Apps_2016_Paper_1_and_2.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://madras.fife.sch.uk/docs/maths/nat5_apps/apps_2016/N5Apps_2016_Paper_1_and_2_Marking_Instructions.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      },
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "2017 exam diet",
+        "group": "Papers 1 & 2 (combined) — Lifeskills Mathematics",
+        "title": "Papers 1 & 2 (combined) — Lifeskills Mathematics",
+        "questionPaper": "https://madras.fife.sch.uk/docs/maths/nat5_apps/apps_2017/N5Apps_2017_Paper_1_and_2.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true,
+        "markScheme": "https://madras.fife.sch.uk/docs/maths/nat5_apps/apps_2017/N5Apps_2017_Paper_1_and_2_Marking_Instructions.pdf",
+        "markSchemeLabel": "Marking instructions (SQA original)"
+      }
+    ]
+  },
+  "national-5/chemistry/sqa": {
+    "legacySource": {
+      "label": "Official school archive of SQA materials",
+      "url": "https://www.uddingston.s-lanark.sch.uk/Chemistry/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2014,
+        "session": "2014 exam diet",
+        "group": "Sections 1 & 2 (combined)",
+        "title": "Sections 1 & 2 (combined)",
+        "questionPaper": "https://www.uddingston.s-lanark.sch.uk/Chemistry/Nat_5_2014.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2015,
+        "session": "2015 exam diet",
+        "group": "Sections 1 & 2 (combined)",
+        "title": "Sections 1 & 2 (combined)",
+        "questionPaper": "https://www.uddingston.s-lanark.sch.uk/Chemistry/N5_Chemistry_all_2015.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2016,
+        "session": "2016 exam diet",
+        "group": "Sections 1 & 2 (combined)",
+        "title": "Sections 1 & 2 (combined)",
+        "questionPaper": "https://www.uddingston.s-lanark.sch.uk/Chemistry/N5_Chemistry_all_2016.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true
+      },
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "2017 exam diet",
+        "group": "Sections 1 & 2 (combined)",
+        "title": "Sections 1 & 2 (combined)",
+        "questionPaper": "https://www.uddingston.s-lanark.sch.uk/Chemistry/N5_Chemistry_all_2017.pdf",
+        "questionPaperOutboundOnly": true,
+        "questionPaperLabel": "Question paper (SQA original)",
+        "legacy": true
       }
     ]
   },
