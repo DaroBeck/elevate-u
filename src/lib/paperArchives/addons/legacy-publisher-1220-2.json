@@ -65,6 +65,22 @@
         "code": "H035 / H435",
         "resources": [
           {
+            "label": "OCR · June 2017 · F334/01 question paper",
+            "href": "https://www.ocr.org.uk/Images/480219-question-paper-unit-f334-01-chemistry-of-materials.pdf"
+          },
+          {
+            "label": "OCR · June 2017 · F335/01 question paper",
+            "href": "https://www.ocr.org.uk/Images/480220-question-paper-unit-f335-01-chemistry-by-design.pdf"
+          },
+          {
+            "label": "OCR · June 2016 · F334 mark scheme",
+            "href": "https://www.ocr.org.uk/Images/409866-mark-scheme-unit-f334-chemistry-of-materials-june.pdf"
+          },
+          {
+            "label": "OCR · June 2016 · F335 mark scheme",
+            "href": "https://www.ocr.org.uk/Images/409867-mark-scheme-unit-f335-chemistry-by-design-june.pdf"
+          },
+          {
             "label": "OCR · June 2017 · F335 mark scheme",
             "href": "https://www.ocr.org.uk/Images/472516-mark-scheme-unit-f335-chemistry-by-design.pdf"
           },
