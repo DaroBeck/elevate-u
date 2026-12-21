@@ -18,9 +18,9 @@ function tone(score: BankQuestionScore) {
   return "border-amber-400/50 bg-amber-500/10";
 }
 
-export function QuestionBankMarking({ question, current, answerOpen, freshRetry = false, answerScope, onAttemptScore }: {
+export function QuestionBankMarking({ question, current, answerOpen, freshRetry = false, answerScope, onAttemptScore, onRetry }: {
   question: BankQuestionRef; current?: BankQuestionScore; answerOpen: boolean; freshRetry?: boolean;
-  answerScope?: string; onAttemptScore?: (score: BankQuestionScore | undefined) => void;
+  answerScope?: string; onRetry?: () => void; onAttemptScore?: (score: BankQuestionScore | undefined) => void;
 }) {
   const answers = usePaperAnswers();
   const [localChoices,setLocalChoices] = useState<number[]>([]);
@@ -41,6 +41,7 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
     setFeedback(writeQuestionScore(question.id,value) ? "" : "This browser could not save the score.");
   }
   function again() {
+    if (onRetry) { onRetry(); return; }
     if (onPaper) writePaperAnswer(answerId, { boxes: undefined });
     setLocalChoices([]); setInput("");
     if (onAttemptScore) { onAttemptScore(undefined); setFeedback(""); }

@@ -157,6 +157,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const [now, setNow] = useState(() => Date.now());
   const storeKey = `eu-qbank-practice:${subjectPath}`;
   const historyKey = `eu-qbank-history:${subjectPath}`;
+  const [history, setHistory] = useState<Scorecard[]>([]);
   const visibleScores = practice ? practice.marks : freshRetry ? {} : scores;
   const answerScope = practice?.attemptId ?? retryScope;
   const rowsById = new Map(rows.map(q => [q.id,q]));
@@ -199,7 +200,10 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       const raw = JSON.parse(localStorage.getItem(storeKey) ?? "null");
       if (raw && Array.isArray(raw.ids) && raw.ids.length && Number.isInteger(raw.at)) setStored({ ...raw, attemptId: raw.attemptId ?? `try-${crypto.randomUUID().slice(0, 12)}`, marks: raw.marks ?? {}, prior: raw.prior ?? {} });
       const history = JSON.parse(localStorage.getItem(historyKey) ?? "[]");
-      if (Array.isArray(history) && history.length && !id) setSummary(history[history.length - 1]);
+      if (Array.isArray(history) && history.length) {
+        setHistory(history);
+        if (!id) setSummary(history[history.length - 1]);
+      }
     } catch { /* No saved practice. */ }
   }, [storeKey, historyKey]);
 
@@ -230,8 +234,10 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       const card = { ids: practice.ids, marks: { ...practice.marks }, prior: { ...practice.prior } };
       setSummary(card);
       try {
-        const history = JSON.parse(localStorage.getItem(historyKey) ?? "[]");
-        localStorage.setItem(historyKey, JSON.stringify([...(Array.isArray(history) ? history : []), card]));
+        const storedHistory = JSON.parse(localStorage.getItem(historyKey) ?? "[]");
+        const next = [...(Array.isArray(storedHistory) ? storedHistory : []), card];
+        localStorage.setItem(historyKey, JSON.stringify(next));
+        setHistory(next);
       } catch { setStatus("This browser couldn’t save the scorecard to history."); }
     }
     setPractice(undefined);
@@ -402,6 +408,12 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         aria-pressed={progressFilter === "unmarked"} onClick={() => { setProgressFilter(progressFilter === "unmarked" ? "all" : "unmarked"); setPractice(undefined); }}>
         {progressFilter === "unmarked" ? "Show every question" : "Only ones I haven’t done"}</button>}
     </div>}
+    {history.length > 0 && !practice && !freshRetry && <label className="block text-sm text-secondary">Saved scorecards
+      <select className={control+" ml-2 bg-primary"} value={summary ? history.indexOf(summary) : -1} onChange={e => setSummary(history[Number(e.target.value)])}>
+        <option value={-1}>Choose an attempt</option>
+        {history.map((card, i) => <option key={i} value={i}>{`Attempt ${i+1} · ${plural(card.ids.length, "question")}`}</option>)}
+      </select>
+    </label>}
     {summary && !practice && (() => {
       const scores = summary.marks;
       const done = summary.ids.flatMap(id => rowsById.get(id) ?? []);
@@ -584,6 +596,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             </div>
             {(!isWhole || open) && parts.map(part => <QuestionBankMarking key={answerScope ? `${answerScope}:${part.id}` : part.id} question={part}
               current={visibleScores[part.id]} freshRetry={freshRetry} answerScope={answerScope} answerOpen={open}
+              onRetry={!practice && !freshRetry ? () => start([part], false, { ids: [part.id], marks: { [part.id]: scores[part.id] }, prior: {} }) : undefined}
               onAttemptScore={practice ? value => {
                 const next = { ...practice, marks: { ...practice.marks, [part.id]: value } };
                 try { localStorage.setItem(storeKey, JSON.stringify(next)); } catch { setStatus("This browser couldn’t save the attempt."); }
