@@ -10,7 +10,7 @@ import Link from "next/link";
 import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, ExternalLink, FileText, LockKeyhole, Play, RotateCcw, Shuffle } from "lucide-react";
 import { useAccountStatus } from "@/components/auth/AccountStatus";
 import { bankTaster, bankTasterQuestions } from "@/lib/resourceAccess";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BankMistakeActions } from "./BankMistakeActions";
 import { addStudyMistake } from "@/components/study/studyStorage";
 import { groupBankQuestionRefs, questionPdfPage, type BankImage, type BankQuestionRef, type BankResultTag } from "@/lib/questionBankIndex";
@@ -20,6 +20,7 @@ import { minutesForMarks } from "@/lib/questionBankPaper";
 import { copyrightHolder } from "@/lib/paperPdf";
 import { QuestionBankMarking } from "./QuestionBankMarking";
 import { CropImage, PaperSheet, QUESTION_WIDTH } from "./PaperSheet";
+import { hasQuestionViewport, useQuestionViewport } from "./useQuestionViewport";
 import { objectiveBoxMode } from "./paperAnswers";
 import { PaperAnswerSaveStatus } from "./PaperAnswerSaveStatus";
 import { useQuestionScores, recordCompletedQuestionSession } from "./questionScores";
@@ -183,6 +184,14 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const practising = practice ? rowsById.get(practice.ids[practice.at]) : undefined;
   const cards = focused ? [[focused]] : practising ? [[practising]] : groups;
   const practiceScores = practice?.ids.flatMap(id => { const score = practice.marks[id]; return score && score.max === rowsById.get(id)?.marks ? [score] : []; }) ?? [];
+  const viewportRoot = useRef<HTMLElement>(null);
+  const revealViewportQuestion = useCallback((id: string) => {
+    const index = cards.findIndex(parts => parts.some(part => part.id === id));
+    if (index < limit) return false;
+    setLimit(index + 1);
+    return true;
+  }, [cards, limit]);
+  useQuestionViewport(viewportRoot, subjectPath, cards.slice(0, limit).map(parts => parts.map(p => p.id).join(" ")).join("|") + "/" + answerFor.join("|"), revealViewportQuestion);
   const timedRows = display.slice(0, size);
   const left = practice?.ends ? Math.max(0, practice.ends - now) : undefined;
 
@@ -209,8 +218,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   }, [storeKey, historyKey]);
 
   useEffect(() => {
-    if (focusedId) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
-  }, [focusedId]);
+    if (focusedId && !hasQuestionViewport(subjectPath)) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
+  }, [focusedId, subjectPath]);
 
   const focusedQuestion = focused?.id;
   const focusedLabel = focused ? `Q${focused.ref} · ${focused.sitting} · ${focused.paperCode}` : "";
@@ -333,7 +342,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const resumable = !practice && stored && stored.ids.every(id => rowsById.has(id)) ? stored : undefined;
   const clock = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
-  return <section id="bank-results" aria-label="Past paper question results" className="mt-5 space-y-4">
+  return <section ref={viewportRoot} id="bank-results" aria-label="Past paper question results" className="mt-5 space-y-4">
     <PaperAnswerSaveStatus />
     {freshRetry ? <div className="rounded-xl border border-[var(--surface-border)] p-3">
       <p className="font-semibold">Fresh retry · No spoilers</p>
@@ -523,7 +532,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         const cardScore = partScores.length && partScores.every(Boolean)
           ? { awarded: partScores.reduce((t, v) => t + v!.awarded, 0), max: marks } : undefined;
         const dropped = parts.filter((part, i) => partScores[i] && partScores[i]!.awarded < part.marks);
-        return <article id={questionId(q.id)} key={q.id}
+        return <article id={questionId(q.id)} key={q.id} data-qbank-question={parts.map(part => part.id).join(" ")}
           className="grid scroll-mt-24 gap-3 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[9rem_minmax(0,1fr)_15rem]">
           <aside aria-label={`Topics for question ${number}`} className="flex min-w-0 flex-wrap gap-x-4 gap-y-2 sm:flex-col sm:items-start">
             {!details.length && <span className="text-xs text-secondary">Topic not assigned</span>}
@@ -580,7 +589,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 placeholder="Optional. Stays on this page; compare it with the mark scheme." />
             </label>}
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`}
+              <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`} data-qbank-anchor-control="mark-scheme"
                 onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);}}>
                 {open ? "Hide mark scheme" : (practice?.retry || freshRetry) ? "Reveal mark scheme" : "Mark scheme"}</button>
               <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>
