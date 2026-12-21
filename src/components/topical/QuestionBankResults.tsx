@@ -21,7 +21,7 @@ import { copyrightHolder } from "@/lib/paperPdf";
 import { QuestionBankMarking } from "./QuestionBankMarking";
 import { CropImage, PaperSheet, QUESTION_WIDTH } from "./PaperSheet";
 import { objectiveBoxMode } from "./paperAnswers";
-import { useQuestionScores } from "./questionScores";
+import { useQuestionScores, recordCompletedQuestionSession } from "./questionScores";
 import type { BankQuestionScore } from "@/lib/questionBankMarks";
 import { ExaminerComments } from "./ExaminerComments";
 import { MakePaperDialog, type PaperFilterInfo } from "./MakePaperDialog";
@@ -130,6 +130,7 @@ type Props = {
 export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper", filterInfo, paperTopics = [] }: Props) {
   const saved = useSavedQuestionRefs();
   const scores = useQuestionScores();
+  const soloScores = useQuestionScores(false);
   const [progressFilter, setProgressFilter] = useState("all");
   const [focusedId, setFocusedId] = useState<string>();
   const [freshRetry, setFreshRetry] = useState(false);
@@ -159,7 +160,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const storeKey = `eu-qbank-practice:${subjectPath}`;
   const historyKey = `eu-qbank-history:${subjectPath}`;
   const [history, setHistory] = useState<Scorecard[]>([]);
-  const visibleScores = practice ? practice.marks : freshRetry ? {} : scores;
+  const visibleScores = practice ? practice.marks : freshRetry ? {} : soloScores;
   const answerScope = practice?.attemptId ?? retryScope;
   const rowsById = new Map(rows.map(q => [q.id,q]));
   const pictured = rows.some(q => q.images);
@@ -240,6 +241,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         localStorage.setItem(historyKey, JSON.stringify(next));
         setHistory(next);
       } catch { setStatus("This browser couldn’t save the scorecard to history."); }
+      if (!recordCompletedQuestionSession(card.marks)) setStatus("This browser couldn’t update Question Bank progress. Your finished scorecard is shown below.");
     }
     setPractice(undefined);
   }
